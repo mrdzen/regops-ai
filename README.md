@@ -1,6 +1,6 @@
 # SPIKE-001 — SEC EDGAR data feasibility
 
-Time-boxed discovery code for `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`. Not production code. Results and the decision: `FINDINGS.md`.
+Time-boxed discovery code for `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`. Not production code. Results and the decision: `spikes/001-sec-edgar/FINDINGS.md`.
 Product specification: `.ai/specs/PRODUCT.md`. Agent rules: `AGENTS.md`.
 
 ## Setup

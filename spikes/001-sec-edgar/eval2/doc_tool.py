@@ -5,11 +5,11 @@ cross-process file lock, so parallel callers never exceed ~2 requests/second in 
 corrupt the shared cache index. It does NOT read system outputs.
 
 Usage:
-  uv run python eval2/doc_tool.py filings CIK [--forms 10-K,10-Q,8-K]          list filings filed <= 2026-06-30
-  uv run python eval2/doc_tool.py files CIK ACCESSION                          list documents in a filing
-  uv run python eval2/doc_tool.py grep CIK ACCESSION PATTERN [--doc NAME] [--ctx 300] [--max 8]
-  uv run python eval2/doc_tool.py text CIK ACCESSION [--doc NAME] [--start 0] [--len 4000]
-  uv run python eval2/doc_tool.py table CIK ACCESSION PATTERN [--doc NAME] [--max 2]   tables whose text matches
+  uv run python spikes/001-sec-edgar/eval2/doc_tool.py filings CIK [--forms 10-K,10-Q,8-K]          list filings filed <= 2026-06-30
+  uv run python spikes/001-sec-edgar/eval2/doc_tool.py files CIK ACCESSION                          list documents in a filing
+  uv run python spikes/001-sec-edgar/eval2/doc_tool.py grep CIK ACCESSION PATTERN [--doc NAME] [--ctx 300] [--max 8]
+  uv run python spikes/001-sec-edgar/eval2/doc_tool.py text CIK ACCESSION [--doc NAME] [--start 0] [--len 4000]
+  uv run python spikes/001-sec-edgar/eval2/doc_tool.py table CIK ACCESSION PATTERN [--doc NAME] [--max 2]   tables whose text matches
 Use --case <ID> on any command so the request budget is charged to that case.
 """
 import argparse
@@ -23,7 +23,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from bs4 import BeautifulSoup  # noqa: E402

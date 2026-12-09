@@ -37,7 +37,7 @@ each part is built; `implement-spec` executes them and `review-gate` checks agai
 
 - Ask before changing `PRODUCT.md` (product scope, MVP commitments, status contract); it is a product-owner document.
 - Ask before setting `Status: Done` and moving to `implemented/` if a phase is unfinished or its tests are not green.
-- Ask before splitting the MVP package across several specs (product-owner decision: one package).
+- Ask before adding data-layer work outside SPEC-001 (the data layer is frozen as baseline A; PRODUCT.md v1.3).
 - Ask before taking a number outside `PRODUCT.md` §9 or renumbering an existing spec.
 
 ## Never

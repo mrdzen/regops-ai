@@ -1,4 +1,4 @@
-# RegOps AI — Product Specification v1.1
+# RegOps AI — Product Specification v1.3
 
 **Financial Restatement Investigation Agent**  
 *Investigate financial restatements with real SEC filings, adaptive AI workflows and verifiable evidence.*
@@ -12,7 +12,7 @@ This document defines the product and the MVP commitments. Implementation specs 
 
 ### 0.1. Sources and change rules
 
-- The original v1.0 specification; SPIKE-001; `FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `eval2/score.json`, `eval3/score.json`, `eval3/run_live.log` from the spike snapshot.
+- The original v1.0 specification; SPIKE-001; `spikes/001-sec-edgar/FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `spikes/001-sec-edgar/eval2/score.json`, `spikes/001-sec-edgar/eval3/score.json`, `spikes/001-sec-edgar/eval3/run_live.log` from the spike snapshot.
 - Do not retroactively change historical results, frozen code or the golden dataset. Record errors in reports as a separate erratum; keep the original report.
 - On a conflict between requirements, an ADR and an implementation spec, stop the affected work and request a decision from the product owner. New ADRs may not silently expand scope.
 - Implementation continues in the same repository. Specify the path to the preserved spike snapshot during the reorganization; the file names above refer to the original archive, not to the target structure that has already been created.
@@ -30,7 +30,7 @@ This document defines the product and the MVP commitments. Implementation specs 
 | LLM | A small separate experiment; all 25 eval3 records have `llm=None`; not an assessment of the agent or of root-cause accuracy |
 | Tests | 115 passing per FINDINGS; offline replay depends on the presence of fixtures, a clean clone may skip tests |
 
-**Erratum to the eval3 statistics:** the FINDINGS and ADR aggregates state 12/15 exact corrections, but `eval3/score.json` contains 14 cases with expected `confirmed_correction`, 11 of them correct, including E43 with a $1 deviation (75,858 vs 75,857). Therefore, based on score.json: 11/14 (78.6%) confirmations under the current methodology, 10/14 exact matches; 18/25 correct overall. Until the scoring pipeline is reconciled, do not publish 12/15 exact. Do not treat 0 wrong in this sample as a guarantee that there are no errors. Eval2 and eval3 are different code versions and different samples; do not combine them into a metric for a single version.
+**Erratum to the eval3 statistics:** the FINDINGS and ADR aggregates state 12/15 exact corrections, but `spikes/001-sec-edgar/eval3/score.json` contains 14 cases with expected `confirmed_correction`, 11 of them correct, including E43 with a $1 deviation (75,858 vs 75,857). Therefore, based on score.json: 11/14 (78.6%) confirmations under the current methodology, 10/14 exact matches; 18/25 correct overall. Until the scoring pipeline is reconciled, do not publish 12/15 exact. Do not treat 0 wrong in this sample as a guarantee that there are no errors. Eval2 and eval3 are different code versions and different samples; do not combine them into a metric for a single version.
 
 **Restrictions:** a narrow concept allowlist, XBRL tagging errors, incomplete coverage of historical submissions, a correction-table fallback with limited verification, ambiguous reporting entities/SPACs, no full agentic evaluation. The public UI, LangGraph, vector RAG and deployment are still to be implemented.
 
@@ -62,16 +62,16 @@ Demo outcomes: a confirmed correction; an ordinary non-comparable difference; no
 - Supported MVP scope: a limited allowlist of net income and verified balance sheet concepts; exact instant/duration periods, consolidated facts without additional dimensions, and explicitly verified Successor/Predecessor scenarios. Match the CIK together with the reporting entity/accounting predecessor, not the CIK alone. An unknown entity, a recent de-SPAC or a merger without confirmed comparability is `not_comparable`/`insufficient_evidence`; exclude such companies from the live catalog until verified. Do not promise support for any line of a report or an arbitrary ticker.
 - NCI: distinguish consolidated ProfitLoss from NetIncomeLoss attributable to parent; on a conflict keep the guard from the spike, improve line selection only with a verifiable statement label. Rounding: Decimal and XBRL `decimals`, an explicit tolerance policy for previously-reported mapping, do not hide a real difference; separate metrics for exact vs within tolerance. Do not weaken concept mapping verification (unique, nonzero, verified context).
 - Do not overwrite old values with a new version. The original and the corrected fact are linked to their respective accession numbers; difference = revised − original. A percentage only if original != 0, with an explicitly defined formula; the MVP may omit the percentage.
-- The as-of filter is applied to all sources before retrieval, including the cache, embeddings and benchmark. Use the SEC filing/acceptance date, not the report date; for a date-only parameter, explicitly define the UTC/SEC-date convention in SPEC-001 and store it in the results. Do not use future publications. A single visible filing or an Item 4.02 without a confirmed adjustment does not prove the absence of a correction. Keep the conservative Item 4.02 rule: block `no_correction_found` when a post-period notice is available as of the as-of date, until a specific relaxation is approved and verified.
+- The as-of filter is applied to all sources before retrieval, including the cache, embeddings and benchmark. Use the EDGAR filing date (`filingDate`, the SEC calendar date in US Eastern), not the report date: a document is visible when `filingDate` ≤ as_of, inclusive. No UTC conversion and no use of `acceptanceDateTime` (the acceptance date is never later than the filing date, so the rule cannot leak). Store the convention in the results (SPEC-001). Do not use future publications. A single visible filing or an Item 4.02 without a confirmed adjustment does not prove the absence of a correction. Keep the conservative Item 4.02 rule: block `no_correction_found` when a post-period notice is available as of the as-of date, until a specific relaxation is approved and verified.
 - Fair access: an identifying User-Agent, a shared limit across all worker processes (design starting value 2 requests/s, never exceed 10 requests/s), a cache, limited retries with backoff, handling of 403/429 without circumventing restrictions. Verify access from the hosting IP.
 
 ### 3.1. Transition from the spike to the production data layer
 
-Keep the spike frozen and move the verified functions and tests into the main backend without rewriting the pipeline from scratch. Implement the package from FINDINGS: NCI selection, previously-reported rounding, distinguishing renames/mergers, 8-K exhibits; where there is no reliable solution, keep the safe refusal and restrict the catalog (the ADR separately accepts the Abpro risk for the demo with recent de-SPACs excluded). Consider a softer confirmation rule for correction tables only after precision has been verified and the rule approved. Do not block the whole MVP on a universal taxonomy mapper.
+The spike is frozen as the Git tag `spike-001-final` (plus the hashes in `spikes/001-sec-edgar/eval*/freeze.json`); no physical copy of the spike code is kept. The deterministic pipeline is kept in place in `src/`, without rewriting it from scratch. Restructuring the code into the target layout (`backend/`) is deferred to SPEC-005, when the API introduces a second runtime component; it is a pure move, accepted only if the offline replay of every frozen case set gives identical statuses, deltas and sources. The data layer is frozen as strategy A after SPEC-001's minimal safety fixes (silent wrong-line NCI paths, a business-combination guard against SPAC predecessors, the as-of record, the eval3 erratum). Coverage items from the FINDINGS package (previously-reported rounding, 8-K exhibits, rename recognition, attributable-line selection, a softer confirmation rule) are deferred and return only when the agent's needs or the A/B/C results show they matter; designs are recorded in SPEC-001. Where there is no reliable solution, keep the safe refusal and restrict the catalog. Do not block the MVP on a universal taxonomy mapper. The goal is not 100% deterministic coverage: the remaining safe misses are where the agent's value is tested.
 
-Production hardening before public Live Mode: a shared cross-process SEC rate limiter, atomic storage of the raw cache and manifest, a refresh policy for mutable submissions/Company Facts, immutable versions of raw filings, concurrent-safe budgets, reproducible fixtures with checksums. A network/parsing error is a technical status, not a negative financial finding. Ensure the original fixtures can be restored from the manifest; mandatory regression tests must not be silently skipped in release CI.
+Production hardening before public Live Mode (SPEC-005, not SPEC-001; it does not change answers): a shared cross-process SEC rate limiter, atomic storage of the raw cache and manifest, a refresh policy for mutable submissions/Company Facts, immutable versions of raw filings, concurrent-safe budgets, reproducible fixtures with checksums. A network/parsing error is a technical status, not a negative financial finding. Ensure the original fixtures can be restored from the manifest; mandatory regression tests must not be silently skipped in release CI.
 
-After the package: one fresh 25-case unseen evaluation under the accepted protocol. The review threshold from ADR-001: any false confirmation or an `insufficient_evidence` share above ~40%; if triggered, stop expanding the live scope and record the decision. Eval sets that have already been used are regression/development sets, not a new holdout. Details and migration criteria are in SPEC-001.
+No separate fresh evaluation of the data layer: the next unseen evaluation is the SPEC-004 A/B/C run on a new dataset, where the frozen pipeline is strategy A. The review threshold from ADR-001 applies to strategy A there: any false confirmation or an `insufficient_evidence` share above ~40%; if triggered, stop expanding the live scope and record the decision. Eval sets that have already been used are regression/development sets, not a new holdout. Details are in SPEC-001.
 
 ## 4. Agentic Workflow (P0)
 
@@ -117,7 +117,7 @@ State (typed): `run_id`, CIK, reporting period, as_of, filing IDs, comparable fa
 
 ## 5. Report and public UI (P0)
 
-Pydantic/JSON report: company, CIK, period, as_of, outcome (`confirmed_restatement`, `no_restatement_found`, `incomparable`, `insufficient_evidence`, `partial`), discrepancies (concept, reporting entity, period, original/revised Decimal strings, unit, delta, evidence IDs, pair provenance: independent / correction_table_only, rounding policy), a cause with status `supported`/`unknown`, a list of evidence (accession, SEC URL, locator, excerpt), limitations, coverage, metrics (duration, tokens, cost, document/tool counts), model/prompt/workflow versions. Separately, strategy/routing (`deterministic`, `one_shot_rag`, `adaptive_agent`), the reason for the choice and the stop reason. Define the mapping of the spike statuses (`confirmed_correction`, `no_correction_found`, `not_comparable`) to the public contract in SPEC-001; the confirmed_restatement status must not imply a formal material restatement if only a correction was disclosed. The UI must clearly distinguish the correction type from an unknown type. Execution status is separate (queued/running/completed/partial/failed/cancelled). A network error must never be presented as a negative business result.
+Pydantic/JSON report: company, CIK, period, as_of, outcome (`confirmed_restatement`, `no_restatement_found`, `incomparable`, `insufficient_evidence`, `partial`), discrepancies (concept, reporting entity, period, original/revised Decimal strings, unit, delta, evidence IDs, pair provenance: independent / correction_table_only, rounding policy), a cause with status `supported`/`unknown`, a list of evidence (accession, SEC URL, locator, excerpt), limitations, coverage, metrics (duration, tokens, cost, document/tool counts), model/prompt/workflow versions. Separately, strategy/routing (`deterministic`, `one_shot_rag`, `adaptive_agent`), the reason for the choice and the stop reason. Define the mapping of the spike statuses (`confirmed_correction`, `no_correction_found`, `not_comparable`) to the public contract in SPEC-005 (including whether a separate public vocabulary is needed at all); the confirmed_restatement status must not imply a formal material restatement if only a correction was disclosed. The UI must clearly distinguish the correction type from an unknown type. Execution status is separate (queued/running/completed/partial/failed/cancelled). A network error must never be presented as a negative business result.
 
 An English-language responsive React UI, desktop-first. Five screens:
 
@@ -178,7 +178,7 @@ Host on Railway or on a single DigitalOcean Droplet (chosen after checking SEC c
 | Stage | Result |
 |---|---|
 | Spike (CLOSED) | GO WITH RESTRICTIONS; data suitability confirmed in a limited scope, not all pairs are independent; baseline recorded |
-| Data layer | SPEC-001: migration, fix package, reproducible tests, a new 25-case unseen evaluation |
+| Data layer | SPEC-001: minimal safety fixes, as-of record, eval3 erratum, freeze as baseline A (no separate evaluation) |
 | Agentic core | SPEC-002/003: routing, LangGraph, adaptive search, RAG, verification gate |
 | Vertical slice | One complete live workflow, report, state persistence, basic UI |
 | Public MVP | Five screens, 3 replay cases, live mode with a budget, 10 evaluation cases, public deployment |
@@ -204,11 +204,11 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 |---|---|
 | `.ai/specs/PRODUCT.md` | Current master specification (this document) |
 | `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` | Historical statement of the experiment (done) |
-| `.ai/specs/implementation/SPEC-001-DATA-LAYER.md` | Pipeline migration, data contracts, MVP support matrix, regression and fresh evaluation |
+| `.ai/specs/implementation/SPEC-001-DATA-LAYER.md` | Minimal safety fixes in `src/`, support matrix, regression, freeze as baseline A; deferred coverage designs |
 | `.ai/specs/implementation/SPEC-002-AGENTIC-INVESTIGATION.md` | LangGraph, state, router, tools, adaptive loop and recovery |
 | `.ai/specs/implementation/SPEC-003-RAG-VERIFICATION.md` | Retrieval, citations, final verification gate |
 | `.ai/specs/implementation/SPEC-004-EVALUATION.md` | Dataset, three-strategy experiment, reproducible score artifacts |
-| `.ai/specs/implementation/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets |
+| `.ai/specs/implementation/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
 | `.ai/specs/implementation/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
@@ -223,7 +223,7 @@ regops-ai/
   .ai/specs/implemented/
   .ai/specs/implementation/
   docs/adr/
-  spikes/001-sec-edgar/   # frozen source, findings, manifests and evaluation artifacts
+  spikes/001-sec-edgar/   # findings, manifests and evaluation artifacts; frozen code lives in Git tag spike-001-final
   backend/               # reusable production modules and tests
   frontend/
   datasets/              # corpus manifests; golden answers isolated from runtime
@@ -233,11 +233,11 @@ regops-ai/
   docker-compose.yml
 ```
 
-Keep the spike snapshot and its Git history; before moving it, check the relative fixture paths and reproducibility. Do not use the frozen code as a mutable production dependency. Large raw fixtures may be stored separately via a manifest; do not include secrets or golden answers in the public runtime image. Start with SPEC-001, then vertical slice agent → API → UI; create detailed specs and ADRs as needed, and do not build infrastructure in advance.
+Keep the spike's Git history and the `spike-001-final` tag; before the SPEC-005 restructuring, check the relative fixture paths and reproducibility. Do not use the frozen code as a mutable production dependency. Large raw fixtures may be stored separately via a manifest; do not include secrets or golden answers in the public runtime image. Order: SPEC-001 (small) → SPEC-002/003 (agent) → SPEC-004 (A/B/C evaluation, the next fresh unseen eval) → SPEC-005/006 (API, UI) → SPEC-007 (deployment); data-layer improvements only on demand from the agent; create detailed specs and ADRs as needed, and do not build infrastructure in advance.
 
 ## 10. Open decisions and restrictions of v1.1
 
-- The exact allowlist of concepts and companies, the NCI/rounding rules, the scope of 8-K exhibits and renames: specify in SPEC-001; do not consider the fix package complete.
+- The exact allowlist of concepts and companies, the NCI/rounding rules, the scope of 8-K exhibits and renames: the support matrix and the safety rules are in SPEC-001; rounding, 8-K exhibits and renames are deferred there with recorded designs.
 - The eval3 statistics require reconciling the reports with the score artifacts (erratum §0.2). No new results were obtained while preparing this revision.
 - Semantic verification of claims, routing thresholds, model/embeddings, budget and stop policy: SPEC-002/003; the success of the adaptive agent has not yet been measured.
 - The production Python version, the raw storage approach, hosting, actual costs and SEC connectivity: verify during implementation/deployment.
@@ -246,4 +246,6 @@ Keep the spike snapshot and its Git history; before moving it, check the relativ
 ### Changelog
 
 - v1.0: initial description of the financial AI agent, UI, evaluation and deployment.
+- v1.3 (2026-12-09): data layer frozen after minimal safety fixes; the FINDINGS coverage package deferred; no separate data-layer eval, the next unseen eval is SPEC-004 A/B/C; order SPEC-001 → agent → evaluation → API/UI → deployment; as-of rule fixed to the EDGAR filing date; public status mapping moved to SPEC-005 (product-owner decision).
+- v1.2 (2026-12-09): SPEC-001 narrowed to the fix package, data contracts and the fresh eval, applied in place in `src/`; the spike is frozen by the Git tag `spike-001-final` instead of a copied snapshot; restructuring into `backend/` and production hardening moved to SPEC-005 (product-owner decision, option D).
 - v1.1: recorded the SPIKE-001 and ADR-001 results, data restrictions, the eval3 erratum, deterministic-first routing, the final verification gate, the A/B/C benchmark, the code migration and the production hardening plan. Kept the product goal, the interactive public UI and the original MVP restrictions.

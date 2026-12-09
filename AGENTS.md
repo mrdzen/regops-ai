@@ -6,10 +6,12 @@ valid answer, a wrong number is not.
 
 - Product specification (master): `.ai/specs/PRODUCT.md`. Every implementation spec MUST conform to it.
 - Closed spike: `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` (`Status: Done`; historical statement of the experiment; read only for history) and its results and
-  GO WITH RESTRICTIONS decision, `FINDINGS.md`. Do not edit either.
+  GO WITH RESTRICTIONS decision, `spikes/001-sec-edgar/FINDINGS.md`. Do not edit either.
 - Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`.
-- **The research is CLOSED (2026-12-09).** Next work is the MVP package in `FINDINGS.md` → "Status: CLOSED", built as
-  **one package** and followed by **one fresh blind eval** (product-owner decision).
+- **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
+  `.ai/specs/implementation/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
+  (SPEC-002/003), then the A/B/C evaluation (SPEC-004), which is the next fresh blind eval (product-owner decision,
+  PRODUCT.md v1.3).
 
 ## Always
 
@@ -46,13 +48,15 @@ valid answer, a wrong number is not.
 
 ## Ask First
 
-- Ask before starting, splitting or re-scoping any MVP package item: the package ships as one unit, then one fresh eval.
+- Ask before any data-layer change outside SPEC-001: the data layer is frozen as baseline A; coverage work returns
+  only on demand from the agent.
 - Ask before changing the decision rules (`investigate.decide`), the status set, the 4.02 blocking rule or the
   "two sources" rule: each one moves eval scores.
 - Ask before adding a dependency or changing `pyproject.toml` / `uv.lock`.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
 - Ask before any `--llm` run (it costs money and sends data to OpenAI).
-- Ask before editing anything under `eval/`, `eval2/`, `eval3/`, or `golden/`.
+- Ask before editing anything under `spikes/001-sec-edgar/` (frozen spike records: `FINDINGS.md`, `eval/`, `eval2/`,
+  `eval3/`) or `golden/`.
 - Ask before committing; when committing, never add a `Co-Authored-By` trailer.
 
 ## Never
@@ -62,7 +66,7 @@ valid answer, a wrong number is not.
 - Never set `SEC_REQUESTS_PER_SECOND` above 2.
 - Never use `float` for money, deltas or tolerances.
 - Never let the LLM change a number or a status, or cite an evidence ID that is not in the registry.
-- Never re-score an old eval set as if it were unseen, or apply MVP fixes piecemeal "to see the score move".
+- Never re-score an old eval set as if it were unseen, or tune the pipeline on seen cases "to see the score move".
 - Never view system output for a fresh eval before it is scored (see `.ai/skills/fresh-eval/SKILL.md`).
 - Never commit `.env`, `fixtures/raw/` or API keys.
 - Never run `--mode offline --llm` (it is refused by design).
@@ -97,13 +101,13 @@ uv run python -m src.evaluate --results results/                         # score
 | Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
-| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `eval3/EVAL3_FINDINGS.md`, `eval3/GOLDEN_BRIEF.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
 | SEC fetching, budgets, cache, offline mode | `src/sec_client.py`, `src/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
 | Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
 | Evidence retrieval, decision rules | `src/retrieve_evidence.py`, `src/investigate.py`, `tests/test_decide_retrieval.py` |
 | LLM explanation step | `src/llm.py` |
-| Why a past case failed (E-numbers), spike scope | `FINDINGS.md`, `eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
+| Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
 
@@ -115,7 +119,7 @@ uv run pytest tests/test_compare.py::test_name -q                         # sing
 uv run python -m src.investigate --case P01_FILED --mode live --no-llm   # one case, live SEC (cache-first)
 uv run python -m src.investigate --case P02 --mode live --llm            # + OpenAI explanation
 uv run python -m src.investigate --case P02 --mode offline --stub-llm    # labeled stub, plumbing only
-uv run python -m src.investigate --all --cases-file eval3/cases_eval3.json --out eval3/results --mode live --no-llm
+uv run python -m src.investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
 ```
 
 Environment (`.env`, copied from `.env.example`):
@@ -142,20 +146,22 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
 
 ## Data and Leakage Separation
 
-- `cases.json` and `eval*/cases_eval*.json` hold **public inputs only**.
+- `cases.json` and `spikes/001-sec-edgar/eval*/cases_eval*.json` hold **public inputs only**.
 - `golden/expected.json` is read **only** by `src/evaluate.py`.
 - Per-case output goes to `results/cases/<case_id>.<mode>[.<variant>].json`; `evaluate.py` aggregates into
   `results/*.json(l)`.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
   (2025-04-07).
 - `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
-- `eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. The honest headline is eval3: 25 unseen cases,
+- `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. Paths quoted inside
+  `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The honest headline is eval3: 25 unseen cases,
   0 wrong answers, 12 of 15 corrections found with the exact delta.
 
 ## Known Accepted Risk
 
-SPAC mergers and renames under one CIK can make a predecessor's filing look like the new company's. Not detected yet;
-part of the MVP package.
+SPAC mergers and renames under one CIK can make a predecessor's filing look like the new company's. SPEC-001 adds a
+guard for business combinations after the period (Item 5.06, SPAC former names); a predecessor without either signal
+is still undetected. Renames stay blocked by the name check (safe misses).
 
 ## Harness Layout
 
