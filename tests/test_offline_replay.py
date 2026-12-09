@@ -41,6 +41,7 @@ def test_offline_replay_matches_live(case_id, no_network, tmp_path, monkeypatch)
     monkeypatch.setattr(investigate, "OUT", tmp_path)
     out = investigate.run(case_id, "offline", llm=False)
     assert out["report"]["run_mode"] == "offline"
+    assert out["report"]["as_of_convention"] == investigate.AS_OF_CONVENTION == "sec_filing_date_inclusive"
     live = ROOT / "results" / "cases" / f"{case_id}.live.json"
     if not live.exists():
         pytest.skip("no live result to compare")

@@ -28,7 +28,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .compare_facts import compare, select_pairs
-from .extract_facts import CONCEPT_CANDIDATES, extract_case
+from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
 from .html_tables import correction_table_rows, period_from_phrase, statement_row
 from .models import Comparison, FinancialFact, Period, Source
@@ -42,6 +42,8 @@ ROW_LABELS = {"net loss": ["Net loss"], "net income (loss)": ["Net income (loss)
 
 
 CASES_FILE = ROOT / "cases.json"
+# A document is visible when its EDGAR filingDate (SEC calendar date, US Eastern) <= as_of, inclusive (SPEC-001).
+AS_OF_CONVENTION = "sec_filing_date_inclusive"
 
 
 def load_case(case_id: str) -> dict:
@@ -68,10 +70,14 @@ def _end_phrase(end: str) -> str:
     return f"{MONTH[int(m) - 1]} {int(d)}"
 
 
-def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: list[FinancialFact], trace: dict):
+def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: list[FinancialFact], trace: dict,
+                  nci_by_accession: dict | None = None):
     """Correction-table fallback. The table alone yields a `correction_table_only` pair. An earlier filing whose
     statement row equals the 'previously reported' cell is recorded as corroboration; it becomes the original
-    of an independent pair only if its reporting entity matches the revised filing's registrant."""
+    of an independent pair only if its reporting entity matches the revised filing's registrant.
+    Row facts from a filing whose XBRL reports a nonzero noncontrolling interest are flagged (`html_row_nci`): the
+    matched row may be the group total rather than the parent's share (SPEC-001)."""
+    nci_by_accession = nci_by_accession or {}
     period, as_of, cid = case["period"], case["as_of"], case.get("base_case", case["case_id"])
     labels = ROW_LABELS.get(case["concept_hint"], [])
     periodic = sorted([f for f in filings if f["form"] in ("10-K", "10-K/A", "10-Q", "10-Q/A")
@@ -95,11 +101,15 @@ def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: lis
                 pr = mk(row["previously_reported"], "as_previously_reported", row["column_roles"].index("prev") + 1)
                 adj = mk(row["adjustment"], "adjustment", row["column_roles"].index("adj") + 1)
                 rv = mk(row["as_corrected"], "as_reported", row["column_roles"].index("corr") + 1)
+                row_flags = html_row_nci_flags(lab, nci_by_accession.get(f["accession"]))
+                for hf in (pr, adj, rv):
+                    hf.quality_flags = list(row_flags)
                 cmp = compare(case["case_id"], pr, rv)
                 orig = find_original(client, case, filings, f, lab, pr.value, period, trace)
                 extra = []
                 if orig is not None:
-                    o = orig.model_copy(update={"scope": orig.scope})
+                    o = orig.model_copy(update={"quality_flags": html_row_nci_flags(
+                        lab, nci_by_accession.get(orig.source.accession))})
                     ic = compare(case["case_id"], o, rv)
                     if ic.status in ("candidate_discrepancy", "no_correction_found"):
                         ic.reason += f"; original row value equals the correction table's previously-reported cell ({pr.value})"
@@ -199,9 +209,35 @@ def confirming_evidence(cmp: Comparison, evidence, filings, case) -> list:
     return out
 
 
-def decide(cmp: Comparison, evidence, filings, case) -> tuple[str, list[str], list[str]]:
+SPAC_NAME_RE = re.compile(r"(?i)\bacquisition\b")
+
+
+def business_combination_signal(period_end: str, as_of: str, filings, former_names) -> str | None:
+    """Evidence that the reporting entity behind this CIK changed after the period (SPEC-001): an Item 5.06 8-K
+    (change in shell company status) or the end of a SPAC-like former name, dated after `period_end` and on or before
+    `as_of`. Facts for the period may then come from the SPAC in one filing and from the operating company in another.
+    Pure; dates after `as_of` are ignored (no future data)."""
+    shell = [f for f in filings if f["form"].startswith("8-K") and "5.06" in (f.get("items") or "").split(",")
+             and period_end < f["filed"] <= as_of]
+    if shell:
+        f = min(shell, key=lambda f: f["filed"])
+        return f"Item 5.06 8-K {f['accession']} filed {f['filed']}"
+    for n in former_names or []:
+        to = (n.get("to") or "")[:10]
+        if to and SPAC_NAME_RE.search(n.get("name") or "") and period_end < to <= as_of:
+            return f"former name {n['name']!r} used until {to}"
+    return None
+
+
+def decide(cmp: Comparison, evidence, filings, case, former_names=()) -> tuple[str, list[str], list[str]]:
     """-> (status, limitations, confirming evidence ids). Deterministic; no LLM."""
     lim: list[str] = []
+    if cmp.independent_sources and cmp.status != "not_comparable":
+        sig = business_combination_signal(case["period"]["end"], case["as_of"], filings, former_names)
+        if sig:
+            lim.append(f"business combination after the period ({sig}): the original and revised filings may report "
+                       "different entities")
+            return "not_comparable", lim, []
     flags = [fl for f in (cmp.original, cmp.revised) if f for fl in f.quality_flags]
     if flags and cmp.status != "not_comparable":
         lim.append("possible XBRL tagging error in a compared filing, so the value may not be the requested line: "
@@ -246,7 +282,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     comps = select_pairs(case_id, main, concepts)
     cmp = comps[0]
     if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
-        hf, hc = html_fallback(client, case, filings, facts, trace)
+        hf, hc = html_fallback(client, case, filings, facts, trace, ex["nci_by_accession"])
         if hc is not None:
             facts += hf
             comps.insert(0, hc)
@@ -260,8 +296,9 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
             cmp = trap
     fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
     evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
-    status, limitations, confirming = decide(cmp, evidence, filings, case)
+    status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
     report = {"case_id": case_id, "run_mode": mode, "seeded": False, "started": started, "as_of": case["as_of"],
+              "as_of_convention": AS_OF_CONVENTION,
               "status": status, "comparison_id": cmp.comparison_id, "confirming_evidence_ids": confirming,
               "comparison_notes": cmp.notes, "limitations": limitations, "claims": [],
               "missing_evidence": [], "llm_label": None, "metrics": None, "evidence_withheld": withhold}

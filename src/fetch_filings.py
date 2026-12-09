@@ -43,11 +43,15 @@ def record(res: FetchResult, *, case_id: str, kind: str, accession: str | None =
     MANIFEST.write_text(json.dumps(sorted(rows, key=lambda r: (r["case_id"], r["url"])), indent=1))
 
 
-def submissions(client: SecClient, cik: str, case_id: str) -> list[dict]:
+def submissions(client: SecClient, cik: str, case_id: str, meta: dict | None = None) -> list[dict]:
+    """Filing rows of the `recent` page. `meta`, if given, receives `former_names` (the registrant's `formerNames`
+    entries as published today: callers must apply the as-of cutoff to their dates)."""
     url = f"https://data.sec.gov/submissions/CIK{cik10(cik)}.json"
     res = client.get(url)
     record(res, case_id=_rc(client, case_id), kind="submissions")
     data = json.loads(res.content)
+    if meta is not None:
+        meta["former_names"] = list(data.get("formerNames") or [])
     rows = _flatten(data["filings"]["recent"])
     for extra in data["filings"].get("files", []):
         # older metadata pages: only fetched when needed by caller (see `older=True`)

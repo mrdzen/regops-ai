@@ -155,7 +155,8 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
 - `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
 - `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. Paths quoted inside
   `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The honest headline is eval3: 25 unseen cases,
-  0 wrong answers, 12 of 15 corrections found with the exact delta.
+  0 wrong answers, 18 of 25 correct, 11 of 14 expected corrections confirmed (10 with the exact delta); see
+  `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`.
 
 ## Known Accepted Risk
 

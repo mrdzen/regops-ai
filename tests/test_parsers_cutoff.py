@@ -67,3 +67,12 @@ def test_companyfacts_future_versions_dropped():
     got = from_companyfacts(cf, "1", ["us-gaap:NetIncomeLoss"], {"kind": "duration", "start": "2024-01-01", "end": "2024-12-31"}, "2025-08-18", "s")
     assert [f.source.accession for f in got] == ["A"]
     assert got[0].dimensions is None and got[0].scope is None  # unknown, not empty
+
+
+def test_as_of_convention_matches_filter():
+    """SPEC-001 3.1: the recorded convention is what filter_as_of does (EDGAR filing date, inclusive)."""
+    from src.compare_facts import filter_as_of
+    from src.investigate import AS_OF_CONVENTION
+    assert AS_OF_CONVENTION == "sec_filing_date_inclusive"
+    rows = [{"filed": "2025-04-06"}, {"filed": "2025-04-07"}, {"filed": "2025-04-08"}]
+    assert [r["filed"] for r in filter_as_of(rows, "2025-04-07")] == ["2025-04-06", "2025-04-07"]
