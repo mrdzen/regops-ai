@@ -1,6 +1,6 @@
 # ERRATUM-001: eval3 aggregate counts
 
-Date: 2026-12-09. Spec: `.ai/specs/implementation/SPEC-001-DATA-LAYER.md` (phase 3). Product spec: `PRODUCT.md` §0.2.
+Date: 2026-12-09. Spec: `.ai/specs/implemented/SPEC-001-DATA-LAYER.md` (phase 3). Product spec: `PRODUCT.md` §0.2.
 
 ## What was published
 

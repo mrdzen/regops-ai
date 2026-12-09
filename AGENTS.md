@@ -9,7 +9,7 @@ valid answer, a wrong number is not.
   GO WITH RESTRICTIONS decision, `spikes/001-sec-edgar/FINDINGS.md`. Do not edit either.
 - Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`.
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
-  `.ai/specs/implementation/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
+  `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
   (SPEC-002/003), then the A/B/C evaluation (SPEC-004), which is the next fresh blind eval (product-owner decision,
   PRODUCT.md v1.3).
 
