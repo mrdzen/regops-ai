@@ -206,9 +206,33 @@ def confirming_evidence(cmp: Comparison, evidence, filings, case) -> list:
     return out
 
 
-def decide(cmp: Comparison, evidence, filings, case) -> tuple[str, list[str], list[str]]:
+SPAC_NAME_RE = re.compile(r"(?i)\bacquisition\b")
+
+
+def business_combination_signal(period_end: str, as_of: str, filings, former_names) -> str | None:
+    """Evidence that the reporting entity behind this CIK changed after the period (SPEC-001): an Item 5.06 8-K
+    (change in shell company status) or the end of a SPAC-like former name, dated after `period_end` and on or before
+    `as_of`. Facts for the period may then come from the SPAC in one filing and from the operating company in another.
+    Pure; dates after `as_of` are ignored (no future data)."""
+    for f in sorted(filings, key=lambda f: f["filed"]):
+        if f["form"].startswith("8-K") and "5.06" in (f.get("items") or "").split(",") and period_end < f["filed"] <= as_of:
+            return f"Item 5.06 8-K {f['accession']} filed {f['filed']}"
+    for n in former_names or []:
+        to = (n.get("to") or "")[:10]
+        if to and SPAC_NAME_RE.search(n.get("name") or "") and period_end < to <= as_of:
+            return f"former name {n['name']!r} used until {to}"
+    return None
+
+
+def decide(cmp: Comparison, evidence, filings, case, former_names=()) -> tuple[str, list[str], list[str]]:
     """-> (status, limitations, confirming evidence ids). Deterministic; no LLM."""
     lim: list[str] = []
+    if cmp.independent_sources and cmp.status != "not_comparable":
+        sig = business_combination_signal(case["period"]["end"], case["as_of"], filings, former_names)
+        if sig:
+            lim.append(f"business combination after the period ({sig}): the original and revised filings may report "
+                       "different entities")
+            return "not_comparable", lim, []
     flags = [fl for f in (cmp.original, cmp.revised) if f for fl in f.quality_flags]
     if flags and cmp.status != "not_comparable":
         lim.append("possible XBRL tagging error in a compared filing, so the value may not be the requested line: "
@@ -267,7 +291,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
             cmp = trap
     fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
     evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
-    status, limitations, confirming = decide(cmp, evidence, filings, case)
+    status, limitations, confirming = decide(cmp, evidence, filings, case, ex.get("former_names", []))
     report = {"case_id": case_id, "run_mode": mode, "seeded": False, "started": started, "as_of": case["as_of"],
               "status": status, "comparison_id": cmp.comparison_id, "confirming_evidence_ids": confirming,
               "comparison_notes": cmp.notes, "limitations": limitations, "claims": [],

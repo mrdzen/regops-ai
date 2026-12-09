@@ -236,7 +236,8 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
 def extract_case(case: dict, client: SecClient) -> dict:
     cik, period, as_of = case["cik"], case["period"], case["as_of"]
     concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
-    rows = submissions(client, cik, case["case_id"])
+    meta: dict = {}
+    rows = submissions(client, cik, case["case_id"], meta=meta)
     periods = [period] + ([case["compare_against_period"]] if case.get("compare_against_period") else [])
     facts: list[FinancialFact] = []
     nci_by_accession: dict = {}
@@ -258,4 +259,5 @@ def extract_case(case: dict, client: SecClient) -> dict:
             facts += ff
             trace["methods"].setdefault("filing_xbrl", 0)
             trace["methods"]["filing_xbrl"] += len(ff)
-    return {"facts": facts, "trace": trace, "filings": rows, "nci_by_accession": nci_by_accession}
+    return {"facts": facts, "trace": trace, "filings": rows, "nci_by_accession": nci_by_accession,
+            "former_names": meta.get("former_names", [])}

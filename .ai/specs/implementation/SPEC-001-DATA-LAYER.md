@@ -168,14 +168,14 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
   `tests/test_decide_retrieval.py`.
 
 ### Phase 2: Business-combination guard
-- 2.1 `decide` check plus `former_names` plumbing (`fetch_filings.submissions`, `extract_facts.extract_case`,
+- [x] 2.1 `decide` check plus `former_names` plumbing (`fetch_filings.submissions`, `extract_facts.extract_case`,
   `investigate.run`) — tests: 5.06 after the period, independent pair → `not_comparable`; 5.06 before the period →
   unchanged; 5.06 after `as_of` → unchanged; table-only pair → unchanged; SPAC former name ending after the period and
   ≤ `as_of` → `not_comparable`; ending after `as_of` → unchanged; the name pattern matches the 7 seen SPAC names
   (Atlantic Coastal Acquisition Corp. II, Swiftmerge Acquisition Corp., Northern Lights Acquisition Corp., Roth CH
   Acquisition II Co, Digital Health Acquisition Corp., Murphy Canyon Acquisition Corp., Tailwind Acquisition Corp.)
   and does not match a non-SPAC name; existing `decide` calls without `former_names` still work.
-- 2.2 Offline replay of all case sets; diff against the phase 1.0 reference; only predicted changes allowed (P03 at
+- [x] 2.2 Offline replay of all case sets; diff against the phase 1.0 reference; only predicted changes allowed (P03 at
   most).
 
 ### Phase 3: Records and freeze
@@ -208,7 +208,7 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
 | Phase | Status | Date | Notes |
 |---|---|---|---|
 | 1. NCI guards | Done | 2026-12-09 | 396 tests pass (14 new); replay vs `spike-001-final`: C08 moves (accepted), E15/E42 reason only, 66 unchanged |
-| 2. Business-combination guard | Not started | | |
+| 2. Business-combination guard | Done | 2026-12-09 | 409 tests pass (13 new); replay: no change vs phase 1, as predicted |
 | 3. Records and freeze | Not started | | |
 
 ## Changelog
@@ -221,3 +221,5 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
   `formerNames` plumbing named, base-dimension NCI lookup, SPAC name pattern and date parsing, pure `nci_flags`.
 - Phase 1 implemented: `nci_flags`, `base_dims_key`, `html_row_nci_flags`, `nci_by_accession`; C08 movement accepted
   (option A) and added to Eval Predictions. Status: In progress.
+- Phase 2 implemented: `business_combination_signal`, `SPAC_NAME_RE`, `decide(..., former_names=())`,
+  `submissions(..., meta=)`; no seen outcome moved.
