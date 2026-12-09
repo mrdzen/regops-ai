@@ -1,0 +1,577 @@
+{
+ "report": {
+  "case_id": "E25",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:37+00:00",
+  "as_of": "2026-06-30",
+  "status": "not_comparable",
+  "comparison_id": "E25:0001829126-24-007675->0001829126-25-005432",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E25:0001829126-24-007675->0001829126-25-005432",
+   "case_id": "E25",
+   "status": "not_comparable",
+   "reason": "reporting entity differs ('MINIM, INC.' vs 'FIEE, INC.'); e.g. predecessor/successor or pre-merger registrant",
+   "original": {
+    "cik": "0001467761",
+    "entity": "MINIM, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4371934",
+    "raw_value": "-4371934",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-24-007675",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q_htm.xml",
+     "locator": "xbrl:miniminc_10q_htm.xml#Fact000234",
+     "sha256": "f8a58d575a5634b4e6d0d1aa04ac324c6e6e627f2fe73b1914fde331e91617d7",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001467761",
+    "entity": "FIEE, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4371934",
+    "raw_value": "-4371934",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-25-005432",
+     "form": "10-Q/A",
+     "filed": "2025-07-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625005432/fieeinc_10qa_htm.xml",
+     "locator": "xbrl:fieeinc_10qa_htm.xml#Fact000234",
+     "sha256": "58af0aec6714a7888bf2c4bf129cde730a2fea3b18f0679122dbfab5a637abef",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001467761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4371934",
+   "raw_value": "-4371934",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007675",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-24-007675:None",
+    "sha256": "78c805a503b6d961855dd8e4244a0e9d9d0be721d06e11c7f00ecd17ca15b44c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001467761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4371934",
+   "raw_value": "-4371934",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-005432",
+    "form": "10-Q/A",
+    "filed": "2025-07-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-25-005432:None",
+    "sha256": "78c805a503b6d961855dd8e4244a0e9d9d0be721d06e11c7f00ecd17ca15b44c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001467761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4371934",
+   "raw_value": "-4371934",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-009071",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-25-009071:None",
+    "sha256": "78c805a503b6d961855dd8e4244a0e9d9d0be721d06e11c7f00ecd17ca15b44c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001467761",
+   "entity": "MINIM, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4371934",
+   "raw_value": "-4371934",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007675",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q_htm.xml",
+    "locator": "xbrl:miniminc_10q_htm.xml#Fact000234",
+    "sha256": "f8a58d575a5634b4e6d0d1aa04ac324c6e6e627f2fe73b1914fde331e91617d7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001467761",
+   "entity": "FIEE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4371934",
+   "raw_value": "-4371934",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-005432",
+    "form": "10-Q/A",
+    "filed": "2025-07-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625005432/fieeinc_10qa_htm.xml",
+    "locator": "xbrl:fieeinc_10qa_htm.xml#Fact000234",
+    "sha256": "58af0aec6714a7888bf2c4bf129cde730a2fea3b18f0679122dbfab5a637abef",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-0e995d3358",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 21",
+   "locator": "miniminc_10q.htm#block=21;char=3075",
+   "text": "Nine Months Ended September 30, | 2024 2023 | Cash flows used in operating activities: | Net loss ( 4,371,934 ( 16,488,425 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 290,130 440,546 | Amortization of right-of-use assets 22,512 119,465 | Amortization of debt issuance costs - 29,815 | Stock based compensation 431,681 279,394 | Provision for accounts receivable allowances ( 29,741 ( 138,331 | Vendor liability forgiveness, net of asset transfers 2,200,929 - | Changes in operating assets and liabilities: | Accounts receivable 731,118 ( 102,495 | Inventories 404,299 14,922,185 | Prepaid expenses and other current assets 11,660 230,993 | Other assets 27,318 26,803 | Accounts payable ( 3,084,966 7,365,878 | Accrued expenses ( 393,574 ( 3,041,742 | Deferred revenue - 184,940 | Operating lease liabilities ( 22,512 ( 119,465 | Net cash provided by (used in) operating activities ( 3,783,080 3,709,561 | Cash flows from investing activities: | Purchases of equipment - ( 162,270 | Certification costs capitalized - ( 219,595 | Net cash used in investing activities - ( 381,865 | Cash flows from financing activities: | Net payment on the bank credit line - ( 3,891,682 | Proceeds from preferred stock issuance 2,800,000 - | Proceeds from common stock issuance 465,482 - | Net cash provided by (used in) financing activities 3,265,482 ( 3,891,682 | Net decrease in cash and cash equivalents ( 517,598 ( 563,986 | Cash and cash equival",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  },
+  {
+   "evidence_id": "ev-d163563a5c",
+   "accession": "0001829126-25-005432",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625005432/fieeinc_10qa.htm",
+   "filed": "2025-07-28",
+   "section": "10-Q/A text block 14",
+   "locator": "fieeinc_10qa.htm#block=14;char=4946",
+   "text": "For the fiscal year ended December 31, 2023, the outstanding shares of the Company\u2019s common stock was incorrectly reported as 2,632,809. The corrected outstanding shares of the Company\u2019s common stock is reported in this Form 10-Q/A as 2,789,020. For the period ended September 30, 2024, the outstanding shares of the Company\u2019s common stock was incorrectly reported as 3,557,581. The corrected outstanding shares of the Company\u2019s common stock is reported in this Form 10-Q/A as 3,713,792. The error in the outstanding shares of the Company\u2019s common stock did not impact the period ended September 30, 2023. As a result of the restatement included herein, the Company is reporting 2,789,020 shares of the Company\u2019s common stock outstanding for the year ended December 31, 2023, which is more than the 2,632,809 outstanding shares of the Company\u2019s common stock reported in the Original Form 10-Q.",
+   "sha256": "3e6b469e23bb16d0061d80e9b60b0d99eeba9c158122efb38a7cac7fcface0ef"
+  },
+  {
+   "evidence_id": "ev-6afb5aef22",
+   "accession": "0001829126-25-005432",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625005432/fieeinc_10qa.htm",
+   "filed": "2025-07-28",
+   "section": "10-Q/A text block 13",
+   "locator": "fieeinc_10qa.htm#block=13;char=4074",
+   "text": "Overview The Audit Committee of the Company, after consultation with the Company\u2019s management, concluded that the following financial statements for the period ended September 30, 2024 as previously filed by the Company with the SEC should no longer be relied upon due to errors in such financial statements relating to the recording and reporting of common stock shares outstanding, including earning per share. Accordingly, investors should no longer rely upon the Company\u2019s previously released financial statements for the period ended September 30, 2024 and should rely instead on the unaudited restated quarterly financial statements included in this Form 10-Q/A. The Company\u2019s management identified an error in the shares of the Company\u2019s common stock outstanding in the preparation of the Company\u2019s financial statements for the fiscal year ended December 31, 2024.",
+   "sha256": "3e6b469e23bb16d0061d80e9b60b0d99eeba9c158122efb38a7cac7fcface0ef"
+  },
+  {
+   "evidence_id": "ev-cd06c1dad2",
+   "accession": "0001829126-25-002543",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625002543/fiee_8k.htm",
+   "filed": "2025-04-10",
+   "section": "8-K text block 16",
+   "locator": "fiee_8k.htm#block=16;char=3824",
+   "text": "On April 9, 2025, the board of directors (the \u201cBoard\u201d) of the Company, after discussion with management, reached a determination that the Company\u2019s financial statements as of and for the year ended December 31, 2023 included in its Annual Report on Form 10-K for the fiscal year ended December 31, 2023, and as of and for the interim periods ended March 31, 2024, June 30, 2024 and September 30, 2024 included in its Quarterly Reports on Form 10-Q for the fiscal quarters ended March 31, 2024, June 30, 2024 and September 30, 2024, respectively, should no longer be relied upon, due to certain errors in such financial statements relating to the recording and reporting of the total number of outstanding shares of common stock. The Board and management have discussed the matters disclosed in this Item 4.02 with the Company\u2019s independent registered public accounting firm, Beckles & Co.",
+   "sha256": "609f34cb6571880399fdffaeb28b24000934568c59df046a0604719dc58f3491"
+  },
+  {
+   "evidence_id": "ev-ea16662a0e",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 133",
+   "locator": "miniminc_10q.htm#block=133;char=67887",
+   "text": "As previously reported, on July 22, 2024, we received a letter (the \u201cLetter\u201d) from the Nasdaq Office of General Counsel, stating that the Company\u2019s appeal to the Nasdaq Hearings Panel (\u201cPanel\u201d) of the Nasdaq Listings Qualification staff\u2019s (the \u201cStaff\u201d) delist determination dated June 26, 2024, for the Company\u2019s failure to maintain compliance with the equity requirement in Listing Rule 5550(b)(1) had been abandoned. However, the Company has not abandoned its request for a hearing. Due to a clerical error, the Company was unaware of the passage of the time required to provide a written submission prior to the oral hearing in front of the Panel, until July 23, 2024.",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  },
+  {
+   "evidence_id": "ev-463bdad2ad",
+   "accession": "0001829126-25-002543",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625002543/fiee_8k.htm",
+   "filed": "2025-04-10",
+   "section": "8-K table block 15",
+   "locator": "fiee_8k.htm#block=15;char=3814",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review.",
+   "sha256": "609f34cb6571880399fdffaeb28b24000934568c59df046a0604719dc58f3491"
+  },
+  {
+   "evidence_id": "ev-ac079c677f",
+   "accession": "0001829126-25-002543",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625002543/fiee_8k.htm",
+   "filed": "2025-04-10",
+   "section": "8-K text block 17",
+   "locator": "fiee_8k.htm#block=17;char=4714",
+   "text": "The Company expects to file restated financial statements and restated financial information in amendments to its Annual Report on Form 10-K for the fiscal year ended December 31, 2023, and its Quarterly Reports on Form 10-Q for the fiscal quarters ended March 31, 2024, June 30, 2024 and September 30, 2024, respectively. 1 SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.",
+   "sha256": "609f34cb6571880399fdffaeb28b24000934568c59df046a0604719dc58f3491"
+  },
+  {
+   "evidence_id": "ev-07101fa24a",
+   "accession": "0001829126-25-005432",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912625005432/fieeinc_10qa.htm",
+   "filed": "2025-07-28",
+   "section": "10-Q/A text block 11",
+   "locator": "fieeinc_10qa.htm#block=11;char=2872",
+   "text": "The Form 10-Q/A contains our unaudited restated quarterly financial statements as of and for the three and nine months ended September 30, 2024. This Form 10-Q/A includes a restatement of our consolidated balance sheet as of September 30, 2024 and the related consolidated statements of operations, and stockholders\u2019 equity for the three and nine months then ended. There are changes to the financial statements for the year ended December 31, 2023. This Form 10-Q/A also includes amendments to: the Chief Executive Officer and Chief Financial Officer certifications in Exhibits 31.1, 31.2, 32.1 and 32.2 and the financial statements formatted in Extensible Business Reporting Language (XBRL) in Exhibit 101.",
+   "sha256": "3e6b469e23bb16d0061d80e9b60b0d99eeba9c158122efb38a7cac7fcface0ef"
+  },
+  {
+   "evidence_id": "ev-156e89470f",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 24",
+   "locator": "miniminc_10q.htm#block=24;char=4868",
+   "text": "All intercompany balances and transactions have been eliminated in consolidation. The information included in this Quarterly Report on Form 10-Q should be read in conjunction with the audited financial statements included in the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2023. The results of the Company\u2019s operations can vary during each quarter of the year. Therefore, the results and trends in these interim financial statements may not be the same as those for the full year or any future periods. On April 17, 2023, the Company effected a 25:1 reverse stock split for each share of common stock issued and outstanding. All shares and associated amounts have been retroactively restated to reflect the stock split. Liquidity The Company\u2019s operations have historically been financed through the issuance of common stock and borrowings.",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  },
+  {
+   "evidence_id": "ev-b741e4a322",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 31",
+   "locator": "miniminc_10q.htm#block=31;char=10625",
+   "text": "The Company has determined that certain sales commissions meet the requirements to be capitalized, and the Company amortizes these costs on a consistent basis with the pattern of transfer of the goods and services in the contract. Total capitalized costs to obtain a contract were immaterial during the periods presented and are included in other current and long-term assets on our condensed consolidated balance sheets. The Company applies a practical expedient to expense costs as incurred for costs to obtain a contract when the amortization period is one year or less. These costs include sales commissions on SaaS contracts with a contract period of one year or less as sales commissions on contract renewals are commensurate with those paid on the initial contract. Contract Balances The Company records accounts receivable when it has an unconditional right to the consideration.",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  },
+  {
+   "evidence_id": "ev-e0eca744ba",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 78",
+   "locator": "miniminc_10q.htm#block=78;char=37103",
+   "text": "On February 26, 2024, the Company held a special meeting of stockholders, who voted and approved (i) the issuance of shares of our common stock, par value $0.01 per share (\u201cCommon Stock\u201d) upon conversion of Series A Preferred Stock or exercise of the Warrants to be issued at Closing of the Purchase Agreement, which conversions or exercise would result in a \u201cchange of control\u201d of the Company under the applicable rules of Nasdaq and (ii) an amendment to the Company\u2019s Amended and Restated Certificate of Incorporation to effect the increase in authorized shares of Preferred Stock to 10,000,000 . Common Stock In January 2024 and September 2024, the Company issued 156,880 and 612,892 , respectively, shares of common stock to board members in exchange for services performed and recorded $ 378,081 in stock-based compensation expense and $ 465,482 in reduction to accrued expenses, respectively.",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  },
+  {
+   "evidence_id": "ev-cd5693346f",
+   "accession": "0001829126-24-007675",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467761/000182912624007675/miniminc_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 114",
+   "locator": "miniminc_10q.htm#block=114;char=58834",
+   "text": "The going concern assumption contemplates the realization of assets and satisfaction of liabilities in the normal course of business. However, substantial doubt exists about our ability to continue as a going concern, and we will require additional liquidity to continue operations beyond the next 12 months. Our consolidated financial statements as of September 30, 2024, do not include any adjustments to the carrying amounts and classification of assets, liabilities, and reported expenses that may be necessary if we were unable to continue as a going concern. If we are unable to continue as a going concern, we may have to liquidate our assets and may receive less than the value at which those assets are carried on our financial statements, and it is likely that investors will lose all or part of their investment.",
+   "sha256": "65fff8997d729dbcba7ef292a669eb4907d53615536bb29178b22c4ca9f36964"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001829126-24-007675 10-Q 2024-11-19",
+      "0001829126-25-002538 10-K 2025-04-10",
+      "0001829126-25-003214 10-K/A 2025-04-30",
+      "0001829126-25-003706 10-Q 2025-05-15",
+      "0001829126-25-005432 10-Q/A 2025-07-28",
+      "0001829126-25-006205 10-Q 2025-08-13",
+      "0001829126-25-006573 10-Q/A 2025-08-20",
+      "0001829126-25-006571 10-K/A 2025-08-20"
+     ],
+     "excluded_count": 80,
+     "excluded_sample": [
+      [
+       "0001829126-26-012401",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-008898",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001829126-24-007675",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-002543",
+     "8-K",
+     "2025-04-10",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001829126-25-005432",
+     "10-Q/A",
+     "2025-07-28",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-0e995d3358",
+     "score": 7,
+     "accession": "0001829126-24-007675",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d163563a5c",
+     "score": 6,
+     "accession": "0001829126-25-005432",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6afb5aef22",
+     "score": 4,
+     "accession": "0001829126-25-005432",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-cd06c1dad2",
+     "score": 3,
+     "accession": "0001829126-25-002543",
+     "block": 16,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ea16662a0e",
+     "score": 2,
+     "accession": "0001829126-24-007675",
+     "block": 133,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-463bdad2ad",
+     "score": 2,
+     "accession": "0001829126-25-002543",
+     "block": 15,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ac079c677f",
+     "score": 2,
+     "accession": "0001829126-25-002543",
+     "block": 17,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-07101fa24a",
+     "score": 2,
+     "accession": "0001829126-25-005432",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-156e89470f",
+     "score": 1,
+     "accession": "0001829126-24-007675",
+     "block": 24,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b741e4a322",
+     "score": 1,
+     "accession": "0001829126-24-007675",
+     "block": 31,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e0eca744ba",
+     "score": 1,
+     "accession": "0001829126-24-007675",
+     "block": 78,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-cd5693346f",
+     "score": 1,
+     "accession": "0001829126-24-007675",
+     "block": 114,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 21
+ }
+}

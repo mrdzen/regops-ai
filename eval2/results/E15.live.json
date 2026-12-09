@@ -1,0 +1,1182 @@
+{
+ "report": {
+  "case_id": "E15",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:25:32+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E15:0001683168-24-008106->0001683168-25-003186",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E15:0001683168-24-008106->0001683168-25-003186",
+   "case_id": "E15",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001756180",
+    "entity": "NOCERA, INC.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1161554",
+    "raw_value": "-1161554",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001683168-24-008106",
+     "form": "10-Q",
+     "filed": "2024-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316824008106/nocera_i10q-093024_htm.xml",
+     "locator": "xbrl:nocera_i10q-093024_htm.xml#Fact000262",
+     "sha256": "af2877cd5bdcc61a1c89f12cc1059899c4b1cef84545add535a5bb7e7870da1d",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001756180",
+    "entity": "NOCERA, INC.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-554858",
+    "raw_value": "-554858",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001683168-25-003186",
+     "form": "10-K",
+     "filed": "2025-05-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124_htm.xml",
+     "locator": "xbrl:nocera_i10k-123124_htm.xml#Fact003343",
+     "sha256": "81ed48d7e6569f3597582d279341ee04f0fa32a6c6595349be2b635640d27d5e",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "606696",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001683168-25-003186"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008106",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001683168-24-008106:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008760",
+    "form": "10-Q/A",
+    "filed": "2024-12-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001683168-24-008760:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-000692",
+    "form": "10-Q/A",
+    "filed": "2025-02-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001683168-25-000692:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-519420",
+   "raw_value": "-519420",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-008465",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001683168-25-008465:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008106",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-24-008106:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008760",
+    "form": "10-Q/A",
+    "filed": "2024-12-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-24-008760:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-000692",
+    "form": "10-Q/A",
+    "filed": "2025-02-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-25-000692:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-003186",
+    "form": "10-K",
+    "filed": "2025-05-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-25-003186:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-004230",
+    "form": "10-K/A",
+    "filed": "2025-06-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-25-004230:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-004667",
+    "form": "10-K/A",
+    "filed": "2025-06-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-25-004667:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-008465",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001756180.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001683168-25-008465:None",
+    "sha256": "6f4200901eb4f4b7cfa6486b7d950fa02efcf84187eec4d0c8f1c968333f63f8",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008106",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316824008106/nocera_i10q-093024_htm.xml",
+    "locator": "xbrl:nocera_i10q-093024_htm.xml#Fact000262",
+    "sha256": "af2877cd5bdcc61a1c89f12cc1059899c4b1cef84545add535a5bb7e7870da1d",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008106",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316824008106/nocera_i10q-093024_htm.xml",
+    "locator": "xbrl:nocera_i10q-093024_htm.xml#Fact000272",
+    "sha256": "af2877cd5bdcc61a1c89f12cc1059899c4b1cef84545add535a5bb7e7870da1d",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008760",
+    "form": "10-Q/A",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316824008760/nocera_i10qa1-093024_htm.xml",
+    "locator": "xbrl:nocera_i10qa1-093024_htm.xml#Fact000263",
+    "sha256": "5ccc5b1598c254f3e066cf6f685b5fb74efa0298285ed8681fcfce2b85ed7c44",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-24-008760",
+    "form": "10-Q/A",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316824008760/nocera_i10qa1-093024_htm.xml",
+    "locator": "xbrl:nocera_i10qa1-093024_htm.xml#Fact000273",
+    "sha256": "5ccc5b1598c254f3e066cf6f685b5fb74efa0298285ed8681fcfce2b85ed7c44",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-000692",
+    "form": "10-Q/A",
+    "filed": "2025-02-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825000692/nocera_i10qa2-093024_htm.xml",
+    "locator": "xbrl:nocera_i10qa2-093024_htm.xml#Fact000263",
+    "sha256": "770655a222fad7920da6378820bffb47743a9962de887011345bf4a8de8bd049",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1126116",
+   "raw_value": "-1126116",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-000692",
+    "form": "10-Q/A",
+    "filed": "2025-02-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825000692/nocera_i10qa2-093024_htm.xml",
+    "locator": "xbrl:nocera_i10qa2-093024_htm.xml#Fact000273",
+    "sha256": "770655a222fad7920da6378820bffb47743a9962de887011345bf4a8de8bd049",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001683168-25-003186",
+    "form": "10-K",
+    "filed": "2025-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124_htm.xml",
+    "locator": "xbrl:nocera_i10k-123124_htm.xml#Fact003339[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "81ed48d7e6569f3597582d279341ee04f0fa32a6c6595349be2b635640d27d5e",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-606696",
+   "raw_value": "-606696",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001683168-25-003186",
+    "form": "10-K",
+    "filed": "2025-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124_htm.xml",
+    "locator": "xbrl:nocera_i10k-123124_htm.xml#Fact003341[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "81ed48d7e6569f3597582d279341ee04f0fa32a6c6595349be2b635640d27d5e",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-003186",
+    "form": "10-K",
+    "filed": "2025-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124_htm.xml",
+    "locator": "xbrl:nocera_i10k-123124_htm.xml#Fact003343",
+    "sha256": "81ed48d7e6569f3597582d279341ee04f0fa32a6c6595349be2b635640d27d5e",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001683168-25-004230",
+    "form": "10-K/A",
+    "filed": "2025-06-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124_htm.xml",
+    "locator": "xbrl:nocera_i10ka-123124_htm.xml#Fact003338[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "76fc7dcf567177b5de201edf1df3ce11b9f5fe17c4861927b18705617afedc74",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-606696",
+   "raw_value": "-606696",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001683168-25-004230",
+    "form": "10-K/A",
+    "filed": "2025-06-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124_htm.xml",
+    "locator": "xbrl:nocera_i10ka-123124_htm.xml#Fact003340[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "76fc7dcf567177b5de201edf1df3ce11b9f5fe17c4861927b18705617afedc74",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-004230",
+    "form": "10-K/A",
+    "filed": "2025-06-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124_htm.xml",
+    "locator": "xbrl:nocera_i10ka-123124_htm.xml#Fact003342",
+    "sha256": "76fc7dcf567177b5de201edf1df3ce11b9f5fe17c4861927b18705617afedc74",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1161554",
+   "raw_value": "-1161554",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001683168-25-004667",
+    "form": "10-K/A",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004667/nocera_i10k-a2_htm.xml",
+    "locator": "xbrl:nocera_i10k-a2_htm.xml#Fact003338[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b552d8f276aac7665cecbdf55d415549a0add9e2afb6ad8619ab1fa050b32a9b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-606696",
+   "raw_value": "-606696",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001683168-25-004667",
+    "form": "10-K/A",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004667/nocera_i10k-a2_htm.xml",
+    "locator": "xbrl:nocera_i10k-a2_htm.xml#Fact003340[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "b552d8f276aac7665cecbdf55d415549a0add9e2afb6ad8619ab1fa050b32a9b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001756180",
+   "entity": "NOCERA, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-554858",
+   "raw_value": "-554858",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001683168-25-004667",
+    "form": "10-K/A",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004667/nocera_i10k-a2_htm.xml",
+    "locator": "xbrl:nocera_i10k-a2_htm.xml#Fact003342",
+    "sha256": "b552d8f276aac7665cecbdf55d415549a0add9e2afb6ad8619ab1fa050b32a9b",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-436833a15a",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 617",
+   "locator": "nocera_i10k-123124.htm#block=617;char=276174",
+   "text": "For the years ended December 31, 2023 | As Reported Restatement Adjustment As Restated | Net sales 23,915,926 \u2013 23,915,926 | Cost of sales ( 23,720,967 \u2013 ( 23,720,967 | Gross profit 194,959 \u2013 194,959 | Operating expenses | Impairment of goodwill ( 2,250,553 \u2013 ( 2,250,553 | General and administrative expenses ( 2,225,323 ( 121,000 ( 2,346,323 | Total operating expenses ( 4,475,876 ( 121,000 ( 4,596,876 | (Loss) Income from operations ( 4,280,917 ( 121,000 ( 4,401,917 | Other income (expense) ( 40,386 305,652 265,266 | (Loss) Income before income taxes ( 4,321,303 184,652 ( 4,136,651 | Income tax expense ( 22,703 \u2013 ( 22,703 | Net (loss) income ( 4,344,006 184,652 ( 4,159,354 | Less: Net loss attributable to non-controlling interests 54,395 \u2013 54,395 | Net (loss) income attributable to the company ( 4,289,611 184,652 ( 4,104,959 | \u2013 \u2013 | Comprehensive Income \u2013 \u2013 | Net (loss) income ( 4,344,006 184,652 ( 4,159,354 | Foreign currency translation (loss) gain 4,688 \u2013 4,688 | Total comprehensive (loss) income ( 4,339,318 184,652 ( 4,154,666 | Less: comprehensive loss attributable to non-controlling interest 6,060 48,335 54,395 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 48,335 ( 48,335 | Comprehensive (loss) income attributable to the Company ( 4,333,258 184,652 ( 4,148,606 | (Loss) Income per share | Basic ( 0.4383 0.0145 ( 0.4238 | Diluted ( 0.4383 0.0145 ( 0.4238 | Weighted average number of common shares outstanding | Basic 9,814,000 \u2013 9,8",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-e05f93a3ef",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 626",
+   "locator": "nocera_i10k-123124.htm#block=626;char=276611",
+   "text": "Three months ended March 31, 2024 | As Reported Restatement Adjustment As Restated | Net sales 4,899,880 \u2013 4,899,880 | Cost of sales ( 4,815,919 \u2013 ( 4,815,919 | Gross profit 83,961 \u2013 83,961 | Operating expenses | General and administrative expenses ( 575,611 124,147 ( 451,464 | Total operating expenses ( 575,611 124,147 ( 451,464 | (Loss) Income from operations ( 491,650 124,147 ( 367,503 | Other income (expense) ( 2,270 197,843 195,573 | (Loss) Income before income taxes ( 493,920 321,990 ( 171,930 | Income tax expense \u2013 ( 124,146 ( 124,146 | Net (loss) income ( 493,920 197,844 ( 296,076 | Less: Net loss attributable to non-controlling interests ( 7,500 \u2013 ( 7,500 | Net (loss) income attributable to the company ( 486,420 197,844 ( 288,576 | Comprehensive Income | Net (loss) income ( 493,920 197,844 ( 296,076 | Foreign currency translation (loss) gain 57,307 \u2013 57,307 | Total comprehensive (loss) income ( 436,613 197,844 ( 238,769 | Less: comprehensive loss attributable to non-controlling interest ( 5,622 ( 1,878 ( 7,500 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,878 1,878 | Comprehensive (loss) income attributable to the Company ( 430,991 197,844 ( 233,147 | (Loss) Income per share | Basic ( 0.0407 0.0166 ( 0.0241 | Diluted ( 0.0407 0.0166 ( 0.0241 | Weighted average number of common shares outstanding | Basic 11,956,987 \u2013 11,956,987 | Diluted 11,956,987 \u2013 11,956,987",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-956a16806b",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 635",
+   "locator": "nocera_i10k-123124.htm#block=635;char=277056",
+   "text": "Three months ended June 30, 2024 | As Reported Restatement Adjustment As Restated | Net sales 6,753,112 \u2013 6,753,112 | Cost of sales ( 6,707,325 \u2013 ( 6,707,325 | Gross profit 45,787 \u2013 45,787 | Operating expenses | General and administrative expenses ( 308,795 ( 45,647 ( 354,442 | Total operating expenses ( 308,795 ( 45,647 ( 354,442 | (Loss) Income from operations ( 263,008 ( 45,647 ( 308,655 | Other income 16,136 360,202 376,338 | (Loss) Income before income taxes ( 246,872 314,555 67,683 | Income tax expense ( 122,380 124,146 1,766 | Net (loss) income ( 369,252 438,701 69,449 | Less: Net loss attributable to non-controlling interests ( 14,974 \u2013 ( 14,974 | Net (loss) income attributable to the company ( 354,278 438,701 84,423 | Comprehensive Income | Net (loss) income ( 369,252 438,701 69,449 | Foreign currency translation (loss) gain 187,634 ( 42,534 145,100 | Total comprehensive (loss) income ( 181,618 396,167 214,549 | Less: comprehensive loss attributable to non-controlling interest ( 15,847 873 ( 14,974 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 873 ( 873 | Comprehensive (loss) income attributable to the Company ( 165,771 396,167 230,396 | (Loss) Income per share | Basic ( 0.0263 0.0326 0.0063 | Diluted ( 0.0263 0.0326 0.0063 | Weighted average number of common shares outstanding | Basic 13,471,273 \u2013 13,471,273 | Diluted 13,471,273 \u2013 13,471,273",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-f99a652637",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 638",
+   "locator": "nocera_i10k-123124.htm#block=638;char=277223",
+   "text": "Six months ended June 30, 2024 | As Reported Restatement Adjustment As Restated | Net sales 11,652,992 \u2013 11,652,992 | Cost of sales ( 11,523,244 \u2013 ( 11,523,244 | Gross profit 129,748 \u2013 129,748 | Operating expenses | General and administrative expenses ( 884,406 78,500 ( 805,906 | Total operating expenses ( 884,406 78,500 ( 805,906 | (Loss) Income from operations ( 754,658 78,500 ( 676,158 | Other income 13,866 558,045 571,911 | (Loss) Income before income taxes ( 740,792 636,545 ( 104,247 | Income tax expense ( 122,380 \u2013 ( 122,380 | Net (loss) income ( 863,172 636,545 ( 226,627 | Less: Net loss attributable to non-controlling interests ( 22,474 \u2013 ( 22,474 | Net (loss) income attributable to the company ( 840,698 636,545 ( 204,153 | Comprehensive Income | Net (loss) income ( 863,172 636,545 ( 226,627 | Foreign currency translation (loss) gain 244,941 ( 42,534 202,407 | Total comprehensive (loss) income ( 618,231 594,011 ( 24,220 | Less: comprehensive loss attributable to non-controlling interest ( 21,469 ( 1,005 ( 22,474 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,005 1,005 | Comprehensive (loss) income attributable to the Company ( 596,762 594,011 ( 2,751 | (Loss) Income per share | Basic ( 0.0661 0.05 ( 0.0161 | Diluted ( 0.0661 0.05 ( 0.0161 | Weighted average number of common shares outstanding | Basic 12,719,624 \u2013 12,719,624 | Diluted 12,719,624 \u2013 12,719,624",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-39d46e1fd3",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 647",
+   "locator": "nocera_i10k-123124.htm#block=647;char=277703",
+   "text": "Three months ended September 30, | As Reported Restatement Adjustment As Restated | Net sales 1,363,101 \u2013 1,363,101 | Cost of sales ( 1,328,970 \u2013 ( 1,328,970 | Gross profit 34,131 \u2013 34,131 | Operating expenses | General and administrative expenses ( 335,202 \u2013 ( 335,202 | Total operating expenses ( 335,202 \u2013 ( 335,202 | (Loss) Income from operations ( 301,071 \u2013 ( 301,071 | Other income (expense) 2,180 ( 29,849 ( 27,669 | (Loss) Income before income taxes ( 298,891 ( 29,849 ( 328,740 | Income tax expense 509 \u2013 509 | Net (loss) income ( 298,382 ( 29,849 ( 328,231 | Less: Net loss attributable to non-controlling interests ( 12,964 \u2013 ( 12,964 | Net (loss) income attributable to the company ( 285,418 ( 29,849 ( 315,267 | Comprehensive Income | Net (loss) income ( 298,382 ( 29,849 ( 328,231 | Foreign currency translation (loss) gain ( 12,144 \u2013 ( 12,144 | Total comprehensive (loss) income ( 310,526 ( 29,849 ( 340,375 | Less: comprehensive loss attributable to non-controlling interest ( 11,755 ( 6,375 ( 18,130 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,209 1,209 | Comprehensive (loss) income attributable to the Company ( 298,771 ( 24,683 ( 323,454 | (Loss) Income per share | Basic ( 0.0210 ( 0.0022 ( 0.0232 | Diluted ( 0.0210 ( 0.0022 ( 0.0232 | Weighted average number of common shares outstanding | Basic 13,607,097 \u2013 13,607,097 | Diluted 13,607,097 \u2013 13,607,097",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-c294c15650",
+   "accession": "0001683168-25-003186",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825003186/nocera_i10k-123124.htm",
+   "filed": "2025-05-06",
+   "section": "10-K table block 650",
+   "locator": "nocera_i10k-123124.htm#block=650;char=277870",
+   "text": "Nine months ended September 30, | As Reported Restatement Adjustment As Restated | Net sales 13,016,093 \u2013 13,016,093 | Cost of sales ( 12,852,214 \u2013 ( 12,852,214 | Gross profit 163,879 \u2013 163,879 | Operating expenses | General and administrative expenses ( 1,219,608 78,500 ( 1,141,108 | Total operating expenses ( 1,219,608 78,500 ( 1,141,108 | (Loss) Income from operations ( 1,055,729 78,500 ( 977,229 | Other income (expense) 16,046 528,196 544,242 | (Loss) Income before income taxes ( 1,039,683 606,696 ( 432,987 | Income tax expense ( 121,871 \u2013 ( 121,871 | Net (loss) income ( 1,161,554 606,696 ( 554,858 | Less: Net loss attributable to non-controlling interests ( 35,438 \u2013 ( 35,438 | Net (loss) income attributable to the company ( 1,126,116 606,696 ( 519,420 | Comprehensive Income | Net (loss) income ( 1,161,554 606,696 ( 554,858 | Foreign currency translation (loss) gain 190,263 \u2013 190,263 | Total comprehensive (loss) income ( 971,291 606,696 ( 364,595 | Less: comprehensive loss attributable to non-controlling interest ( 38,390 2,952 ( 35,438 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 2,952 ( 2,952 | Comprehensive (loss) income attributable to the Company ( 932,901 606,696 ( 326,205 | (Loss) Income per share | Basic ( 0.0865 0.0466 ( 0.0399 | Diluted ( 0.0865 0.0466 ( 0.0399 | Weighted average number of common shares outstanding | Basic 13,017,717 \u2013 13,017,717 | Diluted 13,017,717 \u2013 13,017,717",
+   "sha256": "3c793f053ffc51279ec87d6c5592a48d275280de65716edd9e249e87c8f86b77"
+  },
+  {
+   "evidence_id": "ev-a71f9c904b",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 625",
+   "locator": "nocera_i10ka-123124.htm#block=625;char=279333",
+   "text": "For the years ended December 31, 2023 | As Reported Restatement Adjustment As Restated | Net sales 23,915,926 \u2013 23,915,926 | Cost of sales ( 23,720,967 \u2013 ( 23,720,967 | Gross profit 194,959 \u2013 194,959 | Operating expenses | Impairment of goodwill ( 2,250,553 \u2013 ( 2,250,553 | General and administrative expenses ( 2,225,323 ( 121,000 ( 2,346,323 | Total operating expenses ( 4,475,876 ( 121,000 ( 4,596,876 | (Loss) Income from operations ( 4,280,917 ( 121,000 ( 4,401,917 | Other income (expense) ( 40,386 305,652 265,266 | (Loss) Income before income taxes ( 4,321,303 184,652 ( 4,136,651 | Income tax expense ( 22,703 \u2013 ( 22,703 | Net (loss) income ( 4,344,006 184,652 ( 4,159,354 | Less: Net loss attributable to non-controlling interests 54,395 \u2013 54,395 | Net (loss) income attributable to the company ( 4,289,611 184,652 ( 4,104,959 | \u2013 \u2013 | Comprehensive Income \u2013 \u2013 | Net (loss) income ( 4,344,006 184,652 ( 4,159,354 | Foreign currency translation (loss) gain 4,688 \u2013 4,688 | Total comprehensive (loss) income ( 4,339,318 184,652 ( 4,154,666 | Less: comprehensive loss attributable to non-controlling interest 6,060 48,335 54,395 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 48,335 ( 48,335 | Comprehensive (loss) income attributable to the Company ( 4,333,258 184,652 ( 4,148,606 | (Loss) Income per share | Basic ( 0.4383 0.0145 ( 0.4238 | Diluted ( 0.4383 0.0145 ( 0.4238 | Weighted average number of common shares outstanding | Basic 9,814,000 \u2013 9,8",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  },
+  {
+   "evidence_id": "ev-4906795b58",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 634",
+   "locator": "nocera_i10ka-123124.htm#block=634;char=279770",
+   "text": "Three months ended March 31, 2024 | As Reported Restatement Adjustment As Restated | Net sales 4,899,880 \u2013 4,899,880 | Cost of sales ( 4,815,919 \u2013 ( 4,815,919 | Gross profit 83,961 \u2013 83,961 | Operating expenses | General and administrative expenses ( 575,611 124,147 ( 451,464 | Total operating expenses ( 575,611 124,147 ( 451,464 | (Loss) Income from operations ( 491,650 124,147 ( 367,503 | Other income (expense) ( 2,270 197,843 195,573 | (Loss) Income before income taxes ( 493,920 321,990 ( 171,930 | Income tax expense \u2013 ( 124,146 ( 124,146 | Net (loss) income ( 493,920 197,844 ( 296,076 | Less: Net loss attributable to non-controlling interests ( 7,500 \u2013 ( 7,500 | Net (loss) income attributable to the company ( 486,420 197,844 ( 288,576 | Comprehensive Income | Net (loss) income ( 493,920 197,844 ( 296,076 | Foreign currency translation (loss) gain 57,307 \u2013 57,307 | Total comprehensive (loss) income ( 436,613 197,844 ( 238,769 | Less: comprehensive loss attributable to non-controlling interest ( 5,622 ( 1,878 ( 7,500 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,878 1,878 | Comprehensive (loss) income attributable to the Company ( 430,991 197,844 ( 233,147 | (Loss) Income per share | Basic ( 0.0407 0.0166 ( 0.0241 | Diluted ( 0.0407 0.0166 ( 0.0241 | Weighted average number of common shares outstanding | Basic 11,956,987 \u2013 11,956,987 | Diluted 11,956,987 \u2013 11,956,987",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  },
+  {
+   "evidence_id": "ev-a8f280beb6",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 643",
+   "locator": "nocera_i10ka-123124.htm#block=643;char=280215",
+   "text": "Three months ended June 30, 2024 | As Reported Restatement Adjustment As Restated | Net sales 6,753,112 \u2013 6,753,112 | Cost of sales ( 6,707,325 \u2013 ( 6,707,325 | Gross profit 45,787 \u2013 45,787 | Operating expenses | General and administrative expenses ( 308,795 ( 45,647 ( 354,442 | Total operating expenses ( 308,795 ( 45,647 ( 354,442 | (Loss) Income from operations ( 263,008 ( 45,647 ( 308,655 | Other income 16,136 360,202 376,338 | (Loss) Income before income taxes ( 246,872 314,555 67,683 | Income tax expense ( 122,380 124,146 1,766 | Net (loss) income ( 369,252 438,701 69,449 | Less: Net loss attributable to non-controlling interests ( 14,974 \u2013 ( 14,974 | Net (loss) income attributable to the company ( 354,278 438,701 84,423 | Comprehensive Income | Net (loss) income ( 369,252 438,701 69,449 | Foreign currency translation (loss) gain 187,634 ( 42,534 145,100 | Total comprehensive (loss) income ( 181,618 396,167 214,549 | Less: comprehensive loss attributable to non-controlling interest ( 15,847 873 ( 14,974 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 873 ( 873 | Comprehensive (loss) income attributable to the Company ( 165,771 396,167 230,396 | (Loss) Income per share | Basic ( 0.0263 0.0326 0.0063 | Diluted ( 0.0263 0.0326 0.0063 | Weighted average number of common shares outstanding | Basic 13,471,273 \u2013 13,471,273 | Diluted 13,471,273 \u2013 13,471,273",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  },
+  {
+   "evidence_id": "ev-9fc5c9f97d",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 646",
+   "locator": "nocera_i10ka-123124.htm#block=646;char=280382",
+   "text": "Six months ended June 30, 2024 | As Reported Restatement Adjustment As Restated | Net sales 11,652,992 \u2013 11,652,992 | Cost of sales ( 11,523,244 \u2013 ( 11,523,244 | Gross profit 129,748 \u2013 129,748 | Operating expenses | General and administrative expenses ( 884,406 78,500 ( 805,906 | Total operating expenses ( 884,406 78,500 ( 805,906 | (Loss) Income from operations ( 754,658 78,500 ( 676,158 | Other income 13,866 558,045 571,911 | (Loss) Income before income taxes ( 740,792 636,545 ( 104,247 | Income tax expense ( 122,380 \u2013 ( 122,380 | Net (loss) income ( 863,172 636,545 ( 226,627 | Less: Net loss attributable to non-controlling interests ( 22,474 \u2013 ( 22,474 | Net (loss) income attributable to the company ( 840,698 636,545 ( 204,153 | Comprehensive Income | Net (loss) income ( 863,172 636,545 ( 226,627 | Foreign currency translation (loss) gain 244,941 ( 42,534 202,407 | Total comprehensive (loss) income ( 618,231 594,011 ( 24,220 | Less: comprehensive loss attributable to non-controlling interest ( 21,469 ( 1,005 ( 22,474 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,005 1,005 | Comprehensive (loss) income attributable to the Company ( 596,762 594,011 ( 2,751 | (Loss) Income per share | Basic ( 0.0661 0.05 ( 0.0161 | Diluted ( 0.0661 0.05 ( 0.0161 | Weighted average number of common shares outstanding | Basic 12,719,624 \u2013 12,719,624 | Diluted 12,719,624 \u2013 12,719,624",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  },
+  {
+   "evidence_id": "ev-0688f373f8",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 655",
+   "locator": "nocera_i10ka-123124.htm#block=655;char=280862",
+   "text": "Three months ended September 30, | As Reported Restatement Adjustment As Restated | Net sales 1,363,101 \u2013 1,363,101 | Cost of sales ( 1,328,970 \u2013 ( 1,328,970 | Gross profit 34,131 \u2013 34,131 | Operating expenses | General and administrative expenses ( 335,202 \u2013 ( 335,202 | Total operating expenses ( 335,202 \u2013 ( 335,202 | (Loss) Income from operations ( 301,071 \u2013 ( 301,071 | Other income (expense) 2,180 ( 29,849 ( 27,669 | (Loss) Income before income taxes ( 298,891 ( 29,849 ( 328,740 | Income tax expense 509 \u2013 509 | Net (loss) income ( 298,382 ( 29,849 ( 328,231 | Less: Net loss attributable to non-controlling interests ( 12,964 \u2013 ( 12,964 | Net (loss) income attributable to the company ( 285,418 ( 29,849 ( 315,267 | Comprehensive Income | Net (loss) income ( 298,382 ( 29,849 ( 328,231 | Foreign currency translation (loss) gain ( 12,144 \u2013 ( 12,144 | Total comprehensive (loss) income ( 310,526 ( 29,849 ( 340,375 | Less: comprehensive loss attributable to non-controlling interest ( 11,755 ( 6,375 ( 18,130 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 1,209 1,209 | Comprehensive (loss) income attributable to the Company ( 298,771 ( 24,683 ( 323,454 | (Loss) Income per share | Basic ( 0.0210 ( 0.0022 ( 0.0232 | Diluted ( 0.0210 ( 0.0022 ( 0.0232 | Weighted average number of common shares outstanding | Basic 13,607,097 \u2013 13,607,097 | Diluted 13,607,097 \u2013 13,607,097",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  },
+  {
+   "evidence_id": "ev-fd96a54cb1",
+   "accession": "0001683168-25-004230",
+   "url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316825004230/nocera_i10ka-123124.htm",
+   "filed": "2025-06-04",
+   "section": "10-K/A table block 658",
+   "locator": "nocera_i10ka-123124.htm#block=658;char=281029",
+   "text": "Nine months ended September 30, | As Reported Restatement Adjustment As Restated | Net sales 13,016,093 \u2013 13,016,093 | Cost of sales ( 12,852,214 \u2013 ( 12,852,214 | Gross profit 163,879 \u2013 163,879 | Operating expenses | General and administrative expenses ( 1,219,608 78,500 ( 1,141,108 | Total operating expenses ( 1,219,608 78,500 ( 1,141,108 | (Loss) Income from operations ( 1,055,729 78,500 ( 977,229 | Other income (expense) 16,046 528,196 544,242 | (Loss) Income before income taxes ( 1,039,683 606,696 ( 432,987 | Income tax expense ( 121,871 \u2013 ( 121,871 | Net (loss) income ( 1,161,554 606,696 ( 554,858 | Less: Net loss attributable to non-controlling interests ( 35,438 \u2013 ( 35,438 | Net (loss) income attributable to the company ( 1,126,116 606,696 ( 519,420 | Comprehensive Income | Net (loss) income ( 1,161,554 606,696 ( 554,858 | Foreign currency translation (loss) gain 190,263 \u2013 190,263 | Total comprehensive (loss) income ( 971,291 606,696 ( 364,595 | Less: comprehensive loss attributable to non-controlling interest ( 38,390 2,952 ( 35,438 | Less: Foreign currency translation loss attributable to non-controlling interest \u2013 ( 2,952 ( 2,952 | Comprehensive (loss) income attributable to the Company ( 932,901 606,696 ( 326,205 | (Loss) Income per share | Basic ( 0.0865 0.0466 ( 0.0399 | Diluted ( 0.0865 0.0466 ( 0.0399 | Weighted average number of common shares outstanding | Basic 13,017,717 \u2013 13,017,717 | Diluted 13,017,717 \u2013 13,017,717",
+   "sha256": "6f2cfa16f4294df3b11e6dc4aabca469c67e3e247aca1480d26c42c8ef3590a0"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 11,
+    "filing_xbrl": 15
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001683168-24-008106 10-Q 2024-11-14",
+      "0001683168-24-008760 10-Q/A 2024-12-16",
+      "0001683168-25-000692 10-Q/A 2025-02-04",
+      "0001683168-25-003186 10-K 2025-05-06",
+      "0001683168-25-003734 10-Q 2025-05-15",
+      "0001683168-25-004230 10-K/A 2025-06-04",
+      "0001683168-25-004667 10-K/A 2025-06-20",
+      "0001683168-25-004666 10-Q/A 2025-06-20"
+     ],
+     "excluded_count": 43,
+     "excluded_sample": [
+      [
+       "0001683168-26-008867",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001683168-26-007582",
+       "10-Q/A",
+       "2026-10-02",
+       "filed after as_of"
+      ],
+      [
+       "0001683168-26-006788",
+       "10-K/A",
+       "2026-08-28",
+       "filed after as_of"
+      ],
+      [
+       "0001683168-26-006786",
+       "10-Q/A",
+       "2026-08-28",
+       "filed after as_of"
+      ],
+      [
+       "0001683168-26-005992",
+       "10-Q",
+       "2026-08-05",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001683168-24-008106",
+     "10-Q",
+     "2024-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0001683168-24-008760",
+     "10-Q/A",
+     "2024-12-16",
+     "source of compared fact"
+    ],
+    [
+     "0001683168-25-000692",
+     "10-Q/A",
+     "2025-02-04",
+     "source of compared fact"
+    ],
+    [
+     "0001683168-25-002271",
+     "8-K",
+     "2025-04-03",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001683168-25-003186",
+     "10-K",
+     "2025-05-06",
+     "source of compared fact"
+    ],
+    [
+     "0001683168-25-004230",
+     "10-K/A",
+     "2025-06-04",
+     "source of compared fact"
+    ],
+    [
+     "0001683168-25-004667",
+     "10-K/A",
+     "2025-06-20",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [
+    [
+     "0001683168-26-006537",
+     "8-K",
+     "2026-08-17",
+     "filed after as_of"
+    ]
+   ],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-436833a15a",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 617,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e05f93a3ef",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 626,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-956a16806b",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 635,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f99a652637",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 638,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-39d46e1fd3",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 647,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c294c15650",
+     "score": 50,
+     "accession": "0001683168-25-003186",
+     "block": 650,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a71f9c904b",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 625,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4906795b58",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 634,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a8f280beb6",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 643,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9fc5c9f97d",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 646,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0688f373f8",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 655,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fd96a54cb1",
+     "score": 50,
+     "accession": "0001683168-25-004230",
+     "block": 658,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E15": 23
+  },
+  "total": 440
+ },
+ "sec_requests_this_run": {
+  "network": 23,
+  "cache_hit": 2
+ }
+}

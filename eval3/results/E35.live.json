@@ -1,0 +1,696 @@
+{
+ "report": {
+  "case_id": "E35",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:34+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E35:0001731122-24-001317->0001731122-25-000287",
+  "confirming_evidence_ids": [
+   "ev-8f272a2bfe",
+   "ev-493c692b53"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E35:0001731122-24-001317->0001731122-25-000287",
+   "case_id": "E35",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001394638",
+    "entity": "DRIVEITAWAY HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1721293",
+    "raw_value": "-1721293",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001731122-24-001317",
+     "form": "10-Q",
+     "filed": "2024-08-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112224001317/e5886_10q_htm.xml",
+     "locator": "xbrl:e5886_10q_htm.xml#Fact000291",
+     "sha256": "fc4e497d38c9d2490b8b108e2582aa6a29002474ecf8835ab09ac149658bc695",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001394638",
+    "entity": "DRIVEITAWAY HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1710105",
+    "raw_value": "-1710105",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001731122-25-000287",
+     "form": "10-Q/A",
+     "filed": "2025-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa_htm.xml",
+     "locator": "xbrl:e6366_10qa_htm.xml#Fact000292",
+     "sha256": "c40e93ea1f59400b8069ac4c1fc60863401a89cb1724128bc10787a8c5c89b66",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "11188",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001731122-25-000287"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001394638",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1721293",
+   "raw_value": "-1721293",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-24-001317",
+    "form": "10-Q",
+    "filed": "2024-08-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001394638.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001731122-24-001317:None",
+    "sha256": "67ca117dd45e5617eca9d4b1cf38d6c419cc1d5831997d6898089fbdd57bf3ab",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1710105",
+   "raw_value": "-1710105",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-25-000287",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001394638.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001731122-25-000287:None",
+    "sha256": "67ca117dd45e5617eca9d4b1cf38d6c419cc1d5831997d6898089fbdd57bf3ab",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1710105",
+   "raw_value": "-1710105",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-25-001158",
+    "form": "10-Q",
+    "filed": "2025-08-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001394638.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001731122-25-001158:None",
+    "sha256": "67ca117dd45e5617eca9d4b1cf38d6c419cc1d5831997d6898089fbdd57bf3ab",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1721293",
+   "raw_value": "-1721293",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-24-001317",
+    "form": "10-Q",
+    "filed": "2024-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112224001317/e5886_10q_htm.xml",
+    "locator": "xbrl:e5886_10q_htm.xml#Fact000291",
+    "sha256": "fc4e497d38c9d2490b8b108e2582aa6a29002474ecf8835ab09ac149658bc695",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1710105",
+   "raw_value": "-1710105",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-25-000287",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa_htm.xml",
+    "locator": "xbrl:e6366_10qa_htm.xml#Fact000292",
+    "sha256": "c40e93ea1f59400b8069ac4c1fc60863401a89cb1724128bc10787a8c5c89b66",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1721293",
+   "raw_value": "-1721293",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001731122-25-000287",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa_htm.xml",
+    "locator": "xbrl:e6366_10qa_htm.xml#Fact000753[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "c40e93ea1f59400b8069ac4c1fc60863401a89cb1724128bc10787a8c5c89b66",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11188",
+   "raw_value": "11188",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001731122-25-000287",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa_htm.xml",
+    "locator": "xbrl:e6366_10qa_htm.xml#Fact000754[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "c40e93ea1f59400b8069ac4c1fc60863401a89cb1724128bc10787a8c5c89b66",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1710105",
+   "raw_value": "-1710105",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-25-000287",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa_htm.xml",
+    "locator": "xbrl:e6366_10qa_htm.xml#Fact000755[srt:RestatementAxis=dway:AsRestatedMember]",
+    "sha256": "c40e93ea1f59400b8069ac4c1fc60863401a89cb1724128bc10787a8c5c89b66",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001394638",
+   "entity": "DRIVEITAWAY HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1710105",
+   "raw_value": "-1710105",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001731122-25-001158",
+    "form": "10-Q",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225001158/e6794_10-q_htm.xml",
+    "locator": "xbrl:e6794_10-q_htm.xml#Fact000472",
+    "sha256": "0f40780a283f5f513e7da3950d90fede7623f0d662f647ae4f542561c29e4304",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d544cece86",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 19",
+   "locator": "e6366_10qa.htm#block=19;char=6875",
+   "text": "Three Months Ended Nine Months Ended | June 30, June 30, | 2024 (As Restated) 2023 2024 (As Restated) 2023 | Revenues 106,871 78,005 296,595 193,088 | Cost of Goods Sold 63,043 64,114 228,225 150,664 | Gross Profit (Loss) 43,828 13,891 68,370 42,424 | Operating Expenses | Salaries and payroll taxes 61,520 44,625 195,270 202,125 | Professional fees 21,075 55,000 130,624 234,183 | General and administrative 44,308 22,481 79,133 60,489 | Software development 10,440 13,710 36,570 42,594 | Advertising and marketing 1,500 387 4,288 38,838 | Total Operating Expenses 138,843 136,203 445,885 578,229 | Operating Loss ( 95,015 ( 122,312 ( 377,515 ( 535,805 | Other Income (Expenses) | Gain (loss) on change in fair value of derivative liability 163,586 47,725 ( 345,832 44,529 | Amortization debt discount ( 127,477 ( 30,576 ( 289,528 ( 72,551 | Amortization of deferred financing costs ( 43,456 \u2014 ( 43,456 \u2014 | Interest expense ( 414,588 ( 50,036 ( 647,399 ( 131,133 | Interest expense - related parties ( 1,897 ( 1,896 ( 6,375 ( 2,522 | Total Other Income (Expense) ( 423,832 ( 34,783 ( 1,332,590 ( 161,677 | Income / (Loss) Before Income Tax ( 518,847 ( 157,095 ( 1,710,105 ( 697,482 | Provision for income taxes \u2014 \u2014 \u2014 \u2014 | Net Income (Loss) ( 518,847 ( 157,095 ( 1,710,105 ( 697,482 | Net Income (Loss) Per Common Share | Basic and diluted net income (loss) per common share ( 0.00 ( 0.00 ( 0.02 ( 0.01 | Basic and diluted weighted average number of common shares outstanding 112,309,964 106,536,622 1",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-de5648843b",
+   "accession": "0001731122-25-000285",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000285/e6331_8k.htm",
+   "filed": "2025-02-24",
+   "section": "8-K text block 7",
+   "locator": "e6331_8k.htm#block=7;char=1667",
+   "text": "The Company\u2019s management has concluded that it is appropriate to correct the errors in accounting in the Company\u2019s financial statements for the Non-Reliance Period included in the applicable Quarterly Reports on Form 10-Q filed with the Securities and Exchange Commission (the \u201cSEC\u201d ), by restating such financial information as the impact of the errors in the financial statements is expected to be material to the financial statements for the Non-Reliance Period (the \u201cRestatement\u201d ). The Company will disclose in the to-be-filed Amended Quarterly Reports on Form 10-Q for the three and nine months ended June 30, 2024, the financial statements with corrections to the errors in accounting for the Non-Reliance Period. As a result, the financial statements for the Non-Reliance Period should no longer be relied on.",
+   "sha256": "55f8fb9da3f7177a729cd1fb765772d2bd9fc321dce275d4a2e31f65e272b302"
+  },
+  {
+   "evidence_id": "ev-be55b1e5ea",
+   "accession": "0001731122-25-001158",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225001158/e6794_10-q.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q table block 20",
+   "locator": "e6794_10-q.htm#block=20;char=3278",
+   "text": "For the Nine Months Ended | June 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net income (loss) ( 3,982,809 ( 1,710,105 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Stock compensation 29,587 \u2014 | Loss on change in fair value of derivative liability 2,504,840 345,832 | Amortization of deferred financing costs 203,464 \u2014 | Amortization and depreciation 111,440 28,486 | Amortization of debt discount 125,172 289,528 | Financing Fee \u2014 43,456 | Changes in operating assets and liabilities: | Prepaid expenses 2,970 ( 1,717 | Accounts receivable ( 5,500 ( 949 | Customer deposits ( 1,339 ( 895 | Deferred revenue 7,479 ( 6,474 | Accounts payable and accrued liabilities 737,365 176,925 | Accrued liabilities- related party 6,358 5,866 | Net Cash used in Operating Activities ( 260,973 ( 830,047 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of vehicles ( 137,290 ( 94,837 | Net Cash used in Investing Activities ( 137,290 ( 94,837 | CASH FLOWS FROM FINANCING ACTIVITIES: | Related party advances 1,300 \u2014 | Proceeds from convertible notes payable 225,321 941,675 | Proceeds from the sale of common stock for cash 5,000 15,000 | Proceeds from sale of warrants 50,000 \u2014 | Proceeds from notes payable 268,812 \u2014 | Repayment of promissory notes payable ( 167,366 ( 51,560 | Net Cash provided by Financing Activities 383,067 905,115 | Net change in cash and restricted cash ( 15,196 ( 19,769 | Cash and restricted cash, beginning of period 33,588 23,",
+   "sha256": "7eefa395bcc30188d4324a0e8deab267bee191a83cb3935374cb29f8abc1a1bf"
+  },
+  {
+   "evidence_id": "ev-dc3f2d588b",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A text block 9",
+   "locator": "e6366_10qa.htm#block=9;char=3379",
+   "text": "In addition, amortization of deferred financing costs was calculated on the erroneous value. In addition, certain of the assumptions used to calculated derivative liabilities were incorrect. The correction of this error resulted in changes in debt discounts and amortization thereon and the change in value of the derivative liability. Such errors has resulted in the misstatements of \u201cdeferred financing costs\u201d, \u201cnotes payable\u201d, \u201cderivative liability\u201d, \u201cadditional paid-in capital\u201d and \u201caccumulated deficit\u201d as of June 30, 2024, and the misstatements of \u201cgain on change in fair value of derivative liability\u201d, \u201camortization of debt discount\u201d, \u201camortization of deferred financing costs\u201d, \u201cinterest expense\u201d, and \u201cnet loss\u201d for the three and nine months ended June 30, 2024.",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-2f8ffca838",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 25",
+   "locator": "e6366_10qa.htm#block=25;char=7409",
+   "text": "For the Nine Months Ended | June 30, | 2024 (As Restated) 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,710,105 ( 697,482 | Adjustments to reconcile net loss to net cash used in operating activities: | Stock-based compensation \u2014 15,000 | (Gain) loss on change in fair value of derivative liability 345,832 ( 44,529 | Amortization and depreciation 28,486 27,313 | Financing Fee 43,456 \u2014 | Amortization of debt discount 289,528 72,551 | Changes in operating assets and liabilities: | Prepaid expenses ( 1,717 ( 1,804 | Due to related party \u2014 25,000 | Accounts receivable ( 949 ( 8,354 | Customer deposits ( 895 \u2014 | Deferred revenue ( 6,474 6,051 | Accounts payable and accrued liabilities 176,925 237,376 | Accrued liabilities- related party 5,866 2,522 | Net Cash used in Operating Activities ( 830,047 ( 366,356 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of website development \u2014 ( 5,833 | Purchase of vehicles ( 94,837 ( 67,039 | Net Cash used in Investing Activities ( 94,837 ( 72,872 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from convertible notes payable and notes payable 941,675 297,482 | Proceeds from the sale of common stock for cash 15,000 \u2014 | Proceeds from promissory notes payable \u2013 related parties \u2014 50,000 | Proceeds from promissory debt \u2014 12,500 | Repayment of promissory notes payable ( 51,560 ( 14,443 | Debt issuance costs \u2014 ( 2,637 | Net Cash provided by Financing Activities 905,115 342,902 | Net change in cash and restricted cash ( 19,769 ( 96,32",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-8f272a2bfe",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 40",
+   "locator": "e6366_10qa.htm#block=40;char=13131",
+   "text": "Impact to the unaudited condensed consolidated statement of cash flows for the nine months ended June 30, 2024 | As reported Adjustments As restated | Net loss ( 1,721,293 11,188 ( 1,710,105 | Adjustments to reconcile net income to cash used in operating activities: | Gain (loss) on change in fair value of derivative liability 271,039 ( 616,871 ( 345,832 | Amortization debt discount 296,397 ( 6,869 289,528 | Amortization of deferred financing costs \u2014 | Financing fee 484,197 ( 440,741 43,456 | Changes in operating assets and liabilities | Accounts payable and accrued liabilities 282,577 ( 105,652 176,925 | Net cash used in operating activities ( 362,766 ( 447,768 ( 830,047 | Cash flows from financing activities: | Proceeds from convertible notes payable and notes payable 659,804 281,871 941,675 | Repayment of promissory notes payable ( 87,121 35,561 ( 51,560 | Net cash provided by financing activities 437,834 467,281 905,115 | Non-cash investing and financing transactions: | Common stock in connection with promissory note 26,842 93,158 120,000 | Recognition of derivative liability as debt discount 200,750 ( 200,750 \u2014 | Deferred offering costs in connection with promissory note 477,500 ( 27,501 449,999 | Amortization of deferred offering costs to debt discount 31,816 11,640 43,456",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-3ef3eefbef",
+   "accession": "0001731122-24-001317",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112224001317/e5886_10q.htm",
+   "filed": "2024-08-26",
+   "section": "10-Q table block 20",
+   "locator": "e5886_10q.htm#block=20;char=3260",
+   "text": "For the Nine Months Ended | June 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,721,293 ( 697,482 | Adjustments to reconcile net loss to net cash used in operating activities: | Stock-based compensation \u2014 15,000 | (Gain) loss on change in fair value of derivative liability 271,039 ( 44,529 | Amortization and depreciation 28,486 27,313 | Financing Fee 484,197 \u2014 | Amortization of debt discount 296,397 72,551 | Changes in operating assets and liabilities: | Prepaid expenses ( 1,717 ( 1,804 | Due to related party \u2014 25,000 | Accounts receivable ( 949 ( 8,354 | Customer deposits ( 895 \u2014 | Deferred revenue ( 6,474 6,051 | Accounts payable and accrued liabilities 282,577 237,376 | Accrued liabilities- related party 5,866 2,522 | Net Cash used in Operating Activities ( 362,766 ( 366,356 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of intangible assets \u2014 ( 5,833 | Purchase of fixed assets ( 94,837 ( 67,039 | Net Cash used in Investing Activities ( 94,837 ( 72,872 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from convertible notes payable 477,064 261,500 | Proceeds from the sale of common stock for cash 15,000 \u2014 | Proceeds from promissory notes payable \u2013 related parties \u2014 50,000 | Proceeds from notes payable 182,740 35,982 | Proceeds from promissory debt \u2014 12,500 | Repayment of promissory notes payable ( 87,121 ( 14,443 | Debt issuance costs ( 149,849 ( 2,637 | Net Cash provided by Financing Activities 437,834 342,902 | Net change in cash and restrict",
+   "sha256": "df972c75bf7a5a07289df370f6a45fd25b5fca89936a9c455cd36cf56066e175"
+  },
+  {
+   "evidence_id": "ev-30dafcaf42",
+   "accession": "0001731122-25-000285",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000285/e6331_8k.htm",
+   "filed": "2025-02-24",
+   "section": "8-K text block 6",
+   "locator": "e6331_8k.htm#block=6;char=1084",
+   "text": "On or about February 24, 2025, the management of DriveItAway Holdings, Inc., a Delaware corporation (the \u201cCompany\u201d ), identified material errors in the previously released financial statements for the three and nine months ended June 30, 2024 (the \u201cNon-Reliance Period\u201d ) and concluded that such financial statements should no longer be relied upon. The errors discovered for the Non-Reliance Period relate to the Non-Reliance Period\u2019s convertible notes payable and related derivative liabilities. The Company\u2019s management is currently endeavoring to make the necessary corrections.",
+   "sha256": "55f8fb9da3f7177a729cd1fb765772d2bd9fc321dce275d4a2e31f65e272b302"
+  },
+  {
+   "evidence_id": "ev-493c692b53",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 21",
+   "locator": "e6366_10qa.htm#block=21;char=7147",
+   "text": "Additional Total | Common Stock Paid in Treasury Stock Accumulated Stockholders\u2019 | Shares Amount Capital Shares Amount Deficit Deficit | Balance - September 30, 2023 106,551,722 10,656 1,364,007 ( 15,100 ( 18,126 ( 3,310,896 ( 1,954,359 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 715,429 ( 715,429 | Balance - December 31, 2023 106,551,722 10,656 1,364,007 ( 15,100 ( 18,126 ( 4,026,325 ( 2,669,788 | Common stock issued in connection with promissory note 5,000,000 500 49,500 \u2014 \u2014 \u2014 50,000 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 475,829 ( 475,829 | Balance \u2013 March 31, 2024 111,551,722 11,156 1,413,507 ( 15,100 ( 18,126 ( 4,502,154 ( 3,095,617 | Common stock issued in connection with promissory note 1,000,000 100 69,900 \u2014 \u2014 \u2014 70,000 | Common stock issued for cash 750,000 75 14,925 \u2014 \u2014 \u2014 15,000 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 518,847 ( 518,847 | Balance \u2013 June 30, 2024 (As Restated) 113,301,722 11,331 1,498,332 ( 15,100 ( 18,126 ( 5,021,001 ( 3,529,464",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-2f55920312",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 34",
+   "locator": "e6366_10qa.htm#block=34;char=12829",
+   "text": "Impact to the unaudited condensed consolidated statement of operations for the three months ended June 30, 2024 | As reported Adjustments As restated | Gain (loss) on change in fair value of derivative liability 238,379 ( 74,793 163,586 | Amortization debt discount ( 134,346 6,869 ( 127,477 | Amortization of deferred financing costs \u2014 ( 43,456 ( 43,456 | Interest expense ( 505,676 91,088 ( 4,145,880 | Interest expense - related parties ( 2,149 252 ( 1,897 | Net loss ( 529,649 10,802 ( 518,847 | Net loss per share of common stock: | Basic and diluted \u2014 \u2014 \u2014",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-d8180d9e98",
+   "accession": "0001731122-25-000287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225000287/e6366_10qa.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 36",
+   "locator": "e6366_10qa.htm#block=36;char=12968",
+   "text": "Impact to the unaudited condensed consolidated statement of operations for the nine months ended June 30, 2024 | As reported Adjustments As restated | Gain (loss) on change in fair value of derivative liability ( 271,039 ( 74,793 ( 345,832 | Amortization debt discount ( 296,397 6,869 ( 289,528 | Amortization of deferred financing costs \u2014 ( 43,456 ( 43,456 | Interest expense ( 707,693 60,294 ( 647,399 | Interest expense - related parties ( 6,627 252 ( 6,375 | Net loss ( 1,721,293 11,188 ( 1,710,105 | Net loss per share of common stock: | Basic and diluted ( 0.02 \u2014 ( 0.02",
+   "sha256": "0354b697a27fbbbfda17d3acff82018bc608f60ecd3f81658ea3b4ce437789a3"
+  },
+  {
+   "evidence_id": "ev-2e932cc98f",
+   "accession": "0001731122-25-001158",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394638/000173112225001158/e6794_10-q.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q table block 18",
+   "locator": "e6794_10-q.htm#block=18;char=3067",
+   "text": "Additional Total | Common Stock Paid in Treasury Stock Accumulated Stockholders\u2019 | Shares Amount Capital Shares Amount Deficit Deficit | Balance - September 30, 2023 106,551,722 10,656 1,364,007 ( 15,100 ( 18,126 ( 3,310,896 ( 1,954,359 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 715,429 ( 715,429 | Balance - December 31, 2023 106,551,722 10,656 1,364,007 ( 15,100 ( 18,126 ( 4,026,325 ( 2,669,788 | Common stock issued in connection with promissory note 5,000,000 500 49,500 \u2014 \u2014 \u2014 50,000 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 476,215 ( 476,215 | Balance \u2013 March 31, 2024 111,551,722 11,156 1,413,507 ( 15,100 ( 18,126 ( 4,502,540 ( 3,096,003 | Common stock issued in connection with promissory note 1,000,000 100 69,900 \u2014 \u2014 \u2014 70,000 | Common stock issued for cash 750,000 75 14,925 \u2014 \u2014 \u2014 15,000 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 420,977 ( 420,977 | Balance \u2013 June 30, 2024 (As Restated) 113,301,722 11,331 1,498,332 ( 15,100 ( 18,126 ( 4,923,517 ( 3,431,980",
+   "sha256": "7eefa395bcc30188d4324a0e8deab267bee191a83cb3935374cb29f8abc1a1bf"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 6
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-10-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001731122-24-001317 10-Q 2024-08-26",
+      "0001731122-25-000289 10-K 2025-02-24",
+      "0001731122-25-000287 10-Q/A 2025-02-24",
+      "0001731122-25-000476 10-Q 2025-03-28",
+      "0001731122-25-000788 10-Q 2025-05-20",
+      "0001731122-25-001158 10-Q 2025-08-19",
+      "0001731122-26-000055 10-K 2026-01-13"
+     ],
+     "excluded_count": 81,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001731122-24-001317",
+     "10-Q",
+     "2024-08-26",
+     "source of compared fact"
+    ],
+    [
+     "0001731122-25-000287",
+     "10-Q/A",
+     "2025-02-24",
+     "source of compared fact"
+    ],
+    [
+     "0001731122-25-000285",
+     "8-K",
+     "2025-02-24",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001731122-25-001158",
+     "10-Q",
+     "2025-08-19",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-d544cece86",
+     "score": 32,
+     "accession": "0001731122-25-000287",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-de5648843b",
+     "score": 12,
+     "accession": "0001731122-25-000285",
+     "block": 7,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-be55b1e5ea",
+     "score": 11,
+     "accession": "0001731122-25-001158",
+     "block": 20,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-dc3f2d588b",
+     "score": 8,
+     "accession": "0001731122-25-000287",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2f8ffca838",
+     "score": 8,
+     "accession": "0001731122-25-000287",
+     "block": 25,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8f272a2bfe",
+     "score": 8,
+     "accession": "0001731122-25-000287",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3ef3eefbef",
+     "score": 7,
+     "accession": "0001731122-24-001317",
+     "block": 20,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-30dafcaf42",
+     "score": 7,
+     "accession": "0001731122-25-000285",
+     "block": 6,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-493c692b53",
+     "score": 7,
+     "accession": "0001731122-25-000287",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2f55920312",
+     "score": 7,
+     "accession": "0001731122-25-000287",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d8180d9e98",
+     "score": 7,
+     "accession": "0001731122-25-000287",
+     "block": 36,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2e932cc98f",
+     "score": 7,
+     "accession": "0001731122-25-001158",
+     "block": 18,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E35": 18
+  },
+  "total": 831
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

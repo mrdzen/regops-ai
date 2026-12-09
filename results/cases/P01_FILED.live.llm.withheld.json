@@ -1,0 +1,412 @@
+{
+ "report": {
+  "case_id": "P01_FILED",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:24:42+00:00",
+  "as_of": "2025-04-07",
+  "status": "insufficient_evidence",
+  "comparison_id": "P01_FILED:0001829126-24-007426->0001829126-25-002438",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction",
+   "No supporting evidence was retrieved, so the cause of the difference cannot be confirmed.",
+   "Because the evidence set is empty, I cannot determine whether the change was due to a restatement, reclassification, or another adjustment."
+  ],
+  "claims": [
+   {
+    "statement": "The reported discrepancy is between the original accrued liabilities line item and the revised accounts payable and accrued liabilities line item for the Successor member at 2024-09-30, with the revised amount higher by 359,000 per the comparison.",
+    "evidence_ids": []
+   },
+   {
+    "statement": "The comparison indicates the mapping between us-gaap:AccruedLiabilitiesCurrent and us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent was verified across the two filings, but it does not provide any filing text explaining why the amount changed.",
+    "evidence_ids": []
+   }
+  ],
+  "missing_evidence": [
+   "Filed disclosure or note text showing a restatement, reclassification, or accounting correction that explicitly explains the change in the accrued liabilities-related line item.",
+   "Source evidence from the 2025-04-07 10-K and/or 2024-11-12 10-Q that identifies whether the change reflects a presentation reclassification versus a true correction of the underlying liability amount."
+  ],
+  "llm_label": "live",
+  "metrics": {
+   "model": "gpt-5.4-mini-2026-03-17",
+   "input_tokens": 868,
+   "output_tokens": 265,
+   "latency_ms": 2510,
+   "estimated_cost_usd": 0.0018435,
+   "prompt_hash": "530369db2668"
+  },
+  "evidence_withheld": true,
+  "llm_status": "insufficient_evidence",
+  "citation_check": {
+   "unknown_or_invalid_citations": [],
+   "uncited_claims": [
+    0,
+    1
+   ],
+   "ok": false,
+   "note": "ID/date/locator validation only; semantic support needs manual review"
+  }
+ },
+ "comparisons": [
+  {
+   "comparison_id": "P01_FILED:0001829126-24-007426->0001829126-25-002438",
+   "case_id": "P01_FILED",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed; mapping us-gaap:AccruedLiabilitiesCurrent -> us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent verified: 0001829126-25-002438 tags us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} as previously reported = 1666000, equal to us-gaap:AccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} in original filing 0001829126-24-007426",
+   "original": {
+    "cik": "0001820875",
+    "entity": "CXApp Inc.",
+    "concept": "us-gaap:AccruedLiabilitiesCurrent",
+    "period": {
+     "kind": "instant",
+     "start": null,
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "1666000",
+    "raw_value": "1666000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-24-007426",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+     "locator": "xbrl:cxappinc_10q_htm.xml#Fact000098",
+     "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001820875",
+    "entity": "CXApp Inc.",
+    "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+    "period": {
+     "kind": "instant",
+     "start": null,
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "2025000",
+    "raw_value": "2025000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-25-002438",
+     "form": "10-K",
+     "filed": "2025-04-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+     "locator": "xbrl:cxappinc_10k_htm.xml#Fact002639",
+     "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "359000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001820875",
+   "entity": null,
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001820875.json",
+    "locator": "companyfacts:us-gaap:AccruedLiabilitiesCurrentAndNoncurrent:USD:0001829126-24-007426:CY2024Q3I",
+    "sha256": "ec225d3cbc8900aa63267fca135763337176627a5cbab919f7539026df0a1595",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact000098",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact001502",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002633[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "359000",
+   "raw_value": "359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002637[srt:RestatementAxis=cxai:AdjustmentsToAccruedLegalFeesMember]",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2025000",
+   "raw_value": "2025000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002639",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:AccruedLiabilitiesCurrent",
+    "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+    "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 5
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "instant",
+      "start": null,
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001829126-24-007426 10-Q 2024-11-12",
+      "0001829126-25-002438 10-K 2025-04-07"
+     ],
+     "excluded_count": 27,
+     "excluded_sample": [
+      [
+       "0001829126-26-012042",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-008907",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-005103",
+       "10-Q",
+       "2026-05-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-002840",
+       "10-K",
+       "2026-03-30",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-009077",
+       "10-Q",
+       "2025-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-006141",
+       "10-Q",
+       "2025-08-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-003841",
+       "10-Q",
+       "2025-05-20",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001829126-24-007426",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-002438",
+     "10-K",
+     "2025-04-07",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-002437",
+     "8-K",
+     "2025-04-07",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": true,
+   "scored": []
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 95
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 16
+ }
+}

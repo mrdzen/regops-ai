@@ -1,0 +1,549 @@
+{
+ "report": {
+  "case_id": "C01",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:10+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C01:0001213900-24-091735->0001213900-25-103098",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C01:0001213900-24-091735->0001213900-25-103098",
+   "case_id": "C01",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001667313",
+    "entity": "Zedge, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-08-01",
+     "end": "2024-07-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-9171000",
+    "raw_value": "-9171000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-091735",
+     "form": "10-K",
+     "filed": "2024-10-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge_htm.xml",
+     "locator": "xbrl:ea0218596-10k_zedge_htm.xml#ixv-14758",
+     "sha256": "eaa1af741c5f0d69906b6f9106934ebcc780f8dc877672d380372ddc77deedd4",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001667313",
+    "entity": "Zedge, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-08-01",
+     "end": "2024-07-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-9171000",
+    "raw_value": "-9171000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-103098",
+     "form": "10-K",
+     "filed": "2025-10-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge_htm.xml",
+     "locator": "xbrl:ea0262035-10k_zedge_htm.xml#ixv-18063",
+     "sha256": "d9520e1255b68b689ca7a29a9ee1924c76c61e378577ada8667aedc35ed0d454",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001667313",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-091735",
+    "form": "10-K",
+    "filed": "2024-10-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001667313.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-091735:None",
+    "sha256": "28c81a344ea4ce39f0fd5f12e950c130dcf6d6286ddda667513dc6dc4aa0188b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001667313",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-103098",
+    "form": "10-K",
+    "filed": "2025-10-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001667313.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-103098:None",
+    "sha256": "28c81a344ea4ce39f0fd5f12e950c130dcf6d6286ddda667513dc6dc4aa0188b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001667313",
+   "entity": "Zedge, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-091735",
+    "form": "10-K",
+    "filed": "2024-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge_htm.xml",
+    "locator": "xbrl:ea0218596-10k_zedge_htm.xml#ixv-14823",
+    "sha256": "eaa1af741c5f0d69906b6f9106934ebcc780f8dc877672d380372ddc77deedd4",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001667313",
+   "entity": "Zedge, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-091735",
+    "form": "10-K",
+    "filed": "2024-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge_htm.xml",
+    "locator": "xbrl:ea0218596-10k_zedge_htm.xml#ixv-14758",
+    "sha256": "eaa1af741c5f0d69906b6f9106934ebcc780f8dc877672d380372ddc77deedd4",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001667313",
+   "entity": "Zedge, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-103098",
+    "form": "10-K",
+    "filed": "2025-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge_htm.xml",
+    "locator": "xbrl:ea0262035-10k_zedge_htm.xml#ixv-18100",
+    "sha256": "d9520e1255b68b689ca7a29a9ee1924c76c61e378577ada8667aedc35ed0d454",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001667313",
+   "entity": "Zedge, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-07-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9171000",
+   "raw_value": "-9171000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-103098",
+    "form": "10-K",
+    "filed": "2025-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge_htm.xml",
+    "locator": "xbrl:ea0262035-10k_zedge_htm.xml#ixv-18063",
+    "sha256": "d9520e1255b68b689ca7a29a9ee1924c76c61e378577ada8667aedc35ed0d454",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-63872878e2",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K table block 635",
+   "locator": "ea0262035-10k_zedge.htm#block=635;char=274899",
+   "text": "Year ended July 31, 2025 2024 | Operating activities | Net loss ( 2,392 ( 9,171 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 63 56 | Amortization of intangible assets 447 1,382 | Amortization of capitalized software and technology development costs 639 1,016 | Loss on disposal of property and equipment 21 - | Amortization of deferred financing costs - 15 | Stock-based compensation 1,445 2,141 | Impairment charge of capitalized software and technology development costs 827 - | Impairment charge of ROU asset 140 - | Impairment charge of intangible assets - 11,958 | Impairment of investment in privately-held company - 50 | Deferred income taxes ( 479 ( 2,502 | Change in assets and liabilities: | Trade accounts receivable 242 ( 523 | Prepaid expenses and other current assets ( 78 ( 24 | Other assets ( 94 45 | Trade accounts payable and accrued expenses 378 722 | Deferred revenues 2,263 685 | Net cash provided by operating activities 3,422 5,850 | Investing activities | Capitalized software and technology development costs ( 466 ( 1,147 | Purchase of property and equipment ( 83 ( 47 | Net cash used in investing activities ( 549 ( 1,194 | Financing activities | Purchase of treasury stock in connection with share buyback program and stock awards vesting ( 4,433 ( 646 | Prepayment of term loan - ( 2,000 | Proceeds from exercise of stock options 62 3 | Net cash used in financing activities ( 4,371 ( 2,643 | Effect of exchange rate ch",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-79a150cf3a",
+   "accession": "0001213900-24-091735",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge.htm",
+   "filed": "2024-10-29",
+   "section": "10-K table block 567",
+   "locator": "ea0218596-10k_zedge.htm#block=567;char=247737",
+   "text": "Year Ended July 31, 2024 2023 | Operating activities | Net loss ( 9,171 ( 6,102 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 56 60 | Amortization of intangible assets 1,382 2,316 | Amortization of capitalized software and technology development costs 1,016 893 | Amortization of deferred financing costs 15 3 | Stock-based compensation 2,141 2,519 | Impairment charge of intangible assets 11,958 - | Impairment of investment in privately-held company 50 - | Deferred income taxes ( 2,502 ( 981 | Impairment charge of goodwill - 8,727 | Change in fair value of contingent consideration - ( 1,943 | Change in assets and liabilities: | Trade accounts receivable ( 523 ( 472 | Prepaid expenses and other current assets ( 24 ( 173 | Other assets 45 14 | Trade accounts payable and accrued expenses 722 ( 711 | Deferred revenue 685 ( 988 | Net cash provided by operating activities 5,850 3,162 | Investing activities | Final payment for asset acquisitions - ( 962 | Capitalized software and technology development costs ( 1,147 ( 1,406 | Purchase of property and equipment ( 47 ( 54 | Net cash used in investing activities ( 1,194 ( 2,422 | Financing activities | Prepayment of term loan ( 2,000 - | Purchase of treasury stock in connection with share buyback program and stock awards vesting ( 646 ( 1,596 | Proceeds from exercise of stock options 3 1 | Proceeds from term loan - 2,000 | Payment of deferred financing costs - ( 18 | Net cash (used in) p",
+   "sha256": "682ff3b356a842f899e8ac18d83fc9ef774b40a6cf2edfeba39e71e43f5e8f05"
+  },
+  {
+   "evidence_id": "ev-83f04487ff",
+   "accession": "0001213900-24-091735",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge.htm",
+   "filed": "2024-10-29",
+   "section": "10-K table block 538",
+   "locator": "ea0218596-10k_zedge.htm#block=538;char=240402",
+   "text": "Exhibit Number Description of Exhibits | 3.01(1) Third Amended and Restated Certificate of Incorporation of Zedge, Inc. | 3.02(2) Second Amended and Restated By-Laws of Zedge, Inc. | 4.02(3) Description of the Registrant\u2019s Securities Registered Pursuant to Section 12 of the Securities Exchange Act of 1934. | 10.01(4) 2016 Stock Option and Incentive Plan, as Amended and Restated | 10.02(1) Transition Services Agreement | 10.03(1) Tax Separation Agreement | 10.04(5) Google Services Agreement between Zedge, Inc. and Google, Inc., dated June 18, 2014 | 10.05(6) Marketplace for Premier Publishers Agreement between Zedge, Inc. and MoPub, Inc., dated February 20, 2013 | 10.06(6) Zedge Holdings, Inc. 2008 Omnibus Stock Incentive Plan, as amended and restated on November 1, 2011 | 10.07(1) Form of ISO Stock Option Agreement | 10.08(1) Form of Nonqualified Stock Option Agreement | 10.09(1) Form of Restricted Stock Agreement | 10.10* Amended and Restated Loan and Security Agreement Modification Agreement between Zedge, Inc. and Western Alliance Bank, dated October 28, 2024 | 21.01* Subsidiaries of the Registrant | 23.01* Consent of UHY, LLP, Independent Registered Public Accounting Firm | 31.01* Certification of Chief Executive Officer pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | 31.02* Certification of Chief Financial Officer pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | 32.01* Certification of Chief Executive Officer pursuant to Section 906 of the Sarbanes",
+   "sha256": "682ff3b356a842f899e8ac18d83fc9ef774b40a6cf2edfeba39e71e43f5e8f05"
+  },
+  {
+   "evidence_id": "ev-690e028c3d",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K table block 605",
+   "locator": "ea0262035-10k_zedge.htm#block=605;char=268879",
+   "text": "Exhibit Number Description of Exhibits | 3.01(1) Third Amended and Restated Certificate of Incorporation of Zedge, Inc. | 3.02(2) Second Amended and Restated By-Laws of Zedge, Inc. | 4.02(3) Description of the Registrant\u2019s Securities Registered Pursuant to Section 12 of the Securities Exchange Act of 1934. | 10.01(4) 2016 Stock Option and Incentive Plan, as Amended and Restated | 10.02(1) Transition Services Agreement | 10.03(1) Tax Separation Agreement | 10.04(5) Google Services Agreement between Zedge, Inc. and Google, Inc., dated June 18, 2014 | 10.05(6) Marketplace for Premier Publishers Agreement between Zedge, Inc. and MoPub, Inc., dated February 20, 2013 | 10.06(6) Zedge Holdings, Inc. 2008 Omnibus Stock Incentive Plan, as amended and restated on November 1, 2011 | 10.07(1) Form of ISO Stock Option Agreement | 10.08(1) Form of Nonqualified Stock Option Agreement | 10.09(1) Form of Restricted Stock Agreement | 10.10(7) Amended and Restated Loan and Security Agreement Modification Agreement between Zedge, Inc. and Western Alliance Bank, dated October 28, 2024 | 19.01* Insider Trading Policy | 21.01* Subsidiaries of the Registrant | 23.01* Consent of UHY, LLP, Independent Registered Public Accounting Firm | 31.01* Certification of Chief Executive Officer pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | 31.02* Certification of Chief Financial Officer pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | 32.01* Certification of Chief Executive Officer pursu",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-07e9b0fa64",
+   "accession": "0001213900-24-091735",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge.htm",
+   "filed": "2024-10-29",
+   "section": "10-K text block 237",
+   "locator": "ea0218596-10k_zedge.htm#block=237;char=80112",
+   "text": "From time to time, we receive user feedback in connection with errors, flaws or failures and such errors, flaws or failures may also come to our attention during our internal testing process. We generally have been able to resolve such errors, flaws or failures in a timely manner, but we cannot assure you that we will be able to detect and resolve all of them effectively or in a timely manner. Errors, flaws or failures in our services and products may adversely affect user experience and cause our users to stop using our services and products, which could materially and adversely affect our business and results of operations. 23 Our marketing efforts to acquire new, and retain existing, customers may not be effective or cost-efficient, and may be affected by external factors beyond our control.",
+   "sha256": "682ff3b356a842f899e8ac18d83fc9ef774b40a6cf2edfeba39e71e43f5e8f05"
+  },
+  {
+   "evidence_id": "ev-79c0ce1344",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K text block 281",
+   "locator": "ea0262035-10k_zedge.htm#block=281;char=110149",
+   "text": "If we are unable to mitigate or respond to these and future developments, and alternative solutions do not become widely adopted by our advertisers, then targeting, measurement, and optimization capabilities will be materially and adversely affected, which would in turn negatively impact our advertising revenue. Our products may contain errors, flaws or failures that may only become apparent after their release. From time to time, we receive user feedback in connection with errors, flaws or failures and such errors, flaws or failures may also come to our attention during our internal testing process. We generally have been able to resolve such errors, flaws or failures in a timely manner, but we cannot assure you that we will be able to detect and resolve all of them effectively or in a timely manner.",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-fd147182d4",
+   "accession": "0001213900-24-091735",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge.htm",
+   "filed": "2024-10-29",
+   "section": "10-K text block 8",
+   "locator": "ea0218596-10k_zedge.htm#block=8;char=2700",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting stock held by non-affiliates of the registrant, based on the adjusted closing price on January 31, 2024 (the last business day of the registrant\u2019s most recently completed second fiscal quarter) of the Class B common stock of $3.26 per share, as reported on the New York Stock Exchange, was approximately $ 38.3 million.",
+   "sha256": "682ff3b356a842f899e8ac18d83fc9ef774b40a6cf2edfeba39e71e43f5e8f05"
+  },
+  {
+   "evidence_id": "ev-7d7abdbb9d",
+   "accession": "0001213900-24-091735",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390024091735/ea0218596-10k_zedge.htm",
+   "filed": "2024-10-29",
+   "section": "10-K text block 218",
+   "locator": "ea0218596-10k_zedge.htm#block=218;char=65458",
+   "text": "Our preparation of financial statements in conformity with generally accepted accounting principles in the United States requires us to make certain estimates and assumptions that affect the reported amount of assets and liabilities and the disclosure of contingent liabilities as of the date of the financial statements and the reported amount of revenues and expenses during the reporting period. For example, we make certain assumptions about the interpretation of these principles and accounting treatment of our useful lives of tangible and intangible assets, fair value of contingent consideration, and allowance for credit losses. If these assumptions turn out to be incorrect, the outcomes may be materially higher or lower than expected for current and future periods, which could have a material adverse effect on our reported earnings.",
+   "sha256": "682ff3b356a842f899e8ac18d83fc9ef774b40a6cf2edfeba39e71e43f5e8f05"
+  },
+  {
+   "evidence_id": "ev-ea8d98c48b",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K text block 8",
+   "locator": "ea0262035-10k_zedge.htm#block=8;char=2700",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting stock held by non-affiliates of the registrant, based on the adjusted closing price on January 31, 2025 (the last business day of the registrant\u2019s most recently completed second fiscal quarter) of the Class B common stock of $2.71 per share, as reported on the New York Stock Exchange, was approximately $ 37.9 million.",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-42646343b0",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K text block 261",
+   "locator": "ea0262035-10k_zedge.htm#block=261;char=95024",
+   "text": "Our preparation of financial statements in conformity with generally accepted accounting principles in the United States requires us to make certain estimates and assumptions that affect the reported amount of assets and liabilities and the disclosure of contingent liabilities as of the date of the financial statements and the reported amount of revenues and expenses during the reporting period. For example, we make certain assumptions about the interpretation of these principles and accounting treatment of our useful lives of tangible and intangible assets, fair value of contingent consideration, and allowance for credit losses. If these assumptions turn out to be incorrect, the outcomes may be materially higher or lower than expected for current and future periods, which could have a material adverse effect on our reported earnings.",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-28c6b7311c",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K text block 502",
+   "locator": "ea0262035-10k_zedge.htm#block=502;char=222406",
+   "text": "If the projected undiscounted future cash flows are less than the carrying value of the asset, we will record an impairment loss, if any, based on the difference between the estimated fair value and the carrying value of the asset. We generally measure fair value by considering sale prices for similar assets or by discounting estimated future cash flows from such asset using an appropriate discount rate. Cash flow projections and fair value estimates require significant estimates and assumptions by management. Should the estimates and assumptions prove to be incorrect, we may be required to record impairments in future periods and such impairments could be material. 55 Intangible assets are carried at cost, less accumulated amortization, unless a determination has been made that their value has been impaired.",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  },
+  {
+   "evidence_id": "ev-099ba69aa1",
+   "accession": "0001213900-25-103098",
+   "url": "https://www.sec.gov/Archives/edgar/data/1667313/000121390025103098/ea0262035-10k_zedge.htm",
+   "filed": "2025-10-28",
+   "section": "10-K text block 665",
+   "locator": "ea0262035-10k_zedge.htm#block=665;char=294556",
+   "text": "If the projected undiscounted future cash flows are less than the carrying value of the asset, we will record an impairment loss, if any, based on the difference between the estimated fair value and the carrying value of the asset. We generally measure fair value by considering sale prices for similar assets or by discounting estimated future cash flows from such asset using an appropriate discount rate. Cash flow projections and fair value estimates require significant estimates and assumptions by management. Should the estimates and assumptions prove to be incorrect, we may be required to record impairments in future periods and such impairments could be material. Intangible assets are carried at cost, less accumulated amortization, unless a determination has been made that their value has been impaired.",
+   "sha256": "4a88df0a1f2b0599438bc3c6f3333b0467202ac6dc41766dc7a97a68c1a3ecb5"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-08-01",
+      "end": "2024-07-31"
+     },
+     "selected": [
+      "0001213900-24-091735 10-K 2024-10-29",
+      "0001213900-25-103098 10-K 2025-10-28"
+     ],
+     "excluded_count": 42,
+     "excluded_sample": [
+      [
+       "0001213900-26-113312",
+       "10-K",
+       "2026-10-28",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-091735",
+     "10-K",
+     "2024-10-29",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-103098",
+     "10-K",
+     "2025-10-28",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-63872878e2",
+     "score": 11,
+     "accession": "0001213900-25-103098",
+     "block": 635,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-79a150cf3a",
+     "score": 9,
+     "accession": "0001213900-24-091735",
+     "block": 567,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-83f04487ff",
+     "score": 5,
+     "accession": "0001213900-24-091735",
+     "block": 538,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-690e028c3d",
+     "score": 5,
+     "accession": "0001213900-25-103098",
+     "block": 605,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-07e9b0fa64",
+     "score": 4,
+     "accession": "0001213900-24-091735",
+     "block": 237,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-79c0ce1344",
+     "score": 4,
+     "accession": "0001213900-25-103098",
+     "block": 281,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fd147182d4",
+     "score": 3,
+     "accession": "0001213900-24-091735",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7d7abdbb9d",
+     "score": 3,
+     "accession": "0001213900-24-091735",
+     "block": 218,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ea8d98c48b",
+     "score": 3,
+     "accession": "0001213900-25-103098",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-42646343b0",
+     "score": 3,
+     "accession": "0001213900-25-103098",
+     "block": 261,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-28c6b7311c",
+     "score": 3,
+     "accession": "0001213900-25-103098",
+     "block": 502,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-099ba69aa1",
+     "score": 3,
+     "accession": "0001213900-25-103098",
+     "block": 665,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

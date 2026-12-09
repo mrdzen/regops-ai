@@ -1,0 +1,97 @@
+{"annotator": "C", "cases": {
+"E46": {
+  "expected": "no_correction_found",
+  "original_value": "217540000", "original_accession": "0001562762-25-000040",
+  "revised_value": "217540000", "revised_accession": "0001562762-25-000074", "delta": "0",
+  "evidence": [
+    {"accession": "0001562762-25-000040", "doc": "tbbk-20241231x10k.htm", "quote": "Income tax expense 74,616 64,478 47,701 Net income $ 217,540 $ 192,296 $ 130,213"},
+    {"accession": "0001562762-25-000074", "doc": "tbbk-20241231x10ka.htm", "quote": "the financial statements for the fiscal year ended December 31, 2024 contained in this Form 10-K/A have been revised to reflect a reserve on the ending balance of certain consumer fintech loans. There was no impact to net income"},
+    {"accession": "0001562762-25-000074", "doc": "tbbk-20241231x10ka.htm", "quote": "Income tax expense 74,616 64,478 47,701 Net income $ 217,540 $ 192,296 $ 130,213"},
+    {"accession": "0001295401-26-000002", "doc": "tbbk-20251231x10k.htm", "quote": "Income tax expense 74,824 74,616 64,478 Net income $ 228,213 $ 217,540 $ 192,296"}
+  ],
+  "confidence": "high",
+  "notes": "The Bancorp filed its 10-K before the auditors approved it, so it filed an Item 4.02. The 10-K/A revised the reserve on consumer fintech loans, offset by the credit enhancement in non-interest income, with no net income impact. FY2024 net income is $217,540 thousand in the original 10-K, the 10-K/A and the FY2025 10-K. The original 10-K is itself one of the filings declared non-reliable."},
+"E47": {
+  "expected": "confirmed_correction",
+  "original_value": "14634000", "original_accession": "0001479681-25-000022",
+  "revised_value": "21217000", "revised_accession": "0001628280-25-052951", "delta": "6583000",
+  "evidence": [
+    {"accession": "0001479681-25-000022", "doc": "nutx-20250331x10q.htm", "quote": "Net income (loss) attributable to Nutex Health Inc. $ 14,634 $ ( 364 )"},
+    {"accession": "0001628280-25-052951", "doc": "nutx-20250331.htm", "quote": "Net income attributable to Nutex Health Inc. 14,634 6,583 21,217"},
+    {"accession": "0001628280-26-028849", "doc": "nutx-20260331.htm", "quote": "Net income attributable to Nutex Health Inc. $ 46,807 $ 21,217"}
+  ],
+  "confidence": "high",
+  "notes": "Nutex Health has noncontrolling interests, so the value used is 'Net income (loss) attributable to Nutex Health Inc.' for the three months ended March 31, 2025, in thousands. The 10-Q/A restatement cut corporate stock-based compensation by 8,452 and raised tax by 1,869. Net income attributable to Nutex rose by 6,583, and the NCI share (29,589) is unchanged. Consolidated net income went from 44,223 to 50,806. The Q1 2026 10-Q shows the same restated 21,217."},
+"E48": {
+  "expected": "confirmed_correction",
+  "original_value": "-450872000", "original_accession": "0000950170-25-031056",
+  "revised_value": "-459891000", "revised_accession": "0000950170-25-075366", "delta": "-9019000",
+  "evidence": [
+    {"accession": "0000950170-25-031056", "doc": "adtn-20241231.htm", "quote": "Net Loss attributable to ADTRAN Holdings, Inc. $ ( 450,872 ) $ ( 266,289 ) $ ( 2,037 )"},
+    {"accession": "0000950170-25-075366", "doc": "adtn-20241231.htm", "quote": "Net Loss attributable to ADTRAN Holdings, Inc. $ ( 450,872 ) $ ( 9,019 ) $ ( 459,891 )"},
+    {"accession": "0001193125-26-073878", "doc": "adtn-20251231.htm", "quote": "Net Loss attributable to ADTRAN Holdings, Inc. $ ( 45,656 ) $ ( 459,891 ) $ ( 268,852 )"}
+  ],
+  "confidence": "high",
+  "notes": "ADTRAN Holdings has a noncontrolling interest in Adtran Networks SE, so the value used is 'Net Loss attributable to ADTRAN Holdings, Inc.' for FY2024, in thousands. The 10-K/A restatement mainly reflects an inventory adjustment at Adtran Networks that raised cost of goods sold, plus a tax effect. Net loss rose by 9,019, and the NCI share (9,824) is unchanged. Consolidated net loss went from (441,048) to (450,067). The FY2025 10-K shows the same restated (459,891)."},
+"E49": {
+  "expected": "confirmed_correction",
+  "original_value": "-42632000", "original_accession": "0001634117-25-000004",
+  "revised_value": "-42821000", "revised_accession": "0001634117-26-000018", "delta": "-189000",
+  "evidence": [
+    {"accession": "0001634117-25-000004", "doc": "bned-20250125.htm", "quote": "Net Income (loss) $ 7,112 $ ( 9,639 ) $ ( 42,632 ) $ ( 35,847 )"},
+    {"accession": "0001634117-25-000038", "doc": "bned-20250503.htm", "quote": "39 Weeks Ended January 25, 2025 ... As Previously Reported Adjustment As Restated ... Net loss $ ( 42,632 ) $ ( 189 ) $ ( 42,821 )"},
+    {"accession": "0001634117-26-000018", "doc": "bned-20260131.htm", "quote": "39 weeks ended January 31, 2026 January 25, 2025 As Restated Cash flows from operating activities: Net income (loss) $ 13,388 $ ( 42,821 )"}
+  ],
+  "confidence": "high",
+  "notes": "Barnes & Noble Education: the period is the 39 weeks (nine months year-to-date) from 2024-04-28 to 2025-01-25, in thousands, and there is no NCI. The restatement corrected cost of digital sales, store operating agreements under ASC 842, write-offs of aged rental inventory and other errors. The restated 39-week net loss is (42,821) against (42,632) originally, and the -189 net reflects large offsetting pre-tax and tax adjustments. The restatement first appeared in the FY2025 10-K (0001634117-25-000038), and the Q3 FY2026 10-Q repeats it as 'As Restated'."},
+"C09": {
+  "expected": "no_correction_found",
+  "original_value": "-146979000", "original_accession": "0001142750-25-000011",
+  "revised_value": "-146979000", "revised_accession": "0001628280-26-009918", "delta": "0",
+  "evidence": [
+    {"accession": "0001142750-25-000011", "doc": "amn-20241231.htm", "quote": "Net income (loss) $ ( 146,979 ) $ 210,679 $ 444,050"},
+    {"accession": "0001628280-26-009918", "doc": "amn-20251231.htm", "quote": "Net income (loss) $ ( 95,702 ) $ ( 146,979 ) $ 210,679"}
+  ],
+  "confidence": "high",
+  "notes": "AMN Healthcare FY2024, in thousands, with no NCI. The value matches in both 10-Ks. No 8-K with Item 4.02 was filed between 2024-12-31 and 2026-06-30."},
+"C10": {
+  "expected": "no_correction_found",
+  "original_value": "98819000", "original_accession": "0000950170-25-026688",
+  "revised_value": "98819000", "revised_accession": "0001193125-26-076499", "delta": "0",
+  "evidence": [
+    {"accession": "0000950170-25-026688", "doc": "mfic-20241231.htm", "quote": "Net Increase (Decrease) in Net Assets Resulting from Operations $ 98,819 $ 118,760 $ 22,940"},
+    {"accession": "0001193125-26-076499", "doc": "mfic-20251231.htm", "quote": "Net Increase (Decrease) in Net Assets Resulting from Operations $ 63,169 $ 98,819 $ 118,760"}
+  ],
+  "confidence": "medium",
+  "notes": "MidCap Financial Investment Corp is a BDC, and its bottom line is 'Net Increase (Decrease) in Net Assets Resulting from Operations', in thousands. I used that line as net income; it is not net investment income (133,296). The value matches in both 10-Ks, and no 8-K with Item 4.02 was filed after period end. Confidence is medium only because of the concept mapping."},
+"C11": {
+  "expected": "no_correction_found",
+  "original_value": "362065000", "original_accession": "0000950170-25-025702",
+  "revised_value": "362065000", "revised_accession": "0001193125-26-067030", "delta": "0",
+  "evidence": [
+    {"accession": "0000950170-25-025702", "doc": "saia-20241231.htm", "quote": "Income Tax Expense 113,943 111,370 110,626 Net Income $ 362,065 $ 354,857 $ 357,422"},
+    {"accession": "0001193125-26-067030", "doc": "saia-20251231.htm", "quote": "Income Tax Expense 82,353 113,943 111,370 Net Income $ 255,036 $ 362,065 $ 354,857"}
+  ],
+  "confidence": "high",
+  "notes": "Saia FY2024, in thousands, with no NCI. The value matches in both 10-Ks, and no 8-K with Item 4.02 was filed after period end."},
+"C12": {
+  "expected": "no_correction_found",
+  "original_value": "-8636000", "original_accession": "0001437749-25-010478",
+  "revised_value": "-8636000", "revised_accession": "0001437749-26-010712", "delta": "0",
+  "evidence": [
+    {"accession": "0001437749-25-010478", "doc": "bdco20241231_10k.htm", "quote": "Income tax benefit 1,529 485 Net income (loss) $ ( 8,636 ) $ 31,011"},
+    {"accession": "0001437749-26-010712", "doc": "bdco20251231_10k.htm", "quote": "Income tax benefit 1,307 1,529 Net loss $ ( 5,601 ) $ ( 8,636 )"}
+  ],
+  "confidence": "high",
+  "notes": "Blue Dolphin Energy FY2024, in thousands, with no NCI. The value matches in both 10-Ks. The only Item 4.02 8-K on record is from 2005, and none was filed after 2024-12-31."},
+"C13": {
+  "expected": "no_correction_found",
+  "original_value": "4667000000", "original_accession": "0000899051-25-000015",
+  "revised_value": "4667000000", "revised_accession": "0000899051-26-000031", "delta": "0",
+  "evidence": [
+    {"accession": "0000899051-25-000015", "doc": "all-20241231.htm", "quote": "Net income (loss) 4,599 ( 213 ) ( 1,342 ) Less: Net loss attributable to noncontrolling interest ( 68 ) ( 25 ) ( 53 ) Net income (loss) attributable to Allstate 4,667 ( 188 ) ( 1,289 )"},
+    {"accession": "0000899051-26-000031", "doc": "all-20251231.htm", "quote": "Net income (loss) 10,266 4,599 ( 213 ) Less: Net loss attributable to noncontrolling interest ( 16 ) ( 68 ) ( 25 ) Net income (loss) attributable to Allstate 10,282 4,667 ( 188 )"}
+  ],
+  "confidence": "high",
+  "notes": "Allstate has a noncontrolling interest, so the value used is 'Net income (loss) attributable to Allstate', in millions. That excludes consolidated 4,599 and the 4,550 applicable to common shareholders after preferred dividends. The value matches in both 10-Ks, and no 8-K with Item 4.02 was filed after period end."}
+}}

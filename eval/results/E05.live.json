@@ -1,0 +1,829 @@
+{
+ "report": {
+  "case_id": "E05",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:51:09+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E05:0001641172-25-011821->0001641172-25-024207",
+  "confirming_evidence_ids": [
+   "ev-b071734084"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E05:0001641172-25-011821->0001641172-25-024207",
+   "case_id": "E05",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001854963",
+    "entity": "SHF Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-313627",
+    "raw_value": "-313627",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-011821",
+     "form": "10-Q",
+     "filed": "2025-05-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225011821/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000254",
+     "sha256": "7b08a5bb506e9b96b1b69652ae5ab890d33ac7622a0e0a3c6aeedf39cae18129",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001854963",
+    "entity": "SHF Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-827199",
+    "raw_value": "-827199",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-024207",
+     "form": "10-Q/A",
+     "filed": "2025-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa_htm.xml",
+     "locator": "xbrl:form10-qa_htm.xml#Fact000256",
+     "sha256": "080770b6187bc098e2ff5eb5302d94e7cdfaa61cfab55a8d53466d8db407e44a",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-513572",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-313627",
+   "raw_value": "-313627",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011821",
+    "form": "10-Q",
+    "filed": "2025-05-21",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-011821:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024207",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-024207:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-023748",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-023748:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-027258",
+    "form": "S-1/A",
+    "filed": "2026-06-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-027258:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-023748",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001493152-26-023748:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-027258",
+    "form": "S-1/A",
+    "filed": "2026-06-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854963.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001493152-26-027258:None",
+    "sha256": "0b79c777d74af07bd2b951079cf91d7ecbd2264866fb27908907f8771336dc15",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-313627",
+   "raw_value": "-313627",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011821",
+    "form": "10-Q",
+    "filed": "2025-05-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225011821/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000254",
+    "sha256": "7b08a5bb506e9b96b1b69652ae5ab890d33ac7622a0e0a3c6aeedf39cae18129",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-313627",
+   "raw_value": "-313627",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011821",
+    "form": "10-Q",
+    "filed": "2025-05-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225011821/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000302",
+    "sha256": "7b08a5bb506e9b96b1b69652ae5ab890d33ac7622a0e0a3c6aeedf39cae18129",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024207",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000256",
+    "sha256": "080770b6187bc098e2ff5eb5302d94e7cdfaa61cfab55a8d53466d8db407e44a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024207",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000304",
+    "sha256": "080770b6187bc098e2ff5eb5302d94e7cdfaa61cfab55a8d53466d8db407e44a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-313627",
+   "raw_value": "-313627",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-024207",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000644[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "080770b6187bc098e2ff5eb5302d94e7cdfaa61cfab55a8d53466d8db407e44a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-513572",
+   "raw_value": "-513572",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-024207",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000645[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "080770b6187bc098e2ff5eb5302d94e7cdfaa61cfab55a8d53466d8db407e44a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-023748",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000415",
+    "sha256": "7bc86da499b3b320049bc66526b99cdc239abf146598c6ed20a1e484848e7422",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-023748",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000416",
+    "sha256": "7bc86da499b3b320049bc66526b99cdc239abf146598c6ed20a1e484848e7422",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854963",
+   "entity": "SHF Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827199",
+   "raw_value": "-827199",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-023748",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact001066",
+    "sha256": "7bc86da499b3b320049bc66526b99cdc239abf146598c6ed20a1e484848e7422",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-beb9e305d5",
+   "accession": "0001641172-25-024207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 34",
+   "locator": "form10-qa.htm#block=34;char=8448",
+   "text": "For the three months ended March 31, | 2025 2024 | (As Restated) | Revenue 1,932,352 4,050,799 | Operating Expenses | Compensation and employee benefits (As Restated) 1,372,481 2,280,038 | General and administrative expenses 990,826 984,220 | Professional services (As Restated) 1,499,534 460,950 | Rent expense 61,006 69,437 | Provision (benefit) for credit losses - ( 68,787 | Total operating expenses 3,923,847 3,725,858 | Operating (loss)/income ( 1,991,495 324,941 | Other (income)/expenses | Change in the fair value of deferred consideration ( 161,000 ( 184,535 | Interest expense 112,786 154,172 | Change in fair value of warrant liabilities ( 1,116,082 ( 1,255,487 | Total other (income)/expenses ( 1,164,296 ( 1,285,850 | Net (loss)/income before income tax ( 827,199 1,610,791 | Income tax benefit - 438,885 | Net (loss)/income ( 827,199 2,049,676 | Weighted average shares outstanding, basic 2,786,538 2,760,680 | Basic net (loss)/income per share (As Restated) ( 0.30 0.74 | Weighted average shares outstanding, diluted 2,786,538 2,813,404 | Diluted (loss)/income per share (As Restated) ( 0.30 0.73",
+   "sha256": "75ea9a2ac4cdd15c5c91a700a58ea9fb6c26868ff500abca92968209c794ec1c"
+  },
+  {
+   "evidence_id": "ev-b35b76bb18",
+   "accession": "0001641172-25-024207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 46",
+   "locator": "form10-qa.htm#block=46;char=8977",
+   "text": "For the three months ended March 31, | 2025 2024 | (As Restated) | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss)/income (As Restated) ( 827,199 2,049,676 | Adjustments to reconcile net (loss)/income to net cash provided by/ (used in) operating activities: | Depreciation and amortization expense 1,441 195,709 | Stock compensation expense (As Restated) 750,027 562,330 | Amortization of marketing costs settled with common stock 50,000 - | Amortization of deferred origination fees - ( 27,970 | Provision (benefit) for credit losses - ( 68,787 | Income tax benefit - ( 438,885 | Change in the fair value of deferred consideration ( 161,000 ( 184,535 | Change in fair value of warrant ( 1,116,082 ( 1,255,487 | Changes in operating assets and liabilities: | Right-to-use asset (net) ( 892 9,552 | Accounts receivable \u2013 trade 43,813 ( 31,333 | Accounts receivable \u2013 related party 333,947 983,930 | Prepaid expenses 101,005 77,303 | Accrued interest receivable 13,418 ( 3,111 | Other current assets - 82,657 | Other current liabilities 17,016 10,048 | Accounts payable 126,924 ( 38,153 | Accounts payable \u2013 related party 82,220 ( 451,622 | Accrued expenses ( 535,902 ( 363,347 | Contract liabilities ( 19,230 ( 19,230 | Net deferred indemnified loan origination fees - 386,602 | Security deposit ( 236 ( 224 | Net cash provided by (used in) operating activities ( 1,140,730 1,475,123 | CASH FLOWS PROVIDED BY INVESTING ACTIVITIES: | Net proceeds from loan repayment 3,245 3,014 | Net cash provided ",
+   "sha256": "75ea9a2ac4cdd15c5c91a700a58ea9fb6c26868ff500abca92968209c794ec1c"
+  },
+  {
+   "evidence_id": "ev-a844300786",
+   "accession": "0001641172-25-011821",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225011821/form10-q.htm",
+   "filed": "2025-05-21",
+   "section": "10-Q table block 40",
+   "locator": "form10-q.htm#block=40;char=6516",
+   "text": "For the three months ended March 31, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss)/income ( 313,627 2,049,676 | Adjustments to reconcile net (loss)/income to net cash provided by/ (used in) operating activities: | Depreciation and amortization expense 1,441 195,709 | Stock compensation expense 236,455 562,330 | Amortization of marketing costs settled with common stock 50,000 - | Amortization of deferred origination fees - ( 27,970 | Provision (benefit) for credit losses - ( 68,787 | Income tax benefit - ( 438,885 | Change in the fair value of deferred consideration ( 161,000 ( 184,535 | Change in fair value of warrant ( 1,116,082 ( 1,255,487 | Changes in operating assets and liabilities: | Right-to-use asset (net) ( 892 9,552 | Accounts receivable \u2013 trade 43,813 ( 31,333 | Accounts receivable \u2013 related party 333,947 983,930 | Prepaid expenses 101,005 77,303 | Accrued interest receivable 13,418 ( 3,111 | Other current assets - 82,657 | Other current liabilities 17,016 10,048 | Accounts payable 126,924 ( 38,153 | Accounts payable \u2013 related party 82,220 ( 451,622 | Accrued expenses ( 535,902 ( 363,347 | Contract liabilities ( 19,230 ( 19,230 | Net deferred indemnified loan origination fees - 386,602 | Security deposit ( 236 ( 224 | Net cash provided by (used in) operating activities ( 1,140,730 1,475,123 | CASH FLOWS PROVIDED BY INVESTING ACTIVITIES: | Net proceeds from loan repayment 3,245 3,014 | Net cash provided by investing activities 3,245 3,014 | CASH F",
+   "sha256": "38f10c4aab2bf7d2aafe23dae86484b4061379179c267c981b29d12138e8eb72"
+  },
+  {
+   "evidence_id": "ev-f3fcdb1d15",
+   "accession": "0001493152-26-023748",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q table block 73",
+   "locator": "form10-q.htm#block=73;char=20751",
+   "text": "\u25cf Loan Program Income Loa n program income represents the Company\u2019s allocated share of interest earned on cannabis-related business loans originated by PCCU. Under the Amended CAA, the Company\u2019s share of loan program income was determined by a loan yield allocation formula that incorporated the Constant Maturity U.S. Treasury Rate published by the Federal Reserve, along with a proprietary risk rating formula to determine the allocation between the Company and PCCU. Under this formula, the Company received approximately 35 % of net interest income on applicable loans, with the remainder retained by PCCU. Effective October 1, 2025, the Second Amended CAA superseded the yield allocation formula and replaced it with a fixed split under which the Company receives up to 65 % of net interest income on applicable loans, with PCCU retaining the remaining 35 %. The fixed split is not subject to variation by risk rating or risk-based pricing methodology. If the Company determines that an adjustment to its indemnification obligation is required to maintain compliance with Nasdaq listing requirements, the Company\u2019s share of loan program income will be adjusted by a corresponding amount on a go-forward basis for the applicable loans.",
+   "sha256": "19996d74682cdf17affa2857af0e62f440bf97ffc4585624141e2248971cd946"
+  },
+  {
+   "evidence_id": "ev-15395edc2f",
+   "accession": "0001641172-25-025203",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225025203/form8-ka.htm",
+   "filed": "2025-08-22",
+   "section": "8-K/A text block 12",
+   "locator": "form8-ka.htm#block=12;char=2925",
+   "text": "The fair value of certain stock option awards was not calculated correctly for the Non-Reliance Period. The Black-Scholes option pricing model contained incorrect inputs, specifically for the expected term and stock price, which required adjustment to properly determine the fair value of the awards. This restatement is expected to result in an increase of approximately $500,000 to previously reported operating expenses and net loss for the Non-Reliance Period. Subsequent to the filing of the Original Form 8-K, the Company completed its restatement of the affected financial statements and, on August 14, 2025, filed an amendment to the Company\u2019s Quarterly Report on Form 10-Q for the three months ended March 31, 2025, that includes the restated financial statements.",
+   "sha256": "e7fe7ed3b01c2e29e23a2810556624a8279696ea0fa044179622bf8acd418383"
+  },
+  {
+   "evidence_id": "ev-e6f1f4d7ba",
+   "accession": "0001493152-26-023748",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q text block 333",
+   "locator": "form10-q.htm#block=333;char=119517",
+   "text": "Operating cash flows for the three months ended March 31, 2026 improved as compared to the three months ended March 31, 2025 primarily due to changes to operating assets and liabilities that totaled $0.8 million, which were offset by net loss of $1.8 million and $0.07 million reduction from non-cash adjustments to reconcile net loss to net cash used in operating activities. For the period ended March 31, 2025, the Company used approximately $1.1 million of cash from operating activities, including net loss of $0.8 million and non-cash adjustments to reconcile net income to net cash used in operating activities of $0.5 million that were offset by $0.2 million of changes to operating cash assets and liabilities. For the three months ended March 31, 2026 and March 31, 2025, the cash flow from investing activities was nil.",
+   "sha256": "19996d74682cdf17affa2857af0e62f440bf97ffc4585624141e2248971cd946"
+  },
+  {
+   "evidence_id": "ev-a6aedef7c4",
+   "accession": "0001641172-25-024157",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024157/form8-k.htm",
+   "filed": "2025-08-14",
+   "section": "8-K text block 10",
+   "locator": "form8-k.htm#block=10;char=2252",
+   "text": "The Black-Scholes option pricing model contained incorrect inputs, specifically for the expected term and stock price, which required adjustment to properly determine the fair value of the awards. This restatement is expected to result in an increase of approximately $500,000 to previously reported operating expenses and net loss for the Non-Reliance Period. The Company is working to complete its restatement of the affected financial statements and plans to file an amendment to the Company\u2019s Quarterly Report on Form 10-Q for the three months ended March 31, 2025, that reflects this restatement as soon as practicable.",
+   "sha256": "68d0cefa9914b3c63ea3f0798ef900135d29f650e68f23b2bb765b04683e4334"
+  },
+  {
+   "evidence_id": "ev-b071734084",
+   "accession": "0001641172-25-024207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 303",
+   "locator": "form10-qa.htm#block=303;char=94866",
+   "text": "Three Months Ended March 31, 2025 As previously stated Adjustments Three Months Ended March 31, 2025 As Restated Three Months Ended March 31, 2024 | Net loss (As Restated) (313,627 (513,572 (827,199 2,049,676 | Interest expense 112,786 - 112,786 154,172 | Depreciation and amortization 1,441 - 1,441 195,709 | Provision (benefit) for income taxes - - - (438,885 | EBITDA (199,400 (513,572 (712,972 1,960,672 | Other adjustments \u2013 | Credit loss (benefit) expense - - - (68,787 | Change in the fair value of warrants and forward purchase derivatives (1,116,082 - (1,116,082 (1,255,487 | Change in the fair value of deferred consideration (161,000 - (161,000 (184,535 | Deferred loan origination fees and costs - - - 23,373 | Stock based compensation (As Restated) 249,239 513,572 762,811 612,124 | Adjusted EBITDA (1,227,243 - (1,227,243 1,087,360",
+   "sha256": "75ea9a2ac4cdd15c5c91a700a58ea9fb6c26868ff500abca92968209c794ec1c"
+  },
+  {
+   "evidence_id": "ev-b8d7c31663",
+   "accession": "0001641172-25-024207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 171",
+   "locator": "form10-qa.htm#block=171;char=52085",
+   "text": "For the three months ended March 31 2025 2024 | Net (loss)/profit ( 827,199 2,049,676 | Weighted average shares outstanding \u2013 basic (As Restated) 2,786,538 2,760,680 | Basic net (loss)/earnings per share ( 0.30 0.74 | Weighted average shares outstanding \u2013 diluted (As Restated) 2,786,538 2,813,404 | Diluted net (loss)/earnings per share ( 0.30 0.73",
+   "sha256": "75ea9a2ac4cdd15c5c91a700a58ea9fb6c26868ff500abca92968209c794ec1c"
+  },
+  {
+   "evidence_id": "ev-8cca4c4b25",
+   "accession": "0001641172-25-024157",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024157/form8-k.htm",
+   "filed": "2025-08-14",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=1399",
+   "text": "On August 13, 2025, the management of SHF Holdings, Inc. (the \u201cCompany\u201d) and the Audit Committee of the Company\u2019s board of directors concluded that the Company\u2019s unaudited consolidated financial statements for the three months ended March 31, 2025 (the \u201cNon-Reliance Period\u201d), previously filed with the Securities and Exchange Commission on May 16, 2025, should no longer be relied upon due to an error in the calculation of stock-based compensation expense. Similarly, any previously issued or filed reports, press releases, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Period should no longer be relied upon. The fair value of certain stock option awards was not calculated correctly for the Non-Reliance Period.",
+   "sha256": "68d0cefa9914b3c63ea3f0798ef900135d29f650e68f23b2bb765b04683e4334"
+  },
+  {
+   "evidence_id": "ev-24efa4c868",
+   "accession": "0001641172-25-024207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 85",
+   "locator": "form10-qa.htm#block=85;char=26456",
+   "text": "Three Months Ended March 31, 2025 As previously stated Adjustments (1) Three Months Ended March 31, 2025 As Restated | Net loss after tax ( 313,627 ( 513,572 ( 827,199 | Basic net loss per share ( 0.11 ( 0.19 ( 0.30 | Diluted net loss per share ( 0.11 ( 0.19 ( 0.30",
+   "sha256": "75ea9a2ac4cdd15c5c91a700a58ea9fb6c26868ff500abca92968209c794ec1c"
+  },
+  {
+   "evidence_id": "ev-a58f99c752",
+   "accession": "0001493152-26-023748",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854963/000149315226023748/form10-q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q table block 49",
+   "locator": "form10-q.htm#block=49;char=11605",
+   "text": "For The Three Months Ended March 31, | 2026 2025 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,779,217 ( 827,199 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization expense - 1,441 | Amortization of contract asset 129,072 - | Stock compensation expense 58,908 750,027 | Loss on ELOC share settlements 27,880 - | Amortization of share-based consulting services 52,750 - | Amortization of marketing costs settled with common stock - 50,000 | Lease expense ( 4,757 892 | Credit benefit ( 316,576 - | Change in the fair value of deferred consideration - ( 161,000 | Change in fair value of warrant liabilities ( 16,599 ( 1,116,082 | Changes in operating assets and liabilities: | Accounts receivable \u2013 trade 1,109 43,813 | Accounts receivable \u2013 related party 284,583 333,947 | Prepaid expenses 158,897 101,005 | Accrued interest receivable - 13,418 | Other current liabilities ( 110,689 17,016 | Accounts payable 683,824 126,924 | Accounts payable \u2013 related party ( 9,614 82,220 | Accrued expenses ( 238,331 ( 535,902 | Contract liabilities 103 ( 19,230 | Other assets - ( 236 | Net cash used in operating activities ( 1,078,657 ( 1,140,730 | CASH FLOWS FROM INVESTING ACTIVITIES: | Net proceeds from loan repayment - 3,245 | Proceeds from redemption of investment 25,017 - | Net cash provided by investing activities 25,017 3,245 | CASH FLOWS FROM FINANCING ACTIVITIES: | Repayment of senior secured promissory note - ( 255,765 | Procee",
+   "sha256": "19996d74682cdf17affa2857af0e62f440bf97ffc4585624141e2248971cd946"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 9
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001641172-25-011821 10-Q 2025-05-21",
+      "0001641172-25-024215 10-Q 2025-08-14",
+      "0001641172-25-024207 10-Q/A 2025-08-14",
+      "0001493152-25-021644 10-Q 2025-11-12",
+      "0001493152-26-016778 10-K 2026-04-15",
+      "0001493152-26-023748 10-Q 2026-05-15"
+     ],
+     "excluded_count": 19,
+     "excluded_sample": [
+      [
+       "0001493152-26-050640",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-036606",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001641172-25-011821",
+     "10-Q",
+     "2025-05-21",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-024207",
+     "10-Q/A",
+     "2025-08-14",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-024157",
+     "8-K",
+     "2025-08-14",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-025203",
+     "8-K/A",
+     "2025-08-22",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-26-023748",
+     "10-Q",
+     "2026-05-15",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-beb9e305d5",
+     "score": 35,
+     "accession": "0001641172-25-024207",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b35b76bb18",
+     "score": 16,
+     "accession": "0001641172-25-024207",
+     "block": 46,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a844300786",
+     "score": 13,
+     "accession": "0001641172-25-011821",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f3fcdb1d15",
+     "score": 13,
+     "accession": "0001493152-26-023748",
+     "block": 73,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-15395edc2f",
+     "score": 11,
+     "accession": "0001641172-25-025203",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e6f1f4d7ba",
+     "score": 10,
+     "accession": "0001493152-26-023748",
+     "block": 333,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a6aedef7c4",
+     "score": 9,
+     "accession": "0001641172-25-024157",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b071734084",
+     "score": 9,
+     "accession": "0001641172-25-024207",
+     "block": 303,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b8d7c31663",
+     "score": 8,
+     "accession": "0001641172-25-024207",
+     "block": 171,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8cca4c4b25",
+     "score": 7,
+     "accession": "0001641172-25-024157",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-24efa4c868",
+     "score": 7,
+     "accession": "0001641172-25-024207",
+     "block": 85,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a58f99c752",
+     "score": 7,
+     "accession": "0001493152-26-023748",
+     "block": 49,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 2,
+   "E07": 2,
+   "E08": 2,
+   "E09": 2,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 215
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 4
+ }
+}

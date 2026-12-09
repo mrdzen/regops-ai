@@ -1,0 +1,648 @@
+{
+ "report": {
+  "case_id": "P01_FILED",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:56+00:00",
+  "as_of": "2025-04-07",
+  "status": "confirmed_correction",
+  "comparison_id": "P01_FILED:0001829126-24-007426->0001829126-25-002438",
+  "confirming_evidence_ids": [
+   "ev-ef39ab3315",
+   "ev-42c69135dd",
+   "ev-3b6b21542f",
+   "ev-d02bd20536"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "P01_FILED:0001829126-24-007426->0001829126-25-002438",
+   "case_id": "P01_FILED",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed; mapping us-gaap:AccruedLiabilitiesCurrent -> us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent verified: 0001829126-25-002438 tags us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} as previously reported = 1666000, equal to us-gaap:AccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} in original filing 0001829126-24-007426",
+   "original": {
+    "cik": "0001820875",
+    "entity": "CXApp Inc.",
+    "concept": "us-gaap:AccruedLiabilitiesCurrent",
+    "period": {
+     "kind": "instant",
+     "start": null,
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "1666000",
+    "raw_value": "1666000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-24-007426",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+     "locator": "xbrl:cxappinc_10q_htm.xml#Fact000098",
+     "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001820875",
+    "entity": "CXApp Inc.",
+    "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+    "period": {
+     "kind": "instant",
+     "start": null,
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "2025000",
+    "raw_value": "2025000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-25-002438",
+     "form": "10-K",
+     "filed": "2025-04-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+     "locator": "xbrl:cxappinc_10k_htm.xml#Fact002639",
+     "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "359000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001829126-25-002438"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001820875",
+   "entity": null,
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001820875.json",
+    "locator": "companyfacts:us-gaap:AccruedLiabilitiesCurrentAndNoncurrent:USD:0001829126-24-007426:CY2024Q3I",
+    "sha256": "ec225d3cbc8900aa63267fca135763337176627a5cbab919f7539026df0a1595",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact000098",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact001502",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002633[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "359000",
+   "raw_value": "359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002637[srt:RestatementAxis=cxai:AdjustmentsToAccruedLegalFeesMember]",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2025000",
+   "raw_value": "2025000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-002438",
+    "form": "10-K",
+    "filed": "2025-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k_htm.xml",
+    "locator": "xbrl:cxappinc_10k_htm.xml#Fact002639",
+    "sha256": "ce0d62194ca53622aeb42e2fddd3d700d281eae2aa5bf01031c1b521eb6bd018",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-ef39ab3315",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 832",
+   "locator": "cxappinc_10k.htm#block=832;char=338414",
+   "text": "Nine Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | Operating activities | Net loss ( 15,430 ( 283 ( 359 ( 16,072 | Change in operating assets and liabilities: | Accrued liabilities 214 - 359 573 | Adjustments to reconcile net loss to net cash used in operating activities | Amortization of debt discount and deferred financing cost 678 310 - 988 | Accrued interest expense on promissory note and convertible debt 340 ( 44 - 296 | Change in fair value of derivative liability 3,575 17 - 3,592 | Net cash used in operating activities ( 4,629 - - ( 4,629",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-42c69135dd",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 817",
+   "locator": "cxappinc_10k.htm#block=817;char=337482",
+   "text": "As of September 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | Accrued liabilities 1,666 - 359 2,025 | Contract to issue common stock - 130 - 130 | Convertible debt 3,539 153 - 3,692 | Total Liabilities 17,300 283 359 17,942 | Stockholders\u2019 Equity | Accumulated deficit ( 73,231 ( 283 ( 359 ( 73,873 | Total Stockholders\u2019 Equity 14,275 ( 283 ( 359 13,633 | Total Liabilities and Stockholders\u2019 Equity 31,575 - - 31,575",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-15b0160102",
+   "accession": "0001829126-24-007426",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 17",
+   "locator": "cxappinc_10q.htm#block=17;char=3184",
+   "text": "Successor Predecessor | (unaudited) | Nine Months Ended September 30, 2024 Period from March 15, 2023 to September 30, 2023 Period from January 1, 2023 to March 14, 2023 | Operating activities | Net loss ( 15,430 ( 10,531 ( 4,380 | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 64 52 228 | Amortization of intangible assets 2,049 1,510 806 | Amortization of right-of-use asset 297 200 40 | Deferred income taxes ( 513 ( 2,957 - | Provision for credit loss expense - ( 11 | Amortization of debt discount and deferred financing cost 678 - - | Accrued interest expense on promissory note and convertible debt 340 - - | Accrued monitoring fee on promissory note 408 - - | Stock-based compensation expense 2,345 857 158 | Loss on debt extinguishment 535 - - | (Gain) loss on foreign currency transactions 48 20 ( 32 | Change in fair value of derivative liability 3,575 5,134 - | Change in operating assets and liabilities: | Accounts receivable and other receivables 1,696 1,400 ( 857 | Prepaid expenses and other current assets 111 339 ( 20 | Other assets - ( 37 - | Accounts payable ( 200 494 ( 796 | Accrued liabilities 214 ( 4,666 ( 787 | Operating lease liabilities ( 310 ( 202 ( 38 | Deferred revenue ( 536 ( 539 534 | Net cash used in operating activities ( 4,629 ( 8,937 ( 5,144 | Investing activities | Purchases of property and equipment ( 30 ( 47 ( 9 | Investment in capitalized software - - ( 45 | Cash acquired in connection with B",
+   "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea"
+  },
+  {
+   "evidence_id": "ev-6b70922900",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 612",
+   "locator": "cxappinc_10k.htm#block=612;char=237074",
+   "text": "Successor Predecessor | Year Ended December 31, 2024 Period from March 15, 2023 to December 31, 2023 Period from January 1, 2023 to March 14, 2023 | Operating activities | Net loss ( 19,408 ( 49,238 ( 4,380 | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 79 75 228 | Amortization of intangible assets 2,732 2,162 806 | Amortization of right-of-use asset 391 298 40 | Amortization of debt discount and deferred financing cost 862 37 - | Accrued interest expense 817 16 - | Accrued monitoring fee 273 - - | Deferred income taxes ( 635 ( 3,570 - | Provision for credit loss expense - ( 11 - | Stock-based compensation expense 2,831 1,080 158 | (Gain) loss on foreign currency transactions 316 ( 44 ( 32 | Loss on change in fair value of derivative liability 3,152 4,714 - | Loss on debt extinguishment 1,052 - - | Gain on contract to issue common stock ( 68 - - | Impairment of goodwill - 36,056 - | Change in operating assets and liabilities: | Accounts receivable and other receivables 372 300 ( 857 | Prepaid expenses and other current assets 162 719 ( 20 | Other assets 23 ( 37 - | Accounts payable ( 453 499 ( 796 | Accrued liabilities 771 ( 5,876 ( 787 | Operating lease liabilities ( 407 ( 306 ( 38 | Deferred revenue ( 187 360 534 | Net cash used in operating activities ( 7,325 ( 12,766 ( 5,144 | Investing activities | Purchases of property and equipment ( 30 ( 57 ( 9 | Investment in capitalized software - - ( 45 | Cash acquired i",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-97668c8096",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 815",
+   "locator": "cxappinc_10k.htm#block=815;char=337463",
+   "text": "As of June 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt As Restated | Contract to issue common stock - 130 130 | Convertible debt 2,493 82 2,575 | Total Liabilities 17,294 212 17,506 | Stockholders\u2019 Equity | Accumulated deficit ( 68,227 ( 212 ( 68,439 | Total Stockholders\u2019 Equity 16,480 ( 212 16,268 | Total Liabilities and Stockholders\u2019 Equity 33,774 - 33,774",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-245ce306a1",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K text block 814",
+   "locator": "cxappinc_10k.htm#block=814;char=336725",
+   "text": "NOTE 21 \u2013 Restatement of Quarterly Financial Information (Unaudited) As further described in Note 1, the previously reported unaudited consolidated financial information for the three and six months ended June 30, 2024, and the three and nine months ended September 30, 2024 are required to be restated. The as-restated interim financial information for each relevant period is included in the tables that follow. As part of the restatement, the Company recorded adjustments to correct the misstatements in the impacted interim periods. Consolidated Balance Sheets The following unaudited consolidated balance sheet tables present the impacts of the restatement adjustments as of the periods ended June 30, 2024, and September 30, 2024.",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-3b6b21542f",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 822",
+   "locator": "cxappinc_10k.htm#block=822;char=337837",
+   "text": "Three Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | General and administrative 1,927 - 359 2,826 | Total Operating Expenses 4,851 - 359 2,826 | Interest income (expense), net ( 312 ( 4 - ( 316 | Change in fair value of derivative liability ( 1,052 ( 67 - ( 1,119 | Total Other Income (Expense) ( 1,825 ( 71 - ( 1,896 | Net Loss, before tax ( 5,151 ( 71 ( 359 ( 5,581 | Net Loss ( 5,004 ( 71 ( 359 ( 5,434 | Comprehensive Loss ( 5,046 ( 71 ( 359 ( 5,476 | Basic and diluted net loss per share, Class A common stock ( 0.32 - ( 0.02 ( 0.34",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-d02bd20536",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 823",
+   "locator": "cxappinc_10k.htm#block=823;char=337850",
+   "text": "Nine Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | General and administrative 5,384 - 359 5,743 | Total Operating Expenses 14,992 - 359 15,351 | Interest income (expense), net ( 1,258 ( 266 - ( 1,524 | Change in fair value of derivative liability ( 3,575 ( 17 - ( 3,592 | Total Other Income (Expense) ( 5,380 ( 283 - ( 5,663 | Net Loss, before tax ( 15,943 ( 283 ( 359 ( 16,585 | Net Loss ( 15,430 ( 283 ( 359 ( 16,072 | Comprehensive Loss ( 15,396 ( 283 ( 359 ( 16,038 | Basic and diluted net loss per share, Class A common stock ( 1.00 ( 0.02 ( 0.02 ( 1.04",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-3f5d01f9f6",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 830",
+   "locator": "cxappinc_10k.htm#block=830;char=338395",
+   "text": "Six Months Ended June 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt As Restated | Operating activities | Net Loss ( 10,426 ( 212 ( 10,638 | Adjustments to reconcile net loss to net cash used in operating activities | Amortization of debt discount and deferred financing cost 445 272 717 | Accrued interest expense on promissory note and convertible debt 210 ( 10 200 | Change in fair value of derivative liability 2,523 ( 50 2,473 | Net cash used in operating activities ( 2,560 - ( 2,560",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-fde1c5dc38",
+   "accession": "0001829126-25-002437",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002437/cxapp_8k.htm",
+   "filed": "2025-04-07",
+   "section": "8-K text block 22",
+   "locator": "cxapp_8k.htm#block=22;char=9335",
+   "text": "identification of errors in our financial reporting in the future that require us to restate previously issued financial statements, which may subject us to unanticipated costs or regulatory penalties and could cause investors to lose confidence in the accuracy and completeness of our financial statements; the risk that additional information may become known prior to the expected filing with the SEC of the periodic reports described herein or that other subsequent events may occur that would require the Company to make additional adjustments to its financial statements or delay the filing of the corrected or future periodic reports with the SEC; risks related to changes in the effects of the restatement on the prior financial statements or financial results; risks related to higher than expected charges after completing the restatement process;",
+   "sha256": "1caa3e5fb075fc5ce101e59743db3e98d7b3f10bcb5a5bea0f97ea84371dd511"
+  },
+  {
+   "evidence_id": "ev-68ab4a1140",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 819",
+   "locator": "cxappinc_10k.htm#block=819;char=337805",
+   "text": "Three Months Ended June 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt As Restated | Interest income (expense), net ( 684 ( 262 ( 946 | Change in fair value of derivative liability ( 1,051 50 ( 1,001 | Total Other Income (Expense) ( 1,765 ( 212 ( 1,977 | Net Loss, before tax ( 5,415 ( 212 ( 5,627 | Net Loss ( 5,256 ( 212 ( 5,468 | Comprehensive Loss ( 5,234 ( 212 ( 5,446 | Basic and diluted net loss per share, Class A common stock ( 0.34 ( 0.02 ( 0.36",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  },
+  {
+   "evidence_id": "ev-2137a1a5fa",
+   "accession": "0001829126-25-002438",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+   "filed": "2025-04-07",
+   "section": "10-K table block 820",
+   "locator": "cxappinc_10k.htm#block=820;char=337818",
+   "text": "Six Months Ended June 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt As Restated | Interest income (expense), net ( 946 ( 262 ( 1,208 | Change in fair value of derivative liability ( 2,523 50 ( 2,473 | Total Other Income (Expense) ( 3,555 ( 212 ( 3,767 | Net Loss, before tax ( 10,792 ( 212 ( 11,004 | Net Loss ( 10,426 ( 212 ( 10,638 | Comprehensive Loss ( 10,350 ( 212 ( 10,562 | Basic and diluted net loss per share, Class A common stock ( 0.68 ( 0.02 ( 0.70",
+   "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:AccruedLiabilitiesCurrent",
+    "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+    "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 5
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "instant",
+      "start": null,
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001829126-24-007426 10-Q 2024-11-12",
+      "0001829126-25-002438 10-K 2025-04-07"
+     ],
+     "excluded_count": 27,
+     "excluded_sample": [
+      [
+       "0001829126-26-012042",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-008907",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-005103",
+       "10-Q",
+       "2026-05-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-002840",
+       "10-K",
+       "2026-03-30",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-009077",
+       "10-Q",
+       "2025-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-006141",
+       "10-Q",
+       "2025-08-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-003841",
+       "10-Q",
+       "2025-05-20",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001829126-24-007426",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-002438",
+     "10-K",
+     "2025-04-07",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-002437",
+     "8-K",
+     "2025-04-07",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-ef39ab3315",
+     "score": 18,
+     "accession": "0001829126-25-002438",
+     "block": 832,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-42c69135dd",
+     "score": 17,
+     "accession": "0001829126-25-002438",
+     "block": 817,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-15b0160102",
+     "score": 13,
+     "accession": "0001829126-24-007426",
+     "block": 17,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6b70922900",
+     "score": 13,
+     "accession": "0001829126-25-002438",
+     "block": 612,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-97668c8096",
+     "score": 10,
+     "accession": "0001829126-25-002438",
+     "block": 815,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-245ce306a1",
+     "score": 9,
+     "accession": "0001829126-25-002438",
+     "block": 814,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3b6b21542f",
+     "score": 9,
+     "accession": "0001829126-25-002438",
+     "block": 822,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d02bd20536",
+     "score": 9,
+     "accession": "0001829126-25-002438",
+     "block": 823,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3f5d01f9f6",
+     "score": 9,
+     "accession": "0001829126-25-002438",
+     "block": 830,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fde1c5dc38",
+     "score": 6,
+     "accession": "0001829126-25-002437",
+     "block": 22,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-68ab4a1140",
+     "score": 6,
+     "accession": "0001829126-25-002438",
+     "block": 819,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2137a1a5fa",
+     "score": 6,
+     "accession": "0001829126-25-002438",
+     "block": 820,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 9
+ }
+}

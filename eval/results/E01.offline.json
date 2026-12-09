@@ -1,0 +1,1106 @@
+{
+ "report": {
+  "case_id": "E01",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:19:55+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E01:0001213900-24-023562->0001213900-25-014503",
+  "confirming_evidence_ids": [
+   "ev-2560ac5e98",
+   "ev-fb58f46658",
+   "ev-d6329f827d"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E01:0001213900-24-023562->0001213900-25-014503",
+   "case_id": "E01",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001839285",
+    "entity": "HEALTHCARE TRIANGLE, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-12339000",
+    "raw_value": "-12339000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-023562",
+     "form": "10-K",
+     "filed": "2024-03-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+     "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13280",
+     "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001839285",
+    "entity": "HEALTHCARE TRIANGLE, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-8686000",
+    "raw_value": "-8686000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-014503",
+     "form": "10-K/A",
+     "filed": "2025-02-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+     "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-25961",
+     "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "3653000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001213900-25-014503"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001839285",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-12339000",
+   "raw_value": "-12339000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839285.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-023562:None",
+    "sha256": "371e95da6f9f56363edb5aa155ac8f67ca3c65bd097763d3ab2679cacf707b14",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839285.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-014503:None",
+    "sha256": "371e95da6f9f56363edb5aa155ac8f67ca3c65bd097763d3ab2679cacf707b14",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839285.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-026218:CY2023",
+    "sha256": "371e95da6f9f56363edb5aa155ac8f67ca3c65bd097763d3ab2679cacf707b14",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-401000",
+   "raw_value": "-401000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001839285.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-24-023562:CY2023",
+    "sha256": "371e95da6f9f56363edb5aa155ac8f67ca3c65bd097763d3ab2679cacf707b14",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-12339000",
+   "raw_value": "-12339000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13334",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-12339000",
+   "raw_value": "-12339000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13280",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:SoftwareServicesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2507000",
+   "raw_value": "-2507000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13418",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:ManagedServicesAndSupportMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2755000",
+   "raw_value": "2755000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13422",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:PlatformServicesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-649000",
+   "raw_value": "-649000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13426",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-401000",
+   "raw_value": "-401000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-023562",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare_htm.xml",
+    "locator": "xbrl:f10k2023_healthcare_htm.xml#ixv-13430",
+    "sha256": "b837d4726eecdcb87ea6aa62870651b5a62d4a46b6ffb21f2261470ead12be2c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26012",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-25961",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-12339000",
+   "raw_value": "-12339000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26206[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "3653000",
+   "raw_value": "3653000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26207[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:SoftwareServicesMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:AllOtherSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2930000",
+   "raw_value": "-2930000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26563",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:ManagedServicesAndSupportMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:AllOtherSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2657000",
+   "raw_value": "2657000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26567",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "hcti:PlatformServicesMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:AllOtherSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-226000",
+   "raw_value": "-226000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26571",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:AllOtherSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-499000",
+   "raw_value": "-499000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-014503",
+    "form": "10-K/A",
+    "filed": "2025-02-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare_htm.xml",
+    "locator": "xbrl:ea0230296-10ka1_healthcare_htm.xml#ixv-26575",
+    "sha256": "2766bbbe48b1ea215c3e4c0c898b59d84c9bc96a4f1fc475efbdf27c0e165a81",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16182",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16154",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "srt:ProductOrServiceAxis": "hcti:SoftwareServicesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3700000",
+   "raw_value": "-3700000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16383",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "srt:ProductOrServiceAxis": "hcti:ManagedServicesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-928000",
+   "raw_value": "-928000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16384",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "srt:ProductOrServiceAxis": "hcti:PlatformServicesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4058000",
+   "raw_value": "-4058000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16385",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001839285",
+   "entity": "HEALTHCARE TRIANGLE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8686000",
+   "raw_value": "-8686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-026218",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare_htm.xml",
+    "locator": "xbrl:ea0233582-10k_healthcare_htm.xml#ixv-16386",
+    "sha256": "f7993727dc0b53f432131c765d4b316be8d72cdc2239bf4c1390f1cb832be907",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-2560ac5e98",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 407",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=407;char=180700",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2023 | Net revenue 33,203 - 33,203 | Cost of revenue (exclusive of depreciation and amortization shown separately below) 26,426 - 26,426 | Operating expenses | Research and development expenses 799 - 799 | Sales and marketing 4,670 - 4,670 | General and administrative (i) 5,424 303 5,727 | Impairment expense (ii) - 1,710 1,710 | Depreciation and amortization (iii) 7,232 ( 5,666 1,566 | Total operating expenses 18,125 ( 3,653 14,472 | Income from Operation (loss) ( 11,348 3,653 ( 7,695 | Other income 12 - 12 | Interest expense ( 968 - ( 968 | Income (loss) before income taxes ( 12,304 3,653 ( 8,651 | Provision for income taxes (vi) ( 35 ( 443 ( 506 | Total income tax (expense) / benefit ( 35 - ( 35 | Net income (loss) ( 12,339 3,653 ( 8,686 | Change for basic and diluted EPS: | Net income per common share\u2014basic ( 2.92 0.84 ( 2.08 | Net income per common share\u2014diluted ( 2.92 0.84 ( 2.08 | Weighted average shares outstanding used in per common share computations: | Basic and diluted 4,228,741 ( 49,601 4,179,140",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-4ecb713b3a",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 442",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=442;char=181466",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2022 | Net revenue 45,886 - 45,886 | Cost of revenue (exclusive of depreciation and amortization shown separately below) 34,591 - 34,591 | Operating expenses | Research and development expenses (i) 5,954 2,184 8,138 | Sales and marketing (ii) 6,808 ( 158 6,650 | General and administrative (ii) 5,575 ( 53 5,522 | Impairment expense (iii) - 4,366 4,366 | Depreciation and amortization (iv) 3,374 ( 432 2,942 | Total operating expenses 21,711 5,907 27,618 | Income from Operation (loss) ( 10,416 ( 5,907 ( 16,323 | Income from PPP 1,081 - 1,081 | Gain on revaluation (v) - 1,602 1,602 | Interest expense ( 212 - ( 212 | Income (loss) before income taxes ( 9,547 ( 4,305 ( 13,852 | Provision for income taxes (vi) ( 63 ( 443 ( 506 | Total income tax ( 63 ( 443 ( 506 | Net loss ( 9,610 ( 4,748 ( 14,358 | Net income per common share\u2014basic ( 2.63 1.25 ( 3.88 | Net income per common share\u2014diluted ( 2.63 1.25 ( 3.88 | Weighted average shares outstanding used in per common share computations: | Basic and diluted 3,659,095 39,460 3,698,555",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-12d794a960",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 382",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=382;char=175269",
+   "text": "Years Ended December 31, | 2023 2022 | (Restated) (Restated) | (In thousands) | Net revenue 33,203 45,886 | Cost of revenue (exclusive of depreciation and amortization shown separately below) 26,426 34,591 | Operating expenses | Research and development 799 8,138 | Sales and marketing 4,670 6,650 | General and administrative 5,727 5,522 | Depreciation and amortization 1,566 2,942 | Impairment expense 1,710 4,366 | Total operating expenses 14,472 27,618 | Loss from operation ( 7,695 ( 16,323 | Other income 12 - | Income from payroll protection program - 1,081 | Gain on revaluation of contingent consideration - 1,602 | Interest expense ( 968 ( 212 | Loss before income tax ( 8,651 ( 13,852 | Provision for income tax ( 35 ( 506 | Net loss ( 8,686 ( 14,358 | Net loss per common share\u2014basic and diluted ( 2.08 ( 3.88 | Weighted average shares outstanding used in per common share computations: | Basic and diluted 4,179,140 3,698,555",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-fb58f46658",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 418",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=418;char=180972",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2023 | Cash flows from operating activities | Net loss ( 12,339 3,653 ( 8,686 | Adjustment to reconcile net loss to net cash provided by | Depreciation and amortization (i) 7,232 ( 5,666 1,566 | Impairment expense (ii) - 1,710 1,710 | Income from PPP - - - | Other Income (iii) - ( 12 ( 12 | Common stock issued for services (iv) 51 57 108 | Stock compensation expenses (v) 17 149 166 | Changes in operating assets and liabilities: | (Increase) / decrease in: | Accounts receivable (vi) 2,356 ( 86 2,270 | Other current assets (vii) ( 443 435 ( 8 | Due from related party 771 - 771 | Increase / (decrease) in: | Accounts payable and accrued expenses (iii) 472 12 484 | Other current liabilities (viii) 271 ( 791 ( 520 | Net cash used in operating activities ( 1,612 ( 539 ( 2,151 | Cash flows from investing activities | (Purchase) / sale of property and equipment (ix) ( 13 1 ( 12 | (Increase) / decrease in intangible assets - - - | Net cash used in investing activities ( 13 1 ( 12 | Cash flows from financing activities | Increase / (decrease) in short term borrowing (vi) 1,018 538 1,556 | Increase in additional paid-in capital 500 - 500 | Net cash provided by financing activities 1,518 538 2,056 | Net increase / (decrease) in cash and cash equivalents ( 107 - ( 107 | Cash and cash equivalents | Cash and cash equivalents at the beginning of the period 1,341 - 1,341 | Cash and cash equivalents at ",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-fc4bd114af",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 455",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=455;char=181764",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2022 | Cash flows from operating activities | Net loss ( 9,610 ( 4,748 ( 14,358 | Adjustment to reconcile net loss to net cash provided by | Depreciation and amortization (i) 3,374 ( 432 2,942 | Impairment expense (ii) - 4,366 4,366 | Income from PPP (iii) ( 1,069 ( 12 ( 1,081 | Gain on revaluation of contingent consideration (iv) - ( 1,602 ( 1,602 | Common stock issued for services 125 ( 1 124 | Stock compensation expenses 257 - 257 | Interest on lease payment (iii) 17 12 29 | Bad debt expense (v) - 222 222 | Changes in operating assets and liabilities: | (Increase) / decrease in: | Accounts receivable (vi) 4,081 ( 496 3,585 | Other current assets ( 454 - ( 454 | Due from related party ( 259 - ( 259 | Increase / (decrease) in: | Accounts payable and accrued expenses ( 392 - ( 392 | Other current liabilities (vii) 1,330 ( 62 1,268 | Net cash used in operating activities ( 2,600 ( 2,753 ( 5,353 | Cash flows from investing activities | (Purchase) / sale of property and equipment ( 40 - ( 40 | (Increase) / decrease in intangible assets (viii) ( 3,279 2,185 ( 1,094 | Net cash used in investing activities ( 3,319 2,185 ( 1,134 | Cash flows from financing activities | ESOP exercised 29 - 29 | Increase / (decrease) in short term borrowing (v) 203 273 476 | Payment of Income Tax (ix) ( 294 294 - | Payment of lease liability ( 194 - ( 194 | Increase in additional paid-in capital 5,888 - 5,888 ",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-b4892aeedf",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 386",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=386;char=175647",
+   "text": "Years Ended December 31 | 2023 2022 | (Restated) (Restated) | (In thousands) | Cash flows from operating activities | Net loss ( 8,686 ( 14,358 | Adjustment to reconcile net income (loss) to net cash provided by (used in) operating activities | Depreciation and amortization 1,566 2,942 | Impairment expense 1,710 4,366 | Common stock issued for services 108 124 | Income from payroll protection program - ( 1,081 | Other income ( 12 - | Gain on revaluation - ( 1,602 | Interest on lease payment/payroll protection program \u2014 29 | Stock compensation expenses 166 257 | Bad debt expense \u2014 222 | Changes in operating assets and liabilities: | Accounts receivable 2,270 3,585 | Other current assets ( 8 ( 454 | Due from related party 771 ( 259 | Accounts payable and accrued expenses 484 ( 392 | Other current liabilities ( 520 1,268 | Contingent consideration \u2014 \u2014 | Net cash used in operating activities ( 2,151 ( 5,353 | Cash flows from investing activities | (Purchase)/sale of property and equipment ( 12 ( 40 | Increase in intangible assets - ( 1,094 | Investment in subsidiary \u2014 \u2014 | Net cash used in investing activities ( 12 ( 1,134 | Cash flows from financing activities | Increase in capital - - | Stock options exercised - 29 | Increase / (decrease) in short term borrowing 1,556 476 | Principal payment on finance leases \u2014 ( 194 | Proceeds from sale of common stock 500 5,888 | Repurchases of common stock \u2014 ( 141 | Increase in paycheck protection program loan \u2014 \u2014 | Net cash provided by finan",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-7e4434178e",
+   "accession": "0001213900-24-023562",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare.htm",
+   "filed": "2024-03-18",
+   "section": "10-K table block 372",
+   "locator": "f10k2023_healthcare.htm#block=372;char=170454",
+   "text": "Years Ended December 31 | 2023 2022 | (In thousands) | Cash flows from operating activities | Net income (loss) ( 12,339 ( 9,610 | Adjustment to reconcile net income (loss) to net cash provided by (used in) operating activities | Depreciation and amortization 7,232 3,374 | Common stock issued for services 51 125 | Income from payroll protection program \u2014 ( 1,069 | Interest on lease payment/payroll protection program \u2014 17 | Stock compensation expenses 17 257 | Warrant fair valuation expenses \u2014 \u2014 | Non cash expenses on acquisition \u2014 \u2014 | Changes in operating assets and liabilities: | Accounts receivable 2,356 4,081 | Other current assets ( 443 ( 454 | Due from related party 771 ( 259 | Accounts payable and accrued expenses 472 ( 392 | Other current liabilities 271 1,330 | Contingent consideration \u2014 \u2014 | Net cash provided by/(used in) operating activities ( 1,612 ( 2,600 | Cash flows from investing activities | (Purchase)/sale of property and equipment ( 13 ( 40 | Increase in intangible assets \u2014 ( 3,279 | Investment in subsidiary \u2014 \u2014 | Net cash provided by/(used in) investing activities ( 13 ( 3,319 | Cash flows from financing activities | Increase in capital 0 | Stock options exercised 0 29 | Increase / (decrease) in short term borrowing 1,018 203 | Taxes paid \u2014 ( 294 | Principal payment on finance leases \u2014 ( 194 | Proceeds from sale of common stock 500 5,888 | Repurchases of common stock \u2014 ( 142 | Increase in paycheck protection program loan \u2014 \u2014 | Net cash provided by/(used in) ",
+   "sha256": "04c151a6915391e218d1b19f1ea6574011909e06c32bebbd7c731e6caf09dac3"
+  },
+  {
+   "evidence_id": "ev-fb123e515d",
+   "accession": "0001213900-25-026218",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025026218/ea0233582-10k_healthcare.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 392",
+   "locator": "ea0233582-10k_healthcare.htm#block=392;char=176890",
+   "text": "Years Ended | December 31, | 2024 2023 | (In thousands) | Cash flows from operating activities | Net loss ( 5,969 ( 8,686 | Adjustment to reconcile net income (loss) to net cash provided by (used in) operating activities | Depreciation and amortization 889 1,566 | Impairment expense - 1,710 | Common stock issued for services 22 108 | Other income ( 7 ( 12 | Amortization of debt discount 979 - | Conversion fees 56 - | Bad debt expense 170 - | Stock compensation expenses 87 166 | Changes in operating assets and liabilities: | Accounts receivable 2,315 2,270 | Other current assets 502 ( 8 | Due from related party ( 193 771 | Accounts payable and accrued expenses 593 484 | Other current liabilities ( 525 ( 520 | Net cash used in operating activities ( 1,081 ( 2,151 | Cash flows from investing activities | (Purchase) / sale of property and equipment - ( 12 | Net cash used in investing activities - ( 12 | Cash flows from financing activities | Increase in capital 956 500 | Increase / (decrease) in short term borrowing ( 1,089 1,556 | Net cash provided by financing activities ( 133 2,056 | Net decrease in cash and cash equivalents ( 1,214 ( 107 | Cash and cash equivalents | Cash and cash equivalents at the beginning of the period 1,234 1,341 | Cash and cash equivalents at the end of the period 20 1,234 | Supplementary disclosure of cash flows information | Interest 121 968 | Income tax 12 35 | Non-cash flow information | Contingent consideration settled with common stock - 125 | Rel",
+   "sha256": "9bcfdaa69528c3f6b4b9a0f659d0dab23c1379032340832a3ca6cbae82062ec5"
+  },
+  {
+   "evidence_id": "ev-d6329f827d",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 396",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=396;char=180509",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2023 | Assets | Cash and cash equivalents 1,234 - 1,234 | Accounts receivable (i) 3,236 359 3,595 | Other current assets (ii) 1,259 ( 435 824 | Total current assets 5,729 ( 76 5,653 | Property and equipment, net 44 - 44 | Intangible assets, net (iii) 3,972 ( 3,115 857 | Due from affiliates 304 - 304 | Total assets 10,049 ( 3,191 6,858 | Liabilities and stockholders\u2019 equity (deficit) | Accounts payable 1,953 - 1,953 | Warrants liability (iv) 954 ( 954 - | Short term borrowing (i) 3,429 359 3,788 | Other current liabilities (v) 1,787 124 1,911 | Total current liabilities 8,123 ( 471 7,652 | Contingent consideration 500 - 500 | Convertible notes (ii & vi) 888 ( 791 97 | Total current and long-term liabilities 9,511 ( 1,262 8,249 | Preferred stock, par value $ 0.00001 ; 10,000,000 authorized Series A, Super Voting Preferred Stock - 6,000 shares ( 1,000 votes per share) - - - | issued and outstanding as of December 31, 2023. | Common stock, par value $ 0.00001 ; 100,000,000 authorized 4,308,822 issued and outstanding as of December 31, 2023 - - - | Additional paid-in capital (vii) 25,443 768 26,211 | Accumulated other comprehensive income (loss) - - - | Retained earnings (viii) ( 24,905 ( 2,697 ( 27,602 | Total stockholders\u2019 equity (deficit) 538 ( 1,929 ( 1,391 | Total liabilities and stockholders\u2019 equity (deficit) 10,049 ( 3,191 6,858",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-e57d8dbd92",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A table block 432",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=432;char=181287",
+   "text": "Impact of changes in estimates | As previously reported Adjustments As restated December 31, 2022 | Assets | Cash and cash equivalents 1,341 - 1,341 | Accounts receivable (i) 5,592 273 5,865 | Other current assets 816 - 816 | Total current assets 7,749 273 8,022 | Property and equipment, net 80 - 80 | Intangible assets, net (ii) 10,570 ( 6,485 4,085 | Goodwill (iii) 1,289 ( 1,289 - | Due from affiliates 1,075 - 1,075 | - | Total assets 20,763 ( 7,501 13,262 | Liabilities and stockholders\u2019 equity (deficit) | Accounts payable 1,481 - 1,481 | Warrants liability (iv) 55 ( 55 - | Short term borrowing (i) 2,412 273 2,685 | Other current liabilities (v) 2,200 231 2,431 | Total current liabilities 6,148 449 6,597 | Contingent consideration (vi) 2,227 ( 1,602 625 | Total current and long-term liabilities 8,375 ( 1,153 7,222 | Preferred stock, par value $ 0.00001 ; 10,000,000 authorized Series A, Super Voting Preferred Stock - 6,000 shares ( 1,000 votes per share) - - - | issued and outstanding as of December 31,2022. | Common stock, par value $ 0.00001 ; 100,000,000 authorized 4,170,953 shares issued and outstanding as of December 31, 2022 - - - | Additional paid-in capital 24,956 - 24,956 | Accumulated other comprehensive income (loss) - - - | Retained earnings (vi) ( 12,568 ( 6,348 ( 18,916 | Total stockholders\u2019 equity (deficit) 12,388 ( 6,348 6,040 | Total liabilities and stockholders\u2019 equity (deficit) 20,763 ( 7,501 13,262",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  },
+  {
+   "evidence_id": "ev-bc4c048948",
+   "accession": "0001213900-24-023562",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390024023562/f10k2023_healthcare.htm",
+   "filed": "2024-03-18",
+   "section": "10-K text block 8",
+   "locator": "f10k2023_healthcare.htm#block=8;char=2662",
+   "text": "\u2612 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of voting stock held by non-affiliates of the registrant on June 30, 2023, based on the closing price of $2.33 for shares of the registrant\u2019s common stock as reported by The Nasdaq Stock Market, was approximately $ 3,723,021 .",
+   "sha256": "04c151a6915391e218d1b19f1ea6574011909e06c32bebbd7c731e6caf09dac3"
+  },
+  {
+   "evidence_id": "ev-12418f337c",
+   "accession": "0001213900-25-014503",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm",
+   "filed": "2025-02-18",
+   "section": "10-K/A text block 8",
+   "locator": "ea0230296-10ka1_healthcare.htm#block=8;char=2680",
+   "text": "\u2612 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of voting stock held by non-affiliates of the registrant on June 30, 2023, based on the closing price of $2.33 for shares of the registrant\u2019s common stock as reported by The Nasdaq Stock Market, was approximately $ 3,723,021 .",
+   "sha256": "9d369340119b95620dc8d56cac7da6d8a3c4f5b4242a9bb761624710e988fc66"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 20
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001213900-24-023562 10-K 2024-03-18",
+      "0001213900-25-014503 10-K/A 2025-02-18",
+      "0001213900-25-026218 10-K 2025-03-31"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0001213900-26-119847",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-089241",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-023562",
+     "10-K",
+     "2024-03-18",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-014503",
+     "10-K/A",
+     "2025-02-18",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-014489",
+     "8-K",
+     "2025-02-18",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-026218",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-2560ac5e98",
+     "score": 29,
+     "accession": "0001213900-25-014503",
+     "block": 407,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4ecb713b3a",
+     "score": 27,
+     "accession": "0001213900-25-014503",
+     "block": 442,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-12d794a960",
+     "score": 18,
+     "accession": "0001213900-25-014503",
+     "block": 382,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fb58f46658",
+     "score": 16,
+     "accession": "0001213900-25-014503",
+     "block": 418,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fc4bd114af",
+     "score": 16,
+     "accession": "0001213900-25-014503",
+     "block": 455,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b4892aeedf",
+     "score": 15,
+     "accession": "0001213900-25-014503",
+     "block": 386,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7e4434178e",
+     "score": 13,
+     "accession": "0001213900-24-023562",
+     "block": 372,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fb123e515d",
+     "score": 11,
+     "accession": "0001213900-25-026218",
+     "block": 392,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d6329f827d",
+     "score": 9,
+     "accession": "0001213900-25-014503",
+     "block": 396,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e57d8dbd92",
+     "score": 9,
+     "accession": "0001213900-25-014503",
+     "block": 432,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-bc4c048948",
+     "score": 5,
+     "accession": "0001213900-24-023562",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-12418f337c",
+     "score": 5,
+     "accession": "0001213900-25-014503",
+     "block": 8,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 12
+ }
+}

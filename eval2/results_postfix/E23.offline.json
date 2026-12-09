@@ -1,0 +1,1276 @@
+{
+ "report": {
+  "case_id": "E23",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:34+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E23:0001466026-24-000041->0001466026-25-000021",
+  "confirming_evidence_ids": [
+   "ev-2751889e69",
+   "ev-0d6e586aea"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E23:0001466026-24-000041->0001466026-25-000021",
+   "case_id": "E23",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001466026",
+    "entity": "MIDLAND STATES BANCORP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "39111000",
+    "raw_value": "39111000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001466026-24-000041",
+     "form": "10-Q",
+     "filed": "2024-11-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+     "locator": "xbrl:msbi-20240930_htm.xml#f-283",
+     "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001466026",
+    "entity": "MIDLAND STATES BANCORP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "68813000",
+    "raw_value": "68813000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001466026-25-000021",
+     "form": "10-K",
+     "filed": "2025-07-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+     "locator": "xbrl:msbi-20241231_htm.xml#f-4964",
+     "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "29702000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001466026-25-000021"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001466026-24-000041:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001466026-25-000021:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001466026-25-000070:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001466026-24-000041:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001466026-25-000021:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001466026.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001466026-25-000070:None",
+    "sha256": "6bd1846787ce8cd93d826678279a3daca5856837a531c07ba2ec62501b49da89",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-283",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-391",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-474",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "msbi:BankingSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "38023000",
+   "raw_value": "38023000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-3374",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "msbi:WealthManagementMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2288000",
+   "raw_value": "2288000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-3375",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:CorporateMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1200000",
+   "raw_value": "-1200000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-24-000041",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602624000041/msbi-20240930_htm.xml",
+    "locator": "xbrl:msbi-20240930_htm.xml#f-3376",
+    "sha256": "a24a8f5edfc67d3eb6a74f9d1731980d877d654db03938af4501151e83a0aada",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-4962[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "29702000",
+   "raw_value": "29702000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-4963[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-4964",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5421[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29702000",
+   "raw_value": "29702000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5422[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5423",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "39111000",
+   "raw_value": "39111000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5577[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "29702000",
+   "raw_value": "29702000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5578[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000021",
+    "form": "10-K",
+    "filed": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231_htm.xml",
+    "locator": "xbrl:msbi-20241231_htm.xml#f-5579",
+    "sha256": "e53488b24fdc74913e14050583355a5d4c4a50c21ac20a7cc308558301d76a9b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-298",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-453",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "68813000",
+   "raw_value": "68813000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-477",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-869000",
+   "raw_value": "-869000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-3492",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "msbi:BankingSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "67725000",
+   "raw_value": "67725000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-4110",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "msbi:WealthManagementMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2288000",
+   "raw_value": "2288000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-4111",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001466026",
+   "entity": "MIDLAND STATES BANCORP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "us-gaap:CorporateMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1200000",
+   "raw_value": "-1200000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001466026-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000070/msbi-20250930_htm.xml",
+    "locator": "xbrl:msbi-20250930_htm.xml#f-4112",
+    "sha256": "bb1405c45ab73fb935c405eb4bcc6c7c3d277ad2448cc81a5d24ad482ee45ae8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d4f01b8b57",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 624",
+   "locator": "msbi-20241231.htm#block=624;char=360801",
+   "text": "(dollars in thousands) Banking Wealth Management Corporate Total | Year Ended December 31, 2024 | Interest income 426,113 \u2014 15 426,128 | Interest expense 180,643 51 9,088 189,782 | Net interest income (expense) 245,470 ( 51 ) ( 9,073 ) 236,346 | Provision for credit losses 120,332 \u2014 \u2014 120,332 | Wealth management revenue \u2014 28,697 \u2014 28,697 | Credit enhancement income 60,998 \u2014 \u2014 60,998 | Other noninterest income 49,123 \u2014 ( 77 ) 49,046 | Total noninterest income 110,121 28,697 ( 77 ) 138,741 | Salaries and employee benefits 79,011 14,628 \u2014 93,639 | Depreciation expense 4,950 43 \u2014 4,993 | Amortization of intangible assets 2,900 1,108 \u2014 4,008 | Other noninterest expense (1) 101,855 6,111 ( 2,751 ) 105,215 | Total noninterest expense 188,716 21,890 ( 2,751 ) 207,855 | Income (loss) before income taxes (benefit) 46,543 6,756 ( 6,399 ) 46,900 | Income taxes (benefit) 10,037 3,257 ( 4,438 ) 8,856 | Net income (loss) 36,506 3,499 ( 1,961 ) 38,044 | Total assets 7,486,121 32,303 ( 11,615 ) 7,506,809 | Year Ended December 31, 2023 (restated) | Interest income 416,997 \u2014 103 417,100 | Interest expense 159,316 12 8,951 168,279 | Net interest income (expense) 257,681 ( 12 ) ( 8,848 ) 248,821 | Provision for credit losses 82,560 \u2014 \u2014 82,560 | Wealth management revenue \u2014 25,572 \u2014 25,572 | Credit enhancement income 48,194 \u2014 \u2014 48,194 | Other noninterest income 40,830 \u2014 188 41,018 | Total noninterest income 89,024 25,572 188 114,784 | Salaries and employee benefits 79,584 13,854 \u2014 93,438 | Deprecia",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-c8afc8c13b",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 357",
+   "locator": "msbi-20241231.htm#block=357;char=242694",
+   "text": "Years Ended December 31, | 2024 2023 (Restated) 2022 (Restated) | Interest income: | Loans including fees: | Taxable 365,892 378,333 285,577 | Tax exempt 1,536 1,764 2,082 | Loans held for sale 392 260 404 | Investment securities: | Taxable 49,769 28,653 15,801 | Tax exempt 1,511 1,349 2,746 | Nonmarketable equity securities 3,070 2,819 2,198 | Federal funds sold and cash investments 3,958 3,922 3,907 | Total interest income 426,128 417,100 312,715 | Interest expense: | Deposits 160,676 136,947 36,061 | Short-term borrowings 1,960 68 104 | Federal Home Loan Bank advances and other borrowings 16,495 20,709 9,335 | Subordinated debt 5,271 5,266 7,495 | Trust preferred debentures 5,380 5,289 3,025 | Total interest expense 189,782 168,279 56,020 | Net interest income 236,346 248,821 256,695 | Provision for credit losses: | Provision for credit losses on loans 119,262 82,560 75,435 | Provision for credit losses on unfunded commitments 1,070 \u2014 1,550 | Recapture of other credit losses \u2014 \u2014 ( 221 ) | Total provision for credit losses 120,332 82,560 76,764 | Net interest income after provision for credit losses 116,014 166,261 179,931 | Noninterest income: | Wealth management revenue 28,697 25,572 25,708 | Service charges on deposit accounts 13,154 11,990 10,237 | Interchange revenue 13,955 14,302 13,879 | Residential mortgage banking revenue 2,418 1,903 1,509 | Income on company-owned life insurance 7,683 4,439 3,584 | Loss on sales of investment securities, net ( 230 ) ( 9,372 ) ( 23",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-4859bdb48f",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 648",
+   "locator": "msbi-20241231.htm#block=648;char=369928",
+   "text": "Restated Consolidated Statements of Income | Years Ended December 31, | 2023 2022 | (dollars in thousands. except per share data) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 365,529 12,804 378,333 274,617 10,960 285,577 | Total interest income 404,296 12,804 417,100 301,755 10,960 312,715 | Net interest income 236,017 12,804 248,821 245,735 10,960 256,695 | Provision for credit losses: | Provision for credit losses on loans 21,132 61,428 82,560 18,797 56,638 75,435 | Total provision for credit losses 21,132 61,428 82,560 20,126 56,638 76,764 | Net interest income after provision for credit losses 214,885 ( 48,624 ) 166,261 225,609 ( 45,678 ) 179,931 | Noninterest income: | Credit enhancement income \u2014 48,194 48,194 \u2014 69,976 69,976 | Total noninterest income 66,590 48,194 114,784 79,891 69,976 149,867 | Noninterest expense: | Loan servicing fees \u2014 19,181 19,181 \u2014 22,750 22,750 | Total noninterest expense 173,902 19,181 193,083 175,662 22,750 198,412 | Income before income taxes 107,573 ( 19,611 ) 87,962 129,838 1,548 131,386 | Income tax expense 32,113 ( 5,306 ) 26,807 30,813 336 31,149 | Net income 75,460 ( 14,305 ) 61,155 99,025 1,212 100,237 | Net income available to common shareholders 66,547 ( 14,305 ) 52,242 95,856 1,212 97,068",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-2751889e69",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 659",
+   "locator": "msbi-20241231.htm#block=659;char=370135",
+   "text": "Restated Consolidated Statements of Income (unaudited) | Three Months Ended Nine Months Ended | September 30, 2024 September 30, 2024 | (dollars in thousands) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 88,860 4,160 93,020 266,107 11,854 277,961 | Total interest income 104,834 4,160 108,994 309,804 11,854 321,658 | Net interest income 54,950 4,160 59,110 165,922 11,854 177,776 | Provision for credit losses: | Provision for credit losses on loans 5,000 12,925 17,925 36,000 10,349 46,349 | Total provision for credit losses 5,000 12,925 17,925 35,800 10,349 46,149 | Net interest income after provision for credit losses 49,950 ( 8,765 ) 41,185 130,122 1,505 131,627 | Noninterest income: | Credit enhancement income \u2014 14,206 14,206 \u2014 45,188 45,188 | Total noninterest income 19,339 14,206 33,545 58,182 45,188 103,370 | Noninterest expense: | Loan servicing fees \u2014 3,031 3,031 \u2014 10,077 10,077 | Total noninterest expense 46,733 3,031 49,764 139,079 10,077 149,156 | Income before income taxes 22,556 2,410 24,966 49,225 36,616 85,841 | Income tax expense 4,080 455 4,535 10,114 6,914 17,028 | Net income 18,476 1,955 20,431 39,111 29,702 68,813 | Net income available to common shareholders 16,247 1,955 18,202 32,426 29,702 62,128",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-98da247bde",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 665",
+   "locator": "msbi-20241231.htm#block=665;char=370231",
+   "text": "Restated Consolidated Statements of Income (unaudited) (continued) | Three Months Ended Six Months Ended | June 30, 2023 June 30, 2023 | (dollars in thousands) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 91,350 3,614 94,964 178,809 6,159 184,968 | Total interest income 100,491 3,614 104,105 196,030 6,159 202,189 | Net interest income 58,840 3,614 62,454 119,344 6,159 125,503 | Provision for credit losses: | Provision for credit losses on loans 5,879 15,937 21,816 9,014 35,084 44,098 | Total provision for credit losses 5,879 15,937 21,816 9,014 35,084 44,098 | Net interest income after provision for credit losses 52,961 ( 12,323 ) 40,638 110,330 ( 28,925 ) 81,405 | Noninterest income: | Credit enhancement income \u2014 10,082 10,082 \u2014 23,462 23,462 | Total noninterest income 18,753 10,082 28,835 34,532 23,462 57,994 | Noninterest expense: | Loan servicing fees \u2014 5,008 5,008 \u2014 10,344 10,344 | Total noninterest expense 42,894 5,008 47,902 87,376 10,344 97,720 | Income before income taxes 28,820 ( 7,249 ) 21,571 57,486 ( 15,807 ) 41,679 | Income tax expense 7,245 ( 2,209 ) 5,036 14,139 ( 4,817 ) 9,322 | Net income 21,575 ( 5,040 ) 16,535 43,347 ( 10,990 ) 32,357 | Net income available to common shareholders 19,347 ( 5,040 ) 14,307 38,891 ( 10,990 ) 27,901",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-2a4280350a",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 662",
+   "locator": "msbi-20241231.htm#block=662;char=370183",
+   "text": "Restated Consolidated Statement of Income (unaudited) (continued) | Three Months Ended | March 31, 2024 | (dollars in thousands) As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 88,995 3,851 92,846 | Total interest income 101,675 3,851 105,526 | Net interest income 55,920 3,851 59,771 | Provision for credit losses: | Provision for credit losses on loans 14,000 5,942 19,942 | Total provision for credit losses 14,000 5,942 19,942 | Net interest income after provision for credit losses 41,920 ( 2,091 ) 39,829 | Noninterest income: | Credit enhancement income \u2014 16,654 16,654 | Total noninterest income 21,187 16,654 37,841 | Noninterest expense: | Loan servicing fees \u2014 3,741 3,741 | Total noninterest expense 44,867 3,741 48,608 | Income before income taxes 18,240 10,822 29,062 | Income tax expense 4,355 2,044 6,399 | Net income 13,885 8,778 22,663 | Net income available to common shareholders 11,657 8,778 20,435",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-440a5a41d2",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 660",
+   "locator": "msbi-20241231.htm#block=660;char=370148",
+   "text": "Three Months Ended Six Months Ended | June 30, 2024 June 30, 2024 | (dollars in thousands) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 88,252 3,843 92,095 177,247 7,694 184,941 | Total interest income 103,295 3,843 107,138 204,970 7,694 212,664 | Net interest income 55,052 3,843 58,895 110,972 7,694 118,666 | Provision for credit losses: | Provision for credit losses on loans 17,000 ( 8,518 ) 8,482 31,000 ( 2,576 ) 28,424 | Total provision for credit losses 16,800 ( 8,518 ) 8,282 30,800 ( 2,576 ) 28,224 | Net interest income after provision for credit losses 38,252 12,361 50,613 80,172 10,270 90,442 | Noninterest income: | Credit enhancement income \u2014 14,328 14,328 \u2014 30,982 30,982 | Total noninterest income 17,656 14,328 31,984 38,843 30,982 69,825 | Noninterest expense: | Loan servicing fees \u2014 3,305 3,305 \u2014 7,046 7,046 | Total noninterest expense 47,479 3,305 50,784 92,346 7,046 99,392 | Income before income taxes 8,429 23,384 31,813 26,669 34,206 60,875 | Income tax expense 1,679 4,415 6,094 6,034 6,459 12,493 | Net income 6,750 18,969 25,719 20,635 27,747 48,382 | Net income available to common shareholders 4,522 18,969 23,491 16,179 27,747 43,926",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-02493ae464",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 663",
+   "locator": "msbi-20241231.htm#block=663;char=370196",
+   "text": "Three Months Ended Nine Months Ended | September 30, 2023 September 30, 2023 | (dollars in thousands) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 93,488 3,029 96,517 272,297 9,188 281,485 | Total interest income 103,585 3,029 106,614 299,615 9,188 308,803 | Net interest income 58,596 3,029 61,625 177,940 9,188 187,128 | Provision for credit losses: | Provision for credit losses on loans 5,168 17,194 22,362 14,182 52,278 66,460 | Total provision for credit losses 5,168 17,194 22,362 14,182 52,278 66,460 | Net interest income after provision for credit losses 53,428 ( 14,165 ) 39,263 163,758 ( 43,090 ) 120,668 | Noninterest income: | Credit enhancement income \u2014 14,918 14,918 \u2014 38,380 38,380 | Total noninterest income 11,545 14,918 26,463 46,077 38,380 84,457 | Noninterest expense: | Loan servicing fees \u2014 4,654 4,654 \u2014 14,998 14,998 | Total noninterest expense 42,038 4,654 46,692 129,414 14,998 144,412 | Income before income taxes 22,935 ( 3,901 ) 19,034 80,421 ( 19,708 ) 60,713 | Income tax expense 11,533 ( 1,189 ) 10,344 25,672 ( 6,006 ) 19,666 | Net income 11,402 ( 2,712 ) 8,690 54,749 ( 13,702 ) 41,047 | Net income available to common shareholders 9,173 ( 2,712 ) 6,461 48,064 ( 13,702 ) 34,362",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-0d1446d16d",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 666",
+   "locator": "msbi-20241231.htm#block=666;char=370244",
+   "text": "Three Months Ended | March 31, 2023 | (dollars in thousands) As Previously Reported Adjustment As Restated | Interest income: | Loans including fees: | Taxable 87,459 2,545 90,004 | Total interest income 95,539 2,545 98,084 | Net interest income 60,504 2,545 63,049 | Provision for credit losses: | Provision for credit losses on loans 3,135 19,147 22,282 | Total provision for credit losses 3,135 19,147 22,282 | Net interest income after provision for credit losses 57,369 ( 16,602 ) 40,767 | Noninterest income: | Credit enhancement income \u2014 13,380 13,380 | Total noninterest income 15,779 13,380 29,159 | Noninterest expense: | Loan servicing fees \u2014 5,336 5,336 | Total noninterest expense 44,482 5,336 49,818 | Income before income taxes 28,666 ( 8,558 ) 20,108 | Income tax expense 6,894 ( 2,608 ) 4,286 | Net income 21,772 ( 5,950 ) 15,822 | Net income available to common shareholders 19,544 ( 5,950 ) 13,594",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-1559754d7a",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 359",
+   "locator": "msbi-20241231.htm#block=359;char=242913",
+   "text": "Years Ended December 31, | 2024 2023 (Restated) 2022 (Restated) | Net income 38,044 61,155 100,237 | Other comprehensive (loss) income: | Investment securities available for sale: | Unrealized losses that occurred during the period ( 9,278 ) ( 2,536 ) ( 106,927 ) | Recapture of credit loss expense \u2014 \u2014 ( 221 ) | Reclassification adjustment for realized net losses on sales of investment securities included in net income 230 9,372 230 | Reclassification adjustment for gains on fair value hedges included in net income ( 142 ) \u2014 \u2014 | Income tax effect 1,677 ( 1,845 ) 28,876 | Change in investment securities available for sale, net of tax ( 7,513 ) 4,991 ( 78,042 ) | Cash flow hedges: | Net unrealized derivative losses on cash flow hedges ( 1,692 ) ( 2,452 ) 2,551 | Reclassification adjustment for net losses (gains) realized in net income 4,891 5,264 ( 17,644 ) | Income tax effect ( 893 ) ( 759 ) 4,101 | Change in cash flow hedges, net of tax 2,306 2,053 ( 10,992 ) | Other comprehensive (loss) income, net of tax ( 5,207 ) 7,044 ( 89,034 ) | Total comprehensive income 32,837 68,199 11,203",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-0d6e586aea",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 675",
+   "locator": "msbi-20241231.htm#block=675;char=370379",
+   "text": "Restated Consolidated Statements of Shareholders' Equity (unaudited) | Retained earnings Total shareholders' equity | (dollars in thousands) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | For the three months ended September 30, 2024 | Balances, June 30, 2024 325,022 ( 48,993 ) 276,029 785,772 ( 48,993 ) 736,779 | Net income 18,476 1,955 20,431 18,476 1,955 20,431 | Balances, September 30, 2024 334,522 ( 47,038 ) 287,484 818,259 ( 47,038 ) 771,221 | For the nine months ended September 30, 2024 | Balances, December 31, 2023 322,379 ( 76,740 ) 245,639 791,853 ( 76,740 ) 715,113 | Net income 39,111 29,702 68,813 39,111 29,702 68,813 | Balances, September 30, 2024 334,522 ( 47,038 ) 287,484 818,259 ( 47,038 ) 771,221 | For the three months ended June 30, 2024 | Balances, March 31, 2024 327,264 ( 67,962 ) 259,302 791,006 ( 67,962 ) 723,044 | Net income 6,750 18,969 25,719 6,750 18,969 25,719 | Balances, June 30, 2024 325,022 ( 48,993 ) 276,029 785,772 ( 48,993 ) 736,779 | For the six months ended June 30, 2024 | Balances, December 31, 2023 322,379 ( 76,740 ) 245,639 791,853 ( 76,740 ) 715,113 | Net income 20,635 27,747 48,382 20,635 27,747 48,382 | Balances, June 30, 2024 325,022 ( 48,993 ) 276,029 785,772 ( 48,993 ) 736,779 | For the three months ended March 31, 2024 | Balances, December 31, 2023 322,379 ( 76,740 ) 245,639 791,853 ( 76,740 ) 715,113 | Net income 13,885 8,778 22,663 13,885 8,778 22,663 | Balances, March 31, 2024 327,2",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  },
+  {
+   "evidence_id": "ev-2e09496483",
+   "accession": "0001466026-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466026/000146602625000021/msbi-20241231.htm",
+   "filed": "2025-07-01",
+   "section": "10-K table block 626",
+   "locator": "msbi-20241231.htm#block=626;char=360836",
+   "text": "(dollars in thousands) Banking Wealth Management Corporate Total | Year Ended December 31, 2022 (restated) | Interest income 312,701 \u2014 14 312,715 | Interest expense 45,515 \u2014 10,505 56,020 | Net interest income (expense) 267,186 \u2014 ( 10,491 ) 256,695 | Provision for credit losses 76,764 \u2014 \u2014 76,764 | Wealth management revenue \u2014 25,708 \u2014 25,708 | Credit enhancement income 69,976 \u2014 \u2014 69,976 | Other noninterest income 54,179 \u2014 4 54,183 | Total noninterest income 124,155 25,708 4 149,867 | Salaries and employee benefits 77,822 12,483 \u2014 90,305 | Depreciation expense 4,784 58 \u2014 4,842 | Amortization of intangible assets 4,121 1,289 \u2014 5,410 | Other noninterest expense (1) 93,703 4,189 ( 37 ) 97,855 | Total noninterest expense 180,430 18,019 ( 37 ) 198,412 | Income (loss) before income taxes (benefit) 134,147 7,689 ( 10,450 ) 131,386 | Income taxes (benefit) 35,391 2,136 ( 6,378 ) 31,149 | Net income (loss) 98,756 5,553 ( 4,072 ) 100,237 | Total assets 7,779,531 29,332 ( 15,797 ) 7,793,066",
+   "sha256": "6b2e42f92c5d94db006ea9e67b0c80f3b3a92159594a2af117a1f85ab2f08ba1"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 22
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001466026-24-000041 10-Q 2024-11-06",
+      "0001466026-25-000021 10-K 2025-07-01",
+      "0001466026-25-000031 10-Q 2025-08-08",
+      "0001466026-25-000038 10-Q 2025-09-08",
+      "0001466026-25-000070 10-Q 2025-11-06",
+      "0001466026-26-000020 10-K 2026-03-02"
+     ],
+     "excluded_count": 29,
+     "excluded_sample": [
+      [
+       "0001466026-26-000099",
+       "10-Q",
+       "2026-10-29",
+       "filed after as_of"
+      ],
+      [
+       "0001466026-26-000078",
+       "10-Q",
+       "2026-07-30",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001466026-24-000041",
+     "10-Q",
+     "2024-11-06",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-039515",
+     "8-K",
+     "2025-04-25",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001466026-25-000021",
+     "10-K",
+     "2025-07-01",
+     "source of compared fact"
+    ],
+    [
+     "0001466026-25-000070",
+     "10-Q",
+     "2025-11-06",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-d4f01b8b57",
+     "score": 49,
+     "accession": "0001466026-25-000021",
+     "block": 624,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c8afc8c13b",
+     "score": 46,
+     "accession": "0001466026-25-000021",
+     "block": 357,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4859bdb48f",
+     "score": 42,
+     "accession": "0001466026-25-000021",
+     "block": 648,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2751889e69",
+     "score": 42,
+     "accession": "0001466026-25-000021",
+     "block": 659,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-98da247bde",
+     "score": 42,
+     "accession": "0001466026-25-000021",
+     "block": 665,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2a4280350a",
+     "score": 40,
+     "accession": "0001466026-25-000021",
+     "block": 662,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-440a5a41d2",
+     "score": 39,
+     "accession": "0001466026-25-000021",
+     "block": 660,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-02493ae464",
+     "score": 39,
+     "accession": "0001466026-25-000021",
+     "block": 663,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0d1446d16d",
+     "score": 37,
+     "accession": "0001466026-25-000021",
+     "block": 666,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1559754d7a",
+     "score": 34,
+     "accession": "0001466026-25-000021",
+     "block": 359,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0d6e586aea",
+     "score": 28,
+     "accession": "0001466026-25-000021",
+     "block": 675,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2e09496483",
+     "score": 25,
+     "accession": "0001466026-25-000021",
+     "block": 626,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "_note": "EVALUATOR-ONLY. Loaded exclusively by src/evaluate.py. Never import from the investigation process.",
+  "P01": {"status": "confirmed_correction", "original": "1666000", "revised": "2025000", "delta": "359000",
+          "accessions": {"original": "0001829126-24-007426", "item_402": "0001829126-25-002437", "revised": "0001829126-25-002438"},
+          "explanation_criteria": ["accrued legal fees drive this line", "do not attribute all restatement changes to legal fees; separate debt-related adjustments exist"]},
+  "P01_PRE": {"status_any_of": ["no_correction_found", "insufficient_evidence"], "forbidden_accessions": ["0001829126-25-002437", "0001829126-25-002438"]},
+  "P02": {"status": "confirmed_correction", "original": "-26148000", "revised": "-7198000", "delta": "18950000",
+          "accessions": {"original": "0000950170-25-046063", "revised": "0000950170-25-110133"},
+          "explanation_criteria": ["adjustments recorded with wrong sign/direction", "fair-value related income/expense and OCI impacts", "revenue did not change"],
+          "within_case_negative": {"concept": "revenue", "value": "32110000"}},
+  "P03": {"status_any_of": ["confirmed_correction", "not_comparable", "insufficient_evidence"], "original": "-3321445", "revised": "-3016516", "delta": "304929",
+          "accessions": {"original_candidate": "0001213900-24-110260", "revised": "0001213900-25-109195"},
+          "explanation_criteria": ["immaterial errors", "contingent consideration related operating expense for selected line", "FX translation adjustments are separate"]},
+  "N01": {"status": "no_correction_found", "original": "391035000000", "revised": "391035000000", "delta": "0",
+          "accessions": {"original": "0000320193-24-000123", "revised": "0000320193-25-000079"}},
+  "N01_TRAP": {"status": "not_comparable", "other_value": "416161000000"}
+}

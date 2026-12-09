@@ -1,0 +1,607 @@
+{
+ "report": {
+  "case_id": "E38",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:59+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E38:0001493152-24-032184->0001493152-25-009226",
+  "confirming_evidence_ids": [
+   "ev-3e24683715",
+   "ev-e6002c69f2"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E38:0001493152-24-032184->0001493152-25-009226",
+   "case_id": "E38",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001413754",
+    "entity": "MARIZYME, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-10298868",
+    "raw_value": "-10298868",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-032184",
+     "form": "10-Q",
+     "filed": "2024-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315224032184/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000306",
+     "sha256": "714d96aed784c8b3c1a99d72ea725adc28dd8e67671fddf6f48f80667ded64f8",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001413754",
+    "entity": "MARIZYME, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-12832316",
+    "raw_value": "-12832316",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-25-009226",
+     "form": "10-Q",
+     "filed": "2025-03-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact001729",
+     "sha256": "78f712c39f053faad80906869f0faba20b975b1056bb8f2c2b386ebc7d86a0dd",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-2533448",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001493152-25-009226"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001413754",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-10298868",
+   "raw_value": "-10298868",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-032184",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001413754.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-032184:None",
+    "sha256": "5689558a698357f5c72555ed2f729ce4c435c83fc77ee58f333b47605e2a9159",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001413754",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-12832316",
+   "raw_value": "-12832316",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-009226",
+    "form": "10-Q",
+    "filed": "2025-03-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001413754.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-25-009226:None",
+    "sha256": "5689558a698357f5c72555ed2f729ce4c435c83fc77ee58f333b47605e2a9159",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001413754",
+   "entity": "MARIZYME, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-10298868",
+   "raw_value": "-10298868",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-032184",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315224032184/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000306",
+    "sha256": "714d96aed784c8b3c1a99d72ea725adc28dd8e67671fddf6f48f80667ded64f8",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001413754",
+   "entity": "MARIZYME, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-10298868",
+   "raw_value": "-10298868",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001493152-25-009226",
+    "form": "10-Q",
+    "filed": "2025-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact001727[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "78f712c39f053faad80906869f0faba20b975b1056bb8f2c2b386ebc7d86a0dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001413754",
+   "entity": "MARIZYME, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2533448",
+   "raw_value": "-2533448",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001493152-25-009226",
+    "form": "10-Q",
+    "filed": "2025-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact001728[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "78f712c39f053faad80906869f0faba20b975b1056bb8f2c2b386ebc7d86a0dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001413754",
+   "entity": "MARIZYME, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-12832316",
+   "raw_value": "-12832316",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-009226",
+    "form": "10-Q",
+    "filed": "2025-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact001729",
+    "sha256": "78f712c39f053faad80906869f0faba20b975b1056bb8f2c2b386ebc7d86a0dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c4bde4e33b",
+   "accession": "0001493152-25-009226",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q.htm",
+   "filed": "2025-03-05",
+   "section": "10-Q table block 157",
+   "locator": "form10-q.htm#block=157;char=50865",
+   "text": "Three months ended March 31, 2024 (Unaudited) | Originally Reported Restatement Adjustment As Restated | Interest and accretion expenses ( 4,161,830 1,427,891 ( 2,733,939 | Loss on debt extinguishment ( 107,370 ( 598,089 ( 705,459 | Total other income (expense) ( 4,854,200 829,802 ( 4,024,398 | Net loss ( 6,226,292 829,802 ( 5,396,490 | Loss per share \u2013 basic and diluted ( 0.05 0.01 ( 0.04",
+   "sha256": "4af299609729a019733aad68eb657d1ea6138fa746c5198328e53e5249a11c6f"
+  },
+  {
+   "evidence_id": "ev-3e24683715",
+   "accession": "0001493152-25-009226",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q.htm",
+   "filed": "2025-03-05",
+   "section": "10-Q table block 166",
+   "locator": "form10-q.htm#block=166;char=51223",
+   "text": "Three months ended June 30, 2024 (Unaudited) | Originally Reported Restatement Adjustment As Restated | Interest and accretion expenses ( 2,938,416 546,735 ( 2,391,681 | Gain (loss) on debt extinguishment 667,200 ( 3,909,985 ( 3,242,785 | Total other income (expense) ( 2,483,216 ( 3,363,250 ( 5,846,466 | Net loss ( 4,072,576 ( 3,363,250 ( 7,435,826 | Loss per share \u2013 basic and diluted ( 0.03 ( 0.03 ( 0.06",
+   "sha256": "4af299609729a019733aad68eb657d1ea6138fa746c5198328e53e5249a11c6f"
+  },
+  {
+   "evidence_id": "ev-839f3b100b",
+   "accession": "0001493152-24-032184",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315224032184/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q table block 30",
+   "locator": "form10-q.htm#block=30;char=3111",
+   "text": "Six Months Ended June 30, | 2024 2023 | Cash flows from operating activities: | Net loss ( 10,298,868 ( 23,130,986 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 230,054 420,631 | Amortization of ROU asset 201,800 - | Stock-based compensation 95,852 371,728 | Interest and accretion on convertible notes and notes payable 7,100,246 15,121,870 | Change in fair value of contingent liabilities 497,000 ( 1,990,000 | Gain (loss) on debt extinguishment ( 559,830 684,682 | Loss on issuance of debt - 2,377,569 | Shares issued as part of the Confidential Settlement Agreement - 153,600 | Shares issued for services - 138,000 | Warrants issued as part of promissory note agreement - 1,333,128 | Borrowing costs 500,000 - | Change in operating assets and liabilities: | Accounts and other receivable 60,233 ( 4,171 | Prepaid expenses ( 154,771 519,414 | Inventory ( 2,014 75,843 | Accounts payable and accrued expenses 932,496 1,657,909 | Due to related parties 57,747 143,351 | Operating lease liabilities ( 201,800 ( 190,581 | Net cash used in operating activities ( 1,541,855 ( 2,318,013 | Cash flows from financing activities: | Proceeds from issuance of OID Convertible Notes, net of issuance cost - 870,000 | Proceeds from shares issued for exercise of warrants - 265,216 | Proceeds from promissory notes 1,040,000 1,000,000 | Repayments of promissory notes ( 141,388 ( 122,842 | Proceeds from agreement 500,000 - | Net cash provided by f",
+   "sha256": "8ff0f986fa20cc7b3aafba4024be6fc981b7f57a5df0648dc08590749e730f66"
+  },
+  {
+   "evidence_id": "ev-c944356c04",
+   "accession": "0001493152-25-009077",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009077/form8-k.htm",
+   "filed": "2025-03-04",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1321",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On March 4, 2025, the Audit Committee of Marizyme, Inc., a Nevada corporation (the \u201cCompany\u201d), after discussions with the Company\u2019s management concluded that the Company\u2019s previously issued financial statements as of and for the quarterly periods ended March 31, 2024 and June 30, 2024 (the \u201cNon-Reliance Period\u201d) should no longer be relied upon due to misstatements that are described below and that we would restate such financial statements to make the necessary accounting corrections. The Company evaluated the materiality of these errors both qualitatively and quantitatively in accordance with Staff Accounting Bulletin (\u201cSAB\u201d) No. 99, Materiality, and SAB No. 108, Considering the Effects of Prior Year Misstatements on Currently Issued Financial Statements .",
+   "sha256": "7c8f446c83a3927f8cdcd4e910a5eb3c2006eb06b8537c9e9342294bad9452e1"
+  },
+  {
+   "evidence_id": "ev-4f548c286b",
+   "accession": "0001493152-25-009226",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q.htm",
+   "filed": "2025-03-05",
+   "section": "10-Q table block 26",
+   "locator": "form10-q.htm#block=26;char=3072",
+   "text": "Nine Months Ended September 30, | 2024 2023 | Cash flows from operating activities: | Net loss ( 14,792,177 ( 65,185,311 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 338,831 630,924 | Amortization of right-of-use assets 303,806 286,816 | Stock-based compensation 116,646 457,860 | Interest and accretion on convertible notes and notes payable 6,230,294 11,038,400 | Issuance of warrants for services - 2,934,680 | Change in fair value of contingent liabilities 57,000 ( 312,000 | Change in fair value of derivative liabilities - 14,454,397 | Loss on debt extinguishment 3,888,401 21,857,877 | Loss on issuance of debt - 6,352,562 | Shares issued as part of the Confidential Settlement Agreement - 153,600 | Shares issued for services - 168,000 | Warrants issued as part of promissory note agreement - 1,333,128 | Borrowing costs 500,000 - | Change in operating assets and liabilities: | Accounts receivable and other receivables 58,201 24,120 | Prepaid expenses ( 26,737 464,367 | Inventory ( 2,014 116,547 | Accounts payable and accrued expenses 1,033,824 1,852,865 | Due to related parties 72,747 187,097 | Operating lease liabilities ( 303,806 ( 286,816 | Net cash used in operating activities ( 2,524,984 ( 3,470,887 | Cash flows from financing activities: | Proceeds from issuance of Convertible Notes - OID, net of issuance cost - 2,334,000 | Proceeds from shares issued for exercise of warrants - 265,216 | Proceeds from notes p",
+   "sha256": "4af299609729a019733aad68eb657d1ea6138fa746c5198328e53e5249a11c6f"
+  },
+  {
+   "evidence_id": "ev-54a0b6d36f",
+   "accession": "0001493152-25-004412",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225004412/form8-k.htm",
+   "filed": "2025-01-31",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1324",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. Item 1.01 On January 31, 2025, the Audit Committee of Marizyme, Inc., a Nevada corporation (the \u201cCompany\u201d), after discussions with the Company\u2019s management concluded that the Company\u2019s previously issued financial statements as of and for the year ended December 31, 2023, and unaudited condensed consolidated financial statements as of and for each of the interim quarterly periods ended June 30, 2023 and September 30, 2023 (the \u201cNon-Reliance Period\u201d) should no longer be relied upon due to misstatements that are described below and that we would restate such financial statements to make the necessary accounting corrections. The Company evaluated the materiality of these errors both qualitatively and quantitatively in accordance with Staff Accounting Bulletin (\u201cSAB\u201d) No.",
+   "sha256": "b03116ce3eac0fb82c10d7993fb969c79868d179ccf831fe6d1b42785308fcf4"
+  },
+  {
+   "evidence_id": "ev-33d816c33c",
+   "accession": "0001493152-25-009226",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q.htm",
+   "filed": "2025-03-05",
+   "section": "10-Q table block 22",
+   "locator": "form10-q.htm#block=22;char=2865",
+   "text": "Common Stock Additional Paid-in Accumulated Total Stockholders\u2019 | Shares Amount Capital Deficit Deficit | Balance, December 31, 2023 131,793,088 131,792 148,696,200 ( 155,528,769 ( 6,700,777 | Stock-based compensation expense - - 54,264 - 54,264 | Increase of fair value of warrants in debt extinguishment 1,407,934 1,407,934 | Net loss - - - ( 5,396,490 ( 5,396,490 | Balance, March 31, 2024 (unaudited, as restated) 131,793,088 131,792 150,158,398 ( 160,925,259 ( 10,635,069 | Stock-based compensation expense - - 41,588 - 41,588 | Increase of fair value of warrants in debt extinguishment - - 4,075,749 - 4,075,749 | Net loss - - - ( 7,435,826 ( 7,435,826 | Balance, June 30, 2024 (unaudited, as restated) 131,793,088 131,792 154,275,735 ( 168,361,085 ( 13,953,558 | Stock-based compensation expense - - 20,794 - 20,794 | Increase of fair value of warrants in debt extinguishment - - 344,098 - 344,098 | Cancellation of warrants - - 9,437 - 9,437 | Net loss - - - ( 1,959,861 ( 1,959,861 | Balance, September 30, 2024 (unaudited) 131,793,088 131,792 154,650,064 ( 170,320,946 ( 15,539,090",
+   "sha256": "4af299609729a019733aad68eb657d1ea6138fa746c5198328e53e5249a11c6f"
+  },
+  {
+   "evidence_id": "ev-e6002c69f2",
+   "accession": "0001493152-25-009226",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009226/form10-q.htm",
+   "filed": "2025-03-05",
+   "section": "10-Q table block 170",
+   "locator": "form10-q.htm#block=170;char=51423",
+   "text": "Six months ended June 30, 2024 (Unaudited) | Originally Reported Restatement Adjustment As Restated | Interest and accretion expenses ( 7,100,246 1,974,626 ( 5,125,620 | Gain on debt extinguishment 559,830 ( 4,508,074 ( 3,948,244 | Total other income (expense) ( 7,337,416 ( 2,533,448 ( 9,870,864 | Net loss ( 10,298,868 ( 2,533,448 ( 12,832,316 | Loss per share \u2013 basic and diluted ( 0.08 ( 0.02 ( 0.10",
+   "sha256": "4af299609729a019733aad68eb657d1ea6138fa746c5198328e53e5249a11c6f"
+  },
+  {
+   "evidence_id": "ev-727cb66687",
+   "accession": "0001493152-25-004412",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225004412/form8-k.htm",
+   "filed": "2025-01-31",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=2224",
+   "text": "99, Materiality, and SAB No. 108, Considering the Effects of Prior Year Misstatements on Currently Issued Financial Statements . Based on this evaluation, the Company determined that the effect of these corrections was material to the financial statements for the fiscal year ended December 31, 2023, and the related interim periods. As a result of the material misstatements, we will be restating our previously issued financial statements for the periods referenced above, in accordance with ASC 250, Accounting Changes and Error Corrections . We have determined that these errors were the result of a material weakness in proper technical analysis of debt/equity transactions, resulting in the conclusion that the Company\u2019s internal control over financial reporting and the Company\u2019s disclosure controls and procedures were not effective as of December 31, 2023.",
+   "sha256": "b03116ce3eac0fb82c10d7993fb969c79868d179ccf831fe6d1b42785308fcf4"
+  },
+  {
+   "evidence_id": "ev-33ef268b9f",
+   "accession": "0001493152-25-004412",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225004412/form8-k.htm",
+   "filed": "2025-01-31",
+   "section": "8-K table block 12",
+   "locator": "form8-k.htm#block=12;char=3661",
+   "text": "\u25cf A difference between the reacquisition price of the debt and the net carrying amount of the extinguished debt. | \u25cf In the original filing, this difference was incorrectly recorded as part of the convertible debt discount to be amortized over the remaining life of the notes. | \u25cf In Amendment No. 1, the difference will be correctly recognized in the income of the period of extinguishment as loss and identified as a separate line item.",
+   "sha256": "b03116ce3eac0fb82c10d7993fb969c79868d179ccf831fe6d1b42785308fcf4"
+  },
+  {
+   "evidence_id": "ev-b0e9eac9be",
+   "accession": "0001493152-25-009077",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009077/form8-k.htm",
+   "filed": "2025-03-04",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=2211",
+   "text": "Based on this evaluation, the Company determined that the effect of these corrections was material to the financial statements for the interim periods ended March 31, 2024 and June 30, 2024. As a result of the material misstatements, we will be restating our previously issued financial statements for the periods referenced above, in accordance with ASC 250, Accounting Changes and Error Corrections . We have determined that these errors were the result of a material weakness in proper technical analysis of debt/equity transactions, resulting in the conclusion that the Company\u2019s internal control over financial reporting and the Company\u2019s disclosure controls and procedures were not effective.",
+   "sha256": "7c8f446c83a3927f8cdcd4e910a5eb3c2006eb06b8537c9e9342294bad9452e1"
+  },
+  {
+   "evidence_id": "ev-b2a926694f",
+   "accession": "0001493152-25-009077",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413754/000149315225009077/form8-k.htm",
+   "filed": "2025-03-04",
+   "section": "8-K table block 12",
+   "locator": "form8-k.htm#block=12;char=3402",
+   "text": "\u25cf A difference between the reacquisition price of the debt and the net carrying amount of the extinguished debt. | \u25cf In the original filing, this difference between the reacquisition price of the debt and the net carrying amount of the extinguished debt was incorrectly recorded as part of the convertible debt discount to be amortized over the remaining life of the notes. | \u25cf In the amendments to the previously filed Quarterly Reports on Form 10-Q for the quarters ended March 31, 2024 and June 30, 2024, the difference will be correctly recognized in the other income/expense of the period of extinguishment as loss and identified as a separate line item.",
+   "sha256": "7c8f446c83a3927f8cdcd4e910a5eb3c2006eb06b8537c9e9342294bad9452e1"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001493152-24-032184 10-Q 2024-08-14",
+      "0001493152-25-009226 10-Q 2025-03-05"
+     ],
+     "excluded_count": 79,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-032184",
+     "10-Q",
+     "2024-08-14",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-25-004412",
+     "8-K",
+     "2025-01-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-009077",
+     "8-K",
+     "2025-03-04",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-009226",
+     "10-Q",
+     "2025-03-05",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-c4bde4e33b",
+     "score": 10,
+     "accession": "0001493152-25-009226",
+     "block": 157,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3e24683715",
+     "score": 10,
+     "accession": "0001493152-25-009226",
+     "block": 166,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-839f3b100b",
+     "score": 9,
+     "accession": "0001493152-24-032184",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c944356c04",
+     "score": 9,
+     "accession": "0001493152-25-009077",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4f548c286b",
+     "score": 9,
+     "accession": "0001493152-25-009226",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-54a0b6d36f",
+     "score": 8,
+     "accession": "0001493152-25-004412",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-33d816c33c",
+     "score": 8,
+     "accession": "0001493152-25-009226",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e6002c69f2",
+     "score": 8,
+     "accession": "0001493152-25-009226",
+     "block": 170,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-727cb66687",
+     "score": 7,
+     "accession": "0001493152-25-004412",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-33ef268b9f",
+     "score": 6,
+     "accession": "0001493152-25-004412",
+     "block": 12,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b0e9eac9be",
+     "score": 6,
+     "accession": "0001493152-25-009077",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b2a926694f",
+     "score": 6,
+     "accession": "0001493152-25-009077",
+     "block": 12,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E38": 8
+  },
+  "total": 866
+ },
+ "sec_requests_this_run": {
+  "network": 8,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,831 @@
+{
+ "report": {
+  "case_id": "E10",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:24:46+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E10:0001562762-25-000106->0001562762-26-000058",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E10:0001562762-25-000106->0001562762-26-000058",
+   "case_id": "E10",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001041514",
+    "entity": "LESAKA TECHNOLOGIES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-07-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-58734000",
+    "raw_value": "-58734000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001562762-25-000106",
+     "form": "10-Q",
+     "filed": "2025-05-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000106/form10q_htm.xml",
+     "locator": "xbrl:form10q_htm.xml#ID_331",
+     "sha256": "f4e6e11205f8086aa0ebedd0aa01bcac320341b2e5f182bf24596c1c4decdf8f",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001041514",
+    "entity": "LESAKA TECHNOLOGIES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-07-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-59659000",
+    "raw_value": "-59659000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001562762-26-000058",
+     "form": "10-Q",
+     "filed": "2026-05-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q_htm.xml",
+     "locator": "xbrl:form10q_htm.xml#ID_160",
+     "sha256": "97e884dcff52ea8703b1d9a851f93181108c5c22b637aea3f89cffb0e2418826",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-925000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-58734000",
+   "raw_value": "-58734000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000106",
+    "form": "10-Q",
+    "filed": "2025-05-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001562762-25-000106:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-58734000",
+   "raw_value": "-58734000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000243",
+    "form": "10-Q/A",
+    "filed": "2025-09-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001562762-25-000243:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-59659000",
+   "raw_value": "-59659000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-26-000058",
+    "form": "10-Q",
+    "filed": "2026-05-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001562762-26-000058:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-58686000",
+   "raw_value": "-58686000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000106",
+    "form": "10-Q",
+    "filed": "2025-05-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001562762-25-000106:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-58686000",
+   "raw_value": "-58686000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000243",
+    "form": "10-Q/A",
+    "filed": "2025-09-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001562762-25-000243:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-59611000",
+   "raw_value": "-59611000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-26-000058",
+    "form": "10-Q",
+    "filed": "2026-05-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001041514.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001562762-26-000058:None",
+    "sha256": "257d2240a22f58a59b6880afc200ca3c6b9cd1f73317e7d7ded550fb47a7aea1",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-58686000",
+   "raw_value": "-58686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000106",
+    "form": "10-Q",
+    "filed": "2025-05-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000106/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_681",
+    "sha256": "f4e6e11205f8086aa0ebedd0aa01bcac320341b2e5f182bf24596c1c4decdf8f",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "lsak:OtherMember",
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOtherMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "89000",
+   "raw_value": "89000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000106",
+    "form": "10-Q",
+    "filed": "2025-05-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000106/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_905",
+    "sha256": "f4e6e11205f8086aa0ebedd0aa01bcac320341b2e5f182bf24596c1c4decdf8f",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-58734000",
+   "raw_value": "-58734000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000106",
+    "form": "10-Q",
+    "filed": "2025-05-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000106/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_331",
+    "sha256": "f4e6e11205f8086aa0ebedd0aa01bcac320341b2e5f182bf24596c1c4decdf8f",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-58686000",
+   "raw_value": "-58686000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000243",
+    "form": "10-Q/A",
+    "filed": "2025-09-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_1615",
+    "sha256": "e800ba88de6186f0d2d4682f610b0f2344e7a87a48fb242f071556d81ddaa1be",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "lsak:OtherMember",
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOtherMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "89000",
+   "raw_value": "89000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000243",
+    "form": "10-Q/A",
+    "filed": "2025-09-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_1008",
+    "sha256": "e800ba88de6186f0d2d4682f610b0f2344e7a87a48fb242f071556d81ddaa1be",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-58734000",
+   "raw_value": "-58734000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-25-000243",
+    "form": "10-Q/A",
+    "filed": "2025-09-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_2416",
+    "sha256": "e800ba88de6186f0d2d4682f610b0f2344e7a87a48fb242f071556d81ddaa1be",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-59611000",
+   "raw_value": "-59611000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-26-000058",
+    "form": "10-Q",
+    "filed": "2026-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_284",
+    "sha256": "97e884dcff52ea8703b1d9a851f93181108c5c22b637aea3f89cffb0e2418826",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-59659000",
+   "raw_value": "-59659000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001562762-26-000058",
+    "form": "10-Q",
+    "filed": "2026-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_160",
+    "sha256": "97e884dcff52ea8703b1d9a851f93181108c5c22b637aea3f89cffb0e2418826",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001041514",
+   "entity": "LESAKA TECHNOLOGIES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-900000",
+   "raw_value": "-900000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001562762-26-000058",
+    "form": "10-Q",
+    "filed": "2026-05-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q_htm.xml",
+    "locator": "xbrl:form10q_htm.xml#ID_1634[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "97e884dcff52ea8703b1d9a851f93181108c5c22b637aea3f89cffb0e2418826",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-ad90a2226c",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 237",
+   "locator": "form10q.htm#block=237;char=186335",
+   "text": "Table 3 In United States Dollars Three months ended March 31, 2026 2025 % $ \u2019000 $ \u2019000 change Revenue 183,051 161,450 13% Cost of goods sold, IT processing, servicing and support (A) 123,924 117,163 6% Selling, general and administration (A)(1) 41,751 34,270 22% Depreciation and amortization 10,543 8,429 25% Impairment loss 2,604 - nm Transaction costs related to Adumo, Recharger and Bank Zero acquisitions and certain compensation costs 144 1,222 (88%) Operating income 4,085 366 1,016% Change in fair value of equity securities (378) (20,421) (98%) Reversal of allowance for doubtful loan receivable 1,500 - nm Interest income 1,154 645 79% Interest expense (A) 4,477 5,869 (24%) Income (Loss) before income tax expense (benefit) 1,884 (25,279) nm Income tax expense (benefit) 1,503 (2,934) nm Net Income (loss) before earnings from equity-accounted investments 381 (22,345) nm Earnings from equity-accounted investments 56 12 367% Net Income (loss) 437 (22,333) nm (Add) Less net (loss) income attributable to non-controlling interest (115) 20 nm Net Income (loss) attributable to us 552 (22,353) nm (A) In order to correct the error discussed in Note 1 to the unaudited condensed consolidated statement of operations, Cost of goods sold, IT processing, servicing and support increased by $0.2 million, Selling, general and administration expense increased by $0.05 million, Operating income decreased by $0.2 million, Interest expense increased by $0.09 million, and the subtotal captions fro",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-d8042921c1",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 239",
+   "locator": "form10q.htm#block=239;char=188078",
+   "text": "58 Table 4 In South African Rand Three months ended March 31, 2026 2025 % ZAR \u2019000 ZAR \u2019000 change Revenue 2,994,536 2,987,226 0% Cost of goods sold, IT processing, servicing and support (A) 2,027,838 2,167,948 (6%) Selling, general and administration (A)(1) 683,095 633,810 8% Depreciation and amortization 172,553 155,919 11% Impairment loss 43,636 - nm Transaction costs related to Adumo, Recharger and Bank Zero acquisitions and certain compensation costs 2,401 22,361 (89%) Operating income 65,013 7,188 804% Change in fair value of equity securities (6,043) (373,784) (98%) Reversal of allowance for doubtful loan receivable 25,132 - nm Interest income 19,086 11,944 60% Interest expense (A) 73,288 108,639 (33%) Income (Loss) before income tax expense (benefit) 29,900 (463,291) nm Income tax expense (benefit) 24,310 (53,650) nm Net Income (loss) before earnings from equity-accounted investments 5,590 (409,641) nm Earnings from equity-accounted investments 938 220 326% Net Income (loss) 6,528 (409,421) nm (Add) Less net (loss) income attributable to non-controlling interest (1,855) 369 nm Net Income (loss) attributable to us 8,383 (409,790) nm (A) In order to correct the error discussed in Note 1 to the unaudited condensed consolidated statement of operations, Cost of goods sold, IT processing, servicing and support increased by ZAR 2.8 million, Selling, general and administration expense increased by ZAR 1.0 million, Operating income decreased by ZAR 3.7 million, Interest expens",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-e1305a323c",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 282",
+   "locator": "form10q.htm#block=282;char=221546",
+   "text": "Table 11 Three months ended March 31, Nine months ended March 31, 2026 2025 2026 2025 $ \u2019000 $ \u2019000 $ \u2019000 $ \u2019000 Income (Loss) attributable to Lesaka - GAAP 552 (22,353) (461) (59,659) (Add) Less net (loss) income attributable to non-controlling interest 115 (20) 246 (48) Net Income (loss) 437 (22,333) (707) (59,611) Earnings from equity accounted investments (56) (12) (166) (89) Net Income (loss) before earnings from equity-accounted investments 381 (22,345) (873) (59,700) Income tax expense (benefit) 1,503 (2,934) 2,027 (9,268) Income (Loss) before income tax expense 1,884 (25,279) 1,154 (68,968) Interest expense (A) 4,477 5,869 14,081 17,251 Interest income (1,154) (645) (2,201) (1,952) Reversal of allowance for doubtful loan receivable (1,500) - (1,500) - Loss on disposal of equity securities - - 730 - Other income - - (3,883) - Net loss on impairment/ disposal of equity-accounted investment - - 584 161 Change in fair value of equity securities 378 20,421 (2,593) 54,152 Operating income 4,085 366 6,372 644 PPA amortization (amortization of acquired intangible assets) 6,044 4,974 24,659 13,588 Depreciation and amortization 4,499 3,455 12,346 9,340 Impairments (1) 1,916 - 1,916 - Stock-based compensation charges 1,334 2,497 5,140 7,518 Interest adjustment - (890) - (2,478) Once-off items 2,553 2,306 3,067 4,599 Unrealized gain (loss) FV for currency adjustments 181 (114) (16) 102 Group Adjusted EBITDA - Non-GAAP (A) 20,612 12,594 53,484 33,313 (A) Loss attributable to Lesa",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-b9e0574dcf",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 259",
+   "locator": "form10q.htm#block=259;char=203078",
+   "text": "Table 7 In United States Dollars Nine months ended March 31, 2026 2025 % $ \u2019000 $ \u2019000 change Revenue 533,233 491,234 9% Cost of goods sold, IT processing, servicing and support (A) 365,238 367,104 (1%) Selling, general and administration (A)(1) 121,729 97,384 25% Depreciation and amortization 37,005 22,928 61% Impairment loss 2,604 - nm Transaction costs related to Adumo, Recharger and Bank Zero acquisitions and certain compensation costs 285 3,174 (91%) Operating income 6,372 644 889% Change in fair value of equity securities 2,593 (54,152) nm Other income 3,883 - nm Loss on impairment or disposal of equity-accounted investment 584 161 263% Reversal of allowance for doubtful loan receivable 1,500 - nm Loss on disposal of equity securities 730 - nm Interest income 2,201 1,952 13% Interest expense (A) 14,081 17,251 (18%) Income (Loss) before income tax expense (benefit) 1,154 (68,968) nm Income tax expense (benefit) 2,027 (9,268) nm Net loss before earnings from equity-accounted investments (873) (59,700) (99%) Earnings from equity-accounted investments 166 89 87% Net loss (707) (59,611) (99%) (Add) Less net (loss) income attributable to non-controlling interest (246) 48 nm Net loss attributable to us (461) (59,659) (99%) (A) In order to correct the error discussed in Note 1 to the unaudited condensed consolidated statement of operations, Cost of goods sold, IT processing, servicing and support increased by $0.5 million, Selling, general and administration expense increased b",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-87ad5e469f",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 261",
+   "locator": "form10q.htm#block=261;char=205577",
+   "text": "Table 8 In South African Rand Nine months ended March 31, 2026 2025 % ZAR \u2019000 ZAR \u2019000 change Revenue 9,076,273 8,899,861 2% Cost of goods sold, IT processing, servicing and support (A) 6,219,138 6,649,460 (6%) Selling, general and administration (A)(1) 2,072,014 1,764,897 17% Depreciation and amortization 632,092 415,665 52% Impairment loss 43,636 - nm Transaction costs related to Adumo, Recharger and Bank Zero acquisitions and certain compensation costs 4,968 56,809 (91%) Operating income 104,425 13,030 701% Change in fair value of equity securities 43,957 (988,494) nm Other income 65,353 - nm Loss on impairment or disposal of equity-accounted investment 10,342 2,886 258% Reversal of allowance for doubtful loan receivable 25,132 - nm Loss on disposal of equity securities 12,286 - nm Interest income 37,278 35,347 5% Interest expense (A) 240,274 312,720 (23%) Income (Loss) before income tax expense (benefit) 13,243 (1,255,723) nm Income tax expense (benefit) 33,244 (169,202) nm Net loss before earnings from equity-accounted investments (20,001) (1,086,521) (98%) Earnings from equity-accounted investments 2,789 1,586 76% Net loss (17,212) (1,084,935) (98%) (Add) Less net (loss) income attributable to non-controlling interest (4,155) 865 nm Net loss attributable to us (13,057) (1,085,800) (99%) (A) In order to correct the error discussed in Note 1 to the unaudited condensed consolidated statement of operations, Cost of goods sold, IT processing, servicing and support increased",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-9abc21b68b",
+   "accession": "0001562762-25-000243",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q.htm",
+   "filed": "2025-09-29",
+   "section": "10-Q/A text block 287",
+   "locator": "form10q.htm#block=287;char=225084",
+   "text": "Table 8 In United States Dollars Nine months ended March 31, 2025 2024 (As restated) (A) % change (As restated) (A) $ \u2019000 $ \u2019000 Revenue 491,234 418,176 17% Cost of goods sold, IT processing, servicing and support 366,618 329,610 11% Selling, general and administration 97,213 67,146 45% Depreciation and amortization 22,928 17,460 31% Transaction costs related to Adumo and Recharger acquisitions and certain compensation costs 3,174 665 377% Operating income 1,301 3,295 (61%) Change in fair value of equity securities (54,152) - nm Loss on disposal of equity-accounted investments 161 - nm Reversal of allowance for EMI doubtful debt receivable - 250 nm Interest income 1,952 1,562 25% Interest expense 16,983 14,312 19% Loss before income tax (benefit) expense (68,043) (9,205) 639% Income tax (benefit) expense (9,268) 1,881 nm Net loss before income (loss) from equity-accounted investments (58,775) (11,086) 430% Income (Loss) from equity-accounted investments 89 (1,319) nm Net loss (58,686) (12,405) 373% Less net income attributable to non-controlling interest 48 - nm Net loss attributable to us (58,734) (12,405) 373% (A) Revenue and cost of goods sold, IT processing, servicing and support for the three months ended March 31, 2025, have been restated and increased by $63.2 million to correct the misstatements discussed in Note 1 to the unaudited condensed consolidated statement of operations.",
+   "sha256": "664bd206a430fefa2df8197a1354fb209efae1937ba058422537387096cdeb17"
+  },
+  {
+   "evidence_id": "ev-8b2fe13373",
+   "accession": "0001562762-25-000243",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q.htm",
+   "filed": "2025-09-29",
+   "section": "10-Q/A text block 288",
+   "locator": "form10q.htm#block=288;char=226495",
+   "text": "Table 9 In South African Rand Nine months ended March 31, 2025 2024 (As restated) (A) % change (As restated) (A) ZAR \u2019000 ZAR \u2019000 Revenue 8,899,861 7,842,078 13% Cost of goods sold, IT processing, servicing and support 6,640,677 6,181,076 7% Selling, general and administration 1,761,823 1,259,415 40% Depreciation and amortization 415,665 327,408 27% Transaction costs related to Adumo and Recharger acquisitions and certain compensation costs 56,809 12,550 353% Operating income 24,887 61,629 (60%) Change in fair value of equity securities (988,494) - nm Loss on disposal of equity-accounted investments 2,886 - nm Reversal of allowance for EMI doubtful debt receivable - 4,741 nm Interest income 35,347 29,309 21% Interest expense 307,831 268,262 15% Loss before income tax (benefit) expense (1,238,977) (172,583) 618% Income tax (benefit) expense (169,202) 35,245 nm Net loss before income (loss) from equity-accounted investments (1,069,775) (207,828) 415% Income (Loss) from equity-accounted investments 1,586 (25,041) nm Net loss (1,068,189) (232,869) 359% Less net income attributable to non-controlling interest 865 - nm Net loss attributable to us (1,069,054) (232,869) 359% (A) Revenue and cost of goods sold, IT processing, servicing and support for the three months ended March 31, 2025, have been restated and increased by ZAR 1.1 billion to correct the misstatements discussed in Note 1 to the unaudited condensed consolidated 67 statement of operations.",
+   "sha256": "664bd206a430fefa2df8197a1354fb209efae1937ba058422537387096cdeb17"
+  },
+  {
+   "evidence_id": "ev-3db2f4d619",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 11",
+   "locator": "form10q.htm#block=11;char=9133",
+   "text": "Unaudited Condensed Consolidated Statements of Comprehensive (Loss) Income 4 Three months ended Nine months ended March 31, March 31, 2026 2025 2026 2025 (In thousands) (In thousands) Net income (loss) (A) $ 437 $ ( 22,333 ) $ ( 707 ) $ ( 59,611 ) Other comprehensive (loss) income, net of taxes Movement in foreign currency translation reserve (A) ( 7,379 ) 6,262 9,885 ( 5,823 ) Release of foreign currency translation reserve related to disposal/ liquidation of subsidiaries (Note 12) ( 494 ) - ( 520 ) 6 Release of foreign currency translation reserve related to impairment of equity-accounted investment (Note 12) - - 550 - Total other comprehensive (loss) income, net of taxes ( 7,873 ) 6,262 9,915 ( 5,817 ) Comprehensive (loss) income ( 7,436 ) ( 16,071 ) 9,208 ( 65,428 ) (Less) Add comprehensive (loss) income attributable to non-controlling interest ( 175 ) ( 196 ) ( 518 ) 362 Comprehensive (loss) income attributable to Lesaka $ ( 7,611 ) $ ( 16,267 ) $ 8,690 $ ( 65,066 ) (A) Revised to correct the errors discussed in Note 1.",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  },
+  {
+   "evidence_id": "ev-ac6112c374",
+   "accession": "0001562762-25-000243",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q.htm",
+   "filed": "2025-09-29",
+   "section": "10-Q/A text block 15",
+   "locator": "form10q.htm#block=15;char=10603",
+   "text": "Unaudited Condensed Consolidated Statements of Operations 3 Three months ended Nine months ended March 31, March 31, 2025 2024 2025 2024 As restated (A) As restated (A) (In thousands, except per share data) (In thousands, except per share data) REVENUE (Note 16) $ 161,450 $ 138,194 $ 491,234 $ 418,176 EXPENSE Cost of goods sold, IT processing, servicing and support 117,013 107,854 366,618 329,610 Selling, general and administration 34,217 23,124 97,213 67,146 Depreciation and amortization 8,429 5,791 22,928 17,460 Transaction costs related to Adumo and Recharger acquisitions and certain compensation costs (Note 2) 1,222 631 3,174 665 OPERATING INCOME 569 794 1,301 3,295 CHANGE IN FAIR VALUE OF EQUITY SECURITIES (Note 5 and 6) ( 20,421 ) - ( 54,152 ) - LOSS ON DISPOSAL OF EQUITY-ACCOUNTED INVESTMENT (Note 6) - - 161 - REVERSAL OF ALLOWANCE FOR DOUBTFUL EMI DEBT RECEIVABLE - - - 250 INTEREST INCOME 645 628 1,952 1,562 INTEREST EXPENSE 5,777 4,581 16,983 14,312 LOSS BEFORE INCOME TAX (BENEFIT) EXPENSE ( 24,984 ) ( 3,159 ) ( 68,043 ) ( 9,205 ) INCOME TAX (BENEFIT) EXPENSE (Note 19) ( 2,934 ) 931 ( 9,268 ) 1,881 NET LOSS BEFORE EARNINGS (LOSS) FROM EQUITY- ACCOUNTED INVESTMENTS ( 22,050 ) ( 4,090 ) ( 58,775 ) ( 11,086 ) EARNINGS (LOSS) FROM EQUITY-ACCOUNTED INVESTMENTS (Note 6) 12 43 89 ( 1,319 ) NET LOSS ( 22,038 ) ( 4,047 ) ( 58,686 ) ( 12,405 ) LESS NET INCOME ATTRIBUTABLE TO NON-CONTROLLING INTEREST 20 - 48 - NET LOSS ATTRIBUTABLE TO LESAKA $ ( 22,058 ) $ ( 4,047 ) $ ( 58,734 ",
+   "sha256": "664bd206a430fefa2df8197a1354fb209efae1937ba058422537387096cdeb17"
+  },
+  {
+   "evidence_id": "ev-8118b79c36",
+   "accession": "0001562762-25-000243",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q.htm",
+   "filed": "2025-09-29",
+   "section": "10-Q/A text block 266",
+   "locator": "form10q.htm#block=266;char=208665",
+   "text": "Table 3 In United States Dollars Three months ended March 31, 2025 2024 (As restated) (A) % change (As restated) (A) $ \u2019000 $ \u2019000 Revenue 161,450 138,194 17% Cost of goods sold, IT processing, servicing and support 117,013 107,854 8% Selling, general and administration 34,217 23,124 48% Depreciation and amortization 8,429 5,791 46% Transaction costs related to Adumo and Recharger acquisitions and certain compensation costs 1,222 631 94% Operating income 569 794 (28%) Change in fair value of equity securities (20,421) - nm Interest income 645 628 3% Interest expense 5,777 4,581 26% Loss before income tax (benefit) expense (24,984) (3,159) 691% Income tax (benefit) expense (2,934) 931 nm Net loss before earnings from equity-accounted investments (22,050) (4,090) 439% Earnings from equity-accounted investments 12 43 (72%) Net loss (22,038) (4,047) 445% Less net income attributable to non-controlling interest 20 - nm Net loss attributable to us (22,058) (4,047) 445% (A) Revenue and cost of goods sold, IT processing, servicing and support for the three months ended March 31, 2025, have been restated and increased by $25.8 million to correct the misstatements discussed in Note 1 to the unaudited condensed consolidated statement of operations.",
+   "sha256": "664bd206a430fefa2df8197a1354fb209efae1937ba058422537387096cdeb17"
+  },
+  {
+   "evidence_id": "ev-efed7c7355",
+   "accession": "0001562762-25-000243",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276225000243/form10q.htm",
+   "filed": "2025-09-29",
+   "section": "10-Q/A text block 267",
+   "locator": "form10q.htm#block=267;char=209923",
+   "text": "Table 4 In South African Rand Three months ended March 31, 2025 2024 (As restated) (A) % change (As restated) (A) ZAR \u2019000 ZAR \u2019000 Revenue 2,987,226 2,609,913 14% Cost of goods sold, IT processing, servicing and support 2,165,180 2,036,881 6% Selling, general and administration 632,841 436,746 45% Depreciation and amortization 155,919 109,379 43% Transaction costs related to Adumo and Recharger acquisitions and certain compensation costs 22,361 11,915 88% Operating income 10,925 14,992 (27%) Change in fair value of equity securities (373,784) - nm Interest income 11,944 11,861 1% Interest expense 106,923 86,504 24% Loss before income tax (benefit) expense (457,838) (59,651) 668% Income tax (benefit) expense (53,650) 17,575 nm Net loss before earnings from equity-accounted investments (404,188) (77,226) 423% Earnings from equity-accounted investments 220 811 (73%) Net loss (403,968) (76,415) 429% Less net income attributable to non-controlling interest 369 - nm Net loss attributable to us (404,337) (76,415) 429% (A) Revenue and cost of goods sold, IT processing, servicing and support for the three months ended March 31, 2025, have been restated and increased by ZAR 477.2 million to correct the misstatements discussed in Note 1 to the unaudited condensed consolidated statement of operations.",
+   "sha256": "664bd206a430fefa2df8197a1354fb209efae1937ba058422537387096cdeb17"
+  },
+  {
+   "evidence_id": "ev-ccee0a8298",
+   "accession": "0001562762-26-000058",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041514/000156276226000058/form10q.htm",
+   "filed": "2026-05-06",
+   "section": "10-Q text block 196",
+   "locator": "form10q.htm#block=196;char=153813",
+   "text": "Group costs ( 3,756 ) ( 1,772 ) ( 10,263 ) ( 7,541 ) Once-off costs ( 2,553 ) ( 2,306 ) ( 3,067 ) ( 4,599 ) Interest adjustment - 890 - 2,478 Unrealized (Loss) Gain FV for currency adjustments ( 181 ) 114 16 ( 102 ) Stock-based compensation charge adjustments ( 1,334 ) ( 2,497 ) ( 5,140 ) ( 7,518 ) Depreciation and amortization ( 10,543 ) ( 8,429 ) ( 37,005 ) ( 22,928 ) Loss on disposal of equity-accounted investments - - ( 584 ) ( 161 ) Impairment loss (1) ( 1,916 ) - ( 1,916 ) - Change in fair value of equity securities ( 378 ) ( 20,421 ) 2,593 ( 54,152 ) Other income - - 3,883 - Loss on disposal of equity securities - - ( 730 ) - Reversal of allowance for doubtful loan receivable 1,500 - 1,500 - Interest income 1,154 645 2,201 1,952 Interest expense (A) ( 4,477 ) ( 5,869 ) ( 14,081 ) ( 17,251 ) Income (Loss) before income tax expense (A) $ 1,884 $ ( 25,279 ) $ 1,154 $ ( 68,968 ) (A) Reportable segments\u2019 measure of profit or loss for the three and nine months ended March 31, 2025, have decreased by $ 0.2 million and $ 0.7 million, respectively, as a result of the correction discussed in Note 1.",
+   "sha256": "a058f719768a021a04b6f116cc115a524dbaad5d8274ad7adf2f480534ccbec5"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 9
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-07-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001562762-25-000106 10-Q 2025-05-07",
+      "0001562762-25-000245 10-K 2025-09-29",
+      "0001562762-25-000243 10-Q/A 2025-09-29",
+      "0001562762-25-000264 10-Q 2025-11-05",
+      "0001562762-26-000015 10-Q 2026-02-04",
+      "0001562762-26-000013 10-K/A 2026-02-04",
+      "0001562762-26-000058 10-Q 2026-05-06"
+     ],
+     "excluded_count": 73,
+     "excluded_sample": [
+      [
+       "0001562762-26-000125",
+       "10-Q",
+       "2026-11-04",
+       "filed after as_of"
+      ],
+      [
+       "0001562762-26-000104",
+       "10-K",
+       "2026-09-09",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001562762-25-000106",
+     "10-Q",
+     "2025-05-07",
+     "source of compared fact"
+    ],
+    [
+     "0001062993-25-015498",
+     "8-K",
+     "2025-09-10",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001562762-25-000243",
+     "10-Q/A",
+     "2025-09-29",
+     "source of compared fact"
+    ],
+    [
+     "0001562762-26-000058",
+     "10-Q",
+     "2026-05-06",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-ad90a2226c",
+     "score": 44,
+     "accession": "0001562762-26-000058",
+     "block": 237,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d8042921c1",
+     "score": 44,
+     "accession": "0001562762-26-000058",
+     "block": 239,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e1305a323c",
+     "score": 43,
+     "accession": "0001562762-26-000058",
+     "block": 282,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b9e0574dcf",
+     "score": 42,
+     "accession": "0001562762-26-000058",
+     "block": 259,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-87ad5e469f",
+     "score": 42,
+     "accession": "0001562762-26-000058",
+     "block": 261,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9abc21b68b",
+     "score": 33,
+     "accession": "0001562762-25-000243",
+     "block": 287,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8b2fe13373",
+     "score": 33,
+     "accession": "0001562762-25-000243",
+     "block": 288,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3db2f4d619",
+     "score": 30,
+     "accession": "0001562762-26-000058",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ac6112c374",
+     "score": 28,
+     "accession": "0001562762-25-000243",
+     "block": 15,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8118b79c36",
+     "score": 23,
+     "accession": "0001562762-25-000243",
+     "block": 266,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-efed7c7355",
+     "score": 23,
+     "accession": "0001562762-25-000243",
+     "block": 267,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ccee0a8298",
+     "score": 21,
+     "accession": "0001562762-26-000058",
+     "block": 196,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E10": 18
+  },
+  "total": 353
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,1536 @@
+{
+ "report": {
+  "case_id": "E32",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:07+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E32:0000950170-24-125400->0001193125-26-144057",
+  "confirming_evidence_ids": [
+   "ev-ab1bb0a9ae"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E32:0000950170-24-125400->0001193125-26-144057",
+   "case_id": "E32",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001738177",
+    "entity": "CAMBIUM NETWORKS CORP",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-45266000",
+    "raw_value": "-45266000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-24-125400",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1738177/000095017024125400/cmbm-20240930_htm.xml",
+     "locator": "xbrl:cmbm-20240930_htm.xml#F_21833c4e-1300-41f4-bb09-32a62dd128ac",
+     "sha256": "ed7e93c6d2d21682aa11937e7621fa3042fcd2e648243fcb56e0b1f463399626",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001738177",
+    "entity": "CAMBIUM NETWORKS CORP",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-67220000",
+    "raw_value": "-67220000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-144057",
+     "form": "10-K",
+     "filed": "2026-04-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+     "locator": "xbrl:cmbm-20241231_htm.xml#F_24a576e3-2606-4079-a11f-61e28f3e48d4",
+     "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-21954000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001193125-26-144057"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-125400",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-24-125400:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-144057:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-197911:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-125400",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-24-125400:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-144057:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738177.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-197911:None",
+    "sha256": "51de27cb6f11d256abdf415a5c9d6df6990907a5bd0b162250f010f397f19bbd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-125400",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000095017024125400/cmbm-20240930_htm.xml",
+    "locator": "xbrl:cmbm-20240930_htm.xml#F_35b4dafd-1585-437f-887e-9247272a8ca6",
+    "sha256": "ed7e93c6d2d21682aa11937e7621fa3042fcd2e648243fcb56e0b1f463399626",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-125400",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000095017024125400/cmbm-20240930_htm.xml",
+    "locator": "xbrl:cmbm-20240930_htm.xml#F_21833c4e-1300-41f4-bb09-32a62dd128ac",
+    "sha256": "ed7e93c6d2d21682aa11937e7621fa3042fcd2e648243fcb56e0b1f463399626",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-125400",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000095017024125400/cmbm-20240930_htm.xml",
+    "locator": "xbrl:cmbm-20240930_htm.xml#F_62baa14c-ab15-4fc0-b346-b08294da4bf0",
+    "sha256": "ed7e93c6d2d21682aa11937e7621fa3042fcd2e648243fcb56e0b1f463399626",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1906000",
+   "raw_value": "-1906000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_02b93149-665b-4ccc-a60c-f046a3ebe500[srt:RestatementAxis=cmbm:RevenueAdjustmentCustomerIncentivesMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "5549000",
+   "raw_value": "5549000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_aaa99b70-9387-48f7-ae42-2bb6b37dc9a5[srt:RestatementAxis=cmbm:RevenueAdjustmentSalesReturnsMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-503000",
+   "raw_value": "-503000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_c4bacdff-66cd-4913-bc8b-ebd7d205a208[srt:RestatementAxis=cmbm:EstimateForAllowanceForCreditLossesMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4825000",
+   "raw_value": "4825000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_7c3464a3-85bb-42c0-89a8-10401346924d[srt:RestatementAxis=cmbm:EstimateForExcessAndObsoleteInventoryMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1397000",
+   "raw_value": "-1397000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_f2a572b1-d2f5-4f2c-900e-adc5af056d67[srt:RestatementAxis=cmbm:RevenueAdjustmentNon-StandardContractMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3734000",
+   "raw_value": "-3734000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_d4a2adb1-d81d-4aac-b7dd-5147f592dadf[srt:RestatementAxis=cmbm:DeferredTaxAdjustmentsMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-24973000",
+   "raw_value": "-24973000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_3dda5a14-f7de-44dc-8d2e-ea21a07c9c82[srt:RestatementAxis=cmbm:ImpairmentTimingMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "185000",
+   "raw_value": "185000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_4b2a20cd-7d9f-4806-b258-bb3ce10f4126[srt:RestatementAxis=cmbm:PriorPeriodUncorrectedMisstatementsAndOutOfPeriodAdjustmentsMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_4b46c1bc-f4e2-4cae-bd9c-cd24d1a339d7[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21954000",
+   "raw_value": "-21954000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_a446305c-0e3f-4c8a-9d37-3c803ffef479[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_24a576e3-2606-4079-a11f-61e28f3e48d4",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_5f7f9157-3866-4806-babc-5643c1e8190c[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21954000",
+   "raw_value": "-21954000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_54ee7abc-ed77-4704-bcfe-356f73efee6f[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-144057",
+    "form": "10-K",
+    "filed": "2026-04-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231_htm.xml",
+    "locator": "xbrl:cmbm-20241231_htm.xml#F_e7de3af5-4dd1-48e8-847d-98e3ece43743",
+    "sha256": "86fa283dd93e870be5dd3c1a286f41152492b92249fc387150732da71cec6c9e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_5f8a0d82-6fd4-4d8a-88ae-437d94baef1d",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_cf73e73b-fec0-413d-a620-da7e371587b8",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-67220000",
+   "raw_value": "-67220000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_b64fef05-2412-4852-bfaf-ead0752c9673",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1906000",
+   "raw_value": "-1906000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_91e46d7f-3129-48df-90a3-a3e0ccf3a5ef[srt:RestatementAxis=cmbmf:RevenueAdjustmentCustomerIncentivesMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "5549000",
+   "raw_value": "5549000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_99fc6d34-9c52-470b-943f-fcbf54e94996[srt:RestatementAxis=cmbmf:RevenueAdjustmentSalesReturnsMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-503000",
+   "raw_value": "-503000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_00e4f4c7-15f8-46ff-9656-1d918ce5f170[srt:RestatementAxis=cmbmf:EstimateForAllowanceForCreditLossesMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4825000",
+   "raw_value": "4825000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_3e3572ca-328a-40fe-b384-e5d2c3f6447d[srt:RestatementAxis=cmbmf:EstimateForExcessAndObsoleteInventoryMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1397000",
+   "raw_value": "-1397000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_c67df276-be76-4ef0-bf16-95d47575981d[srt:RestatementAxis=cmbmf:EstimateForExcessAndObsoleteInventoryNonStandardContractMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3734000",
+   "raw_value": "-3734000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_b97a9ae8-3d39-4b83-9e17-81fdfbddfef5[srt:RestatementAxis=cmbmf:DeferredTaxAdjustmentsMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-24973000",
+   "raw_value": "-24973000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_b626f416-7589-402b-98bd-9150931c6ff2[srt:RestatementAxis=cmbmf:ImpairmentTimingMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "185000",
+   "raw_value": "185000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_2e52f0eb-68fb-40fb-9e30-6e19a9d83b68[srt:RestatementAxis=cmbmf:PriorPeriodUncorrectedMisstatementsAndOutOfPeriodAdjustmentsMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_d97afb18-c871-4664-bd75-5085c59cb0f4[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21954000",
+   "raw_value": "-21954000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_9668374f-9aa7-48d5-9e35-226c7b05f463[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-45266000",
+   "raw_value": "-45266000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_19ad13f7-2f6a-4f31-8f0e-d53a07b90bb7[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001738177",
+   "entity": "CAMBIUM NETWORKS CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21954000",
+   "raw_value": "-21954000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-197911",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930_htm.xml",
+    "locator": "xbrl:cmbmf-20250930_htm.xml#F_ec23025f-f80c-4e77-a9cf-36ef6fde0601[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "412593f959747bddfb0279b0de4cf3bedec362ca55385c3314958e94fdd933fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-f55040685c",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 824",
+   "locator": "cmbm-20241231.htm#block=824;char=527699",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE INCOME (LOSS) | (In thousands, except share and per share amounts) | (Unaudited) | Six months ended June 30, 2023 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 127,583 ( 7,252 120,331 | Subscriptions and services 9,360 \u2014 9,360 | Total revenues 136,943 ( 7,252 129,691 | Cost of revenues (i) (ii) (iv) | Product 63,581 4,699 68,280 | Subscriptions and services 4,460 \u2014 4,460 | Total cost of revenues 68,041 4,699 72,740 | Gross profit: | Product 64,002 ( 11,951 52,051 | Subscriptions and services 4,900 \u2014 4,900 | Total Gross profit 68,902 ( 11,951 56,951 | Operating expenses | Research and development (b) 27,270 233 27,503 | Sales and marketing (b) 23,198 314 23,512 | General and administrative (iii) (b) 12,503 199 12,702 | Depreciation and amortization 3,069 \u2014 3,069 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 66,040 746 66,786 | Operating income (loss) 2,862 ( 12,697 ( 9,835 | Interest expense, net 1,176 \u2014 1,176 | Other expense, net 218 \u2014 218 | Income (loss) before income taxes 1,468 ( 12,697 ( 11,229 | (Benefit) provision for income taxes ( 166 1,703 1,537 | Net income (loss) 1,634 ( 14,400 ( 12,766 | Earnings per share | Basic 0.06 ( 0.53 ( 0.47 | Diluted 0.06 ( 0.53 ( 0.47 | Weighted-average number of shares outstanding to compute net income (loss) per share | Basic 27,387,112 \u2014 27,387,112 | Diluted 28,315,457 ( 928,345 27,387,112 | Comprehensive income (loss) | Ne",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-5c0ef09fe5",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 641",
+   "locator": "cmbm-20241231.htm#block=641;char=449970",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | Year ended December 31, 2023 | As Reported Adjustment As Restated | Revenues (i) (ii) (iii) (v) (b) | Product 201,567 6,572 208,139 | Subscriptions and services 18,628 \u2014 18,628 | Total revenues 220,195 6,572 226,767 | Cost of revenues (i) (ii) (iv) | Product 142,751 ( 1,436 141,315 | Subscriptions and services 8,613 \u2014 8,613 | Total cost of revenues 151,364 ( 1,436 149,928 | Gross profit: | Product 58,816 8,008 66,824 | Subscriptions and services 10,015 \u2014 10,015 | Total Gross profit 68,831 8,008 76,839 | Operating expenses | Research and development 53,478 \u2014 53,478 | Sales and marketing (b) 42,599 307 42,906 | General and administrative (iii) (b) 27,398 667 28,065 | Depreciation and amortization 6,210 \u2014 6,210 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 129,685 974 130,659 | Operating loss ( 60,854 7,034 ( 53,820 | Interest expense, net 2,521 \u2014 2,521 | Other expense, net 271 \u2014 271 | Loss before income taxes ( 63,646 7,034 ( 56,612 | Provision for income taxes (vii) 13,774 3,694 17,468 | Net loss (i) (ii) (iii) (iv) (v) (vii) (b) ( 77,420 3,340 ( 74,080 | Loss per share | Basic ( 2.81 0.12 ( 2.69 | Diluted ( 2.81 0.12 ( 2.69 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,519,476 \u2014 27,519,476 | Diluted 27,519,476 \u2014 27,519,476 | Comprehensive income (loss) | Net loss ( 77,420 3,340 ( 74,0",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-d6ca00f619",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 805",
+   "locator": "cmbm-20241231.htm#block=805;char=526289",
+   "text": "For the three months ended June 30, 2023 For the six months ended June 30, 2023 | (Unaudited) (Unaudited) | (in thousands) Identifier in statement Revenues Loss before income taxes Net loss Revenues Income (loss) before income taxes Net income (loss) | Previously reported 59,542 ( 3,346 ( 2,642 136,943 1,468 1,634 | Restatement adjustments: | Revenue adjustment - customer incentives (i) ( 9,974 ( 9,974 ( 9,974 ( 11,023 ( 11,023 ( 11,023 | Revenue adjustment - sales returns (ii) 4,152 2,474 2,474 3,771 284 284 | Estimate for allowance for credit losses (iii) \u2014 12 12 \u2014 ( 189 ( 189 | Estimate for excess and obsolete inventory (iv) \u2014 ( 421 ( 421 \u2014 ( 825 ( 825 | Deferred tax adjustments (vi) \u2014 \u2014 ( 2,249 \u2014 \u2014 ( 1,703 | Prior period uncorrected misstatements and out of period adjustments (b) \u2014 ( 637 ( 637 \u2014 ( 944 ( 944 | Net restatement adjustments ( 5,822 ( 8,546 ( 10,795 ( 7,252 ( 12,697 ( 14,400 | Restated 53,720 ( 11,892 ( 13,437 129,691 ( 11,229 ( 12,766",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-09aa677d86",
+   "accession": "0001193125-26-197911",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526197911/cmbmf-20250930.htm",
+   "filed": "2026-04-30",
+   "section": "10-Q table block 22",
+   "locator": "cmbmf-20250930.htm#block=22;char=7720",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | 2024 2025 2024 2025 | (As Restated) (As Restated) | Revenues: | Product 39,710 38,270 122,322 102,036 | Subscriptions and services 4,958 4,725 14,649 14,094 | Total revenues 44,668 42,995 136,971 116,130 | Cost of revenues: | Product 23,266 24,755 82,812 62,894 | Subscriptions and services 1,932 1,805 5,976 6,129 | Total cost of revenue 25,198 26,560 88,788 69,023 | Gross profit: | Product 16,444 13,515 39,510 39,142 | Subscriptions and services 3,026 2,920 8,673 7,965 | Total gross profit 19,470 16,435 48,183 47,107 | Operating expenses | Research and development 9,275 7,672 29,223 24,439 | Sales and marketing 8,398 7,082 27,825 23,662 | General and administrative 6,240 7,087 20,146 19,831 | Depreciation and amortization 1,682 432 4,984 1,023 | Impairment 24,973 \u2014 24,973 159 | Total operating expenses 50,568 22,273 107,151 69,114 | Operating loss ( 31,098 ( 5,838 ( 58,968 ( 22,007 | Interest expense, net 1,702 2,412 3,979 6,719 | Other expense (income), net 8 ( 61 70 ( 32 | Loss before income taxes ( 32,808 ( 8,189 ( 63,017 ( 28,694 | Provision for income taxes 1,718 341 4,203 977 | Net loss ( 34,526 ( 8,530 ( 67,220 ( 29,671 | Loss per share | Basic ( 1.22 ( 0.30 ( 2.40 ( 1.03 | Diluted ( 1.22 ( 0.30 ( 2.40 ( 1.03 | Weighted-average number of shares outstanding to compute net loss per share | Basic 28,217,453 28,831,946 27,990,835 28,720,476 | Diluted 28,217,453 28,831,946 27,990,835 28,720,476 | Comprehensi",
+   "sha256": "6f4e13ab7579bb35b748c49466209761fec48ba224f2859853a081930a29aa88"
+  },
+  {
+   "evidence_id": "ev-7d6a2af5b8",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 807",
+   "locator": "cmbm-20241231.htm#block=807;char=526307",
+   "text": "For the three months ended September 30, 2023 For the nine months ended September 30, 2023 | (Unaudited) (Unaudited) | (in thousands) Identifier in statement Revenues Loss before income taxes Net loss Revenues Loss before income taxes Net loss | Previously reported 43,046 ( 22,783 ( 26,200 179,989 ( 21,315 ( 24,566 | Restatement adjustments: | Revenue adjustment - customer incentives (i) ( 1,440 ( 1,440 ( 1,440 ( 12,463 ( 12,463 ( 12,463 | Revenue adjustment - sales returns (ii) 6,886 5,432 5,432 10,657 5,716 5,716 | Estimate for allowance for credit losses (iii) ( 45 325 325 ( 45 136 136 | Estimate for excess and obsolete inventory (iv) \u2014 ( 905 ( 905 \u2014 ( 1,730 ( 1,730 | Revenue adjustment - non-standard contract (v) ( 3,711 ( 2,351 ( 2,351 ( 3,711 ( 2,351 ( 2,351 | Deferred tax adjustments (vii) \u2014 \u2014 ( 11,646 \u2014 \u2014 ( 13,349 | Prior period uncorrected misstatements and out of period adjustments (b) ( 128 410 410 ( 128 ( 534 ( 534 | Net restatement adjustments 1,562 1,471 ( 10,175 ( 5,690 ( 11,226 ( 24,575 | Restated 44,608 ( 21,312 ( 36,375 174,299 ( 32,541 ( 49,141",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-6e4f6b4bb4",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 810",
+   "locator": "cmbm-20241231.htm#block=810;char=526337",
+   "text": "For the three months ended June 30, 2024 For the six months ended June 30, 2024 | (Unaudited) (Unaudited) | (in thousands) Identifier in statement Revenues Loss before income taxes Net loss Revenues Loss before income taxes Net loss | Previously reported 45,946 ( 13,409 ( 9,143 88,283 ( 35,327 ( 35,590 | Restatement adjustments: | Revenue adjustment - customer incentives (i) ( 1,203 ( 1,203 ( 1,203 ( 985 ( 985 ( 985 | Revenue adjustment - sales returns (ii) 496 297 297 5,011 4,254 4,254 | Estimate for allowance for credit losses (iii) ( 6 ( 490 ( 490 ( 6 ( 331 ( 331 | Estimate for excess and obsolete inventory (iv) \u2014 1,021 1,021 \u2014 3,442 3,442 | Revenue adjustment - non-standard contract (v) \u2014 \u2014 \u2014 \u2014 ( 1,397 ( 1,397 | Deferred tax adjustments (vii) \u2014 \u2014 ( 4,823 \u2014 \u2014 ( 2,222 | Prior period uncorrected misstatements and out of period adjustments (b) \u2014 95 95 \u2014 135 135 | Net restatement adjustments ( 713 ( 280 ( 5,103 4,020 5,118 2,896 | Restated 45,233 ( 13,689 ( 14,246 92,303 ( 30,209 ( 32,694",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-ab1bb0a9ae",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 811",
+   "locator": "cmbm-20241231.htm#block=811;char=526349",
+   "text": "For the three months ended September 30, 2024 For the nine months ended September 30, 2024 | (Unaudited) (Unaudited) | (in thousands) Identifier in statement Revenues Loss before income taxes Net loss Revenues Loss before income taxes Net loss | Previously reported 43,726 ( 9,470 ( 9,676 132,009 ( 44,797 ( 45,266 | Restatement adjustments: | Revenue adjustment - customer incentives (i) ( 921 ( 921 ( 921 ( 1,906 ( 1,906 ( 1,906 | Revenue adjustment - sales returns (ii) 1,944 1,295 1,295 6,955 5,549 5,549 | Estimate for allowance for credit losses (iii) ( 81 ( 172 ( 172 ( 87 ( 503 ( 503 | Estimate for excess and obsolete inventory (iv) \u2014 1,383 1,383 \u2014 4,825 4,825 | Revenue adjustment - non-standard contract (v) \u2014 \u2014 \u2014 \u2014 ( 1,397 ( 1,397 | Deferred tax adjustments (vii) \u2014 \u2014 ( 1,512 \u2014 \u2014 ( 3,734 | Impairment timing (vi) \u2014 ( 24,973 ( 24,973 \u2014 ( 24,973 ( 24,973 | Prior period uncorrected misstatements and out of period adjustments (b) \u2014 50 50 \u2014 185 185 | Net restatement adjustments 942 ( 23,338 ( 24,850 4,962 ( 18,220 ( 21,954 | Restated 44,668 ( 32,808 ( 34,526 136,971 ( 63,017 ( 67,220",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-c84ab32b12",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 822",
+   "locator": "cmbm-20241231.htm#block=822;char=527681",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | Three Months ended June 30, 2023 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 54,862 ( 5,822 49,040 | Subscriptions and services 4,680 \u2014 4,680 | Total revenues 59,542 ( 5,822 53,720 | Cost of revenues (i) (ii) (iv) | Product 27,861 2,486 30,347 | Subscriptions and services 2,439 \u2014 2,439 | Total cost of revenues 30,300 2,486 32,786 | Gross profit: | Product 27,001 ( 8,308 18,693 | Subscriptions and services 2,241 \u2014 2,241 | Total Gross profit 29,242 ( 8,308 20,934 | Operating expenses | Research and development (b) 13,008 233 13,241 | Sales and marketing (b) 11,528 7 11,535 | General and administrative (iii) (b) 5,836 ( 2 5,834 | Depreciation and amortization 1,573 \u2014 1,573 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 31,945 238 32,183 | Operating loss ( 2,703 ( 8,546 ( 11,249 | Interest expense, net 579 \u2014 579 | Other expense, net 64 \u2014 64 | Loss before income taxes ( 3,346 ( 8,546 ( 11,892 | (Benefit) provision for income taxes ( 704 2,249 1,545 | Net loss ( 2,642 ( 10,795 ( 13,437 | Loss per share | Basic ( 0.10 ( 0.39 ( 0.49 | Diluted ( 0.10 ( 0.39 ( 0.49 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,432,705 \u2014 27,432,705 | Diluted 27,432,705 \u2014 27,432,705 | Comprehensive loss | Net loss ( 2,642 ( 10,795 ( 13,437 | Foreign currency translation adjustment 14 \u2014 14 | ",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-1ef88b6daa",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 830",
+   "locator": "cmbm-20241231.htm#block=830;char=527926",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | (Unaudited) | Three months ended September 30, 2023 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 38,433 1,562 39,995 | Subscriptions and services 4,613 \u2014 4,613 | Total revenues 43,046 1,562 44,608 | Cost of revenues (i) (ii) (iv) | Product 29,950 611 30,561 | Subscriptions and services 2,137 \u2014 2,137 | Total cost of revenues 32,087 611 32,698 | Gross profit: | Product 8,483 951 9,434 | Subscriptions and services 2,476 \u2014 2,476 | Total Gross profit 10,959 951 11,910 | Operating expenses | Research and development (b) 13,151 ( 134 13,017 | Sales and marketing (b) 9,675 ( 7 9,668 | General and administrative (iii) (b) 8,688 ( 379 8,309 | Depreciation and amortization 1,545 \u2014 1,545 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 33,059 ( 520 32,539 | Operating loss ( 22,100 1,471 ( 20,629 | Interest expense, net 620 \u2014 620 | Other expense, net 63 \u2014 63 | Loss before income taxes ( 22,783 1,471 ( 21,312 | Provision for income taxes (vii) 3,417 11,646 15,063 | Net loss ( 26,200 ( 10,175 ( 36,375 | Loss per share | Basic ( 0.95 ( 0.37 ( 1.32 | Diluted ( 0.95 ( 0.37 ( 1.32 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,619,281 \u2014 27,619,281 | Diluted 27,619,281 \u2014 27,619,281 | Comprehensive loss | Net loss ( 26,200 ( 10,175 ( 36,375 | Foreign currency translation adjustment ( 174",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-da910e5a51",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 832",
+   "locator": "cmbm-20241231.htm#block=832;char=527945",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | (Unaudited) | Nine months ended September 30, 2023 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 166,016 ( 5,690 160,326 | Subscriptions and services 13,973 \u2014 13,973 | Total revenues 179,989 ( 5,690 174,299 | Cost of revenues (i) (ii) (iv) | Product 93,531 5,310 98,841 | Subscriptions and services 6,597 \u2014 6,597 | Total cost of revenues 100,128 5,310 105,438 | Gross profit: | Product 72,485 ( 11,000 61,485 | Subscriptions and services 7,376 \u2014 7,376 | Total Gross profit 79,861 ( 11,000 68,861 | Operating expenses | Research and development (b) 40,421 99 40,520 | Sales and marketing (b) 32,873 307 33,180 | General and administrative (iii) (b) 21,191 ( 180 21,011 | Depreciation and amortization 4,614 \u2014 4,614 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 99,099 226 99,325 | Operating loss ( 19,238 ( 11,226 ( 30,464 | Interest expense, net 1,796 \u2014 1,796 | Other expense, net 281 \u2014 281 | Loss before income taxes ( 21,315 ( 11,226 ( 32,541 | Provision for income taxes (vii) 3,251 13,349 16,600 | Net loss ( 24,566 ( 24,575 ( 49,141 | Loss per share | Basic ( 0.89 ( 0.89 ( 1.79 | Diluted ( 0.89 ( 0.89 ( 1.79 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,465,353 \u2014 27,465,353 | Diluted 27,465,353 \u2014 27,465,353 | Comprehensive loss | Net loss ( 24,566 ( 24,575 ( 49,141 | Foreign",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-36e7bef980",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 838",
+   "locator": "cmbm-20241231.htm#block=838;char=528161",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | (Unaudited) | Three months ended March 31, 2024 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 37,445 4,733 42,178 | Subscriptions and services 4,892 \u2014 4,892 | Total revenues 42,337 4,733 47,070 | Cost of revenues (ii) (ii) (iv) | Product 31,448 ( 589 30,859 | Subscriptions and services 2,204 \u2014 2,204 | Total cost of revenues 33,652 ( 589 33,063 | Gross profit | Product 5,997 5,322 11,319 | Subscriptions and services 2,688 \u2014 2,688 | Total Gross profit 8,685 5,322 14,007 | Operating expenses | Research and development 10,799 \u2014 10,799 | Sales and marketing 9,721 \u2014 9,721 | General and administrative (iii) 7,510 ( 76 7,434 | Depreciation and amortization 1,633 \u2014 1,633 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 29,663 ( 76 29,587 | Operating loss ( 20,978 5,398 ( 15,580 | Interest expense, net 881 \u2014 881 | Other expense, net 59 \u2014 59 | Loss before income taxes ( 21,918 5,398 ( 16,520 | Provision for income taxes (vii) 4,529 ( 2,601 1,928 | Net loss ( 26,447 7,999 ( 18,448 | Loss per share | Basic ( 0.95 0.29 ( 0.66 | Diluted ( 0.95 0.29 ( 0.66 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,849,604 \u2014 27,849,604 | Diluted 27,849,604 \u2014 27,849,604 | Comprehensive loss | Net loss ( 26,447 7,999 ( 18,448 | Foreign currency translation adjustment ( 44 \u2014 ( 44 | Comprehensive los",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  },
+  {
+   "evidence_id": "ev-baf03ebce6",
+   "accession": "0001193125-26-144057",
+   "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526144057/cmbm-20241231.htm",
+   "filed": "2026-04-07",
+   "section": "10-K table block 844",
+   "locator": "cmbm-20241231.htm#block=844;char=528385",
+   "text": "CAMBIUM NETWORKS CORPORATION | CONSOLIDATED STATEMENT OF OPERATIONS AND OTHER COMPREHENSIVE LOSS | (In thousands, except share and per share amounts) | (Unaudited) | Three Months ended June 30, 2024 | As Reported Adjustment As Restated | Revenues (i) (ii) | Product 41,147 ( 713 40,434 | Subscriptions and services 4,799 \u2014 4,799 | Total revenues 45,946 ( 713 45,233 | Cost of revenues (ii) (ii) (iv) | Product 29,696 ( 1,009 28,687 | Subscriptions and services 1,840 \u2014 1,840 | Total cost of revenues 31,536 ( 1,009 30,527 | Gross profit | Product 11,451 296 11,747 | Subscriptions and services 2,959 \u2014 2,959 | Total Gross profit 14,410 296 14,706 | Operating expenses | Research and development 9,149 \u2014 9,149 | Sales and marketing 9,706 \u2014 9,706 | General and administrative (iii) 5,988 484 6,472 | Depreciation and amortization 1,669 \u2014 1,669 | Impairment \u2014 \u2014 \u2014 | Total operating expenses 26,512 484 26,996 | Operating loss ( 12,102 ( 188 ( 12,290 | Interest expense, net (b) 1,304 92 1,396 | Other expense, net 3 \u2014 3 | Loss before income taxes ( 13,409 ( 280 ( 13,689 | (Benefit) provision for income taxes (vii) ( 4,266 4,823 557 | Net loss ( 9,143 ( 5,103 ( 14,246 | Loss per share | Basic ( 0.33 ( 0.18 ( 0.51 | Diluted ( 0.33 ( 0.18 ( 0.51 | Weighted-average number of shares outstanding to compute net loss per share | Basic 27,902,956 \u2014 27,902,956 | Diluted 27,902,956 \u2014 27,902,956 | Comprehensive loss | Net loss ( 9,143 ( 5,103 ( 14,246 | Foreign currency translation adjustment ( 110 \u2014 ( 110",
+   "sha256": "d64142da3a79f895d7fcdea9866282eca6aaf38bfd854e7d9d2de76cc573f4de"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 32
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0000950170-24-125400 10-Q 2024-11-12",
+      "0001193125-26-144057 10-K 2026-04-07",
+      "0001193125-26-197911 10-Q 2026-04-30",
+      "0001193125-26-197894 10-Q 2026-04-30",
+      "0001193125-26-197885 10-Q 2026-04-30",
+      "0001193125-26-201759 10-K 2026-05-01"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-24-125400",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-178029",
+     "8-K",
+     "2025-08-11",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-26-144057",
+     "10-K",
+     "2026-04-07",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-197911",
+     "10-Q",
+     "2026-04-30",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-f55040685c",
+     "score": 37,
+     "accession": "0001193125-26-144057",
+     "block": 824,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5c0ef09fe5",
+     "score": 27,
+     "accession": "0001193125-26-144057",
+     "block": 641,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d6ca00f619",
+     "score": 27,
+     "accession": "0001193125-26-144057",
+     "block": 805,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-09aa677d86",
+     "score": 24,
+     "accession": "0001193125-26-197911",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7d6a2af5b8",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 807,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6e4f6b4bb4",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 810,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ab1bb0a9ae",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 811,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c84ab32b12",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 822,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1ef88b6daa",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 830,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-da910e5a51",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 832,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-36e7bef980",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 838,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-baf03ebce6",
+     "score": 23,
+     "accession": "0001193125-26-144057",
+     "block": 844,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E32": 16
+  },
+  "total": 784
+ },
+ "sec_requests_this_run": {
+  "network": 16,
+  "cache_hit": 2
+ }
+}

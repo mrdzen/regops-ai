@@ -1,0 +1,559 @@
+{
+ "report": {
+  "case_id": "C09",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:24+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C09:0001142750-25-000011->0001628280-26-009918",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C09:0001142750-25-000011->0001628280-26-009918",
+   "case_id": "C09",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001142750",
+    "entity": "AMN HEALTHCARE SERVICES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-146979000",
+    "raw_value": "-146979000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001142750-25-000011",
+     "form": "10-K",
+     "filed": "2025-02-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231_htm.xml",
+     "locator": "xbrl:amn-20241231_htm.xml#f-174",
+     "sha256": "67d611fab41305efe0d87e627f681371518adac38f6b403ece463e8dd8e19cc6",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001142750",
+    "entity": "AMN HEALTHCARE SERVICES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-146979000",
+    "raw_value": "-146979000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-26-009918",
+     "form": "10-K",
+     "filed": "2026-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1142750/000162828026009918/amn-20251231_htm.xml",
+     "locator": "xbrl:amn-20251231_htm.xml#f-181",
+     "sha256": "aefcd5d144c941b95aad683c924240f8d6d16edfd572c0380a466ab8d16b85d5",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001142750",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-146979000",
+   "raw_value": "-146979000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001142750-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-21",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001142750.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001142750-25-000011:None",
+    "sha256": "79f685f3bf9f1ef4f561d5a3a79f0e0ba47e71f68651ece436a56d17a198ee00",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001142750",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-146979000",
+   "raw_value": "-146979000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-009918",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001142750.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-26-009918:CY2024",
+    "sha256": "79f685f3bf9f1ef4f561d5a3a79f0e0ba47e71f68651ece436a56d17a198ee00",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001142750",
+   "entity": "AMN HEALTHCARE SERVICES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-146979000",
+   "raw_value": "-146979000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001142750-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231_htm.xml",
+    "locator": "xbrl:amn-20241231_htm.xml#f-174",
+    "sha256": "67d611fab41305efe0d87e627f681371518adac38f6b403ece463e8dd8e19cc6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001142750",
+   "entity": "AMN HEALTHCARE SERVICES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-146979000",
+   "raw_value": "-146979000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-009918",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1142750/000162828026009918/amn-20251231_htm.xml",
+    "locator": "xbrl:amn-20251231_htm.xml#f-181",
+    "sha256": "aefcd5d144c941b95aad683c924240f8d6d16edfd572c0380a466ab8d16b85d5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-e700cdbbe2",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K table block 264",
+   "locator": "amn-20241231.htm#block=264;char=176090",
+   "text": "Years Ended December 31, | 2024 2023 2022 | Cash flows from operating activities: | Net income (loss) ( 146,979 ) 210,679 444,050 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization (inclusive of depreciation included in cost of revenue) 173,779 160,927 137,111 | Non-cash interest expense and other 11,910 8,821 5,330 | Change in fair value of contingent consideration liabilities \u2014 2,430 ( 2,930 ) | Increase in allowance for credit losses and sales credits 3,296 23,913 57,999 | Provision for deferred income taxes ( 51,067 ) ( 12,933 ) ( 24,615 ) | Share-based compensation 23,317 18,020 30,066 | Net loss (gain) on deferred compensation balances ( 1,225 ) 465 ( 526 ) | Goodwill impairment losses 222,457 \u2014 \u2014 | Loss on disposal or impairment of long-lived assets 65 8,053 1,560 | Net loss on investments in available-for-sale securities 200 302 749 | Non-cash lease expense ( 1,244 ) 1,619 5,497 | Changes in assets and liabilities, net of effects from acquisitions: | Accounts receivable 176,227 70,033 57,921 | Accounts receivable, subcontractor 47,222 151,023 ( 29,007 ) | Income taxes receivable ( 4,012 ) 3,793 ( 8,875 ) | Prepaid expenses ( 1,976 ) ( 1,542 ) 53,806 | Other current assets ( 8,530 ) 4,197 17,775 | Other assets 87 ( 3,177 ) 210 | Accounts payable and accrued expenses ( 154,890 ) ( 183,517 ) 48,782 | Accrued compensation and benefits ( 11,310 ) ( 80,135 ) ( 10,506 ) | Other liabilities 44,431 ( 10,24",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-d41af1240a",
+   "accession": "0001628280-26-009918",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000162828026009918/amn-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K table block 273",
+   "locator": "amn-20251231.htm#block=273;char=181776",
+   "text": "Years Ended December 31, | 2025 2024 2023 | Cash flows from operating activities: | Net income (loss) ( 95,702 ) ( 146,979 ) 210,679 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization (inclusive of depreciation included in cost of revenue) 156,600 173,779 160,927 | Non-cash interest expense and other 2,610 11,910 8,821 | Write-off of fees on credit facilities and senior notes 1,156 \u2014 \u2014 | Change in fair value of contingent consideration liabilities \u2014 \u2014 2,430 | Increase in allowance for credit losses and sales credits 2,481 3,296 23,913 | Provision for deferred income taxes ( 19,549 ) ( 51,067 ) ( 12,933 ) | Share-based compensation 30,683 23,317 18,020 | Net loss (gain) on deferred compensation balances 2,285 ( 1,225 ) 465 | Goodwill impairment losses 109,515 222,457 \u2014 | Loss on disposal or impairment of long-lived assets 18,298 65 8,053 | Gain on sale of disposal group ( 39,138 ) \u2014 \u2014 | Net loss (gain) on investments in available-for-sale securities ( 106 ) 200 302 | Non-cash lease expense ( 708 ) ( 1,244 ) 1,619 | Changes in assets and liabilities, net of effects from acquisitions: | Accounts receivable 49,133 176,227 70,033 | Accounts receivable, subcontractor 22,440 47,222 151,023 | Income taxes receivable 3,177 ( 4,012 ) 3,793 | Prepaid expenses 1,545 ( 1,976 ) ( 1,542 ) | Other current assets ( 3,010 ) ( 8,530 ) 4,197 | Other assets 4,865 87 ( 3,177 ) | Accounts payable and accrued expenses ( 20,572 )",
+   "sha256": "87e5c5e3f86fe450a1739cda36627d33d165e3dde433331b8de379039c3ebfdb"
+  },
+  {
+   "evidence_id": "ev-cf0a44802a",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 241",
+   "locator": "amn-20241231.htm#block=241;char=165178",
+   "text": "A 100 basis point increase in interest rates on our variable rate debt would not have resulted in a material effect on our consolidated financial statements for 2024. A 100 basis point change in interest rates as of December 31, 2024 would not have resulted in a material effect on the fair value of our investment portfolio. For our investments that are classified as available-for-sale, unrealized gains or losses related to fluctuations in market volatility and interest rates are reflected within stockholders\u2019 equity in accumulated other comprehensive income (loss) in the consolidated balance sheets. Such unrealized gains or losses would be realized only if we sell the investments prior to maturity. During 2024, we generated substantially all of our revenue in the United States. Accordingly, we believe that our foreign currency risk is immaterial. 34 Table of Contents Item 8.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-59ee9c0f31",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 13",
+   "locator": "amn-20241231.htm#block=13;char=2672",
+   "text": "o Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). o Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No x The aggregate market value of the voting and non-voting common equity held by non-affiliates computed by reference to the price at which the common equity was last sold, or the average bid and asked price of such common equity, as of June 30, 2024, was $ 1,934,078,967 based on a closing sale price of $51.23 per share. As of February 18, 2025, there were 38,189,048 shares of common stock, $0.01 par value, outstanding. Documents Incorporated By Reference:",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-1b9330a368",
+   "accession": "0001628280-26-009918",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000162828026009918/amn-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K text block 13",
+   "locator": "amn-20251231.htm#block=13;char=2724",
+   "text": "o Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). o Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No x The aggregate market value of the voting and non-voting common equity held by non-affiliates computed by reference to the price at which the common equity was last sold, or the average bid and asked price of such common equity, as of June 30, 2025, was $ 787,746,040 based on a closing sale price of $20.67 per share. As of February 17, 2026, there were 38,641,082 shares of common stock, $0.01 par value, outstanding.",
+   "sha256": "87e5c5e3f86fe450a1739cda36627d33d165e3dde433331b8de379039c3ebfdb"
+  },
+  {
+   "evidence_id": "ev-aa565a5f48",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 12",
+   "locator": "amn-20241231.htm#block=12;char=1830",
+   "text": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. o Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. Yes \u2612 No \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-12584c149c",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 114",
+   "locator": "amn-20241231.htm#block=114;char=76234",
+   "text": "The secure access to, processing, maintenance and transmission of this information is critical to our operations. Despite our security measures and business controls, our information technology and infrastructure, including the third party SaaS-based technology in which we store personally identifiable information and other sensitive information of our healthcare professionals may be vulnerable to attacks by hackers, breached due to third-party vendor and/or employee error, malfeasance or other disruptions such as ransomware or subject to the inadvertent or intentional unauthorized release of information. The Company has experienced cyber threats resulting in immaterial cyber incidents and expects cyber threats to continue with varying levels of sophistication.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-700c42ac97",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 127",
+   "locator": "amn-20241231.htm#block=127;char=86724",
+   "text": "These and any other costs, liabilities, issues, and/or disruptions associated with any past or future acquisitions could harm our reputation and operating results. In addition, future acquisitions are accompanied by the risk that the obligations and liabilities of an acquired company may not be adequately reflected in the historical financial statements of that company and the risk that those historical financial statements may be based on assumptions that are incorrect or inconsistent with our assumptions or approach to accounting policies. Any of these material obligations, liabilities or incorrect or inconsistent assumptions could adversely impact our results of operations and financial condition.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-ed041cf877",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 246",
+   "locator": "amn-20241231.htm#block=246;char=167660",
+   "text": "Basis for Opinion These consolidated financial statements are the responsibility of the Company\u2019s management. Our responsibility is to express an opinion on these consolidated financial statements based on our audits. We are a public accounting firm registered with the PCAOB and are required to be independent with respect to the Company in accordance with the U.S. federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the consolidated financial statements are free of material misstatement, whether due to error or fraud.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-dc96a79305",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K text block 247",
+   "locator": "amn-20241231.htm#block=247;char=168428",
+   "text": "Our audits included performing procedures to assess the risks of material misstatement of the consolidated financial statements, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the consolidated financial statements. Our audits also included evaluating the accounting principles used and significant estimates made by management, as well as evaluating the overall presentation of the consolidated financial statements. We believe that our audits provide a reasonable basis for our opinion. Critical Audit Matters The critical audit matters communicated below are matters arising from the current period audit of the consolidated financial statements that were communicated or required to be communicated to the audit committee and that:",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-814ee6a5e9",
+   "accession": "0001142750-25-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000114275025000011/amn-20241231.htm",
+   "filed": "2025-02-21",
+   "section": "10-K table block 418",
+   "locator": "amn-20241231.htm#block=418;char=255799",
+   "text": "Exhibit Number Description | 3.1 Second Amended and Restated Certificate of Incorporation of AMN Healthcare Services, Inc. (Incorporated by reference to Exhibit 3.1 of the Registrant\u2019s Quarterly Report on Form 10-Q for the quarter ended March 31, 2024, filed with the SEC on May 9, 2024). | 3.2 Eleventh Amended and Restated By-laws of AMN Healthcare Services, Inc. dated December 14, 2022 (Incorporated by reference to Exhibit 3.1 of the Registrant\u2019s Current Report on Form 8-K dated December 14, 2022, filed with the SEC on December 16, 2022). | 3.3 Certificate of Designations of Series A Conditional Convertible Preferred Stock (Incorporated by reference to Exhibit 3.1 of the Registrant\u2019s Current Report on Form 8-K dated August 29, 2010, filed with the SEC on September 1, 2010). | 4.1 Specimen Stock Certificate (Incorporated by reference to Exhibit 4.1 of the Registrant\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2001, filed with the SEC on March 18, 2002). | 4.2 Indenture, dated as of October 1, 2019, by and among AMN Healthcare, Inc., the guarantors party thereto, and U.S. Bank National Association (Incorporated by reference to Exhibit 4.1 of the Registrant\u2019s Quarterly Report on Form 10-Q for the quarter ended September 30, 2019, filed with the SEC on November 4, 2019). | 4.3 Indenture, dated as of October 20, 2020, by and among AMN Healthcare, Inc., the guarantors party thereto, and U.S. Bank National Association (Incorporated by reference to Exhibit 4.",
+   "sha256": "c7eeb082df78675a6ea67a7062ee7fdbd6009ec2c59c375812ec103eb7c2edef"
+  },
+  {
+   "evidence_id": "ev-21fa9815a8",
+   "accession": "0001628280-26-009918",
+   "url": "https://www.sec.gov/Archives/edgar/data/1142750/000162828026009918/amn-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K text block 12",
+   "locator": "amn-20251231.htm#block=12;char=1882",
+   "text": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. o Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. Yes \u2612 No \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "87e5c5e3f86fe450a1739cda36627d33d165e3dde433331b8de379039c3ebfdb"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001142750-25-000011 10-K 2025-02-21",
+      "0001628280-26-009918 10-K 2026-02-20"
+     ],
+     "excluded_count": 62,
+     "excluded_sample": [
+      [
+       "0001628280-26-071229",
+       "10-Q",
+       "2026-11-06",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-054507",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001142750-25-000011",
+     "10-K",
+     "2025-02-21",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-26-009918",
+     "10-K",
+     "2026-02-20",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-e700cdbbe2",
+     "score": 23,
+     "accession": "0001142750-25-000011",
+     "block": 264,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d41af1240a",
+     "score": 23,
+     "accession": "0001628280-26-009918",
+     "block": 273,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cf0a44802a",
+     "score": 9,
+     "accession": "0001142750-25-000011",
+     "block": 241,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-59ee9c0f31",
+     "score": 3,
+     "accession": "0001142750-25-000011",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1b9330a368",
+     "score": 3,
+     "accession": "0001628280-26-009918",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-aa565a5f48",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-12584c149c",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 114,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-700c42ac97",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 127,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ed041cf877",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 246,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dc96a79305",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 247,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-814ee6a5e9",
+     "score": 2,
+     "accession": "0001142750-25-000011",
+     "block": 418,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-21fa9815a8",
+     "score": 2,
+     "accession": "0001628280-26-009918",
+     "block": 12,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C09": 7
+  },
+  "total": 1022
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

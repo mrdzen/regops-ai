@@ -1,0 +1,682 @@
+{
+ "report": {
+  "case_id": "E36",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:45+00:00",
+  "as_of": "2026-06-30",
+  "status": "not_comparable",
+  "comparison_id": "E36:0001199835-24-000499->0001199835-25-000361",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [
+   "original filing value -3147385 differs from the corrected filing's 'previously reported' -3147384"
+  ],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E36:0001199835-24-000499->0001199835-25-000361",
+   "case_id": "E36",
+   "status": "not_comparable",
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "original": {
+    "cik": "0001936756",
+    "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3147385",
+    "raw_value": "-3147385",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001199835-24-000499",
+     "form": "10-Q",
+     "filed": "2024-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q_htm.xml",
+     "locator": "xbrl:nbh-10q_htm.xml#Fact000220",
+     "sha256": "577d2db75939dabbf8572bea9ac1232acf652d190ae2f132befebfb26b25a06d",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001936756",
+    "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1417903",
+    "raw_value": "-1417903",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001199835-25-000361",
+     "form": "10-Q/A",
+     "filed": "2025-10-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q_htm.xml",
+     "locator": "xbrl:nbh-10q_htm.xml#Fact000233",
+     "sha256": "563bc8d2da0dbce0cc082578c351f80347369cbe3370405cd3837c84419b7921",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": null,
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [
+    "original filing value -3147385 differs from the corrected filing's 'previously reported' -3147384"
+   ],
+   "correction_source": "0001199835-25-000361"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001936756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3147385",
+   "raw_value": "-3147385",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-24-000499",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001936756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001199835-24-000499:None",
+    "sha256": "ecc92fb0b7c45d15698e252864618743cf24556fa3b02f56049f07332d340720",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1417903",
+   "raw_value": "-1417903",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-25-000361",
+    "form": "10-Q/A",
+    "filed": "2025-10-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001936756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001199835-25-000361:None",
+    "sha256": "ecc92fb0b7c45d15698e252864618743cf24556fa3b02f56049f07332d340720",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1417903",
+   "raw_value": "-1417903",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-26-000007",
+    "form": "10-Q",
+    "filed": "2026-01-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001936756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001199835-26-000007:None",
+    "sha256": "ecc92fb0b7c45d15698e252864618743cf24556fa3b02f56049f07332d340720",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3147385",
+   "raw_value": "-3147385",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-24-000499",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q_htm.xml",
+    "locator": "xbrl:nbh-10q_htm.xml#Fact000220",
+    "sha256": "577d2db75939dabbf8572bea9ac1232acf652d190ae2f132befebfb26b25a06d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1417903",
+   "raw_value": "-1417903",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-25-000361",
+    "form": "10-Q/A",
+    "filed": "2025-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q_htm.xml",
+    "locator": "xbrl:nbh-10q_htm.xml#Fact000233",
+    "sha256": "563bc8d2da0dbce0cc082578c351f80347369cbe3370405cd3837c84419b7921",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3147384",
+   "raw_value": "-3147384",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001199835-25-000361",
+    "form": "10-Q/A",
+    "filed": "2025-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q_htm.xml",
+    "locator": "xbrl:nbh-10q_htm.xml#Fact000692[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "563bc8d2da0dbce0cc082578c351f80347369cbe3370405cd3837c84419b7921",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1729481",
+   "raw_value": "1729481",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001199835-25-000361",
+    "form": "10-Q/A",
+    "filed": "2025-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q_htm.xml",
+    "locator": "xbrl:nbh-10q_htm.xml#Fact000932[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "563bc8d2da0dbce0cc082578c351f80347369cbe3370405cd3837c84419b7921",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001936756",
+   "entity": "NEXT BRIDGE HYDROCARBONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1417903",
+   "raw_value": "-1417903",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001199835-26-000007",
+    "form": "10-Q",
+    "filed": "2026-01-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983526000007/nbh-10q_htm.xml",
+    "locator": "xbrl:nbh-10q_htm.xml#Fact000214",
+    "sha256": "8bfd9f7ca9390bcbb8c45c919539e4476cbb52ae2dfcf71c19545198a7339e6e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-5d3b81df67",
+   "accession": "0001199835-24-000499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 57",
+   "locator": "nbh-10q.htm#block=57;char=14209",
+   "text": "Restated Restated | Three Months Three Months Nine Nine | Ended Ended Months Ended Months Ended | September 30, 2024 September 30, 2023 September 30, 2024 September 30, 2023 | Oil and natural gas sales 2,055 7,731 7,261 23,496 | Operating expenses: | Lease operating expenses 31,810 10,302 143,982 36,812 | Production taxes 148 557 523 1,692 | General and administrative 478,856 3,509,378 1,670,375 9,028,536 | Impairment loss 880,362 1,282,738 2,338,323 26,291,415 | Total operating expenses 1,391,176 4,802,975 4,153,203 35,358,455 | Other income (expense) | Gain on sale of properties - - 618,504 - | Proceeds from legal settlement 63,500 - 370,053 - | Administration income - - 10,000 - | Interest income - - 1 | Total other income 63,500 - 998,557 1 | Loss before income taxes ( 1,325,621 ( 4,795,244 ( 3,147,385 ( 35,334,958 | Provision for income taxes - - - - | Net loss ( 1,325,621 ( 4,795,244 ( 3,147,385 ( 35,334,958 | Loss per common share: | Basic and Diluted ( 0.01 ( 0.02 ( 0.01 ( 0.17 | Weighted average number of common shares outstanding: | Basic and Diluted 251,930,516 248,830,516 250,984,166 213,410,883",
+   "sha256": "050fea06005e7aac4668e5d7d8647112552811125de0dbe35d75cb672e3b55f7"
+  },
+  {
+   "evidence_id": "ev-d0be88534e",
+   "accession": "0001199835-25-000361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q.htm",
+   "filed": "2025-10-28",
+   "section": "10-Q/A table block 183",
+   "locator": "nbh-10q.htm#block=183;char=80605",
+   "text": "Nine Months Ended September 30, 2024 Three Months Ended September 30, 2024 | As Originally As As Originally As | Filed Restatement Restated Filed Restatement Restated | Oil and natural gas sales 7,261 - 7,261 2,055 - 2,055 | Operating expenses: | Lease operating expenses 143,982 - 143,982 31,810 - 31,810 | Production taxes 523 - 523 148 - 148 | General and administrative 1,670,375 ( 9,662 1,660,713 478,856 ( 25,698 453,158 | Impairment loss 2,338,323 ( 2,338,323 - 880,362 ( 880,362 - | Total operating expenses 4,153,203 ( 2,347,985 1,805,218 1,391,176 ( 906,060 485,116 | Other income (expense) | Gain on sale of properties 618,504 ( 618,504 - - - - | Proceeds from legal settlement 370,054 - 370,054 63,500 - 63,500 | Administration income 10,000 - 10,000 - - - | Total other income 998,558 ( 618,504 380,054 63,500 - 63,500 | Loss before income taxes ( 3,147,384 1,729,481 ( 1,417,903 ( 1,325,621 906,060 ( 419,561 | Provision for income taxes - - - - - - | Net loss ( 3,147,384 1,729,481 ( 1,417,903 ( 1,325,621 906,060 ( 419,561 | Loss per common share: | Basic and Diluted - ( 0.01 ( 0.01 - | Weighted average number of common shares outstanding: | Basic and Diluted 250,984,166 250,984,166 251,930,516 251,930,516",
+   "sha256": "0ab84e830c12b0860cf3ed52c2cbfe6d143cd3672bd85c10a5d0e4393c16a469"
+  },
+  {
+   "evidence_id": "ev-fa301caae8",
+   "accession": "0001199835-25-000361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q.htm",
+   "filed": "2025-10-28",
+   "section": "10-Q/A table block 54",
+   "locator": "nbh-10q.htm#block=54;char=12314",
+   "text": "Restated Restated | Three Months Three Months Nine Nine | Ended Ended Months Ended Months Ended | September 30, 2024 September 30, 2023 September 30, 2024 September 30, 2023 | Oil and natural gas sales 2,055 7,731 7,261 23,496 | Operating expenses: | Lease operating expenses 31,810 10,302 143,982 36,812 | Production taxes 148 557 523 1,692 | General and administrative 453,158 3,509,378 1,660,713 9,028,536 | Total operating expenses 485,116 3,520,237 1,805,218 9,067,040 | Other income (expense) | Gain on sale of properties - - - - | Proceeds from legal settlement 63,500 - 370,054 - | Administration income - - 10,000 - | Interest income - - 1 | Total other income 63,500 - 380,054 1 | Loss before income taxes ( 419,561 ( 3,512,506 ( 1,417,903 ( 9,043,543 | Provision for income taxes - - - - | Net loss ( 419,561 ( 3,512,506 ( 1,417,903 ( 9,043,543 | Loss per common share: | Basic and Diluted ( 0.00 ( 0.01 ( 0.01 ( 0.04 | Weighted average number of common shares outstanding: | Basic and Diluted 251,930,516 248,830,516 250,984,166 213,410,883",
+   "sha256": "0ab84e830c12b0860cf3ed52c2cbfe6d143cd3672bd85c10a5d0e4393c16a469"
+  },
+  {
+   "evidence_id": "ev-0ab5f153a4",
+   "accession": "0001199835-24-000499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 187",
+   "locator": "nbh-10q.htm#block=187;char=85109",
+   "text": "As Originally Reported Nine Months Ended September 30, 2023 Adjustment As Restated Nine Months Ended September 30, 2023 | Oil and natural gas sales 23,496 - 23,496 | Operating expenses: | Lease operating expenses 36,812 - 36,812 | Production taxes 1,692 - 1,692 | General and administrative 7,303,411 1,725,125 9,028,536 | Impairment expense - 26,291,415 26,291,415 | Total operating expenses 7,341,915 28,016,540 35,358,455 | Other income | Interest expense - - - | Interest income 1 - 1 | Total other income 1 - 1 | Loss before income taxes 7,318,418 28,016,540 35,334,958 | Provision for income taxes - - - | Net loss 7,318,418 28,016,540 35,334,958 | Loss per common share: | Basic and Diluted 0.04 0.17 | Weighted average number of common shares outstanding: | Basic and Diluted 185,319,449 213,410,883",
+   "sha256": "050fea06005e7aac4668e5d7d8647112552811125de0dbe35d75cb672e3b55f7"
+  },
+  {
+   "evidence_id": "ev-6c56f3976d",
+   "accession": "0001199835-24-000499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 59",
+   "locator": "nbh-10q.htm#block=59;char=14440",
+   "text": "Common Common Additional | stock stock paid-in Accumulated | shares amount capital deficit Total | January 1, 2023 165,472,241 16,547 51,345,640 ( 81,662,591 ( 30,300,404 | Issuance of stock options - - 245,160 - 245,160 | Net loss, restated - - - ( 10,362,073 ( 10,362,073 | Balance, March 31, 2023 165,472,241 16,547 51,590,800 ( 92,024,664 ( 40,417,317 | Issuance of common stock for working interest 83,358,275 8,336 28,258,456 - 28,266,792 | Adjustment to per share value 0 - ( 12,428,719 - ( 12,428,719 | Issuance of stock options 0 - 980,639 - 980,639 | Net loss, restated 0 - - ( 20,177,641 ( 20,177,641 | Balance, June 30, 2023 248,830,516 24,883 68,401,176 ( 112,202,305 ( 43,776,246 | Issuance of stock options - - 1,800,596 - 1,800,596 | Net loss, restated - - - ( 4,795,244 ( 4,795,244 | Balance, September 30, 2023 248,830,516 24,883 70,201,772 ( 116,997,549 ( 46,770,894 | January 1, 2024 248,830,516 24,883 71,956,656 ( 119,219,378 ( 47,237,839 | Issuance of common stock - | - Wildcat acquisition 2,500,000 250 449,750 - 450,000 | - Consulting agreement 500,000 50 89,950 - 90,000 | Net loss - - - ( 876,813 ( 876,813 | Balance, March 31, 2024 251,830,516 25,183 72,496,356 ( 120,096,191 ( 47,574,652 | Issuance of common stock for consulting agreement 100,000 10 17,990 - 18,000 | Imputed interest on note payable 0 - 12,500 - 12,500 | Net loss 0 - - ( 944,951 ( 944,951 | Balance, June 30, 2024 251,930,516 25,193 72,526,846 ( 121,041,142 ( 48,489,103 | Imputed interest on note pa",
+   "sha256": "050fea06005e7aac4668e5d7d8647112552811125de0dbe35d75cb672e3b55f7"
+  },
+  {
+   "evidence_id": "ev-2ab01e9e2d",
+   "accession": "0001199835-25-000361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q.htm",
+   "filed": "2025-10-28",
+   "section": "10-Q/A table block 56",
+   "locator": "nbh-10q.htm#block=56;char=12557",
+   "text": "Common Common Additional | stock stock paid-in Accumulated | shares amount capital deficit Total | Balance, December 31, 2022 165,472,241 16,547 100,846,649 ( 89,544,023 11,319,173 | Net loss - 3/31/2023 - - - ( 2,478,426 ( 2,478,426 | Stock compensation expense - - 245,160 - 245,160 | Balance, 3/31/2023 165,472,241 16,547 101,091,809 ( 92,022,449 9,085,907 | Net loss - 6/30/2023 - - - ( 3,052,621 ( 3,052,621 | Stock compensation expense - - 980,639 - 980,639 | Common stock issued for working interest 83,358,275 8,336 715,333 - 723,669 | Balance , 6/30/2023 248,830,516 24,883 102,787,781 ( 95,075,070 7,737,594 | Net loss - 9/30/2023 - - - ( 3,512,506 ( 3,512,506 | Stock compensation expense - - 1,800,596 - 1,800,596 | Balance, 9/30/2023 248,830,516 24,883 104,588,377 ( 98,587,576 6,025,684 | Balance, December 31, 2023 248,830,516 24,883 106,343,260 ( 99,933,395 6,434,748 | Net loss - 3/31/2024 - - - ( 775,003 ( 775,003 | Stock compensation expense 500,000 50 4,291 - 4,341 | Common stock issued for lease interest, restated 2,500,000 250 1,243,315 - 1,243,565 | Balance, 3/31/2024 251,830,516 25,183 107,590,866 ( 100,708,398 6,907,651 | Net loss -6/30/2024 - - - ( 223,339 ( 223,339 | Stock compensation expense 100,000 10 49,730 - 49,740 | Imputed interest - - 12,500 - 12,500 | Balance, 6/30/2024 251,930,516 25,193 107,653,096 ( 100,931,737 6,746,552 | Net loss - 9/30/2024 - - - ( 419,561 ( 419,561 | Stock compensation expense - - - - - | Imputed interest - - 12,500 - 12,500 | Ba",
+   "sha256": "0ab84e830c12b0860cf3ed52c2cbfe6d143cd3672bd85c10a5d0e4393c16a469"
+  },
+  {
+   "evidence_id": "ev-af33b0ee01",
+   "accession": "0001199835-25-000361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q.htm",
+   "filed": "2025-10-28",
+   "section": "10-Q/A table block 185",
+   "locator": "nbh-10q.htm#block=185;char=80691",
+   "text": "Nine Months Ended September 30, 2024 | As Originally As | Filed Restatement Restated | Cash Flows Used in Operating Activities | Net loss ( 3,147,384 1,729,481 ( 1,417,903 | Adjustments to reconcile net loss to net cash from operations: | Gain on sale of property interests ( 618,504 618,504 - | Accretion expense 16,473 - 16,473 | Expense related to stock based compensation 108,000 ( 53,919 54,081 | Imputed interest on note payable 25,000 - 25,000 | Impairment loss 2,338,323 ( 2,338,323 - | Change in: | Accounts receivable 30,369 - 30,369 | Prepayments - development costs ( 194,404 - ( 194,404 | Prepaid expenses ( 43,241 44,257 1,016 | ARO applied to plug and abandon expense ( 26,670 - ( 26,670 | Accounts payable and accrued expenses ( 3,565,287 - ( 3,565,287 | Net cash used in operating activities ( 5,077,325 - ( 5,077,325 | Cash Flows provided by (used in) investing activities | Proceeds from sale of assets 1,141,142 - 1,141,142 | Investment in oil and natural gas properties ( 276,079 - ( 276,079 | Net cash provided by (used in) investing activities 865,063 - 865,063 | Cash Flows From Financing Activities | Proceeds from notes payable, related party 1,001,750 - 1,001,750 | Proceeds form promissory note 2,000,000 - 2,000,000 | Prepayments, working interest owners ( 311,281 - ( 311,281 | Net cash from financing activities 2,690,469 - 2,690,469 | Net increase(decrease) in cash ( 1,521,793 - ( 1,521,793 | Cash - beginning of period 1,668,847 - 1,668,847 | Cash - end of period 14",
+   "sha256": "0ab84e830c12b0860cf3ed52c2cbfe6d143cd3672bd85c10a5d0e4393c16a469"
+  },
+  {
+   "evidence_id": "ev-a7a9eefd36",
+   "accession": "0001199835-24-000499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 61",
+   "locator": "nbh-10q.htm#block=61;char=14661",
+   "text": "Restated | Nine Nine | Months Ended Months Ended | September 30, 2024 September 30, 2023 | Cash Flows Used in Operating Activities | Net loss ( 3,147,385 ( 35,334,958 | Adjustments to reconcile net loss to net cash from operations: | Gain on sale of property interests ( 618,504 - | Accretion expense 16,473 17,961 | Expense related to stock based compensation 108,000 3,026,396 | Imputed interest on note payable 25,000 - | Impairment loss 2,338,323 26,291,415 | Change in: | Accounts receivable 30,369 ( 4,271 | Prepayments - development costs ( 194,404 43,520 | Prepaid expenses ( 43,241 ( 8,608 | Other assets - ( 25,000 | ARO applied to plug and abandon expense ( 26,670 - | Accounts payable and accrued expenses ( 3,565,287 ( 3,646,497 | Net cash used in operating activities ( 5,077,326 ( 9,640,042 | Cash Flows provided by (used in) investing activities | Proceeds from sale of assets 1,141,142 - | Investment in oil and natural gas properties ( 276,078 ( 8,456,806 | Net cash provided by (used in) investing activities 865,064 ( 8,456,806 | Cash Flows From Financing Activities | Proceeds from notes payable, related party 1,001,750 18,000,000 | Proceeds form promissory note 2,000,000 - | Payments on promissory notes - ( 1,000,000 | Payments on accrued interest - (199,345 | Prepayments, working interest owners ( 311,281 5,611,892 | Net cash from financing activities 2,690,469 22,412,547 | Net increase(decrease) in cash ( 1,521,793 4,315,699 | Cash - beginning of period 1,668,847 569,2",
+   "sha256": "050fea06005e7aac4668e5d7d8647112552811125de0dbe35d75cb672e3b55f7"
+  },
+  {
+   "evidence_id": "ev-5579691823",
+   "accession": "0001199835-25-000361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000361/nbh-10q.htm",
+   "filed": "2025-10-28",
+   "section": "10-Q/A table block 58",
+   "locator": "nbh-10q.htm#block=58;char=12778",
+   "text": "Restated | Nine Nine | Months Ended Months Ended | September 30, 2024 September 30, 2023 | Cash Flows Used in Operating Activities | Net loss ( 1,417,903 ( 9,043,543 | Adjustments to reconcile net loss to net cash from operations: | Accretion expense 16,473 17,961 | Expense related to stock based compensation 54,081 3,026,396 | Imputed interest on note payable 25,000 - | Change in: | Accounts receivable 30,369 ( 4,271 | Prepayments - development costs ( 194,404 43,520 | Prepaid expenses 1,016 ( 8,608 | Other assets - ( 25,000 | ARO applied to plug and abandon expense ( 26,670 - | Accounts payable and accrued expenses ( 3,565,287 ( 3,646,497 | Net cash used in operating activities ( 5,077,325 ( 9,640,042 | Cash Flows provided by (used in) investing activities | Proceeds from sale of assets 1,141,142 - | Investment in oil and natural gas properties ( 276,079 ( 8,456,806 | Net cash provided by (used in) investing activities 865,063 ( 8,456,806 | Cash Flows From Financing Activities | Proceeds from notes payable, related party 1,001,750 18,000,000 | Proceeds from promissory note 2,000,000 - | Payments on promissory notes - ( 1,199,345 | Prepayments, working interest owners ( 311,281 5,611,892 | Net cash from financing activities 2,690,469 22,412,547 | Net increase(decrease) in cash ( 1,521,793 4,315,699 | Cash - beginning of period 1,668,847 569,298 | Cash - end of period 147,054 4,884,997 | Supplemental disclosure of cash flow information: | Cash paid for interest - - | Cash pai",
+   "sha256": "0ab84e830c12b0860cf3ed52c2cbfe6d143cd3672bd85c10a5d0e4393c16a469"
+  },
+  {
+   "evidence_id": "ev-9b27dee8b6",
+   "accession": "0001199835-24-000499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983524000499/nbh-10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 189",
+   "locator": "nbh-10q.htm#block=189;char=85651",
+   "text": "As Originally As | Reported Restated | Nine Months Nine Months | Ended Ended | September 30, 2023 Adjustment September 30, 2023 | Cash Flows From Operating Activities | Net loss ( 7,318,418 ( 28,016,540 ( 35,334,958 | Adjustments to reconcile net loss to net cash from operations: | Accretion expense 17,961 - 17,961 | Interest paid in kind - - - | Expense related to stock options issued 1,292,231 1,734,165 3,026,396 | Impairment expense - 26,291,415 26,291,415 | Change in: | Accounts receivable ( 4,271 - ( 4,271 | Accounts receivable, related party - - - | Prepayments - development costs 43,520 - 43,520 | Prepaid expenses ( 8,608 - ( 8,608 | Other assets ( 25,000 - ( 25,000 | Accounts payable and accrued expenses ( 2,590,371 ( 1,056,126 ( 3,646,497 | Net cash from operating activities ( 8,592,956 ( 1,047,086 ( 9,640,042 | Cash Flows From Investing Activities | Investment in oil and natural gas properties ( 9,503,892 1,047,086 ( 8,456,806 | Net cash from investing activities ( 9,503,892 1,047,086 ( 8,456,806 | Cash Flows From Financing Activities | Proceeds from notes payable, related party 18,000,000 - 18,000,000 | Payments on promissory notes ( 1,000,000 - ( 1,000,000 | Payments on accrued interest ( 199,345 - ( 199,345 | Prepayments, working interest owners 5,611,892 - 5,611,892 | Net cash from financing activities 22,412,547 - 22,412,547 | Net increase (decrease) in cash 4,315,699 - 4,315,699 | Cash - beginning of period 569,298 - 569,298 | Cash - end of period 4,884,997 - ",
+   "sha256": "050fea06005e7aac4668e5d7d8647112552811125de0dbe35d75cb672e3b55f7"
+  },
+  {
+   "evidence_id": "ev-c2aa3295ce",
+   "accession": "0001199835-25-000222",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000222/nbhi_8k.htm",
+   "filed": "2025-06-24",
+   "section": "8-K text block 14",
+   "locator": "nbhi_8k.htm#block=14;char=1472",
+   "text": "(the \u201cCompany\u201d) in consultation with members of its Board of Directors (the \u201cBoard\u201d), and after consultation with the Company\u2019s independent auditors, concluded that the Company\u2019s previously issued audited consolidated financial statements for the fiscal year ended December 31, 2023 and unaudited consolidated financial statements as of and for each of the quarterly periods in 2023 and 2024 (collectively, the \u201cNon-Reliance Periods\u201d) should no longer be relied upon due to (i) an error in the adjustment to the fair value of the oil and natural gas properties within the Orogrande Project in connection with the spin-off of the Company from its prior parent, Meta Materials, Inc., completed on December 14, 2022 (the \u201cSpin-Off\u201d), (ii) an error in the application of an impairment of the carrying value of oil and natural gas properties of the Orogrande Project and (iii) the use of an independent valuation of the shares of the Company\u2019s common stock issued in connection with the Company\u2019s acquisition of Wildcat Project assets rather than the use of the cash value received from the subsequent sale of certain Wildcat Project assets as the valuation method in recording such sale completed in April 2024 as the proper valuation method.",
+   "sha256": "e0b2991de09a0a445f50354b10bf99cb5e257150393ed60a3a4131edb9a6e3cc"
+  },
+  {
+   "evidence_id": "ev-8c2282c1d2",
+   "accession": "0001199835-25-000222",
+   "url": "https://www.sec.gov/Archives/edgar/data/1936756/000119983525000222/nbhi_8k.htm",
+   "filed": "2025-06-24",
+   "section": "8-K text block 15",
+   "locator": "nbhi_8k.htm#block=15;char=2711",
+   "text": "Similarly, any previously issued or filed reports, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Periods should no longer be relied upon. The Company expects to (i) return the basis of oil and natural gas properties to their cumulative historical basis as reported prior to the Spin-Off, (ii) reverse the 100% impairment that was recorded as of the year ended December 31, 2022 and (iii) update the accounting treatment of the sale of certain Wildcat Project assets for the impacted periods. As a result, the Company will restate its previously reported financial statements for the Non-Reliance Periods.",
+   "sha256": "e0b2991de09a0a445f50354b10bf99cb5e257150393ed60a3a4131edb9a6e3cc"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 5
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001199835-24-000499 10-Q 2024-11-13",
+      "0001199835-25-000361 10-Q/A 2025-10-28",
+      "0001199835-25-000414 10-K 2025-12-11",
+      "0001199835-25-000435 10-Q 2025-12-18",
+      "0001199835-25-000443 10-Q 2025-12-23",
+      "0001199835-26-000007 10-Q 2026-01-12",
+      "0001199835-26-000096 10-K 2026-04-09"
+     ],
+     "excluded_count": 14,
+     "excluded_sample": [
+      [
+       "0001199835-26-000403",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001199835-26-000277",
+       "10-Q",
+       "2026-08-11",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001199835-24-000499",
+     "10-Q",
+     "2024-11-13",
+     "source of compared fact"
+    ],
+    [
+     "0001199835-25-000222",
+     "8-K",
+     "2025-06-24",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001199835-25-000361",
+     "10-Q/A",
+     "2025-10-28",
+     "source of compared fact"
+    ],
+    [
+     "0001199835-26-000007",
+     "10-Q",
+     "2026-01-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-5d3b81df67",
+     "score": 22,
+     "accession": "0001199835-24-000499",
+     "block": 57,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d0be88534e",
+     "score": 22,
+     "accession": "0001199835-25-000361",
+     "block": 183,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fa301caae8",
+     "score": 20,
+     "accession": "0001199835-25-000361",
+     "block": 54,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0ab5f153a4",
+     "score": 17,
+     "accession": "0001199835-24-000499",
+     "block": 187,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6c56f3976d",
+     "score": 16,
+     "accession": "0001199835-24-000499",
+     "block": 59,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2ab01e9e2d",
+     "score": 13,
+     "accession": "0001199835-25-000361",
+     "block": 56,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-af33b0ee01",
+     "score": 11,
+     "accession": "0001199835-25-000361",
+     "block": 185,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a7a9eefd36",
+     "score": 10,
+     "accession": "0001199835-24-000499",
+     "block": 61,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5579691823",
+     "score": 8,
+     "accession": "0001199835-25-000361",
+     "block": 58,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9b27dee8b6",
+     "score": 6,
+     "accession": "0001199835-24-000499",
+     "block": 189,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c2aa3295ce",
+     "score": 5,
+     "accession": "0001199835-25-000222",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8c2282c1d2",
+     "score": 5,
+     "accession": "0001199835-25-000222",
+     "block": 15,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E36": 18
+  },
+  "total": 849
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

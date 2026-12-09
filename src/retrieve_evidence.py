@@ -1,0 +1,121 @@
+"""E4: bounded keyword retrieval over candidate filings (no embeddings).
+
+How it works:
+- Candidate documents come only from metadata filtered by filed <= as_of and filed >= period end:
+  8-Ks whose items include 4.02 (non-reliance), plus the primary documents of the periodic filings that
+  supplied the compared facts. At most MAX_DOCS documents.
+- Each document is converted to text blocks: every <table> becomes one block (rows joined with " | ")
+  and the remaining text is split into paragraph-sized blocks (~900 chars, on sentence boundaries).
+- Blocks are scored by keyword hits: correction vocabulary (restatement, restated, correction, error,
+  previously reported, non-reliance, immaterial ...) plus words from the case concept hint. A block needs
+  at least one correction keyword. Top MAX_CHUNKS are returned.
+- Each evidence item has a stable id derived from accession + block index (sha1-based), the document URL,
+  filing date, document sha256, block index and character offset: these are the local locators.
+- `withhold=True` returns an empty registry (abstention test).
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+
+from bs4 import BeautifulSoup
+
+from .fetch_filings import fetch_doc, filing_doc_url
+from .models import Evidence
+from .sec_client import SecClient
+
+MAX_DOCS = 8
+MAX_CHUNKS = 12
+CORRECTION_TERMS = [r"restat\w*", r"correct(ion|ed|ing)?", r"\berrors?\b", r"previously reported", r"non-reliance",
+                    r"should no longer be relied", r"item 4\.02", r"immaterial", r"misstat\w*", r"as corrected",
+                    r"revision", r"adjustments? to"]
+
+
+def _blocks(html: bytes) -> list[tuple[str, str, int]]:
+    """-> [(kind, text, char_offset)]"""
+    soup = BeautifulSoup(html, "lxml")
+    for s in soup(["script", "style"]):
+        s.decompose()
+    for h in soup.find_all(style=re.compile(r"display:\s*none")):
+        h.decompose()  # hidden inline-XBRL header
+    tables = []
+    for t in soup.find_all("table"):
+        rows = []
+        for tr in t.find_all("tr"):
+            cells = [re.sub(r"\s+", " ", td.get_text(" ")).strip() for td in tr.find_all(["td", "th"])]
+            cells = [c for c in cells if c and c not in ("$", ")")]
+            if cells:
+                rows.append(" ".join(cells))
+        txt = " | ".join(rows)
+        t.replace_with(soup.new_string(f" [[TABLE{len(tables)}]] "))
+        tables.append(txt)
+    text = re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+    out: list[tuple[str, str, int]] = []
+    pos = 0
+    for part in re.split(r"(\[\[TABLE\d+\]\])", text):
+        m = re.fullmatch(r"\[\[TABLE(\d+)\]\]", part)
+        if m:
+            out.append(("table", tables[int(m.group(1))], pos))
+        else:
+            buf, start = "", pos
+            for sent in re.split(r"(?<=[.;:])\s+", part):
+                if len(buf) + len(sent) > 900 and buf:
+                    out.append(("text", buf.strip(), start))
+                    start += len(buf)
+                    buf = ""
+                buf += sent + " "
+            if buf.strip():
+                out.append(("text", buf.strip(), start))
+        pos += len(part)
+    return out
+
+
+def candidate_documents(filings: list[dict], fact_accessions: set[str], period_end: str, as_of: str) -> tuple[list[dict], list[dict]]:
+    sel, exc = [], []
+    for f in filings:
+        if f["filed"] < period_end:
+            continue
+        is402 = f["form"].startswith("8-K") and "4.02" in (f.get("items") or "")
+        if not (is402 or f["accession"] in fact_accessions):
+            continue
+        if f["filed"] > as_of:
+            exc.append({**f, "excluded_reason": "filed after as_of"})
+            continue
+        sel.append({**f, "why": "8-K Item 4.02" if is402 else "source of compared fact"})
+    sel.sort(key=lambda f: f["filed"])
+    if len(sel) > MAX_DOCS:
+        exc += [{**f, "excluded_reason": "doc cap"} for f in sel[:-MAX_DOCS]]
+        sel = sel[-MAX_DOCS:]
+    return sel, exc
+
+
+def retrieve(client: SecClient, cik: str, case: dict, filings: list[dict], fact_accessions: set[str],
+             withhold: bool = False) -> tuple[list[Evidence], dict]:
+    docs, excluded = candidate_documents(filings, fact_accessions, case["period"]["end"], case["as_of"])
+    trace = {"candidate_docs": [(d["accession"], d["form"], d["filed"], d["why"]) for d in docs],
+             "excluded_docs": [(d["accession"], d["form"], d["filed"], d["excluded_reason"]) for d in excluded],
+             "withheld": withhold, "scored": []}
+    if withhold:
+        return [], trace
+    concept_terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
+    scored = []
+    for d in docs:
+        assert d["filed"] <= case["as_of"]  # point-in-time guard
+        res = fetch_doc(client, cik, d, d["primary_doc"], case.get("base_case", case["case_id"]), kind="evidence_doc")
+        for bi, (kind, text, off) in enumerate(_blocks(res.content)):
+            low = text.lower()
+            corr = sum(len(re.findall(t, low)) for t in CORRECTION_TERMS)
+            if corr == 0:
+                continue
+            conc = sum(low.count(t) for t in concept_terms)
+            score = corr + 2 * conc + (3 if kind == "table" and "previously reported" in low else 0)
+            scored.append((score, d, bi, kind, text, off, res.sha256))
+    scored.sort(key=lambda x: (-x[0], x[1]["filed"], x[2]))
+    ev = []
+    for score, d, bi, kind, text, off, sha in scored[:MAX_CHUNKS]:
+        eid = "ev-" + hashlib.sha1(f"{d['accession']}:{bi}".encode()).hexdigest()[:10]
+        ev.append(Evidence(evidence_id=eid, accession=d["accession"], url=filing_doc_url(cik, d["accession"], d["primary_doc"]),
+                           filed=d["filed"], section=f"{d['form']} {kind} block {bi}",
+                           locator=f"{d['primary_doc']}#block={bi};char={off}", text=text[:1500], sha256=sha))
+        trace["scored"].append({"evidence_id": eid, "score": score, "accession": d["accession"], "block": bi, "kind": kind})
+    return ev, trace

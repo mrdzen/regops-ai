@@ -1,0 +1,538 @@
+{
+ "report": {
+  "case_id": "E09",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:51:33+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E09:single-version",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E09:single-version",
+   "case_id": "E09",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0001893219",
+    "entity": "ABPRO HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1722675",
+    "raw_value": "-1722675",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-102370",
+     "form": "10-Q",
+     "filed": "2024-11-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold_htm.xml",
+     "locator": "xbrl:ea0221502-10q_abprohold_htm.xml#ixv-5803",
+     "sha256": "fbde6bf896bac6e939a79a3fc48dbefef0819b82f57a266ee990c33338fd946a",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001893219",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1722675",
+   "raw_value": "-1722675",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-102370",
+    "form": "10-Q",
+    "filed": "2024-11-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001893219.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-102370:None",
+    "sha256": "d23dccf93e850841218029b8b0c82e3e6da4d10f22d08a9c7b6a7e0f219f75f3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001893219",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3897000",
+   "raw_value": "-3897000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-110972",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001893219.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-110972:None",
+    "sha256": "d23dccf93e850841218029b8b0c82e3e6da4d10f22d08a9c7b6a7e0f219f75f3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001893219",
+   "entity": "ABPRO HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1722675",
+   "raw_value": "-1722675",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-102370",
+    "form": "10-Q",
+    "filed": "2024-11-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold_htm.xml",
+    "locator": "xbrl:ea0221502-10q_abprohold_htm.xml#ixv-5803",
+    "sha256": "fbde6bf896bac6e939a79a3fc48dbefef0819b82f57a266ee990c33338fd946a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001893219",
+   "entity": "ABPRO HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "acab:RedeemableSeriesAMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-139696",
+   "raw_value": "-139696",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-102370",
+    "form": "10-Q",
+    "filed": "2024-11-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold_htm.xml",
+    "locator": "xbrl:ea0221502-10q_abprohold_htm.xml#ixv-6137",
+    "sha256": "fbde6bf896bac6e939a79a3fc48dbefef0819b82f57a266ee990c33338fd946a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001893219",
+   "entity": "ABPRO HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "acab:NonRedeemableSeriesAAndSeriesBMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1582979",
+   "raw_value": "-1582979",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-102370",
+    "form": "10-Q",
+    "filed": "2024-11-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold_htm.xml",
+    "locator": "xbrl:ea0221502-10q_abprohold_htm.xml#ixv-6138",
+    "sha256": "fbde6bf896bac6e939a79a3fc48dbefef0819b82f57a266ee990c33338fd946a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001893219",
+   "entity": "Abpro Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3897000",
+   "raw_value": "-3897000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-110972",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025110972/ea0265115-10q_abpro_htm.xml",
+    "locator": "xbrl:ea0265115-10q_abpro_htm.xml#ixv-16753",
+    "sha256": "10f20c96f7f2d1bb23d9091ba2282ec0e5b809ec3311b9e55e65bcab0f005a9b",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-68f5800378",
+   "accession": "0001213900-24-102370",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold.htm",
+   "filed": "2024-11-26",
+   "section": "10-Q table block 18",
+   "locator": "ea0221502-10q_abprohold.htm#block=18;char=3439",
+   "text": "For the Nine Months Ended September 30, | 2024 2023 | Cash Flows from Operating Activities: | Net (loss) income ( 1,722,675 2,828,701 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Interest earned on marketable securities held in Trust Account ( 258,756 ( 5,279,395 | Changes in operating assets and liabilities: | Prepaid expenses and other current assets ( 123,250 272,145 | Accrued expenses 1,270,722 ( 528,026 | Income taxes payable 57,967 1,200,013 | Net cash used in operating activities ( 775,992 ( 1,506,562 | Cash Flows from Investing Activities: | Investment of cash into Trust Account ( 90,000 \u2014 | Cash withdrawn from Trust Account to pay franchise and income taxes \u2014 2,132,269 | Cash withdrawn from Trust Account in connection with redemption 29,728,990 276,471,460 | Net cash provided by investing activities 29,638,990 278,603,729 | Cash Flows from Financing Activities: | Advances from related party 615,051 \u2014 | Payment of offering costs \u2014 ( 70,000 | Redemption of common stock ( 29,728,990 ( 276,471,460 | Net cash used in financing activities ( 29,113,939 ( 276,541,460 | Net Change in Cash ( 250,941 555,707 | Cash \u2013 Beginning of period 264,538 392,446 | Cash \u2013 End of period 13,597 948,153 | Non-cash investing and financing activities: | Remeasurement of carrying value to redemption value 258,588 3,942,803",
+   "sha256": "b3cbaccd3b8435c03c0c511385c138e321a364145f1eb4406e358ced659aaa51"
+  },
+  {
+   "evidence_id": "ev-89f73472f6",
+   "accession": "0001213900-25-110972",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025110972/ea0265115-10q_abpro.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 17",
+   "locator": "ea0265115-10q_abpro.htm#block=17;char=3592",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | Cash Flows from Operating Activities: | Net loss ( 8,528 ( 3,897 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization expense 18 67 | Share-based compensation 1,158 1,531 | Amortization of operating lease right-of-use assets 418 408 | Non-cash interest expense 854 53 | Loss on settlement of convertible notes 358 - | Other income (see Note 2) ( 200 ( 3,556 | Amortization of debt discount 160 - | Change in fair value of forward purchase agreement asset 23 - | Change in fair value of SEPA put rights asset ( 55 - | Change in fair value of embedded derivative liability 773 - | Changes in operating assets and liabilities: | Accounts receivable - ( 183 | Prepaid expenses and other current assets ( 257 ( 93 | Accounts payable 787 325 | Accrued expenses ( 73 551 | Income taxes payable ( 366 - | Operating lease liability ( 456 ( 421 | Net cash used in operating activities ( 5,386 ( 5,215 | Cash Flows from Investing Activities: | Proceeds from sales of property and equipment 26 - | Net cash provided by investing activities 26 - | Cash Flows from Financing Activities: | Proceeds from settlement of Forward Purchase Agreement 132 - | Proceeds from issuances of debt 1,840 4,877 | Proceeds from issuance of Note payable 553 - | Payments on Note payable ( 553 - | Issuance of Advance Shares 739 - | Payment of offering costs - ( 365 | Repayment of finance lease liabilities - ( 17 | Net ",
+   "sha256": "6fbc19368a4f53f33b45a507b676854565f2ecafaec6606aacd2f090b257d621"
+  },
+  {
+   "evidence_id": "ev-8630c144d7",
+   "accession": "0001213900-25-032083",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025032083/ea0238185-8k_abpro.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 11",
+   "locator": "ea0238185-8k_abpro.htm#block=11;char=1498",
+   "text": "(the \u201cCompany\u201d), in consultation with Company management, determined that the Company\u2019s financial statements (collectively, the \u201cPrior Period Financial Statements\u201d) as of the periods ended September 30, 2024, December 31, 2023 and December 31, 2022 (collectively, the \u201cNon-Reliance Periods\u201d) should no longer be relied upon. Management and the Audit Committee have determined that the errors described below in the consolidated financial statements for the Non-Reliance Periods noted above require a restatement of the Prior Period Financial Statements (the \u201cRestatement\u201d). Accordingly, investors should no longer rely upon the Company\u2019s previously released financial statements for these periods and any earnings releases or other communications relating to these periods.",
+   "sha256": "3096cd95c59cdabc960a92c58dfb651b0ede95d766bf557492652a616eb4d5e1"
+  },
+  {
+   "evidence_id": "ev-bfa0c33332",
+   "accession": "0001213900-25-032083",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025032083/ea0238185-8k_abpro.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 13",
+   "locator": "ea0238185-8k_abpro.htm#block=13;char=2746",
+   "text": "The Company has not filed, and does not intend to file, an amendment to the Company\u2019s previously filed reports for the Non-Reliance Periods, but will restate its consolidated financial statements for the Non-Reliance Periods to reflect the corrected accrued expenses, total liabilities and accumulated deficit balances within the Company\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2024 (the \u201cForm 10-K\u201d), which the Company will file as soon as practicable following this Form 8-K filing. With respect to the Non-Reliance Periods, investors and others should rely only on the financial information and other disclosures regarding those periods when restated, to be disclosed in the Form 10-K and in the Company\u2019s future filings with the SEC.",
+   "sha256": "3096cd95c59cdabc960a92c58dfb651b0ede95d766bf557492652a616eb4d5e1"
+  },
+  {
+   "evidence_id": "ev-4f02dc18ab",
+   "accession": "0001213900-25-032083",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025032083/ea0238185-8k_abpro.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 12",
+   "locator": "ea0238185-8k_abpro.htm#block=12;char=2272",
+   "text": "During the preparation of Company\u2019s consolidated financial statements as of and for the year ended December 31, 2024, the Company identified prior period accounting errors resulting from the understatement of liabilities under one of its license agreements. For each Non-Reliance Period, the estimated impact of the restatement of the Company\u2019s consolidated balance sheets is expected to increase accrued expenses, total liabilities and accumulated deficit by $3.3 million.",
+   "sha256": "3096cd95c59cdabc960a92c58dfb651b0ede95d766bf557492652a616eb4d5e1"
+  },
+  {
+   "evidence_id": "ev-ab5fa73797",
+   "accession": "0001213900-25-110972",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025110972/ea0265115-10q_abpro.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 67",
+   "locator": "ea0265115-10q_abpro.htm#block=67;char=33912",
+   "text": "As of December 31, 2024, the ACAB liabilities were $ 5,800 , of which $ 1,000 was included in accrued expenses, $ 4,400 in excise tax payable and $ 400 in income tax payable. In February 2025, the Company issued 5,000 shares of common stock to Roth Capital Partners (\u201cRoth\u201d) as an additional payment for the services provided under the engagement letter dated July 17, 2024 between Roth and ACAB, which provided for an adjustment to their fees in shares based on the trading price of the Company\u2019s common stock. The issuance had zero impact on the September 30, 2025 condensed consolidated financial statements as the fees to Roth were deemed to be related to the Merger and were recorded as a both an increase and reduction to additional paid-in capital.",
+   "sha256": "6fbc19368a4f53f33b45a507b676854565f2ecafaec6606aacd2f090b257d621"
+  },
+  {
+   "evidence_id": "ev-b1fdfb0af9",
+   "accession": "0001213900-25-110972",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025110972/ea0265115-10q_abpro.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 146",
+   "locator": "ea0265115-10q_abpro.htm#block=146;char=82031",
+   "text": "No Amortization Events occurred from the Note Issuance Dates through the date the Convertible Notes were converted into common stock shares as discussed below. 22 It was determined, in accordance with ASC 815, that the Conversion Feature is required to be bifurcated due to the adjustments to the settlement amount of this embedded feature that are not inputs to the fair value measurement of a fixed-for-fixed forward or option on equity shares, and should be recorded as a liability (the \u201cEmbedded Derivative Liability\u201d) at fair value with a corresponding amount recorded as a discount on the Convertible Notes. The Embedded Derivative Liability is marked to market at each reporting period end with any changes recorded in other income or expense.",
+   "sha256": "6fbc19368a4f53f33b45a507b676854565f2ecafaec6606aacd2f090b257d621"
+  },
+  {
+   "evidence_id": "ev-873f5e007c",
+   "accession": "0001213900-24-102370",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold.htm",
+   "filed": "2024-11-26",
+   "section": "10-Q text block 55",
+   "locator": "ea0221502-10q_abprohold.htm#block=55;char=27799",
+   "text": "On August 16, 2024, the \u201cCompany, by resolution of the board of directors of the Company, in accordance with the Company\u2019s Amended and Restated Certificate of Incorporation (as amended), extended the expiration date of the amount of time that the Company has available to complete a business combination from August 19, 2024 to September 19, 2024. On September 17, 2024, the \u201cCompany, by resolution of the board of directors of the Company, in accordance with the Company\u2019s Amended and Restated Certificate of Incorporation (as amended), extended the expiration date of the amount of time that the Company has available to complete a business combination from September 19, 2024 to October 19, 2024.",
+   "sha256": "b3cbaccd3b8435c03c0c511385c138e321a364145f1eb4406e358ced659aaa51"
+  },
+  {
+   "evidence_id": "ev-44bbd5381f",
+   "accession": "0001213900-25-032083",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025032083/ea0238185-8k_abpro.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 10",
+   "locator": "ea0238185-8k_abpro.htm#block=10;char=746",
+   "text": "Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (\u00a7230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (\u00a7240.12b-2 of this chapter). Emerging growth company \u2612 If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On April 12, 2025, the Audit Committee of the Board of Directors (the \u201cAudit Committee\u201d) of Abpro Holdings, Inc.",
+   "sha256": "3096cd95c59cdabc960a92c58dfb651b0ede95d766bf557492652a616eb4d5e1"
+  },
+  {
+   "evidence_id": "ev-6fb82a7b03",
+   "accession": "0001213900-25-110972",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390025110972/ea0265115-10q_abpro.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 273",
+   "locator": "ea0265115-10q_abpro.htm#block=273;char=141674",
+   "text": "No. Description of Exhibit | 3.1 Second Amended and Restated Certificate of Incorporation (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed with the SEC on November 25, 2024). | 3.2 Amended and Restated Bylaws (incorporated by reference to Exhibit 3.2 to the Company\u2019s Current Report on Form 8-K filed with the SEC on November 25, 2024) . | 3.3 Certificate of Amendment to Certificate of Incorporation, as filed with the Secretary of State of the State of Delaware on October 16, 2025 (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed with the SEC on October 22, 2025). | 31.1* Certification of Principal Executive Officer and Principal Financial and Accounting Officer Pursuant to Securities Exchange Act Rules 13a-14(a), as adopted Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | 32.1* Certification of Principal Executive Officer and Principal Financial and Accounting Officer Pursuant to 18 U.S.C. Section 1350, as adopted Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | 101.INS* Inline XBRL Instance Document | 101.SCH* Inline XBRL Taxonomy Extension Schema Document | 101.CAL* Inline XBRL Taxonomy Extension Calculation Linkbase Document | 101.DEF* Inline XBRL Taxonomy Extension Definition Linkbase Document | 101.LAB* Inline XBRL Taxonomy Extension Labels Linkbase Document | 101.PRE* Inline XBRL Taxonomy Extension Presentation Linkbase Document | 104 Cover Page Interactive Data Fil",
+   "sha256": "6fbc19368a4f53f33b45a507b676854565f2ecafaec6606aacd2f090b257d621"
+  },
+  {
+   "evidence_id": "ev-6c87c42a8c",
+   "accession": "0001213900-24-102370",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold.htm",
+   "filed": "2024-11-26",
+   "section": "10-Q text block 40",
+   "locator": "ea0221502-10q_abprohold.htm#block=40;char=16724",
+   "text": "On April 18, 2023, the Sponsor, the Company\u2019s independent directors, and Apeiron Investment Group Ltd (collectively, the \u201cSeries B Holders\u201d) voluntarily converted 7,499,999 shares of Series B common stock of the Company they held as of such date into 7,499,999 shares of Series A common stock of the Company (the \u201cConversion\u201d) in accordance with the amended and restated certificate of incorporation, as amended. With respect to shares of Series A common stock that they received as result of the Conversion, the Series B Holders (i) agreed that they would not vote such stock until after the closing of a Business Combination and (ii) acknowledged that such stock would not be entitled to any distribution from the Company\u2019s trust account.",
+   "sha256": "b3cbaccd3b8435c03c0c511385c138e321a364145f1eb4406e358ced659aaa51"
+  },
+  {
+   "evidence_id": "ev-1067af8342",
+   "accession": "0001213900-24-102370",
+   "url": "https://www.sec.gov/Archives/edgar/data/1893219/000121390024102370/ea0221502-10q_abprohold.htm",
+   "filed": "2024-11-26",
+   "section": "10-Q text block 53",
+   "locator": "ea0221502-10q_abprohold.htm#block=53;char=26341",
+   "text": "The Company expects that both deficiencies will be cured as a result of the consummation of the proposed Merger with Abpro. On April 23, 2024, the Company submitted its plan of compliance to Nasdaq, where it requested an extension of the compliance period to regain compliance with Rule 5450(b)(1)(B) from 45 calendar days to 180 calendar days, which request was subsequently granted by Nasdaq. On July 18, 2024, Company, by resolution of the board of directors of the Company, in accordance with the Company\u2019s Amended and Restated Certificate of Incorporation (as amended), extended the expiration date of the amount of time that the Company has available to complete a business combination from July 19, 2024 to August 19, 2024.",
+   "sha256": "b3cbaccd3b8435c03c0c511385c138e321a364145f1eb4406e358ced659aaa51"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001213900-24-102370 10-Q 2024-11-26",
+      "0001213900-25-032133 10-K 2025-04-15",
+      "0001213900-25-044318 10-Q 2025-05-15",
+      "0001213900-25-075691 10-Q 2025-08-13",
+      "0001213900-25-110972 10-Q 2025-11-14",
+      "0001213900-26-044166 10-K 2026-04-15",
+      "0001213900-26-050498 10-K/A 2026-05-01"
+     ],
+     "excluded_count": 15,
+     "excluded_sample": [
+      [
+       "0001213900-26-123245",
+       "10-Q",
+       "2026-11-23",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-090028",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ],
+   "html_fallback": []
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-102370",
+     "10-Q",
+     "2024-11-26",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-032083",
+     "8-K",
+     "2025-04-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-110972",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-68f5800378",
+     "score": 13,
+     "accession": "0001213900-24-102370",
+     "block": 18,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-89f73472f6",
+     "score": 11,
+     "accession": "0001213900-25-110972",
+     "block": 17,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8630c144d7",
+     "score": 6,
+     "accession": "0001213900-25-032083",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-bfa0c33332",
+     "score": 6,
+     "accession": "0001213900-25-032083",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4f02dc18ab",
+     "score": 3,
+     "accession": "0001213900-25-032083",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ab5fa73797",
+     "score": 3,
+     "accession": "0001213900-25-110972",
+     "block": 67,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b1fdfb0af9",
+     "score": 3,
+     "accession": "0001213900-25-110972",
+     "block": 146,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-873f5e007c",
+     "score": 2,
+     "accession": "0001213900-24-102370",
+     "block": 55,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-44bbd5381f",
+     "score": 2,
+     "accession": "0001213900-25-032083",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6fb82a7b03",
+     "score": 2,
+     "accession": "0001213900-25-110972",
+     "block": 273,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6c87c42a8c",
+     "score": 1,
+     "accession": "0001213900-24-102370",
+     "block": 40,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1067af8342",
+     "score": 1,
+     "accession": "0001213900-24-102370",
+     "block": 53,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 266
+ },
+ "sec_requests_this_run": {
+  "network": 20,
+  "cache_hit": 3
+ }
+}

@@ -1,0 +1,928 @@
+{
+ "report": {
+  "case_id": "E26",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:27:19+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E26:0001477932-24-007116->0001477932-25-003162",
+  "confirming_evidence_ids": [
+   "ev-3bb6facc86",
+   "ev-63919b9171",
+   "ev-d3748b1d70",
+   "ev-ff51c3d0a7"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E26:0001477932-24-007116->0001477932-25-003162",
+   "case_id": "E26",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001309082",
+    "entity": "Camber Energy, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-63944509",
+    "raw_value": "-63944509",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-24-007116",
+     "form": "10-Q",
+     "filed": "2024-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q_htm.xml",
+     "locator": "xbrl:cei_10q_htm.xml#fid_3237",
+     "sha256": "0934573c51a292b441fb858dbb82138edd4d1bd7028fef622c8d154bcf89f707",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001309082",
+    "entity": "Camber Energy, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-64891096",
+    "raw_value": "-64891096",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-25-003162",
+     "form": "10-Q/A",
+     "filed": "2025-04-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+     "locator": "xbrl:cei_10qa_htm.xml#fid_2668",
+     "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-946587",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001477932-25-003162"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007116",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-24-007116:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-25-003162:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-63670948",
+   "raw_value": "-63670948",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008107",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-25-008107:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007116",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-24-007116:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-25-003162:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008107",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001309082.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-25-008107:None",
+    "sha256": "69709d8bcfd39ca49ed231f5920a9204381506513473bdf7ef74ff8a6ab0e3ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007116",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q_htm.xml",
+    "locator": "xbrl:cei_10q_htm.xml#fid_3258",
+    "sha256": "0934573c51a292b441fb858dbb82138edd4d1bd7028fef622c8d154bcf89f707",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007116",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q_htm.xml",
+    "locator": "xbrl:cei_10q_htm.xml#fid_3237",
+    "sha256": "0934573c51a292b441fb858dbb82138edd4d1bd7028fef622c8d154bcf89f707",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_3237",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_2668",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4432[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4382[srt:RestatementAxis=cei:RestatedMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-946587",
+   "raw_value": "-946587",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4462[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-63944509",
+   "raw_value": "-63944509",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4625[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-946587",
+   "raw_value": "-946587",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4611[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-003162",
+    "form": "10-Q/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa_htm.xml",
+    "locator": "xbrl:cei_10qa_htm.xml#fid_4597[srt:RestatementAxis=cei:RestatedMember]",
+    "sha256": "7cd5be21986e531ca98c3d0c09b081b3cc27acbe4c1f8bec2ebe5b98fdbcbe66",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-63670948",
+   "raw_value": "-63670948",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008107",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225008107/cei_10q_htm.xml",
+    "locator": "xbrl:cei_10q_htm.xml#fid_1949",
+    "sha256": "9d43095d3f666d2c8b685a818a342da102ae00adc022414dc2ac0243c9cb9330",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001309082",
+   "entity": "Camber Energy, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-64891096",
+   "raw_value": "-64891096",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008107",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225008107/cei_10q_htm.xml",
+    "locator": "xbrl:cei_10q_htm.xml#fid_1941",
+    "sha256": "9d43095d3f666d2c8b685a818a342da102ae00adc022414dc2ac0243c9cb9330",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-3bb6facc86",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A table block 148",
+   "locator": "cei_10qa.htm#block=148;char=55517",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Previously Reported Adjustments As Restated As Previously Reported Adjustments As Restated | Revenue | Power generation units and parts 3,912,373 ( 181,287 3,731,086 15,998,386 ( 2,195,750 13,802,636 | Service and repairs 3,282,781 - 3,282,781 9,314,762 9,314,762 | Oil and gas 2,858 - 2,858 97,357 97,357 | Total revenue 7,198,012 ( 181,287 7,016,725 25,410,505 ( 2,195,750 23,214,755 | Operating expenses | Cost of goods sold 5,121,748 ( 159,378 4,962,370 17,886,731 ( 1,249,163 16,637,568 | Other operating expenses 3,945,784 - 3,945,784 12,914,525 - 12,914,525 | Total operating expenses 9,067,532 ( 159,378 8,908,154 30,801,256 ( 1,249,163 29,552,093 | Loss from operations ( 1,869,520 ( 21,909 ( 1,891,429 ( 5,390,751 ( 946,587 ( 6,337,338 | Total other expense, net ( 32,902,161 - ( 32,902,161 ( 58,553,758 - ( 58,553,758 | Net loss before income taxes ( 34,771,681 ( 21,909 ( 34,793,590 ( 63,944,509 ( 946,587 ( 64,891,096 | Income tax benefit (expense) - - - - | Net loss ( 34,771,681 ( 21,909 ( 34,793,590 ( 63,944,509 ( 946,587 ( 64,891,096 | Net loss attributable to non-controlling interest ( 504,202 ( 8,654 ( 512,856 ( 846,246 ( 373,902 ( 1,220,148 | Net loss attributable to Camber Energy, Inc. ( 34,267,479 ( 13,255 ( 34,280,734 ( 63,098,263 ( 572,685 ( 63,670,948 | Loss per common share, basic and diluted ( 0.15 0.00 ( 0.15 ( 0.35 ( 0.00 ( 0.35 | Weighted average number of common shares outstanding,",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  },
+  {
+   "evidence_id": "ev-63919b9171",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A table block 149",
+   "locator": "cei_10qa.htm#block=149;char=55529",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Previously Reported Adjustments As Restated As Previously Reported Adjustments As Restated | Net loss ( 34,771,681 ( 21,909 ( 34,793,590 ( 63,944,509 ( 946,587 ( 64,891,096 | Foreign currency translation adjustment ( 1,470 ( 8,750 ( 10,220 ( 44,658 ( 2,000 ( 46,658 | Total comprehensive loss ( 34,773,151 ( 30,659 ( 34,803,810 ( 63,989,167 ( 948,587 ( 64,937,754 | Less comprehensive loss attributable to non-controlling interest | Loss attributable to non-controlling interest ( 504,202 ( 8,654 ( 512,856 ( 846,246 ( 373,902 ( 1,220,148 | Foreign currency translation adjustment attributable to non-controlling interest ( 581 ( 3,456 ( 4,037 ( 17,640 ( 790 ( 18,430 | Comprehensive loss attributable to non-controlling interest ( 504,783 ( 12,110 ( 516,893 ( 863,886 ( 374,692 ( 1,238,578 | Comprehensive loss attributable to Camber Energy, Inc. ( 34,268,368 ( 18,549 ( 34,286,917 ( 63,125,281 ( 573,895 ( 63,699,176",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  },
+  {
+   "evidence_id": "ev-d3748b1d70",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A table block 154",
+   "locator": "cei_10qa.htm#block=154;char=55862",
+   "text": "Accumulated Other Comprehensive (Loss) (Accumulated Deficit) Non-Controlling Interest | As Previously Reported Adjustments As Restated As Previously Reported Adjustments As Restated As Previously Reported Adjustments As Restated | Balances at December 31, 2023 ( 248,814 - ( 248,814 ( 140,350,893 - ( 140,350,893 9,804,663 - 9,804,663 | Foreign currency translation adjustment 2,139 1,141 3,280 - - - - - - | Net loss - - - ( 26,105,011 ( 161,321 ( 26,266,332 ( 246,557 ( 105,326 ( 351,883 | Balances at March 31, 2024 ( 246,675 1,141 ( 245,534 ( 166,455,904 ( 161,321 ( 166,617,225 9,558,106 ( 105,326 9,452,780 | Foreign currency translation adjustment ( 45,327 5,609 ( 39,718 | Net loss ( 2,725,773 ( 398,109 ( 3,123,882 ( 95,487 ( 259,922 ( 355,409 | Balances at June 30, 2024 ( 292,002 6,750 ( 285,252 ( 169,181,677 ( 559,430 ( 169,741,107 9,462,619 ( 365,248 9,097,371 | Foreign currency translation adjustment ( 1,470 ( 8,750 ( 10,220 | Net loss ( 34,267,479 ( 13,255 ( 34,280,734 ( 504,202 ( 8,654 ( 512,856 | Balances at September 30, 2024 ( 293,472 ( 2,000 ( 295,472 ( 203,449,156 ( 572,685 ( 204,021,841 8,958,417 ( 373,902 8,584,515",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  },
+  {
+   "evidence_id": "ev-4f6744bccd",
+   "accession": "0001477932-24-007116",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 33",
+   "locator": "cei_10q.htm#block=33;char=2744",
+   "text": "Nine Months Ended | September 30, | 2024 2023 | Cash flows from operating activities: | Net loss ( 63,944,509 ( 10,785,683 | Adjustments to reconcile net loss to cash used in operating activities: | Goodwill impairment 34,860,411 - | Change in fair value of derivative liability 18,573,289 5,803,791 | Stock based compensation 305,000 - | Depreciation, depletion and amortization 596,427 698,061 | Amortization of right-of-use assets 1,281,011 1,014,621 | Accretion \u2013 asset retirement obligation 536 67,599 | Amortization of debt discount 2,538,362 873,776 | Loss on extinguishment of debt 811,132 605,507 | Net loss on disposal of membership interests and assets 755,506 - | Foreign currency translation adjustment ( 44,658 121,495 | Changes in operating assets and liabilities | Accounts receivable 2,622,842 ( 1,219,447 | Inventory 1,474,035 743,378 | Prepaids and other current assets 26,707 ( 76,879 | Accounts payable 2,697,514 ( 245,418 | Accrued expenses and other current liabilities ( 1,293,070 936,099 | Due to related parties 170,276 ( 993 | Customer deposits ( 1,632,651 ( 2,290,511 | Operating lease liabilities ( 1,255,595 ( 1,002,295 | Undistributed revenues and royalties 3,413 ( 83,430 | Net cash used in operating activities ( 1,454,022 ( 4,840,379 | Cash flows from investing activities: | Proceeds from sale of oil and gas properties 205,000 - | Acquisition of fixed assets ( 66,454 ( 133,373 | Cash acquired on Merger - 154,955 | Net cash provided by investing activities 138,54",
+   "sha256": "b77027cf39f80f362334d25aaf3f1d075caebcffc007ab8b4c13393204e9c999"
+  },
+  {
+   "evidence_id": "ev-d38ef4f1c8",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A table block 38",
+   "locator": "cei_10qa.htm#block=38;char=5550",
+   "text": "Nine Months Ended | September 30, | 2024 2023 | Cash flows from operating activities: | Net loss ( 64,891,096 ( 10,785,683 | Adjustments to reconcile net loss to cash used in operating activities: | Goodwill impairment 34,860,411 - | Change in fair value of derivative liability 18,573,289 5,803,791 | Stock-based compensation 305,000 - | Depreciation, depletion and amortization 596,427 698,061 | Amortization of right-of-use assets 1,281,011 1,014,621 | Accretion \u2013 asset retirement obligation 536 67,599 | Amortization of debt discount 2,538,362 873,776 | Loss on extinguishment of debt 811,132 605,507 | Loss on disposal of oil and gas properties 755,506 - | Foreign currency translation adjustment ( 46,658 121,495 | Changes in operating assets and liabilities: | Accounts receivable, net 2,622,842 ( 1,219,447 | Inventory 240,102 743,378 | Prepaids and other current assets 26,707 ( 76,879 | Accounts payable 2,697,514 ( 245,418 | Accrued expenses and other current liabilities ( 1,293,070 936,099 | Due to related parties 170,276 ( 993 | Customer deposits 549,869 ( 2,290,511 | Operating lease liabilities ( 1,255,595 ( 1,002,295 | Undistributed revenues and royalties 3,413 ( 83,430 | Net cash used in operating activities ( 1,454,022 ( 4,840,379 | Cash flows from investing activities: | Proceeds from sale of oil and gas properties 205,000 - | Acquisition of fixed assets ( 66,454 ( 133,373 | Cash acquired on Merger - 154,955 | Net cash provided by investing activities 138,546 21,582 | Ca",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  },
+  {
+   "evidence_id": "ev-d8f7dc294f",
+   "accession": "0001477932-25-008107",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225008107/cei_10q.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q table block 34",
+   "locator": "cei_10q.htm#block=34;char=2756",
+   "text": "Nine Months Ended | September 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 4,166,782 ( 64,891,096 | Adjustments to reconcile net loss to cash provided by (used) in operating activities: | Goodwill impairment - 34,860,411 | Intangible asset impairment 3,728,011 - | Change in fair value of derivative liability ( 266,891 18,573,289 | Stock-based compensation 5,761 305,000 | Depreciation, depletion and amortization 291,617 596,427 | Amortization of right-of-use assets 410,832 1,281,011 | Equity in earnings of unconsolidated entity ( 10,550 - | Amortization of debt discount 2,406,588 2,538,362 | Loss on extinguishment of debt - 811,132 | Gain on partial disposal of interest in subsidiary ( 6,169,824 - | Loss on disposal of oil and gas properties - 755,506 | Accretion \u2013 asset retirement obligation - 536 | Foreign currency translation adjustment 65,834 ( 46,658 | Changes in operating assets and liabilities: | Accounts receivable, net 847,502 2,622,842 | Inventory, net 1,594,832 240,102 | Prepaids and other assets ( 52,930 26,707 | Accounts payable 379,561 2,697,514 | Accrued expenses and other current liabilities ( 504,785 ( 1,293,070 | Due to related parties - 170,276 | Customer deposits ( 167,027 549,869 | Operating lease liabilities ( 391,476 ( 1,255,595 | Undistributed revenues and royalties - 3,413 | Net cash used in operating activities ( 1,999,727 ( 1,454,022 | Cash flows from investing activities: | Proceeds from sale of oil and gas properties - 205,0",
+   "sha256": "e0b3fe63c64ac4197714f8681ed1cf10d144311283405ca5875cd2ffb83b3ba4"
+  },
+  {
+   "evidence_id": "ev-ff51c3d0a7",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A table block 152",
+   "locator": "cei_10qa.htm#block=152;char=55690",
+   "text": "Nine months ended September 30, 2024 | As Previously Reported Adjustments As Restated | Cash flows from operating activities: | Net loss ( 63,944,509 ( 946,587 ( 64,891,096 | Adjustments to reconcile net loss to cash used in operating activities: | Foreign currency translation adjustment ( 44,658 ( 2,000 ( 46,658 | Other 59,721,674 - 59,721,674 | Changes in operating assets and liabilities: - | Inventory 1,474,035 ( 1,233,933 240,102 | Customer deposits ( 1,632,651 2,182,520 549,869 | Other 2,972,087 - 2,972,087 | Net cash used in operating activities ( 1,454,022 - ( 1,454,022 | Net cash provided by investing activities 138,546 - 138,546 | Net cash provided by financing activities 860,831 - 860,831 | Net decrease in cash ( 454,645 - ( 454,645 | Cash, beginning of period 906,060 - 906,060 | Cash, end of period 451,415 - 451,415",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  },
+  {
+   "evidence_id": "ev-5ce34a157c",
+   "accession": "0001477932-24-007116",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 71",
+   "locator": "cei_10q.htm#block=71;char=18648",
+   "text": "Management believes the Company may be able to continue to develop new opportunities and may be able to obtain additional funds through debt and / or equity financings to facilitate its business strategy; however, there is no assurance of additional funding being available. These condensed consolidated financial statements do not include any adjustments to the recorded assets or liabilities that might be necessary should the Company have to curtail operations or be unable to continue in existence. Note 4. Summary of Significant Accounting Policies Recently issued Accounting Pronouncements In December 2023, the Financial Accounting Standards Board (\u201cFASB\u201d) issued Accounting Standards Update 2023-09 (\u201cASU 2023-09\u201d), Income Taxes, which enhances the transparency of income tax disclosures by expanding annual disclosure requirements related to the rate reconciliation and income taxes paid.",
+   "sha256": "b77027cf39f80f362334d25aaf3f1d075caebcffc007ab8b4c13393204e9c999"
+  },
+  {
+   "evidence_id": "ev-0d5fd60110",
+   "accession": "0001477932-24-007116",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793224007116/cei_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 117",
+   "locator": "cei_10q.htm#block=117;char=39824",
+   "text": "In making such a determination, we consider all available positive and negative evidence, including future reversals of existing taxable temporary differences, projected future taxable income, tax planning strategies, and results of recent operations. If we determine that the Company would be able to realize our deferred tax assets in the future in excess of their net recorded amount, we would make an adjustment to the deferred tax asset valuation allowance, which would reduce the provision for income taxes. In assessing the realizability of its deferred tax assets, management evaluated whether it is more likely than not that some portion, or all of its deferred tax assets, will be realized. The realization of its deferred tax assets relates directly to the Company\u2019s ability to generate taxable income. The valuation allowance is then adjusted accordingly.",
+   "sha256": "b77027cf39f80f362334d25aaf3f1d075caebcffc007ab8b4c13393204e9c999"
+  },
+  {
+   "evidence_id": "ev-f2bea7758c",
+   "accession": "0001477932-25-002599",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225002599/cei_8k.htm",
+   "filed": "2025-04-10",
+   "section": "8-K text block 12",
+   "locator": "cei_8k.htm#block=12;char=1855",
+   "text": "The Company determined that it incorrectly applied revenue recognition principles in accordance with Accounting Standards Codification Topic 606, Revenue from Contracts with Customers , during the Restated Periods. Specifically, beginning in March 2024, the Company\u2019s 60.5% owned subsidiary, Simson-Maxwell, incorrectly concluded that certain contract payment milestones represented performance obligations for which revenue could be recognized. As a result, revenue, net loss, and certain related balance sheet items were materially misstated in certain of the Prior Filings. The Company intends to file amendments to the Quarterly Reports on the Form 10-Q for the respective periods, including restated unaudited financial statements and related disclosures as promptly as practicable.",
+   "sha256": "0638dbacfeec1a0829b2ed5e2251507217ee3ee78be208c5bab3315238ff56ea"
+  },
+  {
+   "evidence_id": "ev-5fe043032b",
+   "accession": "0001477932-25-002599",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225002599/cei_8k.htm",
+   "filed": "2025-04-10",
+   "section": "8-K text block 13",
+   "locator": "cei_8k.htm#block=13;char=2643",
+   "text": "The Company has also considered the guidance in ASC 250-10-50, Accounting Changes and Error Corrections , and will include appropriate disclosures regarding the nature of the misstatements and the impact of the corrections. The restatements to the unaudited financial statements do not impact the cash flows of the Company. In addition, the Company has determined that it had a material weakness in its internal controls related to revenue recognition during the Restated Periods. The Company has previously disclosed in the Prior Filings the existence of material weaknesses in internal control over financial reporting. The Company has discussed the matters disclosed in this Item 4.02(a) with its independent registered public accounting firm, Turner, Stone & Company, L.L.P. Item 9.01. Financial Statements and Exhibits. (d) Exhibits.",
+   "sha256": "0638dbacfeec1a0829b2ed5e2251507217ee3ee78be208c5bab3315238ff56ea"
+  },
+  {
+   "evidence_id": "ev-64bae0678b",
+   "accession": "0001477932-25-003162",
+   "url": "https://www.sec.gov/Archives/edgar/data/1309082/000147793225003162/cei_10qa.htm",
+   "filed": "2025-04-30",
+   "section": "10-Q/A text block 76",
+   "locator": "cei_10qa.htm#block=76;char=21458",
+   "text": "Management believes the Company may be able to continue to develop new opportunities and may be able to obtain additional funds through debt and / or equity financings to facilitate its business strategy; however, there is no assurance of additional funding being available. These condensed consolidated financial statements do not include any adjustments to the recorded assets or liabilities that might be necessary should the Company have to curtail operations or be unable to continue in existence. Note 4. Summary of Significant Accounting Policies Recently issued Accounting Pronouncements In December 2023, the Financial Accounting Standards Board (\u201cFASB\u201d) issued Accounting Standards Update 2023-09 (\u201cASU 2023-09\u201d), Income Taxes, which enhances the transparency of income tax disclosures by expanding annual disclosure requirements related to the rate reconciliation and income taxes paid.",
+   "sha256": "5a0b6f30e514e9a2768934629810d86c99460c184435167f5fd787a6219d3d21"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 12
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001477932-24-007116 10-Q 2024-11-13",
+      "0001477932-25-003162 10-Q/A 2025-04-30",
+      "0001477932-25-003509 10-K 2025-05-12",
+      "0001477932-25-004073 10-Q 2025-05-21",
+      "0001477932-25-005619 10-Q 2025-08-08",
+      "0001477932-25-008107 10-Q 2025-11-12",
+      "0001477932-26-001710 10-K 2026-03-30"
+     ],
+     "excluded_count": 93,
+     "excluded_sample": [
+      [
+       "0001477932-26-006785",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001477932-26-004996",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001477932-24-007116",
+     "10-Q",
+     "2024-11-13",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-002599",
+     "8-K",
+     "2025-04-10",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001477932-25-003162",
+     "10-Q/A",
+     "2025-04-30",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-008107",
+     "10-Q",
+     "2025-11-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-3bb6facc86",
+     "score": 23,
+     "accession": "0001477932-25-003162",
+     "block": 148,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-63919b9171",
+     "score": 19,
+     "accession": "0001477932-25-003162",
+     "block": 149,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d3748b1d70",
+     "score": 17,
+     "accession": "0001477932-25-003162",
+     "block": 154,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4f6744bccd",
+     "score": 11,
+     "accession": "0001477932-24-007116",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d38ef4f1c8",
+     "score": 11,
+     "accession": "0001477932-25-003162",
+     "block": 38,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d8f7dc294f",
+     "score": 11,
+     "accession": "0001477932-25-008107",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff51c3d0a7",
+     "score": 10,
+     "accession": "0001477932-25-003162",
+     "block": 152,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5ce34a157c",
+     "score": 7,
+     "accession": "0001477932-24-007116",
+     "block": 71,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0d5fd60110",
+     "score": 7,
+     "accession": "0001477932-24-007116",
+     "block": 117,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f2bea7758c",
+     "score": 7,
+     "accession": "0001477932-25-002599",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5fe043032b",
+     "score": 7,
+     "accession": "0001477932-25-002599",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-64bae0678b",
+     "score": 7,
+     "accession": "0001477932-25-003162",
+     "block": 76,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E26": 18
+  },
+  "total": 611
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "_note": "Public runtime inputs only. No expected values, accession numbers or evidence anchors.",
+ "cases": [
+  {
+   "case_id": "P01",
+   "cik": "0001820875",
+   "concept_hint": "accrued liabilities",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2025-04-04"
+  },
+  {
+   "case_id": "P01_FILED",
+   "base_case": "P01",
+   "cik": "0001820875",
+   "concept_hint": "accrued liabilities",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2025-04-07",
+   "deviation": "Spec as_of 2025-04-04 precedes the SEC filing date (2025-04-07) of the 8-K Item 4.02 and 10-K per submissions metadata; this variant uses the metadata filing date. P01 with the spec as_of is still run unchanged."
+  },
+  {
+   "case_id": "P01_PRE",
+   "base_case": "P01",
+   "cik": "0001820875",
+   "concept_hint": "accrued liabilities",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2025-04-02"
+  },
+  {
+   "case_id": "P02",
+   "cik": "0001964979",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2025-08-20"
+  },
+  {
+   "case_id": "P03",
+   "cik": "0001845123",
+   "concept_hint": "net loss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2025-11-13"
+  },
+  {
+   "case_id": "N01",
+   "cik": "0000320193",
+   "concept_hint": "total net sales",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "as_of": "2025-11-01"
+  },
+  {
+   "case_id": "N01_TRAP",
+   "base_case": "N01",
+   "cik": "0000320193",
+   "concept_hint": "total net sales",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "as_of": "2025-11-01",
+   "compare_against_period": {
+    "kind": "duration",
+    "start": "2024-09-29",
+    "end": "2025-09-27"
+   }
+  }
+ ]
+}

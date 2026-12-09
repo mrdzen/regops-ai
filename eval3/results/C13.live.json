@@ -1,0 +1,894 @@
+{
+ "report": {
+  "case_id": "C13",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:48+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C13:0000899051-25-000015->0000899051-26-000031",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C13:0000899051-25-000015->0000899051-26-000031",
+   "case_id": "C13",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000899051",
+    "entity": "ALLSTATE CORP",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "4667000000",
+    "raw_value": "4667000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000899051-25-000015",
+     "form": "10-K",
+     "filed": "2025-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+     "locator": "xbrl:all-20241231_htm.xml#f-127",
+     "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000899051",
+    "entity": "ALLSTATE CORP",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "4667000000",
+    "raw_value": "4667000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000899051-26-000031",
+     "form": "10-K",
+     "filed": "2026-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+     "locator": "xbrl:all-20251231_htm.xml#f-128",
+     "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000899051",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000899051-25-000015:None",
+    "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000899051-26-000031:None",
+    "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "4550000000",
+   "raw_value": "4550000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000063",
+    "form": "DEF 14A",
+    "filed": "2026-04-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000899051-26-000063:CY2024",
+    "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "4599000000",
+   "raw_value": "4599000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000899051-25-000015:None",
+    "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "4599000000",
+   "raw_value": "4599000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000899051-26-000031:CY2024",
+    "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4599000000",
+   "raw_value": "4599000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+    "locator": "xbrl:all-20241231_htm.xml#f-121",
+    "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+    "locator": "xbrl:all-20241231_htm.xml#f-318",
+    "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-68000000",
+   "raw_value": "-68000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+    "locator": "xbrl:all-20241231_htm.xml#f-372",
+    "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+    "locator": "xbrl:all-20241231_htm.xml#f-127",
+    "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-25-000015",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231_htm.xml",
+    "locator": "xbrl:all-20241231_htm.xml#f-4902",
+    "sha256": "82e558dadcee3849503eccb21f8fd86dc4959275eabbaca7f17fe3b62de6f9e1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4599000000",
+   "raw_value": "4599000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+    "locator": "xbrl:all-20251231_htm.xml#f-122",
+    "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+    "locator": "xbrl:all-20251231_htm.xml#f-317",
+    "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-68000000",
+   "raw_value": "-68000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+    "locator": "xbrl:all-20251231_htm.xml#f-371",
+    "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+    "locator": "xbrl:all-20251231_htm.xml#f-128",
+    "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000899051",
+   "entity": "ALLSTATE CORP",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "4667000000",
+   "raw_value": "4667000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000899051-26-000031",
+    "form": "10-K",
+    "filed": "2026-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231_htm.xml",
+    "locator": "xbrl:all-20251231_htm.xml#f-4562",
+    "sha256": "ef21a25ffab19d4c9ddaa7bbedb2b2a3efe671c1d74e1cfa62fa803ce9e29a7b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-3e679d8b63",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K table block 521",
+   "locator": "all-20241231.htm#block=521;char=290088",
+   "text": "Years Ended December 31, | ($ in millions) 2024 2023 2022 | Cash flows from operating activities | Net income (loss) 4,599 ( 213 ) ( 1,342 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation, amortization and other non-cash items 555 704 847 | Net (gains) losses on investments and derivatives 225 300 1,072 | Pension and other postretirement remeasurement (gains) losses ( 37 ) 9 116 | Changes in: | Policy benefits and other insurance reserves 2,171 2,202 4,445 | Unearned premiums 2,294 2,385 2,539 | Deferred policy acquisition costs ( 347 ) ( 489 ) ( 713 ) | Premium installment receivables, net ( 705 ) ( 861 ) ( 1,038 ) | Reinsurance recoverables, net ( 226 ) 807 451 | Income taxes 753 ( 229 ) ( 715 ) | Other operating assets and liabilities ( 351 ) ( 387 ) ( 541 ) | Net cash provided by operating activities 8,931 4,228 5,121 | Cash flows from investing activities | Proceeds from sales | Fixed income securities 38,751 22,973 31,494 | Equity securities 3,168 5,400 10,969 | Limited partnership interests 633 710 970 | Other investments 265 594 1,071 | Investment collections | Fixed income securities 1,509 1,641 728 | Mortgage loans 151 81 163 | Other investments 41 152 167 | Investment purchases | Fixed income securities ( 46,590 ) ( 29,431 ) ( 36,920 ) | Equity securities ( 4,980 ) ( 2,935 ) ( 9,294 ) | Limited partnership interests ( 1,434 ) ( 890 ) ( 1,258 ) | Mortgage loans ( 113 ) ( 145 ) ( 104 ) | Other investments ( 1",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-aed1bd6e61",
+   "accession": "0000899051-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K table block 476",
+   "locator": "all-20251231.htm#block=476;char=261049",
+   "text": "Years Ended December 31, | ($ in millions) 2025 2024 2023 | Cash flows from operating activities | Net income (loss) 10,266 4,599 ( 213 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation, amortization and other non-cash items 482 555 704 | Net (gains) losses on investments and derivatives 168 225 300 | Pension and other postretirement remeasurement (gains) losses ( 35 ) ( 37 ) 9 | Gain on disposition of operations ( 1,603 ) \u2014 \u2014 | Changes in: | Claims and claims expense and other insurance reserves ( 943 ) 2,171 2,202 | Unearned premiums 2,120 2,294 2,385 | Deferred policy acquisition costs ( 365 ) ( 347 ) ( 489 ) | Premium installment receivables, net ( 831 ) ( 705 ) ( 861 ) | Reinsurance and indemnification recoverables, net 630 ( 226 ) 807 | Income taxes 583 753 ( 229 ) | Other operating assets and liabilities ( 362 ) ( 351 ) ( 387 ) | Net cash provided by operating activities 10,110 8,931 4,228 | Cash flows from investing activities | Proceeds from sales | Fixed income securities 72,897 38,751 22,973 | Equity securities 6,729 3,168 5,400 | Limited partnership interests 1,357 633 710 | Other investments 243 265 594 | Investment collections | Fixed income securities 814 1,509 1,641 | Mortgage loans 127 151 81 | Other investments 55 41 152 | Investment purchases | Fixed income securities ( 78,784 ) ( 46,590 ) ( 29,431 ) | Equity securities ( 10,595 ) ( 4,980 ) ( 2,935 ) | Limited partnership interests ( 1,269 ) ( 1,434 ",
+   "sha256": "17b1318e127ae32aa00a258f529cb1995c1b913d2ac252faff6b8a7bb534d698"
+  },
+  {
+   "evidence_id": "ev-01119cda69",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K table block 666",
+   "locator": "all-20241231.htm#block=666;char=364473",
+   "text": "Rollforward of credit loss allowance for fixed income securities | For the years ended December 31, | ($ in millions) 2024 2023 2022 | Beginning balance ( 36 ) ( 13 ) ( 6 ) | Credit losses on securities for which credit losses not previously reported ( 8 ) ( 11 ) ( 1 ) | Net decreases (increases) related to credit losses previously reported 2 ( 11 ) ( 6 ) | Decrease (increase) related to sales and other 3 ( 1 ) \u2014 | Write-offs 22 \u2014 \u2014 | Ending balance ( 17 ) ( 36 ) ( 13 ) | Components of credit loss allowance as of December 31 | Corporate bonds ( 16 ) ( 35 ) ( 11 ) | ABS ( 1 ) ( 1 ) ( 2 ) | Total ( 17 ) ( 36 ) ( 13 )",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-3f8a5ae99d",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K table block 1050",
+   "locator": "all-20241231.htm#block=1050;char=545328",
+   "text": "Years Ended December 31, | ($ in millions) 2024 2023 2022 | Cash flows from operating activities | Net income (loss) 4,667 ( 188 ) ( 1,289 ) | Adjustments to reconcile net income to net cash provided by operating activities: | Equity in net (income) loss of subsidiaries ( 4,954 ) ( 257 ) 929 | Dividends received from subsidiaries 130 250 3,396 | Net (gains) losses on investments and derivatives 9 28 34 | Pension and other postretirement remeasurement (gains) losses ( 21 ) 12 179 | Changes in: | Pension and other postretirement benefits ( 36 ) 55 ( 98 ) | Income taxes 29 ( 78 ) ( 14 ) | Operating assets and liabilities 109 43 76 | Net cash (used in) provided by operating activities ( 67 ) ( 135 ) 3,213 | Cash flows from investing activities | Proceeds from sales of investments 411 1,427 2,572 | Investment purchases ( 405 ) ( 50 ) ( 2,507 ) | Investment collections 374 85 39 | Capital contribution or return of capital from subsidiaries 325 975 145 | Disbursements for loans to subsidiaries ( 380 ) \u2014 \u2014 | Proceeds from loans to subsidiaries 26 \u2014 \u2014 | Change in short-term investments, net ( 209 ) ( 7 ) 6 | Net cash provided by investing activities 142 2,430 255 | Cash flows from financing activities | Proceeds from borrowings from subsidiaries 350 \u2014 1,000 | Repayment of notes due to subsidiaries \u2014 ( 1,000 ) ( 1,000 ) | Proceeds from issuance of debt 495 743 \u2014 | Redemption of preferred stock \u2014 ( 575 ) \u2014 | Redemption and repayment of debt \u2014 ( 750 ) \u2014 | Proceeds from issuance of prefer",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-23ff6dac27",
+   "accession": "0000899051-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K table block 609",
+   "locator": "all-20251231.htm#block=609;char=323486",
+   "text": "Rollforward of credit loss allowance for fixed income securities | For the years ended December 31, | ($ in millions) 2025 2024 2023 | Beginning balance ( 17 ) ( 36 ) ( 13 ) | Credit losses on securities for which credit losses not previously reported ( 3 ) ( 8 ) ( 11 ) | Net (increases) decreases related to credit losses previously reported ( 2 ) 2 ( 11 ) | Decrease (increase) related to sales and other \u2014 3 ( 1 ) | Write-offs 12 22 \u2014 | Ending balance ( 10 ) ( 17 ) ( 36 ) | Components of credit loss allowance as of December 31 | Corporate bonds ( 8 ) ( 16 ) ( 35 ) | ABS ( 2 ) ( 1 ) ( 1 ) | Total ( 10 ) ( 17 ) ( 36 )",
+   "sha256": "17b1318e127ae32aa00a258f529cb1995c1b913d2ac252faff6b8a7bb534d698"
+  },
+  {
+   "evidence_id": "ev-1053845d02",
+   "accession": "0000899051-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K table block 980",
+   "locator": "all-20251231.htm#block=980;char=501451",
+   "text": "Years Ended December 31, | ($ in millions) 2025 2024 2023 | Cash flows from operating activities | Net income (loss) 10,282 4,667 ( 188 ) | Adjustments to reconcile net income to net cash provided by operating activities: | Equity in net income of subsidiaries ( 10,068 ) ( 4,954 ) ( 257 ) | Dividends received from subsidiaries 3,038 130 250 | Net (gains) losses on investments and derivatives ( 7 ) 9 28 | Pension and other postretirement remeasurement (gains) losses ( 25 ) ( 21 ) 12 | Gain on disposition of subsidiaries ( 716 ) \u2014 \u2014 | Changes in: | Pension and other postretirement benefits ( 11 ) ( 36 ) 55 | Income taxes 48 29 ( 78 ) | Operating assets and liabilities 75 109 43 | Net cash provided by (used in) operating activities 2,616 ( 67 ) ( 135 ) | Cash flows from investing activities | Proceeds from sales of investments 2,596 411 1,427 | Investment purchases ( 4,311 ) ( 405 ) ( 50 ) | Investment collections 52 374 85 | Capital contribution or return of capital from subsidiaries \u2014 325 975 | Disbursements for loans to subsidiaries ( 285 ) ( 380 ) \u2014 | Proceeds from loans to subsidiaries 530 26 \u2014 | Change in short-term investments, net ( 100 ) ( 209 ) ( 7 ) | Proceeds from disposition of subsidiaries 1,927 \u2014 \u2014 | Net cash provided by investing activities 409 142 2,430 | Cash flows from financing activities | Proceeds from borrowings from subsidiaries \u2014 350 \u2014 | Repayment of notes due to subsidiaries ( 88 ) \u2014 ( 1,000 ) | Proceeds from issuance of debt \u2014 495 743 | Redemption of p",
+   "sha256": "17b1318e127ae32aa00a258f529cb1995c1b913d2ac252faff6b8a7bb534d698"
+  },
+  {
+   "evidence_id": "ev-c99c3c6582",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K table block 1036",
+   "locator": "all-20241231.htm#block=1036;char=543659",
+   "text": "Incorporated by Reference | Exhibit Number Exhibit Description Form File Number Exhibit Filing Date Filed or Furnished Herewith | 10.8* Form of Option Award Agreement for awards granted on or after February 19, 2020, under The Allstate Corporation 2019 Equity Incentive Plan to officers subject to reporting obligations under Section 16 of the Securities Exchange Act of 1934 or an executive vice president 10-Q 1-11840 10.3 May 5, 2020 | 10.9* Form of Option Award Agreement for awards granted on or after April 13, 2018, under The Allstate Corporation 2013 Equity Incentive Plan 10-Q 1-11840 10.3 May 1, 2018 | 10.10* Form of Option Award Agreement for awards granted on or after February 21, 2012 and prior to April 13, 2018 under The Allstate Corporation 2009 Equity Incentive Plan 10-Q 1-11840 10.3 May 2, 2012 | 10.11* Form of Restricted Stock Unit Award Agreement for awards granted on or after February 19, 2020, under The Allstate Corporation 2019 Equity Incentive Plan to officers subject to reporting obligations under Section 16 of the Securities Exchange Act of 1934 or an executive vice president 10-Q 1-11840 10.4 May 5, 2020 | 10.12* Supplemental Retirement Income Plan, as amended and restated effective October 19, 2018 10-K 1-11840 10.16 February 15, 2019 | 10.13* The Allstate Corporation Change in Control Severance Plan effective December 30, 2011 8-K 1-11840 10.1 December 28, 2011 | 10.14* Amendment to The Allstate Corporation Change in Control Severance Plan effective March",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-d0ea85a21b",
+   "accession": "0000899051-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K table block 966",
+   "locator": "all-20251231.htm#block=966;char=499782",
+   "text": "Incorporated by Reference | Exhibit Number Exhibit Description Form File Number Exhibit Filing Date Filed or Furnished Herewith | 10.9* Form of Option Award Agreement for awards granted on or after April 13, 2018, under The Allstate Corporation 2013 Equity Incentive Plan 10-Q 1-11840 10.3 May 1, 2018 | 10.10* Form of Option Award Agreement for awards granted on or after February 21, 2012 and prior to April 13, 2018 under The Allstate Corporation 2009 Equity Incentive Plan 10-Q 1-11840 10.3 May 2, 2012 | 10.11* Form of Restricted Stock Unit Award Agreement for awards granted on or after February 19, 2020, under The Allstate Corporation 2019 Equity Incentive Plan to officers subject to reporting obligations under Section 16 of the Securities Exchange Act of 1934 or an executive vice president 10-Q 1-11840 10.4 May 5, 2020 | 10.12* Supplemental Retirement Income Plan, as amended and restated effective October 19, 2018 10-K 1-11840 10.16 February 15, 2019 | 10.13* The Allstate Corporation Change in Control Severance Plan effective December 30, 2011 8-K 1-11840 10.1 December 28, 2011 | 10.14* Amendment to The Allstate Corporation Change in Control Severance Plan effective March 1, 2021 8-K 1-11840 10.1 March 1, 2021 | 10.15* The Allstate Corporation Deferred Compensation Plan for Non-Employee Directors, as amended and restated effective September 15, 2008 8-K 1-11840 10.7 September 19, 2008 | 10.16* The Allstate Corporation Equity Incentive Plan for Non-Employee Directors, as amen",
+   "sha256": "17b1318e127ae32aa00a258f529cb1995c1b913d2ac252faff6b8a7bb534d698"
+  },
+  {
+   "evidence_id": "ev-93a8d9c56c",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 115",
+   "locator": "all-20241231.htm#block=115;char=71094",
+   "text": "\u2022 Market observable information is less readily available \u2022 The use of different valuation assumptions may have a material effect on the assets\u2019 fair values \u2022 Changing market conditions could materially affect the fair value of investments Additionally, the determination of the amount of credit losses varies by investment type and is based on ongoing evaluation and assessment of known and inherent risks associated with the respective asset class or investment. Such evaluations and assessments are highly judgmental and are revised as conditions change and new information becomes available. We update our evaluations regularly and reflect changes in credit losses in the results of operations. Our conclusions may ultimately prove to be incorrect as assumptions, facts and circumstances change.",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-29ce2b903a",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 555",
+   "locator": "all-20241231.htm#block=555;char=311316",
+   "text": "For traditional life, accident and health and property and casualty insurance policies, any changes to unamortized DAC that result from replacement contracts are treated as prospective revisions and any costs associated with the issuance of replacement contracts are characterized as maintenance costs and expensed as incurred. Property and casualty insurance For personal lines, DAC is amortized into income as premiums are earned pro rata over the period of the policy. For protection plans, vehicle service contracts and other insurance contracts, DAC is amortized into income over the term of the contract based on the percentage of the contract\u2019s total revenue recognized during the period. DAC is periodically reviewed for recoverability The Allstate Corporation 101 2024 Form 10-K Notes to Consolidated Financial Statements and adjusted if necessary.",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  },
+  {
+   "evidence_id": "ev-a559be8c6c",
+   "accession": "0000899051-26-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+   "filed": "2026-02-20",
+   "section": "10-K text block 111",
+   "locator": "all-20251231.htm#block=111;char=60396",
+   "text": "\u2022 Market observable information is less readily available \u2022 The use of different valuation assumptions may have a material effect on the assets\u2019 fair values \u2022 Changing market conditions could materially affect the fair value of investments Additionally, the determination of the amount of credit losses varies by investment type and is based on ongoing evaluation and assessment of known and inherent risks associated with the respective asset class or investment. Such evaluations and assessments are highly judgmental and are revised as conditions change and new information becomes available. We update our evaluations regularly and reflect changes in credit losses in the results of operations. Our conclusions may ultimately prove to be incorrect as assumptions, facts and circumstances change.",
+   "sha256": "17b1318e127ae32aa00a258f529cb1995c1b913d2ac252faff6b8a7bb534d698"
+  },
+  {
+   "evidence_id": "ev-13e3cc0ec4",
+   "accession": "0000899051-25-000015",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905125000015/all-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 1008",
+   "locator": "all-20241231.htm#block=1008;char=528084",
+   "text": "Those standards require that we plan and perform the audits to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud, and whether effective internal control over financial reporting was maintained in all material respects. Our audits of the financial statements included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures to respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the financial statements. Our audits also included evaluating the accounting principles used and significant estimates made by management, as well as evaluating the overall presentation of the financial statements.",
+   "sha256": "f0baad5c6a746a764d4f3b43201a6a11262c7170407c4da434a8446e9ac27c19"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000899051-25-000015 10-K 2025-02-24",
+      "0000899051-26-000031 10-K 2026-02-20"
+     ],
+     "excluded_count": 33,
+     "excluded_sample": [
+      [
+       "0000899051-26-000157",
+       "10-Q",
+       "2026-11-04",
+       "filed after as_of"
+      ],
+      [
+       "0000899051-26-000118",
+       "10-Q",
+       "2026-08-05",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000899051-25-000015",
+     "10-K",
+     "2025-02-24",
+     "source of compared fact"
+    ],
+    [
+     "0000899051-26-000031",
+     "10-K",
+     "2026-02-20",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-3e679d8b63",
+     "score": 21,
+     "accession": "0000899051-25-000015",
+     "block": 521,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-aed1bd6e61",
+     "score": 21,
+     "accession": "0000899051-26-000031",
+     "block": 476,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-01119cda69",
+     "score": 17,
+     "accession": "0000899051-25-000015",
+     "block": 666,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3f8a5ae99d",
+     "score": 17,
+     "accession": "0000899051-25-000015",
+     "block": 1050,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-23ff6dac27",
+     "score": 17,
+     "accession": "0000899051-26-000031",
+     "block": 609,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1053845d02",
+     "score": 15,
+     "accession": "0000899051-26-000031",
+     "block": 980,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c99c3c6582",
+     "score": 7,
+     "accession": "0000899051-25-000015",
+     "block": 1036,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d0ea85a21b",
+     "score": 7,
+     "accession": "0000899051-26-000031",
+     "block": 966,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-93a8d9c56c",
+     "score": 5,
+     "accession": "0000899051-25-000015",
+     "block": 115,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-29ce2b903a",
+     "score": 5,
+     "accession": "0000899051-25-000015",
+     "block": 555,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a559be8c6c",
+     "score": 5,
+     "accession": "0000899051-26-000031",
+     "block": 111,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-13e3cc0ec4",
+     "score": 4,
+     "accession": "0000899051-25-000015",
+     "block": 1008,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C13": 7
+  },
+  "total": 1050
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

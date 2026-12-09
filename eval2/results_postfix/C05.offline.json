@@ -1,0 +1,660 @@
+{
+ "report": {
+  "case_id": "C05",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:40+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C05:0001140361-25-007891->0001140361-26-008268",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C05:0001140361-25-007891->0001140361-26-008268",
+   "case_id": "C05",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000800457",
+    "entity": "DONEGAL GROUP INC",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "50862252",
+    "raw_value": "50862252",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001140361-25-007891",
+     "form": "10-K",
+     "filed": "2025-03-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k_htm.xml",
+     "locator": "xbrl:ef20038953_10k_htm.xml#Fact_15c933ca570640108a5766f7dc471903",
+     "sha256": "83d4713940665aeed9e051428d2b866f4052a47808399f022774a9bca84449dd",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000800457",
+    "entity": "DONEGAL GROUP INC",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "50862252",
+    "raw_value": "50862252",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001140361-26-008268",
+     "form": "10-K",
+     "filed": "2026-03-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k_htm.xml",
+     "locator": "xbrl:ef20060826_10k_htm.xml#ixv-35841",
+     "sha256": "dc63be9618248b7f39e825961698a10ad35c6bae24cc80a2db07d1e780afa7db",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000800457",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-007891",
+    "form": "10-K",
+    "filed": "2025-03-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000800457.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001140361-25-007891:None",
+    "sha256": "ed4c4d8c0d314eae3fa73e61fb0ea89e4bfa2a878a09c840771dae6b9412259e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-26-008268",
+    "form": "10-K",
+    "filed": "2026-03-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000800457.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001140361-26-008268:CY2024",
+    "sha256": "ed4c4d8c0d314eae3fa73e61fb0ea89e4bfa2a878a09c840771dae6b9412259e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-007891",
+    "form": "10-K",
+    "filed": "2025-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k_htm.xml",
+    "locator": "xbrl:ef20038953_10k_htm.xml#Fact_15c933ca570640108a5766f7dc471903",
+    "sha256": "83d4713940665aeed9e051428d2b866f4052a47808399f022774a9bca84449dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-007891",
+    "form": "10-K",
+    "filed": "2025-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k_htm.xml",
+    "locator": "xbrl:ef20038953_10k_htm.xml#Fact_d6e34b83affe47f3bbd8533ea5ebdac2",
+    "sha256": "83d4713940665aeed9e051428d2b866f4052a47808399f022774a9bca84449dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "50862000",
+   "raw_value": "50862000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-007891",
+    "form": "10-K",
+    "filed": "2025-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k_htm.xml",
+    "locator": "xbrl:ef20038953_10k_htm.xml#Fact_045bad7d073e4a67b9f5f0cb4a303df9",
+    "sha256": "83d4713940665aeed9e051428d2b866f4052a47808399f022774a9bca84449dd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-26-008268",
+    "form": "10-K",
+    "filed": "2026-03-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k_htm.xml",
+    "locator": "xbrl:ef20060826_10k_htm.xml#ixv-35841",
+    "sha256": "dc63be9618248b7f39e825961698a10ad35c6bae24cc80a2db07d1e780afa7db",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "50862252",
+   "raw_value": "50862252",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-26-008268",
+    "form": "10-K",
+    "filed": "2026-03-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k_htm.xml",
+    "locator": "xbrl:ef20060826_10k_htm.xml#ixv-35924",
+    "sha256": "dc63be9618248b7f39e825961698a10ad35c6bae24cc80a2db07d1e780afa7db",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000800457",
+   "entity": "DONEGAL GROUP INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "50862000",
+   "raw_value": "50862000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-26-008268",
+    "form": "10-K",
+    "filed": "2026-03-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k_htm.xml",
+    "locator": "xbrl:ef20060826_10k_htm.xml#ixv-37823",
+    "sha256": "dc63be9618248b7f39e825961698a10ad35c6bae24cc80a2db07d1e780afa7db",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-1757e538ee",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K table block 488",
+   "locator": "ef20038953_10k.htm#block=488;char=196091",
+   "text": "Years Ended December 31, | 2024 2023 2022 | Cash Flows from Operating Activities: | Net income (loss) 50,862,252 4,425,504 ( 1,959,405 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation, amortization and other non-cash items 3,873,161 4,326,446 4,841,559 | Net investment (gains) losses ( 4,981,072 ( 3,172,807 10,184,797 | Changes in Assets and Liabilities: | Losses and loss expenses ( 5,171,788 5,111,080 43,425,457 | Unearned premiums 13,064,600 21,758,338 4,694,708 | Accrued expenses ( 1,030,269 ( 279,416 197,731 | Premiums receivable ( 1,514,698 ( 5,745,527 ( 4,983,714 | Deferred policy acquisition costs 1,696,437 ( 1,873,174 ( 5,141,857 | Deferred income taxes ( 481,743 229,397 ( 2,958,735 | Reinsurance receivable 20,689,479 13,959,053 ( 1,111,214 | Accrued investment income ( 416,245 ( 1,084,422 ( 646,321 | Amounts due from affiliate ( 6,502,563 ( 7,080,816 7,096,006 | Reinsurance balances payable ( 4,413,550 5,263,152 ( 450,281 | Prepaid reinsurance premiums ( 7,437,407 ( 8,133,066 16,344,443 | Current income taxes 8,458,424 408,576 ( 3,219,959 | Other, net 745,019 511,426 796,805 | Net adjustments 16,577,785 24,198,240 69,069,425 | Net cash provided by operating activities 67,440,037 28,623,744 67,110,020 | Cash Flows from Investing Activities: | Purchases of fixed maturities: | Held to maturity ( 56,707,019 ( 25,226,609 ( 74,902,605 | Available for sale ( 147,736,805 ( 150,423,864 ( 151,994,462 | Purchases of equit",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-500c3350d0",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 145",
+   "locator": "ef20038953_10k.htm#block=145;char=56849",
+   "text": "Our insurance subsidiaries base their estimates of liabilities for losses and loss expenses on assumptions as to future loss trends, expected claims severity, judicial theories of liability and other factors. However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. Our insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-799832e8e2",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 396",
+   "locator": "ef20038953_10k.htm#block=396;char=147352",
+   "text": "Our insurance subsidiaries base their estimates of liabilities for losses and loss expenses on assumptions as to future loss trends, expected claims severity, judicial theories of liability and other factors. However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. Our insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-07ce69845b",
+   "accession": "0001140361-26-008268",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k.htm",
+   "filed": "2026-03-06",
+   "section": "10-K text block 143",
+   "locator": "ef20060826_10k.htm#block=143;char=58900",
+   "text": "Our insurance subsidiaries base their estimates of liabilities for losses and loss expenses on assumptions as to future loss trends, expected claims severity, judicial theories of liability and other factors. However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. Our insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims.",
+   "sha256": "509b8451da3082ea1ac9dd0d9e979325906ba2260dbd51fd4123ff2a68c85194"
+  },
+  {
+   "evidence_id": "ev-debd54e23a",
+   "accession": "0001140361-26-008268",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k.htm",
+   "filed": "2026-03-06",
+   "section": "10-K text block 395",
+   "locator": "ef20060826_10k.htm#block=395;char=152711",
+   "text": "Our insurance subsidiaries base their estimates of liabilities for losses and loss expenses on assumptions as to future loss trends, expected claims severity, judicial theories of liability and other factors. However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. Our insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims.",
+   "sha256": "509b8451da3082ea1ac9dd0d9e979325906ba2260dbd51fd4123ff2a68c85194"
+  },
+  {
+   "evidence_id": "ev-b0f9b026a0",
+   "accession": "0001140361-26-008268",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k.htm",
+   "filed": "2026-03-06",
+   "section": "10-K table block 486",
+   "locator": "ef20060826_10k.htm#block=486;char=201141",
+   "text": "Years Ended December 31, | 2025 2024 2023 | Cash Flows from Operating Activities: | Net income 79,340,740 50,862,252 4,425,504 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, amortization and other non-cash items 3,075,115 3,873,161 4,326,446 | Net investment gains ( 619,342 ( 4,981,072 ( 3,172,807 | Changes in Assets and Liabilities: | Losses and loss expenses ( 20,935,113 ( 5,171,788 5,111,080 | Unearned premiums ( 21,435,617 13,064,600 21,758,338 | Accrued expenses ( 695,905 ( 1,030,269 ( 279,416 | Premiums receivable 302,601 ( 1,514,698 ( 5,745,527 | Deferred policy acquisition costs 4,676,985 1,696,437 ( 1,873,174 | Deferred income taxes 188,935 ( 481,743 229,397 | Reinsurance receivable 22,159,719 20,689,479 13,959,053 | Accrued investment income ( 552,276 ( 416,245 ( 1,084,422 | Amounts due from affiliate 5,110,902 ( 6,502,563 ( 7,080,816 | Reinsurance balances payable ( 861,296 ( 4,413,550 5,263,152 | Prepaid reinsurance premiums 5,078,653 ( 7,437,407 ( 8,133,066 | Current income taxes ( 4,384,137 8,458,424 408,576 | Other, net ( 250,498 745,019 511,426 | Net adjustments ( 9,141,274 16,577,785 24,198,240 | Net cash provided by operating activities 70,199,466 67,440,037 28,623,744 | Cash Flows from Investing Activities: | Purchases of fixed maturities: | Held to maturity ( 115,295,761 ( 56,707,019 ( 25,226,609 | Available for sale ( 343,036,018 ( 147,736,805 ( 150,423,864 | Purchases of equity securities ( 2,512,570 (",
+   "sha256": "509b8451da3082ea1ac9dd0d9e979325906ba2260dbd51fd4123ff2a68c85194"
+  },
+  {
+   "evidence_id": "ev-702ff156b7",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 508",
+   "locator": "ef20038953_10k.htm#block=508;char=211074",
+   "text": "However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. O ur insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims. Our insurance subsidiaries establish these liabilities for the purpose of covering the ultimate costs of settling all losses, including investigation and litigation costs.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-d5e4568d16",
+   "accession": "0001140361-26-008268",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k.htm",
+   "filed": "2026-03-06",
+   "section": "10-K text block 507",
+   "locator": "ef20060826_10k.htm#block=507;char=216872",
+   "text": "However, during the loss adjustment period, our insurance subsidiaries may learn additional facts regarding individual claims, and, consequently, it often becomes necessary for our insurance subsidiaries to refine and adjust their estimates for these liabilities. We reflect any adjustments to the liabilities for losses and loss expenses of our insurance subsidiaries in our consolidated results of operations in the period in which our insurance subsidiaries make adjustments to their estimates. Our insurance subsidiaries maintain liabilities for the payment of losses and loss expenses with respect to both reported and unreported claims. Our insurance subsidiaries establish these liabilities for the purpose of covering the ultimate costs of settling all losses, including investigation and litigation costs.",
+   "sha256": "509b8451da3082ea1ac9dd0d9e979325906ba2260dbd51fd4123ff2a68c85194"
+  },
+  {
+   "evidence_id": "ev-be54ade5b7",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 151",
+   "locator": "ef20038953_10k.htm#block=151;char=61315",
+   "text": "For every 1% change in our insurance subsidiaries\u2019 loss and loss expense reserves, net of reinsurance recoverable, the effect on our pre-tax results of operations would be approximately $7.0 million. -16- Index The establishment of appropriate liabilities is an inherently uncertain process and we can provide no assurance that our insurance subsidiaries\u2019 ultimate liability will not exceed our insurance subsidiaries\u2019 loss and loss expense reserves and have an adverse effect on our results of operations and financial condition. Furthermore, we cannot predict the timing, frequency and extent of adjustments to our insurance subsidiaries\u2019 estimated future liabilities, because the historical conditions and events that serve as a basis for our insurance subsidiaries\u2019 estimates of ultimate claim costs may change.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-9a1048b514",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 402",
+   "locator": "ef20038953_10k.htm#block=402;char=151818",
+   "text": "For every 1% change in our insurance subsidiaries\u2019 loss and loss expense reserves, net of reinsurance recoverable, the effect on our pre-tax results of operations would be approximately $7.0 million. The establishment of appropriate liabilities is an inherently uncertain process and we can provide no assurance that our insurance subsidiaries\u2019 ultimate liability will not exceed our insurance subsidiaries\u2019 loss and loss expense reserves and have an adverse effect on our results of operations and financial condition. Furthermore, we cannot predict the timing, frequency and extent of adjustments to our insurance subsidiaries\u2019 estimated future liabilities, because the historical conditions and events that serve as a basis for our insurance subsidiaries\u2019 estimates of ultimate claim costs may change.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-f553f46f1d",
+   "accession": "0001140361-25-007891",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036125007891/ef20038953_10k.htm",
+   "filed": "2025-03-10",
+   "section": "10-K text block 580",
+   "locator": "ef20038953_10k.htm#block=580;char=240222",
+   "text": "Furthermore, we cannot predict the timing, frequency and extent of adjustments to our insurance subsidiaries\u2019 estimated future liabilities, because the historical conditions and events that serve as a basis for our insurance subsidiaries\u2019 estimates of ultimate claim costs may change. As is the case for substantially all property and casualty insurance companies, our insurance subsidiaries have found it necessary in the past to increase their estimated future liabilities for losses and loss expenses in certain periods, and, in other periods, their estimates have exceeded their actual liabilities. Changes in our insurance subsidiaries\u2019 estimate of their liability for losses and loss expenses generally reflect actual payments and their evaluation of information received since the prior reporting date.",
+   "sha256": "1f7a48c0e57af92dcd2b50765e3c466a820bbc7ad28d387afe8872f3112274c9"
+  },
+  {
+   "evidence_id": "ev-f22dd70546",
+   "accession": "0001140361-26-008268",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036126008268/ef20060826_10k.htm",
+   "filed": "2026-03-06",
+   "section": "10-K text block 149",
+   "locator": "ef20060826_10k.htm#block=149;char=63354",
+   "text": "For every 1% change in our insurance subsidiaries\u2019 loss and loss expense reserves, net of reinsurance recoverable, the effect on our pre-tax results of operations would be approximately $7.1 million. -16- Index The establishment of appropriate liabilities is an inherently uncertain process and we can provide no assurance that our insurance subsidiaries\u2019 ultimate liability will not exceed our insurance subsidiaries\u2019 loss and loss expense reserves and have an adverse effect on our results of operations and financial condition. Furthermore, we cannot predict the timing, frequency and extent of adjustments to our insurance subsidiaries\u2019 estimated future liabilities, because the historical conditions and events that serve as a basis for our insurance subsidiaries\u2019 estimates of ultimate claim costs may change.",
+   "sha256": "509b8451da3082ea1ac9dd0d9e979325906ba2260dbd51fd4123ff2a68c85194"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 6
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001140361-25-007891 10-K 2025-03-10",
+      "0001140361-26-008268 10-K 2026-03-06"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0001140361-26-042098",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001140361-26-031159",
+       "10-Q",
+       "2026-08-04",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001140361-25-007891",
+     "10-K",
+     "2025-03-10",
+     "source of compared fact"
+    ],
+    [
+     "0001140361-26-008268",
+     "10-K",
+     "2026-03-06",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-1757e538ee",
+     "score": 21,
+     "accession": "0001140361-25-007891",
+     "block": 488,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-500c3350d0",
+     "score": 18,
+     "accession": "0001140361-25-007891",
+     "block": 145,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-799832e8e2",
+     "score": 18,
+     "accession": "0001140361-25-007891",
+     "block": 396,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-07ce69845b",
+     "score": 18,
+     "accession": "0001140361-26-008268",
+     "block": 143,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-debd54e23a",
+     "score": 18,
+     "accession": "0001140361-26-008268",
+     "block": 395,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b0f9b026a0",
+     "score": 15,
+     "accession": "0001140361-26-008268",
+     "block": 486,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-702ff156b7",
+     "score": 14,
+     "accession": "0001140361-25-007891",
+     "block": 508,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d5e4568d16",
+     "score": 14,
+     "accession": "0001140361-26-008268",
+     "block": 507,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-be54ade5b7",
+     "score": 9,
+     "accession": "0001140361-25-007891",
+     "block": 151,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9a1048b514",
+     "score": 9,
+     "accession": "0001140361-25-007891",
+     "block": 402,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f553f46f1d",
+     "score": 9,
+     "accession": "0001140361-25-007891",
+     "block": 580,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f22dd70546",
+     "score": 9,
+     "accession": "0001140361-26-008268",
+     "block": 149,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

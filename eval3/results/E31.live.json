@@ -1,0 +1,615 @@
+{
+ "report": {
+  "case_id": "E31",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:47:58+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E31:0001493152-24-032142->0001641172-25-023267",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001493152-25-002366, 2025-01-15); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E31:0001493152-24-032142->0001641172-25-023267",
+   "case_id": "E31",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001648087",
+    "entity": "AMERICAN     REBEL HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-7954282",
+    "raw_value": "-7954282",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-032142",
+     "form": "10-Q",
+     "filed": "2024-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000382",
+     "sha256": "408376fdc69dbd3bb45a57afbd46ef8d2c28b1d9f2ee5339502232cdad01dc1b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001648087",
+    "entity": "AMERICAN REBEL HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-7954282",
+    "raw_value": "-7954282",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-023267",
+     "form": "10-Q",
+     "filed": "2025-08-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000321",
+     "sha256": "0bb067afd77f366587ff17b8c9021d935bf301298030234cebeabacbf7feca7c",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001648087",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-032142",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001648087.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-032142:None",
+    "sha256": "493681629be53f164845c1b2eb4e4cf987cdbe65395c32316d7502507c63e077",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001648087",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-023267",
+    "form": "10-Q",
+    "filed": "2025-08-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001648087.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-023267:None",
+    "sha256": "493681629be53f164845c1b2eb4e4cf987cdbe65395c32316d7502507c63e077",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001648087",
+   "entity": "AMERICAN     REBEL HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-032142",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000382",
+    "sha256": "408376fdc69dbd3bb45a57afbd46ef8d2c28b1d9f2ee5339502232cdad01dc1b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001648087",
+   "entity": "AMERICAN     REBEL HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-032142",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000610",
+    "sha256": "408376fdc69dbd3bb45a57afbd46ef8d2c28b1d9f2ee5339502232cdad01dc1b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001648087",
+   "entity": "AMERICAN REBEL HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-023267",
+    "form": "10-Q",
+    "filed": "2025-08-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000622",
+    "sha256": "0bb067afd77f366587ff17b8c9021d935bf301298030234cebeabacbf7feca7c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001648087",
+   "entity": "AMERICAN REBEL HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7954282",
+   "raw_value": "-7954282",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-023267",
+    "form": "10-Q",
+    "filed": "2025-08-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000321",
+    "sha256": "0bb067afd77f366587ff17b8c9021d935bf301298030234cebeabacbf7feca7c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-b57935bfb8",
+   "accession": "0001493152-24-032142",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q table block 42",
+   "locator": "form10-q.htm#block=42;char=3243",
+   "text": "For the six months ended June 30, 2024 For the six months ended June 30, 2023 | CASH FLOW FROM OPERATING ACTIVITIES: | Net income (loss) ( 7,954,282 ( 817,259 | Depreciation and amortization 54,996 54,365 | (Gain)/loss on sale of equipment 662 ( 1,400 | Loss on settlement of debt 250,000 - | Settlement of revenue interest purchase note through the issuance of preferred stock 750,005 - | Recognition of deferred compensation attributable to convertibility of Series A preferred stock issued to three (3) related parties 2,478,125 - | Adjustments to reconcile net loss to cash (used in) operating activities: | Accounts receivable 672,733 ( 368,993 | Prepaid expenses 3,774 46,756 | Inventory, deposits and other ( 569,126 ( 1,153,758 | Accounts payable 473,820 ( 234,630 | Accrued expenses 142,084 - | Net Cash (Used in) Operating Activities ( 3,697,209 ( 2,474,919 | CASH FLOW FROM INVESTING ACTIVITIES: | Disposition/(purchase) of fixed assets, net ( 5,939 1,402 | Net Cash Provided by Investing Activities ( 5,939 1,402 | CASH FLOW FROM FINANCING ACTIVITIES: | Proceeds from the sale of common stock, net of offering costs - 312,452 | Proceeds from the sale of prefunded warrants, net of offering costs - 2,152,076 | Proceeds from initial drawdown of line of credit - 1,700,000 | Proceeds from line of credit, net of payments 535,200 ( 340,317 | Proceeds from loans \u2013 officer - related parties, net 215,461 146,000 | Proceeds from loan \u2013 director - related party, net 400,000 - | Proceeds from w",
+   "sha256": "d58deb1ae528be47ff2dfb59c0e9975cde80ea6c9b9b839a12d10f98d60a1719"
+  },
+  {
+   "evidence_id": "ev-18ac741da5",
+   "accession": "0001641172-25-023267",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q.htm",
+   "filed": "2025-08-13",
+   "section": "10-Q table block 26",
+   "locator": "form10-q.htm#block=26;char=3133",
+   "text": "For the Six Months Ended | June 30, 2025 June 30, 2024 | CASH FLOW FROM OPERATING ACTIVITIES: | Net loss ( 23,196,999 ( 7,954,282 | Depreciation and amortization 72,875 54,996 | Non-cash, in-kind interest settled 984,576 - | (Gain) loss on disposition of property - 662 | Deferred compensation in connection with Series A preferred shares 328,126 2,478,125 | Loss on debt extinguishment 12,317,785 250,000 | Loss on settlement of liability 2,579,509 - | Settlement of revenue interest purchase note through issuance of preferred stock - 750,005 | Adjustments to reconcile net loss to cash (used in) operating activities: | Accounts receivable ( 338,073 672,733 | Prepaid expense and other ( 1,114,045 3,774 | Inventory 929,010 ( 569,126 | Lease deposits and other ( 19,266 - | Accounts payable 4,011,646 473,820 | Accrued expenses 140,489 142,084 | Deferred revenue 45,479 - | Right-of-use lease liabilities ( 100,774 - | Net Cash (Used in) Operating Activities ( 3,359,662 ( 3,697,209 | CASH FLOW FROM INVESTING ACTIVITIES: | Disposition of property and equipment ( 42,272 ( 5,939 | Net Cash Provided by Investing Activities ( 42,272 ( 5,939 | CASH FLOW FROM FINANCING ACTIVITIES: | Offering costs ( 380,251 - | Proceeds from line of credit - 535,200 | Proceeds from loans - officer - related party - 215,461 | Proceeds from loans - director - related party 400,000 | Proceeds from working capital loans, net 6,639,026 2,091,503 | Repayments of working capital loans, net ( 180,320 ( 233,927 | Origi",
+   "sha256": "3b8ab6fb8809406680a7498f412520e1f3bd7577c6a687f0e5b604397a65fdec"
+  },
+  {
+   "evidence_id": "ev-e7ca99503c",
+   "accession": "0001641172-25-023267",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q.htm",
+   "filed": "2025-08-13",
+   "section": "10-Q table block 297",
+   "locator": "form10-q.htm#block=297;char=142744",
+   "text": "Exhibit No. Description | 2.1 Stock Purchase Agreement, dated June 8, 2016, by and among CubeScape, Inc., American Rebel, Inc., and certain individual named therein (Incorporated by reference to Exhibit 2.1 to Form 8-K, filed June 15, 2016) | 2.2 Champion Safe Co., Inc. Stock Membership Interest Purchase Agreement dated June 29, 2022 (Incorporated by reference to Exhibit 2.1 to Form 8-K, filed July 6, 2022) | 3.1 Second Amended and Restated Articles of Incorporation effective January 22, 2022 (Incorporated by reference to Exhibit 3.4 to Form 10-K, filed March 31, 2022) | 3.2 Amended and Restated Bylaws of American Rebel Holdings, Inc. effective as of February 9, 2022 (Incorporated by reference to Exhibit 3.1 to Form 8-K, filed February 15, 2022) | 3.3 Certificate of Amendment to the Second Amended and Restated Articles effectuating 1-for-25 Reverse Stock Split (Incorporated by reference to Exhibit 3.1 to Form 8-K filed on June 26, 2023) | 3.4 Certificate of Amendment to the Second Amended and Restated Articles of Incorporation effectuating 1-for-9 Reverse Stock Split effective October 2, 2024 (Incorporated by references to Exhibit 3.1 to Form 8-K filed on September 27, 2024) | 3.5 Certificate of Amendment to Second Amended and Restated Articles of Incorporation effective on March 31, 2025 (Incorporated by reference to Exhibit 3.1 to Form 8-K filed on March 28, 2025) | 3.6 ARH Sub Operating Guidelines (Incorporated by reference to Exhibit 3.1 to Form 8-K filed on July 3, 2025)",
+   "sha256": "3b8ab6fb8809406680a7498f412520e1f3bd7577c6a687f0e5b604397a65fdec"
+  },
+  {
+   "evidence_id": "ev-9c39b3d908",
+   "accession": "0001493152-24-032142",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q text block 68",
+   "locator": "form10-q.htm#block=68;char=16487",
+   "text": "Dilutive common share equivalents are negligible or immaterial as dilutive shares to be issued during net loss years were non-existent. For the three months and six months ended June 30, 2024, and June 30, 2023, net loss per share was $ ( 0.89 ) and $ ( 0.87 ) (for 2024), and $ ( 1.35 ) and $ ( 1.21 ) (for 2023), respectively. Fully diluted shares outstanding is the total number of shares that the Company would theoretically have if all dilutive securities were exercised and converted into shares. Dilutive securities include options, warrants, convertible debt, preferred stock and anything else that can be converted into shares. Potential dilutive shares consist of the incremental common shares issuable upon the exercise of dilutive securities, calculated using the treasury stock method.",
+   "sha256": "d58deb1ae528be47ff2dfb59c0e9975cde80ea6c9b9b839a12d10f98d60a1719"
+  },
+  {
+   "evidence_id": "ev-9bd324816e",
+   "accession": "0001493152-24-032142",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q table block 376",
+   "locator": "form10-q.htm#block=376;char=169594",
+   "text": "Exhibit No. Description | 2.1 Stock Purchase Agreement, dated June 8, 2016, by and among CubeScape, Inc., American Rebel, Inc., and certain individual named therein (Incorporated by reference to Exhibit 2.1 to Form 8-K, filed June 15, 2016) | 2.2 Champion Safe Co., Inc. Stock Membership Interest Purchase Agreement dated June 29, 2022 (Incorporated by reference to Exhibit 2.1 to Form 8-K, filed July 6, 2022) | 3.1 Second Amended and Restated Articles of Incorporation effective January 22, 2022 (Incorporated by reference to Exhibit 3.4 to Form 10-K, filed March 31, 2022) | 3.2 Amended and Restated Bylaws of American Rebel Holdings, Inc. effective as of February 9, 2022 (Incorporated by reference to Exhibit 3.1 to Form 8-K, filed February 15, 2022) | 3.3 Certificate of Amendment to the Second Amended and Restated Articles effectuating 1-for-25 Reverse Stock Split (Incorporated by reference to Exhibit 3.1 to Form 8-K filed on June 26, 2023) | 4.1 Certificate of Designation of Series A Preferred Stock (Incorporated by reference to Exhibit 4.1 to Form 8-K filed on February 24, 2020) | 4.2 Certificate of Designation of Series B Preferred Stock (Incorporated by reference to Exhibit 4.1 to Form 8-K filed on June 3, 2021) | 4.3 Amended Certificate of Designation of Series B Preferred Stock ((Incorporated by reference to Exhibit 4.1 to Form 8-K filed on July 28, 2021) | 4.5 Warrant Agency Agreement with Action Stock Transfer dated February 9, 2022 (Incorporated by reference to Exhibit 4",
+   "sha256": "d58deb1ae528be47ff2dfb59c0e9975cde80ea6c9b9b839a12d10f98d60a1719"
+  },
+  {
+   "evidence_id": "ev-be673d9d03",
+   "accession": "0001493152-25-002366",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315225002366/form8-k.htm",
+   "filed": "2025-01-15",
+   "section": "8-K text block 14",
+   "locator": "form8-k.htm#block=14;char=4519",
+   "text": "(d) accounting for the Champion business combination and subsequent goodwill impairment; and (e) adjustments to the right of use assets and liabilities. As a result, the Company determined that in order to reflect the foregoing, the Company\u2019s financial statements for the years ended December 31, 2023 and December 31, 2022 would be restated and that the quarterly periods included in the Subject Forms 10-Q would not be restated but should not be relied upon. Subsequent thereto, the board of directors of the Company, after discussion with management and GBQ of the matters described above, concluded that the Company\u2019s (i) audited financial statements as of and for the years ended December 31, 2023 and December 31, 2022, as previously included in the 2023 Form 10-K;",
+   "sha256": "1016339ebbd481a5165a3582a05466e001ea54583763d1b091e09356ff663f74"
+  },
+  {
+   "evidence_id": "ev-2f871fe844",
+   "accession": "0001493152-25-002366",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315225002366/form8-k.htm",
+   "filed": "2025-01-15",
+   "section": "8-K text block 17",
+   "locator": "form8-k.htm#block=17;char=5450",
+   "text": "As promptly as possible following completion of the reaudit of the Company\u2019s restated financial statements as of and for the years ended December 31, 2023 and December 31, 2022, the Company will file an amendment to the 2023 Form 10-K and include an explanatory restatement footnote with respect to the restated financial statements. In addition, these matters referred to above may represent a material weakness in the Company\u2019s internal controls, which may be reported in amended Form 10-K/A, together with the Company\u2019s planned remediation efforts. The Company anticipates delaying the filing of its Quarterly Report on Form 10-Q for the quarterly period ended September 30, 2024 (the \u201c Pending 10-Q \u201d). At this time, the Company expects to file 2023 Form 10-K/A and the Pending 10-Q on or before January 31, 2025.",
+   "sha256": "1016339ebbd481a5165a3582a05466e001ea54583763d1b091e09356ff663f74"
+  },
+  {
+   "evidence_id": "ev-cb85b988b8",
+   "accession": "0001641172-25-023267",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q.htm",
+   "filed": "2025-08-13",
+   "section": "10-Q text block 31",
+   "locator": "form10-q.htm#block=31;char=4820",
+   "text": "however, these figures have not been restated due to the undue burden it would place on the Company. The Company has not restated its Form 10-Q for the period ended June 30, 2024 due to the undue burden this would also have on the Company. The impact of any adjustments to the quarters ended March 31, 2024 and June 30, 2024 were included in the three months ended September 30, 2024 Form 10-Q. Accordingly, the accompanying consolidated statement of operations, the consolidated statement of stockholders\u2019 equity/(deficit) for the three and six months ended June 30, 2024, the consolidated statement of cash flows for the six months ended June 30, 2024, and the accompanying notes for the three and six months ended June 30, 2024 should not be relied upon.",
+   "sha256": "3b8ab6fb8809406680a7498f412520e1f3bd7577c6a687f0e5b604397a65fdec"
+  },
+  {
+   "evidence_id": "ev-0070ee0be6",
+   "accession": "0001641172-25-023267",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000164117225023267/form10-q.htm",
+   "filed": "2025-08-13",
+   "section": "10-Q text block 194",
+   "locator": "form10-q.htm#block=194;char=83018",
+   "text": "Item 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations Management\u2019s Discussion and Analysis should be read along with the financial statements included in this Quarterly Report on Form 10-Q (the \u201cFinancial Statements\u201d). As described in Note 1 to the Financial Statements, we have included the comparative three and six months ended June 30, 2024 in this filing; however, these figures have not been restated due to the undue burden it would place on us. Additionally, we have not restated our Form 10-Q for the period ended June 30, 2024 due to the undue burden this would also have on us. The impact of any adjustments to the quarter ended June 30, 2024 have been included in the three months ended September 30, 2024.",
+   "sha256": "3b8ab6fb8809406680a7498f412520e1f3bd7577c6a687f0e5b604397a65fdec"
+  },
+  {
+   "evidence_id": "ev-ec5d92dc94",
+   "accession": "0001493152-25-002366",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315225002366/form8-k.htm",
+   "filed": "2025-01-15",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=2093",
+   "text": "The recipients of shares either are accredited investors with the experience and expertise to evaluate the merits and risks of an investment in securities of the Registrant and the financial means to bear the risks of such an investment or service providers to the Company. Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On May 3, 2024, the Securities and Exchange Commission (the \u201c SEC \u201d) entered an order barring BF Borgers CPA PC (\u201c Borgers \u201d), the Company\u2019s then independent registered public accounting firm, from appearing or practicing before the SEC as an accountant.",
+   "sha256": "1016339ebbd481a5165a3582a05466e001ea54583763d1b091e09356ff663f74"
+  },
+  {
+   "evidence_id": "ev-91b06dbbe1",
+   "accession": "0001493152-24-032142",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q text block 134",
+   "locator": "form10-q.htm#block=134;char=46873",
+   "text": "The Company and its auditors are in process of completing these audits for the two years described above and if any changes to the financial statements are needed to be made the Company will issue a non-reliance notice to the public on Current Report on Form 8-K. No report is needed as of the date of this Report. Common Stock and Preferred Stock For the month of June 2023, the following transactions occurred:",
+   "sha256": "d58deb1ae528be47ff2dfb59c0e9975cde80ea6c9b9b839a12d10f98d60a1719"
+  },
+  {
+   "evidence_id": "ev-dee1fd34ad",
+   "accession": "0001493152-24-032142",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315224032142/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q text block 151",
+   "locator": "form10-q.htm#block=151;char=56813",
+   "text": "Modified Terms of Series A Preferred Stock On October 31, 2023, the Company board of directors approved amending and restating the certificate of designation of the Company\u2019s Series A Convertible Preferred Stock to increase the number of shares from 100,000 to 150,000 and to allow for the conversion of the Series A Preferred Stock under certain circumstances and vesting requirements. On November 20, 2023 the Company issued 25,000 shares of its Series A Preferred Stock to Mr. Lambrecht, pursuant to his employment agreement as Chief Operating Officer. Mr. Lambrecht\u2019s shares of Series A Preferred Stock will vest in the following manner, 25% upon signing of the employment agreement, 25% on the 1 st of January 2024, and 25% for the following two anniversaries. Messrs.",
+   "sha256": "d58deb1ae528be47ff2dfb59c0e9975cde80ea6c9b9b839a12d10f98d60a1719"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001493152-24-032142 10-Q 2024-08-14",
+      "0001493152-25-005403 10-Q 2025-02-07",
+      "0001641172-25-003346 10-K 2025-04-09",
+      "0001641172-25-007523 10-K/A 2025-04-30",
+      "0001641172-25-011062 10-Q 2025-05-15",
+      "0001641172-25-023267 10-Q 2025-08-13",
+      "0001493152-25-021519 10-Q 2025-11-10"
+     ],
+     "excluded_count": 48,
+     "excluded_sample": [
+      [
+       "0001493152-26-052195",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-036917",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-032142",
+     "10-Q",
+     "2024-08-14",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-25-002366",
+     "8-K",
+     "2025-01-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-023267",
+     "10-Q",
+     "2025-08-13",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-b57935bfb8",
+     "score": 13,
+     "accession": "0001493152-24-032142",
+     "block": 42,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-18ac741da5",
+     "score": 13,
+     "accession": "0001641172-25-023267",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e7ca99503c",
+     "score": 6,
+     "accession": "0001641172-25-023267",
+     "block": 297,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9c39b3d908",
+     "score": 5,
+     "accession": "0001493152-24-032142",
+     "block": 68,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9bd324816e",
+     "score": 4,
+     "accession": "0001493152-24-032142",
+     "block": 376,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-be673d9d03",
+     "score": 3,
+     "accession": "0001493152-25-002366",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2f871fe844",
+     "score": 3,
+     "accession": "0001493152-25-002366",
+     "block": 17,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-cb85b988b8",
+     "score": 3,
+     "accession": "0001641172-25-023267",
+     "block": 31,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0070ee0be6",
+     "score": 3,
+     "accession": "0001641172-25-023267",
+     "block": 194,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ec5d92dc94",
+     "score": 2,
+     "accession": "0001493152-25-002366",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-91b06dbbe1",
+     "score": 1,
+     "accession": "0001493152-24-032142",
+     "block": 134,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dee1fd34ad",
+     "score": 1,
+     "accession": "0001493152-24-032142",
+     "block": 151,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E31": 17
+  },
+  "total": 768
+ },
+ "sec_requests_this_run": {
+  "network": 17,
+  "cache_hit": 2
+ }
+}

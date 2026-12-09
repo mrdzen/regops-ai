@@ -1,0 +1,788 @@
+{
+ "report": {
+  "case_id": "P03",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:59+00:00",
+  "as_of": "2025-11-13",
+  "status": "confirmed_correction",
+  "comparison_id": "P03:0001213900-25-109195->0001213900-25-109195",
+  "confirming_evidence_ids": [
+   "ev-75a8a03750",
+   "ev-763cf37f75"
+  ],
+  "comparison_notes": [
+   "previously-reported value -3321445 is corroborated by 0001213900-24-110260 (ea022514101ex99-1_aleanna.htm#table=2;row=15;col=1), but that document is not comparable as the original: reporting entity differs ('ALEANNA ENERGY, LLC' vs 'AleAnna, Inc.'); e.g. predecessor/successor or pre-merger registrant"
+  ],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "P03:0001213900-25-109195->0001213900-25-109195",
+   "case_id": "P03",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001845123",
+    "entity": "AleAnna, Inc.",
+    "concept": "html-row:net loss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": null,
+    "value": "-3321445",
+    "raw_value": "-3321445",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_previously_reported",
+    "source": {
+     "accession": "0001213900-25-109195",
+     "form": "10-Q",
+     "filed": "2025-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+     "locator": "ea026495501-10q_aleanna.htm#table=31;row=7;col=1",
+     "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20",
+     "method": "html_table"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001845123",
+    "entity": "AleAnna, Inc.",
+    "concept": "html-row:net loss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": null,
+    "value": "-3016516",
+    "raw_value": "-3016516",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-109195",
+     "form": "10-Q",
+     "filed": "2025-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+     "locator": "ea026495501-10q_aleanna.htm#table=31;row=7;col=3",
+     "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20",
+     "method": "html_table"
+    },
+    "quality_flags": []
+   },
+   "delta": "304929",
+   "independent_sources": false,
+   "pair_label": "correction_table_only",
+   "notes": [
+    "previously-reported value -3321445 is corroborated by 0001213900-24-110260 (ea022514101ex99-1_aleanna.htm#table=2;row=15;col=1), but that document is not comparable as the original: reporting entity differs ('ALEANNA ENERGY, LLC' vs 'AleAnna, Inc.'); e.g. predecessor/successor or pre-merger registrant"
+   ],
+   "correction_source": null
+  },
+  {
+   "comparison_id": "P03:single-version",
+   "case_id": "P03",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0001845123",
+    "entity": "SWIFTMERGE ACQUISITION CORP.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-523757",
+    "raw_value": "-523757",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-097353",
+     "form": "10-Q",
+     "filed": "2024-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024097353/ea0220903-10q_swiftmerge_htm.xml",
+     "locator": "xbrl:ea0220903-10q_swiftmerge_htm.xml#ixv-6619",
+     "sha256": "27d165c7a73604792ea99bd3a240f339baa6e6c609db33a7f712ab09f21a10d0",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001845123",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-523757",
+   "raw_value": "-523757",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-097353",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845123.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-097353:None",
+    "sha256": "c08cb8507c2de06b216c5a9d9ee547d255e4319dcf05e9ba5f2b73166b146636",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3016516",
+   "raw_value": "-3016516",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845123.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-109195:None",
+    "sha256": "c08cb8507c2de06b216c5a9d9ee547d255e4319dcf05e9ba5f2b73166b146636",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "SWIFTMERGE ACQUISITION CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-523757",
+   "raw_value": "-523757",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-097353",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024097353/ea0220903-10q_swiftmerge_htm.xml",
+    "locator": "xbrl:ea0220903-10q_swiftmerge_htm.xml#ixv-6619",
+    "sha256": "27d165c7a73604792ea99bd3a240f339baa6e6c609db33a7f712ab09f21a10d0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "AleAnna, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3016516",
+   "raw_value": "-3016516",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna_htm.xml",
+    "locator": "xbrl:ea026495501-10q_aleanna_htm.xml#ixv-9930",
+    "sha256": "fdf18b3afb24a86bf0490728190bd445d1b8211bd430ae9930e156d69194fcc4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "AleAnna, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3016516",
+   "raw_value": "-3016516",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna_htm.xml",
+    "locator": "xbrl:ea026495501-10q_aleanna_htm.xml#ixv-9819",
+    "sha256": "fdf18b3afb24a86bf0490728190bd445d1b8211bd430ae9930e156d69194fcc4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "AleAnna, Inc.",
+   "concept": "html-row:net loss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": null,
+   "value": "-3321445",
+   "raw_value": "-3321445",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+    "locator": "ea026495501-10q_aleanna.htm#table=31;row=7;col=1",
+    "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20",
+    "method": "html_table"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "AleAnna, Inc.",
+   "concept": "html-row:net loss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": null,
+   "value": "304929",
+   "raw_value": "304929",
+   "scale": 0,
+   "decimals": null,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+    "locator": "ea026495501-10q_aleanna.htm#table=31;row=7;col=2",
+    "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20",
+    "method": "html_table"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "AleAnna, Inc.",
+   "concept": "html-row:net loss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": null,
+   "value": "-3016516",
+   "raw_value": "-3016516",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109195",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+    "locator": "ea026495501-10q_aleanna.htm#table=31;row=7;col=3",
+    "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20",
+    "method": "html_table"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845123",
+   "entity": "ALEANNA ENERGY, LLC",
+   "concept": "html-row:net loss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": null,
+   "value": "-3321445",
+   "raw_value": "-3321445",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-110260",
+    "form": "8-K",
+    "filed": "2024-12-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024110260/ea022514101ex99-1_aleanna.htm",
+    "locator": "ea022514101ex99-1_aleanna.htm#table=2;row=15;col=1",
+    "sha256": "3b2f18ecd12f2f1d429a70bcb62c6b41c247ca0b77c17c096ed8355f580c8e61",
+    "method": "html_table"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-75a8a03750",
+   "accession": "0001213900-25-109195",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q table block 124",
+   "locator": "ea026495501-10q_aleanna.htm#block=124;char=68203",
+   "text": "Nine Months Ended Nine Months Ended | September 30, 2024 September 30, 2024 | CONSOLIDATED STATEMENT OF OPERATIONS AND COMPREHENSIVE LOSS (unaudited) Previously Reported Correction As Corrected | Operating expenses: | Change in contingent consideration liability 304,929 ( 304,929 - | Total operating expenses 5,468,610 ( 304,929 5,163,681 | Operating loss ( 4,820,282 304,929 ( 4,515,353 | Net loss ( 3,321,445 304,929 ( 3,016,516 | Net loss attributable to Common Member Units ( 158,744,622 304,929 ( 158,439,693 | Other comprehensive income (loss): | Currency translation adjustment ( 18,986 1,330,146 1,311,160 | Comprehensive loss ( 3,340,431 1,635,075 ( 1,705,356",
+   "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20"
+  },
+  {
+   "evidence_id": "ev-763cf37f75",
+   "accession": "0001213900-25-109195",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q table block 125",
+   "locator": "ea026495501-10q_aleanna.htm#block=125;char=68215",
+   "text": "Nine Months Ended Nine Months Ended | September 30, 2024 September 30, 2024 | CONSOLIDATED STATEMENT OF CASH FLOWS (unaudited) Previously Reported Correction As Corrected | Cash flows from operating activities: | Net loss ( 3,321,445 304,929 ( 3,016,516 | Adjustments to reconcile net loss to net cash used in operating activities: | Change in fair value of contingent consideration 304,929 ( 304,929 - | Net cash used in operating activities ( 6,920,138 - ( 6,920,138",
+   "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20"
+  },
+  {
+   "evidence_id": "ev-86ca932f3d",
+   "accession": "0001213900-25-109195",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q text block 123",
+   "locator": "ea026495501-10q_aleanna.htm#block=123;char=67337",
+   "text": "NOTE 16 \u2013 IMMATERIAL RESTATEMENT OF PRIOR PERIOD FINANCIAL STATEMENTS Subsequent to the issuance of the Company\u2019s unaudited consolidated financial statements as of and for the nine months ended September 30, 2024, errors were identified in the computation of foreign currency translation adjustments. As a result, the Company has restated the prior period financial statements to correct the errors. Management evaluated the materiality of the errors and concluded that they were not material to the prior period financial statements. 22 ALEANNA, INC. NOTES TO THE UNAUDITED CONDENSED CONSOLIDATED FINANCIAL STATEMENTS FOR THE QUARTER ENDED SEPTEMBER 30, 2025 The following tables reflect the effects of the correction on all affected line items of the Company\u2019s previously reported September 30, 2024 consolidated financial statements presented in this Form 10-Q:",
+   "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20"
+  },
+  {
+   "evidence_id": "ev-436bd70dc5",
+   "accession": "0001213900-25-109195",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q text block 43",
+   "locator": "ea026495501-10q_aleanna.htm#block=43;char=14773",
+   "text": "Results for interim periods are not necessarily indicative of results to be expected for a full year or any future period. The Company evaluated subsequent events and transactions that occurred after the balance sheet date up to November 12, 2025, the date that the financial statements were issued. Immaterial Restatement of Prior Period Financial Statements \u2014 In the fourth quarter of 2024, we identified an error in the classification of the contingent consideration liability and an error in the computation of foreign currency translation adjustments as of and for the nine months ended September 30, 2024. Refer to Note 16 for quantification of the prior period restatement impacts. Additionally, comparative prior period amounts in the applicable notes to the condensed consolidated financial statements have been restated.",
+   "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20"
+  },
+  {
+   "evidence_id": "ev-b69ca867cb",
+   "accession": "0001213900-24-097353",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024097353/ea0220903-10q_swiftmerge.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 16",
+   "locator": "ea0220903-10q_swiftmerge.htm#block=16;char=3141",
+   "text": "For the Nine Months Ended September 30, | 2024 2023 | Cash Flows from Operating Activities: | Net (loss) income ( 523,757 2,931,022 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Gain on investments held in Trust Account ( 663,121 ( 6,212,416 | Changes in operating assets and liabilities: | Prepaid expenses ( 22,543 385,954 | Accounts payable 318,908 1,817,266 | Accrued expenses 136,684 277,037 | Accrued expenses - related party 9,000 9,000 | Net cash used in operating activities ( 744,829 ( 792,137 | Cash Flows from Investing Activities: | Proceeds from Trust Account for payment to redeeming shareholders 11,325,822 211,918,104 | Net cash provided by investing activities 11,325,822 211,918,104 | Cash Flows from Financing Activities: | Payment to redeeming shareholders ( 11,325,822 ( 211,918,104 | Proceeds from Promissory note - related party 406,000 400,000 | Proceeds from related party loans 200,000 \u2014 | Net cash used in financing activities ( 10,719,822 ( 211,518,104 | Net Change in Cash ( 138,829 ( 392,137 | Cash - Beginning of period 148,349 461,914 | Cash - End of period 9,520 69,777 | Non-cash investing and financing activities: | Shareholder non-redemption agreement 326,773 \u2014 | Accretion of Class A ordinary shares subject to redemption value 663,121 6,212,416 | Conversion of Founder Shares to Class A ordinary shares \u2014 337",
+   "sha256": "d6dab79f19d80fc78ce5f8de053117d662df7f5982e8dc1e76ed31670ad6917e"
+  },
+  {
+   "evidence_id": "ev-a2a5227589",
+   "accession": "0001213900-25-109195",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390025109195/ea026495501-10q_aleanna.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q table block 22",
+   "locator": "ea026495501-10q_aleanna.htm#block=22;char=3446",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | Cash flows from operating activities | Net income (loss) 2,623,970 ( 3,016,516 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Depreciation, depletion, and amortization 885,140 51,311 | Accretion of asset retirement obligation 98,519 99,930 | Change in fair value of derivative liability - ( 173,177 | Changes in working capital items: | Accounts receivable ( 825,050 - | Operating lease expense 39,615 | Prepaid expenses and other assets ( 24,173 ( 2,714,546 | Value-added tax refund receivable ( 786,328 ( 1,433,286 | Accounts payable and accrued expenses 4,578,415 718,793 | Related party payables - ( 525,276 | Change in operating lease liability ( 139,176 33,014 | Net cash provided by (used in) operating activities 6,411,317 ( 6,920,138 | Cash flows from investing activities | Additions to renewable natural gas properties ( 346,280 ( 9,168,328 | Additions to conventional natural gas properties ( 3,910,409 ( 9,381,638 | Net cash used in investing activities ( 4,256,689 ( 18,549,966 | Cash flows from financing activities | Proceeds from exercises of warrants 1,143,652 - | AleAnna Energy Class 1 Preferred Units issued for cash - 62,100,000 | Net cash provided by financing activities 1,143,652 62,100,000 | Effect of foreign currency translation on cash 742,947 ( 18,986 | Change in cash, cash equivalents and restricted cash during the period 4,041,227 36,610,910 | Cash, cash equivalents and",
+   "sha256": "d72de64dd38989203c5587bb159625c20d63c2621cdd9c0c8084f8a8de579f20"
+  },
+  {
+   "evidence_id": "ev-12ceeaa88b",
+   "accession": "0001213900-24-097353",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024097353/ea0220903-10q_swiftmerge.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 62",
+   "locator": "ea0220903-10q_swiftmerge.htm#block=62;char=37630",
+   "text": "Gains and losses resulting from the change in fair value of these securities is included in unrealized gains on investments held in the Trust Account in the accompanying statements of operations. The estimated fair values of investments held in the Trust Account are determined using available market information. Ordinary Shares Subject to Possible Redemption All of the 22,500,000 Class A ordinary shares, of which 1,214,913 Class A ordinary shares remain outstanding at September 30, 2024, sold as part of the Units in the Initial Public Offering contain a redemption feature which allows for the redemption of such Public Shares in connection with the Company\u2019s liquidation, if there is a shareholder vote or tender offer in connection with the Business Combination and in connection with certain amendments to the Amended and Restated Memorandum and Articles of Association.",
+   "sha256": "d6dab79f19d80fc78ce5f8de053117d662df7f5982e8dc1e76ed31670ad6917e"
+  },
+  {
+   "evidence_id": "ev-4a1199bbc3",
+   "accession": "0001213900-24-097353",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024097353/ea0220903-10q_swiftmerge.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 26",
+   "locator": "ea0220903-10q_swiftmerge.htm#block=26;char=10073",
+   "text": "If a shareholder vote is not required by law and the Company does not decide to hold a shareholder vote for business or other reasons, the Company will, pursuant to its Amended and Restated Memorandum and Articles of Association (the \u201cAmended and Restated Memorandum and Articles of Association\u201d), conduct the redemptions pursuant to the tender offer rules of the Securities and Exchange Commission (\u201cSEC\u201d) and file tender offer documents with the SEC prior to completing a Business Combination. If, however, shareholder approval of the transaction is required by law, or the Company decides to obtain shareholder approval for business or other reasons, the Company will offer to redeem shares in conjunction with a proxy solicitation pursuant to the proxy rules and not pursuant to the tender offer rules.",
+   "sha256": "d6dab79f19d80fc78ce5f8de053117d662df7f5982e8dc1e76ed31670ad6917e"
+  },
+  {
+   "evidence_id": "ev-e5cae0b7ab",
+   "accession": "0001213900-24-110260",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024110260/ea0225141-8k_aleanna.htm",
+   "filed": "2024-12-19",
+   "section": "8-K text block 20",
+   "locator": "ea0225141-8k_aleanna.htm#block=20;char=7696",
+   "text": "Amended and Restated Limited Liability Company Agreement of HoldCo On the Closing Date, HoldCo\u2019s existing limited liability company agreement was amended and restated (the \u201c A&R LLC Agreement \u201d) to, among other things, reflect the Business Combination. Pursuant to the A&R LLC Agreement, Surviving PubCo serves as the sole managing member of HoldCo. The A&R LLC Agreement provides among other things, that each Class C HoldCo Unit will be exchangeable, subject to certain conditions, for one share of Surviving PubCo Class A Common Stock, and a corresponding share of Surviving PubCo Class C Common Stock will be cancelled in connection with such exchange, pursuant to and in accordance with the terms of the A&R LLC Agreement.",
+   "sha256": "29392ec0028d5f8f4d89a5b0d0c40dea4cabea986cb0a522ac9778d79369f5d5"
+  },
+  {
+   "evidence_id": "ev-76441c8e81",
+   "accession": "0001213900-24-110260",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024110260/ea0225141-8k_aleanna.htm",
+   "filed": "2024-12-19",
+   "section": "8-K text block 21",
+   "locator": "ea0225141-8k_aleanna.htm#block=21;char=8424",
+   "text": "The foregoing description of the A&R LLC Agreement is not complete and is qualified in its entirety by reference to the copy of the A&R LLC Agreement filed as Exhibit 10.15 hereto, which is incorporated herein by reference. A&R Registration Rights Agreement On the Closing Date, that certain Registration and Shareholder Rights Agreement, dated December 17, 2021 (the \u201c IPO Registration Rights Agreement \u201d), was amended and restated by Surviving PubCo, Swiftmerge Holdings, LP, a Delaware limited partnership (the \u201cSponsor\u201d), Nautilus Resources LLC, a Delaware limited liability company, and certain persons holding securities of Swiftmerge prior to the Closing (collectively, the \u201c Reg Rights Holders \u201d) (as amended and restated, the \u201c A&R Registration Rights Agreement \u201d).",
+   "sha256": "29392ec0028d5f8f4d89a5b0d0c40dea4cabea986cb0a522ac9778d79369f5d5"
+  },
+  {
+   "evidence_id": "ev-13790cad33",
+   "accession": "0001213900-24-110260",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024110260/ea0225141-8k_aleanna.htm",
+   "filed": "2024-12-19",
+   "section": "8-K table block 74",
+   "locator": "ea0225141-8k_aleanna.htm#block=74;char=41564",
+   "text": "Exhibit No. Description | 2.1\u2020 Agreement and Plan of Merger, dated as of June 4, 2024, by and among Swiftmerge, HoldCo, Merger Sub and AleAnna (incorporated by reference to Exhibit 2.1 to Swiftmerge\u2019s Registration Statement on Form S-4 (File No. 333-280699) filed with the Securities and Exchange Commission on July 5, 2024). | 2.2 First Amendment to Agreement and Plan of Merger, dated as of October 8, 2024, by and among Swiftmerge, HoldCo, Merger Sub and the Company (incorporated by reference to Exhibit 2.2 to Swiftmerge\u2019s Registration Statement on Form S-4/A (File No. 333-280699) filed with the Securities and Exchange Commission on October 8, 2024). | 3.1* Certificate of Incorporation of AleAnna, Inc. | 3.2* Bylaws of AleAnna, Inc. | 4.2 Specimen Warrant Certificate of Swiftmerge (incorporated by reference to Exhibit 4.3 of Swiftmerge\u2019s Registration Statement on Form S-1/A (File No. 333-254633), filed with the Securities and Exchange Commission on October 4, 2021). | 4.3 Warrant Agreement, dated as of December 14, 2021, by and between Continental Stock Transfer & Trust Company and Swiftmerge (incorporated by reference to Exhibit 4.1 of Swiftmerge\u2019s Form 8-K (File No. 001-41164), filed with the Securities and Exchange Commission on December 20, 2021). | 10.1* Amended and Restated Letter Agreement, dated June 4, 2024, by and between Swiftmerge Holdings, LP, Swiftmerge and the Company. | 10.2 Investment Management Trust Agreement, dated as of December 17, 2021, by and between SP",
+   "sha256": "29392ec0028d5f8f4d89a5b0d0c40dea4cabea986cb0a522ac9778d79369f5d5"
+  },
+  {
+   "evidence_id": "ev-470e05f50c",
+   "accession": "0001213900-24-110260",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845123/000121390024110260/ea0225141-8k_aleanna.htm",
+   "filed": "2024-12-19",
+   "section": "8-K table block 76",
+   "locator": "ea0225141-8k_aleanna.htm#block=76;char=41579",
+   "text": "10.13 Amendment No. 1 to Investment Management Trust Agreement, dated as of June 15, 2023, by and between SPAC and Continental Stock Transfer & Trust Company (incorporated by reference to Exhibit 10.1 to SPAC\u2019s Current Report on Form 8-K (File No. 001-41164), filed with the Securities and Exchange Commission on June 15, 2023). | 10.14 Amendment No. 2 to Investment Management Trust Agreement, dated as of June 15, 2023, by and between SPAC and Continental Stock Transfer & Trust Company (incorporated by reference to Exhibit 3.1 to SPAC\u2019s Current Report on Form 8-K (File No. 001-41164), filed with the Securities and Exchange Commission on March 19, 2024). | 10.15* Amended and Restated Limited Liability Company Agreement of HoldCo. | 10.16* Form of Investor Letter, dated June 4, 2024, by and between Swiftmerge, certain qualified institutional buyers or institutional accredited investors and certain unaffiliated third-party investors. | 10.17* Amended and Restated Registration Rights Agreement, dated as of December 13, 2024, by and among the Company, Swiftmerge Holdings, LP, Nautilus Resources LLC, and certain other persons named therein. | 10.18+* Form of Indemnification Agreement for directors and executive officers of AleAnna, Inc. | 10.19+ Employment Agreement, dated as of September 1, 2022, by and between Marco Brun and AleAnna (incorporated by reference to Exhibit 10.25 to Swiftmerge\u2019s Registration Statement on Form S-4/A (File No. 333-280699) filed with the Securities and Ex",
+   "sha256": "29392ec0028d5f8f4d89a5b0d0c40dea4cabea986cb0a522ac9778d79369f5d5"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 3
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001213900-24-097353 10-Q 2024-11-13",
+      "0001213900-25-026222 10-K 2025-03-31",
+      "0001213900-25-044162 10-Q 2025-05-15",
+      "0001213900-25-076606 10-Q 2025-08-14",
+      "0001213900-25-109195 10-Q 2025-11-12"
+     ],
+     "excluded_count": 19,
+     "excluded_sample": [
+      [
+       "0001845123-26-000005",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-088660",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-056693",
+       "10-Q",
+       "2026-05-14",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-036606",
+       "10-K",
+       "2026-03-31",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ],
+   "html_fallback": [
+    {
+     "accession": "0001213900-25-109195",
+     "table": 31,
+     "row": 7,
+     "period_phrase": "Nine Months Ended September 30, 2024",
+     "derived_period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "cells": [
+      "(3,321,445)",
+      "304,929",
+      "(3,016,516)"
+     ],
+     "column_roles": [
+      "prev",
+      "adj",
+      "corr"
+     ],
+     "scale": 0,
+     "foots": true
+    }
+   ],
+   "original_search": [
+    {
+     "accession": "0001213900-24-110260",
+     "form": "8-K",
+     "doc": "ea022514101ex99-1_aleanna.htm",
+     "table": 2,
+     "value": "-3321445",
+     "entity_parsed": "ALEANNA ENERGY, LLC",
+     "matches_previously_reported": true
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-097353",
+     "10-Q",
+     "2024-11-13",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-24-110260",
+     "8-K",
+     "2024-12-19",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-109195",
+     "10-Q",
+     "2025-11-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-75a8a03750",
+     "score": 19,
+     "accession": "0001213900-25-109195",
+     "block": 124,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-763cf37f75",
+     "score": 12,
+     "accession": "0001213900-25-109195",
+     "block": 125,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-86ca932f3d",
+     "score": 9,
+     "accession": "0001213900-25-109195",
+     "block": 123,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-436bd70dc5",
+     "score": 6,
+     "accession": "0001213900-25-109195",
+     "block": 43,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b69ca867cb",
+     "score": 5,
+     "accession": "0001213900-24-097353",
+     "block": 16,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a2a5227589",
+     "score": 5,
+     "accession": "0001213900-25-109195",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-12ceeaa88b",
+     "score": 3,
+     "accession": "0001213900-24-097353",
+     "block": 62,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4a1199bbc3",
+     "score": 2,
+     "accession": "0001213900-24-097353",
+     "block": 26,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e5cae0b7ab",
+     "score": 2,
+     "accession": "0001213900-24-110260",
+     "block": 20,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-76441c8e81",
+     "score": 2,
+     "accession": "0001213900-24-110260",
+     "block": 21,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-13790cad33",
+     "score": 2,
+     "accession": "0001213900-24-110260",
+     "block": 74,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-470e05f50c",
+     "score": 2,
+     "accession": "0001213900-24-110260",
+     "block": 76,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 21
+ }
+}

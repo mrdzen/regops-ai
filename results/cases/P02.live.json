@@ -1,0 +1,804 @@
+{
+ "report": {
+  "case_id": "P02",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:24:22+00:00",
+  "as_of": "2025-08-20",
+  "status": "confirmed_correction",
+  "comparison_id": "P02:0000950170-25-046063->0000950170-25-110133",
+  "confirming_evidence_ids": [
+   "ev-aec227a852",
+   "ev-0bdbe03cca",
+   "ev-d0f5241bdd"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "P02:0000950170-25-046063->0000950170-25-110133",
+   "case_id": "P02",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001964979",
+    "entity": "Allurion Technologies, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-26148000",
+    "raw_value": "-26148000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-046063",
+     "form": "10-K",
+     "filed": "2025-03-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025046063/alur-20241231_htm.xml",
+     "locator": "xbrl:alur-20241231_htm.xml#F_66649338-96da-4003-96ba-8a58be274550",
+     "sha256": "d425ec8b1f1cec07eb974bca0ad3b0d3bd4777ef86ccad614afecf6f8c935a8c",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001964979",
+    "entity": "Allurion Technologies, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-7198000",
+    "raw_value": "-7198000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-110133",
+     "form": "10-K/A",
+     "filed": "2025-08-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+     "locator": "xbrl:alur-20241231_htm.xml#F_15756f79-be90-41eb-b212-8b782f2a9525",
+     "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "18950000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001964979",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-046063",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001964979.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-046063:None",
+    "sha256": "65d595392fbded2acdaf2207f77d06ba902aeeab3e00faf396116eab6ea4189c",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-7198000",
+   "raw_value": "-7198000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001964979.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-110133:None",
+    "sha256": "65d595392fbded2acdaf2207f77d06ba902aeeab3e00faf396116eab6ea4189c",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-046063",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001964979.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-046063:None",
+    "sha256": "65d595392fbded2acdaf2207f77d06ba902aeeab3e00faf396116eab6ea4189c",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-7198000",
+   "raw_value": "-7198000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001964979.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-110133:None",
+    "sha256": "65d595392fbded2acdaf2207f77d06ba902aeeab3e00faf396116eab6ea4189c",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-046063",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025046063/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_66649338-96da-4003-96ba-8a58be274550",
+    "sha256": "d425ec8b1f1cec07eb974bca0ad3b0d3bd4777ef86ccad614afecf6f8c935a8c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-046063",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025046063/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_4efc0ef4-9c4f-4d29-92cd-d48dbe11bc1c",
+    "sha256": "d425ec8b1f1cec07eb974bca0ad3b0d3bd4777ef86ccad614afecf6f8c935a8c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-046063",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025046063/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_e0afadbf-17f3-423d-af43-952ed4b8cbc6",
+    "sha256": "d425ec8b1f1cec07eb974bca0ad3b0d3bd4777ef86ccad614afecf6f8c935a8c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7198000",
+   "raw_value": "-7198000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_15756f79-be90-41eb-b212-8b782f2a9525",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-7198000",
+   "raw_value": "-7198000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_c13b7643-c3aa-4002-8df6-1fe7c796624f",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7198000",
+   "raw_value": "-7198000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_50b5b46e-9955-43a1-bd42-ccf1d36d9c0b",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_e24cb0a2-5610-4bed-bd2d-0207a4521ae3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "18950000",
+   "raw_value": "18950000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_3b5b5862-bc71-4d55-a882-3dc72c688710[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-26148000",
+   "raw_value": "-26148000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_a03b09d4-1782-4ae0-a386-6411bc095e97[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001964979",
+   "entity": "Allurion Technologies, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "18950000",
+   "raw_value": "18950000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-110133",
+    "form": "10-K/A",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231_htm.xml",
+    "locator": "xbrl:alur-20241231_htm.xml#F_ab43710a-3c00-4920-a5a7-bca08aefb065[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "cc9175009751247bcb6f4bffd04bf396cd8a3432d9590edae04c39f1cfad1e82",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-8650514915",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 1124",
+   "locator": "alur-20241231.htm#block=1124;char=771946",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 5,367 \u2014 5,367 26,519 \u2014 26,519 | Cost of revenue 2,256 \u2014 2,256 7,549 \u2014 7,549 | Gross profit 3,111 \u2014 3,111 18,970 \u2014 18,970 | Operating expenses: | Sales and marketing 5,197 \u2014 5,197 18,060 \u2014 18,060 | Research and development 3,212 \u2014 3,212 13,247 \u2014 13,247 | General and administrative 7,043 \u2014 7,043 20,746 \u2014 20,746 | Total operating expenses: 15,452 \u2014 15,452 52,053 \u2014 52,053 | Loss from operations ( 12,341 \u2014 ( 12,341 ( 33,083 \u2014 ( 33,083 | Other income (expense): | Interest expense \u2014 \u2014 \u2014 ( 2,264 \u2014 ( 2,264 | Changes in fair value of warrants 9,703 \u2014 9,703 14,210 \u2014 14,210 | Changes in fair value of debt 1,790 6,140 7,930 10,020 5,980 16,000 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 11,104 11,600 496 ( 9,608 2,010 ( 7,598 | Changes in fair value of earn-out liabilities 2,260 \u2014 2,260 22,140 \u2014 22,140 | Loss on extinguishment of debt \u2014 \u2014 \u2014 ( 8,713 \u2014 ( 8,713 | Termination of convertible note side letters \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Other income (expense), net 757 \u2014 757 1,928 \u2014 1,928 | Total other income (expense): 3,406 17,740 21,146 27,713 7,990 35,703 | Income (loss) before income taxes ( 8,935 17,740 8,805 ( 5,370 7,990 2,620 | Provision for income taxes ( 69 \u2014 ( 69 ( 210 \u2014 ( 210 | Net Income (loss) ( 9,004 17,740 8,736 ( 5,580 7,990 2,410 | Net income (loss) per share | Basic ( 3.51 6.92 3.41 ( 2.62 3.75 1",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-397ceebe21",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 1134",
+   "locator": "alur-20241231.htm#block=1134;char=772397",
+   "text": "Three months ended June 30, 2024 Six months ended June 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 11,766 \u2014 11,766 21,152 \u2014 21,152 | Cost of revenue 2,773 \u2014 2,773 5,293 \u2014 5,293 | Gross profit 8,993 \u2014 8,993 15,859 \u2014 15,859 | Operating expenses: | Sales and marketing 6,718 \u2014 6,718 12,863 \u2014 12,863 | Research and development 4,310 \u2014 4,310 10,035 \u2014 10,035 | General and administrative 7,311 \u2014 7,311 13,697 \u2014 13,697 | Total operating expenses: 18,339 \u2014 18,339 36,595 \u2014 36,595 | Loss from operations ( 9,346 \u2014 ( 9,346 ( 20,736 \u2014 ( 20,736 | Other income (expense): | Interest expense ( 339 \u2014 ( 339 ( 2,270 \u2014 ( 2,270 | Changes in fair value of warrants 1,376 \u2014 1,376 4,507 \u2014 4,507 | Changes in fair value of debt 8,230 ( 160 8,070 8,230 ( 160 8,070 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option 6 ( 6,000 ( 5,994 1,496 ( 9,590 ( 8,094 | Changes in fair value of earn-out liabilities 5,690 \u2014 5,690 19,880 \u2014 19,880 | Loss on extinguishment of debt ( 8,713 \u2014 ( 8,713 ( 8,713 \u2014 ( 8,713 | Other income (expense), net 999 \u2014 999 1,171 \u2014 1,171 | Total other income (expense): 7,249 ( 6,160 1,089 24,301 ( 9,750 14,551 | Income (loss) before income taxes ( 2,097 ( 6,160 ( 8,257 3,565 ( 9,750 ( 6,185 | Provision for income taxes ( 65 \u2014 ( 65 ( 141 \u2014 ( 141 | Net income (loss) ( 2,162 ( 6,160 ( 8,322 3,424 ( 9,750 ( 6,326 | Net income (loss) per share | Basic ( 1.13 ( 3.21 ( 4.34 1.79 ( 5.09 ( 3.30 | Diluted ( 1.13 ( 3.21 ( 4.34 1.6",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-aec227a852",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 855",
+   "locator": "alur-20241231.htm#block=855;char=622851",
+   "text": "Year Ended December 31, 2024 | Originally Reported Adjustment As Restated | Revenue 32,110 \u2014 32,110 | Cost of revenue 10,607 \u2014 10,607 | Gross profit 21,503 \u2014 21,503 | Operating expenses: | Sales and marketing 25,933 \u2014 25,933 | Research and development 17,369 \u2014 17,369 | General and administrative 28,399 \u2014 28,399 | Total operating expenses: 71,701 \u2014 71,701 | Loss from operations ( 50,198 \u2014 ( 50,198 | Other income (expense): | Interest expense ( 2,264 \u2014 ( 2,264 | Changes in fair value of warrants 17,024 \u2014 17,024 | Changes in fair value of debt 8,690 9,400 18,090 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 14,321 9,550 ( 4,771 | Changes in fair value of earn-out liabilities 22,900 \u2014 22,900 | Termination on convertible note side letters \u2014 \u2014 \u2014 | Loss on extinguishment of debt ( 8,713 \u2014 ( 8,713 | Other income (expense), net 1,452 \u2014 1,452 | Total other income (expense): 24,768 18,950 43,718 | Income (loss) before income taxes ( 25,430 18,950 ( 6,480 | Provision for income taxes ( 718 \u2014 ( 718 | Net Income (loss) ( 26,148 18,950 ( 7,198 | Net income (loss) per share | Basic and diluted ( 11.64 8.44 ( 3.20 | Weighted-average shares outstanding | Basic and diluted 2,247,164 \u2014 2,247,164",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-21cef716fc",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 863",
+   "locator": "alur-20241231.htm#block=863;char=623238",
+   "text": "Year Ended December 31, 2023 | As Reported Adjustment As Restated | Revenue 53,467 \u2014 53,467 | Cost of revenue 11,970 \u2014 11,970 | Gross profit 41,497 \u2014 41,497 | Operating expenses: | Sales and marketing 46,857 \u2014 46,857 | Research and development 27,694 \u2014 27,694 | General and administrative 46,024 \u2014 46,024 | Total operating expenses: 120,575 \u2014 120,575 | Loss from operations ( 79,078 \u2014 ( 79,078 | Other income (expense): | Interest expense ( 10,566 \u2014 ( 10,566 | Changes in fair value of warrants 8,364 \u2014 8,364 | Changes in fair value of debt ( 3,751 \u2014 ( 3,751 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 2,192 ( 2,210 ( 4,402 | Changes in fair value of earn-out liabilities 29,050 \u2014 29,050 | Termination of convertible note side letters ( 17,598 \u2014 ( 17,598 | Loss on extinguishment of debt ( 3,929 \u2014 ( 3,929 | Other income (expense), net ( 643 \u2014 ( 643 | Total other income (expense): ( 1,265 ( 2,210 ( 3,475 | Income (loss) before income taxes ( 80,343 ( 2,210 ( 82,553 | Provision for income taxes ( 264 \u2014 ( 264 | Net loss ( 80,607 ( 2,210 ( 82,817 | Cumulative undeclared preferred dividends ( 1,697 \u2014 ( 1,697 | Net loss attributable to common shareholders ( 82,304 ( 2,210 ( 84,514 | Net loss per share | Basic and Diluted ( 57.83 ( 1.55 ( 59.38 | Weighted-average shares outstanding | Basic and Diluted 1,423,275 \u2014 1,423,275",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-f8171e8d62",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 1142",
+   "locator": "alur-20241231.htm#block=1142;char=772829",
+   "text": "Three months ended March 31, 2024 | As Reported Adjustment As Restated | Revenue 9,386 \u2014 9,386 | Cost of revenue 2,520 \u2014 2,520 | Gross profit 6,866 \u2014 6,866 | Operating expenses: | Sales and marketing 6,145 \u2014 6,145 | Research and development 5,725 \u2014 5,725 | General and administrative 6,386 \u2014 6,386 | Total operating expenses: 18,256 \u2014 18,256 | Loss from operations ( 11,390 \u2014 ( 11,390 | Other income (expense): | Interest expense ( 1,931 \u2014 ( 1,931 | Changes in fair value of warrants 3,131 \u2014 3,131 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option 1,490 ( 3,590 ( 2,100 | Changes in fair value of earn-out liabilities 14,190 \u2014 14,190 | Other income (expense), net 172 \u2014 172 | Total other income (expense): 17,052 ( 3,590 13,462 | Income (loss) before income taxes 5,662 ( 3,590 2,072 | Provision for income taxes ( 76 \u2014 ( 76 | Net income (loss) 5,586 ( 3,590 1,996 | Net income (loss) per share | Basic 2.92 ( 1.88 1.04 | Diluted 2.78 ( 1.82 0.96 | Weighted-average shares outstanding | Basic 1,911,181 \u2014 1,911,181 | Diluted 1,967,885 \u2014 1,967,885",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-31edf00e77",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 822",
+   "locator": "alur-20241231.htm#block=822;char=604161",
+   "text": "Year Ended December 31, | 2024 2023 | (Restated) (Restated) | Revenue 32,110 53,467 | Cost of revenue 10,607 11,970 | Gross profit 21,503 41,497 | Operating expenses: | Sales and marketing 25,933 46,857 | Research and development 17,369 27,694 | General and administrative 28,399 46,024 | Total operating expenses: 71,701 120,575 | Loss from operations ( 50,198 ( 79,078 | Other income (expense): | Interest expense ( 2,264 ( 10,566 | Changes in fair value of warrants 17,024 8,364 | Changes in fair value of debt 18,090 ( 3,751 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 4,771 ( 4,402 | Changes in fair value of earn-out liabilities 22,900 29,050 | Termination of convertible note side letters \u2014 ( 17,598 | Loss on extinguishment of debt ( 8,713 ( 3,929 | Other income (expense), net 1,452 ( 643 | Total other income (expense): 43,718 ( 3,475 | Loss before income taxes ( 6,480 ( 82,553 | Provision for income taxes ( 718 ( 264 | Net loss ( 7,198 ( 82,817 | Cumulative undeclared preferred dividends \u2014 ( 1,697 | Net loss attributable to common shareholders ( 7,198 ( 84,514 | Net loss per share | Basic and diluted ( 3.20 ( 59.38 | Weighted-average shares outstanding | Basic and diluted 2,247,164 1,423,275",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-f8005349de",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 1148",
+   "locator": "alur-20241231.htm#block=1148;char=773135",
+   "text": "Redeemable Preferred Stock Common Stock Additional Paid- Accumulated Other Accumulated Stockholders\u2019 | Shares Amount Shares Amount in Capital Comprehensive Loss Deficit Deficit | Balance as of January 1, 2024 (Restated) \u2014 \u2014 1,907,529 2 143,010 700 ( 215,009 ( 71,297 | Exercise of stock options \u2014 \u2014 186 \u2014 9 \u2014 \u2014 9 | Issuance of common stock for the exercise of Public Warrants \u2014 \u2014 6 \u2014 \u2014 \u2014 \u2014 \u2014 | Issuance of common stock from equity line financing (Note 12) \u2014 \u2014 5,730 \u2014 378 \u2014 \u2014 378 | Issuance of common stock in connection with vesting of RSU awards \u2014 \u2014 2,505 \u2014 \u2014 \u2014 \u2014 \u2014 | Stock-based compensation expense \u2014 \u2014 \u2014 \u2014 552 \u2014 \u2014 552 | Other comprehensive income (Restated) \u2014 \u2014 \u2014 \u2014 \u2014 2,200 2,200 | Net income (Restated) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1,996 1,996 | Balance as of March 31, 2024 (Restated) \u2014 \u2014 1,915,956 2 143,949 2,900 ( 213,013 ( 66,162 | Exercise of stock options \u2014 \u2014 460 \u2014 16 \u2014 \u2014 16 | Issuance of common stock in connection with vesting of RSU awards \u2014 \u2014 2,505 \u2014 1 \u2014 \u2014 1 | Issuance of common stock for the exercise of Public Warrants \u2014 \u2014 6 \u2014 \u2014 \u2014 \u2014 \u2014 | Stock-based compensation expense \u2014 \u2014 \u2014 \u2014 805 \u2014 \u2014 805 | Other comprehensive income (Restated) \u2014 \u2014 \u2014 \u2014 \u2014 3,080 \u2014 3,080 | Net loss (Restated) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 8,322 ( 8,322 | Balance as of June 30, 2024 (Restated) \u2014 \u2014 1,918,927 2 144,771 5,980 ( 221,335 ( 70,582 | Exercise of stock options \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Issuance of common stock for the exercise of warrants \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Issuance of common stock in connection with vesting of RSU awards \u2014 \u2014 2,505 \u2014 \u2014 \u2014 \u2014 ",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-0bdbe03cca",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A text block 19",
+   "locator": "alur-20241231.htm#block=19;char=7551",
+   "text": "Restatement Background As described in the Company\u2019s Current Report on Form 8-K filed with the SEC on August 14, 2025, while preparing its unaudited condensed consolidated financial statements for the quarter ended June 30, 2025, the Company identified an error (the \"Error\") in the Company\u2019s historical consolidated financial statements as of and for the years ended December 31, 2023 and December 31, 2024, and the quarter and year-to-date periods ended March 31, 2024, June 30, 2024, September 30, 2024, and March 31, 2025 that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated other comprehensive income (loss) and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit.",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-d0f5241bdd",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A text block 850",
+   "locator": "alur-20241231.htm#block=850;char=620506",
+   "text": "Restatement of Previously Issued Consolidated Financial Statements While preparing its unaudited condensed consolidated financial statements for the quarter ended June 30, 2025, the Company identified an error (the \"Error\") in the Company\u2019s historical consolidated financial statements as of and for the years ended December 31, 2023 and December 31, 2024, and the quarter and year-to-date periods ended March 31, 2024, June 30, 2024, September 30, 2024, and March 31, 2025 that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated other comprehensive income (loss) and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit.",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-1718fe1273",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A table block 577",
+   "locator": "alur-20241231.htm#block=577;char=437974",
+   "text": "Years Ended December 31, | 2024 2023 Change | (Restated) (Restated) (Restated) | Revenue 32,110 53,467 (21,357 | Cost of revenue 10,607 11,970 (1,363 | Gross profit 21,503 41,497 (19,994 | Operating expenses: | Sales and marketing 25,933 46,857 (20,924 | Research and development 17,369 27,694 (10,325 | General and administrative 28,399 46,024 (17,625 | Total operating expenses: 71,701 120,575 (48,874 | Loss from operations (50,198 (79,078 28,880 | Other income (expense): | Interest expense (2,264 (10,566 8,302 | Changes in fair value of warrants 17,024 8,364 8,660 | Changes in fair value of debt 18,090 (3,751 21,841 | Changes in fair value of Revenue Interest Financing and PIPE conversion option (4,771 (4,402 (369 | Changes in fair value of earn-out liabilities 22,900 29,050 (6,150 | Termination of convertible note side letters \u2014 (17,598 17,598 | Loss on extinguishment of debt (8,713 (3,929 (4,784 | Other income (expense), net 1,452 (643 2,095 | Total other income (expense): 43,718 (3,475 47,193 | Loss before income taxes: (6,480 (82,553 76,073 | Provision for income taxes: (718 (264 (454 | Net loss (7,198 (82,817 75,619",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-ad1bc54889",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A text block 636",
+   "locator": "alur-20241231.htm#block=636;char=481323",
+   "text": "Background As described in the Explanatory Note to the Form 10-K/A, and as described in the Company\u2019s Current Report on Form 8-K filed with the SEC on August 14, 2025, while preparing its unaudited condensed consolidated financial statements for the quarter ended June 30, 2025, the Company identified an Error in the Company\u2019s historical consolidated financial statements as of and for the years ended December 31, 2023 and December 31, 2024, and the quarter and year-to-date periods ended March 31, 2024, June 30, 2024, September 30, 2024, and March 31, 2025 that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated other comprehensive income (loss) and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit.",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  },
+  {
+   "evidence_id": "ev-4e332aa070",
+   "accession": "0000950170-25-110133",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+   "filed": "2025-08-19",
+   "section": "10-K/A text block 482",
+   "locator": "alur-20241231.htm#block=482;char=366344",
+   "text": "72 As discussed in the Explanatory Note to this Form 10-K/A, we are restating certain of our previously issued financial statements for the Affected Periods following the identification of an Error that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit. The Company\u2019s management determined that the Error and the related restatement were the result of the material weaknesses in the Company\u2019s internal control over financial reporting described above.",
+   "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-046063 10-K 2025-03-27",
+      "0000950170-25-110133 10-K/A 2025-08-19"
+     ],
+     "excluded_count": 17,
+     "excluded_sample": [
+      [
+       "0001193125-26-226960",
+       "10-Q",
+       "2026-05-15",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-130483",
+       "10-K",
+       "2026-03-30",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-25-284630",
+       "10-Q",
+       "2025-11-17",
+       "filed after as_of"
+      ],
+      [
+       "0000950170-25-112011",
+       "10-Q/A",
+       "2025-08-28",
+       "filed after as_of"
+      ],
+      [
+       "0000950170-25-112000",
+       "10-Q/A",
+       "2025-08-28",
+       "filed after as_of"
+      ],
+      [
+       "0000950170-25-111984",
+       "10-Q/A",
+       "2025-08-28",
+       "filed after as_of"
+      ],
+      [
+       "0000950170-25-111978",
+       "10-K/A",
+       "2025-08-28",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-046063",
+     "10-K",
+     "2025-03-27",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-180926",
+     "8-K",
+     "2025-08-14",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-110133",
+     "10-K/A",
+     "2025-08-19",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-8650514915",
+     "score": 28,
+     "accession": "0000950170-25-110133",
+     "block": 1124,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-397ceebe21",
+     "score": 28,
+     "accession": "0000950170-25-110133",
+     "block": 1134,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-aec227a852",
+     "score": 27,
+     "accession": "0000950170-25-110133",
+     "block": 855,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-21cef716fc",
+     "score": 25,
+     "accession": "0000950170-25-110133",
+     "block": 863,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f8171e8d62",
+     "score": 25,
+     "accession": "0000950170-25-110133",
+     "block": 1142,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-31edf00e77",
+     "score": 24,
+     "accession": "0000950170-25-110133",
+     "block": 822,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f8005349de",
+     "score": 24,
+     "accession": "0000950170-25-110133",
+     "block": 1148,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0bdbe03cca",
+     "score": 23,
+     "accession": "0000950170-25-110133",
+     "block": 19,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d0f5241bdd",
+     "score": 23,
+     "accession": "0000950170-25-110133",
+     "block": 850,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1718fe1273",
+     "score": 21,
+     "accession": "0000950170-25-110133",
+     "block": 577,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ad1bc54889",
+     "score": 21,
+     "accession": "0000950170-25-110133",
+     "block": 636,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4e332aa070",
+     "score": 20,
+     "accession": "0000950170-25-110133",
+     "block": 482,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 95
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 11
+ }
+}

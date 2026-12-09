@@ -1,0 +1,729 @@
+{
+ "report": {
+  "case_id": "E27",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:39+00:00",
+  "as_of": "2026-06-30",
+  "status": "not_comparable",
+  "comparison_id": "E27:0001641172-25-010405->0001641172-25-024123",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E27:0001641172-25-010405->0001641172-25-024123",
+   "case_id": "E27",
+   "status": "not_comparable",
+   "reason": "reporting entity differs ('CONDUIT PHARMACEUTICALS INC.' vs 'CDT EQUITY INC.'); e.g. predecessor/successor or pre-merger registrant",
+   "original": {
+    "cik": "0001896212",
+    "entity": "CONDUIT PHARMACEUTICALS INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-5146000",
+    "raw_value": "-5146000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-010405",
+     "form": "10-Q",
+     "filed": "2025-05-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225010405/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000217",
+     "sha256": "1766b30b44c0fff118b78cd5ba826583011d66ce1ef0f5974f64e47e0436ed6c",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001896212",
+    "entity": "CDT EQUITY INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4753000",
+    "raw_value": "-4753000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-024123",
+     "form": "10-Q/A",
+     "filed": "2025-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+     "locator": "xbrl:form10-qa_htm.xml#Fact000219",
+     "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": "0001641172-25-024123"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001896212",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-5146000",
+   "raw_value": "-5146000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-010405",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001896212.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-010405:None",
+    "sha256": "58c11636c7bdc2e66a72060c9b93730c871f7bca1380bc53a0e642de2efc5ab6",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4753000",
+   "raw_value": "-4753000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001896212.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-024123:None",
+    "sha256": "58c11636c7bdc2e66a72060c9b93730c871f7bca1380bc53a0e642de2efc5ab6",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CONDUIT PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-5146000",
+   "raw_value": "-5146000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-010405",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225010405/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000289",
+    "sha256": "1766b30b44c0fff118b78cd5ba826583011d66ce1ef0f5974f64e47e0436ed6c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CONDUIT PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5146000",
+   "raw_value": "-5146000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-010405",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225010405/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000217",
+    "sha256": "1766b30b44c0fff118b78cd5ba826583011d66ce1ef0f5974f64e47e0436ed6c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CONDUIT PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5100000",
+   "raw_value": "-5100000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-010405",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225010405/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000492",
+    "sha256": "1766b30b44c0fff118b78cd5ba826583011d66ce1ef0f5974f64e47e0436ed6c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CDT EQUITY INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4753000",
+   "raw_value": "-4753000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000291",
+    "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CDT EQUITY INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4753000",
+   "raw_value": "-4753000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000219",
+    "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CDT EQUITY INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4800000",
+   "raw_value": "-4800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000494",
+    "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CDT EQUITY INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5146000",
+   "raw_value": "-5146000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000596[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001896212",
+   "entity": "CDT EQUITY INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "393000",
+   "raw_value": "393000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-024123",
+    "form": "10-Q/A",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa_htm.xml",
+    "locator": "xbrl:form10-qa_htm.xml#Fact000597[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "10a72641757ed69eca8c85822d7dff396a6651ca3665b5f63755a11ec51cee19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-de61b83dc9",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 30",
+   "locator": "form10-qa.htm#block=30;char=9289",
+   "text": "Three Months ended March 31, | 2025 2024 | (As restated) | Operating expenses: | Research and development expenses 916 128 | General and administrative expenses 2,700 2,827 | Total operating expenses 3,616 2,955 | Operating loss ( 3,616 ( 2,955 | Other income (expense): | Other income (expense), net ( 969 ( 487 | Interest income 8 9 | Interest expense ( 176 ( 119 | Total other (expense) income, net ( 1,137 ( 597 | Net loss ( 4,753 ( 3,552 | Basic and diluted net loss per share ( 1.22 ( 4.81 | Basic weighted-average common shares outstanding 3,885,758 738,295 | Diluted weighted-average common shares outstanding 3,885,758 738,295 | Comprehensive loss: | Foreign currency translation adjustment ( 68 ( 23 | Total comprehensive loss ( 4,821 ( 3,575",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-5052a9db64",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 91",
+   "locator": "form10-qa.htm#block=91;char=38626",
+   "text": "For the three months ended March 31, 2025 (Unaudited) | As Previously Reported Adjustment As Restated | Statements of Operations and Comprehensive Loss (in thousands) | Operating expenses: | Research and development expenses 1,309 ( 393 916 | Total operating costs and expenses 4,009 ( 393 3,616 | Operating loss ( 4,009 393 ( 3,616 | Net loss ( 5,146 393 ( 4,753 | Net loss per share attributable to ordinary shareholders \u2013 basic and diluted ( 1.32 0.10 ( 1.22 | Total comprehensive loss ( 5,214 393 ( 4,821",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-86f9a28b90",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 249",
+   "locator": "form10-qa.htm#block=249;char=118513",
+   "text": "Three Months ended March 31, | (In thousands, except share and per share amounts) 2025 2024 | (As Restated) | Operating expenses: | Research and development expenses 916 128 | General and administrative expenses 2,700 2,827 | Total operating costs and expenses 3,616 2,955 | Operating loss (3,616 (2,955 | Other income (expenses): | Other income (expense), net (969 (487 | Interest Income 8 9 | Interest expense, net (176 (119 | Total other (expense) income, net (1,137 (597 | Net loss (4,753 (3,552",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-56e8a8165e",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 39",
+   "locator": "form10-qa.htm#block=39;char=9780",
+   "text": "Three Months ended March 31, | 2025 2024 | (As Restated) | Cash flows used in operating activities: | Net loss ( 4,753 ( 3,552 | Adjustments to reconcile net loss to net cash used in operating activities: | Loss on debt extinguishment, net 1,840 - | Unrealized foreign exchange loss (gain) ( 26 6 | Gain on change in fair value of convertible notes payable ( 274 - | Gain on change in fair value of warrants ( 130 ( 19 | Gain on waiver of accrued interest ( 371 - | Operating lease obligations 29 ( 25 | Issuance of warrants for lock-up - 502 | Stock-based compensation expense 234 431 | Non-cash interest expense 167 79 | Depreciation expense 5 - | Amortization of financed Directors and Officers insurance 369 422 | Amortization Expense 192 - | Changes in operating assets and liabilities: | Prepaid expenses and other current assets ( 255 ( 153 | Accounts payable ( 721 ( 97 | Accrued expenses and other liabilities ( 207 49 | Lease liability ( 28 - | Net cash flows used in operating activities ( 3,929 ( 2,357 | Cash flows used in investing activities: | Purchases of equipment and clinical assets ( 404 - | Net cash flows used in investing activities ( 404 - | Cash flows provided by financing activities: | Proceeds from issuance of common shares related to ATM program 8,061 - | Repayment of notes payable \u2013 related parties ( 425 - | Repayment of notes payable ( 151 - | Repayment of convertible notes payable - related parties ( 927 - | Repayment of convertible notes payable ( 631 - | Net c",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-195c348b9d",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 94",
+   "locator": "form10-qa.htm#block=94;char=38817",
+   "text": "For the three months ended March 31, 2025 (Unaudited) | As Previously Reported Adjustment As Restated | Statements of Cash Flows (in thousands) | Cash flows from operating activities: | Net loss ( 5,146 393 ( 4,753 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization expense 185 7 192 | Net cash flows from operating activities ( 4,329 400 ( 3,929 | Cash flows from investing activities: | Purchase of intangible assets - ( 400 ( 400 | Net cash flows from investing activities ( 4 ( 400 ( 404",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-f7a91ba65b",
+   "accession": "0001641172-25-010405",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225010405/form10-q.htm",
+   "filed": "2025-05-15",
+   "section": "10-Q table block 32",
+   "locator": "form10-q.htm#block=32;char=5915",
+   "text": "Three Months ended March 31, | 2025 2024 | Cash flows used in operating activities: | Net loss ( 5,146 ( 3,552 | Adjustments to reconcile net loss to net cash used in operating activities: | Loss on debt extinguishment, net 1,840 - | Unrealized foreign exchange loss (gain) ( 26 6 | Gain on debt extinguishment ( 274 - | Gain on change in fair value of warrants ( 130 ( 19 | Gain on waiver of accrued interest ( 371 - | Operating lease obligations 29 ( 25 | Issuance of warrants for lock-up - 502 | Stock-based compensation expense 234 431 | Non-cash interest expense 167 79 | Depreciation expense 5 - | Amortization of financed Directors and Officers insurance 369 422 | Amortization Expense 185 - | Changes in operating assets and liabilities: | Prepaid expenses and other current assets ( 255 ( 153 | Accounts payable ( 721 ( 97 | Accrued expenses and other liabilities ( 207 49 | Lease liability ( 28 - | Net cash flows used in operating activities ( 4,329 ( 2,357 | Cash flows used in investing activities: | Purchases if property and equipment ( 4 - | Net cash flows used in investing activities ( 4 - | Cash flows provided by financing activities: | Proceeds from issuance of common shares related to ATM program 8,061 - | Repayment of notes payable \u2013 related parties ( 425 - | Repayment of notes payable ( 151 - | Repayment of convertible notes payable - related parties ( 927 - | Repayment of convertible notes payable ( 631 - | Net cash flows provided by financing activities 5,927 - | Net ",
+   "sha256": "68b013538387e567cc2c35451efb47cb04d945b8feba38aefb6522fe72d4caae"
+  },
+  {
+   "evidence_id": "ev-e1013db3fc",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A text block 248",
+   "locator": "form10-qa.htm#block=248;char=117829",
+   "text": "Other Income (Expenses) Other income (expenses), net Other income (expense), net consists of change in the fair value of options, change in fair value of convertible notes, and expense incurred upon the issuance of warrants during the year. Interest expense, net Interest expense, net consists primarily of interest expense on convertible loan notes and promissory notes and interest expense on deferred commissions payable to an advisor for fees related to the merger, as well as a small amount of interest income on cash and cash equivalents held by the Company. Results of Operations \u2013 as Restated The following table set forth our results of operations for the periods indicated:",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-df38a730a9",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A text block 229",
+   "locator": "form10-qa.htm#block=229;char=105837",
+   "text": "Restatement of Previously Issued Financial Statements As discussed in the Explanatory Note above, the Company has restated its unaudited consolidated financial statements for the quarter ended March 31, 2025 As a result, the previously reported financial information for the quarter ended March 31, 2025 in this Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations has been amended and restated to reflect the restatement. See Note 2, entitled \u201c Restatement of Previously Issued Financial Statements\u201d, to the Unaudited Condensed Consolidated Financial Statements contained in Part I, Item 1. Financial Statements of this Form 10-Q/A for further detail regarding the restatement, including descriptions of the adjustments and the impacts on our unaudited consolidated financial statements.",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-76fbc72633",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A text block 16",
+   "locator": "form10-qa.htm#block=16;char=4066",
+   "text": "In connection with the preparation of the Company\u2019s financial statements for the three and six months ended June 30, 2025, the Company\u2019s management determined that an adjustment was necessary in its previously issued unaudited financial statements, relating to the balance sheet as of March 31, 2025, condensed consolidated statement of operations and comprehensive loss for the three months ended March 31, 2025, the condensed consolidated statement of changes in stockholders\u2019 deficit as of March 31, 2025 and the condensed consolidated statement of cash flows for the three months ended March 31, 2025. See Note 2 for further discussion of the impact of the adjustment. Items Amended in this Filing This Form 10-Q/A amends and restates the following items included in the original form 10-Q as appropriate to reflect the Restatement and revision of the relevant periods:",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-27a8e63f2c",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 34",
+   "locator": "form10-qa.htm#block=34;char=9555",
+   "text": "Common stock Additional paid-in Accumulated Accumulated other comprehensive Total stockholders\u2019 Equity | Shares Amount capital deficit income (deficit) | Balance at January 1, 2025 1,384,801 14 21,880 ( 29,101 414 ( 6,793 | Issuance of common stock for services 2,450,191 1 2,211 - - 2,212 | Issuance of common stock under the ATM program 4,345,866 1 8,167 - - 8,168 | Issuance of common stock upon exercise of conversion option 1,331,200 3 4,077 - - 4,080 | Stock-based compensation - - 234 - - 234 | Foreign currency translation adjustment - - - - ( 68 ( 68 | Net loss - - - ( 4,753 - ( 4,753 | Balance at March 31, 2025 (As Restated) 9,512,058 19 36,569 ( 33,854 346 3,080",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-d708317751",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 89",
+   "locator": "form10-qa.htm#block=89;char=38424",
+   "text": "As of March 31, 2025 (Unaudited) | As Previously Reported Adjustment As Restated | Balance Sheets (in thousands) | Assets | Equipment and clinical assets, net 41 393 434 | Total Assets 7,321 393 7,714 | Stockholders\u2019 deficit | Accumulated deficit ( 34,247 393 ( 33,854 | Total shareholders\u2019 equity 2,687 393 3,080 | Total liabilities and shareholders\u2019\u2019 equity 7,321 393 7,714",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  },
+  {
+   "evidence_id": "ev-70682214c8",
+   "accession": "0001641172-25-024123",
+   "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225024123/form10-qa.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 96",
+   "locator": "form10-qa.htm#block=96;char=38996",
+   "text": "As of March 31, 2025 (Unaudited) | As Previously Reported Adjustment As Restated | Statements of Changes in Shareholders\u2019 Equity (in thousands) | Accumulated deficit ( 34,247 393 ( 33,854 | Total shareholders\u2019 equity 2,687 393 3,080",
+   "sha256": "7b160f38242113652e088474c3eee61bb462765cfc683e8cfaa6e8b2c90268a8"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001641172-25-010405 10-Q 2025-05-15",
+      "0001641172-25-024140 10-Q 2025-08-14",
+      "0001641172-25-024123 10-Q/A 2025-08-14",
+      "0001493152-25-022373 10-Q 2025-11-13",
+      "0001493152-26-016858 10-K 2026-04-15"
+     ],
+     "excluded_count": 19,
+     "excluded_sample": [
+      [
+       "0001493152-26-052618",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-037458",
+       "10-Q",
+       "2026-08-12",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-033380",
+       "10-Q",
+       "2026-07-15",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001641172-25-010405",
+     "10-Q",
+     "2025-05-15",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-024123",
+     "10-Q/A",
+     "2025-08-14",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-023840",
+     "8-K",
+     "2025-08-14",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-de61b83dc9",
+     "score": 19,
+     "accession": "0001641172-25-024123",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5052a9db64",
+     "score": 15,
+     "accession": "0001641172-25-024123",
+     "block": 91,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-86f9a28b90",
+     "score": 13,
+     "accession": "0001641172-25-024123",
+     "block": 249,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-56e8a8165e",
+     "score": 10,
+     "accession": "0001641172-25-024123",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-195c348b9d",
+     "score": 10,
+     "accession": "0001641172-25-024123",
+     "block": 94,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f7a91ba65b",
+     "score": 9,
+     "accession": "0001641172-25-010405",
+     "block": 32,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e1013db3fc",
+     "score": 9,
+     "accession": "0001641172-25-024123",
+     "block": 248,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-df38a730a9",
+     "score": 7,
+     "accession": "0001641172-25-024123",
+     "block": 229,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-76fbc72633",
+     "score": 5,
+     "accession": "0001641172-25-024123",
+     "block": 16,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-27a8e63f2c",
+     "score": 5,
+     "accession": "0001641172-25-024123",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d708317751",
+     "score": 5,
+     "accession": "0001641172-25-024123",
+     "block": 89,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-70682214c8",
+     "score": 5,
+     "accession": "0001641172-25-024123",
+     "block": 96,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 15
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "seed": 20261212,
+ "rule": "seeded sample of company_tickers (unique CIK); first 5 unused with a 10-K for a fiscal year ending in 2024 and a later 10-K filed by 2026-06-30; start = previous 10-K end + 1 day if ~1 year gap else end - 1y + 1d",
+ "log": [
+  [
+   "AMN",
+   "PICK"
+  ],
+  [
+   "MFIC",
+   "PICK"
+  ],
+  [
+   "SAIA",
+   "PICK"
+  ],
+  [
+   "BDCO",
+   "PICK"
+  ],
+  [
+   "CDNL",
+   "no FY2024 10-K"
+  ],
+  [
+   "HVMC",
+   "no FY2024 10-K"
+  ],
+  [
+   "ALL",
+   "PICK"
+  ]
+ ],
+ "picked": [
+  {
+   "cik": "0001142750",
+   "ticker": "AMN",
+   "title": "AMN HEALTHCARE SERVICES INC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001278752",
+   "ticker": "MFIC",
+   "title": "MidCap Financial Investment Corp",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001177702",
+   "ticker": "SAIA",
+   "title": "SAIA INC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0000793306",
+   "ticker": "BDCO",
+   "title": "BLUE DOLPHIN ENERGY CO",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0000899051",
+   "ticker": "ALL",
+   "title": "ALLSTATE CORP",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  }
+ ]
+}

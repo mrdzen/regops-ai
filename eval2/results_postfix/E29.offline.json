@@ -1,0 +1,446 @@
+{
+ "report": {
+  "case_id": "E29",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:39+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E29:single-version",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E29:single-version",
+   "case_id": "E29",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0001626745",
+    "entity": "Fortune Valley Treasures, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1729007",
+    "raw_value": "-1729007",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-031979",
+     "form": "10-Q",
+     "filed": "2024-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000294",
+     "sha256": "ee1c86d8ca81ad6a63d8a96734bd8ba06e13018c1d6df5874504cf5a2e5f173f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001626745",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1729007",
+   "raw_value": "-1729007",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-031979",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001626745.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-031979:None",
+    "sha256": "1e3ab4bc81f84828b127c92c281409210e355e4533757aace104a94c2c1b3938",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001626745",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1778803",
+   "raw_value": "-1778803",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-031979",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001626745.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001493152-24-031979:None",
+    "sha256": "1e3ab4bc81f84828b127c92c281409210e355e4533757aace104a94c2c1b3938",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001626745",
+   "entity": "Fortune Valley Treasures, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1729007",
+   "raw_value": "-1729007",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-031979",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000294",
+    "sha256": "ee1c86d8ca81ad6a63d8a96734bd8ba06e13018c1d6df5874504cf5a2e5f173f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001626745",
+   "entity": "Fortune Valley Treasures, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1778803",
+   "raw_value": "-1778803",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-031979",
+    "form": "10-Q",
+    "filed": "2024-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000284",
+    "sha256": "ee1c86d8ca81ad6a63d8a96734bd8ba06e13018c1d6df5874504cf5a2e5f173f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-e557b790eb",
+   "accession": "0001493152-24-031979",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q table block 29",
+   "locator": "form10-q.htm#block=29;char=3563",
+   "text": "Six months ended June 30, | 2024 2023 | Cash flows from operating activities | Net loss ( 1,778,803 ( 534,005 | Adjustments to reconcile net income (loss) to net cash provided by (used in) operating activities: | Depreciation and amortization expense 116,406 124,680 | Non-cash lease expense 78,396 91,369 | Allowance for credit losses 1,119,983 960,144 | Loss on disposal of intangible asset - 1,855 | Changes in operating assets and liabilities | Accounts receivable, net ( 222,303 ( 896,403 | Inventories ( 2,745 68,723 | Prepayments and other current assets, net 151,351 232 | Deposits paid, net 1 ( 12,080 | Accounts payable ( 52,590 32,763 | Due to related parties 280,612 111,324 | Customer advances 6,016 ( 17,538 | Accrued liabilities 142,612 74,167 | Income tax payable ( 1,431 ( 17,871 | Operating lease obligations ( 112,310 ( 73,176 | Net cash used in operating activities ( 274,805 ( 85,816 | Cash flows from investing activities | Acquisition of property and equipment ( 4,786 | Acquisition of intangible asset - ( 702 | Net cash used in investing activities - ( 5,488 | Cash flows from financing activities | Borrowings from and repayments to revolving credit lines, net - 7,224 | Borrowings from bank loans 74,927 113,418 | Repayments of bank loans ( 109,896 ( 58,299 | Borrowings from and repayments to third party, net 34,839 ( 19,541 | Net cash (used in) provided by financing activities ( 130 42,802 | Effect of exchange rate changes on cash and cash equivalents ( 5,910 ( 41,233",
+   "sha256": "f39128bac6f83f2079771b03b054729b7340007192516e404a70bd0c6ff9a09c"
+  },
+  {
+   "evidence_id": "ev-109ff4c665",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 10",
+   "locator": "form8-k.htm#block=10;char=2422",
+   "text": "The Company\u2019s management has concluded that it is appropriate to correct the errors in accounting in the Company\u2019s financial statements for the Non-Reliance Periods included in the applicable Quarterly Reports on Form 10-Q filed with the Securities and Exchange Commission (the \u201cSEC\u201d ), by restating such financial information as the impact of the errors in the financial statements is expected to be material to the financial statements for the Non-Reliance Periods (the \u201cRestatement\u201d ). In addition, the Company expects to further revise the financial statements for the Non-Reliance Periods to make other unrelated and immaterial revisions. The Company will disclose in the to-be-filed Amended Quarterly Reports on Form 10-Q for the three months ended March 31, 2024, and June 30, 2024, respectively, the restated financial statements for the Non-Reliance Periods.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  },
+  {
+   "evidence_id": "ev-028817c121",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=1753",
+   "text": "The errors discovered for the Non-Reliance Periods relate to the Non-Reliance Periods\u2019 trial balances containing discrepancies, including, without limitation, with respect to one of the Company\u2019s subsidiaries, Dongguan Fusheng Drinking Water Co., Ltd., a discrepancy in the undistributed profits balances, from the ending balances at December 31, 2023, the end date of the Company\u2019s last audited financial statements. The Company\u2019s management is currently endeavoring to make the necessary corrections. The required corrections are expected to impact adversely the Company\u2019s previously reported balance sheets and statements of operations for the Non-Reliance Periods.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  },
+  {
+   "evidence_id": "ev-6e63505f86",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=3290",
+   "text": "As a result, the financial statements for the Non-Reliance Periods should no longer be relied on. Similarly, any previously issued or filed reports, press releases, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Periods should no longer be relied upon. Management has assessed the effect of the Restatement on the Company\u2019s internal control over financial reporting and its disclosure controls and procedures. As a result of the analysis of the cause of the Restatement, the Company will continue to report a material weakness.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  },
+  {
+   "evidence_id": "ev-3cf013a28f",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1226",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On or about November 22, 2024, the management (and accounting personnel) of Fortune Valley Treasures, Inc., a Nevada corporation (the \u201cCompany\u201d ), identified material errors in the previously released financial statements for the three months ended March 31, 2024, and June 30, 2024 (collectively, the \u201cNon-Reliance Periods\u201d ) and concluded that such financial statements should no longer be relied upon.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  },
+  {
+   "evidence_id": "ev-8ab57d4675",
+   "accession": "0001493152-24-031979",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q text block 169",
+   "locator": "form10-q.htm#block=169;char=46543",
+   "text": "Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate. All internal control systems, no matter how well designed, have inherent limitations. Therefore, even those systems determined to be effective can provide only reasonable assurance with respect to financial statement preparation and presentation. Because of the inherent limitations of internal control, there is a risk that material misstatements may not be prevented or detected on a timely basis by internal control over financial reporting. However, these inherent limitations are known features of the financial reporting process.",
+   "sha256": "f39128bac6f83f2079771b03b054729b7340007192516e404a70bd0c6ff9a09c"
+  },
+  {
+   "evidence_id": "ev-be2c3784d4",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 12",
+   "locator": "form8-k.htm#block=12;char=3953",
+   "text": "A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting, such that there is a reasonable possibility that a material misstatement of a company\u2019s annual or interim financial statements will not be prevented or detected on a timely basis. The existence of one or more material weaknesses precludes a conclusion by management that the Company\u2019s disclosure controls and procedures and internal control over financial reporting are effective. As a result of the material weaknesses, the Company continues to believe that its internal control over financial reporting was not effective, and its disclosure controls and procedures were not effective for the Non-Reliance Periods.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  },
+  {
+   "evidence_id": "ev-e7b228d1c4",
+   "accession": "0001493152-24-031979",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315224031979/form10-q.htm",
+   "filed": "2024-08-14",
+   "section": "10-Q text block 34",
+   "locator": "form10-q.htm#block=34;char=4568",
+   "text": "whereby the Company newly issued 15,000,000 shares of its common stock in exchange for all the outstanding shares in DIGLS. This transaction has been accounted for as a reverse takeover transaction and a recapitalization of the Company whereby the Company, the legal acquirer, is the accounting acquiree, and DIGLS, the legal acquiree, is the accounting acquirer; accordingly, the Company\u2019s historical statement of stockholders\u2019 equity has been retroactively restated to the first period presented. On March 1, 2019, the Company entered into a sale and purchase agreement (the \u201cSP Agreement\u201d) to acquire 100 % of the shares of Jiujiu Group Stock Co., Ltd. (\u201cJJGS\u201d), a company incorporated under the laws of the Republic of Seychelles. The transaction closed on March 1, 2019.",
+   "sha256": "f39128bac6f83f2079771b03b054729b7340007192516e404a70bd0c6ff9a09c"
+  },
+  {
+   "evidence_id": "ev-ff62cf625b",
+   "accession": "0001493152-25-001916",
+   "url": "https://www.sec.gov/Archives/edgar/data/1626745/000149315225001916/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 13",
+   "locator": "form8-k.htm#block=13;char=4686",
+   "text": "The Company\u2019s management has discussed the matters disclosed in this Item 4.02 with Astra Audit & Advisory LLC, the Company\u2019s independent registered public accounting firm. Item 9.01. Financial Statements and Exhibits.",
+   "sha256": "c6ba1af34262465ebf9449afe17cfbb077d1cc21203c920a16e1888dddd7931c"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001493152-24-031979 10-Q 2024-08-14"
+     ],
+     "excluded_count": 38,
+     "excluded_sample": []
+    }
+   ],
+   "html_fallback": []
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-031979",
+     "10-Q",
+     "2024-08-14",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-25-001916",
+     "8-K",
+     "2025-01-13",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-e557b790eb",
+     "score": 15,
+     "accession": "0001493152-24-031979",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-109ff4c665",
+     "score": 12,
+     "accession": "0001493152-25-001916",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-028817c121",
+     "score": 7,
+     "accession": "0001493152-25-001916",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6e63505f86",
+     "score": 6,
+     "accession": "0001493152-25-001916",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3cf013a28f",
+     "score": 5,
+     "accession": "0001493152-25-001916",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8ab57d4675",
+     "score": 2,
+     "accession": "0001493152-24-031979",
+     "block": 169,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-be2c3784d4",
+     "score": 2,
+     "accession": "0001493152-25-001916",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e7b228d1c4",
+     "score": 1,
+     "accession": "0001493152-24-031979",
+     "block": 34,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ff62cf625b",
+     "score": 1,
+     "accession": "0001493152-25-001916",
+     "block": 13,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 7
+ }
+}

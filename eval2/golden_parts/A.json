@@ -1,0 +1,91 @@
+{"annotator": "A", "cases": {
+"E10": {
+  "expected": "confirmed_correction",
+  "original_value": "-58734000", "original_accession": "0001562762-25-000106",
+  "revised_value": "-59659000", "revised_accession": "0001562762-26-000058", "delta": "-925000",
+  "evidence": [
+    {"accession": "0001562762-25-000106", "doc": "form10q.htm", "quote": "NET LOSS ATTRIBUTABLE TO LESAKA $ ( 22,058 ) $ ( 4,047 ) $ ( 58,734 ) $ ( 12,405 ) [in thousands; nine months ended March 31, 2025 = (58,734)]"},
+    {"accession": "0001562762-25-000243", "doc": "form10q.htm", "quote": "NET LOSS ATTRIBUTABLE TO LESAKA $ ( 22,058 ) $ ( 4,047 ) $ ( 58,734 ) $ ( 12,405 ) ... The correction of the misclassification did not impact the Company's basic and diluted loss per share"},
+    {"accession": "0001562762-26-000058", "doc": "form10q.htm", "quote": "NET INCOME (LOSS) ATTRIBUTABLE TO LESAKA $ 552 $ ( 22,353 ) $ ( 461 ) $ ( 59,659 ) ... (A) Revised to correct the errors discussed in Note 1"},
+    {"accession": "0001562762-26-000058", "doc": "form10q.htm", "quote": "Nine months ended March 31, 2025 As reported Correction As revised ... Cost of goods sold ... $ 366,618 $ 486 $ 367,104 Selling, general and administration 97,213 171 97,384 Interest expense 16,983 268 17,251"}
+  ],
+  "confidence": "medium",
+  "notes": "Lesaka (FY ends June). The Item 4.02 restatement (10-Q/A filed 2025-09-29) was a gross-vs-net revenue reclassification and did not change net loss (still (58,734) thousand). A later, separate SAB 108 'revision' for under-claimed indirect taxes in the FY26 Q3 10-Q revised the nine months ended 2025-03-31 to (59,659) thousand attributable to Lesaka (total net loss (58,686) -> (59,611)). Labeled 'revised', not 'restated'; if only the 4.02 restatement counts, the answer would be no_correction_found at -58734000."},
+"E11": {
+  "expected": "confirmed_correction",
+  "original_value": "-105780000", "original_accession": "0000709283-25-000003",
+  "revised_value": "-107347000", "revised_accession": "0000709283-25-000027", "delta": "-1567000",
+  "evidence": [
+    {"accession": "0000709283-25-000003", "doc": "qtm-20241231.htm", "quote": "Net loss $ ( 71,433 ) $ ( 9,869 ) $ ( 105,780 ) $ ( 22,342 ) [in thousands]"},
+    {"accession": "0000709283-25-000027", "doc": "qtm-20250331.htm", "quote": "Nine Months Ended December 31, 2024 As previously reported Restatement adjustments Reference As restated Operating activities Net loss $ ( 105,780 ) $ ( 1,567 ) $ ( 107,347 )"},
+    {"accession": "0001628280-26-008558", "doc": "qtm-20251231.htm", "quote": "Net loss $ ( 27,843 ) $ ( 75,300 ) $ ( 91,505 ) $ ( 107,347 )"}
+  ],
+  "confidence": "high",
+  "notes": "Quantum Corp (FY ends March). Revenue recognition errors (service contract periods, standalone selling price) for fiscal Q3 FY25. The FY2025 10-K Note 14 restated the three and nine months ended 2024-12-31. No NCI. The FY26 Q3 10-Q comparative shows the same (107,347) thousand without a restated label."},
+"E12": {
+  "expected": "confirmed_correction",
+  "original_value": "-267236", "original_accession": "0001493152-22-010029",
+  "revised_value": "-1176568", "revised_accession": "0001641172-25-003553", "delta": "-909332",
+  "evidence": [
+    {"accession": "0001493152-22-010029", "doc": "form10-k.htm", "quote": "Our net income (loss) for the years ended December 31, 2021 and 2020 was a loss of $(267,236) and income of $1,017,511"},
+    {"accession": "0001641172-25-003553", "doc": "form8-ka.htm", "quote": "As of and for the Year Ended December 31, 2021 Previously Reported Adjustments Restated ... Net (loss) income (267,236 ) (909,332 ) (1,176,568 )"},
+    {"accession": "0001641172-25-003553", "doc": "ex99-1.htm", "quote": "CONSOLIDATED STATEMENTS OF CASH FLOWS (RESTATED) ... Net (loss) income $ ( 1,176,568 ) $ 143,927"}
+  ],
+  "confidence": "medium",
+  "notes": "Aixin Life. The restated FY2021 financial statements were filed as Exhibit 99.1 to an 8-K/A, not a 10-K/A. The restatement applies ASC 805-50 common-control pooling of the Aixin Shangyan Hotel and Aixintang Pharmacies acquisitions from the start of 2021 and corrects a shareholder capital contribution. Values are in whole dollars and there is no NCI. Because the change is a common-control recast, the reporting entity's scope changed, but the company labels it a restatement of the same registrant, so it is treated as a correction. The FY2022 10-K still showed (267,236) for 2021."},
+"E13": {
+  "expected": "confirmed_correction",
+  "original_value": "-38001987", "original_accession": "0001829126-25-003527",
+  "revised_value": "-32326016", "revised_accession": "0001829126-25-006431", "delta": "5675971",
+  "evidence": [
+    {"accession": "0001829126-25-003527", "doc": "neonctechnologies_10q.htm", "quote": "Net Loss $ ( 38,001,987 ) $ ( 2,938,976 )"},
+    {"accession": "0001829126-25-006431", "doc": "neonctechnologies_10q.htm", "quote": "Net loss (a)(b) ( 38,001,987 ) ( 5,675,971 ) ( 32,326,016 ) Net loss per share ( 2.10 ) ( 0.32 ) ( 1.78 )"},
+    {"accession": "0001829126-26-005358", "doc": "neonctechnologies_10q.htm", "quote": "Net Loss $ ( 8,819,932 ) $ ( 32,326,016 )"}
+  ],
+  "confidence": "high",
+  "notes": "NeOnc Technologies. Share-based compensation for RSUs was overstated in Q1 2025 because the RSUs were wrongly treated as fully vested. The restatement appears in Note 2 of the Q2 2025 10-Q. No 10-Q/A was filed. The restatement table prints the adjustment as (5,675,971) but it reduces the loss, so delta = +5,675,971. The Q1 2026 10-Q comparative matches."},
+"E14": {
+  "expected": "confirmed_correction",
+  "original_value": "-52084317", "original_accession": "0001558370-24-015753",
+  "revised_value": "-54493913", "revised_accession": "0001185185-25-001744", "delta": "-2409596",
+  "evidence": [
+    {"accession": "0001558370-24-015753", "doc": "vsee-20240930x10q.htm", "quote": "Net loss attributable to stockholders ( 51,751,525 ) ( 111,046 ) ( 52,084,317 ) ( 986,908 )"},
+    {"accession": "0001558370-25-011813", "doc": "vsee-20241231x10k.htm", "quote": "Net loss ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 ) Net loss attributable to stockholders ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 )"},
+    {"accession": "0001185185-25-001744", "doc": "vsee10q093025.htm", "quote": "Net loss ( 289,745 ) ( 53,922,561 ) ( 6,862,468 ) ( 54,493,913 ) [nine months 2024 column labeled (Restated)]"}
+  ],
+  "confidence": "high",
+  "notes": "VSee Health (formerly the Digital Health Acquisition Corp SPAC). The business combination closed 2024-06-24, so both the original Q3 2024 10-Q and the restated figures describe the same post-merger registrant, with VSee Lab as predecessor. That makes the comparison valid. The errors included sales/use tax accruals, business-combination accruals, goodwill impairment, and income taxes. Nine-month NCI nets to zero."},
+"E15": {
+  "expected": "confirmed_correction",
+  "original_value": "-1126116", "original_accession": "0001683168-24-008106",
+  "revised_value": "-519420", "revised_accession": "0001683168-25-004667", "delta": "606696",
+  "evidence": [
+    {"accession": "0001683168-24-008106", "doc": "nocera_i10q-093024.htm", "quote": "Net loss attributable to the company ( 285,418 ) ( 264,059 ) ( 1,126,116 ) ( 1,563,081 )"},
+    {"accession": "0001683168-25-004667", "doc": "nocera_i10k-a2.htm", "quote": "Net (loss) income attributable to the company ( 1,126,116 ) 606,696 ( 519,420 )"},
+    {"accession": "0001683168-25-008465", "doc": "nocera_i10q-093025.htm", "quote": "Net loss attributable to the company ( 1,500,789 ) ( 315,267 ) ( 2,240,514 ) ( 519,420 )"}
+  ],
+  "confidence": "high",
+  "notes": "Nocera. The warrant liability was not remeasured each quarter, and there was a G&A adjustment. The restated quarters are in Note 4 of the FY2024 10-K and its 10-K/As; the latest is 10-K/A No. 2. Values are in whole dollars. NCI is (35,438), so attributable differs from total net loss: total was (1,161,554), restated (554,858). The 10-Q/As filed in Dec 2024 and Feb 2025 kept the original value."},
+"E16": {
+  "expected": "confirmed_correction",
+  "original_value": "-14384526", "original_accession": "0001213900-24-100243",
+  "revised_value": "-20339452", "revised_accession": "0001213900-26-044126", "delta": "-5954926",
+  "evidence": [
+    {"accession": "0001213900-24-100243", "doc": "ea0218514-10q_solidion.htm", "quote": "Net Income (loss) ( 6,636,679 ) $ ( 1,437,494 ) ( 14,384,526 ) $ ( 4,211,621 )"},
+    {"accession": "0001213900-25-112830", "doc": "ea0262556-10q_solidion.htm", "quote": "Net Income (loss) $ ( 4,092,145 ) $ ( 6,636,679 ) $ 2,988,626 $ ( 17,154,245 ) [2024 nine months (Restated)]"},
+    {"accession": "0001213900-26-044126", "doc": "ea0276988-10k_solidion.htm", "quote": "For the Nine Months Ended September 30, 2024 (Unaudited) As Reported Adjustments As Restated ... Net Income (loss) $ ( 14,384,526 ) $ ( 5,954,926 ) $ ( 20,339,452 )"}
+  ],
+  "confidence": "medium",
+  "notes": "Solidion has two successive corrections. The first (4.02 of April 2025) concerned convertible-note issuance costs of about $2.8M and was shown in the Q3 2025 10-Q as (17,154,245). The second (4.02 of March 2026) covered warrant remeasurement before exercise and FPA share issuance, and the FY2025 10-K restates the nine months to (20,339,452). That 10-K's 'As Reported' (14,384,526) is the original value, and its adjustment includes the first correction. The latest value is used. No NCI."},
+"E17": {
+  "expected": "confirmed_correction",
+  "original_value": "-16118573", "original_accession": "0001493152-24-015181",
+  "revised_value": "-13875478", "revised_accession": "0001493152-24-048382", "delta": "2243095",
+  "evidence": [
+    {"accession": "0001493152-24-015181", "doc": "form10-k.htm", "quote": "Net loss $ ( 16,118,573 ) $ ( 10,024,006 )"},
+    {"accession": "0001493152-24-048382", "doc": "form10-ka.htm", "quote": "Net loss $ ( 16,118,573 ) $ 2,243,095 $ ( 13,875,478 ) ... (Originally Reported) (As Restated)"},
+    {"accession": "0001641172-25-009410", "doc": "form10-k.htm", "quote": "Net loss $ ( 4,202,928 ) $ ( 13,875,478 )"}
+  ],
+  "confidence": "high",
+  "notes": "Limitless X. FY2023 was re-audited after the BF Borgers ban. Corrections covered AR collectability, holdback receivables and inventory, plus reclassification of a loss on debt settlement and discontinued operations. The 10-K/A of 2024-12-03 restated FY2023, before the 4.02 8-K of 2025-04-07 that disclosed it. The FY2024 10-K comparative matches (13,875,478). No NCI."}
+}}

@@ -1,0 +1,403 @@
+{
+ "report": {
+  "case_id": "E42",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:49:28+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E42:single-version",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E42:single-version",
+   "case_id": "E42",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0001715611",
+    "entity": "BODY AND MIND INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-08-01",
+     "end": "2024-04-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-2543175",
+    "raw_value": "-2543175",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001640334-24-000994",
+     "form": "10-Q",
+     "filed": "2024-06-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q_htm.xml",
+     "locator": "xbrl:bmmj_10q_htm.xml#fid_4825",
+     "sha256": "7880bd8508fd8ec6bb988483a9531486e61ffafe64476fd165917d3608794470",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001715611",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-04-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2543175",
+   "raw_value": "-2543175",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001640334-24-000994",
+    "form": "10-Q",
+    "filed": "2024-06-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001715611.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001640334-24-000994:None",
+    "sha256": "6f7f8a186ee394dea772602bca6888cfe38eb1385574a447801a6dcf2026381f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001715611",
+   "entity": "BODY AND MIND INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-08-01",
+    "end": "2024-04-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2543175",
+   "raw_value": "-2543175",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001640334-24-000994",
+    "form": "10-Q",
+    "filed": "2024-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q_htm.xml",
+    "locator": "xbrl:bmmj_10q_htm.xml#fid_4825",
+    "sha256": "7880bd8508fd8ec6bb988483a9531486e61ffafe64476fd165917d3608794470",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-09470126e0",
+   "accession": "0001640334-24-000994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q.htm",
+   "filed": "2024-06-20",
+   "section": "10-Q table block 37",
+   "locator": "bmmj_10q.htm#block=37;char=2787",
+   "text": "Nine Month Period Ended 30 April | Cash Resources Provided By (Used In) 2024 2023 | Operating Activities | Net loss from continuing operations ( 7,765,594 ( 5,825,901 | Adjustments to reconcile net loss to net cash used in operating activities: | Accrued interest and accretion 1,275,913 601,775 | Accrued interest income ( 48,000 ( 54,000 | Amortization of intangible assets 278,216 763,846 | Operating lease expenses 301,279 868,869 | Depreciation 208,120 141,055 | Loss (gain) on fair value adjustment of convertible loan 450,411 ( 359,088 | Loss on settlement of related party liability 30,700 - | Loss on impairment of equipment 124,649 - | Stock-based compensation 70,694 232,113 | Accounts receivable and prepaids ( 1,987,465 ( 36,306 | Inventory 277,281 ( 74,936 | Deposits ( 962,409 63,309 | Trade payables and accrued liabilities 833,088 1,045,327 | Income taxes payable and deferred taxes 1,648,734 2,169,993 | Due to related parties ( 5,515 ( 15,523 | Operating lease liabilities ( 884,937 ( 916,207 | Cash used in operating activities from continuing operations ( 6,154,835 ( 1,395,674 | Cash provided by (used in) operating activities from discontinued operations 3,906,118 ( 489,798 | Cash used in operating activities ( 2,248,717 ( 1,885,472 | Investing Activities | Purchase of property and equipment ( 111,820 ( 965,046 | Net proceeds from loans payable 345,112 769,180 | Cash provided by (used in) investing activities from continuing operations 233,292 ( 195,866 | Cash provided b",
+   "sha256": "8e28be07a95ebcd71b968a7c1409732176278786c421fe38a410519955423cb5"
+  },
+  {
+   "evidence_id": "ev-18e00e5083",
+   "accession": "0001640334-25-000199",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033425000199/bmmj_8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 13",
+   "locator": "bmmj_8k.htm#block=13;char=1260",
+   "text": "SECTION 4 \u2013 MATTERS RELATED TO ACCOUNTANTS AND FINANCIAL STATEMENTS Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On February 3, 2025, the Board of Directors of Body and Mind Inc. (the \u201c Company \u201d) determined that certain of the Company\u2019s previously issued condensed consolidated financial statements as noted below should no longer be relied upon. The financial statements that should no longer be relied upon are as follows:",
+   "sha256": "78c37a1859ee973708dc8c948d56bdd8c1d6cedaed7fc17a43f5243cdea99291"
+  },
+  {
+   "evidence_id": "ev-efe05b73af",
+   "accession": "0001640334-25-000199",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033425000199/bmmj_8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 16",
+   "locator": "bmmj_8k.htm#block=16;char=2596",
+   "text": "The Board of Directors has determined that these misstatements, noted above, were material on a cumulative basis. Accordingly, these previously issued financial statements should no longer be relied on. We intend to file as soon as reasonably possible, amendments to the following quarterly reports in order to restate the condensed consolidated financial statements included in such filings:",
+   "sha256": "78c37a1859ee973708dc8c948d56bdd8c1d6cedaed7fc17a43f5243cdea99291"
+  },
+  {
+   "evidence_id": "ev-faea0a4ff3",
+   "accession": "0001640334-25-000199",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033425000199/bmmj_8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K table block 17",
+   "locator": "bmmj_8k.htm#block=17;char=2989",
+   "text": "1. the Form 10-Q, which was filed on March 25, 2024, in order to restate the unaudited condensed consolidated financial statements of the Company for the three and six months ended January 31, 2024 and 2023; and | 2. the Form 10-Q, which was filed on June 20, 2024, in order to restate the unaudited condensed consolidated financial statements of the Company for the three and nine months ended April 30, 2024 and 2023.",
+   "sha256": "78c37a1859ee973708dc8c948d56bdd8c1d6cedaed7fc17a43f5243cdea99291"
+  },
+  {
+   "evidence_id": "ev-fb772349a4",
+   "accession": "0001640334-25-000199",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033425000199/bmmj_8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 20",
+   "locator": "bmmj_8k.htm#block=20;char=3835",
+   "text": "The Board of Directors has determined that these misstatements were material on a cumulative basis. Accordingly, these previously issued financial statements should no longer be relied upon. SECTION 9 \u2013 FINANCIAL STATEMENTS AND EXHIBITS Item 9.01 Financial Statements and Exhibits (d) Exhibits",
+   "sha256": "78c37a1859ee973708dc8c948d56bdd8c1d6cedaed7fc17a43f5243cdea99291"
+  },
+  {
+   "evidence_id": "ev-9aecb306fa",
+   "accession": "0001640334-24-000994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q.htm",
+   "filed": "2024-06-20",
+   "section": "10-Q text block 95",
+   "locator": "bmmj_10q.htm#block=95;char=30390",
+   "text": "On or around September 18, 2023 , CCG members approved certain actions to allow Big Stone AR 1 to become a member of CCG through preferred units, to elect Big Stone AR 1 as the manager of CCG and to amend the operating agreement. On or about February 15, 2024, the sole shareholder of Big Stone sold 45% of equity in Big Stone to Big Stone Acquisition LLC, in exchange for $ 100 cash payment plus a promissory note of $ 2,400,000 . The transfer of ownership as a result of conversion of the Convertible Loan Agreement is before the Arkansas regulator. CCG issued a cheque of $1,250,000 dated March 15, 2024 to Big Stone AR 1, which the Company does not intend to cash as all the CCG members provided written consent on September 18, 2023 to assign the convertible agreement to Big Stone Farms AR 1, admit Big Stone Farms AR 1 as a new member and manager, amend and restate the Operating Agreement.",
+   "sha256": "8e28be07a95ebcd71b968a7c1409732176278786c421fe38a410519955423cb5"
+  },
+  {
+   "evidence_id": "ev-09f6d8ff14",
+   "accession": "0001640334-24-000994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q.htm",
+   "filed": "2024-06-20",
+   "section": "10-Q text block 347",
+   "locator": "bmmj_10q.htm#block=347;char=142749",
+   "text": "CCG issued a cheque of $1,250,000 dated March 15, 2024 to Big Stone AR 1 which the Company does not intend to cash as all the CCG members provided written consent on September 18, 2023 to assign the convertible agreement to Big Stone Farms AR 1, admit Big Stone Farms AR 1 as a new member and manager, amend and restate the Operating Agreement. On April 2, 2024, Comprehensive Care Group LLC and Susan Williams filed a complaint for declaratory judgement in Pulaski Circuit Court with the defendants listed as Body and Mind Inc., Nevada Medical Group LLC., DEP Nevada Inc. and Big Stone Farms AR 1. The complaint was filed two days before the Arkansas regulator was scheduled to approve the transfer of CCG ownership and resulted in the regulator voting to table the decision to approve a transfer.",
+   "sha256": "8e28be07a95ebcd71b968a7c1409732176278786c421fe38a410519955423cb5"
+  },
+  {
+   "evidence_id": "ev-f051717b6e",
+   "accession": "0001640334-24-000994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q.htm",
+   "filed": "2024-06-20",
+   "section": "10-Q text block 434",
+   "locator": "bmmj_10q.htm#block=434;char=177594",
+   "text": "In our assessment of the effectiveness of our internal control over financial reporting as at April 30, 2024, based on criteria for effective internal control over financial reporting described in Internal Control-Integrated Framework issued by the Committee of Sponsoring Organizations of the Treadway Commission, material weaknesses were identified regarding experienced personnel with knowledge of GAAP and the proper levels of supervision and review required to provide timely financial information. A material weakness is a deficiency, or combination of deficiencies, in internal control over financial reporting such that there is a reasonable possibility that a material misstatement of the Company\u2019s annual or interim financial statements could not be prevented or detected on a timely basis.",
+   "sha256": "8e28be07a95ebcd71b968a7c1409732176278786c421fe38a410519955423cb5"
+  },
+  {
+   "evidence_id": "ev-5692206d4e",
+   "accession": "0001640334-24-000994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1715611/000164033424000994/bmmj_10q.htm",
+   "filed": "2024-06-20",
+   "section": "10-Q text block 439",
+   "locator": "bmmj_10q.htm#block=439;char=180659",
+   "text": "On June 11, 2024, Comprehensive Care Group LLC and Susan Willams as plaintiffs filed a brief in support of motion for summary judgement against all counter claims with Body and Mind Inc., Nevada Medical Group LLC, DEP Nevada Inc and Big Stone Farms AR 1 as Defendants/Counter-Plaintiffs and Comprehensive Care Group LLC, Susan Williams, Donald J Marshall, Valecia Ootsey-Walder and Robert DeBin as Counter-Defendants. The Company and Big Stone Farms AR 1 are preparing a response and will pursue all legal options for return of management and ownership of the license. Please see note 8 for additional details. Additionally, we currently have minor, immaterial claims in process. ITEM 1A. RISK FACTORS We are a smaller reporting company as defined by Rule 12b-2 of the Exchange Act and are not required to provide the information required under this item.",
+   "sha256": "8e28be07a95ebcd71b968a7c1409732176278786c421fe38a410519955423cb5"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 1
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-08-01",
+      "end": "2024-04-30"
+     },
+     "selected": [
+      "0001640334-24-000994 10-Q 2024-06-20"
+     ],
+     "excluded_count": 26,
+     "excluded_sample": []
+    }
+   ],
+   "html_fallback": []
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001640334-24-000994",
+     "10-Q",
+     "2024-06-20",
+     "source of compared fact"
+    ],
+    [
+     "0001640334-25-000199",
+     "8-K",
+     "2025-02-06",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-09470126e0",
+     "score": 15,
+     "accession": "0001640334-24-000994",
+     "block": 37,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-18e00e5083",
+     "score": 4,
+     "accession": "0001640334-25-000199",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-efe05b73af",
+     "score": 3,
+     "accession": "0001640334-25-000199",
+     "block": 16,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-faea0a4ff3",
+     "score": 2,
+     "accession": "0001640334-25-000199",
+     "block": 17,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fb772349a4",
+     "score": 2,
+     "accession": "0001640334-25-000199",
+     "block": 20,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9aecb306fa",
+     "score": 1,
+     "accession": "0001640334-24-000994",
+     "block": 95,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-09f6d8ff14",
+     "score": 1,
+     "accession": "0001640334-24-000994",
+     "block": 347,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f051717b6e",
+     "score": 1,
+     "accession": "0001640334-24-000994",
+     "block": 434,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5692206d4e",
+     "score": 1,
+     "accession": "0001640334-24-000994",
+     "block": 439,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E42": 4
+  },
+  "total": 919
+ },
+ "sec_requests_this_run": {
+  "network": 4,
+  "cache_hit": 3
+ }
+}

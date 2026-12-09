@@ -1,0 +1,1010 @@
+{
+ "report": {
+  "case_id": "E33",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:17+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E33:0001760689-24-000046->0001760689-25-000006",
+  "confirming_evidence_ids": [
+   "ev-218a194fe8",
+   "ev-d09fe0f99c",
+   "ev-015d819e96"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E33:0001760689-24-000046->0001760689-25-000006",
+   "case_id": "E33",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001760689",
+    "entity": "Microvast Holdings, Inc.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-90019000",
+    "raw_value": "-90019000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001760689-24-000046",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930_htm.xml",
+     "locator": "xbrl:mvst-20240930_htm.xml#f-189",
+     "sha256": "54b7f67c32943c8d9ac06ba685fa346aedef41525fc139c6f32ad5f84fe2d304",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001760689",
+    "entity": "Microvast Holdings, Inc.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-113134000",
+    "raw_value": "-113134000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001760689-25-000006",
+     "form": "10-Q/A",
+     "filed": "2025-03-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+     "locator": "xbrl:mvst-20240930_htm.xml#f-190",
+     "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-23115000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001760689-25-000006"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001760689-24-000046:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001760689-25-000006:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051119",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-051119:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001760689-24-000046:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001760689-25-000006:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051119",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001760689.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-25-051119:None",
+    "sha256": "e579235bb1540fde10d9d28a03ff1d6f47a853c426fd63c5a8f02d46c7b1e667",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-197",
+    "sha256": "54b7f67c32943c8d9ac06ba685fa346aedef41525fc139c6f32ad5f84fe2d304",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-189",
+    "sha256": "54b7f67c32943c8d9ac06ba685fa346aedef41525fc139c6f32ad5f84fe2d304",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-266",
+    "sha256": "54b7f67c32943c8d9ac06ba685fa346aedef41525fc139c6f32ad5f84fe2d304",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-24-000046",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-267",
+    "sha256": "54b7f67c32943c8d9ac06ba685fa346aedef41525fc139c6f32ad5f84fe2d304",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-198",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-190",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-268",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-452[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-90019000",
+   "raw_value": "-90019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-472[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001760689-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930_htm.xml",
+    "locator": "xbrl:mvst-20240930_htm.xml#f-267",
+    "sha256": "66ace7f60a5fd709392bbc683cdc9a265bc94dc54b19cdb30feeae6ab67cfa12",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051119",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828025051119/mvst-20250930_htm.xml",
+    "locator": "xbrl:mvst-20250930_htm.xml#f-199",
+    "sha256": "40621f76561d80ac0c9ef8b5c5dcb11c5b35c7bead5668e34f8e686b80ec2fda",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051119",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828025051119/mvst-20250930_htm.xml",
+    "locator": "xbrl:mvst-20250930_htm.xml#f-195",
+    "sha256": "40621f76561d80ac0c9ef8b5c5dcb11c5b35c7bead5668e34f8e686b80ec2fda",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001760689",
+   "entity": "Microvast Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-113134000",
+   "raw_value": "-113134000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051119",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828025051119/mvst-20250930_htm.xml",
+    "locator": "xbrl:mvst-20250930_htm.xml#f-305",
+    "sha256": "40621f76561d80ac0c9ef8b5c5dcb11c5b35c7bead5668e34f8e686b80ec2fda",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d6d0269695",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 34",
+   "locator": "mvst-20240930.htm#block=34;char=13432",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | 2024 2023 2024 2023 | (As Restated) | Revenues 101,388 80,116 266,414 202,042 | Cost of revenues ( 67,776 ) ( 62,232 ) ( 188,382 ) ( 167,839 ) | Gross profit 33,612 17,884 78,032 34,203 | Operating expenses: | General and administrative expenses ( 11,841 ) ( 24,980 ) ( 59,146 ) ( 68,874 ) | Research and development expenses ( 10,692 ) ( 13,241 ) ( 32,291 ) ( 33,609 ) | Selling and marketing expenses ( 4,963 ) ( 6,031 ) ( 15,580 ) ( 16,916 ) | Impairment loss of long-lived assets ( 12 ) ( 422 ) ( 88,039 ) ( 473 ) | Total operating expenses ( 27,508 ) ( 44,674 ) ( 195,056 ) ( 119,872 ) | Subsidy income 1,082 442 2,351 1,156 | Profit/(loss) from operations 7,186 ( 26,348 ) ( 114,673 ) ( 84,513 ) | Other income and expenses: | Interest income 186 582 551 3,481 | Interest expense ( 4,290 ) ( 491 ) ( 8,116 ) ( 1,437 ) | Changes in fair value of warrant and convertible loan 2,766 ( 42 ) 1,240 ( 25 ) | Other income 7,399 127 7,864 673 | Profit/(loss) before provision for income taxes 13,247 ( 26,172 ) ( 113,134 ) ( 81,821 ) | Income tax expense \u2014 \u2014 \u2014 \u2014 | Net profit/(loss) 13,247 ( 26,172 ) ( 113,134 ) ( 81,821 ) | Less: net loss attributable to noncontrolling interests \u2014 ( 42 ) \u2014 ( 21 ) | Net profit/(loss) attributable to Microvast Holdings, Inc.'s shareholders 13,247 ( 26,130 ) ( 113,134 ) ( 81,800 ) | Net profit/(loss) per common share | Basic 0.04 ( 0.08 ) ( 0.36 ) ( 0.26 ) | Diluted 0.03 ( 0.08 ) ( 0.36 ) ( 0.26 )",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-352a108666",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 215",
+   "locator": "mvst-20240930.htm#block=215;char=107282",
+   "text": "Nine Months Ended September 30, $ Change % Change | 2024 2023 | (As Restated) | Amount in thousands | Revenues 266,414 202,042 64,372 31.9 % | Cost of revenues (188,382) (167,839) (20,543) 12.2 % | Gross profit 78,032 34,203 43,829 128.1 % | 29.3 % 16.9 % | Operating expenses: | General and administrative expenses (59,146) (68,874) 9,728 (14.1) % | Research and development expenses (32,291) (33,609) 1,318 (3.9) % | Selling and marketing expenses (15,580) (16,916) 1,336 (7.9) % | Impairment loss of long-lived assets (88,039) (473) (87,566) 18,512.9 % | Total operating expenses (195,056) (119,872) (75,184) 62.7 % | Subsidy income 2,351 1,156 1,195 103.4 % | Operating loss (114,673) (84,513) (30,160) 35.7 % | Other income and expenses: | Interest income 551 3,481 (2,930) (84.2) % | Interest expense (8,116) (1,437) (6,679) 464.8 % | Changes in fair value of warrant and convertible loan 1,240 (25) 1,265 (5060.0) % | Other income, net 7,864 673 7,191 1068.5 % | Loss before income tax (113,134) (81,821) (31,313) 38.3 % | Income tax expense \u2014 \u2014 \u2014 \u2014 % | Net loss (113,134) (81,821) (31,313) 38.3 % | Less: net loss attributable to noncontrolling interests \u2014 (21) 21 (100.0) % | Net loss attributable to Microvast Holdings, Inc.'s shareholders (113,134) (81,800) (31,334) 38.3 %",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-218a194fe8",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 18",
+   "locator": "mvst-20240930.htm#block=18;char=5293",
+   "text": "In thousands of U.S. dollars, except per share data | Nine Months Ended September 30, 2024 | As Reported As Restated | Statement of Income | Impairment loss of long-lived assets (64,924) (88,039) | Net loss (90,019) (113,134) | Net loss per common share | Net loss (90,019) (113,134) | Basic and diluted (0.28) (0.36) | Statement of Cash Flows | Net loss (90,019) (113,134) | Impairment loss from long-lived asset 64,924 88,039 | Three Months Ended September 30, 2024 | Accumulated deficit | Statements of Changes in Shareholders' Equity As Reported As Restated | Balance as of June 30, 2024 (1,000,767) (1,023,882) | Net profit 13,247 13,247 | Balance as of September 30, 2024 (987,520) (1,010,635) | Nine Months Ended September 30, 2024 | Accumulated deficit | Statements of Changes in Shareholders' Equity As Reported As Restated | Balance as of December 31, 2023 (897,501) (897,501) | Net loss (90,019) (113,134) | Balance as of September 30, 2024 (987,520) (1,010,635) | September 30, 2024 | Balance Sheet As Reported As Restated | Property, plant and equipment, net 527,160 504,045 | Accumulated deficit (987,520) (1,010,635)",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-d09fe0f99c",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 54",
+   "locator": "mvst-20240930.htm#block=54;char=19058",
+   "text": "Nine Months Ended September 30, 2024 | As Reported As Restated | Statement of Income | Impairment loss of long-lived assets ( 64,924 ) ( 88,039 ) | Net loss ( 90,019 ) ( 113,134 ) | Net loss per common share | Net loss ( 90,019 ) ( 113,134 ) | Basic and diluted ( 0.28 ) ( 0.36 ) | Statement of Cash Flows | Net loss ( 90,019 ) ( 113,134 ) | Impairment loss from long-lived asset 64,924 88,039 | Three Months Ended September 30, 2024 | Accumulated deficit | Statements of Changes in Shareholders' Equity As Reported As Restated | Balance as of June 30, 2024 ( 1,000,767 ) ( 1,023,882 ) | Net profit 13,247 13,247 | Balance as of September 30, 2024 ( 987,520 ) ( 1,010,635 ) | Nine Months Ended September 30, 2024 | Accumulated deficit | Statements of Changes in Shareholders' Equity As Reported As Restated | Balance as of December 31, 2023 ( 897,501 ) ( 897,501 ) | Net loss ( 90,019 ) ( 113,134 ) | Balance as of September 30, 2024 ( 987,520 ) ( 1,010,635 ) | September 30, 2024 | Balance Sheet As Reported As Restated | Property, plant and equipment, net 527,160 504,045 | Accumulated deficit ( 987,520 ) ( 1,010,635 )",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-e2dc2a3fad",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 44",
+   "locator": "mvst-20240930.htm#block=44;char=14758",
+   "text": "Nine Months Ended September 30, | 2024 2023 | (As Restated) | Cash flows from operating activities | Net loss ( 113,134 ) ( 81,821 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Loss on disposal of property, plant and equipment 810 832 | Interest expense 2,248 \u2014 | Depreciation of property, plant and equipment 22,442 14,643 | Amortization of land use right and intangible assets 581 593 | Noncash lease expenses 2,004 2,108 | Share-based compensation 30,289 51,641 | Changes in fair value of warrant and convertible loan ( 1,240 ) 25 | (Reversal)/ allowance of credit losses ( 237 ) ( 1,038 ) | Write-down for obsolete inventories 3,032 928 | Impairment loss from long-lived asset 88,039 473 | Product warranty 10,353 9,017 | Changes in operating assets and liabilities: | Notes receivable 9,162 ( 22,372 ) | Accounts receivable 18,157 ( 911 ) | Inventories ( 4,144 ) ( 54,473 ) | Prepaid expenses and other current assets 2,340 ( 12,666 ) | Operating lease right-of-use assets ( 1,821 ) ( 5,588 ) | Other non-current assets 9,037 ( 653 ) | Notes payable ( 7,490 ) ( 26,070 ) | Accounts payable ( 47,234 ) 53,400 | Advance from customers ( 197 ) 515 | Accrued expenses and other liabilities ( 33,094 ) ( 1,374 ) | Operating lease liabilities ( 869 ) 2,760 | Other non-current liabilities 7,679 ( 319 ) | Net cash used in operating activities ( 3,287 ) ( 70,350 ) | Cash flows from investing activities | Purchases of property, plant and equipment ( 27,366 ) ( 153,",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-da530d967b",
+   "accession": "0001760689-24-000046",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068924000046/mvst-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 37",
+   "locator": "mvst-20240930.htm#block=37;char=9883",
+   "text": "Nine Months Ended September 30, | 2024 2023 | Cash flows from operating activities | Net loss ( 90,019 ) ( 81,821 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Loss on disposal of property, plant and equipment 810 832 | Interest expense 2,248 \u2014 | Depreciation of property, plant and equipment 22,442 14,643 | Amortization of land use right and intangible assets 581 593 | Noncash lease expenses 2,004 2,108 | Share-based compensation 30,289 51,641 | Changes in fair value of warrant and convertible loan ( 1,240 ) 25 | (Reversal)/ allowance of credit losses ( 237 ) ( 1,038 ) | Write-down for obsolete inventories 3,032 928 | Impairment loss from long-lived asset 64,924 473 | Product warranty 10,353 9,017 | Changes in operating assets and liabilities: | Notes receivable 9,162 ( 22,372 ) | Accounts receivable 18,157 ( 911 ) | Inventories ( 4,144 ) ( 54,473 ) | Prepaid expenses and other current assets 2,340 ( 12,666 ) | Operating lease right-of-use assets ( 1,821 ) ( 5,588 ) | Other non-current assets 9,037 ( 653 ) | Notes payable ( 7,490 ) ( 26,070 ) | Accounts payable ( 47,234 ) 53,400 | Advance from customers ( 197 ) 515 | Accrued expenses and other liabilities ( 33,094 ) ( 1,374 ) | Operating lease liabilities ( 869 ) 2,760 | Other non-current liabilities 7,679 ( 319 ) | Net cash used in operating activities ( 3,287 ) ( 70,350 ) | Cash flows from investing activities | Purchases of property, plant and equipment ( 27,366 ) ( 153,574 ) | Purchase ",
+   "sha256": "f69f7ed41d1e5bb3c78454b5726715543daaea5fc7004da87b348c3a1b521817"
+  },
+  {
+   "evidence_id": "ev-572ea31537",
+   "accession": "0001628280-25-051119",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828025051119/mvst-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 40",
+   "locator": "mvst-20250930.htm#block=40;char=11610",
+   "text": "Nine Months Ended September 30, | 2025 2024 | Cash flows from operating activities | Net loss ( 45,757 ) ( 113,134 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Loss on disposal of property, plant and equipment 412 810 | Gain on debt restructuring ( 792 ) ( 8,157 ) | Interest expense \u2014 2,248 | Depreciation of property, plant and equipment 24,169 22,442 | Amortization of land use right and intangible assets 578 581 | Noncash lease expenses 1,962 2,004 | Share-based compensation 2,277 30,289 | Changes in fair value of warrant liability and convertible loan 91,002 ( 1,240 ) | Allowance of credit losses 1,844 ( 237 ) | Write-down for obsolete inventories 4,724 3,032 | Impairment loss from long-lived asset 1,400 88,039 | Product warranty 13,376 10,353 | Changes in operating assets and liabilities: | Notes receivable ( 18,270 ) 9,162 | Accounts receivable ( 22,960 ) 18,157 | Inventories 17,382 ( 4,144 ) | Prepaid expenses and other current assets 7,568 2,340 | Amounts due to related parties ( 5 ) \u2014 | Operating lease right-of-use assets ( 621 ) ( 1,821 ) | Other non-current assets 1,070 9,037 | Notes payable 4,225 ( 7,490 ) | Accounts payable ( 6,813 ) ( 46,882 ) | Advance from customers ( 38,176 ) ( 197 ) | Accrued expenses and other liabilities 20,289 ( 25,289 ) | Operating lease liabilities ( 1,181 ) ( 869 ) | Other non-current liabilities 1,783 7,679 | Net cash generated from/(used in) operating activities 59,486 ( 3,287 ) | Cash flows from in",
+   "sha256": "52fe5f3ed6af9449c01f500d1fb56299b8c8fadb6736b4b0f0753377fd2b1154"
+  },
+  {
+   "evidence_id": "ev-f761d6f571",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 36",
+   "locator": "mvst-20240930.htm#block=36;char=13750",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | 2024 2023 2024 2023 | (As Restated) | Net profit/(loss) 13,247 ( 26,172 ) ( 113,134 ) ( 81,821 ) | Foreign currency translation adjustment 11,473 ( 2,192 ) 3,862 ( 18,006 ) | Comprehensive profit/(loss) 24,720 ( 28,364 ) ( 109,272 ) ( 99,827 ) | Comprehensive loss attributable to non-controlling interests \u2014 ( 54 ) \u2014 ( 183 ) | Total comprehensive profit/(loss) attributable to Microvast Holding, Inc.'s shareholders 24,720 ( 28,310 ) ( 109,272 ) ( 99,644 )",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-75e5c61a37",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 39",
+   "locator": "mvst-20240930.htm#block=39;char=14093",
+   "text": "Nine Months Ended September 30, 2024 | Common Stock Additional paid-in capital Accumulated deficit Accumulated other Comprehensive loss Statutory reserves Total Microvast Holdings, Inc. Shareholders\u2019 Equity | Shares Amount | (As restated) (As restated) | Balance as of December 31, 2023 315,006,942 32 1,481,241 ( 897,501 ) ( 25,614 ) 6,032 564,190 | Net loss \u2014 \u2014 \u2014 ( 113,134 ) \u2014 \u2014 ( 113,134 ) | Issuance of common stock in connection with vesting of share-based awards 7,120,856 1 ( 1 ) \u2014 \u2014 \u2014 \u2014 | Share-based compensation \u2014 \u2014 30,391 \u2014 \u2014 \u2014 30,391 | Issuance of warrants(Note 15) \u2014 \u2014 779 \u2014 \u2014 \u2014 779 | Foreign currency translation adjustments \u2014 \u2014 \u2014 \u2014 3,862 \u2014 3,862 | Balance as of September 30, 2024 322,127,798 33 1,512,410 ( 1,010,635 ) ( 21,752 ) 6,032 486,088",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-6403c8e014",
+   "accession": "0000947871-25-000325",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000094787125000325/ss4591070_8k.htm",
+   "filed": "2025-03-20",
+   "section": "8-K text block 12",
+   "locator": "ss4591070_8k.htm#block=12;char=1330",
+   "text": "On March 16, 2025, the Audit Committee of the Board of Directors of Microvast Holdings, Inc. (the \u201cCompany\u201d), after consultation with the Company\u2019s management and its accounting advisors, concluded that the previously reported financial statements as of and for the quarterly periods ended June 30, 2024 and September 30, 2024, should no longer be relied upon due to errors in such financial statements. These errors primarily relate to the previously recorded impairment associated with the Company\u2019s industrial facility located in Clarksville, Tennessee (the \u201cClarksville Property\u201d). The Company is currently in the process of finalizing the reassessment of the impairment recorded for the Clarksville Property as of June 30, 2024. The Company continues to assess the full impact of these errors on its internal control over financial reporting and its disclosure controls and procedures.",
+   "sha256": "f411c619cf13230c282b1974ac79e24988c56a3c20e890331f78b31ea72244f2"
+  },
+  {
+   "evidence_id": "ev-015d819e96",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 30",
+   "locator": "mvst-20240930.htm#block=30;char=12919",
+   "text": "September 30, 2024 December 31, 2023 | (As Restated) | Assets | Current assets: | Cash and cash equivalents 63,585 44,541 | Restricted cash, current 40,361 37,477 | Short-term investments \u2014 5,634 | Accounts receivable (net of allowance for credit losses of $ 3,832 and $ 4,571 as of September 30, 2024 and December 31, 2023, respectively) 121,539 138,717 | Notes receivable 10,937 23,736 | Inventories, net 157,769 149,749 | Prepaid expenses and other current assets 23,483 25,752 | Held-for-sale assets 19,897 \u2014 | Total Current Assets 437,571 425,606 | Restricted cash, non-current 11,021 6,171 | Property, plant and equipment, net 504,045 620,667 | Land use rights, net 11,902 11,984 | Acquired intangible assets, net 2,788 3,136 | Operating lease right-of-use assets 19,468 19,507 | Other non-current assets 11,090 9,661 | Total Assets 997,885 1,096,732 | Liabilities | Current liabilities: | Accounts payable 65,589 112,618 | Notes payable 56,314 63,374 | Accrued expenses and other current liabilities 104,202 148,284 | Advance from customers 42,950 43,087 | Short-term bank borrowings 66,177 35,392 | Income tax payables 656 655 | Total Current Liabilities 335,888 403,410 | Long-term bonds payable 43,157 43,157 | Long-term bank borrowings 53,397 43,761 | Warrant liability 1 67 | Share-based compensation liability 119 199 | Operating lease liabilities 16,326 17,087 | Convertible loan with shareholder measured at fair value 24,423 \u2014 | Other non-current liabilities 38,486 24,861",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  },
+  {
+   "evidence_id": "ev-1889e4a3d6",
+   "accession": "0001760689-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000176068925000006/mvst-20240930.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A text block 17",
+   "locator": "mvst-20240930.htm#block=17;char=4689",
+   "text": "Accordingly, this Amendment reflects the corrected impairment charge for the year-to-date period through September 30, 2024, and updates all affected financial statements, footnotes and related disclosures to ensure consistency with the Q2 2024 Restatement. As discussed in Note 2 to the financial statements included in this Amendment, the Restatement does not affect the Company\u2019s ongoing operations or liquidity. The effects of the Restatement on the unaudited consolidated financial statements as of and for the three and nine-month period ended September 30, 2024, are as follows: Table of Contents",
+   "sha256": "d8907f4a1e73e37ec8b417c2195c08e2918c6efba2a285abf6ec4809775e8730"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 13
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001760689-24-000046 10-Q 2024-11-12",
+      "0001760689-25-000010 10-K 2025-03-31",
+      "0001760689-25-000006 10-Q/A 2025-03-31",
+      "0001760689-25-000018 10-Q 2025-05-12",
+      "0001628280-25-039643 10-Q 2025-08-11",
+      "0001628280-25-051119 10-Q 2025-11-10",
+      "0001628280-26-018264 10-K 2026-03-16"
+     ],
+     "excluded_count": 28,
+     "excluded_sample": [
+      [
+       "0001628280-26-072316",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-055372",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001760689-24-000046",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0000947871-25-000325",
+     "8-K",
+     "2025-03-20",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001760689-25-000006",
+     "10-Q/A",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-051119",
+     "10-Q",
+     "2025-11-10",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-d6d0269695",
+     "score": 29,
+     "accession": "0001760689-25-000006",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-352a108666",
+     "score": 25,
+     "accession": "0001760689-25-000006",
+     "block": 215,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-218a194fe8",
+     "score": 20,
+     "accession": "0001760689-25-000006",
+     "block": 18,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d09fe0f99c",
+     "score": 20,
+     "accession": "0001760689-25-000006",
+     "block": 54,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e2dc2a3fad",
+     "score": 12,
+     "accession": "0001760689-25-000006",
+     "block": 44,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-da530d967b",
+     "score": 11,
+     "accession": "0001760689-24-000046",
+     "block": 37,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-572ea31537",
+     "score": 11,
+     "accession": "0001628280-25-051119",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f761d6f571",
+     "score": 9,
+     "accession": "0001760689-25-000006",
+     "block": 36,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-75e5c61a37",
+     "score": 6,
+     "accession": "0001760689-25-000006",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6403c8e014",
+     "score": 5,
+     "accession": "0000947871-25-000325",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-015d819e96",
+     "score": 5,
+     "accession": "0001760689-25-000006",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1889e4a3d6",
+     "score": 4,
+     "accession": "0001760689-25-000006",
+     "block": 17,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E33": 18
+  },
+  "total": 802
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,769 @@
+{
+ "report": {
+  "case_id": "C10",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:28+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C10:0000950170-25-026688->0001193125-26-076499",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C10:0000950170-25-026688->0001193125-26-076499",
+   "case_id": "C10",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001278752",
+    "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "98819000",
+    "raw_value": "98819000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-026688",
+     "form": "10-K",
+     "filed": "2025-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231_htm.xml",
+     "locator": "xbrl:mfic-20241231_htm.xml#F_62ade539-8d9b-41b6-8a91-a249cae6df42",
+     "sha256": "7e02213369e5b46464836724a9b2a97865b2504e24533b113b1388c405930ad5",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001278752",
+    "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "98819000",
+    "raw_value": "98819000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-076499",
+     "form": "10-K",
+     "filed": "2026-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231_htm.xml",
+     "locator": "xbrl:mfic-20251231_htm.xml#F_72325028-7607-40ff-94a1-be2eecced813",
+     "sha256": "b4c4e919f1d607d521c380ee4ca1267a6b9ba3637945fdaf7f40dbf184dc9f0c",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001278752",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278752.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-026688:None",
+    "sha256": "3bcb51d79012f3ca16dc794a24e1bae0dde7f7da81c6263097f4be58454af64e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-076499",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278752.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-076499:CY2024",
+    "sha256": "3bcb51d79012f3ca16dc794a24e1bae0dde7f7da81c6263097f4be58454af64e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278752.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-026688:None",
+    "sha256": "3bcb51d79012f3ca16dc794a24e1bae0dde7f7da81c6263097f4be58454af64e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-076499",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278752.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-076499:CY2024",
+    "sha256": "3bcb51d79012f3ca16dc794a24e1bae0dde7f7da81c6263097f4be58454af64e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231_htm.xml",
+    "locator": "xbrl:mfic-20241231_htm.xml#F_62ade539-8d9b-41b6-8a91-a249cae6df42",
+    "sha256": "7e02213369e5b46464836724a9b2a97865b2504e24533b113b1388c405930ad5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231_htm.xml",
+    "locator": "xbrl:mfic-20241231_htm.xml#F_af2ea274-183e-4d7e-bdee-ec531ce5732b",
+    "sha256": "7e02213369e5b46464836724a9b2a97865b2504e24533b113b1388c405930ad5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquitySecuritiesByIndustryAxis": "mfic:MerxAviationFinanceLLCMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "14759000",
+   "raw_value": "14759000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231_htm.xml",
+    "locator": "xbrl:mfic-20241231_htm.xml#F_9aa10656-5c3a-4266-baa7-f5ef86c35cf1",
+    "sha256": "7e02213369e5b46464836724a9b2a97865b2504e24533b113b1388c405930ad5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquitySecuritiesByIndustryAxis": "mfic:ChyronHegoCorporationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-13703000",
+   "raw_value": "-13703000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-026688",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231_htm.xml",
+    "locator": "xbrl:mfic-20241231_htm.xml#F_a32dbb20-ecf7-4b6b-a983-b07d3c788c78",
+    "sha256": "7e02213369e5b46464836724a9b2a97865b2504e24533b113b1388c405930ad5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-076499",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231_htm.xml",
+    "locator": "xbrl:mfic-20251231_htm.xml#F_72325028-7607-40ff-94a1-be2eecced813",
+    "sha256": "b4c4e919f1d607d521c380ee4ca1267a6b9ba3637945fdaf7f40dbf184dc9f0c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "98819000",
+   "raw_value": "98819000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-076499",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231_htm.xml",
+    "locator": "xbrl:mfic-20251231_htm.xml#F_238d681f-1431-4376-8d0e-39c1ca51cbb7",
+    "sha256": "b4c4e919f1d607d521c380ee4ca1267a6b9ba3637945fdaf7f40dbf184dc9f0c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001278752",
+   "entity": "MIDCAP FINANCIAL INVESTMENT CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquitySecuritiesByIndustryAxis": "mfic:MerxAviationFinanceLLCMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "14759000",
+   "raw_value": "14759000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-076499",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231_htm.xml",
+    "locator": "xbrl:mfic-20251231_htm.xml#F_8e33f2a7-654a-41fa-a035-29837554f189",
+    "sha256": "b4c4e919f1d607d521c380ee4ca1267a6b9ba3637945fdaf7f40dbf184dc9f0c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-88aa26761f",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K table block 887",
+   "locator": "mfic-20241231.htm#block=887;char=516392",
+   "text": "2.1 Agreement and Plan of Merger, dated as of November 7, 2023, among the Registrant, Apollo Senior Floating Rate Fund Inc., AFT Merger Sub, Inc. and Apollo Investment Management, L.P. (for the limited purposes set forth therein) (1) | 2.2 Agreement and Plan of Merger, dated as of November 7, 2023, among the Registrant, Apollo Tactical Income Fund Inc., AIF Merger Sub, Inc. and Apollo Investment Management, L.P. (for the limited purposes set forth therein) (2) | 3.1 Articles of Amendment and Restatement (7) | 3.2 Sixth Amended and Restated Bylaws (8) | 4.1 Form of Stock Certificate (5) | 4.2 In accordance with Item 601(b)(4)(iii)(A) of Regulation S-K, certain instruments respecting long-term debt of the Registrant have been omitted but will be furnished to the SEC upon request. | 4.3 Indenture, dated as of October 9, 2012, between the Registrant and U.S. Bank National Association, as Trustee (9) | 4.4 Fourth Supplemental Indenture, dated as of March 3, 2015, relating to the 5.250% Notes due 2025, between the Registrant and U.S. Bank National Association, as Trustee (10) | 4.5 Form of 5.250% Notes due 2025 (contained in the Fourth Supplemental Indenture filed as Exhibit 4.4 hereto) (10) | 4.6 Fifth Supplemental Indenture, dated July 16, 2021, relating to the 4.500% Notes due 2026, between the Registrant and U.S. Bank National Association, as Trustee (11) | 4.7 Form of 4.500% Notes due 2026 (contained in the Fifth Supplemental Indenture filed as Exhibit 4.6 hereto) (11) | 4.8 S",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-14b7d2bd0a",
+   "accession": "0001193125-26-076499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm",
+   "filed": "2026-02-26",
+   "section": "10-K text block 76",
+   "locator": "mfic-20251231.htm#block=76;char=49154",
+   "text": "The preferred return amount is calculated after making appropriate adjustments to the Company\u2019s net asset value at the beginning of each applicable calendar quarter for Company capital issuances and distributions during the applicable calendar quarter. The amount of the Incentive Fee on Income that is paid to the Investment Adviser for a particular quarter equals the excess of the incentive fee on pre-incentive fee net investment income, so calculated less the aggregate incentive fee on pre-incentive fee net investment income that were paid to the Investment Adviser (excluding waivers, if any) in the preceding eleven calendar quarters comprising the relevant Trailing Twelve Quarters. The Company will pay the Investment Adviser an incentive fee with respect to our pre-incentive fee net investment income in each calendar quarter as follows:",
+   "sha256": "fafa51d306c640b32ba5eb756ed992a327d742689099636d14b36977cd172f88"
+  },
+  {
+   "evidence_id": "ev-d54247bd3b",
+   "accession": "0001193125-26-076499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm",
+   "filed": "2026-02-26",
+   "section": "10-K table block 912",
+   "locator": "mfic-20251231.htm#block=912;char=513421",
+   "text": "2.1 Agreement and Plan of Merger, dated as of November 7, 2023, among the Registrant, Apollo Senior Floating Rate Fund Inc., AFT Merger Sub, Inc. and Apollo Investment Management, L.P. (for the limited purposes set forth therein) (1) | 2.2 Agreement and Plan of Merger, dated as of November 7, 2023, among the Registrant, Apollo Tactical Income Fund Inc., AIF Merger Sub, Inc. and Apollo Investment Management, L.P. (for the limited purposes set forth therein) (2) | 3.1 Articles of Amendment and Restatement (7) | 3.2 Sixth Amended and Restated Bylaws (8) | 4.1 Form of Stock Certificate (5) | 4.2 In accordance with Item 601(b)(4)(iii)(A) of Regulation S-K, certain instruments respecting long-term debt of the Registrant have been omitted but will be furnished to the SEC upon request. | 4.3 Indenture, dated as of October 9, 2012, between the Registrant and U.S. Bank National Association, as Trustee (9) | 4.4 Fifth Supplemental Indenture, dated July 16, 2021, relating to the 4.500% Notes due 2026, between the Registrant and U.S. Bank National Association, as Trustee (11) | 4.5 Form of 4.500% Notes due 2026 (contained in the Fifth Supplemental Indenture filed as Exhibit 4.6 hereto) (11) | 4.6 Sixth Supplemental Indenture, dated December 13, 2023, relating to the 8.00% Notes due 2028, between the Registrant and U.S. Bank Trust Company, National Association, as Trustee (12) | 4.7 Form of 8.00% Notes due 2028 (contained in the Sixth Supplemental Indenture filed as Exhibit 4.8 hereto) (12",
+   "sha256": "fafa51d306c640b32ba5eb756ed992a327d742689099636d14b36977cd172f88"
+  },
+  {
+   "evidence_id": "ev-a5200466c8",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 746",
+   "locator": "mfic-20241231.htm#block=746;char=443059",
+   "text": "In connection with the Mergers, the Company and the Investment Adviser agreed that, for purposes of incentive fee calculations under the Investment Advisory Agreement, any amortization or accretion of any purchase premium or purchase discount to interest income or any gains or losses resulting solely from accounting adjustments to the cost basis of the assets beneficially owned by AFT and AIF assets acquired in the Mergers as required under applicable accounting guidance under ASC 805 will be excluded. 190 Table of Contents MIDCAP FINANCIAL INVESTMENT CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued) (In thousands, except share and per share data) Fee Offset On January 16, 2019, the Company and AIM entered into a fee offset agreement in connection with revenue realized by AIM and its affiliates for the management of certain aircraft assets.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-89378f7480",
+   "accession": "0001193125-26-076499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm",
+   "filed": "2026-02-26",
+   "section": "10-K text block 778",
+   "locator": "mfic-20251231.htm#block=778;char=438567",
+   "text": "As of December 31, 2024, management and performance-based incentive fees p ayable were $ 6,247 and $ 5,336 , respectively. In connection with the Mergers, the Company and the Investment Adviser agreed that, for purposes of incentive fee calculations under the Investment Advisory Agreement, any amortization or accretion of any purchase premium or purchase discount to interest income or any gains or losses resulting solely from accounting adjustments to the cost basis of the assets beneficially owned by AFT and AIF assets acquired in the Mergers as required under applicable accounting guidance under ASC 805 will be excluded.",
+   "sha256": "fafa51d306c640b32ba5eb756ed992a327d742689099636d14b36977cd172f88"
+  },
+  {
+   "evidence_id": "ev-9f20c07e2a",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 478",
+   "locator": "mfic-20241231.htm#block=478;char=338946",
+   "text": "federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud, and whether effective internal control over financial reporting was maintained in all material respects. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the financial statements.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-e8befc2d0e",
+   "accession": "0001193125-26-076499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm",
+   "filed": "2026-02-26",
+   "section": "10-K text block 472",
+   "locator": "mfic-20251231.htm#block=472;char=334644",
+   "text": "federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements and financial highlights are free of material misstatement, whether due to error or fraud. Our audits included performing procedures to assess the risks of material misstatement of the financial statements and financial highlights, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the financial statements and financial highlights.",
+   "sha256": "fafa51d306c640b32ba5eb756ed992a327d742689099636d14b36977cd172f88"
+  },
+  {
+   "evidence_id": "ev-c245aa7a61",
+   "accession": "0001193125-26-076499",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000119312526076499/mfic-20251231.htm",
+   "filed": "2026-02-26",
+   "section": "10-K text block 827",
+   "locator": "mfic-20251231.htm#block=827;char=464075",
+   "text": "The valuation is arrived using the closing price on exchange as on the relevant date. 226 Table of Contents MIDCAP FINANCIAL INVESTMENT CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued) (In thousands, except share and per share data) Senior Secured Facility On October 1, 2025 (the \"Amendment and Restatement Date\"), the Company amended and restated its senior secured, multi-currency, revolving credit facility (the \u201cSenior Secured Facility\u201d), previously amended and restated as of October 17, 2024, April 19, 2023, December 22, 2020 and November 19, 2018. The amended and restated agreement extended the final maturity date through October 1, 2030 . Lender commitments under the Senior Secured Facility decreased from $ 1,660,000 to $ 1,610,000 .",
+   "sha256": "fafa51d306c640b32ba5eb756ed992a327d742689099636d14b36977cd172f88"
+  },
+  {
+   "evidence_id": "ev-fde6d18bac",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 10",
+   "locator": "mfic-20241231.htm#block=10;char=2839",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u00a8 No x The aggregate market value of the common equity held by non-affiliates of the Registrant as of June 30, 2024 was $ 0.98 billion (based on the closing sale price of the Registrant\u2019s Common Stock on that date as reported on the NASDAQ Global Select Market). For the purposes of calculating this amount only, all executive officers and Directors are \u201caffiliates\u201d of the Registrant. As of February 24, 202 5, there were 93,780,278 shares of the Registrant\u2019s Common Stock outstanding.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-eede1444f8",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 302",
+   "locator": "mfic-20241231.htm#block=302;char=221013",
+   "text": "53 Table of Contents Risks Relating to our Debt Instruments Our senior secured credit facility begins amortizing in October 2028 and any inability to renew, extend or replace the facility could adversely impact our liquidity and ability to find new investments or maintain distributions to our stockholders. The Company has a senior secured credit facility. On October 17, 2024, the Company amended and restated its senior secured, multi-currency, revolving credit facility (the \u201cSenior Secured Facility\u201d), previously amended and restated as of April 19, 2023, December 22, 2020 and November 19, 2018. The amended and restated agreement extended the final maturity date through October 17, 2029. Lender commitments under the Senior Secured Facility will increase from $1,705,000 to $1,815,000 until December 22, 2024 and will decrease to $1,660,000 thereafter.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-dd308ae815",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 416",
+   "locator": "mfic-20241231.htm#block=416;char=299106",
+   "text": "Recent Developments On October 17, 2024, the Company amended and restated its senior secured, multi-currency, revolving credit facility (the \u201cSenior Secured Facility\u201d), previously amended and restated as of April 19, 2023, December 22, 2020 and November 19, 2018. The amended and restated agreement extended the final maturity date through October 17, 2029. Lender commitments under the Senior Secured Facility will increase from $1,705,000 to $1,815,000 until December 22, 2024 and will decrease to $1,660,000 thereafter. The Senior Secured Facility includes an \u201caccordion\u201d feature that allows the Company to increase the size of the Facility to $2,722,500. The Senior Secured Facility is secured by substantially all of the assets in the Company\u2019s portfolio, including cash and cash equivalents.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  },
+  {
+   "evidence_id": "ev-e63dfc4021",
+   "accession": "0000950170-25-026688",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278752/000095017025026688/mfic-20241231.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 799",
+   "locator": "mfic-20241231.htm#block=799;char=468285",
+   "text": "Senior Secured Facility On October 17, 2024, the Company amended and restated its senior secured, multi-currency, revolving credit facility (the \u201cSenior Secured Facility\u201d), previously amended and restated as of April 19, 2023, December 22, 2020 and November 19, 2018. The amended and restated agreement extended the final maturity date through October 17, 2029 . Lender commitments under the Senior Secured Facility will increase from $ 1,705,000 to $ 1,815,000 until December 22, 2024 and will decrease to $ 1,660,000 thereafter. The Senior Secured Facility includes an \u201caccordion\u201d feature that allows the Company to increase the size of the Facility to $ 2,722,500 . The Senior Secured Facility is secured by substantially all of the assets in the Company\u2019s portfolio, including cash and cash equivalents.",
+   "sha256": "ef83981cf6fe8dc1945d41b3e8c672d17f8d5e6bcb1be449384f3ba584c5f16b"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 7
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-026688 10-K 2025-02-25",
+      "0001193125-26-076499 10-K 2026-02-26"
+     ],
+     "excluded_count": 92,
+     "excluded_sample": [
+      [
+       "0001193125-26-447829",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-335848",
+       "10-Q",
+       "2026-08-06",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-026688",
+     "10-K",
+     "2025-02-25",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-076499",
+     "10-K",
+     "2026-02-26",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-88aa26761f",
+     "score": 10,
+     "accession": "0000950170-25-026688",
+     "block": 887,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-14b7d2bd0a",
+     "score": 9,
+     "accession": "0001193125-26-076499",
+     "block": 76,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d54247bd3b",
+     "score": 9,
+     "accession": "0001193125-26-076499",
+     "block": 912,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a5200466c8",
+     "score": 5,
+     "accession": "0000950170-25-026688",
+     "block": 746,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-89378f7480",
+     "score": 5,
+     "accession": "0001193125-26-076499",
+     "block": 778,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9f20c07e2a",
+     "score": 4,
+     "accession": "0000950170-25-026688",
+     "block": 478,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e8befc2d0e",
+     "score": 4,
+     "accession": "0001193125-26-076499",
+     "block": 472,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c245aa7a61",
+     "score": 4,
+     "accession": "0001193125-26-076499",
+     "block": 827,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fde6d18bac",
+     "score": 3,
+     "accession": "0000950170-25-026688",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-eede1444f8",
+     "score": 3,
+     "accession": "0000950170-25-026688",
+     "block": 302,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dd308ae815",
+     "score": 3,
+     "accession": "0000950170-25-026688",
+     "block": 416,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e63dfc4021",
+     "score": 3,
+     "accession": "0000950170-25-026688",
+     "block": 799,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C10": 7
+  },
+  "total": 1029
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

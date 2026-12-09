@@ -1,0 +1,562 @@
+{
+ "report": {
+  "case_id": "E04",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:01+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E04:0001493152-24-046833->0001493152-25-024255",
+  "confirming_evidence_ids": [
+   "ev-5995578209"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E04:0001493152-24-046833->0001493152-25-024255",
+   "case_id": "E04",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001688126",
+    "entity": "THE CRYPTO COMPANY",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3333613",
+    "raw_value": "-3333613",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-046833",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000220",
+     "sha256": "db2588eb5f1eee7afe4056ac5161abf3bfca997085d06ea7dc6a6a019d9f99f2",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001688126",
+    "entity": "THE CRYPTO COMPANY",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-5905168",
+    "raw_value": "-5905168",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-25-024255",
+     "form": "10-Q",
+     "filed": "2025-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q_htm.xml",
+     "locator": "xbrl:form10-q_htm.xml#Fact000230",
+     "sha256": "c5b40b7769442f883c817f8b1b90b140039f3868bbd2330ac20322ef262ecf1b",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-2571555",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001688126",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3333613",
+   "raw_value": "-3333613",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-046833",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001688126.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-046833:None",
+    "sha256": "7c439463fdf093781bb290fe43e6223b24846d951f5d8a65df6a5c6b9fbb6072",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001688126",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-5905168",
+   "raw_value": "-5905168",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-024255",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001688126.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-25-024255:None",
+    "sha256": "7c439463fdf093781bb290fe43e6223b24846d951f5d8a65df6a5c6b9fbb6072",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001688126",
+   "entity": "THE CRYPTO COMPANY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3333613",
+   "raw_value": "-3333613",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-046833",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000349",
+    "sha256": "db2588eb5f1eee7afe4056ac5161abf3bfca997085d06ea7dc6a6a019d9f99f2",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001688126",
+   "entity": "THE CRYPTO COMPANY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3333613",
+   "raw_value": "-3333613",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-046833",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000220",
+    "sha256": "db2588eb5f1eee7afe4056ac5161abf3bfca997085d06ea7dc6a6a019d9f99f2",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001688126",
+   "entity": "THE CRYPTO COMPANY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5905168",
+   "raw_value": "-5905168",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-024255",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q_htm.xml",
+    "locator": "xbrl:form10-q_htm.xml#Fact000230",
+    "sha256": "c5b40b7769442f883c817f8b1b90b140039f3868bbd2330ac20322ef262ecf1b",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-5995578209",
+   "accession": "0001493152-25-024255",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 26",
+   "locator": "form10-q.htm#block=26;char=5002",
+   "text": "For the three For the three For the nine For the nine | months ended months ended months ended months ended | September 30, 2025 September 30, 2024 September 30, 2025 September 30, 2024 | (Restated) (Restated) | Revenue: | Services 7,123 10,299 14,209 35,946 | Cost of services - 7,361 - 16,619 | Gross margin 7,123 2,938 14,209 19,327 | Operating expenses: | General and administrative expenses 292,918 309,364 918,316 996,017 | Share-based compensation 62,404 2,751,622 690,877 4,458,322 | Change in the fair market value of cryptocurrency 38,190 - 38,190 - | Total operating expenses 393,512 3,060,986 1,647,383 5,454,339 | Operating loss ( 386,389 ( 3,058,048 ( 1,633,174 ( 5,435,012 | Other income and expense | Gain on the forgiveness of debt 62,070 - 191,200 - | Loss on the extinguishment of debt ( 768,350 - ( 925,925 - | Gain on the sale of property - - 10,000 - | Interest expense ( 538,348 ( 76,807 ( 892,826 ( 470,156 | total other expense ( 1,244,628 ( 76,807 ( 1,617,551 ( 470,156 | Loss before provision for income taxes ( 1,631,017 ( 3,134,855 ( 3,250,725 ( 5,905,168 | Provision for income taxes - - - - | Net (loss) ( 1,631,017 ( 3,134,855 ( 3,250,725 ( 5,905,168 | Net (loss) per share ( 0.00 ( 0.00 ( 0.00 ( 0.00 | Weighted average common shares outstanding \u2013 basic and diluted 3,485,390,921 2,007,990,481 3,383,682,064 1,339,764,794",
+   "sha256": "08c7a8f1928d5a6f9b414673c03b49a37d5c8e5d8d86195f5fcf71b0939421a0"
+  },
+  {
+   "evidence_id": "ev-0cd2607620",
+   "accession": "0001493152-25-024255",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 30",
+   "locator": "form10-q.htm#block=30;char=5200",
+   "text": "Total | Common stock Paid in Accumulated Stockholders\u2019 | Shares Amount capital Deficit Deficit | Balance, December 31, 2023 -Restated 565,709,873 565,321 39,932,216 ( 45,925,846 ( 5,428,309 | Additional paid in capital 3,000 3,000 | Common stock issued for note conversion 505,789,961 505,790 323,919 829,709 | Net loss ( 1,091,905 | Balance, March 31, 2024 -Restated 1,071,499,834 1,071,111 40,259,135 ( 47,017,751 ( 5,687,505 | Common stock issued for debt conversion 910,431,788 910,432 332,732 1,243,164 | Debt discount for warrants 17,998 17,998 | Net loss ( 874,395 ( 874,395 | Balance, June 30, 2024 -Restated 1,981,931,622 1,981,543 40,609,865 ( 47,892,146 ( 5,300,738 | Common stock issued for debt conversion 331,039,292 331,427 32,359 363,787 | Net loss ( 3,134,855 ( 3,134,855 | Balance , September 30, 2024 -Restated 2,312,970,914 2,312,970 40,642,224 ( 51,027,001 ( 8,071,807",
+   "sha256": "08c7a8f1928d5a6f9b414673c03b49a37d5c8e5d8d86195f5fcf71b0939421a0"
+  },
+  {
+   "evidence_id": "ev-97fd9a6e10",
+   "accession": "0001493152-24-046833",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 37",
+   "locator": "form10-q.htm#block=37;char=5766",
+   "text": "For the Period Ended | September 30, 2024 September 30, 2023 | Cash flows from operating activities: | Net (loss) ( 3,333,613 ( 3,922,996 | Adjustments to reconcile net loss to net cash used in operations: | Depreciation and amortization 21,666 32,499 | Share-based compensation 1,243,502 620,298 | Debt discount for warrants 20,997 2,031,499 | Loss on disposal of equipment - 31,000 | Change in operating assets and liabilities: | Prepaid expenses 27,285 77,567 | Accrued payroll -officers 270,000 360,000 | Accounts payable and accrued expenses 354,364 6,518 | Net cash (used in) operating activities ( 1,395,798 ( 763,615 | Cash flows from financing activities: | Proceeds from loans payable 571,936 - | Payment of notes payable - ( 195,702 | Proceeds from issuance of notes payable 757,554 844,146 | Proceeds from common stock issuance - 25,000 | Net cash provided by financing activities 1,329,490 673,444 | Net (decrease) in cash and cash equivalents ( 66,308 ( 90,171 | Cash and cash equivalents at the beginning of the period 72,970 110,606 | Cash and cash equivalents at the end of the period 6,662 20,435 | SUPPLEMENTAL DISCLOSURE OF CASH FLOW INFORMATION: | Common stock issued for convertible debt 1,255,659 -",
+   "sha256": "917a60b6a2f757aa53eeee3c0272a92513a81008486de6c4cdbab093da2236b5"
+  },
+  {
+   "evidence_id": "ev-3951d197ce",
+   "accession": "0001493152-25-024255",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 35",
+   "locator": "form10-q.htm#block=35;char=5399",
+   "text": "For the nine For the nine | months ended months ended | September 30, 2025 September 30, 2024 | Cash flows from operating activities: | Net (loss) ( 3,250,725 ( 5,905,168 | Adjustments to reconcile net loss to net cash used in operations: | Loss on the extinguishment of debt 925,925 - | Share-based compensation 690,877 4,547,212 | Warrants issued for financing fee 167,704 - | Gain on the forgiveness of debt ( 191,200 - | Common stock issued as a financing fee 491,441 - | Cryptocurrency ( 1,018,554 - | Amortization of note discount 55,360 20,997 | Prepaid expenses - 27,285 | Accounts payable and accrued expenses 1,067,137 832,302 | Net cash (used in) operating activities ( 1,062,035 ( 477,372 | Cash flows from financing activities: | Payment of notes payable ( 472 - | Proceeds from the issuance of convertible notes 1,010,780 - | Proceeds from issuance of notes payable 496,918 411,064 | Net cash provided by financing activities 1,507,226 411,064 | Net increase (decrease) in cash and cash equivalents 445,191 ( 66,308 | Cash and cash equivalents at the beginning of the period 1,763 72,970 | Cash and cash equivalents at the end of the period 446,954 6,662 | SUPPLEMENTAL DISCLOSURE OF CASH FLOW INFORMATION: | Common stock issued for convertible debt 1,250,000 1,255,659",
+   "sha256": "08c7a8f1928d5a6f9b414673c03b49a37d5c8e5d8d86195f5fcf71b0939421a0"
+  },
+  {
+   "evidence_id": "ev-b4d2bad7d5",
+   "accession": "0001641172-25-014329",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225014329/form8-k.htm",
+   "filed": "2025-06-09",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=2792",
+   "text": "The Company and Bush determined that the Company\u2019s financial statements for the year ended December 31, 2023 would need to be restated. The Company worked expeditiously to conclude its analysis and complete any required restatement of its financial statements for the periods indicated as soon as practicable. On June 2, 2025, the Company filed an amendment to the 2023 Form 10-K in order to give effect to the restated financial statements. In addition, these matters referred to above may represent a material weakness in the Company\u2019s internal controls. The Company\u2019s management and board of directors have discussed the matters disclosed in this Item 4.02 with Bush, the Company\u2019s independent registered public accounting firm. The information in this Item 4.02 is furnished solely pursuant to Item 4.02.",
+   "sha256": "aed1b36ddd0ab180d52958658ceb19034b71abbafad5cffcd39a061b0015d321"
+  },
+  {
+   "evidence_id": "ev-2292f44b36",
+   "accession": "0001641172-25-018173",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225018173/form8-ka.htm",
+   "filed": "2025-07-08",
+   "section": "8-K/A text block 15",
+   "locator": "form8-ka.htm#block=15;char=3428",
+   "text": "The Company and Bush determined that the Company\u2019s financial statements for the year ended December 31, 2023 would need to be restated. The Company worked expeditiously to conclude its analysis and complete any required restatement of its financial statements for the periods indicated as soon as practicable. On June 2, 2025, the Company filed an amendment to the 2023 Form 10-K in order to give effect to the restated financial statements. In addition to the restatements of the Company\u2019s financial statements for the year ended December 31, 2023, as previously disclosed, the Company has also determined that the financial statements for the fiscal quarters ended March 31, 2024, June 30, 2024, and September 30, 2024 required adjustments and should no longer be relied upon.",
+   "sha256": "41605061afa7c6764ef299466b3e6210a216013c468ebbd04f160af8177d4df0"
+  },
+  {
+   "evidence_id": "ev-d2fa2e3156",
+   "accession": "0001641172-25-022034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225022034/form8-ka.htm",
+   "filed": "2025-08-04",
+   "section": "8-K/A text block 13",
+   "locator": "form8-ka.htm#block=13;char=3406",
+   "text": "The Company and Bush determined that the Company\u2019s financial statements for the year ended December 31, 2023 would need to be restated. The Company worked expeditiously to conclude its analysis and complete any required restatement of its financial statements for the periods indicated as soon as practicable. On June 2, 2025, the Company filed an amendment to the 2023 Form 10-K in order to give effect to the restated financial statements. In addition to the restatements of the Company\u2019s financial statements for the year ended December 31, 2023, as previously disclosed, the Company has also determined that the financial statements for the fiscal quarters ended March 31, 2023, June 30, 2023, and September 30, 2023, required adjustments and should no longer be relied upon.",
+   "sha256": "1c4cce21a3387b447b8d9f8e724be36f7f4991ae97b7bcb742e7f01a0495189d"
+  },
+  {
+   "evidence_id": "ev-504284e012",
+   "accession": "0001641172-25-018173",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225018173/form8-ka.htm",
+   "filed": "2025-07-08",
+   "section": "8-K/A text block 10",
+   "locator": "form8-ka.htm#block=10;char=1277",
+   "text": "Explanatory Note The Crypto Company (the \u201cCompany\u201d) filed a Current Report on Form 8-K with the Securities and Exchange Commission on June 9, 2025 (the \u201cOriginal Form 8-K\u201d), disclosing the restatement of the Company\u2019s financial statements as of and for the year ended December 31, 2023. This amendment to the Original Form 8-K (\u201cAmendment No. 1\u201d) is being filed amend and restate the Item 4.02 disclosure to include the fiscal 2024 interim periods that should no longer be relied upon as a result of adjustments made to the previously issued interim financial statements for 2024.",
+   "sha256": "41605061afa7c6764ef299466b3e6210a216013c468ebbd04f160af8177d4df0"
+  },
+  {
+   "evidence_id": "ev-89cd03cb3e",
+   "accession": "0001641172-25-022034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225022034/form8-ka.htm",
+   "filed": "2025-08-04",
+   "section": "8-K/A text block 9",
+   "locator": "form8-ka.htm#block=9;char=1266",
+   "text": "Explanatory Note The Crypto Company (the \u201cCompany\u201d) filed a Current Report on Form 8-K with the Securities and Exchange Commission on June 9, 2025 (the \u201cOriginal Form 8-K\u201d), disclosing the restatement of the Company\u2019s financial statements as of and for the year ended December 31, 2023. This amendment to the Original Form 8-K (\u201cAmendment No. 2\u201d) is being filed amend and restate the Item 4.02 disclosure to include the fiscal 2023 interim periods that should no longer be relied upon as a result of adjustments made to the previously issued interim financial statements for 2023.",
+   "sha256": "1c4cce21a3387b447b8d9f8e724be36f7f4991ae97b7bcb742e7f01a0495189d"
+  },
+  {
+   "evidence_id": "ev-ce20e8cdd1",
+   "accession": "0001493152-26-029921",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315226029921/form8-k.htm",
+   "filed": "2026-06-24",
+   "section": "8-K text block 10",
+   "locator": "form8-k.htm#block=10;char=2118",
+   "text": "Based on this determination, Beckles recommended that the Company undertake a re-audit of its financial statements for such period. The Company intends to correct this error by filing an amendment to the Original Filing. The Audit Committee, the Board, and management have discussed the matters disclosed in this Item 4.02 with Beckles. Cautionary Statement Regarding Forward-Looking Statements This Current Report on Form 8-K contains forward-looking statements which include, but are not limited to, the expected adjustments and impacts to the Company\u2019s financial statements as a result of the determination described under Item 4.02 above. These forward-looking statements are subject to the safe harbor provisions under the Private Securities Litigation Reform Act of 1995. The Company\u2019s expectations and beliefs regarding these matters may not materialize.",
+   "sha256": "b51400a565698b5015199bb3635f815e56d589f4866b5835433853f19b03a2e0"
+  },
+  {
+   "evidence_id": "ev-06a7b9a741",
+   "accession": "0001493152-26-029921",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000149315226029921/form8-k.htm",
+   "filed": "2026-06-24",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=1243",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On June 24, 2026, the Audit Committee of the Board of Directors (the \u201cBoard\u201d) of The Crypto Company, Inc. (the \u201cCompany\u201d), in consultation with the Board, management, and the Company\u2019s independent registered public accounting firm, Beckles & Co. (\u201cBeckles\u201d), concluded that the Company\u2019s previously issued audited financial statements for the fiscal year ended December 31, 2024, included in the Company\u2019s Annual Report on Form 10-K filed with the Securities and Exchange Commission (the \u201cSEC\u201d) on June 13, 2025 (the \u201cOriginal Filing\u201d), should no longer be relied upon. Beckles determined that, for the year ended December 31, 2024, the Company had inadvertently failed to record a derivative liability of $1,319,366 related to certain convertible debt.",
+   "sha256": "b51400a565698b5015199bb3635f815e56d589f4866b5835433853f19b03a2e0"
+  },
+  {
+   "evidence_id": "ev-082a1c3bea",
+   "accession": "0001641172-25-014329",
+   "url": "https://www.sec.gov/Archives/edgar/data/1688126/000164117225014329/form8-k.htm",
+   "filed": "2025-06-09",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=1244",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On May 3, 2024, the Securities and Exchange Commission (the \u201cSEC\u201d) entered an order barring BF Borgers CPA PC (\u201cBorgers\u201d), the Company\u2019s then independent registered public accounting firm, from appearing or practicing before the SEC as an accountant. As a result, Borgers could no longer act as the Company\u2019s independent registered public accounting firm and effective May 8, 2024, the Company dismissed Borgers as its independent registered public accounting firm and reported the dismissal in a Current Report on Form 8-K filed with the SEC on May 9, 2024.",
+   "sha256": "aed1b36ddd0ab180d52958658ceb19034b71abbafad5cffcd39a061b0015d321"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 3
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001493152-24-046833 10-Q 2024-11-19",
+      "0001641172-25-015110 10-K 2025-06-13",
+      "0001641172-25-015699 10-Q 2025-06-20",
+      "0001641172-25-024368 10-Q 2025-08-15",
+      "0001493152-25-024255 10-Q 2025-11-19",
+      "0001493152-26-029927 10-K 2026-06-24",
+      "0001493152-26-029925 10-K/A 2026-06-24"
+     ],
+     "excluded_count": 39,
+     "excluded_sample": [
+      [
+       "0001493152-26-052361",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-039262",
+       "10-Q",
+       "2026-08-19",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-033087",
+       "10-Q",
+       "2026-07-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-046833",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-014329",
+     "8-K",
+     "2025-06-09",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-018173",
+     "8-K/A",
+     "2025-07-08",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-022034",
+     "8-K/A",
+     "2025-08-04",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-024255",
+     "10-Q",
+     "2025-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-26-029921",
+     "8-K",
+     "2026-06-24",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-5995578209",
+     "score": 18,
+     "accession": "0001493152-25-024255",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0cd2607620",
+     "score": 10,
+     "accession": "0001493152-25-024255",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-97fd9a6e10",
+     "score": 7,
+     "accession": "0001493152-24-046833",
+     "block": 37,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3951d197ce",
+     "score": 7,
+     "accession": "0001493152-25-024255",
+     "block": 35,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b4d2bad7d5",
+     "score": 6,
+     "accession": "0001641172-25-014329",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2292f44b36",
+     "score": 5,
+     "accession": "0001641172-25-018173",
+     "block": 15,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d2fa2e3156",
+     "score": 5,
+     "accession": "0001641172-25-022034",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-504284e012",
+     "score": 4,
+     "accession": "0001641172-25-018173",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-89cd03cb3e",
+     "score": 4,
+     "accession": "0001641172-25-022034",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ce20e8cdd1",
+     "score": 4,
+     "accession": "0001493152-26-029921",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-06a7b9a741",
+     "score": 3,
+     "accession": "0001493152-26-029921",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-082a1c3bea",
+     "score": 2,
+     "accession": "0001641172-25-014329",
+     "block": 9,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 22
+ }
+}

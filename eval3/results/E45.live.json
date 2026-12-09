@@ -1,0 +1,840 @@
+{
+ "report": {
+  "case_id": "E45",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:49:47+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E45:0001641172-25-000763->0001641172-25-011711",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E45:0001641172-25-000763->0001641172-25-011711",
+   "case_id": "E45",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001952853",
+    "entity": "Massimo Group",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "3154207",
+    "raw_value": "3154207",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-000763",
+     "form": "10-K",
+     "filed": "2025-03-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000265",
+     "sha256": "412407fa19e968b48dcbb660f568c4d1d5b8447bd643532d73324b0992d3a29a",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001952853",
+    "entity": "Massimo Group",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1761909",
+    "raw_value": "1761909",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-011711",
+     "form": "10-K/A",
+     "filed": "2025-05-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+     "locator": "xbrl:form10-ka_htm.xml#Fact000268",
+     "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-1392298",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001641172-25-011711"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001952853",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "3154207",
+   "raw_value": "3154207",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-000763",
+    "form": "10-K",
+    "filed": "2025-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001952853.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-000763:None",
+    "sha256": "818db45ecfeeb1c1f80b396d3454382f9a88a5fed890816fccb7d37ed66d3583",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001952853.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-011711:None",
+    "sha256": "818db45ecfeeb1c1f80b396d3454382f9a88a5fed890816fccb7d37ed66d3583",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-013862",
+    "form": "10-K",
+    "filed": "2026-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001952853.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-013862:CY2024",
+    "sha256": "818db45ecfeeb1c1f80b396d3454382f9a88a5fed890816fccb7d37ed66d3583",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "3154207",
+   "raw_value": "3154207",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-000763",
+    "form": "10-K",
+    "filed": "2025-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000375",
+    "sha256": "412407fa19e968b48dcbb660f568c4d1d5b8447bd643532d73324b0992d3a29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "3154207",
+   "raw_value": "3154207",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-000763",
+    "form": "10-K",
+    "filed": "2025-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000265",
+    "sha256": "412407fa19e968b48dcbb660f568c4d1d5b8447bd643532d73324b0992d3a29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000378",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000268",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "3154207",
+   "raw_value": "3154207",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000710[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1392298",
+   "raw_value": "-1392298",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000711[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "MAMO:UTVsAndATVsElectricBikesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "3892813",
+   "raw_value": "3892813",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001793",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "MAMO:PontoonBoatsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2130904",
+   "raw_value": "-2130904",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-011711",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001794",
+    "sha256": "0903e5d0acdb2ef2854ffb31dc061495a276a4d3d7e58a025b8edebb02c421cf",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-013862",
+    "form": "10-K",
+    "filed": "2026-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000149315226013862/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000350",
+    "sha256": "9572bcf23a5edcc54aec1ce9b96fa58c5a171c87ab149f34ba74b4bf348c75c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001952853",
+   "entity": "Massimo Group",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1761909",
+   "raw_value": "1761909",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-013862",
+    "form": "10-K",
+    "filed": "2026-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1952853/000149315226013862/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000275",
+    "sha256": "9572bcf23a5edcc54aec1ce9b96fa58c5a171c87ab149f34ba74b4bf348c75c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-455baf6bea",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 530",
+   "locator": "form10-ka.htm#block=530;char=249921",
+   "text": "For the Years Ended | December 31, | 2024 2023 | (Restated) | Revenues 109,325,742 115,037,544 | Cost of revenues 76,865,803 79,126,454 | Gross profit 32,459,939 35,911,090 | Operating expenses: | Selling expense 9,804,547 9,761,090 | General and administrative 16,489,530 13,227,106 | Impairment of advance to suppliers 772,780 - | Research and development 343,493 - | Total operating expenses 27,410,350 22,988,196 | Income from operations 5,049,589 12,922,894 | Other income (expense): | Other income, net 1,110,837 140,866 | Loss on litigation ( 3,645,092 - | Interest expense ( 98,667 ( 518,731 | Total other (expense) income, net ( 2,632,922 ( 377,865 | Income before income taxes 2,416,667 12,545,029 | Provision for income taxes 654,758 2,129,804 | Net income and comprehensive income 1,761,909 10,415,225 | Earnings per Share \u2013 basic 0.04 0.26 | Weighted average shares outstanding \u2013 basic 41,010,654 40,000,000 | Earnings per Share \u2013 diluted 0.04 0.26 | Weighted average shares outstanding \u2013 diluted 41,161,849 40,000,000",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-0a4f531a4a",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 334",
+   "locator": "form10-ka.htm#block=334;char=167782",
+   "text": "For the years ended December 31, | 2024 (restated) 2023 | Amount As % of Sales Amount As % of Sales Amount Increase (Decrease) Percentage Increase (Decrease) | Sales 109,325,742 100.0 % 115,037,544 100.0 % (5,711,802 (5.0 )% | Cost of sales 76,865,803 70.3 % 79,126,454 68.8 % (2,260,651 (2.9 )% | Gross profit 32,459,939 29.7 % 35,911,090 31.2 % (3,451,151 (9.6 )% | Operating expenses | Selling expenses 9,804,547 9.0 % 9,761,090 8.5 % 43,457 0.4 % | General and administrative expenses 16,489,530 15.1 % 13,227,106 11.5 % 3,262,424 24.7 % | Impairment of advance to suppliers 772,780 0.7 % - - 772,780 NA | Research and development 343,493 0.3 % - - 343,493 NA | Total operating expenses 27,410,350 25.1 % 22,988,196 20.0 % 4,422,154 19.2 % | Income from operations 5,049,589 4.6 % 12,922,894 11.2 % (7,873,305 (60.9 )% | Other income (expenses) | Other income, net 1,110,837 1.0 % 140,866 0.1 % 969,971 688.6 % | Loss on litigation (3,645,092 (3.3 )% - - (3,645,092 NA | Interest expense (98,667 (0.1 )% (518,731 (0.5 )% 420,064 (81.0 )% | Total other expenses, net (2,632,922 (2.4 )% (377,865 (0.3 )% (2,255,057 596.8 % | Income before income taxes 2,416,667 2.2 % 12,545,029 10.9 % (10,128,362 (80.7 )% | Provision for income taxes 654,758 0.6 % 2,129,804 1.9 % (1,475,046 (69.3 )% | Net income 1,761,909 1.6 % 10,415,225 9.1 % (8,653,316 (83.1 )%",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-0bb12fd91e",
+   "accession": "0001641172-25-000763",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k.htm",
+   "filed": "2025-03-26",
+   "section": "10-K text block 565",
+   "locator": "form10-k.htm#block=565;char=265831",
+   "text": "Liabilities for uncertain income tax positions are recognized based on a two-step approach. The first step is to evaluate whether an income tax position has met the recognition threshold by determining if the weight of available evidence indicates that it is more likely than not to be sustained upon examination. The second step is to measure the income tax position that has met the recognition threshold as the largest amount that is more than 50% likely of being realized upon settlement. The Company continually assesses the likelihood and amount of potential adjustments and adjusts the income tax provisions, income taxes payable and deferred income taxes in the period in which the facts that give rise to a revision become known. The Company recognizes interest and penalties related to uncertain income tax positions as interest expense.",
+   "sha256": "8b7c28aa3a1140a92919bd1414d7990536d19fa656ff95dcecd70d5f04bcc4a8"
+  },
+  {
+   "evidence_id": "ev-eed4c5fd57",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A text block 602",
+   "locator": "form10-ka.htm#block=602;char=276768",
+   "text": "Liabilities for uncertain income tax positions are recognized based on a two-step approach. The first step is to evaluate whether an income tax position has met the recognition threshold by determining if the weight of available evidence indicates that it is more likely than not to be sustained upon examination. The second step is to measure the income tax position that has met the recognition threshold as the largest amount that is more than 50% likely of being realized upon settlement. The Company continually assesses the likelihood and amount of potential adjustments and adjusts the income tax provisions, income taxes payable and deferred income taxes in the period in which the facts that give rise to a revision become known. The Company recognizes interest and penalties related to uncertain income tax positions as interest expense.",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-0c616177d6",
+   "accession": "0001493152-26-013862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000149315226013862/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 523",
+   "locator": "form10-k.htm#block=523;char=250567",
+   "text": "Year Ended December 31, | 2025 2024 | Cash flows from operating activities: | Net income 1,509,341 1,761,909 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation 141,542 129,598 | Non-cash operating lease expense 2,097,586 1,580,173 | Amortization of finance lease right-of-use assets 44,192 41,748 | Unrealized loss on Crypto assets 92,337 - | (Reversal of) provision of allowance for expected credit loss 109,682 ( 173,168 | Gain on disposal of property and equipment - ( 36,001 | Addition of inventories reserve, net - 30,000 | Impairment of advance to suppliers - 772,780 | Loss on litigation - 3,645,092 | Amortization of share-based compensation related to options granted 191,565 224,190 | Amortization of share-based compensation related to RSU granted 307,379 922,399 | Common stock issued for services - 48,444 | Deferred income tax recovery ( 1,961,217 ( 992,013 | Changes in operating assets and liabilities: | Accounts receivable ( 610,082 4,912,976 | Inventories 1,251,087 ( 1,487,728 | Advance to suppliers ( 94,327 717,472 | Prepaid and other current assets ( 1,310,825 ( 632,423 | Due from a related party 8,576 ( 8,576 | Accounts payables ( 1,845,886 ( 761,764 | Other payable, accrued expense and other current liabilities 64,492 82,135 | Tax payable 2,467,184 ( 1,048,820 | Accrued warranty liabilities ( 350,758 ( 115,560 | Accrued return liabilities ( 249,422 ( 21,688 | Contract liabilities 159,172 ( 1,385,412 | Lease liabilities ",
+   "sha256": "6f60eaaa5930624b7626c079ad68762c4da6dbfa722aa2ca916f865af85fc63d"
+  },
+  {
+   "evidence_id": "ev-71d0bbff3b",
+   "accession": "0001493152-26-013862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000149315226013862/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K text block 569",
+   "locator": "form10-k.htm#block=569;char=274514",
+   "text": "Liabilities for uncertain income tax positions are recognized based on a two-step approach. The first step is to evaluate whether an income tax position has met the recognition threshold by determining if the weight of available evidence indicates that it is more likely than not to be sustained upon examination. The second step is to measure the income tax position that has met the recognition threshold as the largest amount that is more than 50% likely of being realized upon settlement. The Company continually assesses the likelihood and amount of potential adjustments and adjusts the income tax provisions, income taxes payable and deferred income taxes in the period in which the facts that give rise to a revision become known. The Company recognizes interest and penalties related to uncertain income tax positions as interest expense.",
+   "sha256": "6f60eaaa5930624b7626c079ad68762c4da6dbfa722aa2ca916f865af85fc63d"
+  },
+  {
+   "evidence_id": "ev-6eabba12a9",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 538",
+   "locator": "form10-ka.htm#block=538;char=250424",
+   "text": "Year Ended December 31, | 2024 2023 | (restated) | Cash flows from operating activities: | Net income 1,761,909 10,415,225 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation 129,598 151,512 | Non-cash operating lease expense 1,580,173 974,973 | Amortization of finance lease right-of-use assets 41,748 42,113 | Write-off of accounts receivable - 598,434 | (Reversal of) provision of allowance for expected credit loss ( 173,168 203,301 | Gain on disposal of property and equipment ( 36,001 ( 15,777 | Addition of inventories reserve, net 30,000 439,900 | Impairment of advance to suppliers 772,780 | Loss on litigation 3,645,092 \u2013 | Amortization of share-based compensation related to options granted 224,190 \u2013 | Amortization of share-based compensation related to RSU granted 922,399 \u2013 | Common stock issued for services 48,444 | Deferred income tax recovery ( 992,013 ( 134,601 | Changes in operating assets and liabilities: | Accounts receivable 4,912,976 ( 3,536,449 | Inventories ( 1,487,728 ( 2,477,862 | Advance to suppliers 717,472 1,388,084 | Prepaid and other current assets ( 632,423 ( 566,370 | Due from a related party ( 8,576 \u2013 | Accounts payables ( 761,764 1,356,453 | Other payable, accrued expense and other current liabilities 82,135 ( 303,959 | Tax payable ( 1,048,820 2,121,083 | Accrued warranty liabilities ( 115,560 358,582 | Accrued return liabilities ( 21,688 ( 273,262 | Contract liabilities ( 1,385,412 1,139,137 | Lease liab",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-d8ae7d7681",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 554",
+   "locator": "form10-ka.htm#block=554;char=255500",
+   "text": "Year Ended December 31, 2024 | As Previously Stated Restatement Adjustments As Restated | Revenues 111,209,142 ( 1,883,400 109,325,742 | Gross profit 34,343,339 ( 1,883,400 32,459,939 | General and administrative 16,610,528 ( 120,998 16,489,530 | Total operating expenses 27,531,348 ( 120,998 27,410,350 | Income from operations 6,811,991 ( 1,762,402 5,049,589 | Income before income taxes 4,179,069 ( 1,762,402 2,416,667 | Provision for income taxes 1,024,862 ( 370,104 654,758 | Net income and comprehensive income 3,154,207 ( 1,392,298 1,761,909 | Weighted average shares outstanding \u2013 basic 0.08 ( 0.04 0.04 | Weighted average shares outstanding \u2013 diluted 0.08 ( 0.04 0.04",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-e37714a16c",
+   "accession": "0001641172-25-000763",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k.htm",
+   "filed": "2025-03-26",
+   "section": "10-K text block 363",
+   "locator": "form10-k.htm#block=363;char=180925",
+   "text": "Allowance for credit loss We considered various factors, including nature, historical collection experience, the age of the accounts receivable balances and the contract assets, credit quality and specific risk characteristics of its customers, current economic conditions, forecasts of future economic conditions, reversion period, and qualitative and quantitative adjustments to develop an estimate of credit losses. We have adopted loss rate method to calculate the credit loss and considered the relevant factors of the historical and future conditions of the Company to make reasonable estimation of the risk rate. For accounts receivable aged less than one year and non-overdue contract assets, we use the loss rate method, which is a combination of historical rate method and adjustment rate method, to estimate the credit loss.",
+   "sha256": "8b7c28aa3a1140a92919bd1414d7990536d19fa656ff95dcecd70d5f04bcc4a8"
+  },
+  {
+   "evidence_id": "ev-17d077af8e",
+   "accession": "0001641172-25-000763",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225000763/form10-k.htm",
+   "filed": "2025-03-26",
+   "section": "10-K table block 519",
+   "locator": "form10-k.htm#block=519;char=241822",
+   "text": "Year Ended December 31, | 2024 2023 | Cash flows from operating activities: | Net income 3,154,207 10,415,225 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation 129,598 151,512 | Non-cash operating lease expense 1,580,173 974,973 | Amortization of finance lease right-of-use assets 41,748 42,113 | Write-off of accounts receivable - 598,434 | (Reversal of) provision of allowance for expected credit loss ( 52,169 203,301 | Gain on disposal of property and equipment ( 36,001 ( 15,777 | Addition of inventories reserve, net 30,000 439,900 | Impairment of advance to suppliers 772,780 | Loss on litigation 3,645,092 \u2013 | Amortization of share-based compensation related to options granted 224,190 \u2013 | Amortization of share-based compensation related to RSU granted 922,399 \u2013 | Common stock issued for services 48,444 | Deferred income tax recovery ( 1,031,850 ( 134,601 | Changes in operating assets and liabilities: | Accounts receivable 3,029,576 ( 3,536,449 | Inventories ( 1,487,728 ( 2,477,862 | Advance to suppliers 717,472 1,388,084 | Prepaid and other current assets ( 632,423 ( 566,370 | Due from a related party ( 8,576 \u2013 | Accounts payables ( 761,764 1,356,453 | Other payable, accrued expense and other current liabilities 82,135 ( 303,959 | Tax payable ( 638,880 2,121,083 | Accrued warranty liabilities ( 115,560 358,582 | Accrued return liabilities ( 21,688 ( 273,262 | Contract liabilities ( 1,385,412 1,139,137 | Lease liabilities \u2013 oper",
+   "sha256": "8b7c28aa3a1140a92919bd1414d7990536d19fa656ff95dcecd70d5f04bcc4a8"
+  },
+  {
+   "evidence_id": "ev-22cfe3f6d6",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A text block 379",
+   "locator": "form10-ka.htm#block=379;char=187215",
+   "text": "Allowance for credit loss We considered various factors, including nature, historical collection experience, the age of the accounts receivable balances and the contract assets, credit quality and specific risk characteristics of its customers, current economic conditions, forecasts of future economic conditions, reversion period, and qualitative and quantitative adjustments to develop an estimate of credit losses. We have adopted loss rate method to calculate the credit loss and considered the relevant factors of the historical and future conditions of the Company to make reasonable estimation of the risk rate. For accounts receivable aged less than one year and non-overdue contract assets, we use the loss rate method, which is a combination of historical rate method and adjustment rate method, to estimate the credit loss.",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  },
+  {
+   "evidence_id": "ev-3401757b5e",
+   "accession": "0001641172-25-011711",
+   "url": "https://www.sec.gov/Archives/edgar/data/1952853/000164117225011711/form10-ka.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 676",
+   "locator": "form10-ka.htm#block=676;char=295838",
+   "text": "Years Ended | December 31, | 2024 (restated) 2023 | Net income before income taxes 2,416,667 12,545,029 | Income tax at the federal statutory rate 21 % 21 % | Statutory U.S. federal income tax provision 507,500 2,634,456 | S Corporation benefits - ( 553,133 | State margin tax 32,561 139,945 | Non-deductible expense 40,048 - | Prior year true-up 74,649 - | Deferred tax adjustment \u2013 change of tax rates - ( 91,464 | Total 654,758 2,129,804",
+   "sha256": "27536ee5d4ad7f9fb59d54c78200b190146052359194cdaa016be832e42544e1"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001641172-25-000763 10-K 2025-03-26",
+      "0001641172-25-011711 10-K/A 2025-05-20",
+      "0001493152-26-013862 10-K 2026-03-31"
+     ],
+     "excluded_count": 10,
+     "excluded_sample": [
+      [
+       "0001493152-26-052381",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-037802",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001641172-25-000763",
+     "10-K",
+     "2025-03-26",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-011243",
+     "8-K",
+     "2025-05-16",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-011711",
+     "10-K/A",
+     "2025-05-20",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-26-013862",
+     "10-K",
+     "2026-03-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-455baf6bea",
+     "score": 21,
+     "accession": "0001641172-25-011711",
+     "block": 530,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0a4f531a4a",
+     "score": 17,
+     "accession": "0001641172-25-011711",
+     "block": 334,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0bb12fd91e",
+     "score": 15,
+     "accession": "0001641172-25-000763",
+     "block": 565,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-eed4c5fd57",
+     "score": 15,
+     "accession": "0001641172-25-011711",
+     "block": 602,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0c616177d6",
+     "score": 15,
+     "accession": "0001493152-26-013862",
+     "block": 523,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-71d0bbff3b",
+     "score": 15,
+     "accession": "0001493152-26-013862",
+     "block": 569,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6eabba12a9",
+     "score": 14,
+     "accession": "0001641172-25-011711",
+     "block": 538,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d8ae7d7681",
+     "score": 14,
+     "accession": "0001641172-25-011711",
+     "block": 554,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e37714a16c",
+     "score": 13,
+     "accession": "0001641172-25-000763",
+     "block": 363,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-17d077af8e",
+     "score": 13,
+     "accession": "0001641172-25-000763",
+     "block": 519,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-22cfe3f6d6",
+     "score": 13,
+     "accession": "0001641172-25-011711",
+     "block": 379,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3401757b5e",
+     "score": 9,
+     "accession": "0001641172-25-011711",
+     "block": 676,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E45": 10
+  },
+  "total": 961
+ },
+ "sec_requests_this_run": {
+  "network": 10,
+  "cache_hit": 2
+ }
+}

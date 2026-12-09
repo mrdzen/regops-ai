@@ -1,0 +1,885 @@
+{
+ "report": {
+  "case_id": "E30",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:47:52+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E30:0001437749-24-009834->0001437749-25-004460",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001437749-25-000870, 2025-01-10); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E30:0001437749-24-009834->0001437749-25-004460",
+   "case_id": "E30",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000063330",
+    "entity": "MAUI LAND & PINEAPPLE CO INC",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3080000",
+    "raw_value": "-3080000",
+    "scale": 0,
+    "decimals": -4,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001437749-24-009834",
+     "form": "10-K",
+     "filed": "2024-03-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k_htm.xml",
+     "locator": "xbrl:mlp20231231c_10k_htm.xml#c109548820",
+     "sha256": "f000e85dd6654ab2474b7245b83bd4c693db8316bbb25df97dba6a81ce501f42",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000063330",
+    "entity": "MAUI LAND & PINEAPPLE CO INC",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3080000",
+    "raw_value": "-3080000",
+    "scale": 0,
+    "decimals": -4,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001437749-25-004460",
+     "form": "10-K/A",
+     "filed": "2025-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka_htm.xml",
+     "locator": "xbrl:mlp20231231_10ka_htm.xml#c123023114",
+     "sha256": "5a49542e5601c582fd855542fbf09fbfc1c5343ce3903647d9a7319d7075e5c3",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001437749-25-004460"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000063330",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-24-009834",
+    "form": "10-K",
+    "filed": "2024-03-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000063330.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437749-24-009834:None",
+    "sha256": "f052b1f2e4c8b43ce4ff0c29240234faae4c560968094e82237b864ee92e6ea4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-004460",
+    "form": "10-K/A",
+    "filed": "2025-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000063330.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437749-25-004460:None",
+    "sha256": "f052b1f2e4c8b43ce4ff0c29240234faae4c560968094e82237b864ee92e6ea4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000063330.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437749-25-010266:None",
+    "sha256": "f052b1f2e4c8b43ce4ff0c29240234faae4c560968094e82237b864ee92e6ea4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-011910",
+    "form": "DEF 14A",
+    "filed": "2026-04-09",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000063330.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437749-26-011910:CY2023",
+    "sha256": "f052b1f2e4c8b43ce4ff0c29240234faae4c560968094e82237b864ee92e6ea4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-24-009834",
+    "form": "10-K",
+    "filed": "2024-03-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k_htm.xml",
+    "locator": "xbrl:mlp20231231c_10k_htm.xml#c109548929",
+    "sha256": "f000e85dd6654ab2474b7245b83bd4c693db8316bbb25df97dba6a81ce501f42",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-24-009834",
+    "form": "10-K",
+    "filed": "2024-03-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k_htm.xml",
+    "locator": "xbrl:mlp20231231c_10k_htm.xml#c109548820",
+    "sha256": "f000e85dd6654ab2474b7245b83bd4c693db8316bbb25df97dba6a81ce501f42",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-004460",
+    "form": "10-K/A",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka_htm.xml",
+    "locator": "xbrl:mlp20231231_10ka_htm.xml#c123023221",
+    "sha256": "5a49542e5601c582fd855542fbf09fbfc1c5343ce3903647d9a7319d7075e5c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-004460",
+    "form": "10-K/A",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka_htm.xml",
+    "locator": "xbrl:mlp20231231_10ka_htm.xml#c123023114",
+    "sha256": "5a49542e5601c582fd855542fbf09fbfc1c5343ce3903647d9a7319d7075e5c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001437749-25-004460",
+    "form": "10-K/A",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka_htm.xml",
+    "locator": "xbrl:mlp20231231_10ka_htm.xml#c123023467[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "5a49542e5601c582fd855542fbf09fbfc1c5343ce3903647d9a7319d7075e5c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001437749-25-004460",
+    "form": "10-K/A",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka_htm.xml",
+    "locator": "xbrl:mlp20231231_10ka_htm.xml#c123023468[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "5a49542e5601c582fd855542fbf09fbfc1c5343ce3903647d9a7319d7075e5c3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k_htm.xml",
+    "locator": "xbrl:mlp20241231_10k_htm.xml#c126126212",
+    "sha256": "cf7f00870bd508643e06351494558efc5163ad7d116c8a38a510c1dbbaeb4102",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k_htm.xml",
+    "locator": "xbrl:mlp20241231_10k_htm.xml#c126126213",
+    "sha256": "cf7f00870bd508643e06351494558efc5163ad7d116c8a38a510c1dbbaeb4102",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k_htm.xml",
+    "locator": "xbrl:mlp20241231_10k_htm.xml#c126126214",
+    "sha256": "cf7f00870bd508643e06351494558efc5163ad7d116c8a38a510c1dbbaeb4102",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedOtherComprehensiveIncomeMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k_htm.xml",
+    "locator": "xbrl:mlp20241231_10k_htm.xml#c126126215",
+    "sha256": "cf7f00870bd508643e06351494558efc5163ad7d116c8a38a510c1dbbaeb4102",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000063330",
+   "entity": "MAUI LAND & PINEAPPLE CO INC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3080000",
+   "raw_value": "-3080000",
+   "scale": 0,
+   "decimals": -4,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-25-010266",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k_htm.xml",
+    "locator": "xbrl:mlp20241231_10k_htm.xml#c126126146",
+    "sha256": "cf7f00870bd508643e06351494558efc5163ad7d116c8a38a510c1dbbaeb4102",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-2d716347df",
+   "accession": "0001437749-24-009834",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k.htm",
+   "filed": "2024-03-28",
+   "section": "10-K text block 252",
+   "locator": "mlp20231231c_10k.htm#block=252;char=96299",
+   "text": "Comprehensive income also includes adjustments to the Company\u2019s defined benefit pension plan obligations. INCOME (LOSS) PER COMMON SHARE Basic net income (loss) per common share is computed by dividing net income (loss) by the weighted-average number of common shares outstanding. Diluted net income (loss) per common share is computed similar to basic net income (loss) per common share except that the denominator is increased to include the number of additional common shares that would have been outstanding if dilutive potential common shares from share-based compensation arrangements had been issued. Potentially dilutive shares from stock option grants to purchase common shares and non-vested restricted stock are determined using the treasury stock method. Basic weighted-average common shares outstanding at December 31, 2023 and 2022 were 19.6 million and 19.4 million, respectively.",
+   "sha256": "f55e3418e2002501a0e03c07902accfef1082d85755f31e9046aa4c9fedb4a54"
+  },
+  {
+   "evidence_id": "ev-9179c134eb",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A text block 258",
+   "locator": "mlp20231231_10ka.htm#block=258;char=107041",
+   "text": "Comprehensive income also includes adjustments to the Company\u2019s defined benefit pension plan obligations. INCOME (LOSS) PER COMMON SHARE Basic net income (loss) per common share is computed by dividing net income (loss) by the weighted-average number of common shares outstanding. Diluted net income (loss) per common share is computed similar to basic net income (loss) per common share except that the denominator is increased to include the number of additional common shares that would have been outstanding if dilutive potential common shares from share-based compensation arrangements had been issued. Potentially dilutive shares from stock option grants to purchase common shares and non-vested restricted stock are determined using the treasury stock method. Basic weighted-average common shares outstanding at December 31, 2023 and 2022 were 19.6 million and 19.4 million, respectively.",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-c252b19d16",
+   "accession": "0001437749-25-010266",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 236",
+   "locator": "mlp20241231_10k.htm#block=236;char=98536",
+   "text": "Comprehensive income (loss) also includes adjustments to the Company\u2019s defined benefit pension plan obligations. INCOME (LOSS) PER COMMON SHARE Basic net income (loss) per common share is computed by dividing net income (loss) by the weighted-average number of common shares outstanding. Diluted net income per common share is computed similar to basic net income (loss) per common share except that the denominator is increased to include the number of additional common shares that would have been outstanding if dilutive potential common shares from share-based compensation arrangements had been issued. Potentially dilutive shares from stock option grants to purchase common shares and non-vested restricted stock are determined using the treasury stock method. Basic weighted-average common shares outstanding at December 31, 2024 and 2023 were 19.6 million.",
+   "sha256": "77fff3ffe581a5f504d725cd1a28b052af461dfea7b37d8ea3684ee13020afc3"
+  },
+  {
+   "evidence_id": "ev-a3f5cdb484",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A table block 219",
+   "locator": "mlp20231231_10ka.htm#block=219;char=88289",
+   "text": "Years Ended December 31 , | 2023 2022 | (As Restated) | (in thousands except per share amounts) | OPERATING REVENUES | Land development and sales - 11,600 | Leasing 8,461 8,513 | Resort amenities and other 828 847 | Total operating revenues 9,289 20,960 | OPERATING COSTS AND EXPENSES | Land development and sales 595 1,026 | Leasing 4,420 3,598 | Resort amenities and other 1,532 1,547 | General and administrative 3,998 2,795 | Share-based compensation 2,846 1,278 | Depreciation 869 1,109 | Total operating costs and expenses 14,260 11,353 | OPERATING INCOME (LOSS) ( 4,971 9,607 | Gain from dercognition of nonfinancial asset 1,626 - | Other income 707 71 | Pension and other post-retirement expenses ( 436 ( 7,885 | Interest expense ( 6 ( 6 | NET INCOME (LOSS) ( 3,080 1,787 | Other comprehensive income - pension, net 1,370 7,381 | TOTAL COMPREHENSIVE INCOME (LOSS) ( 1,710 9,168 | NET INCOME (LOSS) PER COMMON SHARE-BASIC AND DILUTED ( 0.15 0.09",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-3e77e03441",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A table block 234",
+   "locator": "mlp20231231_10ka.htm#block=234;char=91663",
+   "text": "Year Ended December 31, 2023 | As Previously Reported Adjustments As Restated | (in thousands except per share amounts) | OPERATING REVENUES | Land development and sales 1,626 ( 1,626 - | Leasing 8,461 - 8,461 | Resort amenities and other 828 - 828 | Total operating revenues 10,915 ( 1,626 9,289 | OPERATING COSTS AND EXPENSES | Land development and sales 595 - 595 | Leasing 4,420 - 4,420 | Resort amenities and other 1,532 - 1,532 | General and administrative 3,998 - 3,998 | Share-based compensation 2,846 - 2,846 | Depreciation 869 - 869 | Total operating costs and expenses 14,260 - 14,260 | OPERATING LOSS ( 3,345 ( 1,626 ( 4,971 | Gain from dercognition of nonfinancial asset - 1,626 1,626 | Other income 707 - 707 | Pension and other post-retirement expenses ( 436 - ( 436 | Interest expense ( 6 - ( 6 | NET LOSS ( 3,080 - ( 3,080 | Other comprehensive income - pension, net 1,370 - 1,370 | TOTAL COMPREHENSIVE LOSS ( 1,710 - ( 1,710 | NET LOSS PER COMMON SHARE-BASIC AND DILUTED ( 0.15 - ( 0.15",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-6a2df4ed01",
+   "accession": "0001437749-24-009834",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k.htm",
+   "filed": "2024-03-28",
+   "section": "10-K table block 223",
+   "locator": "mlp20231231c_10k.htm#block=223;char=80124",
+   "text": "Years Ended December 31, | 2023 2022 | (in thousands) | CASH FLOWS FROM OPERATING ACTIVITIES | Cash receipts from customers and other receipts 9,846 20,916 | Cash paid to vendors ( 8,792 ( 13,296 | Cash paid for payroll and taxes ( 2,425 ( 1,357 | NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES ( 1,371 6,263 | CASH FLOWS FROM INVESTING ACTIVITIES | Purchases of bond securities ( 3,107 ( 3,079 | Maturities of bond securities 2,955 97 | Purchases of property and equipment ( 618 - | Payments for other assets ( 94 ( 33 | NET CASH USED IN INVESTING ACTIVITIES ( 864 ( 3,015 | CASH FLOWS FROM FINANCING ACTIVITIES | Common stock issuance costs and other ( 574 ( 335 | NET CASH USED IN FINANCING ACTIVITIES ( 574 ( 335 | NET INCREASE (DECREASE) IN CASH ( 2,809 2,913 | CASH AND RESTRICTED CASH AT BEGINNING OF YEAR 8,509 5,596 | CASH AND RESTRICTED CASH AT END OF YEAR 5,700 8,509 | RECONCILIATION OF NET INCOME (LOSS) TO NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES: | Net income (loss) ( 3,080 1,787 | Adjustments to reconcile net income (loss) to net cash provided by (used in) operating activities: | Depreciation and amortization 785 1,116 | Bad debt provision 142 28 | Share-based compensation 2,596 855 | Gain on disposal of property ( 1,608 - | Cost of real estate sales - 167 | Changes in operating assets and liabilities: | Accounts receivable ( 416 183 | Retirement liabilities 308 2,056 | Accounts payable 102 9 | Other operating assets and liabilities ( 200 62 | NET CASH PROVI",
+   "sha256": "f55e3418e2002501a0e03c07902accfef1082d85755f31e9046aa4c9fedb4a54"
+  },
+  {
+   "evidence_id": "ev-9a5067d173",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A table block 158",
+   "locator": "mlp20231231_10ka.htm#block=158;char=65685",
+   "text": "Years Ended December 31, | 2023 2022 | (As Restated) | (in thousands except share amounts) | Operating revenues 9,289 20,960 | Segment operating costs and expenses (6,547 (6,171 | General and administrative (3,998 (2,795 | Share-based compensation (2,846 (1,278 | Depreciation (869 (1,109 | Operating (loss) income (4,971 9,607 | Gain from dercognition of nonfinancial asset 1,626 - | Other income 707 71 | Pension and other postretirement expenses (436 (7,885 | Interest expense (6 (6 | Net Income (Loss) (3,080 1,787 | Net loss per Common Share - Basic (0.15 0.09",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-12327c5b8b",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A table block 223",
+   "locator": "mlp20231231_10ka.htm#block=223;char=88711",
+   "text": "Years Ended December 31, | 2023 2022 | (in thousands) | CASH FLOWS FROM OPERATING ACTIVITIES | Cash receipts from customers and other receipts 9,846 20,916 | Cash paid to vendors ( 8,792 ( 13,296 | Cash paid for payroll and taxes ( 2,425 ( 1,357 | NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES ( 1,371 6,263 | CASH FLOWS FROM INVESTING ACTIVITIES | Purchases of bond securities ( 3,107 ( 3,079 | Maturities of bond securities 2,955 97 | Purchases of property and equipment ( 618 - | Payments for other assets ( 94 ( 33 | NET CASH USED IN INVESTING ACTIVITIES ( 864 ( 3,015 | CASH FLOWS FROM FINANCING ACTIVITIES | Common stock issuance costs and other ( 574 ( 335 | NET CASH USED IN FINANCING ACTIVITIES ( 574 ( 335 | NET INCREASE (DECREASE) IN CASH ( 2,809 2,913 | CASH AND RESTRICTED CASH AT BEGINNING OF YEAR 8,509 5,596 | CASH AND RESTRICTED CASH AT END OF YEAR 5,700 8,509 | RECONCILIATION OF NET INCOME (LOSS) TO NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES: | Net income (loss) ( 3,080 1,787 | Adjustments to reconcile net income (loss) to net cash provided by (used in) operating activities: | Depreciation and amortization 785 1,116 | Bad debt provision 142 28 | Share-based compensation 2,596 855 | Gain on disposal of property ( 1,608 - | Cost of real estate sales - 167 | Changes in operating assets and liabilities: | Accounts receivable ( 416 183 | Retirement liabilities 308 2,056 | Accounts payable 102 9 | Other operating assets and liabilities ( 200 62 | NET CASH PROVI",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-d11d533126",
+   "accession": "0001437749-25-010266",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925010266/mlp20241231_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 203",
+   "locator": "mlp20241231_10k.htm#block=203;char=81680",
+   "text": "Years Ended December 31, | 2024 2023 | (in thousands) | CASH FLOWS FROM OPERATING ACTIVITIES | Cash receipts from customers and other receipts 9,688 9,846 | Cash paid to vendors ( 6,596 ( 8,792 | Cash paid for payroll and taxes ( 2,722 ( 2,425 | NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITIES 370 ( 1,371 | CASH FLOWS FROM INVESTING ACTIVITIES | Purchases of bond securities ( 3,170 ( 3,107 | Maturities of bond securities 3,618 2,955 | Distribution from unconsolidated joint venture 1,000 - | Purchases of property and equipment ( 1,871 ( 618 | Payments for deferred development ( 1,661 - | Contribution to unconsolidated joint venture ( 19 - | Payments for other assets - ( 94 | NET CASH USED IN INVESTING ACTIVITIES ( 2,103 ( 864 | CASH FLOWS FROM FINANCING ACTIVITIES | Borrowing under line of credit 3,000 - | Principal payments on long term debt ( 21 | Common stock issuance costs and other ( 111 ( 574 | NET CASH PROVIDED BY (USED IN) FINANCING ACTIVITIES 2,868 ( 574 | NET INCREASE (DECREASE) IN CASH AND CASH EQUIVALENTS 1,135 ( 2,809 | CASH AND CASH EQUIVALENTS AT BEGINNING OF PERIOD 5,700 8,509 | CASH AND CASH EQUIVALENTS AT END OF PERIOD 6,835 5,700 | RECONCILIATION OF NET LOSS TO NET CASH PROVIDED BY (USED IN) OPERATING ACTIVITES: | Net loss ( 7,391 ( 3,080 | Adjustments to reconcile net loss to net cash provided by | (used in) operating activities: | Depreciation and amortization 723 785 | Provision for credit losses 227 142 | Share-based compensation 5,560 2,596 | (Gain) ",
+   "sha256": "77fff3ffe581a5f504d725cd1a28b052af461dfea7b37d8ea3684ee13020afc3"
+  },
+  {
+   "evidence_id": "ev-e647dd3ee9",
+   "accession": "0001437749-24-009834",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774924009834/mlp20231231c_10k.htm",
+   "filed": "2024-03-28",
+   "section": "10-K text block 233",
+   "locator": "mlp20231231c_10k.htm#block=233;char=83208",
+   "text": "If any impairment is considered other-than-temporary, an allowance for credit loss would be established and held-to-maturity debt securities will be presented net of the credit loss allowance. Adjustments to expected credit losses are recorded as a component of other income (expense). ASSETS HELD FOR SALE Assets are classified as held for sale when management approves and commits to a plan to sell the property; the property is available for immediate sale in its present condition, subject only to terms that are usual and customary; an active program to locate a buyer and other actions required to complete the plan to sell have been initiated; the sale of the property is probable and is expected to be completed within one year; the property is being actively marketed for sale at a price that is reasonable in relation to its current fair value;",
+   "sha256": "f55e3418e2002501a0e03c07902accfef1082d85755f31e9046aa4c9fedb4a54"
+  },
+  {
+   "evidence_id": "ev-50e9fc6967",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A text block 239",
+   "locator": "mlp20231231_10ka.htm#block=239;char=93877",
+   "text": "If any impairment is considered other-than-temporary, an allowance for credit loss would be established and held-to-maturity debt securities will be presented net of the credit loss allowance. Adjustments to expected credit losses are recorded as a component of other income (expense). ASSETS HELD FOR SALE Assets are classified as held for sale when management approves and commits to a plan to sell the property; the property is available for immediate sale in its present condition, subject only to terms that are usual and customary; an active program to locate a buyer and other actions required to complete the plan to sell have been initiated; the sale of the property is probable and is expected to be completed within one year; the property is being actively marketed for sale at a price that is reasonable in relation to its current fair value;",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  },
+  {
+   "evidence_id": "ev-420795600a",
+   "accession": "0001437749-25-004460",
+   "url": "https://www.sec.gov/Archives/edgar/data/63330/000143774925004460/mlp20231231_10ka.htm",
+   "filed": "2025-02-20",
+   "section": "10-K/A table block 334",
+   "locator": "mlp20231231_10ka.htm#block=334;char=136932",
+   "text": "Land Development & Sales Leasing Resort Amenities Other Consolidated | 2023 (As Restated) | Operating revenues - 8,461 828 - 9,289 | Operating costs and expenses ( 595 ( 4,420 ( 1,532 - ( 6,547 | Depreciation expense - ( 861 - ( 8 ( 869 | General and administrative expenses ( 908 ( 456 ( 393 ( 5,087 ( 6,844 | Operating income (loss) ( 1,503 2,724 ( 1,097 ( 5,095 ( 4,971 | Pension and other postretirement expenses ( 436 | Interest expense ( 6 | Gain from dercognition of nonfinancial asset 1,626 | Other income 707 | Income from continuing operations ( 3,080 | Capital expenditures 200 619 - - 819 | Assets (3)(4) 17,102 14,489 1,018 9,614 42,223",
+   "sha256": "95bf171a0a17591df7893bb854589aa1cb8c377f25504ffd7f598c11bb0d7da2"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 11
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001437749-24-009834 10-K 2024-03-28",
+      "0001437749-25-004460 10-K/A 2025-02-20",
+      "0001437749-25-010266 10-K 2025-03-31"
+     ],
+     "excluded_count": 97,
+     "excluded_sample": [
+      [
+       "0001437749-26-037206",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001437749-26-028029",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001437749-24-009834",
+     "10-K",
+     "2024-03-28",
+     "source of compared fact"
+    ],
+    [
+     "0001437749-25-000870",
+     "8-K",
+     "2025-01-10",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001437749-25-004460",
+     "10-K/A",
+     "2025-02-20",
+     "source of compared fact"
+    ],
+    [
+     "0001437749-25-010266",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-2d716347df",
+     "score": 23,
+     "accession": "0001437749-24-009834",
+     "block": 252,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9179c134eb",
+     "score": 23,
+     "accession": "0001437749-25-004460",
+     "block": 258,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c252b19d16",
+     "score": 23,
+     "accession": "0001437749-25-010266",
+     "block": 236,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a3f5cdb484",
+     "score": 21,
+     "accession": "0001437749-25-004460",
+     "block": 219,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3e77e03441",
+     "score": 17,
+     "accession": "0001437749-25-004460",
+     "block": 234,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6a2df4ed01",
+     "score": 13,
+     "accession": "0001437749-24-009834",
+     "block": 223,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9a5067d173",
+     "score": 13,
+     "accession": "0001437749-25-004460",
+     "block": 158,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-12327c5b8b",
+     "score": 13,
+     "accession": "0001437749-25-004460",
+     "block": 223,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d11d533126",
+     "score": 11,
+     "accession": "0001437749-25-010266",
+     "block": 203,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e647dd3ee9",
+     "score": 9,
+     "accession": "0001437749-24-009834",
+     "block": 233,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-50e9fc6967",
+     "score": 9,
+     "accession": "0001437749-25-004460",
+     "block": 239,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-420795600a",
+     "score": 9,
+     "accession": "0001437749-25-004460",
+     "block": 334,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E30": 10
+  },
+  "total": 751
+ },
+ "sec_requests_this_run": {
+  "network": 10,
+  "cache_hit": 2
+ }
+}

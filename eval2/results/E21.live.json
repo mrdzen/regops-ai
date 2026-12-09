@@ -1,0 +1,807 @@
+{
+ "report": {
+  "case_id": "E21",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:26:31+00:00",
+  "as_of": "2026-06-30",
+  "status": "not_comparable",
+  "comparison_id": "E21:0001213900-24-015366->0001213900-25-056287",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [
+   "original filing value 11472321 differs from the corrected filing's 'previously reported' 11472000"
+  ],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E21:0001213900-24-015366->0001213900-25-056287",
+   "case_id": "E21",
+   "status": "not_comparable",
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "original": {
+    "cik": "0001553404",
+    "entity": "PACIFIC GREEN TECHNOLOGIES INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-04-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "11472321",
+    "raw_value": "11472321",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-015366",
+     "form": "10-Q",
+     "filed": "2024-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390024015366/f10q1223_pacificgreen_htm.xml",
+     "locator": "xbrl:f10q1223_pacificgreen_htm.xml#ixv-11688",
+     "sha256": "372046fce65fee64e29bd8683d1fb0b2e635410812f576ad1818166495eafa0a",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001553404",
+    "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-04-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "11574000",
+    "raw_value": "11574000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-056287",
+     "form": "10-K",
+     "filed": "2025-06-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+     "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39835[srt:RestatementAxis=pgtk:AsRestatedMember]",
+     "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": null,
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [
+    "original filing value 11472321 differs from the corrected filing's 'previously reported' 11472000"
+   ],
+   "correction_source": "0001213900-25-056287"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001553404",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "11472321",
+   "raw_value": "11472321",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-015366",
+    "form": "10-Q",
+    "filed": "2024-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001553404.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-015366:None",
+    "sha256": "9c8dd37e45ded2863a2713a4f554f212190ba04c3d19b58494f1186312fecb29",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "11574000",
+   "raw_value": "11574000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063167",
+    "form": "10-Q",
+    "filed": "2025-07-11",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001553404.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-063167:None",
+    "sha256": "9c8dd37e45ded2863a2713a4f554f212190ba04c3d19b58494f1186312fecb29",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "11079418",
+   "raw_value": "11079418",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-015366",
+    "form": "10-Q",
+    "filed": "2024-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001553404.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-24-015366:None",
+    "sha256": "9c8dd37e45ded2863a2713a4f554f212190ba04c3d19b58494f1186312fecb29",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "11180000",
+   "raw_value": "11180000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063167",
+    "form": "10-Q",
+    "filed": "2025-07-11",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001553404.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-063167:None",
+    "sha256": "9c8dd37e45ded2863a2713a4f554f212190ba04c3d19b58494f1186312fecb29",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11079418",
+   "raw_value": "11079418",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-015366",
+    "form": "10-Q",
+    "filed": "2024-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390024015366/f10q1223_pacificgreen_htm.xml",
+    "locator": "xbrl:f10q1223_pacificgreen_htm.xml#ixv-11680",
+    "sha256": "372046fce65fee64e29bd8683d1fb0b2e635410812f576ad1818166495eafa0a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11472321",
+   "raw_value": "11472321",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-015366",
+    "form": "10-Q",
+    "filed": "2024-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390024015366/f10q1223_pacificgreen_htm.xml",
+    "locator": "xbrl:f10q1223_pacificgreen_htm.xml#ixv-11688",
+    "sha256": "372046fce65fee64e29bd8683d1fb0b2e635410812f576ad1818166495eafa0a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11472000",
+   "raw_value": "11472000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39833[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "102000",
+   "raw_value": "102000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39834[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11574000",
+   "raw_value": "11574000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39835[srt:RestatementAxis=pgtk:AsRestatedMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11472000",
+   "raw_value": "11472000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39842[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "102000",
+   "raw_value": "102000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39843[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC         GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11574000",
+   "raw_value": "11574000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-056287",
+    "form": "10-K",
+    "filed": "2025-06-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific_htm.xml",
+    "locator": "xbrl:ea0243690-10k_pacific_htm.xml#ixv-39844[srt:RestatementAxis=pgtk:AsRestatedMember]",
+    "sha256": "13f0c946593a657a320c02c78ec8d654d26bf1ba2d646e9e2fd8c1c8f5097ee5",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11574000",
+   "raw_value": "11574000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063167",
+    "form": "10-Q",
+    "filed": "2025-07-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025063167/ea0246380-10q_pacific_htm.xml",
+    "locator": "xbrl:ea0246380-10q_pacific_htm.xml#ixv-12611",
+    "sha256": "9b1147298a0a40b56512a714bd6ee52ae4fc6696d08c07680103a06f7a95ac70",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001553404",
+   "entity": "PACIFIC GREEN TECHNOLOGIES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11180000",
+   "raw_value": "11180000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063167",
+    "form": "10-Q",
+    "filed": "2025-07-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025063167/ea0246380-10q_pacific_htm.xml",
+    "locator": "xbrl:ea0246380-10q_pacific_htm.xml#ixv-12603",
+    "sha256": "9b1147298a0a40b56512a714bd6ee52ae4fc6696d08c07680103a06f7a95ac70",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-a3eedbdffd",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 667",
+   "locator": "ea0243690-10k_pacific.htm#block=667;char=214913",
+   "text": "Nine months ended December 31, 2023 | Condensed Consolidated Interim Statements of Operations and Comprehensive As Previously Reported Adjustments As Restated | Income (Loss) $000 $000 $000 | Products sales 84,057 ( 75,704 8,353 | Total revenue 88,315 ( 75,704 12,611 | Product cost of goods sold 60,114 ( 59,250 864 | Total cost of goods sold 64,039 ( 59,250 4,789 | Gross profit (loss) 24,276 ( 16,454 7,822 | Gain on derecognition of BESS project subsidiaries \u2013 42,153 42,153 | Management and technical consulting 17,904 ( 1,261 16,643 | Office and miscellaneous 1,656 ( 87 1,569 | Operating lease expense 946 87 1,033 | Salaries and wages 3,063 ( 238 2,825 | Travel and accommodation 580 ( 135 445 | Total expenses 27,268 ( 1,634 25,634 | Operating income (loss) ( 2,992 27,333 24,341 | Other income (expense) | Gain on derecognition of a subsidiary 18,568 ( 18,568 \u2013 | Change in fair value of derivatives \u2013 ( 8,305 ( 8,305 | Interest expense and other ( 3,331 ( 2,613 ( 5,944 | Total other income (expenses) 15,236 ( 29,486 ( 14,250 | Income tax benefit (expense) ( 1,166 2,255 1,089 | Net (loss) income for the period before noncontrolling interest 11,078 102 11,180 | Net income (loss) for the period 11,472 102 11,574 | Comprehensive income (loss) for the period 12,446 102 12,548 | Net income per share, basic and diluted ($) 0.22 0.01 0.23",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-ce561bfefb",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 654",
+   "locator": "ea0243690-10k_pacific.htm#block=654;char=214030",
+   "text": "Six months ended September 30, 2023 | Condensed Consolidated Interim Statements of Operations and Comprehensive As Previously Reported Adjustments As Restated | Income (Loss) $000 $000 $000 | Gain on de-recognition of BESS project subsidiaries \u2013 16,756 16,756 | Management and technical consulting 9,284 ( 906 8,378 | Total expenses 14,945 ( 906 14,039 | Operating income (loss) ( 15,409 17,662 2,253 | Gain on derecognition of a subsidiary 17,623 ( 17,623 \u2013 | Change in fair value of derivatives \u2013 67 67 | Total other income (expenses) 15,603 ( 17,556 ( 1,953 | Income tax benefit (expense) \u2013 ( 351 ( 351 | Net (loss) income for the period before noncontrolling interest 193 ( 245 ( 52 | Net income (loss) for the period 552 ( 245 307 | Comprehensive income (loss) for the period 1,134 ( 245 889 | Net income per share, basic and diluted ($) 0.00 0.01 0.01",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-8609ad8b20",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 663",
+   "locator": "ea0243690-10k_pacific.htm#block=663;char=214725",
+   "text": "Three months ended December 31, 2023 | Condensed Consolidated Interim Statements of Operations and Comprehensive As Previously Reported Adjustments As Restated | Income (Loss) $000 $000 $000 | Products sales 84,057 ( 75,704 8,353 | Total revenue 85,962 ( 75,704 10,258 | Product cost of goods sold 59,670 ( 59,250 420 | Total cost of goods sold 61,221 ( 59,250 1,971 | Gross profit 24,741 ( 16,454 8,287 | Gain on derecognition of BESS project subsidiaries \u2013 25,397 25,397 | Management and technical consulting 8,620 ( 355 8,265 | Office and miscellaneous 702 ( 87 615 | Operating lease expense 729 87 816 | Salaries and wages 620 ( 238 382 | Travel and accommodation 343 ( 135 208 | Total expenses 12,322 ( 728 11,594 | Operating income (loss) 12,419 9,671 22,090 | Other income (expense) | Gain on derecognition of a subsidiary 945 ( 945 \u2013 | Change in fair value of derivatives \u2013 ( 8,372 ( 8,372 | Interest expense and other ( 1,309 ( 2,613 ( 3,922 | Total other (expenses) income ( 366 ( 11,930 ( 12,296 | Income tax benefit (expense) ( 1,166 2,604 1,438 | Net (loss) income for the period before noncontrolling interest 10,887 345 11,232 | Net income (loss) for the period 10,921 345 11,266 | Comprehensive income (loss) for the period 11,313 345 11,658",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-8bdb26f322",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 645",
+   "locator": "ea0243690-10k_pacific.htm#block=645;char=213495",
+   "text": "Three months ended June 30, 2023 | Condensed Consolidated Interim Statements of Operations and Comprehensive As Previously Reported Adjustments As Restated | Income (Loss) $000 $000 $000 | Gain on de-recognition of BESS project subsidiaries \u2013 11,252 11,252 | Management and technical consulting 5,231 ( 906 4,325 | Total expenses 7,819 ( 906 6,913 | Operating income (loss) ( 7,848 12,158 4,310 | Gain on derecognition of a subsidiary 12,119 ( 12,119 \u2013 | Change in fair value of derivatives \u2013 67 67 | Total other (expenses) income 10,811 ( 12,052 ( 1,241 | Income tax benefit (expense) \u2013 ( 351 ( 351 | Net income (loss) for the period before noncontrolling interest 2,963 ( 245 2,718 | Net income (loss) for the period 3,288 ( 245 3,043 | Comprehensive income (loss) for the period 3,444 ( 245 3,199",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-3fcceb1858",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 247",
+   "locator": "ea0243690-10k_pacific.htm#block=247;char=114434",
+   "text": "Three Months Ended Six Months Ended | September 30, September 30, | (As Restated) 2023 $000 2022 $000 (As Restated) 2023 $000 2022 $000 | Revenues | Products \u2013 699 \u2013 2,354 | Services 1,165 496 2,354 865 | Total revenues 1,165 1,195 2,354 3,219 | Cost of goods sold | Products 252 713 444 1,700 | Services 1,348 342 2,374 583 | Total cost of goods sold 1,600 1,055 2,818 2,283 | Gross profit (loss) (435 140 (464 936 | Gain on de-recognition of BESS project subsidiaries 5,504 \u2013 16,756 \u2013 | Expenses | Advertising and promotion 99 158 203 302 | Amortization of intangible assets 1 1 1 1 | Bad debts expense (recovery) 45 (46 56 (47 | Depreciation 38 49 76 103 | Foreign exchange (gain) loss 252 (393 1,064 104 | Management and technical consulting 4,053 315 8,378 1,304 | Office and miscellaneous expense 521 527 955 990 | Operating lease expense 93 99 217 209 | Professional fees 227 461 263 748 | Research and development 112 0 144 14 | Salaries and wages 1,546 1,066 2,443 2,049 | Transfer agent and filing fees 21 17 36 31 | Travel and accommodation 118 208 238 399 | Warranty and related (income) expense \u2013 \u2013 (35 182 | Total expenses 7,126 2,462 14,039 6,389 | Other income (expense) | Financing interest income \u2013 10 1 57 | Change in fair value of derivatives \u2013 \u2013 67 \u2013 | Interest (expense) and other (713 (39 (2,022 (78 | Income tax benefit (expense) \u2013 \u2013 (351 \u2013 | Net income (loss) for the period before noncontrolling interest (2,770 (2,351 (52 (5,474 | Net (loss) income attributable to noncontr",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-123af237b9",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 252",
+   "locator": "ea0243690-10k_pacific.htm#block=252;char=117501",
+   "text": "Three Months Ended Nine Months Ended | December 31, December 31, | (As Restated) 2023 $000 2022 $000 (As Restated) 2023 $000 2022 $000 | Revenues | Products 8,353 2,253 8,353 4,608 | Services 1,905 1,387 4,258 2,251 | Total revenues 10,258 3,640 12,611 6,859 | Cost of goods sold | Products 420 1,987 864 3,687 | Services 1,551 1,031 3,925 1,614 | Total cost of goods sold 1,971 3,018 4,789 5,301 | Gross profit (loss) 8,287 622 7,822 1,558 | Gain on de-recognition of BESS project subsidiaries 25,397 \u2013 42,153 | Expenses | Advertising and promotion 131 120 334 422 | Amortization of intangible assets 1 1 2 2 | Bad debts expense (recovery) 4 36 60 (10 | Depreciation 40 46 115 149 | Foreign exchange (gain) loss 330 (5 1,395 97 | Management and technical consulting 8,265 803 16,643 2,107 | Office and miscellaneous expense 615 510 1,569 1,500 | Operating lease expense 816 232 1,033 441 | Professional fees 563 547 826 1,295 | Research and development 111 - 257 14 | Salaries and wages 382 909 2,825 2,958 | Transfer agent and filing fees 111 15 149 46 | Travel and accommodation 208 197 445 596 | Warranty and related (income) expense 17 (745 (19 (563 | Total expenses 11,594 2,666 25,634 9,054 | Other income (expense) \u2013 | Provision for loan or debt (1 \u2013 (1 \u2013 | Financing interest income (1 33 \u2013 89 | Change in fair value of derivatives (8,372 \u2013 (8,305 \u2013 | Interest (expense) and other (3,922 (220 (5,944 (298 | Income tax benefit 1,439 \u2013 1,089 \u2013 | Net income (loss) for the period before noncont",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-6398b46ee1",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 242",
+   "locator": "ea0243690-10k_pacific.htm#block=242;char=111473",
+   "text": "Three Months Ended | June 30, | (As Restated) 2023 $000 2022 $000 | Revenues | Products \u2013 1,655 | Services 1,189 369 | Total revenues 1,189 2,024 | Cost of goods sold | Products 192 987 | Services 1,026 241 | Total cost of goods sold 1,218 1,228 | Gross (loss) profit (29 796 | Gain on de-recognition of BESS project subsidiaries 11,252 \u2013 | Expenses | Advertising and promotion 104 143 | Amortization of intangible assets 1 1 | Bad debts expense (recovery) 11 \u2013 | Depreciation 37 54 | Foreign exchange loss 812 497 | Management and technical consulting 4,325 989 | Operating lease expense 124 110 | Office and miscellaneous expense 434 463 | Professional fees 36 287 | Research and development 32 14 | Salaries and wages 897 983 | Transfer agent and filing fees 16 14 | Travel and accommodation 119 191 | Warranty and related (income) expense (35 181 | Total expenses 6,913 3,927 | Other income (expense) | Financing interest income 1 46 | Change in fair value of derivatives 67 \u2013 | Interest (expense) and other (1,309 (38 | Income tax benefit (charge) (351 \u2013 | Net income (loss) for the period before noncontrolling interest 2,718 (3,123 | Net (loss) income attributable to noncontrolling interest (325 136 | Net income (loss) for the period 3,043 (3,259",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-b595827fce",
+   "accession": "0001213900-25-056289",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056289/ea0246293-8ka1_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "8-K/A text block 20",
+   "locator": "ea0246293-8ka1_pacific.htm#block=20;char=6189",
+   "text": "Whilst the errors had no material impact on reported net income, cash balance or net assets, certain line items within the income statements were materially impacted. Further analysis of the Company\u2019s disposal of Richborough and Sheaf BESS projects on finalization of the 10-K for the fiscal year ended March 31, 2024, concluded that the gain on disposal should be accounted for in line with ASC 610-20 and ASC 360-10-45-5, which results in the gain being presented within the \u201cOperating Income / (Loss)\u201d subtotal within the Condensed Consolidated Interim Statements of Operations and Comprehensive Income (Loss) and not be presented within \u201cOther income (expenses)\u201d. To correct the policy error, the Company will recognize:",
+   "sha256": "6bb6b36ddabd41e36e668493fb008edac62718ce57f9c85e01acac4a1ffe41b0"
+  },
+  {
+   "evidence_id": "ev-040aac8eca",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 295",
+   "locator": "ea0243690-10k_pacific.htm#block=295;char=128490",
+   "text": "Year Ended Year Ended | March 31, March 31, | 2024 2023 | $000 $000 | Operating Activities | Net income (loss) for the year 31 ( 11,794 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Amortization of intangible assets - Expenses (Note 7) 3 3 | Amortization of intangible assets - COGS (Note 7) 963 877 | Bad debt expense 62 52 | Warranty expense (recovery) ( 316 \u2013 | Finance interest on loans 5,578 \u2013 | Depreciation (Note 6) 158 191 | Operating lease expense 1,151 567 | Fair value of stock and stock options granted 5,020 191 | Impairment of property and equipment \u2013 49 | Impairment of intangible assets (Note 7) 4,693 \u2013 | Loss on unrealized foreign exchange ( 2 36 | Net deferred income tax asset/liabilities ( 2,468 \u2013 | Loss on acquisition of subsidiary \u2013 256 | Change in fair value of derivatives 8,304 \u2013 | Net P&L gain on disposal of BEP1 & REP ( 17,420 \u2013 | Net P&L gain on disposal of BEP2 & Sheaf ( 24,912 \u2013 | Changes in operating assets and liabilities: | Short-term investments and amounts held in trust 56 1,876 | Accounts receivable and other receivables ( 6,540 3,762 | Accrued revenue ( 83 27 | Due from related parties ( 50 \u2013 | Prepaid expenses and parts inventory ( 744 252 | Prepaid manufacturing costs ( 209 ( 426 | Security deposits & other advances 50 161 | Lease payments ( 1,256 ( 690 | Accounts payable and accrued liabilities 7,760 ( 5,824 | Other liabilities \u2013 17,900 | Income taxes payable 4,809 \u2013 | Warranty provision ( 215 ( 285 | C",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-88b3cfb554",
+   "accession": "0001213900-25-056287",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025056287/ea0243690-10k_pacific.htm",
+   "filed": "2025-06-20",
+   "section": "10-K table block 653",
+   "locator": "ea0243690-10k_pacific.htm#block=653;char=214017",
+   "text": "Three months ended September 30, 2023 | Condensed Consolidated Interim Statements of Operations and Comprehensive As Previously Reported Adjustments As Restated | Income (Loss) $000 $000 $000 | Gain on de-recognition of BESS project subsidiaries \u2013 5,504 5,504 | Operating income (loss) ( 7,561 5,504 ( 2,057 | Gain on derecognition of a subsidiary 5,504 ( 5,504 \u2013 | Total other (expense) income 4,791 ( 5,504 ( 713",
+   "sha256": "53265b858233512d32efd0dc06c00dd49932de3efe2be69401a590502cb2873d"
+  },
+  {
+   "evidence_id": "ev-c923874c2b",
+   "accession": "0001213900-25-063167",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390025063167/ea0246380-10q_pacific.htm",
+   "filed": "2025-07-11",
+   "section": "10-Q table block 24",
+   "locator": "ea0246380-10q_pacific.htm#block=24;char=4156",
+   "text": "Nine Months Ended December 31, 2024 Nine Months Ended December 31, 2023 | $000 $000 | Operating Activities | Net (loss) income for the period ( 11,369 11,180 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Amortization of intangible assets - expenses (Note 6) 1 2 | Amortization of intangible assets - COGS (Note 6) 126 726 | Bad debt expense 15 60 | Warranty expense 2 \u2013 | Finance interest on loans 2,224 1,242 | Depreciation (Note 5) 91 115 | Operating lease expense 449 1,033 | Loss on unrealized foreign exchange ( 130 4 | Net deferred income tax asset/liabilities ( 723 ( 2,093 | Change in fair value of derivatives \u2013 8,305 | Share of noncontrolling interest \u2013 0 | Net P&L gain on disposal of REP & BEP1 ( 1,329 ( 17,500 | Net P&L gain on disposal of Sheaf & BEP2 \u2013 ( 24,653 | Share-based compensation 5 5,017 | Other adjustments relating to disposal of subsidiary \u2013 ( 190 | Changes in operating assets and liabilities: | Short-term investments and amounts held in trust \u2013 56 | Accounts receivable and other receivables ( 266 ( 4,459 | Accrued revenue 470 67 | Due from related parties ( 4 \u2013 | Prepaid expenses and parts inventory ( 1,333 ( 707 | Prepaid manufacturing costs 248 ( 72 | Investment and other advances ( 3,451 ( 2,622 | Lease payments ( 370 ( 553 | Accounts payable and accrued liabilities 5,130 8,468 | Income taxes payable \u2013 989 | Warranty provision ( 19 ( 186 | Contract liabilities ( 520 ( 3,585 | Due to related parties ( 355 1,562 | N",
+   "sha256": "3894c8e1c5711c5d05483ed7ab045f8695d29745f8ea59ca3f0f38d6765fb65f"
+  },
+  {
+   "evidence_id": "ev-fe7c2fc137",
+   "accession": "0001213900-24-108397",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553404/000121390024108397/ea0224599-8ka1_pacific.htm",
+   "filed": "2024-12-12",
+   "section": "8-K/A table block 13",
+   "locator": "ea0224599-8ka1_pacific.htm#block=13;char=1348",
+   "text": "a. As previously reported, on July 3, 2024, the Audit Committee of the Board of Directors (the \u201cAudit Committee\u201d) of Pacific Green Technologies Inc. (the \u201cCompany\u201d), based on discussions with management, determined that the unaudited condensed financial statements for the quarter ended December 31, 2023, included in the Company\u2019s Quarterly Report on Form 10-Q, filed with the SEC on February 20, 2024, should no longer be relied upon, due to the identification of a material error. Whilst the errors had no impact on reported net income, cash balance or net assets, certain line items within the income statement were materially impacted.",
+   "sha256": "de0751dc28c247b96137bbe48debf5a66eea0ea67a710d7777004b56fe283164"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-04-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001213900-24-015366 10-Q 2024-02-20",
+      "0001213900-25-056287 10-K 2025-06-20",
+      "0001213900-25-063167 10-Q 2025-07-11",
+      "0001213900-25-063143 10-Q 2025-07-11",
+      "0001213900-25-063126 10-Q 2025-07-11"
+     ],
+     "excluded_count": 54,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-015366",
+     "10-Q",
+     "2024-02-20",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-24-059681",
+     "8-K",
+     "2024-07-08",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-24-108397",
+     "8-K/A",
+     "2024-12-12",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-056289",
+     "8-K/A",
+     "2025-06-20",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-056287",
+     "10-K",
+     "2025-06-20",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-063167",
+     "10-Q",
+     "2025-07-11",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-a3eedbdffd",
+     "score": 35,
+     "accession": "0001213900-25-056287",
+     "block": 667,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ce561bfefb",
+     "score": 31,
+     "accession": "0001213900-25-056287",
+     "block": 654,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8609ad8b20",
+     "score": 31,
+     "accession": "0001213900-25-056287",
+     "block": 663,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8bdb26f322",
+     "score": 29,
+     "accession": "0001213900-25-056287",
+     "block": 645,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3fcceb1858",
+     "score": 26,
+     "accession": "0001213900-25-056287",
+     "block": 247,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-123af237b9",
+     "score": 26,
+     "accession": "0001213900-25-056287",
+     "block": 252,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6398b46ee1",
+     "score": 25,
+     "accession": "0001213900-25-056287",
+     "block": 242,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b595827fce",
+     "score": 17,
+     "accession": "0001213900-25-056289",
+     "block": 20,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-040aac8eca",
+     "score": 17,
+     "accession": "0001213900-25-056287",
+     "block": 295,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-88b3cfb554",
+     "score": 15,
+     "accession": "0001213900-25-056287",
+     "block": 653,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c923874c2b",
+     "score": 15,
+     "accession": "0001213900-25-063167",
+     "block": 24,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fe7c2fc137",
+     "score": 11,
+     "accession": "0001213900-24-108397",
+     "block": 13,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E21": 16
+  },
+  "total": 526
+ },
+ "sec_requests_this_run": {
+  "network": 16,
+  "cache_hit": 2
+ }
+}

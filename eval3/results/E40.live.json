@@ -1,0 +1,919 @@
+{
+ "report": {
+  "case_id": "E40",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:49:07+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E40:0001326732-24-000060->0001326732-25-000021",
+  "confirming_evidence_ids": [
+   "ev-ca916cf5bf",
+   "ev-67c418705a",
+   "ev-032a5ed68c",
+   "ev-d78e7a9101"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E40:0001326732-24-000060->0001326732-25-000021",
+   "case_id": "E40",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001326732",
+    "entity": "Xencor, Inc",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-179139000",
+    "raw_value": "-179139000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001326732-24-000060",
+     "form": "10-Q",
+     "filed": "2024-11-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673224000060/xncr-20240930_htm.xml",
+     "locator": "xbrl:xncr-20240930_htm.xml#f-179",
+     "sha256": "d016a444c7a2ddbec5d65b6fe1b44d4888fc0274f0d530c4a53cacd51c593406",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001326732",
+    "entity": "Xencor, Inc",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-187065000",
+    "raw_value": "-187065000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001326732-25-000021",
+     "form": "10-Q/A",
+     "filed": "2025-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+     "locator": "xbrl:xncr-20240930_htm.xml#f-172",
+     "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-7926000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001326732-25-000021"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-179139000",
+   "raw_value": "-179139000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-24-000060",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001326732-24-000060:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-187065000",
+   "raw_value": "-187065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001326732-25-000021:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-187065000",
+   "raw_value": "-187065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000087",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001326732-25-000087:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-182414000",
+   "raw_value": "-182414000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-24-000060",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001326732-24-000060:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-190340000",
+   "raw_value": "-190340000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001326732-25-000021:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-190340000",
+   "raw_value": "-190340000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000087",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326732.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001326732-25-000087:None",
+    "sha256": "0d085126570bf565474553941ab22efb2b1e17170c60d59c6fe46f3e3a15bccf",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-179139000",
+   "raw_value": "-179139000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-24-000060",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673224000060/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-179",
+    "sha256": "d016a444c7a2ddbec5d65b6fe1b44d4888fc0274f0d530c4a53cacd51c593406",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-182414000",
+   "raw_value": "-182414000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-24-000060",
+    "form": "10-Q",
+    "filed": "2024-11-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673224000060/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-171",
+    "sha256": "d016a444c7a2ddbec5d65b6fe1b44d4888fc0274f0d530c4a53cacd51c593406",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-190340000",
+   "raw_value": "-190340000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-164",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-179139000",
+   "raw_value": "-179139000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-561[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7926000",
+   "raw_value": "-7926000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-562[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-187065000",
+   "raw_value": "-187065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-172",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-182414000",
+   "raw_value": "-182414000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-555[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7926000",
+   "raw_value": "-7926000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001326732-25-000021",
+    "form": "10-Q/A",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930_htm.xml",
+    "locator": "xbrl:xncr-20240930_htm.xml#f-556[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "92cbc9aed6c26ecaac01d472e8f31ea4adb292647f82611e7ff3471cce31b063",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-187065000",
+   "raw_value": "-187065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000087",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000087/xncr-20250930_htm.xml",
+    "locator": "xbrl:xncr-20250930_htm.xml#f-164",
+    "sha256": "6c72f32c30b2812b289b11ed5a3a5ab17a28982beb0d561c5215aef4494eece4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001326732",
+   "entity": "Xencor, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-190340000",
+   "raw_value": "-190340000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001326732-25-000087",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000087/xncr-20250930_htm.xml",
+    "locator": "xbrl:xncr-20250930_htm.xml#f-156",
+    "sha256": "6c72f32c30b2812b289b11ed5a3a5ab17a28982beb0d561c5215aef4494eece4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-516965405e",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 38",
+   "locator": "xncr-20240930.htm#block=38;char=17384",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Revenue | Collaborations, milestones, and royalties 17,796 59,164 57,700 123,649 | Operating expenses | Research and development 58,226 64,941 176,630 190,553 | General and administrative 14,767 12,493 46,300 38,107 | Total operating expenses 72,993 77,434 222,930 228,660 | Loss from operations ( 55,197 ) ( 18,270 ) ( 165,230 ) ( 105,011 ) | Other income (expense) | Interest income 7,537 5,023 23,766 11,693 | Interest expense ( 9,026 ) ( 7 ) ( 27,984 ) ( 21 ) | Other (expense) income, net ( 10 ) 8 ( 14 ) ( 14 ) | Impairment on equity securities \u2014 \u2014 ( 20,430 ) \u2014 | Gain (loss) on equity securities, net 9,254 ( 11,023 ) ( 448 ) ( 13,633 ) | Total other income (expense), net 7,755 ( 5,999 ) ( 25,110 ) ( 1,975 ) | Net loss ( 47,442 ) ( 24,269 ) ( 190,340 ) ( 106,986 ) | Net loss attributable to non-controlling interest ( 1,154 ) \u2014 ( 3,275 ) \u2014 | Net loss attributable to Xencor, Inc. ( 46,288 ) ( 24,269 ) ( 187,065 ) ( 106,986 ) | Basic and diluted net loss per common share attributable to Xencor, Inc. ( 0.72 ) ( 0.40 ) ( 3.00 ) ( 1.77 ) | Basic and diluted weighted average common shares outstanding 64,022,547 60,621,534 62,310,045 60,387,163",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-ca916cf5bf",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 65",
+   "locator": "xncr-20240930.htm#block=65;char=29809",
+   "text": "Three Months Ended September 30, 2024 | As Reported Adjustment As Restated | Revenue | Collaborations, milestones, and royalties 10,710 7,086 17,796 | Loss from operations ( 62,283 ) 7,086 ( 55,197 ) | Other income (expense) | Interest expense ( 795 ) ( 8,231 ) ( 9,026 ) | Loss before income tax expense ( 46,297 ) ( 1,145 ) ( 47,442 ) | Income tax expense \u2014 \u2014 \u2014 | Net loss ( 46,297 ) ( 1,145 ) ( 47,442 ) | Net loss attributable to non-controlling interest ( 1,154 ) \u2014 ( 1,154 ) | Net loss attributable to Xencor, Inc. ( 45,143 ) ( 1,145 ) ( 46,288 ) | Basic and diluted net loss per common share attributable to Xencor, Inc. ( 0.71 ) ( 0.01 ) ( 0.72 )",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-67c418705a",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 67",
+   "locator": "xncr-20240930.htm#block=67;char=29985",
+   "text": "Nine Months Ended September 30, 2024 | As Reported Adjustment As Restated | Revenue | Collaborations, milestones, and royalties 40,475 17,225 57,700 | Loss from operations ( 182,455 ) 17,225 ( 165,230 ) | Other income (expense) | Interest expense ( 2,716 ) ( 25,268 ) ( 27,984 ) | Loss before income tax expense ( 182,297 ) ( 8,043 ) ( 190,340 ) | Income tax expense 117 ( 117 ) \u2014 | Net loss ( 182,414 ) ( 7,926 ) ( 190,340 ) | Net loss attributable to non-controlling interest ( 3,275 ) \u2014 ( 3,275 ) | Net loss attributable to Xencor, Inc. ( 179,139 ) ( 7,926 ) ( 187,065 ) | Basic and diluted net loss per common share attributable to Xencor, Inc. ( 2.87 ) ( 0.13 ) ( 3.00 )",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-f681fd624e",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 42",
+   "locator": "xncr-20240930.htm#block=42;char=17723",
+   "text": "Common Stock Additional Paid-in Capital Accumulated Other Comprehensive Income (Loss) Accumulated Deficit Non-Controlling Interest Total Stockholders\u2019 Equity | Stockholders\u2019 Equity Shares Amount | Balance, December 31, 2023 As Restated 60,998,191 611 1,131,266 1,291 ( 471,418 ) 337 662,087 | Issuance of common stock upon exercise of stock awards 152,682 1 1,786 \u2014 \u2014 \u2014 1,787 | Issuance of restricted stock units 483,812 5 ( 5 ) \u2014 \u2014 \u2014 \u2014 | Comprehensive loss \u2014 \u2014 \u2014 ( 1,445 ) ( 73,440 ) ( 676 ) ( 75,561 ) | Stock-based compensation \u2014 \u2014 11,421 \u2014 \u2014 \u2014 11,421 | Balance, March 31, 2024 As Restated 61,634,685 617 1,144,468 ( 154 ) ( 544,858 ) ( 339 ) 599,734 | Issuance of common stock upon exercise of stock awards 10,213 \u2014 140 \u2014 \u2014 \u2014 140 | Issuance of restricted stock units 67,160 1 ( 1 ) \u2014 \u2014 \u2014 \u2014 | Issuance of common stock under the Employee Stock Purchase Plan 53,996 1 929 \u2014 \u2014 \u2014 930 | Comprehensive loss \u2014 \u2014 \u2014 ( 498 ) ( 67,337 ) ( 1,445 ) ( 69,280 ) | Stock-based compensation \u2014 \u2014 17,190 \u2014 \u2014 \u2014 17,190 | Balance, June 30, 2024 As Restated 61,766,054 619 1,162,726 ( 652 ) ( 612,195 ) ( 1,784 ) 548,714 | Sale of common stock and pre-funded warrants, net of issuance cost 8,093,712 81 189,098 \u2014 \u2014 \u2014 189,179 | Issuance of common stock upon exercise of stock awards 59,254 1 684 \u2014 \u2014 \u2014 685 | Issuance of restricted stock units 44,427 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Comprehensive income (loss) as restated \u2014 \u2014 \u2014 2,452 ( 46,288 ) ( 1,154 ) ( 44,990 ) | Stock-based compensation \u2014 \u2014 12,338 \u2014 \u2014 \u2014 12,338 | Balance, September 3",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-8fd0fca086",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 196",
+   "locator": "xncr-20240930.htm#block=196;char=97471",
+   "text": "Nine Months Ended September 30, | 2024 2023 Change | (As Restated) | Revenues: | Research collaboration \u2014 21.1 (21.1) | License 8.5 \u2014 8.5 | Milestone 0.5 61.0 (60.5) | Royalties 48.7 41.5 7.2 | Total revenues 57.7 123.6 (65.9) | Operating expenses: | Research and development 176.6 190.6 (14.0) | General and administrative 46.3 38.1 8.2 | Total operating expenses 222.9 228.7 (5.8) | Other income (expense), net (25.2) (1.9) (23.3) | Loss before income tax expense (190.4) (107.0) (83.4) | Income tax expense \u2014 \u2014 \u2014 | Net loss (190.4) (107.0) (83.4) | Net loss attributable to non-controlling interest (3.3) \u2014 (3.3) | Net loss attributable to Xencor, Inc. (187.1) (107.0) (80.1)",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-47ced32d7b",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 40",
+   "locator": "xncr-20240930.htm#block=40;char=17559",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Net loss ( 47,442 ) ( 24,269 ) ( 190,340 ) ( 106,986 ) | Other comprehensive income | Net unrealized gain on marketable debt securities 2,452 1,151 510 6,244 | Comprehensive loss ( 44,990 ) ( 23,118 ) ( 189,830 ) ( 100,742 ) | Comprehensive loss attributable to non-controlling interest ( 1,154 ) \u2014 ( 3,275 ) \u2014 | Comprehensive loss attributable to Xencor, Inc. ( 43,836 ) ( 23,118 ) ( 186,555 ) ( 100,742 )",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-c2a570dbc9",
+   "accession": "0001326732-24-000060",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673224000060/xncr-20240930.htm",
+   "filed": "2024-11-06",
+   "section": "10-Q table block 31",
+   "locator": "xncr-20240930.htm#block=31;char=8023",
+   "text": "Nine Months Ended September 30, | 2024 2023 | Cash flows from operating activities | Net loss ( 182,414 ) ( 106,986 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 9,113 8,270 | Accretion of discount on marketable debt securities ( 13,504 ) ( 8,211 ) | Stock-based compensation 40,949 39,058 | Equity received in connection with license agreements \u2014 ( 10,000 ) | Abandonment of capitalized intangible assets 2,179 797 | Gain on sale of marketable debt securities ( 3 ) \u2014 | Change in fair value of equity securities 448 13,633 | Impairment on equity securities 20,430 \u2014 | Non-cash interest expense 2,682 \u2014 | Loss on disposal of assets 6 1,380 | Changes in operating assets and liabilities: | Accounts receivable 1,085 ( 26,003 ) | Interest receivable from marketable debt securities ( 3,131 ) 113 | Prepaid expenses and other assets ( 1,851 ) 1,592 | Accounts payable 4,856 4,879 | Accrued expenses 1,843 5,744 | Income taxes ( 5,782 ) \u2014 | Lease liabilities and ROU assets 1,374 737 | Deferred revenue \u2014 ( 21,098 ) | Deferred income ( 24,893 ) \u2014 | Net cash used in operating activities ( 146,613 ) ( 96,095 ) | Cash flows from investing activities | Purchase of marketable securities ( 540,844 ) ( 444,480 ) | Sale of equity securities 6,639 \u2014 | Purchase of patents, licenses, and other intangible assets ( 2,396 ) ( 2,077 ) | Purchase of property and equipment ( 4,433 ) ( 17,468 ) | Proceeds from maturities of marketable securities 46",
+   "sha256": "3d6f676a25494c4a6cbfef3eff6ef2acfa96a4236469962eba19c4c404107c0b"
+  },
+  {
+   "evidence_id": "ev-032a5ed68c",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 69",
+   "locator": "xncr-20240930.htm#block=69;char=30156",
+   "text": "Three Months Ended September 30, 2024 | As Reported Adjustment As Restated | Net loss ( 46,297 ) ( 1,145 ) ( 47,442 ) | Other comprehensive income | Net unrealized gain on marketable debt securities 2,452 \u2014 2,452 | Comprehensive loss ( 43,845 ) ( 1,145 ) ( 44,990 ) | Comprehensive loss attributable to non-controlling interest ( 1,154 ) \u2014 ( 1,154 ) | Comprehensive loss attributable to Xencor, Inc. ( 42,691 ) ( 1,145 ) ( 43,836 )",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-d78e7a9101",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 71",
+   "locator": "xncr-20240930.htm#block=71;char=30325",
+   "text": "Nine Months Ended September 30, 2024 | As Reported Adjustment As Restated | Net loss ( 182,414 ) ( 7,926 ) ( 190,340 ) | Other comprehensive income | Net unrealized gain on marketable debt securities 510 \u2014 510 | Comprehensive loss ( 181,904 ) ( 7,926 ) ( 189,830 ) | Comprehensive loss attributable to non-controlling interest ( 3,275 ) \u2014 ( 3,275 ) | Comprehensive loss attributable to Xencor, Inc. ( 178,629 ) ( 7,926 ) ( 186,555 )",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-d7976be54c",
+   "accession": "0001326732-25-000087",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000087/xncr-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 35",
+   "locator": "xncr-20250930.htm#block=35;char=11260",
+   "text": "This transaction did not result in a change in reporting entity and was accounted for prospectively, with no adjustments to prior periods. Income Tax The Company recorded an income tax expense of $ 0 and $ 0.1 million for the three and nine months ended September 30, 2025, respectively. No income tax provision was recorded for each of the three and nine months ended September 30, 2024. As of September 30, 2025, the Company\u2019s deferred income tax assets, consisting primarily of capitalized R&D under IRC Section 174, net operating loss and research and development tax credit carryforwards, have been fully offset by a valuation allowance.",
+   "sha256": "56482e164ad0b9dda69fdf184aadc9d937d5991c994dcf3016f8c3978a25b3d2"
+  },
+  {
+   "evidence_id": "ev-9c89e6b971",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A text block 19",
+   "locator": "xncr-20240930.htm#block=19;char=6057",
+   "text": "In connection with the preparation of the Company\u2019s financial statements for the year ended December 31, 2024, the Company determined that the royalty transaction under the Ultomiris Royalty Sale Agreement was incorrectly accounted for as deferred income and should have been accounted for as debt. The impact of this error on the consolidated balance sheet as of September 30, 2024 was that accounts receivable was understated by $15.7 million, deferred income was overstated by $132.0 million, debt was understated by $154.9 million and stockholders\u2019 equity was overstated by $7.2 million; the impact on the consolidated statement of income (loss) for the nine months ended September 30, 2024 was that revenue was understated by $17.2 million and interest expense was understated by $25.3 million;",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  },
+  {
+   "evidence_id": "ev-2c85daa507",
+   "accession": "0001326732-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673225000021/xncr-20240930.htm",
+   "filed": "2025-02-24",
+   "section": "10-Q/A table block 28",
+   "locator": "xncr-20240930.htm#block=28;char=12172",
+   "text": "Page | EXPLANATORY NOTE 1 | SPECIAL NOTE REGARDING FORWARD-LOOKING STATEMENTS 4 | PART I. FINANCIAL INFORMATION 6 | Item 1. Financial Statements 6 | Consolidated Balance Sheets as of September 30, 2024 (unaudited) and December 31, 2023 (As Restated) 6 | Consolidated Statements of Loss for the Three and Nine Months Ended September 30, 2024 and 2023 (unaudited) (As Restated) 7 | Consolidated Statements of Comprehensive Loss for the Three and Nine Months Ended September 30, 2024 and 2023 (unaudited) (As Restated) 8 | Consolidated Statements of Stockholders\u2019 Equity for the Three and Nine Months Ended September 30, 2024 and 2023 (unaudited) (As Restated) 9 | Consolidated Statements of Cash Flows for the Nine Months Ended September 30, 2024 and 2023 (unaudited) (As Restated) 10 | Notes to Consolidated Financial Statements (unaudited) (As Restated) 12 | Item 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations 31 | Item 4. Controls and Procedures 43 | PART II. OTHER INFORMATION 45 | Item 1A. Risk Factors 45 | Item 6. Exhibits 47 | Signatures 48",
+   "sha256": "2cbb8435788deb7b9c6e6c9ee65493295478ea6ebd14539d0d892fdff169a603"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001326732-24-000060 10-Q 2024-11-06",
+      "0001326732-25-000021 10-Q/A 2025-02-24",
+      "0001326732-25-000029 10-K 2025-02-27",
+      "0001326732-25-000053 10-Q 2025-05-07",
+      "0001326732-25-000075 10-Q 2025-08-06",
+      "0001326732-25-000087 10-Q 2025-11-05",
+      "0001326732-26-000015 10-K 2026-02-25"
+     ],
+     "excluded_count": 50,
+     "excluded_sample": [
+      [
+       "0001326732-26-000063",
+       "10-Q",
+       "2026-11-04",
+       "filed after as_of"
+      ],
+      [
+       "0001326732-26-000056",
+       "10-Q",
+       "2026-08-05",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001326732-24-000060",
+     "10-Q",
+     "2024-11-06",
+     "source of compared fact"
+    ],
+    [
+     "0001326732-25-000005",
+     "8-K",
+     "2025-02-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001326732-25-000021",
+     "10-Q/A",
+     "2025-02-24",
+     "source of compared fact"
+    ],
+    [
+     "0001326732-25-000087",
+     "10-Q",
+     "2025-11-05",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-516965405e",
+     "score": 22,
+     "accession": "0001326732-25-000021",
+     "block": 38,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ca916cf5bf",
+     "score": 19,
+     "accession": "0001326732-25-000021",
+     "block": 65,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-67c418705a",
+     "score": 19,
+     "accession": "0001326732-25-000021",
+     "block": 67,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f681fd624e",
+     "score": 17,
+     "accession": "0001326732-25-000021",
+     "block": 42,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8fd0fca086",
+     "score": 15,
+     "accession": "0001326732-25-000021",
+     "block": 196,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-47ced32d7b",
+     "score": 12,
+     "accession": "0001326732-25-000021",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c2a570dbc9",
+     "score": 11,
+     "accession": "0001326732-24-000060",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-032a5ed68c",
+     "score": 11,
+     "accession": "0001326732-25-000021",
+     "block": 69,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d78e7a9101",
+     "score": 11,
+     "accession": "0001326732-25-000021",
+     "block": 71,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d7976be54c",
+     "score": 11,
+     "accession": "0001326732-25-000087",
+     "block": 35,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9c89e6b971",
+     "score": 10,
+     "accession": "0001326732-25-000021",
+     "block": 19,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2c85daa507",
+     "score": 10,
+     "accession": "0001326732-25-000021",
+     "block": 28,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E40": 18
+  },
+  "total": 891
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

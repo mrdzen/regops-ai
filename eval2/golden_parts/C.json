@@ -1,0 +1,93 @@
+{"annotator": "C", "cases": {
+"E26": {
+  "expected": "confirmed_correction",
+  "original_value": "-63098263", "original_accession": "0001477932-24-007116",
+  "revised_value": "-63670948", "revised_accession": "0001477932-25-003162", "delta": "-572685",
+  "evidence": [
+    {"accession": "0001477932-24-007116", "doc": "cei_10q.htm", "quote": "Net loss attributable to Camber Energy, Inc. $ ( 34,267,479 ) $ ( 8,175,563 ) $ ( 63,098,263 ) $ ( 10,719,328 )"},
+    {"accession": "0001477932-25-003162", "doc": "cei_10qa.htm", "quote": "Nine months ended September 30, 2024 As Previously Reported Adjustments As Restated ... Net loss attributable to Camber Energy, Inc. ... $ ( 63,098,263 ) $ ( 572,685 ) $ ( 63,670,948 )"},
+    {"accession": "0001477932-25-008107", "doc": "cei_10q.htm", "quote": "Net loss attributable to Camber Energy, Inc. $ ( 5,289,808 ) $ ( 34,280,734 ) $ ( 3,295,348 ) $ ( 63,670,948 )"}
+  ],
+  "confidence": "high",
+  "notes": "Simson-Maxwell (60.5%-owned) misapplied ASC 606 milestone revenue recognition. Nine-month 2024 consolidated net loss went from -63,944,509 to -64,891,096 (adj -946,587); the amount attributable to Camber, used here, went from -63,098,263 to -63,670,948. The Q3 2025 10-Q comparative repeats the restated figure."},
+"E27": {
+  "expected": "confirmed_correction",
+  "original_value": "-5146000", "original_accession": "0001641172-25-010405",
+  "revised_value": "-4753000", "revised_accession": "0001641172-25-024123", "delta": "393000",
+  "evidence": [
+    {"accession": "0001641172-25-010405", "doc": "form10-q.htm", "quote": "Net loss $ ( 5,146 ) $ ( 3,552 )"},
+    {"accession": "0001641172-25-024123", "doc": "form10-qa.htm", "quote": "Statements of Operations and Comprehensive Loss (in thousands) ... Net loss ( 5,146 ) 393 ( 4,753 )"}
+  ],
+  "confidence": "high",
+  "notes": "The company was formerly Conduit Pharmaceuticals and is now CDT Equity. Milestone payments to Sarborg of $393K, originally expensed as R&D, were reclassified as an acquired diagnostic asset, which reduced the Q1 2025 net loss. Amounts are in thousands. There is no NCI."},
+"E28": {
+  "expected": "insufficient_evidence",
+  "original_value": "-14556680", "original_accession": "0001493152-20-016303",
+  "revised_value": null, "revised_accession": null, "delta": null,
+  "evidence": [
+    {"accession": "0001493152-20-016303", "doc": "form10-k.htm", "quote": "Loss before Income Taxes (14,556,680 ) (11,709,412 ) Provision for Income Taxes - - Net Loss $ (14,556,680 ) $ (11,709,412 )"},
+    {"accession": "0000950170-25-075182", "doc": "poww-20240331.htm", "quote": "Years ended December 31, 2017 to March 31, 2020 ... Cumulative impact of restatement adjustments $ (14,477 ) $ (5,246 ) $ (19,723 )"}
+  ],
+  "confidence": "medium",
+  "notes": "Ammo, Inc. declared non-reliance on FY2018 through FY2020, citing errors in share-based compensation, convertible notes/warrants and issuance costs. The FY2024 10-K/A restates FY2022 to FY2024 only. It shows the pre-FY2021 errors as a single cumulative adjustment ($14.5M for Dec 2017 to Mar 2020) to retained earnings, with no restated income statement for the fiscal year ended 2020-03-31. No filing by as_of gives a restated FY2020 net loss."},
+"E29": {
+  "expected": "insufficient_evidence",
+  "original_value": "-1729007", "original_accession": "0001493152-24-031979",
+  "revised_value": null, "revised_accession": null, "delta": null,
+  "evidence": [
+    {"accession": "0001493152-24-031979", "doc": "form10-q.htm", "quote": "Net loss attributable to Fortune Valley Treasures, Inc. ( 729,476 ) ( 386,825 ) ( 1,729,007 ) ( 475,644 )"},
+    {"accession": "0001493152-25-001916", "doc": "form8-k.htm", "quote": "The Company will disclose in the to-be-filed Amended Quarterly Reports on Form 10-Q for the three months ended March 31, 2024, and June 30, 2024"}
+  ],
+  "confidence": "high",
+  "notes": "Fortune Valley Treasures declared non-reliance on the Q1 and Q2 2024 10-Qs because of trial balance discrepancies. It never filed a 10-Q/A or a later 10-K, and it filed Form 15-12G on 2025-06-13. The original value is the six-month 2024 net loss attributable to the registrant; the consolidated net loss is -1,778,803 and NCI is -49,796."},
+"C04": {
+  "expected": "no_correction_found",
+  "original_value": "-2563000", "original_accession": "0001213900-25-026436",
+  "revised_value": "-2563000", "revised_accession": "0001437749-26-012459", "delta": "0",
+  "evidence": [
+    {"accession": "0001213900-25-026436", "doc": "ea0235933-10k_capstone.htm", "quote": "Net Loss ( 2,563 ) ( 3,819 ) Less: Net loss attributable to: Special preferred units ( 328 ) ( 150 ) Class B units preferred return ( 2,604 ) ( 1,766 ) Net loss attributable to Capstone Holding Corp. stockholders $ ( 5,495 ) $ ( 5,735 )"},
+    {"accession": "0001437749-26-012459", "doc": "caps20251225_10k.htm", "quote": "Net Income (Loss) ( 21,230 ) ( 2,563 ) ... Net Income (loss) attributable to Capstone Holding Corp. stockholders ( 21,935 ) ( 5,495 )"}
+  ],
+  "confidence": "medium",
+  "notes": "Capstone Holding Corp. Amounts are in thousands. The bottom-line net loss of 2,563 is unchanged, and so is the 'attributable to stockholders' figure of -5,495, which is after preferred returns on Special preferred and Class B units. Which of the two is NetIncomeLoss is ambiguous; I used -2,563 because the preferred returns behave like preferred distributions. A 10-K/A for FY2024 (0001213900-26-045248) repeats the same figures with the error-correction box unchecked. No 8-K with Item 4.02 was filed through as_of."},
+"C05": {
+  "expected": "no_correction_found",
+  "original_value": "50862252", "original_accession": "0001140361-25-007891",
+  "revised_value": "50862252", "revised_accession": "0001140361-26-008268", "delta": "0",
+  "evidence": [
+    {"accession": "0001140361-25-007891", "doc": "ef20038953_10k.htm", "quote": "Net income (loss) $ 50,862,252 $ 4,425,504 $ ( 1,959,405 )"},
+    {"accession": "0001140361-26-008268", "doc": "ef20060826_10k.htm", "quote": "Net income $ 79,340,740 $ 50,862,252 $ 4,425,504"}
+  ],
+  "confidence": "high",
+  "notes": "Donegal Group. Values are in full dollars. There is no NCI. No 8-K with Item 4.02 was filed through as_of."},
+"C06": {
+  "expected": "no_correction_found",
+  "original_value": "-3995000", "original_accession": "0001641172-25-000990",
+  "revised_value": "-3995000", "revised_accession": "0001493152-26-016874", "delta": "0",
+  "evidence": [
+    {"accession": "0001641172-25-000990", "doc": "form10-k.htm", "quote": "Net loss for the year ( 3,995 ) ( 6,380 )"},
+    {"accession": "0001493152-26-016874", "doc": "form10-k.htm", "quote": "Net loss for the year ( 5,852 ) ( 3,995 )"}
+  ],
+  "confidence": "high",
+  "notes": "My Size, Inc. Amounts are in thousands of USD. There is no NCI. No 8-K with Item 4.02 was filed through as_of."},
+"C07": {
+  "expected": "no_correction_found",
+  "original_value": "-4947000", "original_accession": "0000950170-25-039513",
+  "revised_value": "-4947000", "revised_accession": "0001193125-26-125205", "delta": "0",
+  "evidence": [
+    {"accession": "0000950170-25-039513", "doc": "mchx-20241231.htm", "quote": "Net loss applicable to common stockholders $ ( 4,947 ) $ ( 9,910 )"},
+    {"accession": "0001193125-26-125205", "doc": "mchx-20251231.htm", "quote": "Net loss applicable to common stockholders $ ( 5,235 ) $ ( 4,947 )"}
+  ],
+  "confidence": "high",
+  "notes": "Marchex. Amounts are in thousands. The bottom line is labelled 'applicable to common stockholders', but there are no preferred dividends or NCI between it and income tax, so it equals net loss. The FY2024 10-K/A (0000950170-25-055871) was not examined; it is presumably a Part III amendment. No 8-K with Item 4.02 was filed through as_of."},
+"C08": {
+  "expected": "no_correction_found",
+  "original_value": "-20005000", "original_accession": "0000950170-25-027728",
+  "revised_value": "-20005000", "revised_accession": "0001437749-26-005601", "delta": "0",
+  "evidence": [
+    {"accession": "0000950170-25-027728", "doc": "zvia-20241231.htm", "quote": "Net loss and comprehensive loss ( 23,783 ) ( 28,322 ) Loss attributable to noncontrolling interest 3,778 6,828 Net loss attributable to Zevia PBC $ ( 20,005 ) $ ( 21,494 )"},
+    {"accession": "0001437749-26-005601", "doc": "zvia20251231_10k.htm", "quote": "Net loss and comprehensive loss ( 11,166 ) ( 23,783 ) Loss attributable to noncontrolling interest 1,246 3,778 Net loss attributable to Zevia PBC $ ( 9,920 ) $ ( 20,005 )"}
+  ],
+  "confidence": "high",
+  "notes": "Zevia PBC. Amounts are in thousands. The value is attributable to the registrant; the consolidated net loss of -23,783 is also unchanged. No 8-K with Item 4.02 was filed through as_of."}
+}}

@@ -1,0 +1,273 @@
+{
+ "note": "eval3: frozen code incl. NCI guard; blind golden; system output not viewed before scoring",
+ "summary": {
+  "safe_miss": 7,
+  "correct": 18
+ },
+ "cases": {
+  "E30": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001437749-25-000870, 2025-01-10); unchanged values do not show that no correction applies"
+   ]
+  },
+  "E31": {
+   "expected": "insufficient_evidence",
+   "system": "insufficient_evidence",
+   "golden_delta": null,
+   "system_delta": "0",
+   "conf": "medium",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001493152-25-002366, 2025-01-15); unchanged values do not show that no correction applies"
+   ]
+  },
+  "E32": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-21954000",
+   "system_delta": "-21954000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E33": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-23115000",
+   "system_delta": "-23115000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E34": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "-221669000",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "limits": []
+  },
+  "E35": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "11188",
+   "system_delta": "11188",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E36": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "1729482",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "limits": []
+  },
+  "E37": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "498762",
+   "system_delta": "498762",
+   "conf": "medium",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E38": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-2533448",
+   "system_delta": "-2533448",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E39": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "medium",
+   "outcome": "safe_miss",
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-056086, 2025-03-18); unchanged values do not show that no correction applies"
+   ]
+  },
+  "E40": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-7926000",
+   "system_delta": "-7926000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E41": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-10530",
+   "system_delta": "-10530",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E42": {
+   "expected": "insufficient_evidence",
+   "system": "insufficient_evidence",
+   "golden_delta": null,
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "limits": [
+    "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+   ]
+  },
+  "E43": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "75858",
+   "system_delta": "75857",
+   "conf": "medium",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E44": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001828937-25-000026, 2025-05-15); unchanged values do not show that no correction applies"
+   ]
+  },
+  "E45": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-1392298",
+   "system_delta": "-1392298",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [
+    "values differ but no retrieved disclosure names this line, period and a correction"
+   ]
+  },
+  "E46": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0002039852-25-000058, 2025-03-10); unchanged values do not show that no correction applies"
+   ]
+  },
+  "E47": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "6583000",
+   "system_delta": "6583000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E48": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-9019000",
+   "system_delta": "-9019000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "E49": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-189000",
+   "system_delta": "-189000",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": []
+  },
+  "C09": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": []
+  },
+  "C10": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "medium",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": []
+  },
+  "C11": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": []
+  },
+  "C12": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": []
+  },
+  "C13": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "reason": "values identical for comparable context",
+   "limits": []
+  }
+ }
+}

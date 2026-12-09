@@ -1,0 +1,813 @@
+{
+ "report": {
+  "case_id": "C02",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:51:47+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C02:0001568651-25-000008->0001568651-26-000011",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C02:0001568651-25-000008->0001568651-26-000011",
+   "case_id": "C02",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001568651",
+    "entity": "Oscar Health, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "25432000",
+    "raw_value": "25432000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001568651-25-000008",
+     "form": "10-K",
+     "filed": "2025-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+     "locator": "xbrl:oscr-20241231_htm.xml#f-100",
+     "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001568651",
+    "entity": "Oscar Health, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "25432000",
+    "raw_value": "25432000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001568651-26-000011",
+     "form": "10-K",
+     "filed": "2026-02-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+     "locator": "xbrl:oscr-20251231_htm.xml#f-102",
+     "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001568651",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001568651-25-000008:None",
+    "sha256": "c50dc494dacb2300df09f94b322734bdfb7bff18b96b4ece75f599be9e01a4cd",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001568651-26-000011:CY2024",
+    "sha256": "c50dc494dacb2300df09f94b322734bdfb7bff18b96b4ece75f599be9e01a4cd",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "26121000",
+   "raw_value": "26121000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001568651-25-000008:None",
+    "sha256": "c50dc494dacb2300df09f94b322734bdfb7bff18b96b4ece75f599be9e01a4cd",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "26121000",
+   "raw_value": "26121000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001568651-26-000011:None",
+    "sha256": "c50dc494dacb2300df09f94b322734bdfb7bff18b96b4ece75f599be9e01a4cd",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "26121000",
+   "raw_value": "26121000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-26-016119",
+    "form": "DEF 14A",
+    "filed": "2026-04-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001568651.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001140361-26-016119:CY2024",
+    "sha256": "c50dc494dacb2300df09f94b322734bdfb7bff18b96b4ece75f599be9e01a4cd",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "26121000",
+   "raw_value": "26121000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+    "locator": "xbrl:oscr-20241231_htm.xml#f-94",
+    "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+    "locator": "xbrl:oscr-20241231_htm.xml#f-100",
+    "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+    "locator": "xbrl:oscr-20241231_htm.xml#f-266",
+    "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "689000",
+   "raw_value": "689000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+    "locator": "xbrl:oscr-20241231_htm.xml#f-284",
+    "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-25-000008",
+    "form": "10-K",
+    "filed": "2025-02-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231_htm.xml",
+    "locator": "xbrl:oscr-20241231_htm.xml#f-1285",
+    "sha256": "02d66dcbd98df6197574d1f10534f6627aecbad6ec28b221bdf4016d2c29dcbf",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "26121000",
+   "raw_value": "26121000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+    "locator": "xbrl:oscr-20251231_htm.xml#f-96",
+    "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+    "locator": "xbrl:oscr-20251231_htm.xml#f-102",
+    "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+    "locator": "xbrl:oscr-20251231_htm.xml#f-269",
+    "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "689000",
+   "raw_value": "689000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+    "locator": "xbrl:oscr-20251231_htm.xml#f-287",
+    "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001568651",
+   "entity": "Oscar Health, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25432000",
+   "raw_value": "25432000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001568651-26-000011",
+    "form": "10-K",
+    "filed": "2026-02-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231_htm.xml",
+    "locator": "xbrl:oscr-20251231_htm.xml#f-1463",
+    "sha256": "e759ff0fbbe49abf570442b5e1067bc6078057964358e6001605e1caa24f2850",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-81e04e930b",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K table block 448",
+   "locator": "oscr-20241231.htm#block=448;char=325001",
+   "text": "Year Ended December 31, | (in thousands) 2024 2023 2022 | Cash Flows from Operating Activities: | Net income (loss) 26,121 ( 270,594 ) ( 609,552 ) | Adjustments to reconcile net income (loss) to net cash (used in) provided by operating activities: | Deferred taxes ( 2,338 ) 58 ( 165 ) | Net realized loss (gain) on sale of financial instruments ( 23 ) 70 1,274 | Depreciation and amortization expense 32,145 30,694 15,283 | Amortization of debt issuance costs 778 778 713 | Stock-based compensation expense 109,824 159,683 112,329 | Investment amortization (accretion), net of accretion ( 26,877 ) ( 29,374 ) 2,480 | Change in provision for credit losses ( 300 ) 28,612 2,988 | Changes in assets and liabilities: | (Increase) / decrease in: | Premium and other receivables ( 114,323 ) ( 13,405 ) ( 81,049 ) | Risk adjustment transfer receivable ( 12,854 ) ( 2,063 ) ( 9,202 ) | Reinsurance recoverable ( 50,343 ) 651,693 ( 460,897 ) | Other assets ( 11,547 ) 11,307 ( 243 ) | Increase / (decrease) in: | Benefits payable 390,744 28,258 424,146 | Unearned premiums 8,472 ( 13,080 ) 3,953 | Premium deficiency reserve ( 5,776 ) 1,562 ( 25,033 ) | Accounts payable and other liabilities 152,768 ( 29,180 ) 57,811 | Reinsurance payable ( 19,678 ) ( 366,626 ) 222,418 | Risk adjustment transfer payable 501,400 ( 460,552 ) 723,095 | Net cash (used in) provided by operating activities 978,193 ( 272,159 ) 380,349 | Cash Flows from Investing Activities: | Purchase of investments ( 2,133,510 ) ( 836,982 )",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-31bff76181",
+   "accession": "0001568651-26-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231.htm",
+   "filed": "2026-02-13",
+   "section": "10-K table block 507",
+   "locator": "oscr-20251231.htm#block=507;char=367563",
+   "text": "Year Ended December 31, | (in thousands) 2025 2024 2023 | Cash Flows from Operating Activities: | Net income (loss) ( 442,903 ) 26,121 ( 270,594 ) | Adjustments to reconcile net income (loss) to net cash (used in) provided by operating activities: | Deferred taxes 2,449 ( 2,338 ) 58 | Net realized loss (gain) on sale of financial instruments ( 1,339 ) ( 23 ) 70 | Depreciation and amortization expense 28,892 32,145 30,694 | Amortization of debt issuance costs 1,630 778 778 | Stock-based compensation expense 87,654 109,824 159,683 | Net accretion of investments ( 29,793 ) ( 26,877 ) ( 29,374 ) | Non-cash inducement payment for convertible note conversion (Note 9) 13,336 \u2014 \u2014 | Change in provision for credit losses ( 24,074 ) ( 300 ) 28,612 | Changes in assets and liabilities: | (Increase) / decrease in: | Premiums and accounts receivable ( 101,932 ) ( 114,323 ) ( 13,405 ) | Risk adjustment transfer receivable 8,714 ( 12,854 ) ( 2,063 ) | Reinsurance recoverable 191,787 ( 50,343 ) 651,693 | Other assets ( 27,116 ) ( 11,547 ) 11,307 | Increase / (decrease) in: | Benefits payable 98,655 390,744 28,258 | Unearned premiums 91,814 8,472 ( 13,080 ) | Premium deficiency reserve \u2014 ( 5,776 ) 1,562 | Accounts payable and other liabilities 205,488 152,768 ( 29,180 ) | Reinsurance payable ( 37,767 ) ( 19,678 ) ( 366,626 ) | Risk adjustment transfer payable 1,029,359 501,400 ( 460,552 ) | Net cash (used in) provided by operating activities 1,094,854 978,193 ( 272,159 ) | Cash Flows from Inves",
+   "sha256": "3b4712da36e2b6abc38b09f625a06a0da2bbd875e26b90c61a1932e079941c83"
+  },
+  {
+   "evidence_id": "ev-981504e5d9",
+   "accession": "0001568651-26-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231.htm",
+   "filed": "2026-02-13",
+   "section": "10-K table block 704",
+   "locator": "oscr-20251231.htm#block=704;char=468899",
+   "text": "4.2 Indenture, dated as of February 3, 2022, between Oscar Health, Inc. and U.S. Bank National Association, as Trustee. 8-K 001-40154 4.1 02/04/22 | 4.3 Form of certificate representing the 7.25% Convertible Senior Notes due 2031 (included as Exhibit A to Exhibit 4.2). 8-K 001-40154 4.2 02/04/22 | 4.4 Indenture, dated as of September 18, 2025, between Oscar Health, Inc. and U.S. Bank Trust Company, National Association, as trustee. 8-K 001-40154 4.1 09/18/25 | 4.5 Form of certificate representing the 2.25% Convertible Senior Subordinated Notes due 2030 (included as Exhibit A to Exhibit 4.1). 8-K 001-40154 4.1 09/18/25 | 4.6 Thirteenth Amended and Restated Investors' Rights Agreement, dated as of May 3, 2022, by and among Oscar Health, Inc. and the investors party thereto 10-Q 001-40154 4.2 08/12/22 | 4.7 Description of Capital Stock. 10-K 001-40154 4.5 02/24/23 | 10.1\u2020 Oscar Health, Inc. Amended and Restated 2012 Stock Plan. 10-Q 001-40154 10.1 05/14/21 | 10.2\u2020 Form of Stock Option Award Agreement (Installment Exercise) under 2012 Stock Incentive Plan. S-1 333-252809 10.7 02/05/21 | 10.3\u2020 Oscar Health, Inc. 2021 Incentive Award Plan. 10-K 001-40154 10.4 02/20/25 | 10.4\u2020 Form of Stock Option Award Agreement under 2021 Incentive Award Plan. 10-K 001-40154 10.5 02/20/25 | 10.5\u2020 Form of Restricted Stock Unit Award Agreement under 2021 Incentive Award Plan. S-1/A 333-252809 10.13 02/22/21 | 10.6 Form of Performance Restricted Stock Unit Award Agreement under 2021 Incentive Award P",
+   "sha256": "3b4712da36e2b6abc38b09f625a06a0da2bbd875e26b90c61a1932e079941c83"
+  },
+  {
+   "evidence_id": "ev-43881df881",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K table block 624",
+   "locator": "oscr-20241231.htm#block=624;char=409718",
+   "text": "4.2 Indenture, dated as of February 3, 2022, between Oscar Health, Inc. and U.S. Bank National Association, as Trustee. 8-K 001-40154 4.1 02/04/22 | 4.3 Form of certificate representing the 7.25% Convertible Senior Notes due 2031 (included as Exhibit A to Exhibit 4.2). 8-K 001-40154 4.2 02/04/22 | 4.4 Thirteenth Amended and Restated Investors' Rights Agreement, dated as of May 3, 2022, by and among Oscar Health, Inc. and the investors party thereto 10-Q 001-40154 4.2 08/12/22 | 4.5 Description of Capital Stock. 10-K 001-40154 4.5 02/24/23 | 10.1\u2020 Oscar Health, Inc. Amended and Restated 2012 Stock Plan. 10-Q 001-40154 10.1 05/14/21 | 10.2\u2020 Form of Stock Option Award Agreement (Early Exercise) under 2012 Stock Incentive Plan. S-1 333-252809 10.6 02/05/21 | 10.3\u2020 Form of Stock Option Award Agreement (Installment Exercise) under 2012 Stock Incentive Plan. S-1 333-252809 10.7 02/05/21 | 10.4\u2020 Oscar Health, Inc. 2021 Incentive Award Plan. * | 10.5\u2020 Form of Stock Option Award Agreement under 2021 Incentive Award Plan. * | 10.6\u2020 Form of Restricted Stock Unit Award Agreement under 2021 Incentive Award Plan. S-1/A 333-252809 10.13 02/22/21 | 10.7 Form of Performance Restricted Stock Unit Award Agreement under 2021 Incentive Award Plan. 10-Q 001-40154 10.1 05/07/24 | 10.8\u2020 2024 Form of Restricted Stock Unit Award Agreement (Retirement Eligible) under 2021 Incentive Award Plan 10-K 001-40154 10.5 02/15/24 | 10.9\u2020 2024 Form of Restricted Stock Unit Award Agreement (Non-Retirement Eligible",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-fd760c73ba",
+   "accession": "0001568651-26-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231.htm",
+   "filed": "2026-02-13",
+   "section": "10-K text block 515",
+   "locator": "oscr-20251231.htm#block=515;char=371929",
+   "text": "In accordance with Staff Accounting Bulletin (\"SAB\") No. 99, Materiality, and SAB No. 108, Considering the Effects of Prior Year Misstatements with Quantifying Misstatements in Current Year Financial Statements, the Company evaluated the error and determined that the out of period adjustment was not material to the consolidated financial statements for the current period or to any previously reported period. Accordingly, the Company recorded a $ 14.9 million adjustment in the second quarter of 2025 within SG&A expenses related to prior periods. Use of Estimates The preparation of financial statements in conformity with U.S. GAAP requires management to make estimates and assumptions that affect the amounts reported in the Consolidated Financial Statements and accompanying notes.",
+   "sha256": "3b4712da36e2b6abc38b09f625a06a0da2bbd875e26b90c61a1932e079941c83"
+  },
+  {
+   "evidence_id": "ev-b78a5ce81d",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 8",
+   "locator": "oscr-20241231.htm#block=8;char=2998",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant's executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 As of June 28, 2024, the last business day of the registrant's most recently completed second quarter, the approximate market value of the registrant's common stock held by non-affiliates was $ 3.1 billion based on a closing price of $15.82 per share on the New York Stock Exchange.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-9bb917c24d",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 177",
+   "locator": "oscr-20241231.htm#block=177;char=130611",
+   "text": "If we fail to report and correct errors discovered through our own auditing procedures or during a RADV or RAC audit, or otherwise fail to comply with applicable laws and regulations, we could be subject to fines, civil penalties or other sanctions which could have a material adverse effect on our ability to participate in these programs, and on our financial condition, cash flows and results of operations. On November 24, 2020, CMS issued a final rule that amends the RADV program by: (i) revising the methodology for error rate calculations beginning with the 2019 benefit year; and (ii) changing the way CMS applies RADV results to risk adjustment transfers beginning with the 2020 benefit year. According to CMS, these changes are designed to give insurers more stability and predictability with respect to the RADV program and promote fairness in how health insurers receive adjustments.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-f9d4850a3a",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 249",
+   "locator": "oscr-20241231.htm#block=249;char=184943",
+   "text": "Like all information systems and technology, our website and online app may contain material errors, failures, vulnerabilities, or bugs, particularly when new features or capabilities are released, any of which could lead to interruptions, delays, or website or online app shutdowns, or could cause loss of critical data, or the unauthorized disclosure, access, acquisition, alteration or use of personal or other confidential information. A significant impact on the performance, reliability, security, and availability of our systems, software, or services may harm our reputation and brand, impair our ability to operate, retain existing members, or attract new members, and expose us to legal claims and regulatory action, each of which could have a material adverse impact on our financial condition, results of operations, and growth prospects.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-b33605e83e",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 461",
+   "locator": "oscr-20241231.htm#block=461;char=333082",
+   "text": "The ACA established a minimum MLR ratio that requires insurers to pay rebates to customers when MLR is below established thresholds. The medical loss ratio represents medical costs as a percentage of premium revenue. Federal regulations define what constitutes medical costs and premium revenue for purposes of calculating the required minimum MLR. The Company records estimated MLR rebates as an adjustment to premium revenue. Services and Other The Company earns revenue as part of services performed via the +Oscar platform. Services revenue is recognized in the period the contractual performance obligations are satisfied and measured in an amount that reflects the consideration the Company expects to be entitled to in exchange for performing the services. The timing of the Company's revenue recognition may differ from the timing of payment by customers.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-f8e7db509d",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 479",
+   "locator": "oscr-20241231.htm#block=479;char=346185",
+   "text": "Adjustments of prior year estimates may result in additional benefit expense or a reduction of benefit expense in the period an adjustment is made. Further, due to the considerable variability of healthcare costs, adjustments to claim liabilities occur each period and are sometimes significant as compared to the net income recorded in that period. Prior period development is recognized immediately upon the actuary\u2019s judgment that a portion of the prior period liability is no longer needed or that an additional liability should have been accrued. That determination is made when sufficient information is available to ascertain that the re-estimate of the liability is reasonable.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-daa648681a",
+   "accession": "0001568651-25-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865125000008/oscr-20241231.htm",
+   "filed": "2025-02-20",
+   "section": "10-K text block 590",
+   "locator": "oscr-20241231.htm#block=590;char=391362",
+   "text": "Each share of Class B common stock will convert automatically into one share of Class A Common Stock upon any transfer, except for certain permitted transfers described in the Amended and Restated Certificate of Incorporation. All outstanding shares of Class B common stock will automatically convert into shares of Class A common stock on a one -for-one basis upon the date that is the earlier of (i) the transfer of Class B common stock to a person or entity that is not in the transferor\u2019s permitted ownership group, as described in the Amended and Restated Certificate of Incorporation, (ii) March 2, 2028, or (iii) upon the occurrence of certain other events as described in the Amended and Restated Certificate of Incorporation. Dividends Common stockholders are entitled to receive dividends, as may be declared by the board of directors, if any. 17.",
+   "sha256": "0b08ca4545888e7648c86412a3b4eee19e0c181fda5bd4f50521109f16cf27bb"
+  },
+  {
+   "evidence_id": "ev-281e4c4396",
+   "accession": "0001568651-26-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1568651/000156865126000011/oscr-20251231.htm",
+   "filed": "2026-02-13",
+   "section": "10-K text block 8",
+   "locator": "oscr-20251231.htm#block=8;char=2977",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant's executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 As of June 30, 2025, the last business day of the registrant's most recently completed second quarter, the approximate market value of the registrant's common stock held by non-affiliates was $ 4.5 billion based on a closing price of $21.44 per share on the New York Stock Exchange.",
+   "sha256": "3b4712da36e2b6abc38b09f625a06a0da2bbd875e26b90c61a1932e079941c83"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001568651-25-000008 10-K 2025-02-20",
+      "0001568651-26-000011 10-K 2026-02-13"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0001568651-26-000086",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001568651-26-000069",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001568651-25-000008",
+     "10-K",
+     "2025-02-20",
+     "source of compared fact"
+    ],
+    [
+     "0001568651-26-000011",
+     "10-K",
+     "2026-02-13",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-81e04e930b",
+     "score": 15,
+     "accession": "0001568651-25-000008",
+     "block": 448,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-31bff76181",
+     "score": 15,
+     "accession": "0001568651-26-000011",
+     "block": 507,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-981504e5d9",
+     "score": 5,
+     "accession": "0001568651-26-000011",
+     "block": 704,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-43881df881",
+     "score": 4,
+     "accession": "0001568651-25-000008",
+     "block": 624,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fd760c73ba",
+     "score": 4,
+     "accession": "0001568651-26-000011",
+     "block": 515,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b78a5ce81d",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9bb917c24d",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 177,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f9d4850a3a",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 249,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b33605e83e",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 461,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f8e7db509d",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 479,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-daa648681a",
+     "score": 3,
+     "accession": "0001568651-25-000008",
+     "block": 590,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-281e4c4396",
+     "score": 3,
+     "accession": "0001568651-26-000011",
+     "block": 8,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C02": 7
+  },
+  "total": 280
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

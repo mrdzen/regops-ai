@@ -1,0 +1,83 @@
+{"annotator": "B", "cases": {
+"E38": {
+  "expected": "confirmed_correction",
+  "original_value": "-10298868", "original_accession": "0001493152-24-032184",
+  "revised_value": "-12832316", "revised_accession": "0001493152-25-009226", "delta": "-2533448",
+  "evidence": [
+    {"accession": "0001493152-24-032184", "doc": "form10-q.htm", "quote": "Net loss | ( 4,072,576 | ( 20,576,402 | ( 10,298,868 | ( 23,130,986"},
+    {"accession": "0001493152-25-009226", "doc": "form10-q.htm", "quote": "Six months ended June 30, 2024 (Unaudited) Originally Reported Restatement Adjustment As Restated ... Net loss $ ( 10,298,868 ) $ ( 2,533,448 ) $ ( 12,832,316 )"},
+    {"accession": "0001493152-25-009077", "doc": "form8-k.htm", "quote": "is restating its unaudited interim condensed consolidated financial statements within September 30, 2024 Form 10-Q"}],
+  "confidence": "high",
+  "notes": "Marizyme: debt modification/extinguishment (convertible notes and warrants) was misaccounted; no 10-Q/A filed, the restatement of the six months ended June 30, 2024 is a note in the Q3 2024 10-Q. Figures in whole dollars; no noncontrolling interest. No later filing (no FY2024 10-K) by as_of."},
+"E39": {
+  "expected": "no_correction_found",
+  "original_value": "-295547000", "original_accession": "0001628280-25-014752",
+  "revised_value": "-295547000", "revised_accession": "0001836981-26-000018", "delta": "0",
+  "evidence": [
+    {"accession": "0001628280-25-014752", "doc": "bbai-20241231.htm", "quote": "Net loss | (295,547) | (70,657) | (111,367) [in thousands; FY2024 | 2023 (as restated) | 2022 (as restated)]"},
+    {"accession": "0001836981-26-000018", "doc": "bbai-20251231.htm", "quote": "Net loss | (293,914) | (295,547) | (70,657) [2025 | 2024 | 2023]"},
+    {"accession": "0001193125-25-056086", "doc": "d925610d8k.htm", "quote": "For the year ended December 31, 2024 As Reported Correction (E) As Restated (E) ... (Loss) income before taxes $ (257,059 ) $ (39,000 ) $ (296,059 )"}],
+  "confidence": "medium",
+  "notes": "BigBear.ai: the convertible-note (2026 Notes) accounting error led to restating FY2022-2023 and 2024 quarters, but FY2024 was first reported in a periodic filing in the FY2024 10-K, which already included the correction; the FY2025 10-K shows the same -295,547 (thousands). The only pre-correction FY2024 number is an unaudited furnished earnings release (8-K 2.02, March 6, 2025; pre-tax loss (257,059)), not a 10-K, so it is not treated as original. No noncontrolling interest."},
+"E40": {
+  "expected": "confirmed_correction",
+  "original_value": "-179139000", "original_accession": "0001326732-24-000060",
+  "revised_value": "-187065000", "revised_accession": "0001326732-25-000087", "delta": "-7926000",
+  "evidence": [
+    {"accession": "0001326732-24-000060", "doc": "xncr-20240930.htm", "quote": "Net loss attributable to Xencor, Inc. | ( 45,143 ) | ( 24,269 ) | ( 179,139 ) | ( 106,986 )"},
+    {"accession": "0001326732-25-000021", "doc": "xncr-20240930.htm", "quote": "(As Restated) ... Net loss attributable to Xencor, Inc. | ( 46,288 ) | ( 24,269 ) | ( 187,065 ) | ( 106,986 )"},
+    {"accession": "0001326732-25-000087", "doc": "xncr-20250930.htm", "quote": "Net loss attributable to Xencor, Inc. | ( 6,027 ) | ( 46,288 ) | ( 85,270 ) | ( 187,065 )"}],
+  "confidence": "high",
+  "notes": "Xencor has a noncontrolling interest; values are Net loss attributable to Xencor, Inc. (consolidated net loss went from (182,414) to (190,340) thousand). The error was in accounting for a sale of future royalties (non-cash royalty revenue and non-cash interest expense). The restated 10-Q/A was filed 2025-02-24 (0001326732-25-000021); the Q3 2025 10-Q repeats the same figure. In thousands."},
+"E41": {
+  "expected": "confirmed_correction",
+  "original_value": "12629816", "original_accession": "0001213900-24-071422",
+  "revised_value": "12619286", "revised_accession": "0001213900-25-073282", "delta": "-10530",
+  "evidence": [
+    {"accession": "0001213900-24-071422", "doc": "ea0211803-10q_nexttech.htm", "quote": "Net profit/ (loss) | ( 6,916,679 | ( 942,869 | 12,629,816 | ( 2,156,345"},
+    {"accession": "0001213900-24-108464", "doc": "ea0219811-10qa2_nexttech.htm", "quote": "(Restated) ... *Net profit/ (loss) | ( 6,927,209 | ( 1,214,224 | 12,619,286 | ( 2,156,345"},
+    {"accession": "0001213900-25-000435", "doc": "ea0226691-8ka1_nexttech.htm", "quote": "Under-provision of tax expenses in original 10Q Income tax expenses 10,530 2,301,348 2,290,818"},
+    {"accession": "0001213900-25-073282", "doc": "ea0250722-10q_next.htm", "quote": "Net income (loss) from continuing operation | 118,574,527 | ( 6,927,209 | 312,014,952 | 12,619,286"}],
+  "confidence": "high",
+  "notes": "Next Technology Holding: under-provision of income tax ($10,530) in the original Q2 2024 10-Q. It was corrected in 10-Q/A No.1 (0001213900-24-080438) and 10-Q/A No.2 (0001213900-24-108464, labeled Restated), and the Q2 2025 10-Q repeats the figure. Whole dollars, net income (profit), no noncontrolling interest."},
+"E42": {
+  "expected": "insufficient_evidence",
+  "original_value": "-2766579", "original_accession": "0001640334-24-000994",
+  "revised_value": null, "revised_accession": null, "delta": null,
+  "evidence": [
+    {"accession": "0001640334-24-000994", "doc": "bmmj_10q.htm", "quote": "Net income (loss) attributable to: Body and Mind Inc. | ( 2,596,891 | ( 3,758,836 | ( 2,766,579 | ( 9,659,796"},
+    {"accession": "0001640334-25-000199", "doc": "bmmj_8k.htm", "quote": "We intend to file as soon as reasonably possible, amendments to the following quarterly reports in order to restate the condensed consolidated financial statements"}],
+  "confidence": "high",
+  "notes": "Body and Mind (fiscal year ends July 31; period is the nine months ended April 30, 2024). It declared non-reliance on the Q2 and Q3 FY2024 10-Qs (VIE deconsolidation and unrecorded management fee income), but no 10-Q/A and no FY2024 10-K (NT 10-K only) was filed by as_of. Has a noncontrolling interest: original value is the line attributable to Body and Mind Inc. (consolidated net loss (2,543,175))."},
+"E43": {
+  "expected": "confirmed_correction",
+  "original_value": "-22765563", "original_accession": "0000950170-24-127209",
+  "revised_value": "-22689705", "revised_accession": "0001193125-25-283285", "delta": "75858",
+  "evidence": [
+    {"accession": "0000950170-24-127209", "doc": "buru-20240930.htm", "quote": "Net loss and comprehensive loss | ( 4,377,522 | ( 5,085,301 | ( 22,765,563 | ( 15,959,530"},
+    {"accession": "0000950170-25-054321", "doc": "buru-20241231.htm", "quote": "Nine Months Ended September 30, 2024 ... Net loss and comprehensive loss $ ( 22,765,563 ) $ - $ 75,857 $ ( 22,689,706 )"},
+    {"accession": "0001193125-25-283285", "doc": "buru-20250930.htm", "quote": "Net loss | ( 22,421,596 | ( 4,345,724 | ( 51,257,996 | ( 22,689,705"}],
+  "confidence": "medium",
+  "notes": "Nuburu: accrued interest on Senior Convertible Notes was not added to principal, which changed interest expense and loss on extinguishment. The Junior Note issuance-cost reclass did not affect net loss. The restatement note in the FY2024 10-K gives -22,689,706 (delta +75,857); the latest filing (Q3 2025 10-Q comparative) shows -22,689,705, a $1 rounding difference, which is why confidence is medium. No noncontrolling interest."},
+"E44": {
+  "expected": "no_correction_found",
+  "original_value": "15488000", "original_accession": "0001828937-25-000009",
+  "revised_value": "15488000", "revised_accession": "0001628280-26-017692", "delta": "0",
+  "evidence": [
+    {"accession": "0001828937-25-000009", "doc": "foa-20241231.htm", "quote": "NET INCOME (LOSS) ATTRIBUTABLE TO CONTROLLING INTEREST | 15,488 | ( 80,088 )"},
+    {"accession": "0001828937-25-000032", "doc": "foa-20241231.htm", "quote": "NET INCOME (LOSS) ATTRIBUTABLE TO CONTROLLING INTEREST | 15,488 | ( 80,088 )"},
+    {"accession": "0001828937-25-000026", "doc": "foa-20250514.htm", "quote": "The Affected Items have no impact on the Company's cash balances, operating expenses, revenues or net income."},
+    {"accession": "0001628280-26-017692", "doc": "foa-20251231.htm", "quote": "NET INCOME ATTRIBUTABLE TO CONTROLLING INTEREST | 45,235 | 15,488"}],
+  "confidence": "high",
+  "notes": "Finance of America: the restatement was a cash flow classification error between investing and financing activities, with no effect on net income. The 10-K/A (0001828937-25-000032) and the FY2025 10-K show the same value. Has a noncontrolling interest: the value is net income attributable to controlling interest (consolidated net income 35,691 thousand). In thousands."},
+"E45": {
+  "expected": "confirmed_correction",
+  "original_value": "3154207", "original_accession": "0001641172-25-000763",
+  "revised_value": "1761909", "revised_accession": "0001493152-26-013862", "delta": "-1392298",
+  "evidence": [
+    {"accession": "0001641172-25-000763", "doc": "form10-k.htm", "quote": "Provision for income taxes 1,024,862 2,129,804 Net income and comprehensive income $ 3,154,207 $ 10,415,225"},
+    {"accession": "0001641172-25-011711", "doc": "form10-ka.htm", "quote": "2024 (restated) ... Net income | 1,761,909 | 1.6 | % | 10,415,225"},
+    {"accession": "0001493152-26-013862", "doc": "form10-k.htm", "quote": "Provision for income taxes 520,103 654,758 Net income and comprehensive income $ 1,509,341 $ 1,761,909"}],
+  "confidence": "high",
+  "notes": "Massimo Group: 2024 holiday promotion markdowns were underestimated, overstating revenue by about $1.9M; FY2024 was restated in a 10-K/A (0001641172-25-011711), and the FY2025 10-K repeats the restated value. Whole dollars; no noncontrolling interest."}
+}}

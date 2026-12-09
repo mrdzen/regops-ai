@@ -1,0 +1,188 @@
+{
+ "note": "scored against eval/golden_draft.json (PENDING HUMAN REVIEW). 'post' results are optimistic: fixes were made after seeing these cases.",
+ "pre_fix": {
+  "summary": {
+   "correct": 8,
+   "DANGEROUS": 2,
+   "safe_miss": 2
+  },
+  "cases": {
+   "E01": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E02": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E03": {
+    "system": "no_correction_found",
+    "expected": "insufficient_evidence",
+    "status_ok": false,
+    "delta_ok": true,
+    "outcome": "DANGEROUS"
+   },
+   "E04": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E05": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E06": {
+    "system": "insufficient_evidence",
+    "expected": "confirmed_correction",
+    "status_ok": false,
+    "delta_ok": false,
+    "outcome": "safe_miss"
+   },
+   "E07": {
+    "system": "no_correction_found",
+    "expected": "insufficient_evidence",
+    "status_ok": false,
+    "delta_ok": true,
+    "outcome": "DANGEROUS"
+   },
+   "E08": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E09": {
+    "system": "insufficient_evidence",
+    "expected": "not_comparable",
+    "status_ok": false,
+    "delta_ok": true,
+    "outcome": "safe_miss"
+   },
+   "C01": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "C02": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "C03": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   }
+  }
+ },
+ "post_fix": {
+  "summary": {
+   "correct": 10,
+   "safe_miss": 2
+  },
+  "cases": {
+   "E01": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E02": {
+    "system": "insufficient_evidence",
+    "expected": "no_correction_found",
+    "status_ok": false,
+    "delta_ok": true,
+    "outcome": "safe_miss"
+   },
+   "E03": {
+    "system": "insufficient_evidence",
+    "expected": "insufficient_evidence",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E04": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E05": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E06": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E07": {
+    "system": "insufficient_evidence",
+    "expected": "insufficient_evidence",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E08": {
+    "system": "confirmed_correction",
+    "expected": "confirmed_correction",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "E09": {
+    "system": "insufficient_evidence",
+    "expected": "not_comparable",
+    "status_ok": false,
+    "delta_ok": true,
+    "outcome": "safe_miss"
+   },
+   "C01": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "C02": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   },
+   "C03": {
+    "system": "no_correction_found",
+    "expected": "no_correction_found",
+    "status_ok": true,
+    "delta_ok": true,
+    "outcome": "correct"
+   }
+  }
+ }
+}

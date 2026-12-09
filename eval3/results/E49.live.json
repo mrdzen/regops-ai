@@ -1,0 +1,798 @@
+{
+ "report": {
+  "case_id": "E49",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:16+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E49:0001634117-25-000004->0001634117-25-000038",
+  "confirming_evidence_ids": [
+   "ev-35ab4c70c8",
+   "ev-79f0f940b2",
+   "ev-f0b7275ad2"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E49:0001634117-25-000004->0001634117-25-000038",
+   "case_id": "E49",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001634117",
+    "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-04-28",
+     "end": "2025-01-25"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-42632000",
+    "raw_value": "-42632000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001634117-25-000004",
+     "form": "10-Q",
+     "filed": "2025-03-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000004/bned-20250125_htm.xml",
+     "locator": "xbrl:bned-20250125_htm.xml#f-108",
+     "sha256": "4e40cf4251614c5ce0794bdc652179c5c0869470853a315c8c643dc8eaa4586f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001634117",
+    "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-04-28",
+     "end": "2025-01-25"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-42821000",
+    "raw_value": "-42821000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001634117-25-000038",
+     "form": "10-K",
+     "filed": "2025-12-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+     "locator": "xbrl:bned-20250503_htm.xml#f-2764",
+     "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-189000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001634117-25-000038"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001634117",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-42632000",
+   "raw_value": "-42632000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-25-000004",
+    "form": "10-Q",
+    "filed": "2025-03-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001634117.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001634117-25-000004:None",
+    "sha256": "7a489911ef23e95b8f05ca5d19720aca8571fc35fffcc63cd97f82502cb38cc5",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001634117.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001634117-25-000038:None",
+    "sha256": "7a489911ef23e95b8f05ca5d19720aca8571fc35fffcc63cd97f82502cb38cc5",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-26-000018",
+    "form": "10-Q",
+    "filed": "2026-03-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001634117.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001634117-26-000018:None",
+    "sha256": "7a489911ef23e95b8f05ca5d19720aca8571fc35fffcc63cd97f82502cb38cc5",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-42632000",
+   "raw_value": "-42632000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-25-000004",
+    "form": "10-Q",
+    "filed": "2025-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000004/bned-20250125_htm.xml",
+    "locator": "xbrl:bned-20250125_htm.xml#f-108",
+    "sha256": "4e40cf4251614c5ce0794bdc652179c5c0869470853a315c8c643dc8eaa4586f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-42632000",
+   "raw_value": "-42632000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+    "locator": "xbrl:bned-20250503_htm.xml#f-2762[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-189000",
+   "raw_value": "-189000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+    "locator": "xbrl:bned-20250503_htm.xml#f-2763[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+    "locator": "xbrl:bned-20250503_htm.xml#f-2764",
+    "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-42632000",
+   "raw_value": "-42632000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+    "locator": "xbrl:bned-20250503_htm.xml#f-4630[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-25-000038",
+    "form": "10-K",
+    "filed": "2025-12-23",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503_htm.xml",
+    "locator": "xbrl:bned-20250503_htm.xml#f-4673",
+    "sha256": "4193dd53edefc62b674ee00af538d2127b7375888df5b5343c3e1db163e68dc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-26-000018",
+    "form": "10-Q",
+    "filed": "2026-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000018/bned-20260131_htm.xml",
+    "locator": "xbrl:bned-20260131_htm.xml#f-101",
+    "sha256": "fc6040132b62e861bfa214d4d3bdeb93a0013d363741d5c450761944e17d6a92",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001634117",
+   "entity": "BARNES\u00a0& NOBLE EDUCATION, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-28",
+    "end": "2025-01-25"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "bned:ReportableSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-42821000",
+   "raw_value": "-42821000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001634117-26-000018",
+    "form": "10-Q",
+    "filed": "2026-03-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000018/bned-20260131_htm.xml",
+    "locator": "xbrl:bned-20260131_htm.xml#f-500",
+    "sha256": "fc6040132b62e861bfa214d4d3bdeb93a0013d363741d5c450761944e17d6a92",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-5dd1d96fe5",
+   "accession": "0001634117-26-000018",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000018/bned-20260131.htm",
+   "filed": "2026-03-10",
+   "section": "10-Q table block 91",
+   "locator": "bned-20260131.htm#block=91;char=46830",
+   "text": "13 weeks ended 39 weeks ended | January 31, 2026 January 25, 2025 January 31, 2026 January 25, 2025 | As Restated As Restated | Numerator for basic Net income (loss) per share: | Income (loss), net of tax 6,655 17,942 13,388 ( 42,821 ) | Numerator for diluted Net income (loss) per share: | Net income (loss) 6,655 17,942 13,388 ( 42,821 ) | Net income (loss) available to common shareholders 6,655 17,942 13,388 ( 42,821 ) | Denominator for basic Net income (loss) per share: | Basic weighted average shares of Common Stock (a) 34,450,101 30,507,723 34,290,185 23,515,188 | Denominator for diluted Net income (loss) per share: | Basic weighted average shares of common shares 34,450,101 30,507,723 34,290,185 23,515,188 | Average dilutive restricted share units \u2014 14,176 23,317 \u2014 | Average dilutive restricted shares \u2014 \u2014 \u2014 \u2014 | Average dilutive performance share units 213,662 121,059 285,666 | Average dilutive stock options \u2014 \u2014 \u2014 \u2014 | Diluted weighted average shares of common shares (a) 34,663,763 30,642,958 34,599,168 23,515,188 | Income (loss) per share of Common Stock: | Income (loss) per share Common Stock: | Basic | Net income (loss) per share - Basic 0.19 0.59 0.39 ( 1.82 ) | Diluted | Net income (loss) per share - Diluted 0.19 0.59 0.39 ( 1.82 )",
+   "sha256": "214f7c895b37d508cbc1a62b15c33a187043f726ba61a3e8d6cd229d1a36bd98"
+  },
+  {
+   "evidence_id": "ev-4a0f7f8c5e",
+   "accession": "0001634117-26-000018",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411726000018/bned-20260131.htm",
+   "filed": "2026-03-10",
+   "section": "10-Q table block 27",
+   "locator": "bned-20260131.htm#block=27;char=9946",
+   "text": "13 weeks ended 39 weeks ended | January 31, 2026 January 25, 2025 January 31, 2026 January 25, 2025 | As Restated As Restated | Sales: | Product sales and other 471,825 419,663 1,344,215 1,230,263 | Rental income 43,267 43,162 103,451 98,115 | Total sales 515,092 462,825 1,447,666 1,328,378 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 394,782 343,559 1,109,131 1,005,970 | Rental cost of sales 24,212 25,516 57,223 55,185 | Total cost of sales 418,994 369,075 1,166,354 1,061,155 | Gross profit 96,098 93,750 281,312 267,223 | Selling and administrative expenses 72,551 71,561 217,714 211,524 | Depreciation and amortization expense 7,427 7,827 24,237 29,440 | Impairment loss 456 1,713 456 1,713 | Other (income) expense 1,043 ( 6,268 ) 6,654 ( 2,800 ) | Operating income 14,621 18,917 32,251 27,346 | Loss on extinguishment of debt \u2014 \u2014 \u2014 55,233 | Interest expense, net 4,884 5,083 12,514 18,164 | Income (loss) before income taxes 9,737 13,834 19,737 ( 46,051 ) | Income tax (benefit) expense 3,082 ( 4,108 ) 6,349 ( 3,230 ) | Net income (loss) 6,655 17,942 13,388 ( 42,821 ) | Income (loss) per share of Common Stock: | Basic: | Total basic income (loss) per share 0.19 0.59 0.39 ( 1.82 ) | Weighted average common shares outstanding - Basic 34,450,101 30,507,723 34,290,185 23,515,188 | Diluted: | Total diluted income (loss) per share 0.19 0.59 0.39 ( 1.82 ) | Weighted average common shares outstanding - Diluted 34,663,763 30,642,95",
+   "sha256": "214f7c895b37d508cbc1a62b15c33a187043f726ba61a3e8d6cd229d1a36bd98"
+  },
+  {
+   "evidence_id": "ev-35ab4c70c8",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 650",
+   "locator": "bned-20250503.htm#block=650;char=402697",
+   "text": "13 Weeks Ended January 25, 2025 13 Weeks Ended January 27, 2024 | As Previously As Previously | Reported Adjustment As Restated Reported Adjustment As Restated | Sales: | Product sales and other 423,163 ( 3,500 ) 419,663 415,375 \u2014 415,375 | Rental income 43,162 \u2014 43,162 41,298 \u2014 41,298 | Total sales 466,325 ( 3,500 ) 462,825 456,673 \u2014 456,673 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 344,616 ( 1,057 ) 343,559 332,728 ( 615 ) 332,113 | Rental cost of sales 25,330 186 25,516 23,909 50 23,959 | Total cost of sales 369,946 ( 871 ) 369,075 356,637 ( 565 ) 356,072 | Gross profit 96,379 ( 2,629 ) 93,750 100,036 565 100,601 | Selling and administrative expenses 71,561 \u2014 71,561 79,756 \u2014 79,756 | Depreciation and amortization expense 7,814 13 7,827 10,148 \u2014 10,148 | Impairment loss 1,713 \u2014 1,713 5,798 \u2014 5,798 | Other (income) expense ( 7,568 ) 1,300 ( 6,268 ) 3,413 \u2014 3,413 | Operating income 22,859 ( 3,942 ) 18,917 921 565 1,486 | Interest expense, net 5,083 \u2014 5,083 10,620 \u2014 10,620 | Income (loss) from continuing operations before income taxes 17,776 ( 3,942 ) 13,834 ( 9,699 ) 565 ( 9,134 ) | Income tax expense (benefit) 10,664 ( 14,772 ) ( 4,108 ) 229 258 487 | Income (loss) from continuing operations 7,112 10,830 17,942 ( 9,928 ) 307 ( 9,621 ) | Income from discontinued operations \u2014 \u2014 \u2014 289 \u2014 289 | Net income (loss) 7,112 10,830 17,942 ( 9,639 ) 307 ( 9,332 ) | Income (loss) per share of Common Stock | Basic and Diluted | ",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-79f0f940b2",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 654",
+   "locator": "bned-20250503.htm#block=654;char=403434",
+   "text": "39 Weeks Ended January 25, 2025 39 Weeks Ended January 27, 2024 | As Previously As Previously | Reported Adjustment As Restated Reported Adjustment As Restated | Sales: | Product sales and other 1,233,763 ( 3,500 ) 1,230,263 1,237,723 \u2014 1,237,723 | Rental income 98,115 \u2014 98,115 93,490 \u2014 93,490 | Total sales 1,331,878 ( 3,500 ) 1,328,378 1,331,213 \u2014 1,331,213 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 996,133 9,837 1,005,970 991,695 ( 2,229 ) 989,466 | Rental cost of sales 54,517 668 55,185 52,606 ( 362 ) 52,244 | Total cost of sales 1,050,650 10,505 1,061,155 1,044,301 ( 2,591 ) 1,041,710 | Gross profit 281,228 ( 14,005 ) 267,223 286,912 2,591 289,503 | Selling and administrative expenses 211,524 \u2014 211,524 243,193 \u2014 243,193 | Depreciation and amortization expense 29,401 39 29,440 30,576 \u2014 30,576 | Impairment loss 1,713 \u2014 1,713 5,798 \u2014 5,798 | Loss on extinguishment of debt 55,233 ( 55,233 ) \u2014 \u2014 \u2014 \u2014 | Other (income) expense ( 4,100 ) 1,300 ( 2,800 ) 12,320 \u2014 12,320 | Operating (loss) income ( 12,543 ) 39,889 27,346 ( 4,975 ) 2,591 ( 2,384 ) | Loss on extinguishment of debt (a) \u2014 55,233 55,233 \u2014 \u2014 \u2014 | Interest expense, net 18,164 \u2014 18,164 29,538 \u2014 29,538 | Loss from continuing operations before income taxes ( 30,707 ) ( 15,344 ) ( 46,051 ) ( 34,513 ) 2,591 ( 31,922 ) | Income tax expense (benefit) 11,925 ( 15,155 ) ( 3,230 ) 532 576 1,108 | Loss from continuing operations ( 42,632 ) ( 189 ) ( 42,821 ) ( 35,045 ) 2,015",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-12c0005ee3",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 418",
+   "locator": "bned-20250503.htm#block=418;char=273688",
+   "text": "53 weeks ended 52 weeks ended | May 3, 2025 April 27, 2024 | As Restated | Sales: | Product sales and other 1,463,245 1,430,456 | Rental income 146,925 136,679 | Total sales 1,610,170 1,567,135 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 1,193,015 1,144,973 | Rental cost of sales 79,351 77,249 | Total cost of sales 1,272,366 1,222,222 | Gross profit 337,804 344,913 | Selling and administrative expenses 283,800 311,574 | Depreciation and amortization expense 37,939 40,560 | Impairment loss 1,713 7,166 | Other (income) expense ( 1,572 ) 19,409 | Operating income (loss) 15,924 ( 33,796 ) | Loss on extinguishment of debt 55,233 \u2014 | Interest expense, net 22,260 40,365 | Loss from continuing operations before income taxes ( 61,569 ) ( 74,161 ) | Income tax expense 4,256 858 | Loss from continuing operations, net of tax ( 65,825 ) ( 75,019 ) | Loss from discontinued operations, net of tax of $ 0 and $ 20 , respectively \u2014 ( 730 ) | Net loss ( 65,825 ) ( 75,749 ) | Loss per share of Common Stock | Basic and Diluted | Continuing operations ( 2.50 ) ( 28.18 ) | Discontinued operations \u2014 ( 0.28 ) | Total Basic and Diluted Net Loss per share ( 2.50 ) ( 28.46 ) | Weighted average shares of common stock outstanding - Basic and Diluted 26,298,984 2,662,296",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-4e0d86bf34",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 386",
+   "locator": "bned-20250503.htm#block=386;char=252827",
+   "text": "13 weeks ended | July 29, 2023 October 28, 2023 January 27, 2024 April 27, 2024 | As Restated As Restated As Restated As Restated | Sales: | Product sales and other 252,650 569,698 415,375 192,733 | Rental income 11,511 40,681 41,298 43,189 | Total sales 264,161 610,379 456,673 235,922 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 209,280 448,073 332,113 155,507 | Rental cost of sales 6,676 21,609 23,959 25,005 | Total cost of sales 215,956 469,682 356,072 180,512 | Gross profit 48,205 140,697 100,601 55,410 | Selling and administrative expenses 77,476 85,961 79,756 68,381 | Depreciation and amortization expense 10,253 10,175 10,148 9,984 | Impairment loss \u2014 \u2014 5,798 1,368 | Other (income) expense 4,633 4,274 3,413 7,089 | Operating (loss) income (44,157) 40,287 1,486 (31,412) | Interest expense, net 8,254 10,664 10,620 10,827 | Loss from continuing operations before income taxes (52,411) 29,623 (9,134) (42,239) | Income tax expense (benefit) 89 532 487 (250) | Loss from continuing operations (52,500) 29,091 (9,621) (41,989) | Loss from discontinued operations (417) (674) 289 72 | Net (loss) income (52,917) 28,417 (9,332) (41,917)",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-a765f6d07c",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 652",
+   "locator": "bned-20250503.htm#block=652;char=403025",
+   "text": "26 Weeks Ended October 26, 2024 26 Weeks Ended October 28, 2023 | As Previously As Previously | Reported Adjustment As Restated Reported Adjustment As Restated | Sales: | Product sales and other 810,600 \u2014 810,600 822,348 \u2014 822,348 | Rental income 54,953 \u2014 54,953 52,192 \u2014 52,192 | Total sales 865,553 \u2014 865,553 874,540 \u2014 874,540 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 651,517 10,894 662,411 658,967 ( 1,614 ) 657,353 | Rental cost of sales 29,187 482 29,669 28,697 ( 412 ) 28,285 | Total cost of sales 680,704 11,376 692,080 687,664 ( 2,026 ) 685,638 | Gross profit 184,849 ( 11,376 ) 173,473 186,876 2,026 188,902 | Selling and administrative expenses 139,963 \u2014 139,963 163,437 \u2014 163,437 | Depreciation and amortization expense 21,587 26 21,613 20,428 \u2014 20,428 | Loss on extinguishment of debt 55,233 ( 55,233 ) \u2014 \u2014 \u2014 \u2014 | Other expense 3,468 \u2014 3,468 8,907 \u2014 8,907 | Operating income (loss) ( 35,402 ) 43,831 8,429 ( 5,896 ) 2,026 ( 3,870 ) | Loss on extinguishment of debt (a) \u2014 55,233 55,233 \u2014 \u2014 \u2014 | Interest expense, net 13,081 \u2014 13,081 18,918 \u2014 18,918 | Loss from continuing operations before income taxes ( 48,483 ) ( 11,402 ) ( 59,885 ) ( 24,814 ) 2,026 ( 22,788 ) | Income tax expense 1,261 ( 383 ) 878 303 318 621 | Loss from continuing operations ( 49,744 ) ( 11,019 ) ( 60,763 ) ( 25,117 ) 1,708 ( 23,409 ) | Loss from discontinued operations \u2014 \u2014 \u2014 ( 1,091 ) \u2014 ( 1,091 ) | Net loss ( 49,744 ) ( 11,019 ) ( 60,763 ) ( 26,208 )",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-f0b7275ad2",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 388",
+   "locator": "bned-20250503.htm#block=388;char=252851",
+   "text": "13 weeks ended | July 27, 2024 October 26, 2024 January 25, 2025 | As Restated As Restated As Restated | Sales: | Product sales and other 250,926 559,674 419,663 | Rental income 12,505 42,448 43,162 | Total sales 263,431 602,122 462,825 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 211,385 451,026 343,559 | Rental cost of sales 7,050 22,619 25,516 | Total cost of sales 218,435 473,645 369,075 | Gross profit 44,996 128,477 93,750 | Selling and administrative expenses 67,023 72,940 71,561 | Depreciation and amortization expense 13,071 8,542 7,827 | Impairment loss \u2014 \u2014 1,713 | Other expense (income) 3,618 (150) (6,268) | Operating (loss) income (38,716) 47,145 18,917 | Loss on extinguishment of debt 55,233 \u2014 \u2014 | Interest expense, net 7,618 5,463 5,083 | (Loss) income from continuing operations before income taxes (101,567) 41,682 13,834 | Income tax expense (benefit) 2,358 (1,480) (4,108) | Net (loss) income (103,925) 43,162 17,942",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-133d895d0b",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 646",
+   "locator": "bned-20250503.htm#block=646;char=401960",
+   "text": "13 Weeks Ended July 27, 2024 13 Weeks Ended July 29, 2023 | As Previously As Previously | Reported Adjustment As Restated Reported Adjustment As Restated | Sales: | Product sales and other 250,926 \u2014 250,926 252,650 \u2014 252,650 | Rental income 12,505 \u2014 12,505 11,511 \u2014 11,511 | Total sales 263,431 \u2014 263,431 264,161 \u2014 264,161 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 209,425 1,960 211,385 207,014 2,266 209,280 | Rental cost of sales 6,800 250 7,050 6,513 163 6,676 | Total cost of sales 216,225 2,210 218,435 213,527 2,429 215,956 | Gross profit 47,206 ( 2,210 ) 44,996 50,634 ( 2,429 ) 48,205 | Selling and administrative expenses 67,023 \u2014 67,023 77,476 \u2014 77,476 | Depreciation and amortization expense 13,057 14 13,071 10,253 \u2014 10,253 | Loss on extinguishment of debt (a) 55,233 ( 55,233 ) \u2014 \u2014 \u2014 \u2014 | Other expense 3,618 \u2014 3,618 4,633 \u2014 4,633 | Operating loss ( 91,725 ) 53,009 ( 38,716 ) ( 41,728 ) ( 2,429 ) ( 44,157 ) | Loss on extinguishment of debt \u2014 55,233 55,233 \u2014 \u2014 \u2014 | Interest expense, net 7,618 \u2014 7,618 8,254 \u2014 8,254 | Loss from continuing operations before income taxes ( 99,343 ) ( 2,224 ) ( 101,567 ) ( 49,982 ) ( 2,429 ) ( 52,411 ) | Income tax expense (benefit) 136 2,222 2,358 ( 11 ) 100 89 | Loss from continuing operations ( 99,479 ) ( 4,446 ) ( 103,925 ) ( 49,971 ) ( 2,529 ) ( 52,500 ) | Loss from discontinued operations \u2014 \u2014 \u2014 ( 417 ) \u2014 ( 417 ) | Net loss ( 99,479 ) ( 4,446 ) ( 103,925 ) ( 50,388 ) ( 2,529 ) ( 52,9",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-c3563ba303",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 387",
+   "locator": "bned-20250503.htm#block=387;char=252839",
+   "text": "52 Weeks Ended April 27 2024 | As Restated | Sales: | Product sales and other 1,430,456 | Rental income 136,679 | Total sales 1,567,135 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 1,144,973 | Rental cost of sales 77,249 | Total cost of sales 1,222,222 | Gross profit 344,913 | Selling and administrative expenses 311,574 | Depreciation and amortization expense 40,560 | Impairment loss 7,166 | Other expense 19,409 | Operating loss (33,796) | Interest expense, net 40,365 | Loss from continuing operations before income taxes (74,161) | Income tax expense 858 | Loss from continuing operations, net of tax (75,019) | Loss from discontinued operations (730) | Net loss (75,749) | Loss per share of Common Share | Basic and Diluted | Continuing operations (28.18) | Discontinued operations (0.28) | Total Basic and Diluted Net Loss per share (28.46) | Weighted average shares of common stock outstanding - Basic and Diluted 2,662,296",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-42635f70cd",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 491",
+   "locator": "bned-20250503.htm#block=491;char=313127",
+   "text": "52 Weeks Ended April 27, 2024 | As Previously Adjustments (1) As Restated | Reported | Sales: | Product sales and other 1,430,456 \u2014 1,430,456 | Rental income 136,679 \u2014 136,679 | Total sales 1,567,135 \u2014 1,567,135 | Cost of sales (exclusive of depreciation and amortization expense): | Product and other cost of sales 1,135,376 9,597 1,144,973 | Rental cost of sales 74,983 2,266 77,249 | Total cost of sales 1,210,359 11,863 1,222,222 | Gross profit 356,776 ( 11,863 ) 344,913 | Selling and administrative expenses 311,574 \u2014 311,574 | Depreciation and amortization expense 40,560 \u2014 40,560 | Impairment loss 7,166 \u2014 7,166 | Other expense 19,409 \u2014 19,409 | Operating loss ( 21,933 ) ( 11,863 ) ( 33,796 ) | Interest expense, net 40,365 \u2014 40,365 | Loss from continuing operations before income taxes ( 62,298 ) ( 11,863 ) ( 74,161 ) | Income tax expense 183 675 858 | Loss from continuing operations, net of tax ( 62,481 ) ( 12,538 ) ( 75,019 ) | Loss from discontinued operations ( 730 ) \u2014 ( 730 ) | Net loss ( 63,211 ) ( 12,538 ) ( 75,749 ) | Loss per share of Common Stock | Basic and Diluted | Continuing operations ( 23.47 ) ( 4.71 ) ( 28.18 ) | Discontinued operations ( 0.28 ) \u2014 ( 0.28 ) | Total Basic and Diluted Net Loss per share ( 23.75 ) ( 4.71 ) ( 28.46 ) | Weighted average shares of common stock outstanding - Basic and Diluted 2,662,296 2,662,296",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  },
+  {
+   "evidence_id": "ev-2d651efc1b",
+   "accession": "0001634117-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1634117/000163411725000038/bned-20250503.htm",
+   "filed": "2025-12-23",
+   "section": "10-K table block 648",
+   "locator": "bned-20250503.htm#block=648;char=402369",
+   "text": "13 Weeks Ended October 26, 2024 13 Weeks Ended October 28, 2023 | As Previously As Previously | Reported Adjustment As Restated Reported Adjustment As Restated | Sales: | Product sales and other 559,674 \u2014 559,674 569,698 \u2014 569,698 | Rental income 42,448 \u2014 42,448 40,681 \u2014 40,681 | Total sales 602,122 \u2014 602,122 610,379 \u2014 610,379 | Cost of sales (exclusive of depreciation and amortization expense): \u2014 | Product and other cost of sales 442,092 8,934 451,026 451,953 ( 3,880 ) 448,073 | Rental cost of sales 22,387 232 22,619 22,184 ( 575 ) 21,609 | Total cost of sales 464,479 9,166 473,645 474,137 ( 4,455 ) 469,682 | Gross profit 137,643 ( 9,166 ) 128,477 136,242 4,455 140,697 | Selling and administrative expenses 72,940 \u2014 72,940 85,961 \u2014 85,961 | Depreciation and amortization expense 8,530 12 8,542 10,175 \u2014 10,175 | Other (income) expense ( 150 ) \u2014 ( 150 ) 4,274 \u2014 4,274 | Operating income 56,323 ( 9,178 ) 47,145 35,832 4,455 40,287 | Interest expense, net 5,463 \u2014 5,463 10,664 \u2014 10,664 | Income from continuing operations before income taxes 50,860 ( 9,178 ) 41,682 25,168 4,455 29,623 | Income tax expense (benefit) 1,125 ( 2,605 ) ( 1,480 ) 314 218 532 | Income from continuing operations 49,735 ( 6,573 ) 43,162 24,854 4,237 29,091 | Loss from discontinued operations \u2014 \u2014 \u2014 ( 674 ) \u2014 ( 674 ) | Net income 49,735 ( 6,573 ) 43,162 24,180 4,237 28,417 | Income per share of Common Stock | Basic and Diluted | Continuing operations 1.87 ( 0.24 ) 1.63 9.36 1.60 10.96 | Discontinued operations ",
+   "sha256": "04e0c7cbb6c10f9c2a66fa3b83fffc840aa6f00b71fdf26054cf9315e1b2dc11"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-04-28",
+      "end": "2025-01-25"
+     },
+     "selected": [
+      "0001634117-25-000004 10-Q 2025-03-10",
+      "0001634117-25-000038 10-K 2025-12-23",
+      "0001634117-26-000009 10-Q 2026-01-20",
+      "0001634117-26-000007 10-Q 2026-01-20",
+      "0001634117-26-000018 10-Q 2026-03-10"
+     ],
+     "excluded_count": 42,
+     "excluded_sample": [
+      [
+       "0001634117-26-000126",
+       "10-Q",
+       "2026-12-09",
+       "filed after as_of"
+      ],
+      [
+       "0001634117-26-000093",
+       "10-Q",
+       "2026-09-08",
+       "filed after as_of"
+      ],
+      [
+       "0001634117-26-000070",
+       "10-K",
+       "2026-07-09",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001634117-25-000004",
+     "10-Q",
+     "2025-03-10",
+     "source of compared fact"
+    ],
+    [
+     "0001634117-25-000011",
+     "8-K",
+     "2025-08-29",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001634117-25-000025",
+     "8-K",
+     "2025-11-25",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001634117-25-000038",
+     "10-K",
+     "2025-12-23",
+     "source of compared fact"
+    ],
+    [
+     "0001634117-26-000018",
+     "10-Q",
+     "2026-03-10",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-5dd1d96fe5",
+     "score": 46,
+     "accession": "0001634117-26-000018",
+     "block": 91,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4a0f7f8c5e",
+     "score": 36,
+     "accession": "0001634117-26-000018",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-35ab4c70c8",
+     "score": 32,
+     "accession": "0001634117-25-000038",
+     "block": 650,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-79f0f940b2",
+     "score": 32,
+     "accession": "0001634117-25-000038",
+     "block": 654,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-12c0005ee3",
+     "score": 29,
+     "accession": "0001634117-25-000038",
+     "block": 418,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4e0d86bf34",
+     "score": 28,
+     "accession": "0001634117-25-000038",
+     "block": 386,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a765f6d07c",
+     "score": 28,
+     "accession": "0001634117-25-000038",
+     "block": 652,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f0b7275ad2",
+     "score": 27,
+     "accession": "0001634117-25-000038",
+     "block": 388,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-133d895d0b",
+     "score": 26,
+     "accession": "0001634117-25-000038",
+     "block": 646,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c3563ba303",
+     "score": 23,
+     "accession": "0001634117-25-000038",
+     "block": 387,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-42635f70cd",
+     "score": 23,
+     "accession": "0001634117-25-000038",
+     "block": 491,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2d651efc1b",
+     "score": 22,
+     "accession": "0001634117-25-000038",
+     "block": 648,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E49": 15
+  },
+  "total": 1015
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,606 @@
+{
+ "report": {
+  "case_id": "E08",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:06+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E08:0001628280-25-007817->0001628280-25-038568",
+  "confirming_evidence_ids": [
+   "ev-346b823477"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E08:0001628280-25-007817->0001628280-25-038568",
+   "case_id": "E08",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001959348",
+    "entity": "WK Kellogg Co",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-12-31",
+     "end": "2024-12-28"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "72000000",
+    "raw_value": "72000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-007817",
+     "form": "10-K",
+     "filed": "2025-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025007817/klg-20241228_htm.xml",
+     "locator": "xbrl:klg-20241228_htm.xml#f-80",
+     "sha256": "e09139a562e84d926e3078d2f2ff3a274ab172fdfe19587459fff1827e073893",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001959348",
+    "entity": "WK Kellogg Co",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-12-31",
+     "end": "2024-12-28"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "81000000",
+    "raw_value": "81000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-038568",
+     "form": "10-K/A",
+     "filed": "2025-08-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228_htm.xml",
+     "locator": "xbrl:klg-20241228_htm.xml#f-66",
+     "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "9000000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001628280-25-038568"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001959348",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "72000000",
+   "raw_value": "72000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-007817",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001959348.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-007817:None",
+    "sha256": "6cb064049f0a6551b8635960874345342266f9c06e2d9013287c3833784ed52a",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "81000000",
+   "raw_value": "81000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-038568",
+    "form": "10-K/A",
+    "filed": "2025-08-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001959348.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-038568:CY2024",
+    "sha256": "6cb064049f0a6551b8635960874345342266f9c06e2d9013287c3833784ed52a",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "72000000",
+   "raw_value": "72000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-007817",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025007817/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-80",
+    "sha256": "e09139a562e84d926e3078d2f2ff3a274ab172fdfe19587459fff1827e073893",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "72000000",
+   "raw_value": "72000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-007817",
+    "form": "10-K",
+    "filed": "2025-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025007817/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-269",
+    "sha256": "e09139a562e84d926e3078d2f2ff3a274ab172fdfe19587459fff1827e073893",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "81000000",
+   "raw_value": "81000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-038568",
+    "form": "10-K/A",
+    "filed": "2025-08-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-66",
+    "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "81000000",
+   "raw_value": "81000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-038568",
+    "form": "10-K/A",
+    "filed": "2025-08-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-255",
+    "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "72000000",
+   "raw_value": "72000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-038568",
+    "form": "10-K/A",
+    "filed": "2025-08-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-473[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001959348",
+   "entity": "WK Kellogg Co",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "9000000",
+   "raw_value": "9000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-038568",
+    "form": "10-K/A",
+    "filed": "2025-08-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228_htm.xml",
+    "locator": "xbrl:klg-20241228_htm.xml#f-474[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-346b823477",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 298",
+   "locator": "klg-20241228.htm#block=298;char=212121",
+   "text": "(millions) Common stock Net parent investment Capital in excess of par value Retained earnings Accumulated other comprehensive income (loss) Total equity | shares amount | Balance, January 1, 2022 \u2014 \u2014 607 \u2014 ( 37 ) 570 | Net income (loss) ( 25 ) ( 25 ) | Net transfer (to)/from Kellanova 143 143 | Other comprehensive income (loss) ( 1 ) ( 1 ) | Balance, December 31, 2022 \u2014 \u2014 725 \u2014 \u2014 ( 38 ) 687 | Net income (loss) 95 17 112 | Dividend paid to Kellanova ( 663 ) ( 663 ) | Net transaction with Kellanova, including separation adjustment 163 7 170 | Reclassification of net parent investment to Common stock and capital in excess of par value 86 ( 320 ) 320 \u2014 | Dividends declared ($ 0.16 per share) ( 14 ) ( 14 ) | Other comprehensive income (loss) 3 3 | Stock compensation 6 6 | Share issuances 1 1 | Balance, December 30, 2023 86 \u2014 \u2014 327 3 ( 28 ) 302 | Net income (loss) (as restated) 81 81 | Spin-Off related adjustments ( 3 ) ( 3 ) | Dividends declared ($ 0.64 per share) ( 55 ) ( 55 ) | Other comprehensive income (loss) ( 14 ) ( 14 ) | Stock compensation 14 14 | Share issuances 5 ( 2 ) 3 | Balance, December 28, 2024 (as restated) 86 \u2014 \u2014 343 27 ( 42 ) 328",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-eac08c9ee4",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 300",
+   "locator": "klg-20241228.htm#block=300;char=212241",
+   "text": "(millions) 2024 2023 2022 | (As Restated) | Operating activities | Net income (loss) 81 112 ( 25 ) | Adjustments to reconcile net income (loss) to operating cash flows: | Depreciation and amortization 78 66 68 | (Gain) / loss on retirement of equipment 4 14 \u2014 | Pension and postretirement benefit plan expense (benefit) ( 21 ) ( 60 ) 112 | Insurance recoveries \u2014 ( 4 ) \u2014 | Deferred income taxes ( 18 ) ( 4 ) ( 15 ) | Stock compensation 16 8 3 | Restructuring costs 52 \u2014 \u2014 | Other 1 \u2014 1 | Pension plan contributions ( 24 ) \u2014 ( 1 ) | Changes in operating assets and liabilities, net of acquisitions: | Trade receivables 55 ( 85 ) ( 74 ) | Inventories ( 23 ) 83 ( 102 ) | Accounts payable ( 60 ) 167 77 | Obligations under Transition Services Agreement ( 44 ) 52 \u2014 | Income taxes payable 9 8 \u2014 | Accrued advertising and promotion ( 21 ) 79 23 | Accrued salaries and wages 5 25 7 | All other current assets and liabilities 4 ( 24 ) ( 21 ) | All other noncurrent assets and liabilities 13 ( 15 ) \u2014 | Net cash provided by (used in) operating activities 107 422 53 | Investing activities | Additions to properties ( 129 ) ( 150 ) ( 71 ) | Property damage recoveries from insurance proceeds \u2014 4 \u2014 | Net cash provided by (used in) investing activities ( 129 ) ( 146 ) ( 71 ) | Financing activities | Proceeds from borrowings under the Credit Agreement \u2014 664 \u2014 | Repayment of borrowings under the Credit Agreement ( 13 ) ( 164 ) \u2014 | Payment of financing fees \u2014 ( 7 ) \u2014 | Issuances of notes payable, with maturi",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-9ca25bd2e9",
+   "accession": "0001628280-25-007817",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025007817/klg-20241228.htm",
+   "filed": "2025-02-25",
+   "section": "10-K table block 344",
+   "locator": "klg-20241228.htm#block=344;char=240839",
+   "text": "(millions) 2024 2023 2022 | Operating activities | Net income (loss) 72 110 ( 25 ) | Adjustments to reconcile net income (loss) to operating cash flows: | Depreciation and amortization 78 66 68 | (Gain) / loss on retirement of equipment 4 14 \u2014 | Pension and postretirement benefit plan expense (benefit) ( 21 ) ( 60 ) 112 | Insurance recoveries \u2014 ( 4 ) \u2014 | Deferred income taxes ( 18 ) ( 4 ) ( 15 ) | Stock compensation 16 8 3 | Restructuring costs 52 \u2014 \u2014 | Other 1 \u2014 1 | Pension plan contributions ( 24 ) \u2014 ( 1 ) | Changes in operating assets and liabilities, net of acquisitions: | Trade receivables 55 ( 85 ) ( 74 ) | Inventories ( 12 ) 86 ( 102 ) | Accounts payable ( 67 ) 167 77 | Obligations under Transition Services Agreement ( 44 ) 52 \u2014 | Income taxes payable 7 7 \u2014 | Accrued advertising and promotion ( 21 ) 79 23 | Accrued salaries and wages 5 25 7 | All other current assets and liabilities 4 ( 24 ) ( 21 ) | All other noncurrent assets and liabilities 13 ( 15 ) \u2014 | Net cash provided by (used in) operating activities 100 422 53 | Investing activities | Additions to properties ( 129 ) ( 150 ) ( 71 ) | Property damage recoveries from insurance proceeds \u2014 4 \u2014 | Net cash provided by (used in) investing activities ( 129 ) ( 146 ) ( 71 ) | Financing activities | Proceeds from borrowings under the Credit Agreement \u2014 664 \u2014 | Repayment of borrowings under the Credit Agreement ( 13 ) ( 164 ) \u2014 | Payment of financing fees \u2014 ( 7 ) \u2014 | Issuances of notes payable, with maturities greater tha",
+   "sha256": "8c392974f16c2f269b5befbec6456e390cb58cafb69494a3d63ce32df153390c"
+  },
+  {
+   "evidence_id": "ev-d072f2e2d9",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 294",
+   "locator": "klg-20241228.htm#block=294;char=211895",
+   "text": "2024 2023 2022 | (As Restated) | (millions) Pre-tax amount Tax (expense) benefit After-tax amount Pre-tax amount Tax (expense) benefit After-tax amount Pre-tax amount Tax (expense) benefit After-tax amount | Net income (loss) 96 ( 15 ) 81 148 ( 36 ) 112 ( 26 ) 1 ( 25 ) | Other comprehensive income: | Foreign currency translation adjustments: | Foreign currency translation adjustments during period ( 14 ) \u2014 ( 14 ) 3 ( 1 ) 2 ( 1 ) \u2014 ( 1 ) | Cash flow hedges: | Net deferred gain (loss) 5 ( 1 ) 4 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Postretirement and postemployment benefits: | Amounts arising during the period: | Net experience loss (gain) ( 2 ) \u2014 ( 2 ) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Prior service cost (credit) 3 ( 1 ) 2 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Reclassification to net income: | Prior service cost (credit) ( 6 ) 2 ( 4 ) 1 \u2014 1 \u2014 \u2014 \u2014 | Comprehensive income (loss) 82 ( 15 ) 67 152 ( 37 ) 115 ( 27 ) 1 ( 26 )",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-3cc11f6435",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 292",
+   "locator": "klg-20241228.htm#block=292;char=211199",
+   "text": "(millions, except per share data) 2024 2023 2022 | (As Restated) | Net sales 2,708 2,763 2,695 | Cost of goods sold 1,904 2,006 2,064 | Selling, general and administrative expense 631 662 556 | Restructuring costs 53 \u2014 \u2014 | Operating profit 120 95 75 | Interest expense 30 10 \u2014 | Other income (expense), net 6 63 ( 101 ) | Income (loss) before income taxes 96 148 ( 26 ) | Income taxes 15 36 ( 1 ) | Net income (loss) 81 112 ( 25 ) | Per share amounts (a) : | Basic and diluted earnings 0.94 1.31 ( 0.29 ) | Diluted 0.91 1.31 ( 0.29 )",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-ff7de0718f",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 22",
+   "locator": "klg-20241228.htm#block=22;char=9868",
+   "text": "Page | Forward Looking Statements 4 | Part I | Item 1A - Risk Factors 5 | Part II | Item 7 - Management's Discussion and Analysis of Financial Condition and Results of Operations 30 | Item 8 - Financial Statements and Supplementary Data 45 | Consolidated Statements of Income (Loss) (As Restated) 45 | Consolidated Statements of Comprehensive Income (Loss) (As Restated) 46 | Consolidated Balance Sheets (As Restated) 47 | Consolidated Statements of Equity (As Restated) 48 | Consolidated Statements of Cash Flows (As Restated) 49 | Notes to Consolidated Financial Statements (As Restated) 50 | Item 9 - Controls and Procedures 84 | Part IV | Item 15 - Exhibits and Financial Statement Schedules 85 | Exhibit Index 86 | Signatures 89",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-acb8d8193b",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 487",
+   "locator": "klg-20241228.htm#block=487;char=304290",
+   "text": "Three Months Ended | March 30, 2024 June 29, 2024 September 28, 2024 December 28, 2024 December 30, 2023 | (millions, except per share data) (As Restated) (As Restated) (As Restated) (As Restated) (As Revised) | Net sales 707 672 689 640 651 | Cost of goods sold 502 469 491 442 462 | Selling, general and administrative expense 157 149 162 163 165 | Restructuring costs \u2014 \u2014 38 15 \u2014 | Operating profit 48 54 ( 2 ) 20 24 | Interest expense 8 8 7 7 10 | Other income (expense), net 6 4 ( 2 ) ( 2 ) 10 | Income before income taxes 46 50 ( 11 ) 11 24 | Income taxes 12 13 ( 3 ) ( 7 ) 7 | Net income 34 37 ( 8 ) 18 17 | Basic earnings per share 0.40 0.43 ( 0.10 ) 0.21 0.21 | Diluted earnings per share 0.39 0.42 ( 0.10 ) 0.20 0.21",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-e4f66758e6",
+   "accession": "0001628280-25-007817",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025007817/klg-20241228.htm",
+   "filed": "2025-02-25",
+   "section": "10-K text block 361",
+   "locator": "klg-20241228.htm#block=361;char=252935",
+   "text": "The allowance for expected credit losses represents management\u2019s estimate of the amount of probable credit losses in existing accounts receivable, as determined from a review of past due balances, historical loss information, and an evaluation of customer accounts for potential future losses. Account balances are written off against the allowance when management determines the receivable is uncollectible. The allowance for expected credit losses, additions charged to expense and expected credit losses charged to the reserve were immaterial for all periods presented. For the fiscal years-ended 2024 and 2023 the Company did not have off-balance sheet credit exposure related to its customers. Please refer to Note 3 \"Sale of Accounts Receivable\" for information on sales of accounts receivable. Inventories Inventories are valued at the lower of cost or net realizable value.",
+   "sha256": "8c392974f16c2f269b5befbec6456e390cb58cafb69494a3d63ce32df153390c"
+  },
+  {
+   "evidence_id": "ev-2507164053",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A text block 332",
+   "locator": "klg-20241228.htm#block=332;char=228049",
+   "text": "The allowance for expected credit losses represents management\u2019s estimate of the amount of probable credit losses in existing accounts receivable, as determined from a review of past due balances, historical loss information, and an evaluation of customer accounts for potential future losses. Account balances are written off against the allowance when management determines the receivable is uncollectible. The allowance for expected credit losses, additions charged to expense and expected credit losses charged to the reserve were immaterial for all periods presented. For the fiscal years-ended 2024 and 2023 the Company did not have off-balance sheet credit exposure related to its customers. Please refer to Note 3 \"Sale of Accounts Receivable\" for information on sales of accounts receivable. Inventories Inventories are valued at the lower of cost or net realizable value.",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-e57c681a68",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 497",
+   "locator": "klg-20241228.htm#block=497;char=305666",
+   "text": "For the quarter ended June 29, 2024 For the year-to-date period ended June 29, 2024 | (millions, except per share data) As Reported Adjustment As Restated As Reported Adjustment As Restated | Cost of goods sold 476 ( 7 ) 469 980 ( 9 ) 971 | Operating profit 47 7 54 93 9 102 | Income before income taxes 43 7 50 87 9 96 | Income taxes 12 1 13 23 2 25 | Net income 31 6 37 64 7 71 | Comprehensive income 28 6 34 58 7 65 | Basic earnings per share 0.37 0.06 0.43 0.75 0.07 0.82 | Diluted earnings per share 0.36 0.06 0.42 0.73 0.08 0.81",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-a1a4dcb296",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 498",
+   "locator": "klg-20241228.htm#block=498;char=305678",
+   "text": "For the quarter ended September 28, 2024 For the year-to-date period ended September 28, 2024 | (millions, except per share data) As Reported Adjustment As Restated As Reported Adjustment As Restated | Cost of goods sold 495 ( 4 ) 491 1,475 ( 13 ) 1,462 | Operating profit ( 6 ) 4 ( 2 ) 87 13 100 | Income before income taxes ( 15 ) 4 ( 11 ) 72 13 85 | Income taxes (benefit) ( 4 ) 1 ( 3 ) 19 3 22 | Net income ( 11 ) 3 ( 8 ) 53 10 63 | Comprehensive income ( 11 ) 3 ( 8 ) 47 10 57 | Basic earnings per share ( 0.13 ) 0.03 ( 0.10 ) 0.62 0.11 0.73 | Diluted earnings per share ( 0.13 ) 0.03 ( 0.10 ) 0.60 0.11 0.71",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  },
+  {
+   "evidence_id": "ev-85ac8a7f92",
+   "accession": "0001628280-25-038568",
+   "url": "https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm",
+   "filed": "2025-08-07",
+   "section": "10-K/A table block 229",
+   "locator": "klg-20241228.htm#block=229;char=168193",
+   "text": "2024 2023 2022 | (millions) (As Restated) | Reported net income (loss) 81 112 (25) | Interest expense 30 10 \u2014 | Income tax expense (benefit) 15 36 (1) | Depreciation and amortization expense 78 66 68 | EBITDA 204 224 42 | (Gain) Loss on mark-to-market on foreign exchange and commodity hedges (1) 3 9 | Other (income) expense (b) (5) (63) 101 | Separation costs 29 102 26 | Business portfolio realignment and restructuring costs (a) 60 4 6 | Adjusted EBITDA 287 270 184",
+   "sha256": "93102e624f0926d740d05d478571de00053e44e2d554b8a5c4615a46bd430cd3"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 6
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-12-31",
+      "end": "2024-12-28"
+     },
+     "selected": [
+      "0001628280-25-007817 10-K 2025-02-25",
+      "0001628280-25-038568 10-K/A 2025-08-07"
+     ],
+     "excluded_count": 8,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001628280-25-007817",
+     "10-K",
+     "2025-02-25",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-170500",
+     "8-K",
+     "2025-07-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001628280-25-038568",
+     "10-K/A",
+     "2025-08-07",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-346b823477",
+     "score": 30,
+     "accession": "0001628280-25-038568",
+     "block": 298,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-eac08c9ee4",
+     "score": 18,
+     "accession": "0001628280-25-038568",
+     "block": 300,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9ca25bd2e9",
+     "score": 17,
+     "accession": "0001628280-25-007817",
+     "block": 344,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d072f2e2d9",
+     "score": 17,
+     "accession": "0001628280-25-038568",
+     "block": 294,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3cc11f6435",
+     "score": 15,
+     "accession": "0001628280-25-038568",
+     "block": 292,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff7de0718f",
+     "score": 14,
+     "accession": "0001628280-25-038568",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-acb8d8193b",
+     "score": 14,
+     "accession": "0001628280-25-038568",
+     "block": 487,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e4f66758e6",
+     "score": 13,
+     "accession": "0001628280-25-007817",
+     "block": 361,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2507164053",
+     "score": 13,
+     "accession": "0001628280-25-038568",
+     "block": 332,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e57c681a68",
+     "score": 12,
+     "accession": "0001628280-25-038568",
+     "block": 497,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a1a4dcb296",
+     "score": 12,
+     "accession": "0001628280-25-038568",
+     "block": 498,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-85ac8a7f92",
+     "score": 11,
+     "accession": "0001628280-25-038568",
+     "block": 229,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 9
+ }
+}

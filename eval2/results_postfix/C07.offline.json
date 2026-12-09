@@ -1,0 +1,716 @@
+{
+ "report": {
+  "case_id": "C07",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:43+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C07:0000950170-25-039513->0001193125-26-125205",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C07:0000950170-25-039513->0001193125-26-125205",
+   "case_id": "C07",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001224133",
+    "entity": "Marchex, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4947000",
+    "raw_value": "-4947000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-039513",
+     "form": "10-K",
+     "filed": "2025-03-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231_htm.xml",
+     "locator": "xbrl:mchx-20241231_htm.xml#F_fbb31624-2999-4468-8fe9-06c236116d9b",
+     "sha256": "2a3c16250f163ac27669524485afea81aa672ff380fb503da90d0f1f6d9261af",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001224133",
+    "entity": "Marchex, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4947000",
+    "raw_value": "-4947000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-125205",
+     "form": "10-K",
+     "filed": "2026-03-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231_htm.xml",
+     "locator": "xbrl:mchx-20251231_htm.xml#F_13d0b4c1-3fb1-4c1c-b1c9-b068e1df99ef",
+     "sha256": "41f00455a98f14fc3bb43649128b6d5f8a3980450352e391494857cba8290228",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001224133",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039513",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001224133.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-039513:None",
+    "sha256": "17a3680f2190fc4c13564c01fa4ec214a88f4862b4703750a41f52aecd4fa58d",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-125205",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001224133.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-125205:CY2024",
+    "sha256": "17a3680f2190fc4c13564c01fa4ec214a88f4862b4703750a41f52aecd4fa58d",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039513",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001224133.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-039513:None",
+    "sha256": "17a3680f2190fc4c13564c01fa4ec214a88f4862b4703750a41f52aecd4fa58d",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-125205",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001224133.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-125205:CY2024",
+    "sha256": "17a3680f2190fc4c13564c01fa4ec214a88f4862b4703750a41f52aecd4fa58d",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039513",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231_htm.xml",
+    "locator": "xbrl:mchx-20241231_htm.xml#F_e85f4d1e-a765-4658-aabf-dc624091982b",
+    "sha256": "2a3c16250f163ac27669524485afea81aa672ff380fb503da90d0f1f6d9261af",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039513",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231_htm.xml",
+    "locator": "xbrl:mchx-20241231_htm.xml#F_fbb31624-2999-4468-8fe9-06c236116d9b",
+    "sha256": "2a3c16250f163ac27669524485afea81aa672ff380fb503da90d0f1f6d9261af",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039513",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231_htm.xml",
+    "locator": "xbrl:mchx-20241231_htm.xml#F_542e2261-972d-4576-ad2d-bbe7b1bfe453",
+    "sha256": "2a3c16250f163ac27669524485afea81aa672ff380fb503da90d0f1f6d9261af",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-125205",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231_htm.xml",
+    "locator": "xbrl:mchx-20251231_htm.xml#F_1b029d5f-5056-4f9d-bcbe-874baa472de8",
+    "sha256": "41f00455a98f14fc3bb43649128b6d5f8a3980450352e391494857cba8290228",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-125205",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231_htm.xml",
+    "locator": "xbrl:mchx-20251231_htm.xml#F_13d0b4c1-3fb1-4c1c-b1c9-b068e1df99ef",
+    "sha256": "41f00455a98f14fc3bb43649128b6d5f8a3980450352e391494857cba8290228",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001224133",
+   "entity": "Marchex, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4947000",
+   "raw_value": "-4947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-125205",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231_htm.xml",
+    "locator": "xbrl:mchx-20251231_htm.xml#F_85b4eda6-115c-4a56-bef0-ad4068571a99",
+    "sha256": "41f00455a98f14fc3bb43649128b6d5f8a3980450352e391494857cba8290228",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-a13fe44a93",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 183",
+   "locator": "mchx-20241231.htm#block=183;char=127748",
+   "text": "Year Ended December 31, | 2024 2023 | Cash flows from operating activities: | Net loss applicable to common stockholders ( 4,947 ( 9,910 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization and depreciation 2,646 3,873 | Allowance for credit losses ( 147 641 | Deferred income taxes 330 \u2014 | Loss on the disposal of capital assets \u2014 178 | Stock-based compensation 1,707 2,393 | Change in certain assets and liabilities: | Accounts receivable, net 469 360 | Prepaid expenses, other current assets, and other assets 280 1,152 | Accounts payable ( 566 ( 1,255 | Accrued compensation, other accrued, and other liabilities ( 755 ( 1,658 | Deferred revenue and deposits ( 121 ( 169 | Net cash used in operating activities ( 1,104 ( 4,395 | Cash flows from investing activities: | Purchases of property and equipment ( 429 ( 1,377 | Proceeds from sales of property and equipment \u2014 65 | Net cash used in investing activities ( 429 ( 1,312 | Cash flows from financing activities: | Proceeds from exercises of stock options, issuance and vesting of restricted stock and employee stock purchase plan, net 3 25 | Repayments under finance lease liabilities and related obligations ( 310 ( 185 | Net cash used in financing activities ( 307 ( 160 | Net decrease in cash and cash equivalents ( 1,840 ( 5,867 | Cash and cash equivalents at beginning of period 14,607 20,474 | Cash and cash equivalents at end of period 12,767 14,607 | Supplemental disclosure of cash flow inform",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-e7c41d0aa2",
+   "accession": "0001193125-26-125205",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231.htm",
+   "filed": "2026-03-26",
+   "section": "10-K table block 184",
+   "locator": "mchx-20251231.htm#block=184;char=128637",
+   "text": "Year Ended December 31, | 2025 2024 | Cash flows from operating activities: | Net loss applicable to common stockholders ( 5,235 ( 4,947 | Adjustments to reconcile net loss to net cash from operating activities: | Amortization, depreciation, and loss on disposals 2,674 2,646 | Gain on domain asset sale ( 632 \u2014 | Provision for doubtful accounts 93 ( 147 | Deferred income taxes 86 330 | Stock-based compensation 2,387 1,707 | Acquisition settlement 1,350 \u2014 | Change in certain assets and liabilities: | Accounts receivable, net 309 469 | Prepaid expenses, other current assets, and other assets ( 427 280 | Accounts payable 1,849 ( 566 | Accrued compensation, other accrued, and other liabilities ( 3,367 ( 755 | Deferred revenue and deposits ( 495 ( 121 | Net cash from (used in) operating activities ( 1,408 ( 1,104 | Cash flows from investing activities: | Capitalized software development costs ( 1,443 ( 47 | Purchases of property and equipment ( 36 ( 382 | Proceeds from domain asset sale 159 \u2014 | Net cash from (used in) investing activities ( 1,320 ( 429 | Cash flows from financing activities: | Proceeds from exercises of stock options, and issuance and vesting of restricted stock 300 3 | Repayments under finance lease liabilities and related obligations ( 397 ( 310 | Net cash from (used in) financing activities ( 97 ( 307 | Net increase (decrease) in cash and cash equivalents ( 2,825 ( 1,840 | Cash and cash equivalents at beginning of period 12,767 14,607 | Cash and cash equivalents",
+   "sha256": "492fac497f10f5861bec73a354b733ceabe25c50d50f30e1da08cfe77e29b0bc"
+  },
+  {
+   "evidence_id": "ev-343113a7fc",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 50",
+   "locator": "mchx-20241231.htm#block=50;char=32230",
+   "text": "Investors should carefully consider these risks, along with the other information contained in this report, before making an investment decision regarding our stock. There may be additional risks of which we are currently unaware, or which we currently consider immaterial. All of these risks could have a material adverse effect on our business, financial condition, results of operations, and the value of our stock. FINANCIAL RISKS We have largely incurred net losses since our inception, and we may incur net losses in the foreseeable future. We had an accumulated deficit of $326.2 million as of December 31, 2024.",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-50396e56b8",
+   "accession": "0001193125-26-125205",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 49",
+   "locator": "mchx-20251231.htm#block=49;char=31330",
+   "text": "RISK FACTORS An investment in our Class B common stock involves various risks, including those mentioned below and those that are discussed from time to time in our other periodic filings with the SEC. Investors should carefully consider these risks, along with the other information contained in this report, before making an investment decision regarding our stock. There may be additional risks of which we are currently unaware, or which we currently consider immaterial. All of these risks could have a material adverse effect on our business, financial condition, results of operations, and the value of our stock. FINANCIAL RISKS We have largely incurred net losses since our inception, and we may incur net losses in the foreseeable future. We had an accumulated deficit of $331.4 million as of December 31, 2025.",
+   "sha256": "492fac497f10f5861bec73a354b733ceabe25c50d50f30e1da08cfe77e29b0bc"
+  },
+  {
+   "evidence_id": "ev-f96e59664a",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 296",
+   "locator": "mchx-20241231.htm#block=296;char=183401",
+   "text": "Exhibit Number Description of Document | ++2.1 Share Purchase Agreement, dated as of November 5, 2018, by and among the Registrant, Marchex CA Corporation, Telmetrics Inc., the Sellers and with respect to Articles I and IX only, the Stockholder Representatives (incorporated by reference to Exhibit 2.5 to the Registrant\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2018 filed with the SEC on March 18, 2019). | ++2.2 Share Purchase Agreement, dated as of November 20, 2018, by and among the Registrant, Sita Laboratories, Inc., the Sellers and the Stockholder Representative (incorporated by reference to Exhibit 2.6 to the Registrant\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2018 filed with the SEC on March 18, 2019). | +2.3 Equity Purchase Agreement, dated as of December 13, 2019, by and among the Registrant, Sonar Technologies, Inc., the Sellers and Fortis Advisers LLC, as Securityholder Representative (incorporated by reference to Exhibit 2.7 to the Registrant\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2019 filed with the SEC on March 13, 2020). | 2.4 Asset Purchase Agreement, dated August 7, 2020, between the Company and Archenia, Inc. (incorporated by reference to Annex A of the Proxy Statement, as filed with the SEC on August 24, 2020). | 2.5 Support Services Agreement, dated October 16, 2020, between the Company and Archenia, Inc. (incorporated by reference to Annex A of the Proxy Statement, as filed w",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-694eae5d41",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 12",
+   "locator": "mchx-20241231.htm#block=12;char=2635",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates of the Registrant, based on the closing price of the shares of Class B common stock on The NASDAQ Stock Market on June 30, 2024 was $ 53,845,703 . The number of shares of Registrant\u2019s Class A common stock outstanding as of March 7, 2025 was 4,660,927 . The number of shares of Registrant\u2019s Class B common stock outstanding as of March 7, 2025 was 39,053,303 .",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-ad2f1cba68",
+   "accession": "0001193125-26-125205",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 12",
+   "locator": "mchx-20251231.htm#block=12;char=2635",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates of the Registrant, based on the closing price of the shares of Class B common stock on The NASDAQ Stock Market on June 30, 2025 was $ 74,349,596 . The number of shares of Registrant\u2019s Class A common stock outstanding as of March 19, 2026 was 4,660,927 . The number of shares of Registrant\u2019s Class B common stock outstanding as of March 19, 2026 was 39,249,271 .",
+   "sha256": "492fac497f10f5861bec73a354b733ceabe25c50d50f30e1da08cfe77e29b0bc"
+  },
+  {
+   "evidence_id": "ev-d4d51b9a1a",
+   "accession": "0001193125-26-125205",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231.htm",
+   "filed": "2026-03-26",
+   "section": "10-K table block 297",
+   "locator": "mchx-20251231.htm#block=297;char=187168",
+   "text": "Exhibit Number Description of Document | ++2.1 Share Purchase Agreement, dated as of November 5, 2018, by and among the Registrant, Marchex CA Corporation, Telmetrics Inc., the Sellers and with respect to Articles I and IX only, the Stockholder Representatives (incorporated by reference to Exhibit 2.5 to the Registrant\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2018 filed with the SEC on March 18, 2019). | 2.2 Asset Purchase Agreement, dated August 7, 2020, between the Company and Archenia, Inc. (incorporated by reference to Annex A of the Proxy Statement, as filed with the SEC on August 24, 2020). | 2.3 Support Services Agreement, dated October 16, 2020, between the Company and Archenia, Inc. (incorporated by reference to Annex A of the Proxy Statement, as filed with the SEC on August 24, 2020). | 3.1 Amended and Restated Certificate of Incorporation of the Registrant (incorporated by reference to Exhibit 3.3 to the Registrant\u2019s Amendment No. 2 to the Registration Statement on Form SB-2 (No. 333-111096) filed with the SEC on March 19, 2004). | 3.2 Second Amended and Restated By-Laws of the Registrant (incorporated by reference to Exhibit 3.3 to the Registrant\u2019s Quarterly Report on Form 10-Q filed with the SEC on November 6, 2017). | 4.1 Specimen stock certificate representing shares of Class B Common Stock of the Registrant (incorporated by reference to Exhibit 4.1 to the Registrant\u2019s Amendment No. 3 to the Registration Statement on Form SB-2 (No. 33",
+   "sha256": "492fac497f10f5861bec73a354b733ceabe25c50d50f30e1da08cfe77e29b0bc"
+  },
+  {
+   "evidence_id": "ev-1dd0b9953f",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 11",
+   "locator": "mchx-20241231.htm#block=11;char=1803",
+   "text": "If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period or complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-36fd1b43ea",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 169",
+   "locator": "mchx-20241231.htm#block=169;char=122681",
+   "text": "Basis for Opinion These financial statements are the responsibility of the Company's management. Our responsibility is to express an opinion on the Company's financial statements based on our audits. We are a public accounting firm registered with the Public Company Accounting Oversight Board (United States) (PCAOB) and are required to be independent with respect to the Company in accordance with U.S. federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud.",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-d26655a43d",
+   "accession": "0000950170-25-039513",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000095017025039513/mchx-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 170",
+   "locator": "mchx-20241231.htm#block=170;char=123474",
+   "text": "The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits, we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company's internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the financial statements.",
+   "sha256": "16f75abda0ded63c9768173dcaf797a83b1b5e66339ad1ba29f09643eb25b47b"
+  },
+  {
+   "evidence_id": "ev-876939f3b5",
+   "accession": "0001193125-26-125205",
+   "url": "https://www.sec.gov/Archives/edgar/data/1224133/000119312526125205/mchx-20251231.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 11",
+   "locator": "mchx-20251231.htm#block=11;char=1803",
+   "text": "If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period or complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "492fac497f10f5861bec73a354b733ceabe25c50d50f30e1da08cfe77e29b0bc"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 6
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-039513 10-K 2025-03-14",
+      "0000950170-25-055871 10-K/A 2025-04-18",
+      "0001193125-26-125205 10-K 2026-03-26",
+      "0001193125-26-161560 10-K/A 2026-04-17"
+     ],
+     "excluded_count": 78,
+     "excluded_sample": [
+      [
+       "0001193125-26-463765",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-349234",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-039513",
+     "10-K",
+     "2025-03-14",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-125205",
+     "10-K",
+     "2026-03-26",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-a13fe44a93",
+     "score": 13,
+     "accession": "0000950170-25-039513",
+     "block": 183,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e7c41d0aa2",
+     "score": 11,
+     "accession": "0001193125-26-125205",
+     "block": 184,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-343113a7fc",
+     "score": 5,
+     "accession": "0000950170-25-039513",
+     "block": 50,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-50396e56b8",
+     "score": 5,
+     "accession": "0001193125-26-125205",
+     "block": 49,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f96e59664a",
+     "score": 4,
+     "accession": "0000950170-25-039513",
+     "block": 296,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-694eae5d41",
+     "score": 3,
+     "accession": "0000950170-25-039513",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ad2f1cba68",
+     "score": 3,
+     "accession": "0001193125-26-125205",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d4d51b9a1a",
+     "score": 3,
+     "accession": "0001193125-26-125205",
+     "block": 297,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1dd0b9953f",
+     "score": 2,
+     "accession": "0000950170-25-039513",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-36fd1b43ea",
+     "score": 2,
+     "accession": "0000950170-25-039513",
+     "block": 169,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d26655a43d",
+     "score": 2,
+     "accession": "0000950170-25-039513",
+     "block": 170,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-876939f3b5",
+     "score": 2,
+     "accession": "0001193125-26-125205",
+     "block": 11,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 12
+ }
+}

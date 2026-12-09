@@ -1,0 +1,776 @@
+{
+ "report": {
+  "case_id": "E03",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:51:09+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "E03:0001096906-24-002191->0001096906-25-001828",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E03:0001096906-24-002191->0001096906-25-001828",
+   "case_id": "E03",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001131903",
+    "entity": "Spectral Capital Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-2009871",
+    "raw_value": "-2009871",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001096906-24-002191",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+     "locator": "xbrl:fccn-20240930_htm.xml#ixv-5214",
+     "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001131903",
+    "entity": "Spectral Capital Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-2009871",
+    "raw_value": "-2009871",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001096906-25-001828",
+     "form": "10-Q",
+     "filed": "2025-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q_htm.xml",
+     "locator": "xbrl:fccn-20250930_10q_htm.xml#ixv-8950",
+     "sha256": "81860bf8177134c9ba8f4049f641939c54ea4a203541e8493b5c85ab5ea826c1",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001131903",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131903.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001096906-24-002191:None",
+    "sha256": "c3e58f8e7f85c84a3571ccfbd8cd5abaada43fb3180a0e398ceddd30ad02663b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-25-001828",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131903.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001096906-25-001828:None",
+    "sha256": "c3e58f8e7f85c84a3571ccfbd8cd5abaada43fb3180a0e398ceddd30ad02663b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131903.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001096906-24-002191:None",
+    "sha256": "c3e58f8e7f85c84a3571ccfbd8cd5abaada43fb3180a0e398ceddd30ad02663b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-25-001828",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001131903.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001096906-25-001828:None",
+    "sha256": "c3e58f8e7f85c84a3571ccfbd8cd5abaada43fb3180a0e398ceddd30ad02663b",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5109",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "fil:SeriesQuantumPreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5207",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5209",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5211",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5212",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5213",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-24-002191",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930_htm.xml",
+    "locator": "xbrl:fccn-20240930_htm.xml#ixv-5214",
+    "sha256": "f8ce58d3979db857d809210bba6ae5a6378eaa395ef7de8c2f62f0a59b9cb07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-25-001828",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q_htm.xml",
+    "locator": "xbrl:fccn-20250930_10q_htm.xml#ixv-8705",
+    "sha256": "81860bf8177134c9ba8f4049f641939c54ea4a203541e8493b5c85ab5ea826c1",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001131903",
+   "entity": "Spectral Capital Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2009871",
+   "raw_value": "-2009871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001096906-25-001828",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q_htm.xml",
+    "locator": "xbrl:fccn-20250930_10q_htm.xml#ixv-8950",
+    "sha256": "81860bf8177134c9ba8f4049f641939c54ea4a203541e8493b5c85ab5ea826c1",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-38f31d7cef",
+   "accession": "0001096906-24-002191",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 27",
+   "locator": "fccn-20240930.htm#block=27;char=6056",
+   "text": "Nine Months Ended September 30, 2024 Nine Months Ended September 30, 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss attributable to Spectral Capital Corporation $ ( 2,009,871 ) $ ( 173,079 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Non-controlling interest - ( 54 ) | Stock-based compensation 749,332 - | Excess value of common stock issued to settle liabilities 265,591 - | Changes in operating assets and liabilities: | Accounts receivable - 25,000 | Due to related parties - accrued salary 72,000 108,000 | Accounts payable and accrued expenses 36,688 - | Net cash used in operating activities ( 886,260 ) ( 40,133 ) | CASH FLOWS FROM INVESTING ACTIVITIES: | Cash acquired from business combination 5,955 - | Deposit paid for acquisition ( 134,862 ) - | Net cash used in investing activities ( 128,907 ) - | CASH FLOWS FROM FINANCING ACTIVITIES: | Short-term advances 45,500 30,200 | Proceeds from related party advances - 377 | Proceeds from sale of common stock 1,160,040 - | Net cash provided by financing activities 1,205,540 30,577 | Effect of exchange rate changes on cash 1 - | Change in cash and cash equivalents 190,374 ( 9,556 ) | Cash and cash equivalents, beginning of period 240 10,672 | Cash and cash equivalents, end of period $ 190,614 $ 1,116 | Supplemental disclosures of cash flow information: | Cash paid for interest $ - $ - | Cash paid for income taxes $ - $ - | Non-cash investing and financing activities: | Issuance of commo",
+   "sha256": "563a53b177b920918bf75793462e5fe2445f6422131425ecf2e924f87b5ab5c2"
+  },
+  {
+   "evidence_id": "ev-d62548a733",
+   "accession": "0001096906-25-001828",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 22",
+   "locator": "fccn-20250930_10q.htm#block=22;char=5595",
+   "text": "Nine Months Ended September 30, | 2025 2024 | Cash flows from operating activities: | Net loss $ ( 2,111,244 ) $ ( 2,009,871 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Stock-based compensation 856,819 749,332 | Amortization of ROU assets 11,071 - | Depreciation 8,225 - | Amortization of intangibles 635,675 - | Deferred tax adjustment 1,587 - | Excess value of common stock issued to settle liabilities - 265,591 | Changes in operating assets and liabilities: | Accounts receivable ( 183,227 ) - | Contract assets ( 834,824 ) - | Prepaid expenses and other current assets 131,582 - | Other receivable, related party ( 8,064 ) - | Due to related parties - accrued salary 144,000 72,000 | Accounts payable 883,874 36,688 | Lease liability ( 11,071 ) - | Accrued expenses and other current liabilities ( 112,523 ) - | Contract liabilities 84,687 - | Net cash used in operating activities ( 503,433 ) ( 886,260 ) | Cash flows from investing activities: | Cash and restricted cash acquired from business combination 297,421 5,955 | Purchase of property, plant and equipment ( 39,500 ) - | Software development capitalization ( 67,022 ) - | Deposit paid for acquisition - ( 134,862 ) | Net cash provided by (used in) investing activities 190,899 ( 128,907 ) | Cash flows from financing activities: | Short-term advances, related party 219,588 45,500 | Repayment of loan ( 915 ) - | Short-term loan 10,000 - | Proceeds from sale of common stock 404,970 1,160,040 | Ne",
+   "sha256": "b5ce86a194c327b7a848fd088809ec8c6be1423e360c455fb18b63f68eba540e"
+  },
+  {
+   "evidence_id": "ev-8b85691014",
+   "accession": "0001096906-25-001828",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 89",
+   "locator": "fccn-20250930_10q.htm#block=89;char=54743",
+   "text": "While the Company believes it has appropriate support for the positions taken on its tax returns, the Company regularly assesses the potential outcomes of examinations by tax authorities in determining the adequacy of its provision for income taxes. The Company continually assesses the likelihood and amount of potential adjustments and adjusts the income tax provision, income taxes payable and deferred taxes in the period in which the facts that give rise to a revision become known. The Company recognizes windfall tax benefits associated with share-based awards directly to stockholders\u2019 equity only when realized. A windfall tax benefit occurs when the actual tax benefit realized by the Company upon an employee\u2019s disposition of a share-based award exceeds the deferred tax asset, if any, associated with the award that the Company had recorded.",
+   "sha256": "b5ce86a194c327b7a848fd088809ec8c6be1423e360c455fb18b63f68eba540e"
+  },
+  {
+   "evidence_id": "ev-99bb4133bf",
+   "accession": "0001096906-25-000885",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625000885/fccn-20250430.htm",
+   "filed": "2025-05-23",
+   "section": "8-K/A text block 7",
+   "locator": "fccn-20250430.htm#block=7;char=1538",
+   "text": "Specifically, the Company is amending Item 4.02 to provide complete and accurate disclosure regarding the Company\u2019s conclusion that certain previously issued financial statements should no longer be relied upon. The amendment clarifies that the prior incorporation by reference to certain paragraphs under Item 4.01 was incorrect and that the Board of Directors, in the absence of an audit committee, discussed the relevant matters with the Company\u2019s independent registered public accounting firm, MG\\&A, as required under Item 4.02(b) of Form 8-K. The revised disclosure now includes all required elements of Item 4.02(b) and supersedes the related disclosures in the Original Report in their entirety. No other changes have been made to the Original Report. -2-",
+   "sha256": "689e3763ab9472ee31d2f55c0f17fae2153729cc55676217d8ebd5b96d287bdc"
+  },
+  {
+   "evidence_id": "ev-c6068f64ed",
+   "accession": "0001096906-25-001041",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001041/fccn-20250430.htm",
+   "filed": "2025-06-26",
+   "section": "8-K/A text block 8",
+   "locator": "fccn-20250430.htm#block=8;char=1740",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On May 6, 2025, the Company filed a Form 8-K under Item 4.02 indicating that, based on discussions with its former independent auditor, Michael Gillespie & Associates, PLLC (\u201cMG&A\u201d), the Company\u2019s financial statements for the fiscal years ended December 31, 2023 and 2022, and the interim periods within 2023 and 2024 (the \u201cAffected Periods\u201d), should no longer be relied upon. Following our internal review of the affected financial statements, the Company has determined that the prior disclosure was made in error.",
+   "sha256": "deee6feb52b4c8db34e10602cb46e81ee712f9e68ae5e96505ee7629e9a4c4c9"
+  },
+  {
+   "evidence_id": "ev-ed0b1d1256",
+   "accession": "0001096906-25-000885",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625000885/fccn-20250430.htm",
+   "filed": "2025-05-23",
+   "section": "8-K/A text block 12",
+   "locator": "fccn-20250430.htm#block=12;char=4643",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On May 6, 2025, the Board of Directors of Spectral Capital Corporation (the \u201cCompany\u201d), which is acting in the absence of an audit committee, after discussion with the Company\u2019s independent registered public accounting firm, MG&A, concluded that the Company\u2019s previously issued financial statements for the fiscal years ended December 31, 2023 and 2022, and for the interim periods within the fiscal years 2023 and 2024 (collectively, the \u201cAffected Periods\u201d), should no longer be relied upon due to errors in the application of accounting principles related to the Company\u2019s acquisition and consolidation of certain subsidiaries, including entities acquired from or affiliated with Sean Michael Brehm.",
+   "sha256": "689e3763ab9472ee31d2f55c0f17fae2153729cc55676217d8ebd5b96d287bdc"
+  },
+  {
+   "evidence_id": "ev-d2227c8435",
+   "accession": "0001096906-25-001041",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001041/fccn-20250430.htm",
+   "filed": "2025-06-26",
+   "section": "8-K/A text block 7",
+   "locator": "fccn-20250430.htm#block=7;char=1310",
+   "text": "1 (the \u201cAmendment\u201d) to the Current Report on Form 8-K filed by Spectral Capital Corporation (the \u201cCompany\u201d) with the Securities and Exchange Commission on May 6, 2025 (the \u201cOriginal Report\u201d) is being filed to correct and revise the disclosure contained in Item 4.02 of the Original Report to reflect that the previous Item 4.02 that indicated non-reliance of previously issued financial statements or audit report was inaccurate.",
+   "sha256": "deee6feb52b4c8db34e10602cb46e81ee712f9e68ae5e96505ee7629e9a4c4c9"
+  },
+  {
+   "evidence_id": "ev-ea4f393945",
+   "accession": "0001096906-24-002191",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 9",
+   "locator": "fccn-20240930.htm#block=9;char=1871",
+   "text": "\u00a8 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u00a8 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No x As of October 31, 2024, there are issued and outstanding common equity shares in the amount of 67,992,516 shares, par value $0.0001, of which there is only a single class. There are 5,000,000 preferred shares authorized, 2,000,000 of which have been designated as Series Quantum 1,000,000 of which are issued and outstanding. SPECTRAL CAPITAL CORPORATION TABLE OF CONTENTS",
+   "sha256": "563a53b177b920918bf75793462e5fe2445f6422131425ecf2e924f87b5ab5c2"
+  },
+  {
+   "evidence_id": "ev-3f68b6807d",
+   "accession": "0001096906-25-001041",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001041/fccn-20250430.htm",
+   "filed": "2025-06-26",
+   "section": "8-K/A text block 9",
+   "locator": "fccn-20250430.htm#block=9;char=2376",
+   "text": "Upon a thorough re-evaluation of the relevant accounting records, supporting documentation, and underlying transactions, the Company concluded that there are no material errors in the financial statements for the Affected Periods and that such financial statements continue to present fairly, in all material respects, the financial position, results of operations, and cash flows of the Company for those periods in accordance with U.S. generally accepted accounting principles. Accordingly, the Company hereby withdraws its prior conclusion that the financial statements for the Affected Periods should no longer be relied upon. The Company will not restate those financial statements and affirms that they remain reliable. No other changes have been made to the Original Report.",
+   "sha256": "deee6feb52b4c8db34e10602cb46e81ee712f9e68ae5e96505ee7629e9a4c4c9"
+  },
+  {
+   "evidence_id": "ev-4699a6a6ac",
+   "accession": "0001096906-25-001828",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 9",
+   "locator": "fccn-20250930_10q.htm#block=9;char=1871",
+   "text": "\u00a8 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u00a8 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b2 of the Act). Yes \u2610 No x As of November 14, 2025, we have 77,104,216 shares of Common Stock outstanding and no shares of Preferred Stock outstanding, par value $0.0001 per share. SPECTRAL CAPITAL CORPORATION TABLE OF CONTENTS",
+   "sha256": "b5ce86a194c327b7a848fd088809ec8c6be1423e360c455fb18b63f68eba540e"
+  },
+  {
+   "evidence_id": "ev-60ad53f423",
+   "accession": "0001096906-25-001828",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 30",
+   "locator": "fccn-20250930_10q.htm#block=30;char=11085",
+   "text": "As of September 30, 2025, the Company had total assets of approximately $23.8 million, including cash and cash equivalents of $426,295. Current assets totaled $3.8 million compared with current liabilities of $6.2 million, resulting in negative working capital of approximately $2.4 million. Lease liabilities due within twelve months total approximately $64,000, and the Company\u2019s loan obligations are immaterial. The Company does not have any significant long-term debt maturities within the evaluation period and is not in breach of any financial covenants. For the nine months ended September 30, 2025, the Company generated total revenues of approximately $3.1 million, compared to $0 for the same period in 2024. The increase in revenue is attributable to the post-acquisition consolidation of 42 Telecom Ltd., which contributed telecommunications service income during the quarter.",
+   "sha256": "b5ce86a194c327b7a848fd088809ec8c6be1423e360c455fb18b63f68eba540e"
+  },
+  {
+   "evidence_id": "ev-ad7bdf5e74",
+   "accession": "0001096906-24-002191",
+   "url": "https://www.sec.gov/Archives/edgar/data/1131903/000109690624002191/fccn-20240930.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 8",
+   "locator": "fccn-20240930.htm#block=8;char=1057",
+   "text": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the registrant has filed a report to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u00a8 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "563a53b177b920918bf75793462e5fe2445f6422131425ecf2e924f87b5ab5c2"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 9
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001096906-24-002191 10-Q 2024-11-19",
+      "0001096906-25-001012 10-K 2025-06-24",
+      "0001096906-25-001093 10-Q 2025-07-07",
+      "0001096906-25-001289 10-Q 2025-08-13",
+      "0001096906-25-001828 10-Q 2025-11-14",
+      "0001096906-26-000430 10-K 2026-03-31",
+      "0001213900-26-065803 10-K/A 2026-06-05"
+     ],
+     "excluded_count": 75,
+     "excluded_sample": [
+      [
+       "0001213900-26-119660",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-087209",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001096906-24-002191",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001096906-25-000708",
+     "8-K",
+     "2025-05-07",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001096906-25-000885",
+     "8-K/A",
+     "2025-05-23",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001096906-25-001041",
+     "8-K/A",
+     "2025-06-26",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001096906-25-001828",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-38f31d7cef",
+     "score": 7,
+     "accession": "0001096906-24-002191",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d62548a733",
+     "score": 7,
+     "accession": "0001096906-25-001828",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8b85691014",
+     "score": 7,
+     "accession": "0001096906-25-001828",
+     "block": 89,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-99bb4133bf",
+     "score": 5,
+     "accession": "0001096906-25-000885",
+     "block": 7,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c6068f64ed",
+     "score": 5,
+     "accession": "0001096906-25-001041",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ed0b1d1256",
+     "score": 4,
+     "accession": "0001096906-25-000885",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d2227c8435",
+     "score": 4,
+     "accession": "0001096906-25-001041",
+     "block": 7,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ea4f393945",
+     "score": 3,
+     "accession": "0001096906-24-002191",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3f68b6807d",
+     "score": 3,
+     "accession": "0001096906-25-001041",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4699a6a6ac",
+     "score": 3,
+     "accession": "0001096906-25-001828",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-60ad53f423",
+     "score": 3,
+     "accession": "0001096906-25-001828",
+     "block": 30,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ad7bdf5e74",
+     "score": 2,
+     "accession": "0001096906-24-002191",
+     "block": 8,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 4,
+   "E06": 2,
+   "E07": 2,
+   "E08": 2,
+   "E09": 2,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 200
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 21
+ }
+}

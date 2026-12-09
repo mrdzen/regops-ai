@@ -1,0 +1,801 @@
+{
+ "report": {
+  "case_id": "C11",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:41+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C11:0000950170-25-025702->0001193125-26-067030",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C11:0000950170-25-025702->0001193125-26-067030",
+   "case_id": "C11",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001177702",
+    "entity": "Saia, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "362065000",
+    "raw_value": "362065000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-025702",
+     "form": "10-K",
+     "filed": "2025-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231_htm.xml",
+     "locator": "xbrl:saia-20241231_htm.xml#F_38e25e78-f89c-451b-9890-3f43eb2c39d2",
+     "sha256": "4568df11ea40df6dc7d3997029def33ef45462d741fd1ec2df7404667a7f1b58",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001177702",
+    "entity": "Saia, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "362065000",
+    "raw_value": "362065000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-067030",
+     "form": "10-K",
+     "filed": "2026-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231_htm.xml",
+     "locator": "xbrl:saia-20251231_htm.xml#F_b91ede60-767b-472f-a0f1-418f83d05915",
+     "sha256": "cbe9f51becd12ff2396f41ffb009063caee0a1ee66fe52d868a327723775697f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001177702",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001177702.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-025702:None",
+    "sha256": "6906cea189d0a51869a70d2a743eefd2f146cf75c80c0f375e4efb2c2378e481",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001177702.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-067030:CY2024",
+    "sha256": "6906cea189d0a51869a70d2a743eefd2f146cf75c80c0f375e4efb2c2378e481",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001177702.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-025702:None",
+    "sha256": "6906cea189d0a51869a70d2a743eefd2f146cf75c80c0f375e4efb2c2378e481",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001177702.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-067030:CY2024",
+    "sha256": "6906cea189d0a51869a70d2a743eefd2f146cf75c80c0f375e4efb2c2378e481",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231_htm.xml",
+    "locator": "xbrl:saia-20241231_htm.xml#F_a1fa341e-12bd-4dbb-a3f2-b04300306027",
+    "sha256": "4568df11ea40df6dc7d3997029def33ef45462d741fd1ec2df7404667a7f1b58",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231_htm.xml",
+    "locator": "xbrl:saia-20241231_htm.xml#F_38e25e78-f89c-451b-9890-3f43eb2c39d2",
+    "sha256": "4568df11ea40df6dc7d3997029def33ef45462d741fd1ec2df7404667a7f1b58",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FairValueByAssetClassAxis": "us-gaap:PropertyPlantAndEquipmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "5800000",
+   "raw_value": "5800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231_htm.xml",
+    "locator": "xbrl:saia-20241231_htm.xml#F_89c782f8-03ab-453f-8197-32a98e63e22b",
+    "sha256": "4568df11ea40df6dc7d3997029def33ef45462d741fd1ec2df7404667a7f1b58",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-025702",
+    "form": "10-K",
+    "filed": "2025-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231_htm.xml",
+    "locator": "xbrl:saia-20241231_htm.xml#F_349f1c4a-ab95-4b41-9899-1902787e8bfa",
+    "sha256": "4568df11ea40df6dc7d3997029def33ef45462d741fd1ec2df7404667a7f1b58",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231_htm.xml",
+    "locator": "xbrl:saia-20251231_htm.xml#F_58e8fa7d-f6e8-4f38-abec-0d020e26528c",
+    "sha256": "cbe9f51becd12ff2396f41ffb009063caee0a1ee66fe52d868a327723775697f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231_htm.xml",
+    "locator": "xbrl:saia-20251231_htm.xml#F_b91ede60-767b-472f-a0f1-418f83d05915",
+    "sha256": "cbe9f51becd12ff2396f41ffb009063caee0a1ee66fe52d868a327723775697f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FairValueByAssetClassAxis": "us-gaap:PropertyPlantAndEquipmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "5800000",
+   "raw_value": "5800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231_htm.xml",
+    "locator": "xbrl:saia-20251231_htm.xml#F_ae87b725-3c1d-4b28-ab2e-650f5d895ec3",
+    "sha256": "cbe9f51becd12ff2396f41ffb009063caee0a1ee66fe52d868a327723775697f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001177702",
+   "entity": "Saia, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "362065000",
+   "raw_value": "362065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-067030",
+    "form": "10-K",
+    "filed": "2026-02-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231_htm.xml",
+    "locator": "xbrl:saia-20251231_htm.xml#F_23aac8e6-0398-4037-8a52-b7e09593f0d3",
+    "sha256": "cbe9f51becd12ff2396f41ffb009063caee0a1ee66fe52d868a327723775697f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c97efc5cab",
+   "accession": "0001193125-26-067030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231.htm",
+   "filed": "2026-02-24",
+   "section": "10-K text block 106",
+   "locator": "saia-20251231.htm#block=106;char=79527",
+   "text": "These estimates and assumptions may not be accurate and are subject to change. Our internal controls over financial reporting may not prevent or detect all misstatements in our financial statements. The preparation of our consolidated financial statements in conformity with U.S. generally accepted accounting principles requires our management to make significant estimates and assumptions that affect the reported amounts of assets and liabilities and disclosures of contingent liabilities at the date of the consolidated financial statements, and the reported amounts of income and expense during the reported periods. Our internal controls over financial reporting provide reasonable, not absolute, assurance of accurate financial statements and may not prevent or detect misstatements due to inherent limitations such as human error, information technology system failures, or fraud.",
+   "sha256": "6218c94aebc0358f5adf0543664692c6c7ba7a0c918506e88376aeb38c881c9e"
+  },
+  {
+   "evidence_id": "ev-176a1ec3ed",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 209",
+   "locator": "saia-20241231.htm#block=209;char=152811",
+   "text": "federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the consolidated financial statements are free of material misstatement, whether due to error or fraud. Our audits included performing procedures to assess the risks of material misstatement of the consolidated financial statements, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the consolidated financial statements.",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-7fd80a102c",
+   "accession": "0001193125-26-067030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231.htm",
+   "filed": "2026-02-24",
+   "section": "10-K text block 218",
+   "locator": "saia-20251231.htm#block=218;char=160143",
+   "text": "federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB. We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the consolidated financial statements are free of material misstatement, whether due to error or fraud. Our audits included performing procedures to assess the risks of material misstatement of the consolidated financial statements, whether due to error or fraud, and performing procedures that respond to those risks. Such procedures included examining, on a test basis, evidence regarding the amounts and disclosures in the consolidated financial statements.",
+   "sha256": "6218c94aebc0358f5adf0543664692c6c7ba7a0c918506e88376aeb38c881c9e"
+  },
+  {
+   "evidence_id": "ev-4bfc86ae0b",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 8",
+   "locator": "saia-20241231.htm#block=8;char=2780",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 As of June 30, 2024, the aggregate market value of the registrant\u2019s common stock held by non-affiliates of the registrant was $ 12,611,329,837 based on the last reported sales price of the common stock as reported on the National Association of Securities Dealers Automated Quotation System National Market System. The number of shares of Common Stock outstanding as of February 18, 2025 was 26,628,578 .",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-264edc62f2",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 64",
+   "locator": "saia-20241231.htm#block=64;char=46134",
+   "text": "Rapid and significant fluctuations in diesel fuel prices could reduce our profitability unless we are able to make the appropriate adjustments to our pricing strategy. Such fluctuations could materially adversely affect our financial condition, results of operations, liquidity and cash flows. Business and Operational Risks Ongoing insurance and claims expenses could materially reduce and cause volatility in our earnings. We are regularly subject to claims resulting from personal injury, cargo loss, property damage, group healthcare and workers\u2019 compensation claims. The Company is self-insured for portions of medical, workers\u2019 compensation, auto liability, casualty and cargo claims. We maintain insurance with licensed insurance companies above these self-insured retention limits.",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-7cc2d62299",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 100",
+   "locator": "saia-20241231.htm#block=100;char=74036",
+   "text": "generally accepted accounting principles requires our management to make significant estimates and assumptions that affect the reported amounts of assets and liabilities and disclosures of contingent liabilities at the date of the consolidated financial statements, and the reported amounts of income and expense during the reported periods. Incorrect underlying estimates and assumptions or events that require us to revise our previous estimates or assumptions could have a material adverse effect on our financial condition and results of operations. 19 If we are unable to retain our key employees, our business could be materially adversely impacted. We depend on the efforts and abilities of our senior management, and we believe their knowledge would be difficult to replicate.",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-9166da4c26",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 197",
+   "locator": "saia-20241231.htm#block=197;char=145317",
+   "text": "These accruals could be significantly affected if the actual costs of these claims differ from the estimates and assumptions used to establish the accruals. A 42 significant number of these claims typically take several years to develop and even longer to ultimately settle. These accruals have been reasonably accurate over time; however, changes to estimates and assumptions regarding severity of claims, medical cost inflation, as well as specific case facts can create short-term volatility in these accruals. A 100 basis point change in our loss development factors would result in an immaterial change in the claims and insurance accruals. There have been no material changes in the development factors for the year ended December 31, 2024. \u2022 Revenue Recognition and Related Allowances . o Description :",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-56782c591f",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 198",
+   "locator": "saia-20241231.htm#block=198;char=146127",
+   "text": "Revenue is recognized over the transit time of the shipment as it moves from origin to destination while expenses are recognized as incurred. Estimates included in the recognition of revenue and accounts receivable include estimates related to shipments in transit and estimates of future adjustments to revenue and accounts receivable for billing adjustments and collectability. o Judgments and Uncertainties : Revenue is recognized in a systematic process whereby estimates related to shipments in transit are based upon actual bills of lading received near period end and the estimated percentage of completion of the service at period end. Estimates for credit losses and billing adjustments are based upon historical experience. o Sensitivity of Estimate to Change :",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-cd2a26aa1b",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K text block 310",
+   "locator": "saia-20241231.htm#block=310;char=202605",
+   "text": "Further, the design of a control system must reflect the fact that there are resource constraints and the benefits of controls must be considered relative to their costs. Because of the inherent limitations in all control systems, no evaluation of controls can provide absolute assurance that all control issues and instances of fraud, if any, within the Company have been detected. These inherent limitations include the realities that judgments in decision-making can be faulty and that breakdowns can occur because of simple error or mistake. Controls can also be circumvented by the individual acts of some persons, by collusion of two or more people or by management override of the controls. Because of the inherent limitations in a cost-effective control system, misstatements due to error or fraud may occur and not be detected.",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-dcdc2108ba",
+   "accession": "0000950170-25-025702",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000095017025025702/saia-20241231.htm",
+   "filed": "2025-02-24",
+   "section": "10-K table block 324",
+   "locator": "saia-20241231.htm#block=324;char=209971",
+   "text": "Exhibit Number Description of Exhibit | 10.7(1) Employment Agreement between Saia, Inc. and Richard D. O\u2019Dell dated as of October 24, 2006 (incorporated herein by reference to Exhibit 10.1 of Saia, Inc.\u2019s Form 8-K (File No. 0-49983) filed on October 30, 2006).* | 10.7(2) Amendment to Employment Agreement dated as of October 23, 2008 between Saia, Inc. and Richard D. O\u2019Dell (incorporated herein by reference to Exhibit 10.1 of Saia, Inc.\u2019s Form 8-K (File No. 0-49983) filed on October 29, 2008).* | 10.7(3) Second Amendment to Employment Agreement dated as of April 1, 2009 between Saia, Inc. and Richard D. O\u2019Dell (incorporated herein by reference to Exhibit 10.1 of Saia\u2019s Form 8-K (File No. 0-49983) filed on April 7, 2009).* | 10.7(4) Termination of Employment Agreement between Richard D. O\u2019Dell and Saia, Inc. dated March 5, 2020 (incorporated herein by reference to Exhibit 10.1 of Saia, Inc.\u2019s Form 8-K (File No. 0-49983) filed on March 6, 2020.* | 10.8(1) Amended and Restated Executive Severance Agreement between Saia, Inc. and Richard D. O\u2019Dell dated as of October 24, 2006 (incorporated herein by reference to Exhibit 10.3 of Saia, Inc.\u2019s Form 8-K (File No. 0-49983) filed on October 30, 2006).* | 10.8(2) Amendment to Amended and Restated Executive Severance Agreement dated as of October 23, 2008 between Saia, Inc. and Richard D. O\u2019Dell (incorporated herein by reference to Exhibit 10.4 of Saia, Inc.\u2019s Form 8-K (File No. 0-49983) filed on October 29, 2008).* | 10.8(3) Termination ",
+   "sha256": "547cdec7e671182aa94ea085724c46b059067110682b501806035b22cbe89d45"
+  },
+  {
+   "evidence_id": "ev-9667826af5",
+   "accession": "0001193125-26-067030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231.htm",
+   "filed": "2026-02-24",
+   "section": "10-K text block 8",
+   "locator": "saia-20251231.htm#block=8;char=2779",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 As of June 30, 2025, the aggregate market value of the registrant\u2019s common stock held by non-affiliates of the registrant was $ 7,298,010,244 based on the last reported sales price of the common stock as reported on the National Association of Securities Dealers Automated Quotation System National Market System. The number of shares of Common Stock outstanding as of February 18, 2026 was 26,669,522 .",
+   "sha256": "6218c94aebc0358f5adf0543664692c6c7ba7a0c918506e88376aeb38c881c9e"
+  },
+  {
+   "evidence_id": "ev-c564bcb256",
+   "accession": "0001193125-26-067030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526067030/saia-20251231.htm",
+   "filed": "2026-02-24",
+   "section": "10-K text block 206",
+   "locator": "saia-20251231.htm#block=206;char=152652",
+   "text": "These accruals could be significantly affected if the actual costs of these claims differ from the estimates and assumptions used to establish the accruals. A significant number of these claims typically take several years to develop and even longer to ultimately settle. These accruals have been reasonably accurate over time; however, changes to estimates and assumptions regarding severity of claims, medical cost inflation, as well as specific case facts can create short-term volatility in these accruals. A 100 basis point change in our loss development factors would result in an immaterial change in the claims and insurance accruals. There have been no material changes in the development factors for the year ended December 31, 2025. \u2022 Revenue Recognition and Related Allowances . o Description :",
+   "sha256": "6218c94aebc0358f5adf0543664692c6c7ba7a0c918506e88376aeb38c881c9e"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-025702 10-K 2025-02-24",
+      "0001193125-26-067030 10-K 2026-02-24"
+     ],
+     "excluded_count": 60,
+     "excluded_sample": [
+      [
+       "0001193125-26-437866",
+       "10-Q",
+       "2026-10-29",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-326240",
+       "10-Q",
+       "2026-07-30",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-025702",
+     "10-K",
+     "2025-02-24",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-067030",
+     "10-K",
+     "2026-02-24",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-c97efc5cab",
+     "score": 5,
+     "accession": "0001193125-26-067030",
+     "block": 106,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-176a1ec3ed",
+     "score": 4,
+     "accession": "0000950170-25-025702",
+     "block": 209,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7fd80a102c",
+     "score": 4,
+     "accession": "0001193125-26-067030",
+     "block": 218,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4bfc86ae0b",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-264edc62f2",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 64,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7cc2d62299",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 100,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9166da4c26",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 197,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-56782c591f",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 198,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-cd2a26aa1b",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 310,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dcdc2108ba",
+     "score": 3,
+     "accession": "0000950170-25-025702",
+     "block": 324,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9667826af5",
+     "score": 3,
+     "accession": "0001193125-26-067030",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c564bcb256",
+     "score": 3,
+     "accession": "0001193125-26-067030",
+     "block": 206,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C11": 7
+  },
+  "total": 1036
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

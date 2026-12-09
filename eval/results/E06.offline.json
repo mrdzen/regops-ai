@@ -1,0 +1,748 @@
+{
+ "report": {
+  "case_id": "E06",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:04+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E06:0001193125-25-119383->0001193125-26-222885",
+  "confirming_evidence_ids": [
+   "ev-bf471564d0",
+   "ev-ffd87c806f"
+  ],
+  "comparison_notes": [
+   "restated value not tagged as such in 0001193125-25-211361; taken from later filing 0001193125-26-222885"
+  ],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E06:0001193125-25-119383->0001193125-26-222885",
+   "case_id": "E06",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001808898",
+    "entity": "BENITEC BIOPHARMA INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-07-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-21770000",
+    "raw_value": "-21770000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-25-119383",
+     "form": "10-Q",
+     "filed": "2025-05-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525119383/d931227d10q_htm.xml",
+     "locator": "xbrl:d931227d10q_htm.xml#ixv-10133",
+     "sha256": "fd85885b30b0c54c7f14ac40ff64e615db3452f171e9f6102e39e8f0a8ba968b",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001808898",
+    "entity": "BENITEC BIOPHARMA INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-07-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-29112000",
+    "raw_value": "-29112000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-222885",
+     "form": "10-Q",
+     "filed": "2026-05-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526222885/bntc-20260331_htm.xml",
+     "locator": "xbrl:bntc-20260331_htm.xml#F_373791b9-c183-42c6-ae8c-893b394d6ecb",
+     "sha256": "149ae112317fd101c166c3ec1d42e618c7616972c3deb3a0972d8afc6bc2dcee",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-7342000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [
+    "restated value not tagged as such in 0001193125-25-211361; taken from later filing 0001193125-26-222885"
+   ],
+   "correction_source": "0001193125-25-211361"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001808898",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-21770000",
+   "raw_value": "-21770000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-119383",
+    "form": "10-Q",
+    "filed": "2025-05-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001808898.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-25-119383:None",
+    "sha256": "dc59b76c8f698e622fe032962b999acfb6d2314e348003776d386a9e8a736bdb",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-29112000",
+   "raw_value": "-29112000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-222885",
+    "form": "10-Q",
+    "filed": "2026-05-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001808898.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-222885:None",
+    "sha256": "dc59b76c8f698e622fe032962b999acfb6d2314e348003776d386a9e8a736bdb",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "BENITEC BIOPHARMA INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21770000",
+   "raw_value": "-21770000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-119383",
+    "form": "10-Q",
+    "filed": "2025-05-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525119383/d931227d10q_htm.xml",
+    "locator": "xbrl:d931227d10q_htm.xml#ixv-10133",
+    "sha256": "fd85885b30b0c54c7f14ac40ff64e615db3452f171e9f6102e39e8f0a8ba968b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "BENITEC BIOPHARMA INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21800000",
+   "raw_value": "-21800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-119383",
+    "form": "10-Q",
+    "filed": "2025-05-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525119383/d931227d10q_htm.xml",
+    "locator": "xbrl:d931227d10q_htm.xml#ixv-10368",
+    "sha256": "fd85885b30b0c54c7f14ac40ff64e615db3452f171e9f6102e39e8f0a8ba968b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21770000",
+   "raw_value": "-21770000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-25-211361",
+    "form": "10-K",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k_htm.xml",
+    "locator": "xbrl:d57150d10k_htm.xml#ixv-23839[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "1d971cfb1277a68d2c582f6e945d618f5559d039270d416be0dbba202f2a80d8",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7342000",
+   "raw_value": "-7342000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-211361",
+    "form": "10-K",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k_htm.xml",
+    "locator": "xbrl:d57150d10k_htm.xml#ixv-23840[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "1d971cfb1277a68d2c582f6e945d618f5559d039270d416be0dbba202f2a80d8",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29112000",
+   "raw_value": "-29112000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-211361",
+    "form": "10-K",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k_htm.xml",
+    "locator": "xbrl:d57150d10k_htm.xml#ixv-23841[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "1d971cfb1277a68d2c582f6e945d618f5559d039270d416be0dbba202f2a80d8",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21770000",
+   "raw_value": "-21770000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-117604",
+    "form": "10-K/A",
+    "filed": "2026-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka_htm.xml",
+    "locator": "xbrl:d226768d10ka_htm.xml#ixv-18943[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b72e4e1457c04a43dd72d7de6d59d5eb63ddd77c279d3366123810d260bd4906",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-7342000",
+   "raw_value": "-7342000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-117604",
+    "form": "10-K/A",
+    "filed": "2026-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka_htm.xml",
+    "locator": "xbrl:d226768d10ka_htm.xml#ixv-18944[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "b72e4e1457c04a43dd72d7de6d59d5eb63ddd77c279d3366123810d260bd4906",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "Benitec Biopharma Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29112000",
+   "raw_value": "-29112000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-117604",
+    "form": "10-K/A",
+    "filed": "2026-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka_htm.xml",
+    "locator": "xbrl:d226768d10ka_htm.xml#ixv-18945[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "b72e4e1457c04a43dd72d7de6d59d5eb63ddd77c279d3366123810d260bd4906",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "BENITEC BIOPHARMA INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29112000",
+   "raw_value": "-29112000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-222885",
+    "form": "10-Q",
+    "filed": "2026-05-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526222885/bntc-20260331_htm.xml",
+    "locator": "xbrl:bntc-20260331_htm.xml#F_373791b9-c183-42c6-ae8c-893b394d6ecb",
+    "sha256": "149ae112317fd101c166c3ec1d42e618c7616972c3deb3a0972d8afc6bc2dcee",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001808898",
+   "entity": "BENITEC BIOPHARMA INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29100000",
+   "raw_value": "-29100000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-222885",
+    "form": "10-Q",
+    "filed": "2026-05-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526222885/bntc-20260331_htm.xml",
+    "locator": "xbrl:bntc-20260331_htm.xml#F_cfc44bfd-d5bf-4682-8261-4fe69a3cd4fa",
+    "sha256": "149ae112317fd101c166c3ec1d42e618c7616972c3deb3a0972d8afc6bc2dcee",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-98b41e4e6f",
+   "accession": "0001193125-25-211361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm",
+   "filed": "2025-09-22",
+   "section": "10-K table block 753",
+   "locator": "d57150d10k.htm#block=753;char=320307",
+   "text": "Three Months Ended Six Months Ended | December 31, 2024 December 31, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Operating expenses | Research and development 5,072 313 5,385 8,657 313 8,970 | General and administrative 3,538 1,882 5,420 5,744 1,882 7,626 | Total operating expenses 8,610 2,195 10,805 14,401 2,195 16,596 | Loss from operations ( 8,610 ( 2,195 ( 10,805 ( 14,401 ( 2,195 ( 16,596 | Other income (loss): | Foreign currency transaction gain (loss) ( 294 \u2014 ( 294 ( 201 \u2014 ( 201 | Interest income (expense), net 823 \u2014 823 1,427 \u2014 1,427 | Other expense, net ( 40 \u2014 ( 40 ( 5 \u2014 ( 5 | Gain on extinguishment of liabilities 764 \u2014 764 764 \u2014 764 | Unrealized loss on investment \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Total other income, net 1,253 \u2014 1,253 1,985 \u2014 1,985 | Net loss ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) 305 \u2014 305 204 \u2014 204 | Total other comprehensive income (loss) 305 \u2014 305 204 \u2014 204 | Total comprehensive loss ( 7,052 ( 2,195 ( 9,247 ( 12,212 ( 2,195 ( 14,407 | Net loss ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Deemed dividends \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Net loss attributable to common shareholders ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Net loss per share: | Basic and diluted ( 0.20 ( 0.06 ( 0.26 ( 0.38 ( 0.07 ( 0.45 | Weighted average number of shares outstanding: basic and diluted 37,254,839 \u2014 37,254,839 32,574,158 \u2014 32,574,158",
+   "sha256": "247fe5fd27cbba431d303869699d6c8cb9ba945517208dfe1f039dd81e074a11"
+  },
+  {
+   "evidence_id": "ev-04406b33cb",
+   "accession": "0001193125-26-117604",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka.htm",
+   "filed": "2026-03-20",
+   "section": "10-K/A table block 74",
+   "locator": "d226768d10ka.htm#block=74;char=34828",
+   "text": "Three Months Ended Six Months Ended | December 31, 2024 December 31, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Operating expenses | Research and development 5,072 313 5,385 8,657 313 8,970 | General and administrative 3,538 1,882 5,420 5,744 1,882 7,626 | Total operating expenses 8,610 2,195 10,805 14,401 2,195 16,596 | Loss from operations ( 8,610 ( 2,195 ( 10,805 ( 14,401 ( 2,195 ( 16,596 | Other income (loss): | Foreign currency transaction gain (loss) ( 294 \u2014 ( 294 ( 201 \u2014 ( 201 | Interest income (expense), net 823 \u2014 823 1,427 \u2014 1,427 | Other expense, net ( 40 \u2014 ( 40 ( 5 \u2014 ( 5 | Gain on extinguishment of liabilities 764 \u2014 764 764 \u2014 764 | Unrealized loss on investment \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Total other income, net 1,253 \u2014 1,253 1,985 \u2014 1,985 | Net loss ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) 305 \u2014 305 204 \u2014 204 | Total other comprehensive income (loss) 305 \u2014 305 204 \u2014 204 | Total comprehensive loss ( 7,052 ( 2,195 ( 9,247 ( 12,212 ( 2,195 ( 14,407 | Net loss ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Deemed dividends \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Net loss attributable to common shareholders ( 7,357 ( 2,195 ( 9,552 ( 12,416 ( 2,195 ( 14,611 | Net loss per share: | Basic and diluted ( 0.20 ( 0.06 ( 0.26 ( 0.38 ( 0.07 ( 0.45 | Weighted average number of shares outstanding: basic and diluted 37,254,839 \u2014 37,254,839 32,574,158 \u2014 32,574,158",
+   "sha256": "c79527076d39be5a37ca6bf12dfe64ccd146971eeda4838ef233e85708a3eb74"
+  },
+  {
+   "evidence_id": "ev-bf471564d0",
+   "accession": "0001193125-25-211361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm",
+   "filed": "2025-09-22",
+   "section": "10-K table block 751",
+   "locator": "d57150d10k.htm#block=751;char=320048",
+   "text": "Three Months Ended Nine Months Ended | March 31, 2025 March 31, 2025 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Operating expenses | Research and development 5,980 515 6,495 14,637 828 15,465 | General and administrative 4,208 4,632 8,840 9,952 6,514 16,466 | Total operating expenses 10,188 5,147 15,335 24,589 7,342 31,931 | Loss from operations ( 10,188 ( 5,147 ( 15,335 ( 24,589 ( 7,342 ( 31,931 | Other income (loss): | Foreign currency transaction gain (loss) 11 \u2014 11 ( 190 \u2014 ( 190 | Interest income (expense), net 823 \u2014 823 2,250 \u2014 2,250 | Other expense, net \u2014 \u2014 \u2014 ( 5 \u2014 ( 5 | Gain on extinguishment of liabilities \u2014 \u2014 \u2014 764 \u2014 764 | Total other income, net 834 \u2014 834 2,819 \u2014 2,819 | Net loss ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) ( 28 \u2014 ( 28 176 \u2014 176 | Total other comprehensive income (loss) ( 28 \u2014 ( 28 176 \u2014 176 | Total comprehensive loss ( 9,382 ( 5,147 ( 14,529 ( 21,594 ( 7,342 ( 28,936 | Net loss ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Net loss attributable to common shareholders ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Net loss per share: | Basic and diluted ( 0.24 ( 0.13 ( 0.38 ( 0.63 ( 0.21 ( 0.84 | Weighted average number of shares outstanding: basic and diluted 38,599,453 \u2014 38,599,453 34,559,870 \u2014 34,559,870",
+   "sha256": "247fe5fd27cbba431d303869699d6c8cb9ba945517208dfe1f039dd81e074a11"
+  },
+  {
+   "evidence_id": "ev-ffd87c806f",
+   "accession": "0001193125-25-211361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm",
+   "filed": "2025-09-22",
+   "section": "10-K table block 761",
+   "locator": "d57150d10k.htm#block=761;char=321281",
+   "text": "Three Months Ended | September 30, 2024 December 31, 2024 March 31, 2025 June 30, 2025 | (Restated) (Restated) | Operating expenses | Royalties and license fees \u2014 \u2014 \u2014 \u2014 | Research and development 3,585 5,385 6,495 2,867 | General and administrative 2,206 5,420 8,840 6,967 | Total operating expenses 5,791 10,805 15,335 9,834 | Loss from operations ( 5,791 ( 10,805 ( 15,335 ( 9,834 | Other income (loss): | Foreign currency transaction gain (loss) 93 ( 294 11 119 | Interest income (expense), net 604 823 823 1,036 | Other expense, net 35 ( 40 \u2014 ( 126 | Gain on extinguishment of liabilities \u2014 764 \u2014 \u2014 | Total other income, net 732 1,253 834 1,029 | Net loss ( 5,059 ( 9,552 ( 14,501 ( 8,805 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) ( 101 305 ( 28 ( 123 | Total other comprehensive income (loss) ( 101 305 ( 28 ( 123 | Total comprehensive loss ( 5,160 ( 9,247 ( 14,529 ( 8,928 | Net loss ( 5,059 ( 9,552 ( 14,501 ( 8,805 | Net loss per share: | Basic and diluted ( 0.18 ( 0.26 ( 0.38 ( 0.21 | Net loss per share: | Weighted average number of shares outstanding: basic and diluted 27,883,624 37,254,839 38,599,453 41,161,259",
+   "sha256": "247fe5fd27cbba431d303869699d6c8cb9ba945517208dfe1f039dd81e074a11"
+  },
+  {
+   "evidence_id": "ev-ceda5f9b3c",
+   "accession": "0001193125-26-117604",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka.htm",
+   "filed": "2026-03-20",
+   "section": "10-K/A table block 72",
+   "locator": "d226768d10ka.htm#block=72;char=34659",
+   "text": "Three Months Ended Nine Months Ended | March 31, 2025 March 31, 2025 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Operating expenses | Research and development 5,980 515 6,495 14,637 828 15,465 | General and administrative 4,208 4,632 8,840 9,952 6,514 16,466 | Total operating expenses 10,188 5,147 15,335 24,589 7,342 31,931 | Loss from operations ( 10,188 ( 5,147 ( 15,335 ( 24,589 ( 7,342 ( 31,931 | Other income (loss): | Foreign currency transaction gain (loss) 11 \u2014 11 ( 190 \u2014 ( 190 | Interest income (expense), net 823 \u2014 823 2,250 \u2014 2,250 | Other expense, net \u2014 \u2014 \u2014 ( 5 \u2014 ( 5 | Gain on extinguishment of liabilities \u2014 \u2014 \u2014 764 \u2014 764 | Total other income, net 834 \u2014 834 2,819 \u2014 2,819 | Net loss ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) ( 28 \u2014 ( 28 176 \u2014 176 | Total other comprehensive income (loss) ( 28 \u2014 ( 28 176 \u2014 176 | Total comprehensive loss ( 9,382 ( 5,147 ( 14,529 ( 21,594 ( 7,342 ( 28,936 | Net loss ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Net loss attributable to common shareholders ( 9,354 ( 5,147 ( 14,501 ( 21,770 ( 7,342 ( 29,112 | Net loss per share: | Basic and diluted ( 0.24 ( 0.13 ( 0.38 ( 0.63 ( 0.21 ( 0.84 | Weighted average number of shares outstanding: basic and diluted 38,599,453 \u2014 38,599,453 34,559,870 \u2014 34,559,870",
+   "sha256": "c79527076d39be5a37ca6bf12dfe64ccd146971eeda4838ef233e85708a3eb74"
+  },
+  {
+   "evidence_id": "ev-eef304050b",
+   "accession": "0001193125-26-117604",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka.htm",
+   "filed": "2026-03-20",
+   "section": "10-K/A table block 82",
+   "locator": "d226768d10ka.htm#block=82;char=35442",
+   "text": "Three Months Ended | September 30, 2024 December 31, 2024 March 31, 2025 June 30, 2025 | (Restated) (Restated) | Operating expenses | Royalties and license fees \u2014 \u2014 \u2014 \u2014 | Research and development 3,585 5,385 6,495 2,867 | General and administrative 2,206 5,420 8,840 6,967 | Total operating expenses 5,791 10,805 15,335 9,834 | Loss from operations ( 5,791 ( 10,805 ( 15,335 ( 9,834 | Other income (loss): | Foreign currency transaction gain (loss) 93 ( 294 11 119 | Interest income (expense), net 604 823 823 1,036 | Other expense, net 35 ( 40 \u2014 ( 126 | Gain on extinguishment of liabilities \u2014 764 \u2014 \u2014 | Total other income, net 732 1,253 834 1,029 | Net loss ( 5,059 ( 9,552 ( 14,501 ( 8,805 | Other comprehensive income: | Unrealized foreign currency translation gain (loss) ( 101 305 ( 28 ( 123 | Total other comprehensive income (loss) ( 101 305 ( 28 ( 123 | Total comprehensive loss ( 5,160 ( 9,247 ( 14,529 ( 8,928 | Net loss ( 5,059 ( 9,552 ( 14,501 ( 8,805 | Net loss per share: | Basic and diluted ( 0.18 ( 0.26 ( 0.38 ( 0.21 | Net loss per share: | Weighted average number of shares outstanding: basic and diluted 27,883,624 37,254,839 38,599,453 41,161,259",
+   "sha256": "c79527076d39be5a37ca6bf12dfe64ccd146971eeda4838ef233e85708a3eb74"
+  },
+  {
+   "evidence_id": "ev-1f8ee80f96",
+   "accession": "0001193125-25-119383",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525119383/d931227d10q.htm",
+   "filed": "2025-05-14",
+   "section": "10-Q table block 48",
+   "locator": "d931227d10q.htm#block=48;char=5958",
+   "text": "Common Stock Additional Paid-in Accumulated Accumulated Other Comprehensive Total Stockholders\u2019 | Shares Amount Capital Deficit Loss Equity | Balance at June 30, 2023 1,671,485 \u2014 168,921 ( 167,889 ( 830 202 | Issuance of common stock, pre-funded warrants, and common warrants sold for cash, net of offering costs of $ 2,964 875,949 \u2014 27,919 \u2014 \u2014 27,919 | Anti-dilution adjustment to warrants \u2014 \u2014 619 ( 619 \u2014 \u2014 | Share-based compensation \u2014 \u2014 91 \u2014 \u2014 91 | Foreign currency translation gain \u2014 \u2014 \u2014 \u2014 50 50 | Net loss \u2014 \u2014 \u2014 ( 5,954 \u2014 ( 5,954 | Balance at September 30, 2023 2,547,434 \u2014 197,550 ( 174,462 ( 780 22,308 | Exercise of pre-funded warrants 25,000 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 20,000 \u2014 39 \u2014 \u2014 39 | Share-based compensation \u2014 \u2014 93 \u2014 \u2014 93 | Foreign currency translation loss \u2014 \u2014 \u2014 \u2014 ( 172 ( 172 | Net loss \u2014 \u2014 \u2014 ( 6,798 \u2014 ( 6,798 | Balance at December 31, 2023 2,592,434 \u2014 197,682 ( 181,260 ( 952 15,470 | Exercise of pre-funded warrants 132,360 \u2014 \u2014 \u2014 \u2014 \u2014 | Share-based compensation \u2014 \u2014 192 \u2014 \u2014 192 | Foreign currency translation loss \u2014 \u2014 \u2014 \u2014 117 117 | Net loss \u2014 \u2014 \u2014 ( 4,279 \u2014 ( 4,279 | Balance at March 31, 2024 2,724,794 \u2014 197,874 ( 185,539 ( 835 11,500 | Balance at June 30, 2024 10,086,119 1 238,398 ( 190,259 ( 892 47,248 | Exercise of pre-funded warrants 1,768,454 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 857,845 \u2014 1,655 \u2014 \u2014 1,655 | Exercise of common warrants 5,181,347 \u2014 20,002 \u2014 \u2014 20,002 | Share-based compensation \u2014 \u2014 435 \u2014 \u2014 435 | Foreign currency translation loss \u2014 \u2014 \u2014 \u2014",
+   "sha256": "680f0676e3fb137fe1c6784ed47882be6fb01d8a8ffe1e09bb2532cf63602dc1"
+  },
+  {
+   "evidence_id": "ev-ee604bd6a5",
+   "accession": "0001193125-25-119383",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525119383/d931227d10q.htm",
+   "filed": "2025-05-14",
+   "section": "10-Q text block 76",
+   "locator": "d931227d10q.htm#block=76;char=20463",
+   "text": "As of March 31, 2025, and June 30, 2024, there were 25,799,817 and 35,453,286 potential common shares, respectively, that were excluded from the calculation of diluted net loss per share because their effect was anti-dilutive. Correction of Immaterial Error During the third quarter of 2025, the Company identified an immaterial error in the Company\u2019s previously issued consolidated financial statements related to weighted-average number of common shares outstanding within the net loss per share computation. The error pertains to the exclusion of pre-funded warrants from the weighted-average number of common shares used in the computation of net loss per share. The Company assessed materiality, including qualitative and quantitative factors, and determined the error is immaterial to both the current and prior periods.",
+   "sha256": "680f0676e3fb137fe1c6784ed47882be6fb01d8a8ffe1e09bb2532cf63602dc1"
+  },
+  {
+   "evidence_id": "ev-baa38339cc",
+   "accession": "0001193125-25-211361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm",
+   "filed": "2025-09-22",
+   "section": "10-K table block 755",
+   "locator": "d57150d10k.htm#block=755;char=320539",
+   "text": "Common Stock Additional Paid-in Accumulated Accumulated Other Comprehensive Total Stockholders\u2019 | Shares Amount Capital Deficit Loss Equity | Balance at June 30, 2024 10,086,119 1 238,398 ( 190,259 ( 892 47,248 | Exercise of pre-funded warrants 1,768,454 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 857,845 \u2014 1,655 \u2014 \u2014 1,655 | Exercise of common warrants 5,181,347 \u2014 20,002 \u2014 \u2014 20,002 | Share-based compensation \u2014 \u2014 435 \u2014 \u2014 435 | Foreign currency translation loss \u2014 \u2014 \u2014 \u2014 ( 101 ( 101 | Net loss \u2014 \u2014 \u2014 ( 5,059 \u2014 ( 5,059 | Balance at September 30, 2024 17,893,765 1 260,490 ( 195,318 ( 993 64,180 | Exercise of pre-funded warrants 606,129 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 642,160 \u2014 1,240 \u2014 \u2014 1,240 | Exercise of common warrants, net of issuance costs of $ 2 4,309,421 \u2014 16,630 \u2014 \u2014 16,630 | Share-based compensation \u2014 \u2014 943 \u2014 \u2014 943 | Foreign currency translation gain \u2014 \u2014 \u2014 \u2014 305 305 | Net loss \u2014 \u2014 \u2014 ( 7,357 \u2014 ( 7,357 | Restatement adjustment \u2014 \u2014 2,195 ( 2,195 \u2014 \u2014 | Balance at December 31, 2024 (as restated) 23,451,475 1 281,498 ( 204,870 ( 688 75,941 | Issuance of common stock and pre-funded warrants sold for cash, net of offering costs of $ 2,245 2,043,000 1 28,212 \u2014 \u2014 28,213 | Exercise of common warrants 51,813 \u2014 201 \u2014 \u2014 201 | Share-based compensation \u2014 \u2014 2,597 \u2014 \u2014 2,597 | Foreign currency translation gain \u2014 \u2014 \u2014 \u2014 ( 28 ( 28 | Net loss \u2014 \u2014 \u2014 ( 9,354 \u2014 ( 9,354 | Restatement adjustment \u2014 \u2014 5,147 ( 5,147 \u2014 \u2014 | Balance at March 31, 2025 (as restated) 25,546,288 2 317,655 ( 219,371 ( 716",
+   "sha256": "247fe5fd27cbba431d303869699d6c8cb9ba945517208dfe1f039dd81e074a11"
+  },
+  {
+   "evidence_id": "ev-0284c0d09f",
+   "accession": "0001193125-26-117604",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526117604/d226768d10ka.htm",
+   "filed": "2026-03-20",
+   "section": "10-K/A table block 76",
+   "locator": "d226768d10ka.htm#block=76;char=34970",
+   "text": "Common Stock Additional Paid-in Accumulated Accumulated Other Comprehensive Total Stockholders\u2019 | Shares Amount Capital Deficit Loss Equity | Balance at June 30, 2024 10,086,119 1 238,398 ( 190,259 ( 892 47,248 | Exercise of pre-funded warrants 1,768,454 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 857,845 \u2014 1,655 \u2014 \u2014 1,655 | Exercise of common warrants 5,181,347 \u2014 20,002 \u2014 \u2014 20,002 | Share-based compensation \u2014 \u2014 435 \u2014 \u2014 435 | Foreign currency translation loss \u2014 \u2014 \u2014 \u2014 ( 101 ( 101 | Net loss \u2014 \u2014 \u2014 ( 5,059 \u2014 ( 5,059 | Balance at September 30, 2024 17,893,765 1 260,490 ( 195,318 ( 993 64,180 | Exercise of pre-funded warrants 606,129 \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of Series 2 warrants 642,160 \u2014 1,240 \u2014 \u2014 1,240 | Exercise of common warrants, net of issuance costs of $ 2 4,309,421 \u2014 16,630 \u2014 \u2014 16,630 | Share-based compensation \u2014 \u2014 943 \u2014 \u2014 943 | Foreign currency translation gain \u2014 \u2014 \u2014 \u2014 305 305 | Net loss \u2014 \u2014 \u2014 ( 7,357 \u2014 ( 7,357 | Restatement adjustment \u2014 \u2014 2,195 ( 2,195 \u2014 \u2014 | Balance at December 31, 2024 (as restated) 23,451,475 1 281,498 ( 204,870 ( 688 75,941 | Issuance of common stock and pre-funded warrants sold for cash, net of offering costs of $ 2,245 2,043,000 1 28,212 \u2014 \u2014 28,213 | Exercise of common warrants 51,813 \u2014 201 \u2014 \u2014 201 | Share-based compensation \u2014 \u2014 2,597 \u2014 \u2014 2,597 | Foreign currency translation gain \u2014 \u2014 \u2014 \u2014 ( 28 ( 28 | Net loss \u2014 \u2014 \u2014 ( 9,354 \u2014 ( 9,354 | Restatement adjustment \u2014 \u2014 5,147 ( 5,147 \u2014 \u2014 | Balance at March 31, 2025 (as restated) 25,546,288 2 317,655 ( 219,371 ( 716",
+   "sha256": "c79527076d39be5a37ca6bf12dfe64ccd146971eeda4838ef233e85708a3eb74"
+  },
+  {
+   "evidence_id": "ev-d39eb9c033",
+   "accession": "0001193125-25-211361",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm",
+   "filed": "2025-09-22",
+   "section": "10-K text block 732",
+   "locator": "d57150d10k.htm#block=732;char=308422",
+   "text": "As the shares underlying these pre-funded warrants can be issued for little consideration (an exercise price per share equal to $ 0.0001 per share), these shares are deemed to be issued for purposes of basic earnings per share. Correction of Immaterial Error s During the third quarter of 2025, the Company identified an immaterial error in the Company\u2019s previously issued consolidated financial statements related to weighted-average number of common shares outstanding within the net loss per share computation. The error pertains to the exclusion of pre-funded warrants from the weighted-average number of common shares used in the computation of net loss per share. The Company assessed materiality, including qualitative and quantitative factors, and determined the error is immaterial to both the current and prior periods.",
+   "sha256": "247fe5fd27cbba431d303869699d6c8cb9ba945517208dfe1f039dd81e074a11"
+  },
+  {
+   "evidence_id": "ev-4639a8406f",
+   "accession": "0001193125-26-222885",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808898/000119312526222885/bntc-20260331.htm",
+   "filed": "2026-05-14",
+   "section": "10-Q text block 58",
+   "locator": "bntc-20260331.htm#block=58;char=28262",
+   "text": "The error pertains to the exclusion of pre-funded warrants from the weighted-average number of common shares used in the computation of net loss per share. The Company assessed materiality, including qualitative and quantitative factors, and determined the error is immaterial to both the current and prior periods. The Company has revised the comparative net loss per share information as presented and disclosed the revision within these consolidated financial statements. The revision had no effect on the consolidated balance sheet, consolidated statements of cash flows, consolidated statements of stockholders\u2019 equity, or to reported net losses.",
+   "sha256": "55c06c81abc297e597420e20b551e02fdd2c2870d67f71ca1b29abbccb6d2664"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-07-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001193125-25-119383 10-Q 2025-05-14",
+      "0001193125-25-211361 10-K 2025-09-22",
+      "0001193125-25-283274 10-Q 2025-11-14",
+      "0001193125-26-047737 10-Q 2026-02-12",
+      "0001193125-26-117604 10-K/A 2026-03-20",
+      "0001193125-26-222885 10-Q 2026-05-14"
+     ],
+     "excluded_count": 21,
+     "excluded_sample": [
+      [
+       "0001193125-26-459383",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-390570",
+       "10-K",
+       "2026-09-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001193125-25-119383",
+     "10-Q",
+     "2025-05-14",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-114530",
+     "8-K",
+     "2025-09-12",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-25-211361",
+     "10-K",
+     "2025-09-22",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-117604",
+     "10-K/A",
+     "2026-03-20",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-222885",
+     "10-Q",
+     "2026-05-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-98b41e4e6f",
+     "score": 34,
+     "accession": "0001193125-25-211361",
+     "block": 753,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-04406b33cb",
+     "score": 34,
+     "accession": "0001193125-26-117604",
+     "block": 74,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-bf471564d0",
+     "score": 32,
+     "accession": "0001193125-25-211361",
+     "block": 751,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ffd87c806f",
+     "score": 32,
+     "accession": "0001193125-25-211361",
+     "block": 761,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ceda5f9b3c",
+     "score": 32,
+     "accession": "0001193125-26-117604",
+     "block": 72,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-eef304050b",
+     "score": 32,
+     "accession": "0001193125-26-117604",
+     "block": 82,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1f8ee80f96",
+     "score": 17,
+     "accession": "0001193125-25-119383",
+     "block": 48,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ee604bd6a5",
+     "score": 14,
+     "accession": "0001193125-25-119383",
+     "block": 76,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-baa38339cc",
+     "score": 14,
+     "accession": "0001193125-25-211361",
+     "block": 755,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0284c0d09f",
+     "score": 14,
+     "accession": "0001193125-26-117604",
+     "block": 76,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d39eb9c033",
+     "score": 12,
+     "accession": "0001193125-25-211361",
+     "block": 732,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4639a8406f",
+     "score": 11,
+     "accession": "0001193125-26-222885",
+     "block": 58,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 19
+ }
+}

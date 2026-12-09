@@ -1,0 +1,987 @@
+{
+ "report": {
+  "case_id": "E13",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:25:12+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E13:0001829126-25-003527->0001829126-25-006431",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E13:0001829126-25-003527->0001829126-25-006431",
+   "case_id": "E13",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001979414",
+    "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-38001987",
+    "raw_value": "-38001987",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-25-003527",
+     "form": "10-Q",
+     "filed": "2025-05-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q_htm.xml",
+     "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000200",
+     "sha256": "e02a952345c0f736cb81ef63c796fba18e69bd1bdc4b0ec0568c1cad008172cb",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001979414",
+    "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-32326016",
+    "raw_value": "-32326016",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-25-006431",
+     "form": "10-Q",
+     "filed": "2025-08-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+     "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000590",
+     "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "5675971",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001829126-25-006431"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-003527",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-25-003527:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-25-006431:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-26-005358",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001829126-26-005358:CY2025Q1",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-003527",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001829126-25-003527:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001829126-25-006431:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-009210",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001829126-25-009210:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-26-005358",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001979414.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001829126-26-005358:None",
+    "sha256": "5d5391419b4f84c2a9173bf434b68af28bcfc80aa37d6eb3a81d20562f5b436d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-003527",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000276",
+    "sha256": "e02a952345c0f736cb81ef63c796fba18e69bd1bdc4b0ec0568c1cad008172cb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-003527",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000200",
+    "sha256": "e02a952345c0f736cb81ef63c796fba18e69bd1bdc4b0ec0568c1cad008172cb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-003527",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000289",
+    "sha256": "e02a952345c0f736cb81ef63c796fba18e69bd1bdc4b0ec0568c1cad008172cb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000397",
+    "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000398",
+    "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-38001987",
+   "raw_value": "-38001987",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000588[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5675971",
+   "raw_value": "-5675971",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000589[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-006431",
+    "form": "10-Q",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000590",
+    "sha256": "129fbf58625134e957529dcc3bd30bdcced234e994817e0b19b288dcfd36248b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-009210",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625009210/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000424",
+    "sha256": "78c84b289cedb6cad56f13a6bf36940339728fe53920d6952cdeea25e83f38a4",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-25-009210",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625009210/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000425",
+    "sha256": "78c84b289cedb6cad56f13a6bf36940339728fe53920d6952cdeea25e83f38a4",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-26-005358",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626005358/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000305",
+    "sha256": "06954fbf50c2f30d66d39ae8377d5315315db970505e5f61952d4312ee14fd91",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-26-005358",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626005358/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000306",
+    "sha256": "06954fbf50c2f30d66d39ae8377d5315315db970505e5f61952d4312ee14fd91",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001979414",
+   "entity": "NEONC TECHNOLOGIES HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-32326016",
+   "raw_value": "-32326016",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-26-005358",
+    "form": "10-Q",
+    "filed": "2026-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626005358/neonctechnologies_10q_htm.xml",
+    "locator": "xbrl:neonctechnologies_10q_htm.xml#Fact000243",
+    "sha256": "06954fbf50c2f30d66d39ae8377d5315315db970505e5f61952d4312ee14fd91",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-1d2c6d6eef",
+   "accession": "0001829126-25-006431",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q table block 31",
+   "locator": "neonctechnologies_10q.htm#block=31;char=5506",
+   "text": "Common Stock Additional Paid In Accumulated Total Shareholders\u2019 | Shares Amount Capital Deficit Deficit | Balance - January 1, 2024 16,560,000 1,656 24,720,072 ( 38,709,981 ( 13,988,253 | Net loss - - - ( 2,938,976 ( 2,938,976 | Balance - March 31, 2024 16,560,000 1,656 24,720,072 ( 41,648,957 ( 16,927,229 | Sale of common stock, net of offering costs 141,889 14 1,702,654 - 1,702,668 | Common stock issued for bridge loan conversion 979,039 98 11,748,366 - 11,748,464 | Common stock issued for settlement of vendor payable 114,758 12 1,377,078 - 1,377,090 | Common stock issued for settlement of accrued compensation 34,375 3 412,497 412,500 | Net loss - - - ( 4,522,006 ( 4,522,006 | Balance - June 30, 2024 17,830,061 1,783 39,960,667 ( 46,170,963 ( 6,208,513 | Three and Six Months Ended June 30, 2025 | Balance - January 1, 2025 18,090,526 1,809 45,101,675 ( 50,608,445 ( 5,504,961 | Sale of common stock, net of offering costs 727,750 73 10,252,425 - 10,252,498 | Common stock issued for advisory services 46,000 5 557,055 - 557,060 | Cashless exercise of warrants 162,500 16 ( 16 - - | Share based compensation, as restated - - 17,397,774 - 17,397,774 | Net loss ( 32,326,016 ( 32,326,016 | Balance - March 31, 2025, as restated 19,026,776 1,903 73,308,913 ( 82,934,461 ( 9,623,645 | Share based compensation - - 3,526,076 - 3,526,076 | Other ( 37,755 - ( 37,755 | Net loss - - - ( 5,680,170 ( 5,680,170 | Balance - June 30, 2025 19,026,776 1,903 76,797,234 ( 88,614,631 ( 11,815,494",
+   "sha256": "f480915d1e22e5de417fbc09ee6c8224f921ac5127ecb2b0086bff5d5d3cb4fa"
+  },
+  {
+   "evidence_id": "ev-6e330c7071",
+   "accession": "0001829126-25-006431",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q table block 41",
+   "locator": "neonctechnologies_10q.htm#block=41;char=11145",
+   "text": "As of or For the Three Months Ended March 31, 2025 | Previously Report Restatement Adjustments Restated | Condensed Balance Sheet | Additional Paid In Capital 78,984,884 5,675,971 73,308,913 | Accumulated Deficit (b) ( 88,610,432 ( 5,675,971 ( 82,934,461 | Condensed Statement of Operations | Share based Compensation (b)(c) 23,073,745 5,675,971 17,397,774 | Total Operating Expense 37,616,803 5,675,971 31,940,832 | Loss from operations ( 37,576,813 ( 5,675,971 ( 31,900,842 | Net loss (a)(b) ( 38,001,987 ( 5,675,971 ( 32,326,016 | Net loss per share ( 2.10 ( 0.32 ( 1.78 | Condensed Statement of Cashflows | Net Loss ( 38,001,987 ( 5,675,971 ( 32,326,016 | Share based compensation adjustment 23,073,745 5,675,971 17,397,774 | Notes to the Condensed Consolidated Financial Statement | Note 8 - Stock-Based Compensation | Fair value of RSUs at respective grant date 37,336,500 ( 5,839,992 31,496,508 | Unamortized portion 14,262,755 ( 164,021 14,098,734 | Remaining term 1.8 ( 1.0 0.8 | Catch up amortization as of the listing date 22,756,463 ( 5,608,537 17,147,463",
+   "sha256": "f480915d1e22e5de417fbc09ee6c8224f921ac5127ecb2b0086bff5d5d3cb4fa"
+  },
+  {
+   "evidence_id": "ev-8c46122d31",
+   "accession": "0001829126-25-009210",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625009210/neonctechnologies_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 35",
+   "locator": "neonctechnologies_10q.htm#block=35;char=5954",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 46,622,106 ( 9,645,482 | Adjustments to reconcile net loss to net cash used in operating activities: | Increase in bridge loan - expenses paid by bridge loan provider on behalf of the Company - 476,393 | Accretion of original issue discount on bridge loans - related party 300,000 2,558,241 | Accretion of original issue discount on convertible promissory note 820,794 - | Write off deferred issuance costs - 703,796 | Share based compensation - restricted stock 25,964,096 - | Loss on extinguishment of bridge loan - 2,069,923 | Loss on change in fair value of derivative liability 380,162 - | Amortization of debt issuance costs and deferred offering costs 1,161,311 - | Amortization of right of use asset 36,461 178,869 | Changes in operating assets and liabilities: | Prepaid expenses ( 267,160 ( 335,916 | Other assets ( 47,177 - | Accrued compensation ( 479,775 ( 58,127 | Lease liability ( 37,229 ( 164,371 | Accrued advisory fee 3,675,569 - | Accounts payable and accounts payable - related parties and accrued expenses ( 1,657,722 957,162 | Net cash used in operating activities ( 16,772,777 ( 3,259,512 | Cash flows from financing activities: | Proceeds from the sale of common stock 11,324,372 4,615,789 | Proceeds from related party loan 300,000 892,028 | Repayment of related party loan ( 600,000 ( 791,077 | Deferred offering costs - ( 154,463 | Proceeds from sale of common stock ",
+   "sha256": "3ebd74175fffc90f64a90224e52557b2e90f90e95afb48a5bd0316ccb95c96f4"
+  },
+  {
+   "evidence_id": "ev-9efd3ce538",
+   "accession": "0001829126-25-006431",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q text block 131",
+   "locator": "neonctechnologies_10q.htm#block=131;char=61948",
+   "text": "The Company has restated the previously issued unaudited consolidated financial statements as of and for the quarter ended March 31, 2025 (the \u201cRestatement\u201d). The Restatement corrects an overstatement of share based compensation due to an incorrect vesting period. The correction reduced the share based compensation expense from $23,073,745 to $17,397,774 and the corresponding net loss from $38,002,012 to $32,326,016 for the quarter ended March 31, 2025. 21 Investment and Joint Venture In June 2025, the Company (through a soon to be formed entity \u2013 Nuromena Holdings Ltd. \u201cNuroMena\u201d) entered into a letter of intent to form an investment and joint venture agreement with a Middle-East investor (\u201cInvestor\u201d), Quazar Investments.",
+   "sha256": "f480915d1e22e5de417fbc09ee6c8224f921ac5127ecb2b0086bff5d5d3cb4fa"
+  },
+  {
+   "evidence_id": "ev-f03ed5b0e9",
+   "accession": "0001829126-25-006431",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q table block 33",
+   "locator": "neonctechnologies_10q.htm#block=33;char=5689",
+   "text": "For the Six Months Ended June 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 38,006,186 ( 7,460,982 | Adjustments to reconcile net loss to net cash used in operating activities: | Increase in bridge loan - expenses paid by bridge loan provider on behalf of the Company - 476,393 | Accretion of original issue discount on bridge loans - related party 300,000 2,558,241 | Write off deferred issuance costs - 703,796 | Share based compensation - restricted stock 20,923,850 - | Loss on extinguishment of bridge loan - 2,069,923 | Amortization of debt issuance costs and deferred offering costs 769,441 - | Amortization of right of use asset 18,153 111,793 | Changes in operating assets and liabilities: | Prepaid expenses ( 350,134 ( 90,312 | Other assets ( 47,177 - | Accrued compensation ( 479,775 10,724 | Lease liability ( 20,458 ( 103,304 | Accrued advisory fee 5,882,710 - | Accounts payable and accounts payable - related parties 45,350 1,551,272 | Net cash used in operating activities ( 10,964,226 ( 172,456 | Cash flows from financing activities: | Proceeds from the sale of common stock 11,324,372 1,702,668 | Proceeds from related party loan 300,000 892,028 | Repayment of related party loan ( 600,000 ( 791,077 | Deferred offering costs - ( 130,491 | Net cash provided by financing activities 11,024,372 1,673,128 | Net increase in cash and cash equivalents 60,146 1,500,672 | Cash and cash equivalents - beginning of period 64,893 31,862 | Cash and cash equivalents -",
+   "sha256": "f480915d1e22e5de417fbc09ee6c8224f921ac5127ecb2b0086bff5d5d3cb4fa"
+  },
+  {
+   "evidence_id": "ev-2c0e2d4625",
+   "accession": "0001829126-25-009210",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625009210/neonctechnologies_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 33",
+   "locator": "neonctechnologies_10q.htm#block=33;char=5771",
+   "text": "Common Stock Additional Paid In Accumulated Total Shareholders\u2019 | Shares Amount Capital Deficit Deficit | Balance - January 1, 2025 18,090,526 1,809 45,101,675 ( 50,608,445 ( 5,504,961 | Sale of common stock, net of offering costs 727,750 73 10,252,425 - 10,252,498 | Common stock issued for advisory services 46,000 5 557,055 - 557,060 | Cashless exercise of warrants 162,500 16 ( 16 - - | Share based compensation, as restated - - 17,397,774 - 17,397,774 | Net loss ( 32,326,016 ( 32,326,016 | Balance - March 31, 2025 19,026,776 1,903 73,308,913 ( 82,934,461 ( 9,623,645 | Share based compensation - - 3,526,076 - 3,526,076 | Other ( 37,755 - ( 37,755 | Net loss - - - ( 5,680,170 ( 5,680,170 | Balance - June 30, 2025 19,026,776 1,903 76,797,234 ( 88,614,631 ( 11,815,494 | Share based compensation - - 5,040,246 - 5,040,246 | Proceeds from sale of common stock pursuant to equity line of credit 447,527 45 3,576,853 - 3,576,898 | Net loss - - - ( 8,615,920 ( 8,615,920 | Balance - September 30, 2025 19,474,303 1,948 85,414,333 ( 97,230,551 ( 11,814,270",
+   "sha256": "3ebd74175fffc90f64a90224e52557b2e90f90e95afb48a5bd0316ccb95c96f4"
+  },
+  {
+   "evidence_id": "ev-f1fcdcd023",
+   "accession": "0001829126-25-003527",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 871",
+   "locator": "neonctechnologies_10q.htm#block=871;char=343007",
+   "text": "10.12 Restricted Stock Award Agreement dated February 7, 2025, between NeOnc Technologies Holdings, Inc. and Dr. Steven L. Giannotta (incorporated by reference to Exhibit 10.49 filed with the Registration Statement on Form S-1 filed by the Registrant on February 26, 2025) | 10.13 Restricted Stock Award Agreement dated February 7, 2025, between NeOnc Technologies Holdings, Inc. and Jim Delshad (incorporated by reference to Exhibit 10.50 filed with the Registration Statement on Form S-1 filed by the Registrant on February 26, 2025) | 10.14 Amendment to Amended and Restated Restricted Stock Award Agreement dated February 7, 2025, between NeOnc Technologies Holdings, Inc. and Amir Heshmatpour (incorporated by reference to Exhibit 10.51 filed with the Registration Statement on Form S-1 filed by the Registrant on February 26, 2025) | 10.15 Amendment to Amended and Restated Restricted Stock Award Agreement dated February 7, 2025, between NeOnc Technologies Holdings, Inc. and Dr. Thomas Chen (incorporated by reference to Exhibit 10.52 filed with the Registration Statement on Form S-1 filed by the Registrant on February 26, 2025) | 10.16 Amendment to Amended and Restated Restricted Stock Award Agreement dated February 7, 2025, between NeOnc Technologies Holdings, Inc. and Bader Almonawer (incorporated by reference to Exhibit 10.53 filed with the Registration Statement on Form S-1 filed by the Registrant on February 26, 2025) | 10.17 Amendment to Amended and Restated Restricted Stock A",
+   "sha256": "f6de88e98d15f1747947821920a2a0f6538766aba535afd906bbe9a5eaec5fb5"
+  },
+  {
+   "evidence_id": "ev-d18a7ac1c9",
+   "accession": "0001829126-25-006431",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625006431/neonctechnologies_10q.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q text block 39",
+   "locator": "neonctechnologies_10q.htm#block=39;char=9642",
+   "text": "There can be no assurance that the Company\u2019s products will receive all required approvals or clearances. There can be no assurance that the Company\u2019s products, if approved, will be accepted in the marketplace, nor can there be any assurance that any future products can be developed or manufactured at an acceptable cost with appropriate performance characteristics or that such products will be successfully marketed, if at all. 5 Note 2 \u2013 Restatement of Previously Issued Financial Statements The Company has restated the previously issued unaudited consolidated financial statements as of and for the quarter ended March 31, 2025 (the \u201cRestatement\u201d). The Restatement corrects an error for an overstatement of amortization of stock based compensation during the three months ended March 31, 2025.",
+   "sha256": "f480915d1e22e5de417fbc09ee6c8224f921ac5127ecb2b0086bff5d5d3cb4fa"
+  },
+  {
+   "evidence_id": "ev-7cab999f7f",
+   "accession": "0001829126-25-003527",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 33",
+   "locator": "neonctechnologies_10q.htm#block=33;char=5645",
+   "text": "For the Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities: | Net loss ( 38,001,987 ( 2,938,976 | Adjustments to reconcile net loss to net cash used in operating activities: | Increase in bridge loan - expenses paid by bridge loan provider on behalf of the Company - 476,393 | Accretion of original issue discount on bridge loans - related party 300,000 1,387,493 | Share based compensation - restricted stock 23,073,745 - | Amortization of debt issuance costs and deferred offering costs 577,192 - | Changes in operating assets and liabilities: | Prepaid expenses ( 765,738 103,271 | Accrued compensation ( 290,108 116,500 | Accrued advisory fee 8,828,565 - | Accounts payable - related parties 628,276 1,001,066 | Net cash provided by (used in) operating activities ( 5,650,055 145,747 | Cash flows from financing activities: | Proceeds from the sale of common stock 11,324,372 - | Proceeds from related party loan 300,000 670,954 | Repayment of related party loan ( 600,000 ( 718,708 | Deferred offering costs - ( 124,841 | Net cash provided by (used in) financing activities 11,024,372 ( 172,595 | Net increase (decrease) in cash and cash equivalents 5,374,317 ( 26,848 | Cash and cash equivalents - beginning of period 64,893 31,862 | Cash and cash equivalents - end of period 5,439,210 5,014 | Supplemental disclosure of non-cash financing activities: | Original issue discount on bridge loan - related party 300,000 7,116,335 | Common stock issued in connection wi",
+   "sha256": "f6de88e98d15f1747947821920a2a0f6538766aba535afd906bbe9a5eaec5fb5"
+  },
+  {
+   "evidence_id": "ev-b74d3a617b",
+   "accession": "0001829126-25-003527",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 488",
+   "locator": "neonctechnologies_10q.htm#block=488;char=152000",
+   "text": "\u25cf product loss during the manufacturing process, including loss caused by contamination, equipment failure or improper installation or operation of equipment, or operator error. Even minor deviations from normal manufacturing processes could result in reduced production yields, product defects and other supply disruptions. If microbial, viral or other contaminations are discovered in our products or in the manufacturing facilities in which our products are made, such manufacturing facilities may need to be closed for an extended period of time to investigate and remedy the contamination;",
+   "sha256": "f6de88e98d15f1747947821920a2a0f6538766aba535afd906bbe9a5eaec5fb5"
+  },
+  {
+   "evidence_id": "ev-99b1637dee",
+   "accession": "0001829126-26-005358",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626005358/neonctechnologies_10q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q table block 35",
+   "locator": "neonctechnologies_10q.htm#block=35;char=5959",
+   "text": "For the Three Months Ended March 31, | 2026 2025 | Cash flows from operating activities: | Net loss ( 8,819,932 ( 32,326,016 | Adjustments to reconcile net loss to net cash used in operating activities: | Accretion of original issue discount on bridge loans - related party - 300,000 | Accretion of original issue discount on convertible promissory note 714,600 - | Amortization of intangible asset - patent 11,574 - | Amortization of right of use asset 20,406 - | Stock based compensation - restricted stock 2,732,397 17,397,774 | Gain on change in fair value of derivative liability ( 2,801 - | Amortization of debt issuance costs 192,165 577,192 | Changes in operating assets and liabilities: | Prepaid expenses ( 650,800 ( 765,738 | Accrued compensation - ( 290,108 | Lease liability ( 15,760 - | Accrued advisory fee ( 1,757,141 8,828,565 | Accounts payable ( 390,550 - | Accounts payable and accrued expense \u2013 related parties ( 463,513 628,276 | Accrued expense 1,437,582 - | Net cash used in operating activities ( 6,991,773 ( 5,650,055 | Cash flows from financing activities: | Proceeds from the sale of common stock, net of costs - 11,324,372 | Proceeds from issuance of common stock and warrants \u2013 PIPE financing 13,071,783 - | Proceeds from related party loan - 300,000 | Repayment of related party loan - ( 600,000 | Repayment of OID loan ( 6,666,667 - | Proceeds from sale of common stock pursuant to equity purchase agreement 666,528 - | Net cash provided by financing activities 7,071,",
+   "sha256": "552e9e27677fababc997f33c392c4f209d48539fcd267ddd9951846a16ee23fe"
+  },
+  {
+   "evidence_id": "ev-95820d9b4e",
+   "accession": "0001829126-25-003527",
+   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625003527/neonctechnologies_10q.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q text block 836",
+   "locator": "neonctechnologies_10q.htm#block=836;char=317804",
+   "text": "Provisions of our amended and restated certificate of incorporation and amended and restated bylaws, in each case, may be deemed to have anti-takeover effects, which include, among others, (a classified board of directors serving staggered three-year terms In addition, our amended and restated certificate of incorporation authorizes the issuance of shares of preferred stock which will have such rights and preferences determined from time to time by our board of directors. Pursuant to the amended and restated certificate of incorporation, our board of directors may, without stockholder approval (except as may be required under Nasdaq rules), issue additional preferred shares with dividends, liquidation, conversion, voting or other rights that could adversely affect the voting power or other rights of the holders of our common stock.",
+   "sha256": "f6de88e98d15f1747947821920a2a0f6538766aba535afd906bbe9a5eaec5fb5"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 7,
+    "filing_xbrl": 13
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001829126-25-003527 10-Q 2025-05-09",
+      "0001829126-25-006431 10-Q 2025-08-18",
+      "0001829126-25-009210 10-Q 2025-11-14",
+      "0001829126-26-002860 10-K 2026-03-31",
+      "0001829126-26-004495 10-K/A 2026-05-05",
+      "0001829126-26-005358 10-Q 2026-05-15"
+     ],
+     "excluded_count": 2,
+     "excluded_sample": [
+      [
+       "0001829126-26-012001",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-008512",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001829126-25-003527",
+     "10-Q",
+     "2025-05-09",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-006431",
+     "10-Q",
+     "2025-08-18",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-25-006425",
+     "8-K",
+     "2025-08-18",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001829126-25-006524",
+     "8-K/A",
+     "2025-08-20",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001829126-25-009210",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0001829126-26-005358",
+     "10-Q",
+     "2026-05-15",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-1d2c6d6eef",
+     "score": 10,
+     "accession": "0001829126-25-006431",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6e330c7071",
+     "score": 10,
+     "accession": "0001829126-25-006431",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8c46122d31",
+     "score": 9,
+     "accession": "0001829126-25-009210",
+     "block": 35,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9efd3ce538",
+     "score": 8,
+     "accession": "0001829126-25-006431",
+     "block": 131,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f03ed5b0e9",
+     "score": 7,
+     "accession": "0001829126-25-006431",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2c0e2d4625",
+     "score": 7,
+     "accession": "0001829126-25-009210",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f1fcdcd023",
+     "score": 6,
+     "accession": "0001829126-25-003527",
+     "block": 871,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d18a7ac1c9",
+     "score": 6,
+     "accession": "0001829126-25-006431",
+     "block": 39,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7cab999f7f",
+     "score": 5,
+     "accession": "0001829126-25-003527",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b74d3a617b",
+     "score": 5,
+     "accession": "0001829126-25-003527",
+     "block": 488,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-99b1637dee",
+     "score": 5,
+     "accession": "0001829126-26-005358",
+     "block": 35,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-95820d9b4e",
+     "score": 4,
+     "accession": "0001829126-25-003527",
+     "block": 836,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E13": 18
+  },
+  "total": 396
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}

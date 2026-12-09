@@ -1,0 +1,763 @@
+{
+ "report": {
+  "case_id": "E11",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:22+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E11:0000709283-25-000003->0000709283-25-000027",
+  "confirming_evidence_ids": [
+   "ev-26b4f67b8d"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E11:0000709283-25-000003->0000709283-25-000027",
+   "case_id": "E11",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000709283",
+    "entity": "QUANTUM CORP /DE/",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-04-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-105780000",
+    "raw_value": "-105780000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000709283-25-000003",
+     "form": "10-Q",
+     "filed": "2025-02-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000003/qtm-20241231_htm.xml",
+     "locator": "xbrl:qtm-20241231_htm.xml#f-198",
+     "sha256": "5b6a4508e4481e501cd654570fec94079a51e010079d18746a47afee71eb0eba",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000709283",
+    "entity": "QUANTUM CORP /DE/",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-04-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-107347000",
+    "raw_value": "-107347000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000709283-25-000027",
+     "form": "10-K",
+     "filed": "2025-08-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331_htm.xml",
+     "locator": "xbrl:qtm-20250331_htm.xml#f-1265",
+     "sha256": "d4415fa899c084a566075520cb802d7546a471529c4b32daad6f2dfba332d4f7",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-1567000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000709283-25-000027"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000709283",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-105780000",
+   "raw_value": "-105780000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000003",
+    "form": "10-Q",
+    "filed": "2025-02-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000709283.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000709283-25-000003:None",
+    "sha256": "1ffef8d7de93383b4d6cbc182b9be5322a7ab30ea628e609787d82213ef99828",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000027",
+    "form": "10-K",
+    "filed": "2025-08-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000709283.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000709283-25-000027:None",
+    "sha256": "1ffef8d7de93383b4d6cbc182b9be5322a7ab30ea628e609787d82213ef99828",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-008558",
+    "form": "10-Q",
+    "filed": "2026-02-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000709283.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-26-008558:None",
+    "sha256": "1ffef8d7de93383b4d6cbc182b9be5322a7ab30ea628e609787d82213ef99828",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-105780000",
+   "raw_value": "-105780000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000003",
+    "form": "10-Q",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000003/qtm-20241231_htm.xml",
+    "locator": "xbrl:qtm-20241231_htm.xml#f-198",
+    "sha256": "5b6a4508e4481e501cd654570fec94079a51e010079d18746a47afee71eb0eba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-105780000",
+   "raw_value": "-105780000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000003",
+    "form": "10-Q",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000003/qtm-20241231_htm.xml",
+    "locator": "xbrl:qtm-20241231_htm.xml#f-381",
+    "sha256": "5b6a4508e4481e501cd654570fec94079a51e010079d18746a47afee71eb0eba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-105780000",
+   "raw_value": "-105780000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000709283-25-000027",
+    "form": "10-K",
+    "filed": "2025-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331_htm.xml",
+    "locator": "xbrl:qtm-20250331_htm.xml#f-1263[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "d4415fa899c084a566075520cb802d7546a471529c4b32daad6f2dfba332d4f7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1567000",
+   "raw_value": "-1567000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000709283-25-000027",
+    "form": "10-K",
+    "filed": "2025-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331_htm.xml",
+    "locator": "xbrl:qtm-20250331_htm.xml#f-1264[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "d4415fa899c084a566075520cb802d7546a471529c4b32daad6f2dfba332d4f7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000027",
+    "form": "10-K",
+    "filed": "2025-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331_htm.xml",
+    "locator": "xbrl:qtm-20250331_htm.xml#f-1265",
+    "sha256": "d4415fa899c084a566075520cb802d7546a471529c4b32daad6f2dfba332d4f7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000709283-25-000027",
+    "form": "10-K",
+    "filed": "2025-08-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331_htm.xml",
+    "locator": "xbrl:qtm-20250331_htm.xml#f-1415",
+    "sha256": "d4415fa899c084a566075520cb802d7546a471529c4b32daad6f2dfba332d4f7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-008558",
+    "form": "10-Q",
+    "filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000162828026008558/qtm-20251231_htm.xml",
+    "locator": "xbrl:qtm-20251231_htm.xml#f-212",
+    "sha256": "2bd3ef90ac0968c255d6f6abef2987bff5964258e872758f1c738dcca783d0b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000709283",
+   "entity": "QUANTUM CORP /DE/",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-04-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-107347000",
+   "raw_value": "-107347000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-008558",
+    "form": "10-Q",
+    "filed": "2026-02-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/709283/000162828026008558/qtm-20251231_htm.xml",
+    "locator": "xbrl:qtm-20251231_htm.xml#f-234",
+    "sha256": "2bd3ef90ac0968c255d6f6abef2987bff5964258e872758f1c738dcca783d0b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-7d6c621106",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K table block 458",
+   "locator": "qtm-20250331.htm#block=458;char=257721",
+   "text": "FY 2025 | Three Months Ended December 31 Nine Months Ended December 31 | As previously report Adjustments Reference As restated As previously report Adjustments Reference As restated | Revenue: | Product 38,610 24 b 38,634 116,389 4,176 b 120,565 | Service and subscription 31,615 ( 3,891 ) a, b 27,724 90,383 ( 5,743 ) a, b 84,640 | Royalty 2,326 \u2014 2,326 7,592 \u2014 7,592 | Total revenue 72,551 ( 3,867 ) 68,684 214,364 ( 1,567 ) 212,797 | Cost of revenue: | Product 30,922 \u2014 30,922 93,251 \u2014 93,251 | Service and subscription 9,874 \u2014 9,874 33,954 \u2014 33,954 | Total cost of revenue 40,796 \u2014 40,796 127,205 \u2014 127,205 | Gross profit 31,755 ( 3,867 ) 27,888 87,159 ( 1,567 ) 85,592 | Operating expenses: | Sales and marketing 12,448 \u2014 12,448 39,321 \u2014 39,321 | General and administrative 14,142 \u2014 14,142 49,186 \u2014 49,186 | Research and development 7,683 \u2014 7,683 24,255 \u2014 24,255 | Restructuring charges 1,342 \u2014 1,342 2,916 \u2014 2,916 | Total operating expenses 35,615 \u2014 35,615 115,678 \u2014 115,678 | Loss from operations ( 3,860 ) ( 3,867 ) ( 7,727 ) ( 28,519 ) ( 1,567 ) ( 30,086 ) | Other income (expense), net 967 \u2014 967 ( 408 ) \u2014 ( 408 ) | Interest expense ( 6,840 ) \u2014 ( 6,840 ) ( 16,761 ) \u2014 ( 16,761 ) | Change in fair value of warrant liabilities ( 61,630 ) \u2014 ( 61,630 ) ( 56,414 ) \u2014 ( 56,414 ) | Loss on debt extinguishment \u2014 \u2014 \u2014 ( 3,003 ) \u2014 ( 3,003 ) | Net loss before income taxes ( 71,363 ) ( 3,867 ) ( 75,230 ) ( 105,105 ) ( 1,567 ) ( 106,672 ) | Income tax provision 70 \u2014 70 675 \u2014 675 | Net loss ( 71,433 ",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-b8dab77df1",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K table block 560",
+   "locator": "qtm-20250331.htm#block=560;char=313012",
+   "text": "Incorporated by Reference | Exhibit Number Exhibit Description Form Filing Date Exhibit Filed or Furnished Herewith | 4.18 Warrant to Purchase Common Stock dated August 13, 2024, Warrant No. 2024-18, issued to OC III LVS XL LP 8-K 08/14/24 4.2 | 4.19 Amended and Restated Warrant to Purchase Common Stock dated June 1, 2023 (as amended and restated on August 13, 2024), Warrant No. 2023-2, issued to OC III LVS XL LP 8-K 08/14/24 4.3 | 4.20 Amended and Restated Warrant to Purchase Common Stock dated May 24, 2024 (as amended and restated on August 13, 2024), Warrant No. 2024-7, issued to OC III LVS XL LP 8-K 08/14/24 4.4 | 4.21 Amended and Restated Warrant to Purchase Common Stock dated July 10, 2024 (as amended and restated on August 13, 2024), Warrant No. 2024-12, issued to OC III LVS XL LP 8-K 08/14/24 4.5 | 4.22 Amended and Restated Warrant to Purchase Common Stock dated December 27, 2018 (as amended and restated on August 13, 2024), Warrant No. 2, issued to BTC Holdings Fund I, LLC 8-K 08/14/24 4.6 | 4.23 Form of Amended and Restated Warrant to Purchase Common Stock dated June 16, 2020 (as amended and restated on August 13, 2024) issued to certain funds affiliated with Blue Torch Credit 8-K 08/14/24 4.7 | 4.24 Form of Amended and Restated Warrant to Purchase Common Stock dated May 24, 2024 (as amended and restated on August 13, 2024) issued to certain funds affiliated with Blue Torch Credit 8-K 08/14/24 4.8 | 4.25 Form of Amended and Restated Warrant to Purchase Common Stock ",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-26b4f67b8d",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K table block 460",
+   "locator": "qtm-20250331.htm#block=460;char=257828",
+   "text": "Nine Months Ended December 31, 2024 | As previously reported Restatement adjustments Reference As restated | Operating activities | Net loss ( 105,780 ) ( 1,567 ) ( 107,347 ) | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 4,440 \u2014 4,440 | Amortization of debt issuance costs 3,704 \u2014 3,704 | Non-cash lease expense 1,342 \u2014 1,342 | Loss on debt extinguishment 3,003 \u2014 3,003 | Provision for product and service inventories 1,165 \u2014 1,165 | Stock-based compensation 2,376 \u2014 2,376 | Paid in kind interest 3,515 \u2014 3,515 | Change in fair value of warrant liabilities 56,408 \u2014 56,408 | Other non-cash ( 281 ) \u2014 ( 281 ) | Changes in assets and liabilities: \u2014 \u2014 | Accounts receivable, net 6,337 \u2014 6,337 | Manufacturing inventories ( 2,347 ) \u2014 ( 2,347 ) | Service parts inventories 7,972 \u2014 7,972 | Prepaid expenses ( 382 ) \u2014 ( 382 ) | Operating lease liabilities ( 813 ) \u2014 ( 813 ) | Accounts payable 9,406 \u2014 9,406 | Accrued compensation ( 6,512 ) \u2014 ( 6,512 ) | Deferred revenue ( 11,421 ) 1,567 a, b ( 9,854 ) | Other current assets 1,243 \u2014 1,243 | Other current liabilities 6,280 \u2014 6,280 | Net cash used in operating activities ( 20,345 ) \u2014 ( 20,345 ) | Investing activities | Purchases of property and equipment ( 4,324 ) \u2014 ( 4,324 ) | Net cash used in investing activities ( 4,324 ) \u2014 ( 4,324 ) | Financing activities | Borrowings of long-term debt, net of debt issuance costs 25,000 \u2014 25,000 | Repayments of long-term debt ( 14,092 ) \u2014 ( 14,092 ) ",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-6f2d7218bf",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K table block 562",
+   "locator": "qtm-20250331.htm#block=562;char=313047",
+   "text": "Incorporated by Reference | Exhibit Number Exhibit Description Form Filing Date Exhibit Filed or Furnished Herewith | 10.15 Fourth Amendment dated December 10, 2020 to Amended and Restated Revolving Credit and Security Agreement dated December 27, 2018 by and among the Company, Quantum LTO Holdings, LLC, the borrowers and guarantors party thereto, the lenders party thereto, and PNC Bank, National Association 8-K 12/14/20 10.2 | 10.16 Fifth Amendment dated February 5, 2021 to Amended and Restated Revolving Credit and Security Agreement dated December 27, 2018 by and among the Company, Quantum LTO Holdings, LLC, the borrowers and guarantors party thereto, the lenders party thereto, and PNC Bank, National Association 10-K 06/08/22 10.30 | 10.17 Sixth Amendment dated August 5, 2021 to Amended and Restated Revolving Credit and Security Agreement dated December 27, 2018, by and among the Company, Quantum LTO Holdings, LLC, Square Box Systems Limited, the borrowers and guarantors party thereto, the lenders party thereto, and PNC Bank, National Association 10-K 06/08/22 10.31 | 10.18 Seventh Amendment dated September 30, 2021 to Amended and Restated Revolving Credit and Security Agreement dated December 27, 2018 by and among the Company, Quantum LTO Holdings, LLC, Square Box Systems Limited, the borrowers and guarantors party thereto, the lenders party thereto, and PNC Bank, National Association 8-K 10/06/21 10.1 | 10.19 Eighth Amendment dated March 15, 2022 to Amended and Restated R",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-5d879f0fb2",
+   "accession": "0000709283-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000003/qtm-20241231.htm",
+   "filed": "2025-02-12",
+   "section": "10-Q table block 30",
+   "locator": "qtm-20241231.htm#block=30;char=5481",
+   "text": "Nine Months Ended December 31, | 2024 2023 | Operating activities | Net loss ( 105,780 ) ( 22,342 ) | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 4,440 7,593 | Amortization of debt issuance costs 3,704 1,948 | Loss on debt extinguishment 3,003 \u2014 | Provision for product and service inventories 1,165 3,328 | Stock-based compensation 2,376 3,741 | Paid in kind interest 3,515 1,401 | Change in fair value of warrant liabilities 56,408 ( 7,340 ) | Other non-cash ( 281 ) 1,609 | Changes in assets and liabilities: | Accounts receivable, net 6,337 12,616 | Manufacturing inventories ( 2,347 ) ( 3,099 ) | Service parts inventories 7,972 ( 1,520 ) | Prepaid expenses ( 382 ) 394 | Accounts payable 9,405 ( 13,226 ) | Accrued compensation ( 6,512 ) ( 425 ) | Deferred revenue ( 11,421 ) ( 4,780 ) | Other current assets ( 124 ) ( 1,698 ) | Other non-current assets 1,367 ( 1,532 ) | Other current liabilities 5,369 569 | Other non-current liabilities 1,441 2,036 | Net cash used in operating activities ( 20,345 ) ( 20,727 ) | Investing activities | Purchases of property and equipment ( 4,324 ) ( 5,025 ) | Net cash used in investing activities ( 4,324 ) ( 5,025 ) | Financing activities | Borrowings of long-term debt, net of debt issuance costs 25,000 14,083 | Repayments of long-term debt ( 14,092 ) ( 4,497 ) | Borrowings of credit facility 311,135 318,223 | Repayments of credit facility ( 302,628 ) ( 303,671 ) | Net cash provided by f",
+   "sha256": "d75861569891331af46408043d183399445443b6e8be50910ba2c0ff7074ea18"
+  },
+  {
+   "evidence_id": "ev-2c84364656",
+   "accession": "0000709283-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000021/qtm-20250808.htm",
+   "filed": "2025-08-08",
+   "section": "8-K text block 11",
+   "locator": "qtm-20250808.htm#block=11;char=3100",
+   "text": "The Company also determined that the standalone selling price that is used to allocate revenue under Topic 606 needed to be updated for the fiscal year ended March 31, 2025 resulting in an adjustment to revenue. As a result of these errors, the Company will restate the financial statements for the Non-Reliance Period (the \u201cRestatement\u201d). Subject to completion of its financial close procedures, the Company currently expects the Restatement will result in a decrease of approximately $3.9 million in revenue and a similar decrease in net loss from operations in the Non-Reliance Period.",
+   "sha256": "e44d53cf6a78c93b50d8c3fab9e60d6a70f4ad487d41109ae0c10433410198f2"
+  },
+  {
+   "evidence_id": "ev-5a31168aa1",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K table block 282",
+   "locator": "qtm-20250331.htm#block=282;char=169387",
+   "text": "Year Ended March 31, | 2025 2024 | Operating activities | Net loss ( 115,091 ) ( 41,286 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 5,598 9,313 | Amortization of debt issuance costs 5,475 2,735 | Non-cash lease expense 1,606 1,453 | Paid-in-kind interest 5,179 2,314 | Provision for manufacturing and service inventories 4,877 6,490 | Stock-based compensation 2,828 4,721 | Change in fair value of warrant liabilities 45,270 ( 3,943 ) | Non-cash loss on debt extinguishment 3,003 \u2014 | Other non-cash 93 990 | Changes in assets and liabilities, net of effect of acquisitions: | Accounts receivable 15,209 4,846 | Manufacturing inventories ( 5,879 ) ( 1,396 ) | Service parts inventories 6,680 11,852 | Accounts payable 6,154 ( 11,193 ) | Prepaid expenses ( 552 ) 1,971 | Operating lease liabilities ( 1,490 ) ( 1,536 ) | Deferred revenue ( 2,764 ) 1,386 | Accrued restructuring charges 786 \u2014 | Accrued compensation ( 9,000 ) 2,504 | Other assets 2,110 ( 2,198 ) | Other liabilities 6,295 821 | Net cash used in operating activities ( 23,613 ) ( 10,156 ) | Investing activities | Purchases of property and equipment ( 4,947 ) ( 5,869 ) | Net cash used in investing activities ( 4,947 ) ( 5,869 ) | Financing activities | Borrowings of long-term debt, net of debt issuance costs 25,000 12,541 | Repayments of long-term debt ( 19,129 ) ( 5,747 ) | Borrowings of credit facility 416,418 421,623 | Repayments of credit facility ( 418,811 )",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-29f8ec38b1",
+   "accession": "0001628280-26-008558",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000162828026008558/qtm-20251231.htm",
+   "filed": "2026-02-17",
+   "section": "10-Q table block 30",
+   "locator": "qtm-20251231.htm#block=30;char=5971",
+   "text": "Nine Months Ended December 31, | 2025 2024 | Operating activities | Net loss ( 91,505 ) ( 107,347 ) | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 2,656 4,440 | Amortization of debt issuance costs 5,830 3,704 | Non-cash lease expense 976 1,342 | Loss on debt extinguishment 34,221 3,003 | Provision for product and manufacturing inventories 4,579 1,165 | Stock-based compensation ( 1,174 ) 2,376 | Paid-in-kind interest 5,328 3,515 | Warrants issued in connection with debt amendments 25,420 \u2014 | Change in fair value of warrant liabilities ( 9,085 ) 56,408 | Change in fair value of Convertible Note ( 1,599 ) \u2014 | Other non-cash 2,710 ( 281 ) | Changes in assets and liabilities: | Accounts receivable, net ( 7,446 ) 6,337 | Inventories ( 580 ) 5,625 | Prepaid expenses ( 1,006 ) 9,406 | Operating lease liabilities ( 857 ) ( 813 ) | Accounts payable ( 2,290 ) ( 382 ) | Accrued compensation 454 ( 6,512 ) | Accrued restructuring charges 119 \u2014 | Deferred revenue ( 5,597 ) ( 9,854 ) | Other current assets ( 478 ) ( 124 ) | Other non-current assets 1,967 1,367 | Other current liabilities 1,163 4,839 | Other non-current liabilities ( 1,244 ) 1,441 | Net cash used in operating activities ( 37,438 ) ( 20,345 ) | Investing activities | Purchases of property and equipment ( 925 ) ( 4,324 ) | Net cash used in investing activities ( 925 ) ( 4,324 ) | Financing activities | Borrowings of long-term debt, net of debt issuance costs 45,046 2",
+   "sha256": "396418e4c55ab863ca4bb7f7d17416e6c032dbc95030ffa769fc7fe90bdc984f"
+  },
+  {
+   "evidence_id": "ev-2d4f67a2b3",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K text block 152",
+   "locator": "qtm-20250331.htm#block=152;char=103504",
+   "text": "We have restated certain of our prior consolidated financial statements, which has resulted in unanticipated costs and may lead to additional risks and uncertainties, including loss of investor confidence and negative impacts on our stock price. In this Annual Report on Form 10-K, we restated certain of our financial statements. Also, in the Annual Report on Form 10-K for the fiscal year ended March 31, 2024 (the \u201c2024 Annual Report\u201d), we restated certain of our financial statements. The determination to restate the financial statements was made by our Audit Committee of the Board of Directors upon management\u2019s recommendation. Our management concluded that certain of our previously issued financial statements should no longer be relied upon.",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-2fb0830fd1",
+   "accession": "0001628280-26-008558",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000162828026008558/qtm-20251231.htm",
+   "filed": "2026-02-17",
+   "section": "10-Q text block 44",
+   "locator": "qtm-20251231.htm#block=44;char=12143",
+   "text": "Changes in fair value are recognized in earnings in \u201cChange in fair value of Convertible Note\u201d in the condensed consolidated statements of operations and comprehensive loss, which includes the component related to accrued interest. In accordance with ASC 825, the portion of the change in fair value attributable to instrument-specific credit risk is recognized in other comprehensive income. For the three months ended December 31, 2025, the Company determined that the change attributable to instrument-specific credit risk was immaterial. See Note 5, Fair Value of Financial Instruments, with respect to the fair value option election, and Note 4, Debt, for a discussion of the Convertible Note. Accounting Pronouncement Recently Adopted In December 2023, the Financial Accounting Standards Board (\u201cFASB\u201d) issued Accounting Standards Update (\u201cASU\u201d) 2023-09, Income Taxes (Topic 740):",
+   "sha256": "396418e4c55ab863ca4bb7f7d17416e6c032dbc95030ffa769fc7fe90bdc984f"
+  },
+  {
+   "evidence_id": "ev-79673a586f",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K text block 29",
+   "locator": "qtm-20250331.htm#block=29;char=7021",
+   "text": "The loss or inability to obtain any such license could have a material adverse effect on our business. \u2022 We have restated certain of our prior consolidated financial statements, which has resulted in unanticipated costs and may lead to additional risks and uncertainties, including loss of investor confidence and negative impacts on our stock price. \u2022 We have identified material weaknesses in our internal control over financial reporting, which could, if not properly remediated, result in additional material misstatements in our interim or annual consolidated financial statements, could impair our ability to produce accurate and timely financial statements and could adversely affect investor confidence in our financial reports, which could negatively affect our business. 4 Table of Contents Note Regarding Forward-Looking Statements This Annual Report contains forward-looking statements.",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  },
+  {
+   "evidence_id": "ev-50622f6072",
+   "accession": "0000709283-25-000027",
+   "url": "https://www.sec.gov/Archives/edgar/data/709283/000070928325000027/qtm-20250331.htm",
+   "filed": "2025-08-26",
+   "section": "10-K text block 179",
+   "locator": "qtm-20250331.htm#block=179;char=124865",
+   "text": "We emphasize innovative technology in the design and manufacture of our products to help our customers unlock the value in their video and unstructured data in new ways to solve their most pressing business challenges. We generate revenue by designing, manufacturing, and selling technology and services. Our most significant expenses are related to compensating employees; designing, manufacturing, marketing, and selling our products and services; data center costs in support of our cloud-based services; and income taxes. Restatement The accompanying Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations gives effect to the restatement adjustments made to the previously reported consolidated financial statements for the quarter ended December 31, 2024. For additional information related to the quarterly restatement, see Note 14:",
+   "sha256": "148c0cf4eca76ef4fd639fe633804e883e0377b8a33518d08445cb0260c45785"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-04-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000709283-25-000003 10-Q 2025-02-12",
+      "0000709283-25-000027 10-K 2025-08-26",
+      "0000709283-25-000045 10-Q 2025-09-11",
+      "0000709283-25-000085 10-Q 2025-11-13",
+      "0001628280-26-008558 10-Q 2026-02-17",
+      "0001628280-26-045602 10-K 2026-06-25"
+     ],
+     "excluded_count": 47,
+     "excluded_sample": [
+      [
+       "0001628280-26-072228",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-055417",
+       "10-Q",
+       "2026-08-11",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000709283-25-000003",
+     "10-Q",
+     "2025-02-12",
+     "source of compared fact"
+    ],
+    [
+     "0000709283-25-000021",
+     "8-K",
+     "2025-08-08",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000709283-25-000027",
+     "10-K",
+     "2025-08-26",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-26-008558",
+     "10-Q",
+     "2026-02-17",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-7d6c621106",
+     "score": 22,
+     "accession": "0000709283-25-000027",
+     "block": 458,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b8dab77df1",
+     "score": 21,
+     "accession": "0000709283-25-000027",
+     "block": 560,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-26b4f67b8d",
+     "score": 15,
+     "accession": "0000709283-25-000027",
+     "block": 460,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6f2d7218bf",
+     "score": 14,
+     "accession": "0000709283-25-000027",
+     "block": 562,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5d879f0fb2",
+     "score": 9,
+     "accession": "0000709283-25-000003",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2c84364656",
+     "score": 9,
+     "accession": "0000709283-25-000021",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5a31168aa1",
+     "score": 9,
+     "accession": "0000709283-25-000027",
+     "block": 282,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-29f8ec38b1",
+     "score": 9,
+     "accession": "0001628280-26-008558",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2d4f67a2b3",
+     "score": 7,
+     "accession": "0000709283-25-000027",
+     "block": 152,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2fb0830fd1",
+     "score": 7,
+     "accession": "0001628280-26-008558",
+     "block": 44,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-79673a586f",
+     "score": 6,
+     "accession": "0000709283-25-000027",
+     "block": 29,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-50622f6072",
+     "score": 6,
+     "accession": "0000709283-25-000027",
+     "block": 179,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

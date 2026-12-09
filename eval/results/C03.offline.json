@@ -1,0 +1,727 @@
+{
+ "report": {
+  "case_id": "C03",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:11+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C03:0001410578-24-000975->0001410578-25-001379",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C03:0001410578-24-000975->0001410578-25-001379",
+   "case_id": "C03",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001824403",
+    "entity": "RESERVOIR MEDIA,\u00a0INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-04-01",
+     "end": "2024-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "644937",
+    "raw_value": "644937",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001410578-24-000975",
+     "form": "10-K",
+     "filed": "2024-05-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k_htm.xml",
+     "locator": "xbrl:rsvr-20240331x10k_htm.xml#Tc_i4ZA_DzYFUybT_yWeu1AcQ_21_3",
+     "sha256": "822d681ce56b4410fd587870770176325eb1fbb8e6c5e2a6964249ea7d1ea372",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001824403",
+    "entity": "RESERVOIR MEDIA,\u00a0INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-04-01",
+     "end": "2024-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "644937",
+    "raw_value": "644937",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001410578-25-001379",
+     "form": "10-K",
+     "filed": "2025-05-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k_htm.xml",
+     "locator": "xbrl:rsvr-20250331x10k_htm.xml#Tc_RSNQl_XLAUid7VF8VP-RUw_20_6",
+     "sha256": "ffd2fbdd5feca52a10cd33c1ae109286b7efa0d34cdc4960062fec8640e43ba7",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001824403",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001824403.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001410578-24-000975:None",
+    "sha256": "588809e88ca9c2ae6770aae8ef0e1ec80c92f332deb7a990424fbd6f64cea6c3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001824403.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001410578-25-001379:CY2023",
+    "sha256": "588809e88ca9c2ae6770aae8ef0e1ec80c92f332deb7a990424fbd6f64cea6c3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "837261",
+   "raw_value": "837261",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001824403.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001410578-24-000975:None",
+    "sha256": "588809e88ca9c2ae6770aae8ef0e1ec80c92f332deb7a990424fbd6f64cea6c3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "837261",
+   "raw_value": "837261",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001824403.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001410578-25-001379:CY2023",
+    "sha256": "588809e88ca9c2ae6770aae8ef0e1ec80c92f332deb7a990424fbd6f64cea6c3",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "837261",
+   "raw_value": "837261",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20240331x10k_htm.xml#Tc_jfld1jRQiE2Qvwyyu9H71w_19_3",
+    "sha256": "822d681ce56b4410fd587870770176325eb1fbb8e6c5e2a6964249ea7d1ea372",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20240331x10k_htm.xml#Tc_hQqTxKnuX0iLkEKbOMN8XA_17_11",
+    "sha256": "822d681ce56b4410fd587870770176325eb1fbb8e6c5e2a6964249ea7d1ea372",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "192324",
+   "raw_value": "192324",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20240331x10k_htm.xml#Tc_vy92aFStw0K7R1KNecv55A_17_17",
+    "sha256": "822d681ce56b4410fd587870770176325eb1fbb8e6c5e2a6964249ea7d1ea372",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-000975",
+    "form": "10-K",
+    "filed": "2024-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20240331x10k_htm.xml#Tc_i4ZA_DzYFUybT_yWeu1AcQ_21_3",
+    "sha256": "822d681ce56b4410fd587870770176325eb1fbb8e6c5e2a6964249ea7d1ea372",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20250331x10k_htm.xml#Tc_RSNQl_XLAUid7VF8VP-RUw_20_6",
+    "sha256": "ffd2fbdd5feca52a10cd33c1ae109286b7efa0d34cdc4960062fec8640e43ba7",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "837261",
+   "raw_value": "837261",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20250331x10k_htm.xml#Tc_fI8g9plIgUuAJZICTEk7eA_18_6",
+    "sha256": "ffd2fbdd5feca52a10cd33c1ae109286b7efa0d34cdc4960062fec8640e43ba7",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "644937",
+   "raw_value": "644937",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20250331x10k_htm.xml#Tc_SmQtjadf0USpQjzEzQdorg_11_11",
+    "sha256": "ffd2fbdd5feca52a10cd33c1ae109286b7efa0d34cdc4960062fec8640e43ba7",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001824403",
+   "entity": "RESERVOIR MEDIA,\u00a0INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-04-01",
+    "end": "2024-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "192324",
+   "raw_value": "192324",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-25-001379",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k_htm.xml",
+    "locator": "xbrl:rsvr-20250331x10k_htm.xml#Tc_FIWGsbvCtEWYMXnHJWI5Ew_11_17",
+    "sha256": "ffd2fbdd5feca52a10cd33c1ae109286b7efa0d34cdc4960062fec8640e43ba7",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-cdc7a3755d",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K table block 379",
+   "locator": "rsvr-20240331x10k.htm#block=379;char=178630",
+   "text": "\u200b Fiscal Year Ended March 31, | \u200b \u200b 2024 2023 | Cash flows from operating activities: \u200b \u200b | Net income \u200b 837,261 \u200b 2,779,633 | Adjustments to reconcile net income to net cash provided by operating activities: \u200b \u200b \u200b | Amortization of intangible assets \u200b 24,743,082 \u200b 21,894,754 | Depreciation of property, plant and equipment \u200b 242,606 \u200b 180,143 | Share-based compensation \u200b 3,386,543 \u200b 3,202,642 | Non-cash interest charges \u200b 1,339,413 \u200b 2,071,932 | Loss on early extinguishment of debt \u200b \u200b \u2014 \u200b \u200b 914,040 | Loss (gain) on fair value of swaps \u200b 1,124,770 \u200b ( 2,765,082 ) | Impairment of equity investment \u200b \u200b 991,105 \u200b \u200b \u2014 | Share of loss (earnings) of equity affiliates, net of tax \u200b 100,000 \u200b ( 34,131 ) | Dividend from equity affiliates \u200b \u2014 \u200b 62,306 | Deferred income taxes \u200b ( 220,936 ) \u200b 5,250,590 | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b | Accounts receivable \u200b ( 1,971,515 ) \u200b ( 6,044,931 ) | Inventory and prepaid expenses \u200b ( 842,393 ) \u200b ( 1,417,051 ) | Royalty advances \u200b ( 2,745,666 ) \u200b ( 9,913,746 ) | Other assets and liabilities \u200b 736,801 \u200b ( 369,722 ) | Accounts payable and accrued liabilities \u200b 8,237,314 \u200b 15,264,856 | Income taxes payable \u200b 234,165 \u200b 127,491 | Net cash provided by operating activities \u200b 36,192,550 \u200b 31,203,724 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from investing activities: \u200b \u200b \u200b | Purchases of music catalogs \u200b ( 50,127,625 ) \u200b ( 71,824,744 ) | Investments in affilitates \u200b ( 200,000 ) \u200b \u2014 | Purchase of property, plant and equipment \u200b ( 225,677 ) \u200b ( 406,",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-2a4a01c5d2",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 357",
+   "locator": "rsvr-20250331x10k.htm#block=357;char=178984",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b Fiscal Year Ended March 31, | \u200b \u200b 2025 2024 | Cash flows from operating activities: \u200b \u200b | Net income \u200b 7,731,397 \u200b 837,261 | Adjustments to reconcile net income to net cash provided by operating activities: \u200b \u200b \u200b | Amortization of intangible assets \u200b 26,073,069 \u200b 24,743,082 | Depreciation of property, plant and equipment \u200b 226,164 \u200b 242,606 | Share-based compensation \u200b 4,385,255 \u200b 3,386,543 | Amortization of deferred financing costs \u200b 1,343,147 \u200b 1,339,413 | Loss on fair value of swaps \u200b 4,213,819 \u200b 1,124,770 | Loss from equity method investment \u200b \u200b 100,000 \u200b \u200b 100,000 | Impairment of equity investment \u200b \u200b 499,998 \u200b \u200b 991,105 | Gain on disposition of equity investment \u200b \u200b ( 103,715 ) \u200b \u200b \u2014 | Deferred income taxes \u200b 467,197 \u200b ( 220,936 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b | Accounts receivable \u200b ( 4,621,229 ) \u200b ( 1,971,515 ) | Other current assets \u200b 1,496,423 \u200b ( 842,393 ) | Royalty advances \u200b ( 777,475 ) \u200b ( 2,745,666 ) | Other assets and liabilities \u200b 729,779 \u200b 736,801 | Accounts payable, accrued expenses and deferred revenue \u200b ( 3,578,183 ) \u200b 1,077,344 | Royalties payable \u200b \u200b 6,729,653 \u200b \u200b 7,159,970 | Income taxes payable \u200b 364,190 \u200b 234,165 | Net cash provided by operating activities \u200b 45,279,489 \u200b 36,192,550 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from investing activities: \u200b \u200b \u200b | Purchases of music catalogs \u200b ( 96,482,556 ) \u200b ( 50,127,625 ) | Loan to third party \u200b \u200b ( 2,517,896 ) \u200b \u200b \u2014 | Repayment of loan from third party \u200b \u200b 2,517,896 \u200b \u200b \u2014 |",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  },
+  {
+   "evidence_id": "ev-42d1e1f7ee",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K table block 557",
+   "locator": "rsvr-20240331x10k.htm#block=557;char=260127",
+   "text": "Exhibit Number Exhibit Description | \u200b \u200b \u200b | 10.3\u2020 \u200b Fourth Amended and Restated Credit Agreement, dated as of July 28, 2021, by and among Reservoir Media Management, Inc., Reservoir Media, Inc., the lenders party thereto from time to time and Truist Bank, as administrative agent (incorporated by reference to Exhibit 10.6 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 10.4\u2020 \u200b First Amendment to the Fourth Amended and Restated Credit Agreement, dated as of December 7, 2021, by and among Reservoir Media Management, Inc., Reservoir Media, Inc., the other loan parties party thereto from time to time, the lenders party thereto from time to time and Truist Bank, as administrative agent (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on December 7, 2021). | \u200b \u200b \u200b | 10.5 \u200b Second Amendment to the Fourth Amended and Restated Credit Agreement, dated as of December 16, 2022, by and among Reservoir Media Management, Inc., Reservoir Media, Inc., the other loan parties party thereto from time to time, the lenders party thereto from time to time and Truist Bank, as administrative agent (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8-K filed with the SEC on December 20, 2022). | \u200b \u200b \u200b | 10.6+ \u200b Reservoir Media, Inc. 2021 Omnibus Incentive Plan (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Registration",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-9ffb575cec",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 546",
+   "locator": "rsvr-20250331x10k.htm#block=546;char=260793",
+   "text": "\u200b | Exhibit Number Exhibit Description | \u200b \u200b \u200b | agent (incorporated by reference to Exhibit 10.6 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 10.4\u2020 \u200b First Amendment to the Fourth Amended and Restated Credit Agreement, dated as of December 7, 2021, by and among Reservoir Media Management, Inc., Reservoir Media, Inc., the other loan parties party thereto from time to time, the lenders party thereto from time to time and Truist Bank, as administrative agent (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on December 7, 2021). | \u200b \u200b \u200b | 10.5 \u200b Second Amendment to the Fourth Amended and Restated Credit Agreement, dated as of December 16, 2022, by and among Reservoir Media Management, Inc., Reservoir Media, Inc., the other loan parties party thereto from time to time, the lenders party thereto from time to time and Truist Bank, as administrative agent (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8-K filed with the SEC on December 20, 2022). | \u200b \u200b \u200b | 10.6+ \u200b Reservoir Media, Inc. 2021 Omnibus Incentive Plan (incorporated by reference to Exhibit 10.1 to Reservoir Media, Inc.\u2019s Registration Statement on Form S 8 filed with the SEC on October 14, 2021). | \u200b \u200b \u200b | 10.7+ \u200b Form of Indemnification Agreement (incorporated by reference to Exhibit 10.9 to Reservoir Media, Inc.\u2019s Annual Report on Form 10-K filed with th",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  },
+  {
+   "evidence_id": "ev-3d6486aee0",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K text block 369",
+   "locator": "rsvr-20240331x10k.htm#block=369;char=176263",
+   "text": "We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud. The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits, we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company\u2019s internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks.",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-00e23316fe",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K text block 347",
+   "locator": "rsvr-20250331x10k.htm#block=347;char=176623",
+   "text": "We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud. The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits, we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company\u2019s internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks.",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  },
+  {
+   "evidence_id": "ev-f37224fbea",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 544",
+   "locator": "rsvr-20250331x10k.htm#block=544;char=260759",
+   "text": "\u200b | Exhibit Number Exhibit Description | \u200b \u200b \u200b | 2.1 \u200b Agreement and Plan of Merger, dated as of April 14, 2021, by and among Roth CH Acquisition II Co., Roth CH II Merger Sub Corp. and Reservoir Holdings, Inc. (incorporated by reference to Exhibit 2.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 3.1 \u200b Second Amended and Restated Certificate of Incorporation of Reservoir Media, Inc. (incorporated by reference to Exhibit 3.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 3.2 \u200b Amended and Restated Bylaws of Reservoir Media, Inc. (incorporated by reference to Exhibit 3.2 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 4.1 \u200b Specimen Common Stock Certificate (incorporated by reference to Exhibit 4.2 to the Amendment No. 1 to Roth CH Acquisition II Co.\u2019s Registration Statement on Form S 1 filed with the SEC on December 7, 2020). | \u200b \u200b \u200b | 4.2 \u200b Specimen Warrant Certificate (incorporated by reference to Exhibit 4.3 to the Amendment No. 1 to Roth CH Acquisition II Co.\u2019s Registration Statement on Form S 1 filed with the SEC on December 7, 2020). | \u200b \u200b \u200b | 4.3 \u200b Warrant Agreement, dated as of December 10, 2020, by and between Continental Stock Transfer & Trust Company and Roth CH Acquisition II Co. (incorporated by reference to Exhibit 4.1 to Roth CH Acquisition II Co.\u2019s Current Report on Form 8 K filed with the SEC on D",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  },
+  {
+   "evidence_id": "ev-4a83fd36b1",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K text block 8",
+   "locator": "rsvr-20240331x10k.htm#block=8;char=2930",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity of the registrant held by non-affiliates, computed by reference to the price at which the common equity was last sold, as of the last business day of the registrant\u2019s most recently completed second fiscal quarter was approximately $ 125,361,786 . As of May 28, 2024, there were 64,900,014 shares of Common Stock of Reservoir Media, Inc. issued and outstanding.",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-32eb093807",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K text block 365",
+   "locator": "rsvr-20240331x10k.htm#block=365;char=173861",
+   "text": "To the extent the estimated future cash inflows attributable to the asset, less estimated future cash outflows, are less than the carrying amount, an impairment loss is recognized in an amount equal to the difference between the carrying value of such asset and its fair value. If it is determined that events and circumstances warrant a revision to the remaining period of amortization, an asset\u2019s remaining useful life would be changed, and the remaining carrying amount of the asset would be amortized prospectively over that revised remaining useful life. New Accounting Pronouncements See Note 2, \u201c Summary of Significant Accounting Policies \u201d to the accompanying consolidated financial statements for the fiscal years ended March 31, 2024 and 2023, contained in Part II, Item 8 of this Form 10-K. \u200b 47 Table of Contents Item 8. Financial Statements and Supplementary Data",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-6d65b8a1d0",
+   "accession": "0001410578-24-000975",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057824000975/rsvr-20240331x10k.htm",
+   "filed": "2024-05-30",
+   "section": "10-K table block 555",
+   "locator": "rsvr-20240331x10k.htm#block=555;char=260093",
+   "text": "Exhibit Number Exhibit Description | \u200b \u200b \u200b | 2.1 \u200b Agreement and Plan of Merger, dated as of April 14, 2021, by and among Roth CH Acquisition II Co., Roth CH II Merger Sub Corp. and Reservoir Holdings, Inc. (incorporated by reference to Exhibit 2.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 3.1 \u200b Second Amended and Restated Certificate of Incorporation of Reservoir Media, Inc. (incorporated by reference to Exhibit 3.1 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 3.2 \u200b Amended and Restated Bylaws of Reservoir Media, Inc. (incorporated by reference to Exhibit 3.2 to Reservoir Media, Inc.\u2019s Current Report on Form 8 K filed with the SEC on July 28, 2021). | \u200b \u200b \u200b | 4.1 \u200b Specimen Common Stock Certificate (incorporated by reference to Exhibit 4.2 to the Amendment No. 1 to Roth CH Acquisition II Co.\u2019s Registration Statement on Form S 1 filed with the SEC on December 7, 2020). | \u200b \u200b \u200b | 4.2 \u200b Specimen Warrant Certificate (incorporated by reference to Exhibit 4.3 to the Amendment No. 1 to Roth CH Acquisition II Co.\u2019s Registration Statement on Form S 1 filed with the SEC on December 7, 2020). | \u200b \u200b \u200b | 4.3 \u200b Warrant Agreement, dated as of December 10, 2020, by and between Continental Stock Transfer & Trust Company and Roth CH Acquisition II Co. (incorporated by reference to Exhibit 4.1 to Roth CH Acquisition II Co.\u2019s Current Report on Form 8 K filed with the SEC on Decem",
+   "sha256": "50392dd2c029a8c549f4944c423aff098e46a99016b938cfbd84908c54acfa7b"
+  },
+  {
+   "evidence_id": "ev-631ee09250",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K text block 8",
+   "locator": "rsvr-20250331x10k.htm#block=8;char=2966",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity of the registrant held by non-affiliates, computed by reference to the price at which the common equity was last sold, as of the last business day of the registrant\u2019s most recently completed second fiscal quarter was approximately $ 163,304,371 . As of May 19, 2025, there were 65,302,651 shares of Common Stock of Reservoir Media, Inc. issued and outstanding.",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  },
+  {
+   "evidence_id": "ev-323fd946dd",
+   "accession": "0001410578-25-001379",
+   "url": "https://www.sec.gov/Archives/edgar/data/1824403/000141057825001379/rsvr-20250331x10k.htm",
+   "filed": "2025-05-28",
+   "section": "10-K text block 343",
+   "locator": "rsvr-20250331x10k.htm#block=343;char=174235",
+   "text": "To the extent the estimated future cash inflows attributable to the asset, less estimated future cash outflows, are less than the carrying amount, an impairment loss is recognized in an amount equal to the difference between the carrying value of such asset and its fair value. If it is determined that events and circumstances warrant a revision to the remaining period of amortization, an asset\u2019s remaining useful life would be changed, and the remaining carrying amount of the asset would be amortized prospectively over that revised remaining useful life. New Accounting Pronouncements See Note 2, \u201c Summary of Significant Accounting Policies\u201d to the accompanying consolidated financial statements for the fiscal years ended March 31, 2025 and 2024, contained in Part II, Item 8 of this Form 10-K. \u200b 42 Table of Contents Item 8. Financial Statements and Supplementary Data",
+   "sha256": "59e7dd590c643dc8707ac98f7f1caaf44b1dcfe559718b3b2a4790f98c7fe258"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-04-01",
+      "end": "2024-03-31"
+     },
+     "selected": [
+      "0001410578-24-000975 10-K 2024-05-30",
+      "0001410578-25-001379 10-K 2025-05-28"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0001104659-26-122663",
+       "10-Q",
+       "2026-11-04",
+       "filed after as_of"
+      ],
+      [
+       "0001104659-26-090356",
+       "10-Q",
+       "2026-08-04",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001410578-24-000975",
+     "10-K",
+     "2024-05-30",
+     "source of compared fact"
+    ],
+    [
+     "0001410578-25-001379",
+     "10-K",
+     "2025-05-28",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-cdc7a3755d",
+     "score": 15,
+     "accession": "0001410578-24-000975",
+     "block": 379,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2a4a01c5d2",
+     "score": 13,
+     "accession": "0001410578-25-001379",
+     "block": 357,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-42d1e1f7ee",
+     "score": 6,
+     "accession": "0001410578-24-000975",
+     "block": 557,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9ffb575cec",
+     "score": 5,
+     "accession": "0001410578-25-001379",
+     "block": 546,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3d6486aee0",
+     "score": 4,
+     "accession": "0001410578-24-000975",
+     "block": 369,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-00e23316fe",
+     "score": 4,
+     "accession": "0001410578-25-001379",
+     "block": 347,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f37224fbea",
+     "score": 4,
+     "accession": "0001410578-25-001379",
+     "block": 544,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4a83fd36b1",
+     "score": 3,
+     "accession": "0001410578-24-000975",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-32eb093807",
+     "score": 3,
+     "accession": "0001410578-24-000975",
+     "block": 365,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6d65b8a1d0",
+     "score": 3,
+     "accession": "0001410578-24-000975",
+     "block": 555,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-631ee09250",
+     "score": 3,
+     "accession": "0001410578-25-001379",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-323fd946dd",
+     "score": 3,
+     "accession": "0001410578-25-001379",
+     "block": 343,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

@@ -1,0 +1,1160 @@
+{
+ "report": {
+  "case_id": "N01",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T18:24:45+00:00",
+  "as_of": "2025-11-01",
+  "status": "no_correction_found",
+  "comparison_id": "N01:0000320193-24-000123->0000320193-25-000079",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "No supporting filing excerpts were provided, so there is no direct evidence to cite beyond the comparison metadata.",
+   "Because the values are identical, there is no restatement-specific adjustment attributable to this line item based on the provided materials."
+  ],
+  "claims": [
+   {
+    "statement": "The compared line item for total net sales is identical between the original and revised filings for the same comparable period.",
+    "evidence_ids": []
+   },
+   {
+    "statement": "The comparison reports no change in the reported value, so there is no disclosed correction to explain for this line item.",
+    "evidence_ids": []
+   }
+  ],
+  "missing_evidence": [],
+  "llm_label": "live",
+  "metrics": {
+   "model": "gpt-5.4-mini-2026-03-17",
+   "input_tokens": 712,
+   "output_tokens": 133,
+   "latency_ms": 1645,
+   "estimated_cost_usd": 0.0011325,
+   "prompt_hash": "530369db2668"
+  },
+  "evidence_withheld": true,
+  "llm_status": "no_correction_found",
+  "citation_check": {
+   "unknown_or_invalid_citations": [],
+   "uncited_claims": [
+    0,
+    1
+   ],
+   "ok": false,
+   "note": "ID/date/locator validation only; semantic support needs manual review"
+  }
+ },
+ "comparisons": [
+  {
+   "comparison_id": "N01:0000320193-24-000123->0000320193-25-000079",
+   "case_id": "N01",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000320193",
+    "entity": "Apple Inc.",
+    "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-28"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "391035000000",
+    "raw_value": "391035000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000320193-24-000123",
+     "form": "10-K",
+     "filed": "2024-11-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+     "locator": "xbrl:aapl-20240928_htm.xml#f-66",
+     "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0000320193",
+    "entity": "Apple Inc.",
+    "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-28"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "391035000000",
+    "raw_value": "391035000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000320193-25-000079",
+     "form": "10-K",
+     "filed": "2025-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+     "locator": "xbrl:aapl-20250927_htm.xml#f-79",
+     "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": []
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000320193",
+   "entity": null,
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "391035000000",
+   "raw_value": "391035000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "locator": "companyfacts:us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD:0000320193-24-000123:None",
+    "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": null,
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "391035000000",
+   "raw_value": "391035000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "locator": "companyfacts:us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax:USD:0000320193-25-000079:None",
+    "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "us-gaap:ProductMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "294866000000",
+   "raw_value": "294866000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-60",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "us-gaap:ServiceMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "96169000000",
+   "raw_value": "96169000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-63",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "391035000000",
+   "raw_value": "391035000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-66",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:IPhoneMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "201183000000",
+   "raw_value": "201183000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-363",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:MacMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29984000000",
+   "raw_value": "29984000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-366",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:IPadMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "26694000000",
+   "raw_value": "26694000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-369",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:WearablesHomeandAccessoriesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "37005000000",
+   "raw_value": "37005000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-372",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:AmericasSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "167045000000",
+   "raw_value": "167045000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1042",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:EuropeSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "101328000000",
+   "raw_value": "101328000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1048",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:GreaterChinaSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "66952000000",
+   "raw_value": "66952000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1054",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:JapanSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25052000000",
+   "raw_value": "25052000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1060",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:RestOfAsiaPacificSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "30658000000",
+   "raw_value": "30658000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1066",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "country:US"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "142196000000",
+   "raw_value": "142196000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1086",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "country:CN"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "66952000000",
+   "raw_value": "66952000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1089",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "aapl:OtherCountriesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "181887000000",
+   "raw_value": "181887000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-24-000123",
+    "form": "10-K",
+    "filed": "2024-11-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928_htm.xml",
+    "locator": "xbrl:aapl-20240928_htm.xml#f-1092",
+    "sha256": "1bf6615f47d53f87b10fd036b647fbb4e9ad59db51667761b42ee6666bb2241c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "us-gaap:ProductMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "294866000000",
+   "raw_value": "294866000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-73",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "us-gaap:ServiceMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "96169000000",
+   "raw_value": "96169000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-76",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "391035000000",
+   "raw_value": "391035000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-79",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:IPhoneMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "201183000000",
+   "raw_value": "201183000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-378",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:MacMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29984000000",
+   "raw_value": "29984000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-381",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:IPadMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "26694000000",
+   "raw_value": "26694000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-384",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ProductOrServiceAxis": "aapl:WearablesHomeandAccessoriesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "37005000000",
+   "raw_value": "37005000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-387",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:AmericasSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "167045000000",
+   "raw_value": "167045000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1045",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:EuropeSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "101328000000",
+   "raw_value": "101328000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1046",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:GreaterChinaSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "66952000000",
+   "raw_value": "66952000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1047",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:JapanSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25052000000",
+   "raw_value": "25052000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1048",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "aapl:RestOfAsiaPacificSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "30658000000",
+   "raw_value": "30658000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1049",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "country:US"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "142196000000",
+   "raw_value": "142196000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1105",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "country:CN"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "66952000000",
+   "raw_value": "66952000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1108",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0000320193",
+   "entity": "Apple Inc.",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-28"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "aapl:OtherCountriesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "181887000000",
+   "raw_value": "181887000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000320193-25-000079",
+    "form": "10-K",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927_htm.xml",
+    "locator": "xbrl:aapl-20250927_htm.xml#f-1111",
+    "sha256": "e1076735f1c81bc96d5c1ff6e1a9d23515d6eacf52b405cb1f7da3e379ac533b",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "us-gaap:Revenues"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 30
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-10-01",
+      "end": "2024-09-28"
+     },
+     "selected": [
+      "0000320193-24-000123 10-K 2024-11-01",
+      "0000320193-25-000079 10-K 2025-10-31"
+     ],
+     "excluded_count": 43,
+     "excluded_sample": [
+      [
+       "0000320193-26-000026",
+       "10-K",
+       "2026-11-03",
+       "filed after as_of"
+      ],
+      [
+       "0000320193-26-000020",
+       "10-Q",
+       "2026-07-31",
+       "filed after as_of"
+      ],
+      [
+       "0000320193-26-000013",
+       "10-Q",
+       "2026-05-01",
+       "filed after as_of"
+      ],
+      [
+       "0000320193-26-000006",
+       "10-Q",
+       "2026-01-30",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000320193-24-000123",
+     "10-K",
+     "2024-11-01",
+     "source of compared fact"
+    ],
+    [
+     "0000320193-25-000079",
+     "10-K",
+     "2025-10-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": true,
+   "scored": []
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 95
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 16
+ }
+}

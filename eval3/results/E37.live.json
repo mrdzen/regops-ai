@@ -1,0 +1,576 @@
+{
+ "report": {
+  "case_id": "E37",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:48:54+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E37:0001213900-25-063924->0001213900-25-063924",
+  "confirming_evidence_ids": [
+   "ev-fb3fd1a04b",
+   "ev-a56f3ba1d1",
+   "ev-acefe3abb6",
+   "ev-f722145f36"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E37:0001213900-25-063924->0001213900-25-063924",
+   "case_id": "E37",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001879373",
+    "entity": "GRAPHJET TECHNOLOGY",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-10-01",
+     "end": "2023-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-2340661",
+    "raw_value": "-2340661",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_previously_reported",
+    "source": {
+     "accession": "0001213900-25-063924",
+     "form": "10-K",
+     "filed": "2025-07-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+     "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-13205[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+     "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001879373",
+    "entity": "GRAPHJET TECHNOLOGY",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-10-01",
+     "end": "2023-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1841899",
+    "raw_value": "-1841899",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-063924",
+     "form": "10-K",
+     "filed": "2025-07-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+     "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-12724",
+     "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "498762",
+   "independent_sources": false,
+   "pair_label": "correction_table_only",
+   "notes": [],
+   "correction_source": "0001213900-25-063924"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001879373",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1841899",
+   "raw_value": "-1841899",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063924",
+    "form": "10-K",
+    "filed": "2025-07-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001879373.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-063924:None",
+    "sha256": "1669a91dff589ee852acd14910e2c48fc3c12ab16d25414a43bb4f6417c55501",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001879373",
+   "entity": "GRAPHJET TECHNOLOGY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1841899",
+   "raw_value": "-1841899",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063924",
+    "form": "10-K",
+    "filed": "2025-07-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+    "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-12744",
+    "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001879373",
+   "entity": "GRAPHJET TECHNOLOGY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1841899",
+   "raw_value": "-1841899",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-063924",
+    "form": "10-K",
+    "filed": "2025-07-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+    "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-12724",
+    "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001879373",
+   "entity": "GRAPHJET TECHNOLOGY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2340661",
+   "raw_value": "-2340661",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-063924",
+    "form": "10-K",
+    "filed": "2025-07-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+    "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-13205[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001879373",
+   "entity": "GRAPHJET TECHNOLOGY",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-10-01",
+    "end": "2023-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "498762",
+   "raw_value": "498762",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-063924",
+    "form": "10-K",
+    "filed": "2025-07-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet_htm.xml",
+    "locator": "xbrl:ea0245005-10k_graphjet_htm.xml#ixv-13206[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "d7daf07b9dcc75863d2ddc03f3ca7d5a3cb08dda707a131885f8baaeff1ba085",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-ac99593416",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K text block 537",
+   "locator": "ea0245005-10k_graphjet.htm#block=537;char=260458",
+   "text": "In Malaysia and Nevada US, current tax is the expected tax payable on the taxable income for the year, using tax rates enacted or substantively enacted at the end of the reporting period, and any adjustment to tax payable in respect of previous years. Due to operating losses, the Company\u2019s tax provision was $ nil for the years ended September 30, 2024 and 2023. Comprehensive income (loss) Comprehensive income (loss) consists of two components, net income (loss) and other comprehensive income (loss). Other comprehensive income (loss) refers to revenue, expenses, gains and losses that under GAAP are recorded as an element of shareholders\u2019 equity but are excluded from net income (loss). Other comprehensive income (loss) consists of a foreign currency translation adjustment resulting from the Company not using the U.S. dollar as its functional currencies.",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-fb3fd1a04b",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 639",
+   "locator": "ea0245005-10k_graphjet.htm#block=639;char=305552",
+   "text": "For the Year Ended September 30, 2023 | As previously reported Adjustments Reference As restated | Operating expenses: | General and administrative expenses 2,316,454 ( 1,090,953 a, b, c 1,225,501 | Total operating expenses 2,316,454 ( 1,090,953 a, b, c 1,225,501 | Loss from operations ( 2,316,454 1,090,953 a, b, c ( 1,225,501 | Other income (expenses) | Interest expense, net ( 24,207 ( 592,191 a ( 616,398 | Total other expense, net ( 24,207 ( 592,191 a ( 616,398 | Loss before income taxes ( 2,340,661 498,762 a, b, c ( 1,841,899 | Income tax expense \u2014 \u2014 \u2014 | Net loss ( 2,340,661 498,762 a, b, c ( 1,841,899 | Foreign currency translation adjustment 68,394 55,604 a, b 123,998 | Total comprehensive loss attributable to ordinary shareholders ( 2,272,267 554,366 a, b, c ( 1,717,901 | Weighted average number of ordinary shares outstanding - basic and diluted* 137,750,000 \u2014 137,750,000 | Loss per ordinary share - basic and diluted ( 0.02 0.01 a, b, c ( 0.01",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-d9eb3e0d87",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 497",
+   "locator": "ea0245005-10k_graphjet.htm#block=497;char=241853",
+   "text": "For the Years Ended September 30, | 2024 2023 | As Restated | Revenues \u2014 \u2014 | Cost of revenue \u2014 \u2014 | Gross profit \u2014 \u2014 | Operating expenses: | General and administrative expenses 17,438,014 1,225,501 | Total operating expenses 17,438,014 1,225,501 | Loss from operations ( 17,438,014 ( 1,225,501 | Other income (expenses) | Interest expense ( 375,782 ( 616,398 | Other expenses, net ( 1,511 \u2014 | Total other expenses, net ( 377,293 ( 616,398 | Loss before income tax ( 17,815,307 ( 1,841,899 | Income tax expense \u2014 \u2014 | Net loss ( 17,815,307 ( 1,841,899 | Foreign currency translation adjustment ( 341,340 123,998 | Total comprehensive loss attributable to ordinary shareholders ( 18,156,647 ( 1,717,901 | Weighted average number of ordinary shares outstanding* | Basic 142,675,373 137,750,000 | Diluted 142,675,373 137,750,000 | Loss per share ordinary share | Basic ( 0.12 ( 0.01 | Diluted ( 0.12 ( 0.01",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-c101d6b3f1",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K text block 634",
+   "locator": "ea0245005-10k_graphjet.htm#block=634;char=304233",
+   "text": "Such failure has resulted in the misstatements of \u201cDeferred merger costs\u201d, \u201cAccumulated deficit\u201d and \u201cAccumulated other comprehensive (loss) profit\u201d as of September 30, 2023, and misstatements of \u201cGeneral and administrative expenses\u201d and \u201cNet loss\u201d for the year ended September 30, 2023. c. The Company incorrectly recorded some professional expenses incurred in year ended September 30, 2023 to record in the year of 2024. Such failure has resulted in the misstatements of \u201cOther payables and accrued expenses\u201d and \u201cAccumulated deficit\u201d as of September 30, 2023, and misstatements of \u201cGeneral and administrative expenses\u201d and \u201cNet loss\u201d for the year ended September 30, 2023. d. The Company incorrectly classified the payable to directors as non-current liabilities. Such failure has resulted in the misstatements of \u201cCurrent liabilities\u201d and \u201cNon-current liabilities\u201d as of September 30, 2023.",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-4615c9583d",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K text block 633",
+   "locator": "ea0245005-10k_graphjet.htm#block=633;char=303432",
+   "text": "The Company failed to record the correct cost of the intellectual property purchased from a related party , incorrectly recorded the amortization expense, and incorrectly recorded the liability without considering imputed interest related to the intellectual property purchased. Such failure has resulted in the misstatements of \u201cIntangible assets, net\u201d, \u201cCompensation payable to a shareholder\u201d, \u201cAccumulated deficit\u201d and \u201cAccumulated other comprehensive (loss) profit\u201d as of September 30, 2023, and misstatements of \u201cGeneral and administrative expenses\u201d and \u201cNet loss\u201d for the year ended September 30, 2023. b. The Company incorrectly recorded the merger transaction costs as general and administrative expenses, and incorrectly recorded the liability related to the intellectual property purchased.",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-a56f3ba1d1",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 642",
+   "locator": "ea0245005-10k_graphjet.htm#block=642;char=305649",
+   "text": "For the Year Ended September 30, 2023 | As previously reported Adjustments Reference As restated | Cash flows from operating activities: | Net loss ( 2,340,661 498,762 a, b, c ( 1,841,899 | Adjustments to reconcile net loss to net cash used in operating activities. | Amortization expense 431,593 ( 431,593 a \u2014 | Depreciation expense 103 \u2014 103 | Changes in operating assets and liabilities | Prepaid expenses ( 77,215 \u2014 ( 77,215 | Advance to a related company 10,289 \u2014 10,289 | Deposits ( 127,664 \u2014 ( 127,664 | Other receivables ( 34,183 \u2014 ( 34,183 | Interests payable 23,380 \u2014 23,380 | Other payables and accrued expenses 119,147 41,450 c 160,597 | Payable to directors 1,704,724 592,191 a 2,296,915 | Net cash provided by operating activities ( 290,487 700,810 a, b, c 410,323 | Cash flows from investing activities: | Purchases of property and equipment ( 1,598 \u2014 ( 1,598 | Net cash used in investing activities ( 1,598 \u2014 ( 1,598 | Cash flows from financing activities: | Payments of deferred merger costs \u2014 ( 700,810 b ( 700,810 | Net cash used in financing activities \u2014 ( 700,810 b ( 700,810 | Effect of exchange rate changes 68,394 \u2014 68,394 | Net change in cash ( 223,691 \u2014 ( 223,691 | Cash - beginning of the year 225,121 \u2014 225,121 | Cash - end of the year 1,430 \u2014 1,430",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-acefe3abb6",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 500",
+   "locator": "ea0245005-10k_graphjet.htm#block=500;char=242060",
+   "text": "Preferred Share Class A Ordinary Share Class B Ordinary Share Additional paid-in Accumulated Deficit Accumulated other comprehensive | Shares Amount Shares* Amount Shares Amount capital (Restated) income (loss) Total | BALANCE, September 30, 2022 \u2014 \u2014 137,750,000 13,775 \u2014 \u2014 587,499 ( 6,141,691 ( 69,995 ( 5,610,412 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,841,899 \u2014 ( 1,841,899 | Foreign currency translation \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 123,998 123,998 | BALANCE, September 30, 2023 \u2014 \u2014 137,750,000 13,775 \u2014 \u2014 587,499 ( 7,983,590 54,003 ( 7,328,313 | Issuance of ordinary shares upon completion of reverse recapitalization \u2014 \u2014 6,688,806 669 \u2014 \u2014 ( 3,474,433 \u2014 \u2014 ( 3,473,764 | Issuance of ordinary shares for PIPE investment \u2014 \u2014 250,000 25 \u2014 \u2014 2,499,975 \u2014 \u2014 2,500,000 | Loan payable converted to shares \u2014 \u2014 2,050,000 205 \u2014 \u2014 8,199,795 \u2014 \u2014 8,200,000 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 17,815,307 \u2014 ( 17,815,307 | Foreign currency translation \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 341,340 ( 341,340 | BALANCE, September 30, 2024 \u2014 \u2014 146,738,806 14,674 \u2014 \u2014 7,812,836 ( 25,798,897 ( 287,337 ( 18,258,724",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-42a75a973e",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 503",
+   "locator": "ea0245005-10k_graphjet.htm#block=503;char=242237",
+   "text": "For the Years Ended September 30, | 2024 2023 | As Restated | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 17,815,307 ( 1,841,899 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization 103 \u2014 | Depreciation 27,113 103 | Change in operating assets and liabilities: | Prepaid expenses 145,106 ( 77,215 | Advance to a related company 98,771 10,289 | Inventories ( 65,531 \u2014 | Deposits 102,327 ( 127,664 | Other receivables ( 45,306 ( 34,183 | Interests payable 23,657 23,380 | Other payables and accrued expenses 702,538 160,597 | Payable to directors \u2014 2,296,915 | Provision for bonus 13,800,000 \u2014 | Net cash (used in) provided by operating activities ( 3,026,529 410,323 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchases of property and equipment ( 1,438,033 ( 1,598 | Net cash used in investing activities ( 1,438,033 ( 1,598 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from short-term loans - related party 315,390 \u2014 | Proceeds from long-term debt - related party 2,917,330 \u2014 | Repayments to long-term debt - related party ( 107,532 \u2014 | Payments of deferred merger costs ( 919,446 ( 700,810 | Proceeds from the completion of reverse recapitalization 1,231 \u2014 | Proceeds from PIPE investment 2,500,000 \u2014 | Net cash provided by (used in) financing activities 4,706,973 ( 700,810 | Effect of exchange rate changes 104,814 68,394 | NET CHANGE IN CASH 347,225 ( 223,691 | Cash, beginning of the year 1,430 225,121 | Cash, end of the year 348,655 1,430 | ",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-4e4443b70f",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K text block 599",
+   "locator": "ea0245005-10k_graphjet.htm#block=599;char=283329",
+   "text": "If events occur in the future that allow the Company to realize part or all of its deferred income tax, an adjustment to the valuation allowances will result in a decrease in tax expense when those events occur. Due to the limited operating history of the Malaysian subsidiary, the Company is uncertain when these net operating losses can be utilized. As a result, the Company provided a 100 % allowance on deferred tax assets on net operating losses of approximately $ 4.5 million and $ 0.2 million related to Malaysian subsidiary as of September 30, 2024 and 2023 , respectively . Uncertain tax positions The Company evaluates each uncertain tax position (including the potential application of interest and penalties) based on the technical merits, and measures the unrecognized benefits associated with the tax positions.",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-f7fcaa905f",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K text block 632",
+   "locator": "ea0245005-10k_graphjet.htm#block=632;char=302541",
+   "text": "In connection with the hearing request, the Company also requested a stay of the suspension pending the hearing. F- 21 Note 21 \u2013 Restatement of Previously Issued Financial Statements The Company identified material misstatements in its previously issued financial statements as of September 30, 2023 and for the year ended September 30, 2023 as below, and as a result the Company has restated the previously issued consolidated financial statements as of September 30, 2023 and for the year ended September 30, 2023 in accordance with ASC 250 Accounting Changes and Error Corrections, to reflect the effects of the restatement adjustments and to make certain corresponding disclosures. The categories of adjustments and their impacts on previously issued financial statements are described below and identified in the Restatement Reconciliation Tables in the column entitled \u201cReference\u201d: a.",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-f722145f36",
+   "accession": "0001213900-25-063924",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063924/ea0245005-10k_graphjet.htm",
+   "filed": "2025-07-15",
+   "section": "10-K table block 636",
+   "locator": "ea0245005-10k_graphjet.htm#block=636;char=305432",
+   "text": "As of September 30, 2023 | As previously reported Adjustments Reference As restated | ASSETS | CURRENT ASSETS | Cash 1,430 \u2014 1,430 | Prepaid expenses 154,519 \u2014 154,519 | Advance to a related company 97,882 \u2014 97,882 | Deposits 127,664 \u2014 127,664 | Other receivables 54,468 \u2014 54,468 | Total current assets 435,963 \u2014 435,963 | OTHER ASSETS | Property and equipment, net 1,598 \u2014 1,598 | Intangible assets, net 5,826,499 ( 5,826,499 a \u2014 | Software, net 337 \u2014 337 | Deferred merger costs \u2014 704,334 b 704,334 | Total non-current assets 5,828,434 ( 5,122,165 a, b 706,269 | Total assets 6,264,397 ( 5,122,165 a, b 1,142,232 | LIABILITIES AND SHAREHOLDERS\u2019 EQUITY | CURRENT LIABILITIES | Loans from third parties 510,234 \u2014 510,234 | Other payables and accrued expenses 348,807 41,450 c 390,257 | Payable to directors \u2014 2,231,781 d 2,231,781 | Total current liabilities 859,041 2,273,231 c, d 3,132,272 | OTHER LIABILITIES | Payable to directors 2,231,781 ( 2,231,781 d \u2014 | Compensation payable to a shareholder 5,756,366 ( 418,093 a 5,338,273 | Total non-current liabilities 7,988,147 ( 2,649,874 a, d 5,338,273 | Total liabilities 8,847,188 ( 376,643 a, c, d 8,470,545 | COMMITMENTS AND CONTINGENCIES | SHAREHOLDERS\u2019 DEFICIT | Ordinary shares, $ 0.0001 par value; 479,000,000 shares authorized; 137,750,000 * shares issued and outstanding as of September 30, 2023 13,775 \u2014 13,775 | Additional paid-in capital 587,499 \u2014 587,499 | Accumulated deficit ( 3,255,885 ( 4,727,705 a, b, c ( 7,983,590 | Accumulated ot",
+   "sha256": "de71c7edbc9e8c3e72fc0a4d201288d2870f81d38d43f2dcb0126bc06d18244b"
+  },
+  {
+   "evidence_id": "ev-99d06f67e6",
+   "accession": "0001213900-25-063714",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879373/000121390025063714/ea0248925-8ka1_graphjet.htm",
+   "filed": "2025-07-14",
+   "section": "8-K/A text block 8",
+   "locator": "ea0248925-8ka1_graphjet.htm#block=8;char=1955",
+   "text": "1 Item 4.02(a) Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review Graphjet Technology (the \u201c Company \u201d) has announced that due to the changes to the Company\u2019s accounting policy, the Company\u2019s board of directors (the \u201c Board \u201d) concluded that the financial statements for the year ended September 30, 2023, which had been previously audited by Adeptus Partners LLC, should no longer be relied on, and such financials have been re-audited and restated (the \u201c Restatement of the 2023 Financial Statements \u201d) by Kreit & Chiu CPA, LLP, the Company\u2019s current accounting firm, who performed the audit of the Company\u2019s financial statements for the year ended September 30, 2024. The change was a result of a re-evaluation of the relationship between Mr.",
+   "sha256": "fb089c23e34546c74235ba7747d6ef1546e55af55c3c9bbbd8e87589bc91c500"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2022-10-01",
+      "end": "2023-09-30"
+     },
+     "selected": [
+      "0001493152-24-015564 10-K 2024-04-22",
+      "0001213900-25-063924 10-K 2025-07-15",
+      "0001213900-25-072275 10-K/A 2025-08-06"
+     ],
+     "excluded_count": 21,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-25-056718",
+     "8-K",
+     "2025-06-23",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-063714",
+     "8-K/A",
+     "2025-07-14",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-063924",
+     "10-K",
+     "2025-07-15",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-ac99593416",
+     "score": 35,
+     "accession": "0001213900-25-063924",
+     "block": 537,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fb3fd1a04b",
+     "score": 21,
+     "accession": "0001213900-25-063924",
+     "block": 639,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d9eb3e0d87",
+     "score": 17,
+     "accession": "0001213900-25-063924",
+     "block": 497,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c101d6b3f1",
+     "score": 13,
+     "accession": "0001213900-25-063924",
+     "block": 634,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4615c9583d",
+     "score": 11,
+     "accession": "0001213900-25-063924",
+     "block": 633,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a56f3ba1d1",
+     "score": 10,
+     "accession": "0001213900-25-063924",
+     "block": 642,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-acefe3abb6",
+     "score": 9,
+     "accession": "0001213900-25-063924",
+     "block": 500,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-42a75a973e",
+     "score": 8,
+     "accession": "0001213900-25-063924",
+     "block": 503,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4e4443b70f",
+     "score": 7,
+     "accession": "0001213900-25-063924",
+     "block": 599,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f7fcaa905f",
+     "score": 7,
+     "accession": "0001213900-25-063924",
+     "block": 632,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f722145f36",
+     "score": 7,
+     "accession": "0001213900-25-063924",
+     "block": 636,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-99d06f67e6",
+     "score": 5,
+     "accession": "0001213900-25-063714",
+     "block": 8,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E37": 9
+  },
+  "total": 858
+ },
+ "sec_requests_this_run": {
+  "network": 9,
+  "cache_hit": 2
+ }
+}

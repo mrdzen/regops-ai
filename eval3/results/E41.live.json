@@ -1,0 +1,739 @@
+{
+ "report": {
+  "case_id": "E41",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:49:16+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E41:0001213900-24-071422->0001213900-24-108464",
+  "confirming_evidence_ids": [
+   "ev-c9b4ba1b69"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E41:0001213900-24-071422->0001213900-24-108464",
+   "case_id": "E41",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001784970",
+    "entity": "Next Technology Holding Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "12629816",
+    "raw_value": "12629816",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-071422",
+     "form": "10-Q",
+     "filed": "2024-08-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024071422/ea0211803-10q_nexttech_htm.xml",
+     "locator": "xbrl:ea0211803-10q_nexttech_htm.xml#ixv-7084",
+     "sha256": "be97e0fd69e5cedf332d84e1b52270c3f098a6ecfcbe7c0ae7801526f9dda1f9",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001784970",
+    "entity": "Next Technology Holding Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "12619286",
+    "raw_value": "12619286",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-108464",
+     "form": "10-Q/A",
+     "filed": "2024-12-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech_htm.xml",
+     "locator": "xbrl:ea0219811-10qa2_nexttech_htm.xml#ix_15_fact",
+     "sha256": "8add3cfe49094a13d3ae4471bdd2315a32e8d4f6a9238a708295aacd6544964e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-10530",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001213900-24-108464"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001784970",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "12629816",
+   "raw_value": "12629816",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-071422",
+    "form": "10-Q",
+    "filed": "2024-08-21",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001784970.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-071422:None",
+    "sha256": "fcd853ea5e76ad9eb1861ae2d6e4af62e88de9c062a0a4ccebc0e4e875d40d8e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "12619286",
+   "raw_value": "12619286",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-080438",
+    "form": "10-Q/A",
+    "filed": "2024-09-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001784970.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-080438:None",
+    "sha256": "fcd853ea5e76ad9eb1861ae2d6e4af62e88de9c062a0a4ccebc0e4e875d40d8e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "12619286",
+   "raw_value": "12619286",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-108464",
+    "form": "10-Q/A",
+    "filed": "2024-12-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001784970.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-108464:None",
+    "sha256": "fcd853ea5e76ad9eb1861ae2d6e4af62e88de9c062a0a4ccebc0e4e875d40d8e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "12619286",
+   "raw_value": "12619286",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-073282",
+    "form": "10-Q",
+    "filed": "2025-08-08",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001784970.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-073282:None",
+    "sha256": "fcd853ea5e76ad9eb1861ae2d6e4af62e88de9c062a0a4ccebc0e4e875d40d8e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": "Next Technology Holding Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12629816",
+   "raw_value": "12629816",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-071422",
+    "form": "10-Q",
+    "filed": "2024-08-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024071422/ea0211803-10q_nexttech_htm.xml",
+    "locator": "xbrl:ea0211803-10q_nexttech_htm.xml#ixv-7084",
+    "sha256": "be97e0fd69e5cedf332d84e1b52270c3f098a6ecfcbe7c0ae7801526f9dda1f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": "Next Technology Holding Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12619286",
+   "raw_value": "12619286",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-080438",
+    "form": "10-Q/A",
+    "filed": "2024-09-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024080438/ea0213333-10qa1_nexttech_htm.xml",
+    "locator": "xbrl:ea0213333-10qa1_nexttech_htm.xml#ixv-7145",
+    "sha256": "99a4f2dd9f72dfb31b48292c6b28d130c644849ed3749cab1706255342657fd3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": "Next Technology Holding Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-10530",
+   "raw_value": "-10530",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-24-108464",
+    "form": "10-Q/A",
+    "filed": "2024-12-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech_htm.xml",
+    "locator": "xbrl:ea0219811-10qa2_nexttech_htm.xml#ixv-8093[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "8add3cfe49094a13d3ae4471bdd2315a32e8d4f6a9238a708295aacd6544964e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": "Next Technology Holding Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12619286",
+   "raw_value": "12619286",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-108464",
+    "form": "10-Q/A",
+    "filed": "2024-12-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech_htm.xml",
+    "locator": "xbrl:ea0219811-10qa2_nexttech_htm.xml#ix_15_fact",
+    "sha256": "8add3cfe49094a13d3ae4471bdd2315a32e8d4f6a9238a708295aacd6544964e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001784970",
+   "entity": "Next Technology Holding Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12629816",
+   "raw_value": "12629816",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-24-108464",
+    "form": "10-Q/A",
+    "filed": "2024-12-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech_htm.xml",
+    "locator": "xbrl:ea0219811-10qa2_nexttech_htm.xml#ixv-8092[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "8add3cfe49094a13d3ae4471bdd2315a32e8d4f6a9238a708295aacd6544964e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c9b4ba1b69",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 19",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=19;char=6831",
+   "text": "For the Three Months End June 30, 2024 For the Three Months End June 30, 2023 For the Six Months End June 30, 2024 For the Six Months Ended June 30, 2023 | (Restated) (Restated) | Revenue: | Service revenue \u2014 \u2014 \u2014 \u2014 | Total service revenue \u2014 \u2014 \u2014 \u2014 | Cost of revenue \u2014 \u2014 \u2014 \u2014 | Gross Profit \u2014 \u2014 \u2014 \u2014 | Operating expenses | General and administrative expense ( 344,999 ( 136,480 ( 675,144 ( 302,775 | Total operating expenses ( 344,999 ( 136,480 ( 675,144 ( 302,775 | Loss from operations ( 344,999 ( 136,480 ( 675,144 ( 302,775 | Other income/(loss) ( 8,423,621 \u2014 15,595,778 \u2014 | Profit/ (loss) before income taxes ( 8,768,620 ( 136,480 14,920,634 ( 302,775 | *Income tax credit/(expenses) 1,841,411 \u2014 ( 2,301,348 \u2014 | Net profit/ (loss) from continuing operation ( 6,927,209 ( 136,480 12,619,286 ( 302,775 | Net profit/ (loss) from discontinued operation \u2014 ( 1,077,744 \u2014 ( 1,853,570 | Comprehensive income | *Net profit/ (loss) ( 6,927,209 ( 1,214,224 12,619,286 ( 2,156,345 | Other comprehensive income | Foreign currency translation adjustment \u2014 \u2014 ( 105 310,576 | Total comprehensive profit/ (loss) ( 6,927,209 ( 1,214,224 12,619,181 ( 1,845,769 | Earnings /(Loss) per share, basic and diluted from continuing operation ( 0.99 ( 0.13 2.74 ( 0.29 | Earnings /(Loss) per share, basic and diluted from discontinued operation \u2014 ( 1.02 \u2014 ( 1.76 | Weighted-average shares outstanding, basic and diluted 6,976,410 1,054,530 4,609,505 1,054,530",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-1027cb433f",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A text block 95",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=95;char=38001",
+   "text": "As of June 30, 2024, the Company\u2019s common stock issued has been increased to 6,976,410 shares. NOTE 14 \u2013 INCOME TAXES The Company is subject to U.S. Federal tax laws. The Company has not recognized an income tax benefit for its operating losses in the United States because the Company does not expect to commence active operations in the United States. There are several subsidiaries were incorporated in Hong Kong and are subject to Hong Kong profits tax at a tax rate of 16.5 %. The Company is currently conducting its operations in the PRC through its subsidiaries, which are subject to tax from 15 % to 25 %. NOTE 15 \u2013 SUBSEQUENT EVENTS Amended and Restated BTC Trading Contract On September 24, 2024, the Company and the Association Seller entered into an Amended and Restated BTC Trading Contract (the \u201cAmended BTC Contract\u201d), which amended and restated the BTC Contract.",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-af62a68dc8",
+   "accession": "0001213900-24-108480",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108480/ea0219811-8k_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "8-K text block 10",
+   "locator": "ea0219811-8k_nexttech.htm#block=10;char=2202",
+   "text": "(i) $4,142,759 in tax expenses, deferred tax liabilities and accumulated retained profit due to under-provision for tax expenses and deferred tax liabilities; (ii) adjustment of $194,622 in other income due to incorrect accounting treatment, (ii) adjustment of $2 in general and administrative expenses due to rounding error, (iii) adjustment of $263,948 in digital assets due to incorrect computation of fair value, (iv) adjustment of $12,000 in amount due to related parties due to over-provision for related parties loan, (v) reclassification of $50,020 from accrued expenses to other payables and adjustment of $520 in other payables due to error recording, (vi) prior year adjustment of $211,738 in accumulated deficit due to increase in loss of discontinued operation that affected the financial statement as follow:",
+   "sha256": "b1477143d9e90e1c55763f38f8e7252f4305f30c41d2705dac9464611176caa5"
+  },
+  {
+   "evidence_id": "ev-edbf466009",
+   "accession": "0001213900-24-108480",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108480/ea0219811-8k_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "8-K table block 12",
+   "locator": "ea0219811-8k_nexttech.htm#block=12;char=3161",
+   "text": "Nature of Error Item: Amount March 31, 2024 (Amendment No.1 Filed on September 12, 2024) March 31, 2024 (Original filed on May 20, 2024) | Under-provision of tax expenses Income tax expenses (4,142,759 (4,142,759 - | Over statement of other income Other income (194,622 24,019,399 24,214,021 | Rounding error General and administrative expenses (2 (330,145 (330,143",
+   "sha256": "b1477143d9e90e1c55763f38f8e7252f4305f30c41d2705dac9464611176caa5"
+  },
+  {
+   "evidence_id": "ev-b41fb15df1",
+   "accession": "0001213900-25-004640",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390025004640/ea0228063-8ka1_nexttech.htm",
+   "filed": "2025-01-17",
+   "section": "8-K/A text block 9",
+   "locator": "ea0228063-8ka1_nexttech.htm#block=9;char=2952",
+   "text": "(ii) adjustment of $194,622 in other income due to incorrect accounting treatment, (ii) adjustment of $2 in general and administrative expenses due to rounding error, (iii) adjustment of $263,948 in digital assets due to incorrect computation of fair value, (iv) adjustment of $12,000 in amount due to related parties due to over-provision for related parties loan, (v) reclassification of $50,020 from accrued expenses to other payables and adjustment of $520 in other payables due to error recording, (vi) prior year adjustment of $211,738 in accumulated deficit due to increase in loss of discontinued operation that affected the financial statement as follow: The amount adjusted in Amended Statement of Operation for the three months ended March 31, 2024 and 2023 (filed on September 12, 2024):",
+   "sha256": "07beb8de97928bd33d7a9e514136171502043ec673480eba7e1077905be53618"
+  },
+  {
+   "evidence_id": "ev-9157c17d00",
+   "accession": "0001213900-25-004640",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390025004640/ea0228063-8ka1_nexttech.htm",
+   "filed": "2025-01-17",
+   "section": "8-K/A table block 10",
+   "locator": "ea0228063-8ka1_nexttech.htm#block=10;char=3752",
+   "text": "Nature of Error Item: Amount March 31, 2024 (Amendment No.1 Filed on September 12, 2024) March 31, 2024 (Original filed on May 20, 2024) | Under-provision of tax expenses Income tax expenses (4,142,759 (4,142,759 - | Over statement of other income Other income (194,622 24,019,399 24,214,021 | Rounding error General and administrative expenses (2 (330,145 (330,143",
+   "sha256": "07beb8de97928bd33d7a9e514136171502043ec673480eba7e1077905be53618"
+  },
+  {
+   "evidence_id": "ev-f2e950c1c3",
+   "accession": "0001213900-24-108480",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108480/ea0219811-8k_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "8-K text block 9",
+   "locator": "ea0219811-8k_nexttech.htm#block=9;char=1313",
+   "text": "Item 4.02 Non-reliance on previously issued financial statements On December 10, 2024, The audit committee of Next Technology Holding Inc (formerly known as WeTrade Group Inc. (the \u201cCompany\u201d)), after discussion with the management of the Company, and in consultation with the Company\u2019s independent registered public accounting firm, concluded that the Company\u2019s previously issued financial statements for the quarter ended March 31, 2024 filed with the Securities and Exchange Commission (the \u201cSEC\u201d) on May 20, 2024 (the \u201cOriginal Filing\u201d) should no longer be relied upon as a result of incorrect accounting treatment in other income and prior year accumulated deficits, understatement of tax expenses , tax payable and deferred tax liabilities. The revised Form 10-Q/A that was filed on September 12, 2024 (the \u201cAmendment No.1\u201d) has been reviewed by the auditor and was filed to adjust:",
+   "sha256": "b1477143d9e90e1c55763f38f8e7252f4305f30c41d2705dac9464611176caa5"
+  },
+  {
+   "evidence_id": "ev-fc479f6a58",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 22",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=22;char=7105",
+   "text": "Common Stock Retained Accumulated Other Comprehensive Total Shareholder | Shares Amount Earnings Loss Equity | (Restated) (Restated) | Balance as of March 31, 2024 2,625,130 56,348,650 7,911,937 ( 113 64,260,474 | Stock issued during the period 4,351,280 15,370,140 \u2014 \u2014 15,370,140 | Foreign currency translation adjustment \u2014 \u2014 \u2014 \u2014 \u2014 | *Net loss for the period \u2014 \u2014 ( 6,927,209 \u2014 ( 6,927,209 | Balance as of June 30, 2024 6,976,410 71,718,790 984,728 ( 113 72,703,405",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-92579f7c5b",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 63",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=63;char=23993",
+   "text": "Three Months Ended Three Months Ended Six Months Ended Six Months Ended | For the period June 30, 2024 For the period June 30, 2023 For the period June 30, 2024 For the period June 30, 2023 | (Restated) (Restated) | Statement of Operations Summary Information: | Net Profit/ (Loss) ( 6,927,209 ( 136,480 12,619,286 ( 302,775 | Weighted-average common shares outstanding - basic and diluted 6,976,410 1,054,530 4,609,505 1,054,530 | Earnings/ (loss) per share, basic and diluted ( 0.99 ( 0.13 2.74 ( 0.29",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-014ce6f869",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 32",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=32;char=7472",
+   "text": "For the Six months Ended For the Six months Ended | June 30, 2024 June 30, 2023 | Restated | Cash flows from operating activities: | *Net Profit/ (loss) 12,619,286 ( 302,775 | Fair value gain from digital assets ( 15,595,778 \u2014 | Loss from discontinued operation \u2014 ( 1,853,570 | Changes in operating assets and liabilities: | Accounts receivables 2,452 \u2014 | Account payables ( 2,329 \u2014 | Director fee payable 82,000 \u2014 | Accrued expenses 49,500 \u2014 | Tax payables ( 8 \u2014 | Other payables 543,000 \u2014 | *Deferred tax liabilities 2,301,348 \u2014 | Net cash flows used in continued operating activities ( 529 ( 2,156,345 | Net cash flows used in discontinued operating activities \u2014 1,508,093 | Net cash flows used in operating activities ( 529 ( 648,252 | Cash flow from financing activities: | **Shareholders\u2019 loan ( 593,506 318,000 | **Proceeds from stock issuances 594,140 \u2014 | Net cash flows provided by financing activities 634 318,000 | Effect of exchange rate changes on cash ( 105 310,576 | Change in cash and cash equivalents: \u2014 ( 19,676 | Cash and cash equivalents, beginning of period 668,387 22,926 | Cash and cash equivalents, end of period 668,387 3,250 | Supplemental cash flow information: | Cash paid for interest \u2014 \u2014 | Cash paid for taxes \u2014 \u2014",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-da003570b6",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 40",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=40;char=10363",
+   "text": "Consolidated statement of operation for the six months period ended June 30,2024 Previously Reported (Not reviewed) Adjustment As Restated | Tax expenses 2,290,818 10,530 2,301,348 | Net profit 12,629,816 ( 10,530 12,619,286",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  },
+  {
+   "evidence_id": "ev-c8fb1a9d9f",
+   "accession": "0001213900-24-108464",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390024108464/ea0219811-10qa2_nexttech.htm",
+   "filed": "2024-12-12",
+   "section": "10-Q/A table block 41",
+   "locator": "ea0219811-10qa2_nexttech.htm#block=41;char=10375",
+   "text": "Consolidated balance sheet as of June 30,2024 Previously Reported (Not reviewed) Adjustment As Restated | Amount due to related parties 1,775,732 ( 594,140 1,181,592 | Deferred tax liabilities 2,290,818 10,530 2,301,348 | Total liabilities 5,934,111 ( 583,610 5,350,501 | Common stock 71,124,650 594,140 71,718,790 | Accumulated profit 995,258 ( 10,530 984,728 | Total equity 72,119,795 583,610 72,703,405",
+   "sha256": "7ba80e29f7ea50e5a80a8a48cdc6b59f2477520b6d899e465b0947674e5078ee"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 5
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001213900-24-071422 10-Q 2024-08-21",
+      "0001213900-24-080438 10-Q/A 2024-09-20",
+      "0001213900-24-098963 10-Q 2024-11-15",
+      "0001213900-24-106993 10-Q/A 2024-12-09",
+      "0001213900-24-108464 10-Q/A 2024-12-12",
+      "0001213900-24-112023 10-Q/A 2024-12-23",
+      "0001013762-25-003282 10-K 2025-03-27",
+      "0001213900-25-041307 10-Q 2025-05-09"
+     ],
+     "excluded_count": 32,
+     "excluded_sample": [
+      [
+       "0001213900-26-116604",
+       "10-Q",
+       "2026-11-06",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-081419",
+       "10-Q",
+       "2026-07-24",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-071422",
+     "10-Q",
+     "2024-08-21",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-24-080438",
+     "10-Q/A",
+     "2024-09-20",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-24-108480",
+     "8-K",
+     "2024-12-12",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-24-108469",
+     "8-K",
+     "2024-12-12",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-24-108464",
+     "10-Q/A",
+     "2024-12-12",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-000435",
+     "8-K/A",
+     "2025-01-02",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-004642",
+     "8-K/A",
+     "2025-01-17",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-004640",
+     "8-K/A",
+     "2025-01-17",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-c9b4ba1b69",
+     "score": 30,
+     "accession": "0001213900-24-108464",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1027cb433f",
+     "score": 9,
+     "accession": "0001213900-24-108464",
+     "block": 95,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-af62a68dc8",
+     "score": 8,
+     "accession": "0001213900-24-108480",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-edbf466009",
+     "score": 8,
+     "accession": "0001213900-24-108480",
+     "block": 12,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b41fb15df1",
+     "score": 8,
+     "accession": "0001213900-25-004640",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9157c17d00",
+     "score": 8,
+     "accession": "0001213900-25-004640",
+     "block": 10,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f2e950c1c3",
+     "score": 6,
+     "accession": "0001213900-24-108480",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fc479f6a58",
+     "score": 6,
+     "accession": "0001213900-24-108464",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-92579f7c5b",
+     "score": 6,
+     "accession": "0001213900-24-108464",
+     "block": 63,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-014ce6f869",
+     "score": 5,
+     "accession": "0001213900-24-108464",
+     "block": 32,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-da003570b6",
+     "score": 5,
+     "accession": "0001213900-24-108464",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c8fb1a9d9f",
+     "score": 5,
+     "accession": "0001213900-24-108464",
+     "block": 41,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E41": 24
+  },
+  "total": 915
+ },
+ "sec_requests_this_run": {
+  "network": 24,
+  "cache_hit": 2
+ }
+}

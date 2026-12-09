@@ -1,0 +1,751 @@
+{
+ "report": {
+  "case_id": "E17",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:25:57+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E17:0001493152-24-015181->0001493152-24-048382",
+  "confirming_evidence_ids": [
+   "ev-cc6e0ce057",
+   "ev-c2d1091bc8",
+   "ev-92af0b6176",
+   "ev-d21f73ccf6"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E17:0001493152-24-015181->0001493152-24-048382",
+   "case_id": "E17",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001803977",
+    "entity": "LIMITLESS     X HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-16118573",
+    "raw_value": "-16118573",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-015181",
+     "form": "10-K",
+     "filed": "2024-04-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224015181/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000318",
+     "sha256": "ffb7f544f82a48f9ea33759a156dc9ddb9293bf79bb27dbf119906575e60a6eb",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001803977",
+    "entity": "LIMITLESS     X HOLDINGS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-13875478",
+    "raw_value": "-13875478",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-048382",
+     "form": "10-K/A",
+     "filed": "2024-12-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+     "locator": "xbrl:form10-ka_htm.xml#Fact000315",
+     "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "2243095",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001493152-24-048382"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001803977",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16118573",
+   "raw_value": "-16118573",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-015181",
+    "form": "10-K",
+    "filed": "2024-04-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001803977.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-015181:None",
+    "sha256": "0528102dc6d8388e534f180fa14817357a10c1f2a9c11dc2d7f7375e8b74486d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-13875478",
+   "raw_value": "-13875478",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001803977.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-048382:None",
+    "sha256": "0528102dc6d8388e534f180fa14817357a10c1f2a9c11dc2d7f7375e8b74486d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-13873624",
+   "raw_value": "-13873624",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-009410",
+    "form": "10-K",
+    "filed": "2025-05-09",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001803977.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-009410:CY2023",
+    "sha256": "0528102dc6d8388e534f180fa14817357a10c1f2a9c11dc2d7f7375e8b74486d",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16118573",
+   "raw_value": "-16118573",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-015181",
+    "form": "10-K",
+    "filed": "2024-04-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224015181/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000467",
+    "sha256": "ffb7f544f82a48f9ea33759a156dc9ddb9293bf79bb27dbf119906575e60a6eb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16118573",
+   "raw_value": "-16118573",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-015181",
+    "form": "10-K",
+    "filed": "2024-04-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224015181/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000318",
+    "sha256": "ffb7f544f82a48f9ea33759a156dc9ddb9293bf79bb27dbf119906575e60a6eb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16100000",
+   "raw_value": "-16100000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-015181",
+    "form": "10-K",
+    "filed": "2024-04-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224015181/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000646",
+    "sha256": "ffb7f544f82a48f9ea33759a156dc9ddb9293bf79bb27dbf119906575e60a6eb",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-13875478",
+   "raw_value": "-13875478",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000490",
+    "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-13875478",
+   "raw_value": "-13875478",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000315",
+    "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-13900000",
+   "raw_value": "-13900000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000662",
+    "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16118573",
+   "raw_value": "-16118573",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact002024[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2243095",
+   "raw_value": "2243095",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001493152-24-048382",
+    "form": "10-K/A",
+    "filed": "2024-12-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact002025[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "49b6da2b1581fd352346533374b314fa51ef7128d042b46c3f1b558dc0d33b6a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001803977",
+   "entity": "LIMITLESS     X HOLDINGS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-13873624",
+   "raw_value": "-13873624",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-009410",
+    "form": "10-K",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1803977/000164117225009410/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000519",
+    "sha256": "f1e43f3ca71addc2ef65cd4dc64293f6575b90503eaee9498ac1db0cadfe7537",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-cc6e0ce057",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 481",
+   "locator": "form10-ka.htm#block=481;char=194578",
+   "text": "(As Restated) (As Restated) | Years Ended December 31, 2023 2022 | Net Revenue | Product sales 15,484,495 39,849,621 | Rentals 15,000 15,000 | Total net revenue 15,499,495 39,864,621 | Cost of Revenue | Cost of revenue 4,672,408 13,464,631 | Total cost of sales 4,672,408 13,464,631 | Gross profit 10,827,087 26,399,990 | Operating expenses: | General and administrative 1,069,338 1,938,340 | Advertising and marketing 9,944,457 33,703,591 | Stock compensation for services - 1,811,093 | Professional fees 1,514,516 1,647,787 | Payroll and payroll taxes 2,880,398 2,013,467 | Rent 159,216 205,497 | Bad debt expense 1,588,098 2,344,846 | Consulting fees, related party 10,000 43,500 | Total operating expenses 17,166,023 43,708,121 | Loss from operations ( 6,338,936 ( 17,308,131 | Other income (expense) | Interest expense ( 897,287 ( 348,017 | Other income 17,056 57,756 | Other expense ( 30,000 - | Loss on debt settlement ( 6,624,457 - | Gain on disposal of assets - 28,397 | Total other income (expense), net ( 7,534,688 ( 261,864 | Net loss from continuing operations ( 13,873,624 ( 17,569,995 | Loss from discontinued operations ( 1,854 ( 1,315,644 | Loss before income tax provision ( 13,875,478 ( 18,885,639 | Income tax provision - 6,402 | Net loss ( 13,875,478 ( 18,892,041 | Earnings (Loss) Per Share: | Net loss per common share - basic and diluted (continuing operations) ( 3.51 ( 4.76 | Net loss per common share - basic and diluted (discontinued operations) ( 0.00 ( 0.36 | Net loss p",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-fd4d4f3bf8",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 276",
+   "locator": "form10-ka.htm#block=276;char=129499",
+   "text": "(As Restated) | Years Ended December 31, | 2023 2022 Changes | % of % of | Amount Sales Amount Sales Amount % | Revenue | Product sales 15,484,495 99.9 % 39,849,621 100.0 % (24,365,126 -61.1 % | Rentals 15,000 0.1 % 15,000 0.0 % - 0.0 % | Total revenue 15,499,495 100.0 % 39,864,621 100.0 % (24,365,126 -61.1 % | Cost of sales | Cost of sales 4,672,408 30.1 % 13,464,631 33.8 % (8,792,223 -65.3 % | Total cost of sales 4,672,408 30.1 % 13,464,631 33.8 % (8,792,223 -65.3 % | Gross profit 10,827,087 69.9 % 26,399,990 66.2 % (15,572,903 -59.0 % | Operating expenses: | General and administrative 1,069,338 6.9 % 1,938,340 4.9 % (869,002 -44.8 % | Advertising and marketing 9,944,457 64.2 % 33,703,591 84.5 % (23,759,134 -70.5 % | Stock compensation for services - 0.0 % 1,811,093 4.5 % (1,811,093 -100.0 % | Professional fees 1,514,516 9.8 % 1,647,787 4.1 % (133,271 -8.1 % | Payroll and payroll taxes 2,880,398 18.6 % 2,013,467 5.1 % 866,931 43.1 % | Rent 159,216 1.0 % 205,497 0.5 % (46,281 -22.5 % | Bad debt expense 1,588,098 10.2 % 2,344,846 5.9 % (756,748 -32.3 % | Consulting fees, related party 10,000 0.1 % 43,500 0.1 % (33,500 -77.0 % | Total operating expenses 17,166,023 110.8 % 43,708,121 109.6 % (26,542,098 -60.7 % | Income (loss) from operations (6,338,936 -40.9 % (17,308,131 -43.4 % 10,969,195 -63.4 % | Other income (expense) | Interest expense (897,287 -5.8 % (348,017 -0.9 % (549,270 157.8 % | Other income 17,056 0.1 % 57,756 0.1 % (40,700 -70.5 % | Other expense (30,000 -0.2 % ",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-c2d1091bc8",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 684",
+   "locator": "form10-ka.htm#block=684;char=247753",
+   "text": "(Originally Reported) (As Restated) | Years Ended December 31, 2023 Adjustments 2023 | Net Revenue | Product sales 15,443,148 41,347 15,484,495 | Service revenue 4,597,933 ( 4,597,933 - | Rentals 15,000 - 15,000 | Total net revenue 20,056,081 ( 4,556,586 15,499,495 | Cost of Revenue | Cost of revenue 4,064,933 607,475 4,672,408 | Total cost of sales 4,064,933 607,475 4,672,408 | Gross profit 15,991,148 ( 5,164,061 10,827,087 | Operating expenses: | General and administrative 1,078,532 ( 9,914 1,069,338 | Advertising and marketing 19,416,622 ( 9,472,165 9,944,457 | Stock compensation for services 141,020 ( 141,020 - | Transaction fees 1,159,896 ( 1,159,896 - | Merchant fees 1,147,678 ( 1,147,678 - | Royalty fees 416,140 ( 416,140 - | Professional fees 1,515,065 ( 549 1,514,516 | Payroll and payroll taxes 3,587,300 ( 706,902 2,880,398 | Rent 159,216 - 159,216 | Bad debt expense 2,666,835 ( 1,078,737 1,588,098 | Consulting fees, related party 10,000 - 10,000 | Total operating expenses 31,298,304 ( 14,132,281 17,166,023 | Loss from operations ( 15,307,156 8,968,220 ( 6,338,936 | Other income (expense): | Interest expense ( 897,287 - ( 897,287 | Loss on debt settlement ( 142,551 ( 6,481,906 ( 6,624,457 | Other income 17,056 - 17,056 | Other expense ( 30,000 - ( 30,000 | Total other income (expense), net ( 1,052,782 ( 6,481,906 ( 7,534,688 | Loss from continuing operations ( 16,359,938 2,486,314 ( 13,873,624 | Loss from discontinued operations - ( 1,854 ( 1,854 | Net loss from oper",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-2cfed660da",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 687",
+   "locator": "form10-ka.htm#block=687;char=247792",
+   "text": "(Originally Reported) (As Restated) | Year Ended December 31, 2022 Adjustments 2022 | Net Revenue | Product sales 40,364,955 ( 515,334 39,849,621 | Service revenue 18,308,341 ( 18,308,341 - | Rentals 15,000 - 15,000 | Total net revenue 58,688,296 ( 18,823,675 39,864,621 | Cost of Revenue | Cost of revenue 6,942,680 6,521,951 13,464,631 | Cost of revenue - other 358 ( 358 - | Total cost of sales 6,943,038 6,521,593 13,464,631 | Gross profit 51,745,258 ( 25,345,268 26,399,990 | Operating expenses: | General and administrative 1,938,640 ( 300 1,938,340 | Advertising and marketing 47,164,700 ( 13,461,109 33,703,591 | Stock compensation for services 1,117,782 693,311 1,811,093 | Transaction fees 3,201,599 ( 3,201,599 - | Merchant fees 2,459,670 ( 2,459,670 - | Royalty fees 1,114,403 ( 1,114,403 - | Professional fees 1,647,787 - 1,647,787 | Payroll and payroll taxes 1,306,565 706,902 2,013,467 | Rent 205,497 - 205,497 | Bad debt expense 1,300,855 1,043,991 2,344,846 | Consulting fees, related party 43,500 - 43,500 | Total operating expenses 61,500,998 ( 17,792,877 43,708,121 | Loss from operations ( 9,755,740 ( 7,552,391 ( 17,308,131 | Other income (expense): | Interest expense ( 348,017 - ( 348,017 | Other income 57,756 - 57,756 | Gain on disposal of assets 28,397 - 28,397 | Total other income (expense), net ( 261,864 - ( 261,864 | Net loss from operations ( 10,017,604 ( 7,552,391 ( 17,569,995 | Loss from discontinued operations - ( 1,315,644 ( 1,315,644 | Loss before income tax p",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-92af0b6176",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 491",
+   "locator": "form10-ka.htm#block=491;char=194970",
+   "text": "(As Restated) (As Restated) | Years Ended December 31, 2023 2022 | Cash flows from operating activities: | Net loss from continuing operations including income taxes ( 13,873,624 ( 17,576,397 | Income (loss) from discontinued operations ( 1,854 ( 1,315,644 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 4,450 5,686 | Common stock issued for professional fees - 1,811,093 | Loss on settlement of debt 6,624,457 | Changes in assets and liabilities: | Accounts receivables, net 300,717 ( 129,134 | Holdback receivables - 162,226 | Inventories 887,452 ( 909,309 | Prepaid expenses ( 12,500 ( 8,167 | Other assets 67,980 ( 67,980 | Accounts payable and accrued expenses 504,511 7,724,106 | Refunds payable ( 172,421 202,654 | Royalty payable ( 1,114,403 1,114,403 | Chargebacks payable ( 97,533 743,643 | Net cash used in operating activities from continuing operations ( 6,882,768 ( 8,242,820 | Net cash provided by (used in) operating activities from discontinued operations 8,256 ( 8,256 | Net cash used in operating activities ( 6,874,512 ( 8,251,076 | Cash flows from investing activities: | Purchases of equipment ( 1,604 - | Proceeds from disposition of asset - 28,397 | Effect of reverse merger - 34,028 | Net cash used in financing activities ( 1,604 62,425 | Cash flows from financing activities: | Proceeds from convertible debt 500,000 9,190,000 | Proceeds from borrowings from stockholder 690,000 3,475,000 | Proceeds from borrowings from re",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-d21f73ccf6",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 691",
+   "locator": "form10-ka.htm#block=691;char=247896",
+   "text": "(Originally Reported) (As Restated) | Years Ended December 31, 2023 Adjustments 2023 | Cash flows from operating activities: | Net loss from continuing operations including income taxes and deconsolidation ( 16,118,573 2,244,949 ( 13,873,624 | Income (loss) from discontinued operations - ( 1,854 ( 1,854 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 4,450 - 4,450 | Common stock issued for professional fees 141,020 ( 141,020 - | Loss on settlement of debt 142,551 6,481,906 6,624,457 | Gain on deconsolidation of subsidiary ( 241,365 241,365 - | Changes in assets and liabilities: | Accounts receivables, net 300,717 - 300,717 | Holdback receivables 1,043,991 ( 1,043,991 - | Inventories 3,048,179 ( 2,160,697 887,452 | Prepaid expenses ( 12,500 - ( 12,500 | Other assets 67,980 - 67,980 | Accounts payable and accrued expenses 6,133,395 ( 5,628,914 504,511 | Refunds payable ( 172,421 - ( 172,421 | Royalty payable ( 1,114,403 - ( 1,114,403 | Chargebacks payable ( 97,533 - ( 97,533 | Net cash used in operating activities from continuing operations ( 6,874,512 ( 8,256 ( 6,882,768 | Net cash provided by operating activities from discontinued operations 8,256 8,256 | Net cash used in operating activities ( 6,874,512 - ( 6,874,512 | Cash flows from investing activities: | Purchases of equipment ( 1,604 - ( 1,604 | Net cash used in financing activities ( 1,604 - ( 1,604 | Cash flows from financing activities: | Proceeds from convertible debt",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-8cc6385982",
+   "accession": "0001641172-25-009410",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000164117225009410/form10-k.htm",
+   "filed": "2025-05-09",
+   "section": "10-K table block 453",
+   "locator": "form10-k.htm#block=453;char=235521",
+   "text": "Years Ended December 31, 2024 2023 | Cash flows from operating activities: | Net loss ( 4,202,928 ( 13,873,624 | Income (loss) from discontinued operations - ( 1,854 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 2,392 4,450 | Stock compensation for services 83,555 - | Common stock issued for professional fees 85,000 - | Loss from disposal of fixed assets 26,035 - | Loss on settlement of debt ( 216,914 6,624,457 | Changes in assets and liabilities: | Accounts receivables, net 91,904 300,717 | Inventories 3,442 887,452 | Prepaid expenses 800 ( 12,500 | Other assets ( 223 67,980 | Accounts payable and accrued expenses 3,261,507 504,511 | Royalty payable 220,535 ( 1,114,403 | Refunds and chargeback payable ( 6,968 ( 269,954 | Net cash used in operating activities from continuing operations ( 651,863 ( 6,882,768 | Net cash provided by operating activities from discontinued operations - 8,256 | Net cash used in operating activities ( 651,863 ( 6,874,512 | Cash flows from investing activities: | Purchases of equipment - ( 1,604 | Net cash used in investing activities - ( 1,604 | Cash flows from financing activities: | Proceeds from convertible debt - 500,000 | Borrowings from (repayments to) borrowings from stockholder ( 7,568 690,000 | Proceeds from loan payable 240,133 - | Proceeds from borrowings from related parties 356,747 - | Net cash provided by financing activities 589,312 1,190,000 | Net increase(decrease) in cash ( 62,551 ",
+   "sha256": "0c53908139d585d80555bc6902b9a6e38a91e321c7eb2c875c1d434507311b0c"
+  },
+  {
+   "evidence_id": "ev-0f0b26dce8",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 694",
+   "locator": "form10-ka.htm#block=694;char=247935",
+   "text": "(Originally Reported) (As Restated) | Years Ended December 31, 2022 Adjustments 2022 | Cash flows from operating activities: | Net loss from continuing operations including income taxes ( 10,024,006 ( 7,552,391 ( 17,576,397 | Income (loss) from discontinued operations - ( 1,315,644 ( 1,315,644 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 5,686 - 5,686 | Common stock issued for professional fees 1,117,782 693,311 1,811,093 | Changes in assets and liabilities: | Accounts receivables, net ( 573,214 444,080 ( 129,134 | Holdback receivables ( 881,765 1,043,991 162,226 | Inventories ( 1,980,800 1,071,491 ( 909,309 | Prepaid expenses - ( 8,167 ( 8,167 | Other assets ( 67,980 - ( 67,980 | Accounts payable and accrued expenses 2,132,656 5,591,450 7,724,106 | Refunds payable 6,331 196,323 202,654 | Royalty payable 1,114,403 - 1,114,403 | Chargebacks payable 17,938 725,705 743,643 | Net cash used in operating activities from continuing operations ( 9,132,969 890,149 ( 8,242,820 | Net cash provided by operating activities from discontinued operations - ( 8,256 ( 8,256 | Net cash used in operating activities ( 9,132,969 ( 881,893 ( 8,251,076 | Cash flows from investing activities: | Proceeds from disposition of asset 28,397 - 28,397 | Effect of reverse merger - 34,028 34,028 | Net cash used in financing activities 28,397 34,028 62,425 | Cash flows from financing activities: | Proceeds from borrowings from stockholder 4,412,028 ( 937,028 ",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-7f70824430",
+   "accession": "0001493152-24-015181",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224015181/form10-k.htm",
+   "filed": "2024-04-18",
+   "section": "10-K table block 478",
+   "locator": "form10-k.htm#block=478;char=188547",
+   "text": "Years Ended December 31, 2023 2022 | Cash flows from operating activities: | Net loss ( 16,118,573 ( 10,024,006 | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 4,450 5,686 | Common stock issued for professional fees 141,020 1,117,782 | Loss on settlement of debt 142,551 - | Gain on deconsolidation of subsidiary ( 241,365 - | Changes in assets and liabilities: | Accounts receivables, net 300,717 ( 573,214 | Holdback receivables 1,043,991 ( 881,765 | Inventories 3,048,179 ( 1,980,800 | Prepaid expenses ( 12,500 - | Other assets 67,980 ( 67,980 | Accounts payable and accrued expenses 5,899,533 1,794,031 | Accrued interest 233,862 344,475 | Refunds payable ( 172,421 6,331 | Royalty payable ( 1,114,403 1,114,403 | Chargebacks payable ( 97,533 17,938 | Income tax payable - ( 5,850 | Net cash used in operating activities ( 6,874,512 ( 9,132,969 | Cash flows from investing activities: | Purchases of equipment ( 1,604 - | Proceeds from disposition of asset - 28,397 | Net cash used in financing activities ( 1,604 28,397 | Cash flows from financing activities: | Proceeds from convertible debt 500,000 - | Proceeds from borrowings from stockholder 690,000 4,412,028 | Proceeds from borrowings from related parties - 1,247,011 | Proceeds from borrowing - 9,210,000 | Net cash provided by financing activities 1,190,000 14,869,039 | Net increase(decrease) in cash ( 5,686,116 5,764,467 | Deconsolidation - Cash ( 41,107 - | Cash \u2013 beginning of peri",
+   "sha256": "ecd1e0f26be95ee40a31ed47ce4bcfce90b56fc9eb56a593aa5fe55ac55b5c7f"
+  },
+  {
+   "evidence_id": "ev-388b9da1bb",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 486",
+   "locator": "form10-ka.htm#block=486;char=194779",
+   "text": "Preferred Stock B Preferred Stock A Common Stock Common Stock Issuable Additional Paid-In Retained Total Stockholder\u2019s | Shares Amount Shares Amount Shares Amount Shares Amount Capital Earnings Equity | Balance at December 31, 2021 (Restated) - - 500,000 50 3,136,033 314 397,000 40 1,814,392 ( 1,870,482 ( 55,686 | Recapitalization - - - - 360,117 36 - - 33,992 - 34,028 | Issuance of common stock - - - - 397,000 40 ( 397,000 ( 40 - - - | Common stock issuable for services - - - - - - 47,663 693,311 - - 693,311 | Issuance of common stock for services - - - - 36,684 4 - - 1,117,778 - 1,117,782 | Net loss - - - - - - - - - ( 18,892,041 ( 18,892,041 | Balance at December 31, 2022 (Restated) - - 500,000 50 3,929,834 394 47,663 693,311 2,966,162 ( 20,762,523 ( 17,102,606 | Issuance of common stock from common stock issuable - - - - 47,663 5 (47,663 ( 693,311 693,306 - - | Vybe deconsolidation - - - - - - - - 1,133,600 - 1,133,600 | Conversion of convertible notes and interest payables 10,349,097 16,973,554 - - - - - - - - - | Net loss - - - - - - - - - ( 13,875,478 ( 13,875,478 | Balance at December 31, 2023 (Restated) 10,349,097 16,973,554 500,000 50 3,977,497 399 - - 4,793,068 ( 34,638,001 ( 29,844,484",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  },
+  {
+   "evidence_id": "ev-aa46a8aee4",
+   "accession": "0001641172-25-002865",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000164117225002865/form8-k.htm",
+   "filed": "2025-04-07",
+   "section": "8-K text block 9",
+   "locator": "form8-k.htm#block=9;char=1177",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On November 1, 2024, the Jaspreet Mathur, the Chief Executive Officer, and Benjamin Chung, the Chief Financial Officer (the \u201cOfficers\u201d) of Limitless X Holdings Inc. (the \u201cCompany\u201d) resolved that the Company\u2019s previously issued financial statements contained within its Annual Report on Form 10-K for the period ended December 31, 2023 and 2022 (the \u201cPrior 2023 and 2022 Financial Statements\u201d), filed with the Securities and Exchange Commission (\u201cSEC\u201d) on April 18, 2024, contain errors, as described in more detail under \u201cRestatement Background,\u201d and should no longer be relied upon. Therefore, a restatement of the Prior Financial Statements was required. Accordingly, the Company restated the Prior Financial Statements by filing Amendment No.",
+   "sha256": "3040c8472d3475c64a32acb55d6ac2464d4a322f63b17b7ec2d5d16c88f0621c"
+  },
+  {
+   "evidence_id": "ev-1ab9081b31",
+   "accession": "0001493152-24-048382",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315224048382/form10-ka.htm",
+   "filed": "2024-12-03",
+   "section": "10-K/A table block 462",
+   "locator": "form10-ka.htm#block=462;char=189822",
+   "text": "Index to Consolidated Financial Statements | Report of Independent Registered Public Accounting Firm (PCAOB ID No. 2738) F-2 | Consolidated Balance Sheets (Restated) F-3 | Consolidated Statements of Operations (Restated) F-4 | Consolidated Statement of Changes in Stockholders\u2019 Equity (Restated) F-5 | Consolidated Statements of Cash Flows (Restated) F-6 | Notes to Restated Consolidated Financial Statements F-7",
+   "sha256": "5f632a0af5d0c7cbe2050e0027eb4fa523d1b464aebee14e31ae780fc9f4e602"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 9
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001493152-24-015181 10-K 2024-04-18",
+      "0001493152-24-048382 10-K/A 2024-12-03",
+      "0001641172-25-009410 10-K 2025-05-09"
+     ],
+     "excluded_count": 25,
+     "excluded_sample": [
+      [
+       "0001493152-26-052598",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-038194",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-015181",
+     "10-K",
+     "2024-04-18",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-24-048382",
+     "10-K/A",
+     "2024-12-03",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-002865",
+     "8-K",
+     "2025-04-07",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-009410",
+     "10-K",
+     "2025-05-09",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-cc6e0ce057",
+     "score": 32,
+     "accession": "0001493152-24-048382",
+     "block": 481,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fd4d4f3bf8",
+     "score": 29,
+     "accession": "0001493152-24-048382",
+     "block": 276,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c2d1091bc8",
+     "score": 29,
+     "accession": "0001493152-24-048382",
+     "block": 684,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2cfed660da",
+     "score": 25,
+     "accession": "0001493152-24-048382",
+     "block": 687,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-92af0b6176",
+     "score": 17,
+     "accession": "0001493152-24-048382",
+     "block": 491,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d21f73ccf6",
+     "score": 16,
+     "accession": "0001493152-24-048382",
+     "block": 691,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8cc6385982",
+     "score": 15,
+     "accession": "0001641172-25-009410",
+     "block": 453,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0f0b26dce8",
+     "score": 12,
+     "accession": "0001493152-24-048382",
+     "block": 694,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7f70824430",
+     "score": 11,
+     "accession": "0001493152-24-015181",
+     "block": 478,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-388b9da1bb",
+     "score": 7,
+     "accession": "0001493152-24-048382",
+     "block": 486,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-aa46a8aee4",
+     "score": 7,
+     "accession": "0001641172-25-002865",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1ab9081b31",
+     "score": 5,
+     "accession": "0001493152-24-048382",
+     "block": 462,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E17": 10
+  },
+  "total": 473
+ },
+ "sec_requests_this_run": {
+  "network": 10,
+  "cache_hit": 2
+ }
+}

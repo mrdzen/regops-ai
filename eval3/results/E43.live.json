@@ -1,0 +1,840 @@
+{
+ "report": {
+  "case_id": "E43",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:49:30+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E43:0000950170-24-127209->0000950170-25-054321",
+  "confirming_evidence_ids": [
+   "ev-ff8b3000d2",
+   "ev-4b471f75c4",
+   "ev-4e79e833b7",
+   "ev-8675c59063"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E43:0000950170-24-127209->0000950170-25-054321",
+   "case_id": "E43",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001814215",
+    "entity": "NUBURU, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-22765563",
+    "raw_value": "-22765563",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-24-127209",
+     "form": "10-Q",
+     "filed": "2024-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017024127209/buru-20240930_htm.xml",
+     "locator": "xbrl:buru-20240930_htm.xml#F_56bd5fa1-ee50-4570-8cb2-bf3aaa4629fc",
+     "sha256": "4260481f9193548fac9937ed2661e0f6439d16e74e9c8aeee205956b03524e2f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001814215",
+    "entity": "NUBURU, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-22689706",
+    "raw_value": "-22689706",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-054321",
+     "form": "10-K",
+     "filed": "2025-04-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231_htm.xml",
+     "locator": "xbrl:buru-20241231_htm.xml#F_a4653839-6665-447c-b45c-ed1737a8da5f",
+     "sha256": "01bbe6a7d0c233ed92c669efdaee2dec9cad239f41c840b4726b2c41d01469f5",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "75857",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000950170-25-054321"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001814215",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-22765563",
+   "raw_value": "-22765563",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-127209",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001814215.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-24-127209:None",
+    "sha256": "44c2af882d035d148586f8b4fd47d69f9066c701401091e1ec6978b91b43eb93",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-22689706",
+   "raw_value": "-22689706",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054321",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001814215.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-054321:None",
+    "sha256": "44c2af882d035d148586f8b4fd47d69f9066c701401091e1ec6978b91b43eb93",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-22689705",
+   "raw_value": "-22689705",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-283285",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001814215.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-25-283285:None",
+    "sha256": "44c2af882d035d148586f8b4fd47d69f9066c701401091e1ec6978b91b43eb93",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-22765563",
+   "raw_value": "-22765563",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-127209",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001814215.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-24-127209:None",
+    "sha256": "44c2af882d035d148586f8b4fd47d69f9066c701401091e1ec6978b91b43eb93",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-22689705",
+   "raw_value": "-22689705",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-283285",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001814215.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-25-283285:None",
+    "sha256": "44c2af882d035d148586f8b4fd47d69f9066c701401091e1ec6978b91b43eb93",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22765563",
+   "raw_value": "-22765563",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-127209",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017024127209/buru-20240930_htm.xml",
+    "locator": "xbrl:buru-20240930_htm.xml#F_4b9eadf8-322d-4ada-9a0e-6f5a83ba77c6",
+    "sha256": "4260481f9193548fac9937ed2661e0f6439d16e74e9c8aeee205956b03524e2f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22765563",
+   "raw_value": "-22765563",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-127209",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017024127209/buru-20240930_htm.xml",
+    "locator": "xbrl:buru-20240930_htm.xml#F_56bd5fa1-ee50-4570-8cb2-bf3aaa4629fc",
+    "sha256": "4260481f9193548fac9937ed2661e0f6439d16e74e9c8aeee205956b03524e2f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22765563",
+   "raw_value": "-22765563",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-054321",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231_htm.xml",
+    "locator": "xbrl:buru-20241231_htm.xml#F_a9eaaecd-27c7-4b98-8513-d922e32a9ff8[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "01bbe6a7d0c233ed92c669efdaee2dec9cad239f41c840b4726b2c41d01469f5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:DebtInstrumentAxis": "buru:SeniorConvertibleNotesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "75857",
+   "raw_value": "75857",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-054321",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231_htm.xml",
+    "locator": "xbrl:buru-20241231_htm.xml#F_17bed795-ce08-4232-b78c-27f1d67529b0[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "01bbe6a7d0c233ed92c669efdaee2dec9cad239f41c840b4726b2c41d01469f5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22689706",
+   "raw_value": "-22689706",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054321",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231_htm.xml",
+    "locator": "xbrl:buru-20241231_htm.xml#F_a4653839-6665-447c-b45c-ed1737a8da5f",
+    "sha256": "01bbe6a7d0c233ed92c669efdaee2dec9cad239f41c840b4726b2c41d01469f5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22689705",
+   "raw_value": "-22689705",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-283285",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000119312525283285/buru-20250930_htm.xml",
+    "locator": "xbrl:buru-20250930_htm.xml#F_ad570f7f-b83a-4d98-9d8a-dbbf78ed3463",
+    "sha256": "23620f337f10c86cf570bbed2af0a5804ced3a824ee46a4e289d8853deb61b43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001814215",
+   "entity": "NUBURU, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-22689705",
+   "raw_value": "-22689705",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-283285",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814215/000119312525283285/buru-20250930_htm.xml",
+    "locator": "xbrl:buru-20250930_htm.xml#F_e86d9d38-c524-4ccf-8e32-eb9790de8e56",
+    "sha256": "23620f337f10c86cf570bbed2af0a5804ced3a824ee46a4e289d8853deb61b43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-65d1ff7c66",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 281",
+   "locator": "buru-20241231.htm#block=281;char=193803",
+   "text": "\u200b \u200b Year Ended December 31, | \u200b 2024 2023 | (As Restated) | Revenue \u200b 152,127 2,085,532 | Cost of revenue 2,205,476 5,695,433 | Gross margin \u200b ( 2,053,349 ( 3,609,901 | Operating expenses: \u200b | Research and development \u200b 1,821,816 5,462,680 | Selling and marketing 468,074 1,539,690 | General and administrative \u200b 8,807,651 11,117,525 | Total operating expenses \u200b 11,097,541 18,119,895 | Loss from operations ( 13,150,890 ( 21,729,796 | Interest income 17,166 117,372 | Interest expense ( 3,346,896 ( 864,535 | Change in fair value of warrant liabilities 2,109,904 1,766,513 | Change in fair value of derivative liability 141,100 \u2014 | Loss on extinguishment of debt ( 20,504,307 \u2014 | Other income, net \u200b 218,169 \u2014 | Loss before provision for income taxes ( 34,515,754 ( 20,710,446 | Provision for income taxes \u2014 \u2014 | Net loss \u200b ( 34,515,754 ( 20,710,446 | Net loss per common share, basic and diluted (1) \u200b ( 5.91 ( 0.63 | Weighted-average common shares used to compute net loss per common share, basic and diluted (1) \u200b 5,837,286 33,064,250",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-1cc36b9929",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 207",
+   "locator": "buru-20241231.htm#block=207;char=152615",
+   "text": "\u200b \u200b Year Ended December 31, \u200b | \u200b 2024 2023 $ Change | (As Restated) | Revenue 152,127 2,085,532 \u200b (1,933,405 | Cost of revenue 2,205,476 5,695,433 (3,489,957 | Gross margin \u200b (2,053,349 (3,609,901 \u200b 1,556,552 | Operating expenses: \u200b \u200b | Research and development \u200b 1,821,816 5,462,680 \u200b (3,640,864 | Selling and marketing 468,074 1,539,690 (1,071,616 | General and administrative \u200b 8,807,651 11,117,525 \u200b (2,309,874 | Total operating expenses \u200b 11,097,541 18,119,895 \u200b (7,022,354 | Loss from operations (13,150,890 (21,729,796 8,578,906 | Interest income 17,166 117,372 (100,206 | Interest expense (3,346,896 (864,535 (2,482,361 | Change in fair value of warrant liabilities 2,109,904 1,766,513 343,391 | Change in fair value of derivative liability 141,100 \u2014 141,100 | Loss on extinguishment of debt (20,504,307 \u2014 (20,504,307 | Other income, net \u200b 218,169 \u2014 \u200b 218,169 | Loss before provision for income taxes (34,515,754 (20,710,446 (13,805,308 | Provision for income taxes \u2014 \u2014 \u2014 | Net loss \u200b (34,515,754 (20,710,446 \u200b (13,805,308",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-ba667aa5fa",
+   "accession": "0001193125-25-283285",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000119312525283285/buru-20250930.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 29",
+   "locator": "buru-20250930.htm#block=29;char=8986",
+   "text": "Nine Months Ended September 30, | 2025 2024 | Cash Flows from Operating Activities: | Net loss ( 51,257,996 ( 22,689,705 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 446,449 596,256 | Stock-based compensation 1,002,154 1,512,292 | Inventory reserve adjustments \u2014 28,012 | Amortization of debt discount \u2014 2,218,506 | Amortization of deferred financing costs 28,433 551,431 | Debt issuance costs expensed under fair value option 304,380 \u2014 | Operating lease right-of-use asset \u2014 285,476 | Change in fair value of warrant liabilities 1,282,284 ( 2,156,186 | Change in fair value of derivative liability ( 37,900 ( 141,100 | Change in fair value of convertible note receivable (related party) 1,055,694 \u2014 | Change in fair value of notes payable (including $ 60,512 and nil with related parties, respectively) 1,211,173 \u2014 | Change in fair value of SEPA liability 906,950 \u2014 | Change in fair value of claims settlement liability ( 2,584,724 \u2014 | Loss on issuance of warrants 8,756,303 \u2014 | Loss on issuance of notes payable 1,917,562 \u2014 | Loss on issuance of SEPA 2,582,724 \u2014 | Loss on extinguishment of accounts payable 6,513,554 \u2014 | Loss on extinguishment of notes payable (including $ 2,840,115 and $ 1,491,666 with related parties, respectively) 10,138,337 11,597,803 | SEPA fees and issuance costs 1,103,451 \u2014 | Gain on sale of intellectual property intangible assets ( 8,961,872 \u2014 | Loss on impairment of inventories, property and equipment",
+   "sha256": "2421539adb199f1e520bfbeb695b85ff4fbc5f005a72960177125ed28029d7a5"
+  },
+  {
+   "evidence_id": "ev-86ea648e2d",
+   "accession": "0000950170-25-054316",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054316/buru-20250411.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 22",
+   "locator": "buru-20250411.htm#block=22;char=5993",
+   "text": "Three Months Ended June 30, 2024 | Originally Reported Junior Note Debt Issuance Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 2,111,018 (170,570 - 1,940,448 | Interest expense 941,614 170,570 3,769 1,115,953 | Loss on extinguishment of debt 10,346,108 - (52,274 10,293,834 | Loss before provision for income taxes (12,687,388 - 48,505 (12,638,883 | Net loss and comprehensive loss (12,687,388 - 48,505 (12,638,883 | Net loss per common share, basic and diluted (7.60 - 0.03 (7.57",
+   "sha256": "a9c8b996f7b52c5d202a67f0c2e95bdb5c686c13af5cc5cf99dfdfa8395e332e"
+  },
+  {
+   "evidence_id": "ev-045d9c093f",
+   "accession": "0000950170-25-054316",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054316/buru-20250411.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 23",
+   "locator": "buru-20250411.htm#block=23;char=6005",
+   "text": "Six Months Ended June 30, 2024 | Originally Reported Junior Note Debt Issuance Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 5,000,363 (407,120 - 4,593,243 | Interest expense 1,892,481 407,120 8,214 2,307,815 | Loss on extinguishment of debt 10,346,108 - (52,274 10,293,834 | Loss before provision for income taxes (18,388,041 - 44,060 (18,343,981 | Net loss and comprehensive loss (18,388,041 - 44,060 (18,343,981 | Net loss per common share, basic and diluted (14.18 - 0.03 (14.15",
+   "sha256": "a9c8b996f7b52c5d202a67f0c2e95bdb5c686c13af5cc5cf99dfdfa8395e332e"
+  },
+  {
+   "evidence_id": "ev-ff8b3000d2",
+   "accession": "0000950170-25-054316",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054316/buru-20250411.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 24",
+   "locator": "buru-20250411.htm#block=24;char=6017",
+   "text": "Three Months Ended September 30, 2024 | Originally Reported Junior Note Debt Issuance Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 1,941,085 (144,311 - 1,796,774 | Interest expense 929,046 144,311 3,250 1,076,607 | Loss on extinguishment of debt 1,339,017 - (35,048 1,303,969 | Loss before provision for income taxes (4,377,522 - 31,797 (4,345,725 | Net loss and comprehensive loss (4,377,522 - 31,797 (4,345,725 | Net loss per common share, basic and diluted (1.12 - 0.01 (1.11",
+   "sha256": "a9c8b996f7b52c5d202a67f0c2e95bdb5c686c13af5cc5cf99dfdfa8395e332e"
+  },
+  {
+   "evidence_id": "ev-4b471f75c4",
+   "accession": "0000950170-25-054316",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054316/buru-20250411.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 25",
+   "locator": "buru-20250411.htm#block=25;char=6029",
+   "text": "Nine Months Ended September 30, 2024 | Originally Reported Junior Note Debt Issuance Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 6,941,448 (551,431 - 6,390,017 | Interest expense 2,821,527 551,431 11,464 3,384,422 | Loss on extinguishment of debt 11,685,125 - (87,322 11,597,803 | Loss before provision for income taxes (22,765,563 - 75,857 (22,689,706 | Net loss and comprehensive loss (22,765,563 - 75,857 (22,689,706 | Net loss per common share, basic and diluted (10.45 - 0.03 (10.41",
+   "sha256": "a9c8b996f7b52c5d202a67f0c2e95bdb5c686c13af5cc5cf99dfdfa8395e332e"
+  },
+  {
+   "evidence_id": "ev-b07917c709",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 482",
+   "locator": "buru-20241231.htm#block=482;char=297341",
+   "text": "Three Months Ended June 30, 2024 | Originally Reported Junior Note Deferred Financing Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 2,111,018 ( 170,570 - 1,940,448 | Interest expense 941,614 170,570 3,769 1,115,953 | Loss on extinguishment of debt 10,346,108 - ( 52,274 10,293,834 | Loss before provision for income taxes ( 12,687,388 - 48,505 ( 12,638,883 | Net loss and comprehensive loss ( 12,687,388 - 48,505 ( 12,638,883 | Net loss per common share, basic and diluted ( 7.60 - 0.03 ( 7.57",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-3f6c00f5cf",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 483",
+   "locator": "buru-20241231.htm#block=483;char=297353",
+   "text": "Six Months Ended June 30, 2024 | Originally Reported Junior Note Deferred Financing Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 5,000,363 ( 407,120 - 4,593,243 | Interest expense 1,892,481 407,120 8,214 2,307,815 | Loss on extinguishment of debt 10,346,108 - ( 52,274 10,293,834 | Loss before provision for income taxes ( 18,388,041 - 44,060 ( 18,343,981 | Net loss and comprehensive loss ( 18,388,041 - 44,060 ( 18,343,981 | Net loss per common share, basic and diluted ( 14.18 - 0.03 ( 14.15",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-4e79e833b7",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 484",
+   "locator": "buru-20241231.htm#block=484;char=297365",
+   "text": "Three Months Ended September 30, 2024 | Originally Reported Junior Note Deferred Financing Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 1,941,085 ( 144,311 - 1,796,774 | Interest expense 929,046 144,311 3,250 1,076,607 | Loss on extinguishment of debt 1,339,017 - ( 35,048 1,303,969 | Loss before provision for income taxes ( 4,377,522 - 31,797 ( 4,345,725 | Net loss and comprehensive loss ( 4,377,522 - 31,797 ( 4,345,725 | Net loss per common share, basic and diluted ( 1.12 - 0.01 ( 1.11",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-8675c59063",
+   "accession": "0000950170-25-054321",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054321/buru-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 485",
+   "locator": "buru-20241231.htm#block=485;char=297377",
+   "text": "Nine Months Ended September 30, 2024 | Originally Reported Junior Note Deferred Financing Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 6,941,448 ( 551,431 - 6,390,017 | Interest expense 2,821,527 551,431 11,464 3,384,422 | Loss on extinguishment of debt 11,685,125 - ( 87,322 11,597,803 | Loss before provision for income taxes ( 22,765,563 - 75,857 ( 22,689,706 | Net loss and comprehensive loss ( 22,765,563 - 75,857 ( 22,689,706 | Net loss per common share, basic and diluted ( 10.45 - 0.03 ( 10.41",
+   "sha256": "79ee9a0e5c7c383b658e18125d3e875d5b7a77ed1d9759939bcad6103162b301"
+  },
+  {
+   "evidence_id": "ev-f18108fd22",
+   "accession": "0000950170-25-054316",
+   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000095017025054316/buru-20250411.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 20",
+   "locator": "buru-20250411.htm#block=20;char=5970",
+   "text": "Year Ended December 31, 2023 | Originally Reported Junior Note Debt Issuance Cost Restatement Adjustment Senior Convertible Notes Restatement Adjustment As Restated | General and administrative 11,223,449 (105,924 - 11,117,525 | Interest expense 754,549 105,924 4,062 864,535 | Loss before provision for income taxes (20,706,384 - (4,062 (20,710,446 | Net loss and comprehensive loss (20,706,384 - (4,062 (20,710,446 | Net loss per common share, basic and diluted (0.63 - - (0.63",
+   "sha256": "a9c8b996f7b52c5d202a67f0c2e95bdb5c686c13af5cc5cf99dfdfa8395e332e"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 7
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0000950170-24-127209 10-Q 2024-11-14",
+      "0000950170-25-054321 10-K 2025-04-15",
+      "0000950170-25-061247 10-K/A 2025-04-30",
+      "0000950170-25-075392 10-Q 2025-05-20",
+      "0000950170-25-093986 10-Q/A 2025-07-03",
+      "0000950170-25-109054 10-Q 2025-08-14",
+      "0001193125-25-283285 10-Q 2025-11-14",
+      "0001193125-26-134922 10-K 2026-03-31"
+     ],
+     "excluded_count": 32,
+     "excluded_sample": [
+      [
+       "0001140361-26-045930",
+       "10-Q/A",
+       "2026-11-30",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-472658",
+       "10-Q",
+       "2026-11-23",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-396895",
+       "10-Q/A",
+       "2026-09-22",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-352609",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-24-116747",
+     "8-K",
+     "2024-10-24",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-24-127209",
+     "10-Q",
+     "2024-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-054321",
+     "10-K",
+     "2025-04-15",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-054316",
+     "8-K",
+     "2025-04-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-090023",
+     "8-K",
+     "2025-06-25",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-25-283285",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [
+    [
+     "0001193125-26-393238",
+     "8-K",
+     "2026-09-16",
+     "filed after as_of"
+    ]
+   ],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-65d1ff7c66",
+     "score": 21,
+     "accession": "0000950170-25-054321",
+     "block": 281,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1cc36b9929",
+     "score": 17,
+     "accession": "0000950170-25-054321",
+     "block": 207,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ba667aa5fa",
+     "score": 17,
+     "accession": "0001193125-25-283285",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-86ea648e2d",
+     "score": 15,
+     "accession": "0000950170-25-054316",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-045d9c093f",
+     "score": 15,
+     "accession": "0000950170-25-054316",
+     "block": 23,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff8b3000d2",
+     "score": 15,
+     "accession": "0000950170-25-054316",
+     "block": 24,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4b471f75c4",
+     "score": 15,
+     "accession": "0000950170-25-054316",
+     "block": 25,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b07917c709",
+     "score": 15,
+     "accession": "0000950170-25-054321",
+     "block": 482,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3f6c00f5cf",
+     "score": 15,
+     "accession": "0000950170-25-054321",
+     "block": 483,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4e79e833b7",
+     "score": 15,
+     "accession": "0000950170-25-054321",
+     "block": 484,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8675c59063",
+     "score": 15,
+     "accession": "0000950170-25-054321",
+     "block": 485,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f18108fd22",
+     "score": 13,
+     "accession": "0000950170-25-054316",
+     "block": 20,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E43": 22
+  },
+  "total": 941
+ },
+ "sec_requests_this_run": {
+  "network": 22,
+  "cache_hit": 2
+ }
+}

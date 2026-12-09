@@ -1,0 +1,68 @@
+{
+ "seed": 20261211,
+ "rule": "seeded sample of company_tickers (unique CIK); first 5 unused with a 10-K for a fiscal year ending in 2024 and a later 10-K filed by 2026-06-30; period start = previous 10-K end + 1 day when that gap is about one year, otherwise end minus one year plus one day",
+ "log": [
+  [
+   "ATCMF",
+   "no FY2024 10-K"
+  ],
+  [
+   "CAPS",
+   "PICK"
+  ],
+  [
+   "DGICA",
+   "PICK"
+  ],
+  [
+   "MYSZ",
+   "PICK"
+  ],
+  [
+   "MCHX",
+   "PICK"
+  ],
+  [
+   "ZVIA",
+   "PICK"
+  ]
+ ],
+ "picked": [
+  {
+   "cik": "0000887151",
+   "ticker": "CAPS",
+   "title": "Capstone Holding Corp.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31",
+   "note": "previous 10-K was FY2018 (reporting gap); start set to end minus one year plus one day"
+  },
+  {
+   "cik": "0000800457",
+   "ticker": "DGICA",
+   "title": "DONEGAL GROUP INC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001211805",
+   "ticker": "MYSZ",
+   "title": "My Size, Inc.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001224133",
+   "ticker": "MCHX",
+   "title": "MARCHEX INC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001854139",
+   "ticker": "ZVIA",
+   "title": "Zevia PBC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  }
+ ]
+}

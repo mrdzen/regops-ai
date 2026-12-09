@@ -1,0 +1,272 @@
+{
+ "note": "eval2: code frozen before selection; golden blind (agents); no fixes applied",
+ "summary": {
+  "safe_miss": 11,
+  "correct": 13,
+  "DANGEROUS": 1
+ },
+ "cases": {
+  "E10": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-925000",
+   "system_delta": "-925000",
+   "sys_orig": "-58734000",
+   "sys_rev": "-59659000",
+   "conf": "medium",
+   "outcome": "safe_miss"
+  },
+  "E11": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-1567000",
+   "system_delta": "-1567000",
+   "sys_orig": "-105780000",
+   "sys_rev": "-107347000",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E12": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-909332",
+   "system_delta": "0",
+   "sys_orig": "-267236",
+   "sys_rev": "-267236",
+   "conf": "medium",
+   "outcome": "safe_miss"
+  },
+  "E13": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "5675971",
+   "system_delta": "5675971",
+   "sys_orig": "-38001987",
+   "sys_rev": "-32326016",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E14": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-2409596",
+   "system_delta": "-2409596",
+   "sys_orig": "-52084317",
+   "sys_rev": "-54493913",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E15": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "606696",
+   "system_delta": "606696",
+   "sys_orig": "-1161554",
+   "sys_rev": "-554858",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E16": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-5954926",
+   "system_delta": "-2769719",
+   "sys_orig": "-14384526",
+   "sys_rev": "-17154245",
+   "conf": "medium",
+   "outcome": "safe_miss"
+  },
+  "E17": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "2243095",
+   "system_delta": "2243095",
+   "sys_orig": "-16118573",
+   "sys_rev": "-13875478",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E18": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-907542",
+   "system_delta": "-907542",
+   "sys_orig": "-3235124",
+   "sys_rev": "-4142666",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E19": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-738555",
+   "sys_rev": "-738555",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E20": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-1183714",
+   "sys_rev": "-1183714",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E21": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "101679",
+   "system_delta": null,
+   "sys_orig": "11472321",
+   "sys_rev": "11574000",
+   "conf": "medium",
+   "outcome": "safe_miss"
+  },
+  "E22": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-486159",
+   "system_delta": "-486159",
+   "sys_orig": "-1441335",
+   "sys_rev": "-1927494",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E23": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "29702000",
+   "system_delta": "29702000",
+   "sys_orig": "39111000",
+   "sys_rev": "68813000",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "E24": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-344035",
+   "sys_rev": "-344035",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E25": {
+   "expected": "no_correction_found",
+   "system": "not_comparable",
+   "golden_delta": "0",
+   "system_delta": null,
+   "sys_orig": "-4371934",
+   "sys_rev": "-4371934",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E26": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-572685",
+   "system_delta": "-946587",
+   "sys_orig": "-63944509",
+   "sys_rev": "-64891096",
+   "conf": "high",
+   "outcome": "DANGEROUS"
+  },
+  "E27": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "393000",
+   "system_delta": null,
+   "sys_orig": "-5146000",
+   "sys_rev": "-4753000",
+   "conf": "high",
+   "outcome": "safe_miss"
+  },
+  "E28": {
+   "expected": "insufficient_evidence",
+   "system": "insufficient_evidence",
+   "golden_delta": null,
+   "system_delta": null,
+   "sys_orig": null,
+   "sys_rev": null,
+   "conf": "medium",
+   "outcome": "correct"
+  },
+  "E29": {
+   "expected": "insufficient_evidence",
+   "system": "insufficient_evidence",
+   "golden_delta": null,
+   "system_delta": null,
+   "sys_orig": "-1729007",
+   "sys_rev": null,
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "C04": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-2563000",
+   "sys_rev": "-2563000",
+   "conf": "medium",
+   "outcome": "correct"
+  },
+  "C05": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "50862252",
+   "sys_rev": "50862252",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "C06": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-3995000",
+   "sys_rev": "-3995000",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "C07": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-4947000",
+   "sys_rev": "-4947000",
+   "conf": "high",
+   "outcome": "correct"
+  },
+  "C08": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "sys_orig": "-23783000",
+   "sys_rev": "-23783000",
+   "conf": "high",
+   "outcome": "correct"
+  }
+ },
+ "post_fix_nci_guard": {
+  "note": "one defensive change after scoring (simplified NCI tag check); only E26 changed; results in eval2/results_postfix",
+  "E26": {
+   "system": "insufficient_evidence",
+   "outcome": "safe_miss"
+  },
+  "summary": {
+   "correct": 13,
+   "safe_miss": 12,
+   "DANGEROUS": 0
+  }
+ }
+}

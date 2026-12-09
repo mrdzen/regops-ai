@@ -1,0 +1,385 @@
+{
+ "report": {
+  "case_id": "P01_PRE",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:57+00:00",
+  "as_of": "2025-04-02",
+  "status": "insufficient_evidence",
+  "comparison_id": "P01_PRE:single-version",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "P01_PRE:single-version",
+   "case_id": "P01_PRE",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0001820875",
+    "entity": "CXApp Inc.",
+    "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+    "period": {
+     "kind": "instant",
+     "start": null,
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1666000",
+    "raw_value": "1666000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001829126-24-007426",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+     "locator": "xbrl:cxappinc_10q_htm.xml#Fact001502",
+     "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001820875",
+   "entity": null,
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001820875.json",
+    "locator": "companyfacts:us-gaap:AccruedLiabilitiesCurrentAndNoncurrent:USD:0001829126-24-007426:CY2024Q3I",
+    "sha256": "ec225d3cbc8900aa63267fca135763337176627a5cbab919f7539026df0a1595",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "cxai:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact000098",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001820875",
+   "entity": "CXApp Inc.",
+   "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+   "period": {
+    "kind": "instant",
+    "start": null,
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1666000",
+   "raw_value": "1666000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001829126-24-007426",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q_htm.xml",
+    "locator": "xbrl:cxappinc_10q_htm.xml#Fact001502",
+    "sha256": "70b92b0c1870003f8cf07bda01a74834c0e981fb456029d6a402a357b38262fe",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-15b0160102",
+   "accession": "0001829126-24-007426",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 17",
+   "locator": "cxappinc_10q.htm#block=17;char=3184",
+   "text": "Successor Predecessor | (unaudited) | Nine Months Ended September 30, 2024 Period from March 15, 2023 to September 30, 2023 Period from January 1, 2023 to March 14, 2023 | Operating activities | Net loss ( 15,430 ( 10,531 ( 4,380 | Adjustments to reconcile net loss to net cash used in operating activities | Depreciation and amortization 64 52 228 | Amortization of intangible assets 2,049 1,510 806 | Amortization of right-of-use asset 297 200 40 | Deferred income taxes ( 513 ( 2,957 - | Provision for credit loss expense - ( 11 | Amortization of debt discount and deferred financing cost 678 - - | Accrued interest expense on promissory note and convertible debt 340 - - | Accrued monitoring fee on promissory note 408 - - | Stock-based compensation expense 2,345 857 158 | Loss on debt extinguishment 535 - - | (Gain) loss on foreign currency transactions 48 20 ( 32 | Change in fair value of derivative liability 3,575 5,134 - | Change in operating assets and liabilities: | Accounts receivable and other receivables 1,696 1,400 ( 857 | Prepaid expenses and other current assets 111 339 ( 20 | Other assets - ( 37 - | Accounts payable ( 200 494 ( 796 | Accrued liabilities 214 ( 4,666 ( 787 | Operating lease liabilities ( 310 ( 202 ( 38 | Deferred revenue ( 536 ( 539 534 | Net cash used in operating activities ( 4,629 ( 8,937 ( 5,144 | Investing activities | Purchases of property and equipment ( 30 ( 47 ( 9 | Investment in capitalized software - - ( 45 | Cash acquired in connection with B",
+   "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea"
+  },
+  {
+   "evidence_id": "ev-15cd9bcb09",
+   "accession": "0001829126-24-007426",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 243",
+   "locator": "cxappinc_10q.htm#block=243;char=120031",
+   "text": "2.1 (1) Agreement and Plan of Merger, dated as of September 25, 2022, by and among KINS Technology Group Inc., Inpixon, CXApp Holding Corp. and KINS Merger Sub Inc. | 2.2 (1) Separation and Distribution Agreement, dated as of September 25, 2022, by and among KINS Technology Group Inc., Inpixon, CXApp Holding Corp. and Design Reactor, Inc. | 2.3 (1) Sponsor Support Agreement, dated as of September 25, 2022, by and among KINS Capital LLC, KINS Technology Group Inc., Inpixon and CXApp Holding Corp. | 3.1 (2) Amended and Restated Certificate of Incorporation of the Company. | 3.2* Amended and Restated Bylaws of the Company, effective as of November 8, 2024. | 4.1 Warrant Agreement, dated as of December 14, 2020, by and between KINS and Continental Stock Transfer & Trust Company, as warrant agent (incorporated herein by reference from Exhibit 4.1 on KINS\u2019 Form 8-K, filed December 21, 2020). | 4.2 (2) Specimen CXApp Inc. Class A Common Stock Certificate. | 4.3 (2) Specimen CXApp Inc. Class C Common Stock Certificate. | 4.4 (2) Specimen Warrant Certificate of the Company. | 10.1 (2)(#) Employee Matters Agreement, dated March 14, 2023, by and among KINS, KINS Merger Sub Inc., Inpixon, and Legacy CXApp. | 10.2 (2) Tax Matters Agreement, dated March 14, 2023, by and among KINS, Inpixon, and Legacy CXApp. | 10.3 (2) Transition Services Agreement, dated March 14, 2023, by and between Inpixon and Legacy CXApp. | 10.4 (2)(#) Consulting Agreement, dated March 14, 2023, by and between Design",
+   "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea"
+  },
+  {
+   "evidence_id": "ev-2d358ff801",
+   "accession": "0001829126-24-007426",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q text block 176",
+   "locator": "cxappinc_10q.htm#block=176;char=86251",
+   "text": "Loss contingencies considered remote are generally not disclosed, unless they involve guarantees, in which case the guarantees would be disclosed. There can be no assurance that such matters will not materially and adversely affect the Company\u2019s business, financial position, and results of operations or cash flows. NOTE 18 \u2013 Subsequent Events During October 2024, the Company issued a total of 394,869 shares of the Company\u2019s Class A Common Stock in exchange for $ 500 thousand of convertible debt related to convertible Pre-Paid Purchase #1, and none for convertible Pre-Paid Purchase #2. Shares issued are valued at a price disclosed in Note 12 \u2013 Convertible Debt. Stockholder Quorum Requirement On November 8, 2024, the Board acted by unanimous consent to amend and restate our bylaws and reduce our quorum requirement, effective immediately.",
+   "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea"
+  },
+  {
+   "evidence_id": "ev-170171f4a9",
+   "accession": "0001829126-24-007426",
+   "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q text block 177",
+   "locator": "cxappinc_10q.htm#block=177;char=87099",
+   "text": "Following the amendment, our quorum requirement was reduced from stockholders holding at least fifty percent (50%) of the issued and outstanding shares to stockholders holding at least thirty-three and one third percent (33.3%) of the issued and outstanding shares. A 33.3% quorum is the lowest quorum requirement permitted under Delaware law and Nasdaq. The Board approved the reduction because it had found it exceedingly difficult to satisfy our former quorum requirement, which is necessary to constitute a valid and duly called meeting of our stockholders. The foregoing description of the Amended and Restated Bylaws of the Company does not purport to be complete and is subject to, and qualified in its entirety by, the full text of the Bylaws, a copy of which are attached hereto as Exhibit 3.2 and incorporated herein by reference. 31 Item 2.",
+   "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:AccruedLiabilitiesCurrent",
+    "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+    "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "instant",
+      "start": null,
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001829126-24-007426 10-Q 2024-11-12"
+     ],
+     "excluded_count": 28,
+     "excluded_sample": [
+      [
+       "0001829126-26-012042",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-008907",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-005103",
+       "10-Q",
+       "2026-05-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-26-002840",
+       "10-K",
+       "2026-03-30",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-009077",
+       "10-Q",
+       "2025-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-006141",
+       "10-Q",
+       "2025-08-13",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-003841",
+       "10-Q",
+       "2025-05-20",
+       "filed after as_of"
+      ],
+      [
+       "0001829126-25-002438",
+       "10-K",
+       "2025-04-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ],
+   "html_fallback": []
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001829126-24-007426",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [
+    [
+     "0001829126-25-002437",
+     "8-K",
+     "2025-04-07",
+     "filed after as_of"
+    ]
+   ],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-15b0160102",
+     "score": 13,
+     "accession": "0001829126-24-007426",
+     "block": 17,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-15cd9bcb09",
+     "score": 2,
+     "accession": "0001829126-24-007426",
+     "block": 243,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2d358ff801",
+     "score": 1,
+     "accession": "0001829126-24-007426",
+     "block": 176,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-170171f4a9",
+     "score": 1,
+     "accession": "0001829126-24-007426",
+     "block": 177,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 6
+ }
+}

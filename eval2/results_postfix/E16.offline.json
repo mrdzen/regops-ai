@@ -1,0 +1,1226 @@
+{
+ "report": {
+  "case_id": "E16",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:28+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E16:0001213900-24-100243->0001213900-25-032301",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E16:0001213900-24-100243->0001213900-25-032301",
+   "case_id": "E16",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001881551",
+    "entity": "SOLIDION TECHNOLOGY, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-14384526",
+    "raw_value": "-14384526",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-100243",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390024100243/ea0218514-10q_solidion_htm.xml",
+     "locator": "xbrl:ea0218514-10q_solidion_htm.xml#ixv-7865",
+     "sha256": "48c7cbfdcb5472aa9834b17dde1c91e4c01a80b598605dd8dc77a162f356b3dc",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001881551",
+    "entity": "SOLIDION TECHNOLOGY, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-17154245",
+    "raw_value": "-17154245",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-032301",
+     "form": "10-K",
+     "filed": "2025-04-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+     "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13548",
+     "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-2769719",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001213900-25-032301"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001881551",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-100243",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881551.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-100243:None",
+    "sha256": "4c810c64368967ce5411cdb176016a594c3fe60fe4114e4cfd22225146e974eb",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881551.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-032301:None",
+    "sha256": "4c810c64368967ce5411cdb176016a594c3fe60fe4114e4cfd22225146e974eb",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881551.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-112830:None",
+    "sha256": "4c810c64368967ce5411cdb176016a594c3fe60fe4114e4cfd22225146e974eb",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-20339452",
+   "raw_value": "-20339452",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881551.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-26-044126:None",
+    "sha256": "4c810c64368967ce5411cdb176016a594c3fe60fe4114e4cfd22225146e974eb",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-20339452",
+   "raw_value": "-20339452",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-045227",
+    "form": "S-1/A",
+    "filed": "2026-04-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881551.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-26-045227:None",
+    "sha256": "4c810c64368967ce5411cdb176016a594c3fe60fe4114e4cfd22225146e974eb",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-100243",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390024100243/ea0218514-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0218514-10q_solidion_htm.xml#ixv-7971",
+    "sha256": "48c7cbfdcb5472aa9834b17dde1c91e4c01a80b598605dd8dc77a162f356b3dc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-100243",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390024100243/ea0218514-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0218514-10q_solidion_htm.xml#ixv-7865",
+    "sha256": "48c7cbfdcb5472aa9834b17dde1c91e4c01a80b598605dd8dc77a162f356b3dc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13606[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13546[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2769719",
+   "raw_value": "-2769719",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13613[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2769719",
+   "raw_value": "-2769719",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13547[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13622",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-032301",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025032301/ea0231394-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0231394-10k_solidion_htm.xml#ixv-13548",
+    "sha256": "26aee0e21d9daf22d8c5d5fd9c7bda352b457fd2949f3233dd3748d930b1df08",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8419",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8707[srt:RestatementAxis=sti:AsReportedMember]",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8708[srt:RestatementAxis=sti:AsReportedMember]",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2769719",
+   "raw_value": "-2769719",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8714[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2769719",
+   "raw_value": "-2769719",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8690[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-17154245",
+   "raw_value": "-17154245",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8586",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-112830",
+    "form": "10-Q",
+    "filed": "2025-11-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion_htm.xml",
+    "locator": "xbrl:ea0262556-10q_solidion_htm.xml#ixv-8689[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "4b781646bd763df5faadeef51b1cee32d70d0c8d7cdedda7b25e7df207158f32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19424[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5954926",
+   "raw_value": "-5954926",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19425[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-20339452",
+   "raw_value": "-20339452",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19426",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14384526",
+   "raw_value": "-14384526",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19711[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5954926",
+   "raw_value": "-5954926",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19712[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001881551",
+   "entity": "SOLIDION TECHNOLOGY, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-20339452",
+   "raw_value": "-20339452",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-044126",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion_htm.xml",
+    "locator": "xbrl:ea0276988-10k_solidion_htm.xml#ixv-19713[srt:RestatementAxis=sti:AsRestatedMember]",
+    "sha256": "43bdaca4004fe27c30ff0627a6f62058db2ee719ad402729c72549d10937d809",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-6897ede3b6",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 527",
+   "locator": "ea0276988-10k_solidion.htm#block=527;char=301455",
+   "text": "For the Three Months Ended June 30, 2024 (Unaudited) | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities 24,966,700 ( 103,990 24,862,710 | Loss on issuance of Common Stock and Warrants - - - | Interest income 171 - 171 | Interest expense ( 19,184 - ( 19,184 | Other income (expense) 4,038 - 4,038 | Total other income (expense) 24,951,725 ( 103,990 24,847,735 | Net income (loss) before income tax provision 22,018,416 ( 103,990 21,914,426 | Income tax provision - - - | Net Income (loss) 22,018,416 ( 103,990 21,914,426 | Weighted average number of shares of common stock outstanding, basic 1,738,272 100,255 1,838,527 | Basic net income (loss) per share of common stock 12.67 - 11.92 | Diluted net income (loss) 22,018,416 ( 12,029,950 9,884,476 | Weighted average number of shares of common stock outstanding, diluted 1,923,190 50,191 1,973,381 | Diluted net income (loss) per share of common stock 11.45 - 5.01",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-f3162258dd",
+   "accession": "0001213900-25-112830",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390025112830/ea0262556-10q_solidion.htm",
+   "filed": "2025-11-20",
+   "section": "10-Q table block 15",
+   "locator": "ea0262556-10q_solidion.htm#block=15;char=4651",
+   "text": "For the Three Months Ended September 30, For the Nine Months Ended September 30, | 2025 2024 2025 2024 (Restated) | Net sales 9,350 - 13,350 - | Cost of goods sold 4,321 - 6,648 - | Gross profit 5,029 - 6,702 - | Operating Expenses | Research and development 523,569 459,805 2,276,161 1,589,577 | Selling, general and administrative 1,224,360 3,733,201 4,393,234 9,296,074 | Total operating expenses 1,747,929 4,193,006 6,669,395 10,885,651 | Operating loss ( 1,742,900 ( 4,193,006 ( 6,662,693 ( 10,885,651 | Other Income (Expense) | Change in fair value of derivative liabilities ( 2,237,050 7,232,835 9,964,250 24,017,035 | Issuance of common stock and warrants - ( 9,654,799 - ( 30,245,516 | Interest income 176 1,573 18,333 2,055 | Interest expense ( 112,371 ( 22,910 ( 331,264 ( 45,833 | Other income (expense) - ( 372 - 3,665 | Total other income (expense) ( 2,349,245 ( 2,443,673 9,651,319 ( 6,268,594 | Net income (loss) before provision for income taxes ( 4,092,145 ( 6,636,679 2,988,626 ( 17,154,245 | Provision for income taxes - - - - | Net Income (loss) ( 4,092,145 ( 6,636,679 2,988,626 ( 17,154,245 | Weighted average number of shares of common stock outstanding, basic 3,076,486 2,056,172 3,027,298 1,816,372 | Basic net income (loss) per share of common stock ( 1.33 ( 3.23 0.99 ( 9.44 | Weighted average number of shares of common stock outstanding, diluted 3,076,486 2,056,172 4,999,099 1,816,372 | Diluted net income (loss) per share of common stock ( 1.33 ( 3.23 0.60 ( 9.44",
+   "sha256": "16c5e5dd76a84e682d88e2033f5b1caaa18a39f0b53c8b769e192ed7cf98ed7f"
+  },
+  {
+   "evidence_id": "ev-9758176eb3",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 525",
+   "locator": "ea0276988-10k_solidion.htm#block=525;char=301283",
+   "text": "For the Six Months Ended June 30, 2024 (Unaudited) | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities 16,784,200 ( 103,990 16,680,210 | Loss on issuance of Common Stock and Warrants ( 17,820,998 ( 2,769,719 ( 20,590,717 | Interest income 482 - 482 | Interest expense ( 22,923 - ( 22,923 | Other income (expense) 4,037 - 4,037 | Total other income (expense) ( 1,055,202 ( 2,873,709 ( 3,928,911 | Net income (loss) before income tax provision ( 7,747,847 ( 2,873,709 ( 10,621,556 | Income tax provision - - - | Net Income (loss) ( 7,747,847 ( 2,873,709 ( 10,621,556 | Weighted average number of shares of common stock outstanding, basic 1,651,120 62,547 1,713,667 | Basic net income (loss) per share of common stock ( 4.69 - ( 6.20",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-4a874e192e",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 529",
+   "locator": "ea0276988-10k_solidion.htm#block=529;char=301646",
+   "text": "For the Nine Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities 24,017,035 ( 2,433,060 21,583,975 | Loss on issuance of Common Stock and Warrants ( 27,475,797 ( 3,521,866 ( 30,997,663 | Interest income 2,055 - 2,055 | Interest expense ( 45,833 - ( 45,833 | Other income (expense) 3,665 - 3,665 | Total other income (expense) ( 3,498,875 ( 5,954,926 ( 9,453,801 | Net income (loss) before income tax provision ( 14,384,526 ( 5,954,926 ( 20,339,452 | Income tax provision - - - | Net Income (loss) ( 14,384,526 ( 5,954,926 ( 20,339,452 | Weighted average number of shares of common stock outstanding, basic 1,764,630 113,833 1,878,463 | Basic net income (loss) per share of common stock ( 8.15 - ( 10.83",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-5941da5e96",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 531",
+   "locator": "ea0276988-10k_solidion.htm#block=531;char=301823",
+   "text": "For the Three Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities 7,232,835 ( 2,329,070 4,903,765 | Loss on issuance of Common Stock and Warrants ( 9,654,799 ( 752,147 ( 10,406,946 | Interest income 1,573 - 1,573 | Interest expense ( 22,910 - ( 22,910 | Other income (expense) ( 372 - ( 372 | Total other income (expense) ( 2,443,673 ( 3,081,217 ( 5,524,890 | Net income (loss) before income tax provision ( 6,636,679 ( 3,081,217 ( 9,717,896 | Income tax provision - - - | Net Income (loss) ( 6,636,679 ( 3,081,217 ( 9,717,896 | Weighted average number of shares of common stock outstanding, basic and diluted 1,989,183 215,289 2,204,472 | Basic and diluted net income (loss) per share of common stock ( 3.34 - ( 4.41",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-27ca1fec57",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 533",
+   "locator": "ea0276988-10k_solidion.htm#block=533;char=301975",
+   "text": "For the Year Ended December 31, 2024 | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities 18,011,100 ( 5,735,883 12,275,217 | Los on issuance of Common Stock and Warrants ( 30,281,475 ( 752,147 ( 31,033,622 | Interest income 13,806 - 13,806 | Interest expense ( 366,963 - ( 366,963 | Other income (expense) ( 5,934 - ( 5,934 | Total other income (expense) ( 12,629,466 ( 6,488,030 ( 19,117,496 | Net income (loss) before income tax provision ( 25,929,003 ( 6,488,030 ( 32,417,033 | Income tax provision - - - | Net Income (loss) ( 25,929,003 ( 6,488,030 ( 32,417,033 | Weighted average number of shares of common stock outstanding, basic and diluted 1,993,662 58,046 2,051,708 | Basic and diluted net income (loss) per share of common stock ( 13.01 - ( 15.80",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-8908a72cd8",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 539",
+   "locator": "ea0276988-10k_solidion.htm#block=539;char=302664",
+   "text": "For the Three and Nine Months Ended September 30, 2024 (Unaudited) | Additional Stock Stockholders\u2019 | Paid-in Accumulated Subscription Equity | Capital Deficit Receivable (Deficit) | As Reported | Balance at January 1, 2024, after retroactive application of recapitalization 28,850,985 ( 25,445,506 ) \u2014 3,412,459 | Convertible note \u2013 stock issuance loss \u2014 \u2014 \u2014 \u2014 | Net Loss \u2014 ( 29,766,263 \u2014 ( 29,766,263 | Balance at March 31, 2024 79,158,563 ( 119,717,769 ( 80,241 ( 40,630,758 | Shares issued from exercise of Series B Warrants 14 \u2014 \u2014 34 | Net Income \u2014 22,018,416 \u2014 22,018,416 | Balance at June 30, 2024 79,610,239 ( 97,699,353 ( 80,241 ( 18,160,646 | Shares issued from exercise of Series A Warrants 162,007 \u2014 \u2014 162,054 | Shares issued from exercise of Series B Warrants 1,370 \u2014 \u2014 1,886 | Issuance of common stock for Forward Purchase Agreement ( 954 \u2014 \u2014 \u2014 | Forward Purchase Agreement \u2013 subscription receivable discount \u2014 \u2014 \u2014 \u2014 | Net Loss \u2014 ( 6,636,679 \u2014 ( 6,636,679 | Balance at September 30, 2024 85,617,896 ( 104,336,032 ( 80,241 ( 18,786,644 | Adjustments | Balance at January 1, 2024, after retroactive application of recapitalization \u2014 \u2014 \u2014 \u2014 | Convertible note \u2013 stock issuance loss 2,769,719 \u2014 \u2014 2,769,719 | Net Loss \u2014 ( 2,769,719 \u2014 ( 2,769,719 | Balance at March 31, 2024 2,769,719 ( 2,769,719 \u2014 \u2014 | Shares issued from exercise of Series B Warrants 103,990 \u2014 \u2014 103,990 | Net Loss \u2014 ( 103,990 \u2014 ( 103,990 | Balance at June 30, 2024 103,990 ( 103,990 \u2014 \u2014 | Shares issued from exercise of Ser",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-624b228431",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 481",
+   "locator": "ea0276988-10k_solidion.htm#block=481;char=280780",
+   "text": "Year Ended December 31, | 2025 2024 (Restated) | Net sales 13,350 - | Cost of goods sold 6,648 - | Gross profit 6,702 - | Operating Expenses | Research and development 3,422,897 2,375,163 | Selling, general and administrative 9,504,711 10,924,374 | Total operating expenses 12,927,608 13,299,537 | Operating loss ( 12,920,906 ( 13,299,537 | Other Income (Expense) | Change in fair value of derivative liabilities ( 28,250,727 12,275,217 | Loss on issuance of common stock and warrants - ( 31,033,622 | Interest income 19,094 13,806 | Interest expense ( 108,971 ( 366,963 | Other income (expense) 257,510 ( 5,934 | Total other expense ( 28,083,094 ( 19,117,496 | Net loss before provision for income taxes ( 41,004,000 ( 32,417,033 | Provision for income taxes - - | Net loss ( 41,004,000 ( 32,417,033 | Weighted average number of shares of common stock outstanding \u2013 basic and diluted 3,946,294 2,051,708 | Basic and diluted net loss per share of common stock ( 10.39 ( 15.80",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-1634fc6a02",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 511",
+   "locator": "ea0276988-10k_solidion.htm#block=511;char=297490",
+   "text": "The correction of the warrant remeasurement error resulted in adjustments to Change in fair value of derivative liabilities within Other income (expense) and corresponding adjustments to APIC within stockholders\u2019 equity, as well as the related impacts to earnings per share previously reported. The warrant remeasurement adjustment represents a non-cash change and had no impact on the Company\u2019s cash flows, but increased net income (loss), basic and diluted income (loss) per share, and accumulated deficit in the affected periods. The FPA correction resulted in corresponding increases to both APIC and stock subscription receivable within stockholders\u2019 equity (deficit), a loss on issuance of common stock within Other income (expense), and accretion of the subscription receivable discount increasing both APIC and stock subscription receivable through December 31, 2024.",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-651ab4858b",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 523",
+   "locator": "ea0276988-10k_solidion.htm#block=523;char=301098",
+   "text": "March 31, 2024 (Unaudited) | As Reported Adjustments As Restated | OTHER INCOME (EXPENSE) | Change in fair value of derivative liabilities ( 8,182,500 - ( 8,182,500 | Loss on issuance of Common Stock and Warrants ( 17,820,998 ( 2,769,719 ( 20,590,717 | Interest income 311 - 311 | Interest expense ( 3,739 - ( 3,739 | Other income (expense) ( 1 - ( 1 | Total other expense ( 26,006,927 ( 2,769,719 ( 28,776,646 | Net loss before income tax provision ( 29,766,263 ( 2,769,719 ( 32,535,982 | Income tax provision - - - | Net loss ( 29,766,263 ( 2,769,719 ( 32,535,982 | Weighted average shares outstanding, basic and diluted 1,563,968 24,839 1,588,807 | Basic and diluted net loss per share ( 19.03 - ( 20.48",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-174eaf4463",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 537",
+   "locator": "ea0276988-10k_solidion.htm#block=537;char=302426",
+   "text": "For the Three and Six Months Ended June 30, 2024 (Unaudited) | Additional Stockholders\u2019 | Paid-in Accumulated Equity | Capital Deficit (Deficit) | As Reported | Balance at January 1, 2024, after retroactive application of recapitalization 28,850,985 ( 25,445,506 3,412,459 | Convertible note \u2013 stock issuance loss \u2014 \u2014 \u2014 | Net Loss \u2014 ( 29,766,263 ( 29,766,263 | Balance at March 31, 2024 79,158,563 ( 119,717,769 ( 40,630,758 | Shares issued from exercise of Series B Warrants 14 \u2014 34 | Net Income \u2014 22,018,416 22,018,416 | Balance at June 30, 2024 79,610,239 ( 97,699,353 ( 18,160,646 | Adjustments | Balance at January 1, 2024, after retroactive application of recapitalization \u2014 \u2014 \u2014 | Convertible note \u2013 stock issuance loss 2,769,719 \u2014 2,769,719 | Net Loss \u2014 ( 2,769,719 ( 2,769,719 | Balance at March 31, 2024 2,769,719 ( 2,769,719 \u2014 | Shares issued from exercise of Series B Warrants 103,990 \u2014 103,990 | Net Loss \u2014 ( 103,990 ( 103,990 | Balance at June 30, 2024 103,990 ( 103,990 \u2014 | As Restated | Balance at January 1, 2024, after retroactive application of recapitalization 28,850,985 ( 25,445,506 3,412,459 | Convertible note \u2013 stock issuance loss 2,769,719 \u2014 2,769,719 | Net Loss \u2014 ( 32,535,982 ( 32,535,982 | Balance at March 31, 2024 81,928,282 ( 122,487,488 ( 40,630,758 | Shares issued from exercise of Series B Warrants 104,004 \u2014 104,024 | Net Income \u2014 21,914,426 21,914,426 | Balance at June 30, 2024 82,483,948 ( 100,573,062 ( 18,160,646",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  },
+  {
+   "evidence_id": "ev-15bc759239",
+   "accession": "0001213900-26-044126",
+   "url": "https://www.sec.gov/Archives/edgar/data/1881551/000121390026044126/ea0276988-10k_solidion.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 513",
+   "locator": "ea0276988-10k_solidion.htm#block=513;char=299187",
+   "text": "The restatement adjustments described above do not impact the Company's net operating loss or deferred tax assets because the additional expenses are not tax-deductible. Accordingly, there was no impact on the income tax provision for any restated period. The effective tax rate reconciliation has been updated to reflect the impact of the restatement on the pre-tax income (loss) for the affected periods, see Note 11 \u2013 Income Taxes to the financial statements. The restatement tables below present the cumulative impact of both the previously recorded revision and the correction of the errors described above. The \u201cAs Reported\u201d column reflects amounts as originally reported in the Company\u2019s prior filings before the revision described above.",
+   "sha256": "663b16b04adb971b9925f9f47e2cce2447304dc574705d1f540c1bfddcc3e4c8"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 21
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001213900-24-100243 10-Q 2024-11-19",
+      "0001213900-25-032301 10-K 2025-04-16",
+      "0001213900-25-037758 10-K/A 2025-04-30",
+      "0001213900-25-046069 10-Q 2025-05-21",
+      "0001213900-25-078583 10-Q 2025-08-19",
+      "0001213900-25-112830 10-Q 2025-11-20",
+      "0001213900-25-112742 10-Q/A 2025-11-20",
+      "0001213900-26-044126 10-K 2026-04-15"
+     ],
+     "excluded_count": 13,
+     "excluded_sample": [
+      [
+       "0001213900-26-117627",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-086220",
+       "10-Q",
+       "2026-08-06",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-100243",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-032301",
+     "10-K",
+     "2025-04-16",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-032293",
+     "8-K",
+     "2025-04-16",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-111600",
+     "8-K",
+     "2025-11-17",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-112830",
+     "10-Q",
+     "2025-11-20",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-26-033616",
+     "8-K",
+     "2026-03-24",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-26-044126",
+     "10-K",
+     "2026-04-15",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-6897ede3b6",
+     "score": 35,
+     "accession": "0001213900-26-044126",
+     "block": 527,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f3162258dd",
+     "score": 31,
+     "accession": "0001213900-25-112830",
+     "block": 15,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9758176eb3",
+     "score": 27,
+     "accession": "0001213900-26-044126",
+     "block": 525,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4a874e192e",
+     "score": 27,
+     "accession": "0001213900-26-044126",
+     "block": 529,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5941da5e96",
+     "score": 27,
+     "accession": "0001213900-26-044126",
+     "block": 531,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-27ca1fec57",
+     "score": 25,
+     "accession": "0001213900-26-044126",
+     "block": 533,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8908a72cd8",
+     "score": 25,
+     "accession": "0001213900-26-044126",
+     "block": 539,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-624b228431",
+     "score": 21,
+     "accession": "0001213900-26-044126",
+     "block": 481,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1634fc6a02",
+     "score": 20,
+     "accession": "0001213900-26-044126",
+     "block": 511,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-651ab4858b",
+     "score": 19,
+     "accession": "0001213900-26-044126",
+     "block": 523,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-174eaf4463",
+     "score": 19,
+     "accession": "0001213900-26-044126",
+     "block": 537,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-15bc759239",
+     "score": 18,
+     "accession": "0001213900-26-044126",
+     "block": 513,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 25
+ }
+}

@@ -1,0 +1,332 @@
+"""Investigation pipeline / CLI (E1-E5). Never imports golden/expected.json.
+
+How it works for one case:
+1. Load the public case from cases.json.
+2. Extract versioned facts (src/extract_facts.py): Company Facts + filing XBRL, cutoff-filtered.
+3. Compare (src/compare_facts.select_pairs). If XBRL gives no usable pair, try the narrow HTML
+   correction-table fallback (src/html_tables.py) on discovered filings, and look for an independently
+   filed original whose value equals the table's "previously reported" cell.
+4. Retrieve evidence (src/retrieve_evidence.py) from cutoff-filtered candidate documents.
+5. Decide status deterministically: a candidate discrepancy becomes `confirmed_correction` only if
+   retrieved evidence from the revising filing or an Item 4.02 8-K contains correction language.
+6. Optional LLM explanation (src/llm.py), validated against the evidence registry.
+Output: results/cases/<case_id>.<mode>[.<variant>].json, labeled with run mode (live|offline) and llm label.
+
+Usage:
+  uv run python -m src.investigate --case P01 --mode live --no-llm
+  uv run python -m src.investigate --all --mode offline --no-llm
+  uv run python -m src.investigate --case P01_FILED --mode live --llm [--withhold-evidence]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+
+from .compare_facts import compare, select_pairs
+from .extract_facts import CONCEPT_CANDIDATES, extract_case
+from .fetch_filings import fetch_doc, filing_index
+from .html_tables import correction_table_rows, period_from_phrase, statement_row
+from .models import Comparison, FinancialFact, Period, Source
+from .retrieve_evidence import retrieve
+from .sec_client import OfflineMiss, SecClient
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "results" / "cases"
+ROW_LABELS = {"net loss": ["Net loss"], "net income (loss)": ["Net income (loss)", "Net loss"],
+              "accrued liabilities": ["Accrued liabilities", "Accrued expenses"], "total net sales": ["Total net sales"]}
+
+
+CASES_FILE = ROOT / "cases.json"
+
+
+def load_case(case_id: str) -> dict:
+    for c in json.loads(CASES_FILE.read_text())["cases"]:
+        if c["case_id"] == case_id:
+            return c
+    raise SystemExit(f"unknown case {case_id}")
+
+
+def _html_fact(case, filing, doc, value, role, locator, sha, scope, period, entity) -> FinancialFact:
+    # accounting_basis is not stated by an HTML table; leave it unknown (None) rather than defaulting
+    return FinancialFact(cik=case["cik"], entity=entity, concept=f"html-row:{case['concept_hint']}", period=Period(**period),
+                         unit="USD", scope=scope, dimensions={}, accounting_basis=None, value=value, raw_value=str(value),
+                         role=role, source=Source(accession=filing["accession"], form=filing["form"], filed=filing["filed"],
+                                                  url=f"https://www.sec.gov/Archives/edgar/data/{int(case['cik'])}/{filing['accession'].replace('-', '')}/{doc}",
+                                                  locator=locator, sha256=sha, method="html_table"))
+
+
+MONTH = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+
+
+def _end_phrase(end: str) -> str:
+    y, m, d = end.split("-")
+    return f"{MONTH[int(m) - 1]} {int(d)}"
+
+
+def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: list[FinancialFact], trace: dict):
+    """Correction-table fallback. The table alone yields a `correction_table_only` pair. An earlier filing whose
+    statement row equals the 'previously reported' cell is recorded as corroboration; it becomes the original
+    of an independent pair only if its reporting entity matches the revised filing's registrant."""
+    period, as_of, cid = case["period"], case["as_of"], case.get("base_case", case["case_id"])
+    labels = ROW_LABELS.get(case["concept_hint"], [])
+    periodic = sorted([f for f in filings if f["form"] in ("10-K", "10-K/A", "10-Q", "10-Q/A")
+                       and period["end"] <= f["filed"] <= as_of], key=lambda f: f["filed"], reverse=True)
+    reg = {f.source.accession: f.entity for f in facts if f.source.method == "filing_xbrl" and f.entity}
+    log = trace.setdefault("html_fallback", [])
+    for f in periodic[:4]:
+        res = fetch_doc(client, case["cik"], f, f["primary_doc"], cid, kind="primary_doc")
+        for lab in labels:
+            for row in correction_table_rows(res.content, lab):
+                p = period_from_phrase(row["period_phrase"] or "")
+                log.append({"accession": f["accession"], "table": row["table_index"], "row": row["row_index"],
+                            "period_phrase": row["period_phrase"], "derived_period": p, "cells": row["cells"],
+                            "column_roles": row["column_roles"], "scale": row["scale"], "foots": row["foots"]})
+                if p != period or not row["foots"]:
+                    continue  # wrong period, or previously + correction != corrected: never use
+                scope = "consolidated" if "consolidated" in row["header"].lower() else None
+                ent = reg.get(f["accession"])  # registrant of the revising filing (dei:EntityRegistrantName)
+                loc = f"{f['primary_doc']}#table={row['table_index']};row={row['row_index']}"
+                mk = lambda v, role, col: _html_fact(case, f, f["primary_doc"], v, role, f"{loc};col={col}", res.sha256, scope, period, ent)
+                pr = mk(row["previously_reported"], "as_previously_reported", row["column_roles"].index("prev") + 1)
+                adj = mk(row["adjustment"], "adjustment", row["column_roles"].index("adj") + 1)
+                rv = mk(row["as_corrected"], "as_reported", row["column_roles"].index("corr") + 1)
+                cmp = compare(case["case_id"], pr, rv)
+                orig = find_original(client, case, filings, f, lab, pr.value, period, trace)
+                extra = []
+                if orig is not None:
+                    o = orig.model_copy(update={"scope": orig.scope})
+                    ic = compare(case["case_id"], o, rv)
+                    if ic.status in ("candidate_discrepancy", "no_correction_found"):
+                        ic.reason += f"; original row value equals the correction table's previously-reported cell ({pr.value})"
+                        cmp = ic
+                    else:
+                        cmp.notes.append(f"previously-reported value {pr.value} is corroborated by {o.source.accession} "
+                                         f"({o.source.locator}), but that document is not comparable as the original: {ic.reason}")
+                    extra = [o]
+                else:
+                    cmp.notes.append("no earlier filing row matched the previously-reported value")
+                return [pr, adj, rv] + extra, cmp
+    return [], None
+
+
+def find_original(client, case, filings, corr_filing, label, prev_value, period, trace):
+    """Search earlier filings (periodic primary docs; EX-99 exhibits of 8-Ks reporting Item 2.01 completion of an
+    acquisition) for a statement row with the same label whose column header names the same period end date
+    and length. Returns the matching fact (entity parsed from the document title, None if not parsed)."""
+    cid = case.get("base_case", case["case_id"])
+    year = period["end"][:4]
+    phrase = {9: "nine months ended", 6: "six months ended", 3: "three months ended"}
+    months = (int(period["end"][5:7]) - int(period["start"][5:7]) + 1) if period["kind"] == "duration" else None
+    must = ([phrase[months]] if months in phrase else []) + [_end_phrase(period["end"])]
+    cands = []
+    for f in filings:
+        if not (period["end"] <= f["filed"] < corr_filing["filed"]):
+            continue
+        if f["form"] in ("10-K", "10-Q"):
+            cands.append((f, f["primary_doc"]))
+        elif f["form"].startswith("8-K") and "2.01" in (f.get("items") or ""):
+            for it in filing_index(client, case["cik"], f, cid):
+                if re.search(r"ex-?99", it["name"], re.I) and it["name"].endswith(".htm"):
+                    cands.append((f, it["name"]))
+    tried = []
+    trace["original_search"] = tried
+    for f, doc in cands[:8]:
+        res = fetch_doc(client, case["cik"], f, doc, cid, kind="original_candidate")
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", res.content[:20000].decode("utf-8", "ignore")))
+        for row in statement_row(res.content, label, must):
+            years = list(dict.fromkeys(re.findall(r"20\d\d", row["header"])))
+            if year not in years or len(row["values"]) < len(years):
+                continue
+            v = row["values"][years.index(year)]
+            em = re.search(r"(?i)(?:statements|information) of ([A-Z][A-Za-z0-9 ,.&'-]+?(?:LLC|Inc\.?|Corp\.?|Corporation|Ltd\.?))", title)
+            ent = em.group(1).strip() if em else None
+            tried.append({"accession": f["accession"], "form": f["form"], "doc": doc, "table": row["table_index"],
+                          "value": str(v), "entity_parsed": ent, "matches_previously_reported": v == prev_value})
+            if v == prev_value and v != 0:
+                scope = "consolidated" if "consolidated" in title.lower() else None
+                return _html_fact(case, f, doc, v, "as_reported",
+                                  f"{doc}#table={row['table_index']};row={row['row_index']};col={years.index(year) + 1}",
+                                  res.sha256, scope, period, ent)
+    return None
+
+
+STRONG = re.compile(r"(?i)restat(e|ed|ement)|previously reported|non-reliance|should no longer be relied|"
+                    r"item 4\.02|as corrected|correction of (an |the )?(error|misstatement)|immaterial (error|correction)")
+
+
+# corporate-law phrases ("Amended and Restated Bylaws") are not accounting restatements
+LEGAL_RESTATE = re.compile(r"(?i)amend(ed)? and restat(ed?|ement)\b")
+
+
+BOILERPLATE = re.compile(r"(?i)check mark|clawback|240\.10D-1|recovery of erroneously awarded|"
+                         r"articles of incorporation|certificate of incorporation|bylaws")
+SCALE_WORDS = {3: "thousand", 6: "million"}
+
+
+def _period_terms(period: dict) -> list[str]:
+    y, m, d = period["end"].split("-")
+    month = MONTH[int(m) - 1]
+    return [f"{month} {int(d)}, {y}", f"{month} {int(d)} {y}", f"{month[:3]}. {int(d)}, {y}"]
+
+
+def confirming_evidence(cmp: Comparison, evidence, filings, case) -> list:
+    """Evidence that confirms a correction for THIS line and period: correction language (not corporate-law or
+    clawback boilerplate), the case period end date, and the concept hint or a correction-table row with
+    'previously reported', from the revising filing or a post-period Item 4.02 8-K."""
+    p = case["period"]
+    has402 = {f["accession"] for f in filings if f["form"].startswith("8-K") and "4.02" in (f.get("items") or "")
+              and p["end"] <= f["filed"] <= case["as_of"]}
+    src = ({cmp.revised.source.accession} if cmp.revised else set()) | has402 | ({cmp.correction_source} if cmp.correction_source else set())
+    terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
+    out = []
+    for e in evidence:
+        if e.accession not in src or e.filed > case["as_of"]:
+            continue
+        t = LEGAL_RESTATE.sub(" ", e.text)
+        if BOILERPLATE.search(t) or not STRONG.search(t):
+            continue
+        low = " ".join(t.lower().split())
+        if not any(pt.lower() in low for pt in _period_terms(p)):
+            continue
+        if not (all(w in low for w in terms) or ("previously reported" in low and "|" in t)):
+            continue
+        out.append(e)
+    return out
+
+
+def decide(cmp: Comparison, evidence, filings, case) -> tuple[str, list[str], list[str]]:
+    """-> (status, limitations, confirming evidence ids). Deterministic; no LLM."""
+    lim: list[str] = []
+    flags = [fl for f in (cmp.original, cmp.revised) if f for fl in f.quality_flags]
+    if flags and cmp.status != "not_comparable":
+        lim.append("possible XBRL tagging error in a compared filing, so the value may not be the requested line: "
+                   + "; ".join(flags))
+        return "insufficient_evidence", lim, []
+    if cmp.status == "candidate_discrepancy":
+        conf = confirming_evidence(cmp, evidence, filings, case)
+        if conf:
+            return "confirmed_correction", lim, [e.evidence_id for e in conf]
+        lim.append("values differ but no retrieved disclosure names this line, period and a correction")
+        return "insufficient_evidence", lim, []
+    notices = [f for f in filings if f["form"].startswith("8-K") and "4.02" in (f.get("items") or "")
+               and case["period"]["end"] <= f["filed"] <= case["as_of"]]
+    if cmp.status == "no_correction_found" and notices:
+        lim.append(f"an Item 4.02 non-reliance notice was filed after the period end ({notices[0]['accession']}, "
+                   f"{notices[0]['filed']}); unchanged values do not show that no correction applies")
+        return "insufficient_evidence", lim, []
+    if cmp.status == "insufficient_evidence":
+        lim.append("a single visible filing version cannot establish that no correction occurred; "
+                   "searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of")
+        return "insufficient_evidence", lim, []
+    return cmp.status, lim, []
+
+
+def _dump(o):
+    if isinstance(o, Decimal):
+        return str(o)
+    if hasattr(o, "model_dump"):
+        return o.model_dump(mode="json")
+    raise TypeError(type(o))
+
+
+def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool = False) -> dict:
+    case = load_case(case_id)
+    client = SecClient(offline=(mode == "offline"), case_id=case.get("base_case", case_id))
+    client.run_case = case_id
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    ex = extract_case(case, client)
+    facts, trace, filings = ex["facts"], ex["trace"], ex["filings"]
+    concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
+    main = [f for f in facts if (f.period.start, f.period.end) == (case["period"]["start"], case["period"]["end"])]
+    comps = select_pairs(case_id, main, concepts)
+    cmp = comps[0]
+    if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
+        hf, hc = html_fallback(client, case, filings, facts, trace)
+        if hc is not None:
+            facts += hf
+            comps.insert(0, hc)
+            cmp = hc
+    if case.get("compare_against_period"):
+        other = [f for f in facts if f.source.method == "filing_xbrl" and f.dimensions == {}
+                 and f.period.end == case["compare_against_period"]["end"] and f.concept == (cmp.original.concept if cmp.original else None)]
+        if other and cmp.original:
+            trap = compare(case_id + ":alt-period", cmp.original, other[0])
+            comps.append(trap)
+            cmp = trap
+    fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
+    evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
+    status, limitations, confirming = decide(cmp, evidence, filings, case)
+    report = {"case_id": case_id, "run_mode": mode, "seeded": False, "started": started, "as_of": case["as_of"],
+              "status": status, "comparison_id": cmp.comparison_id, "confirming_evidence_ids": confirming,
+              "comparison_notes": cmp.notes, "limitations": limitations, "claims": [],
+              "missing_evidence": [], "llm_label": None, "metrics": None, "evidence_withheld": withhold}
+    if llm:
+        from .llm import OpenAILLM, StubLLM, validate_citations
+        model = StubLLM() if stub else OpenAILLM()
+        rep, meta = model.explain(case, cmp, evidence)
+        report["llm_label"] = model.label
+        report["metrics"] = {k: meta.get(k) for k in ("model", "input_tokens", "output_tokens", "latency_ms", "estimated_cost_usd", "prompt_hash")}
+        if rep is not None:
+            report["llm_status"] = rep.status
+            report["claims"] = [c.model_dump() for c in rep.claims]
+            report["missing_evidence"] = rep.missing_evidence
+            report["limitations"] += rep.limitations
+            report["citation_check"] = validate_citations(rep, evidence, case["as_of"])
+            if rep.status != status:
+                report["limitations"].append(f"LLM status '{rep.status}' differs from deterministic status '{status}'; deterministic status kept")
+        else:
+            report["llm_error"] = meta.get("error")
+    out = {"report": report, "comparisons": comps, "facts": facts, "evidence": evidence,
+           "trace": {"extraction": trace, "retrieval": rtrace}, "sec_budget": client.budget(), "sec_requests_this_run": dict(client.stats)}
+    OUT.mkdir(parents=True, exist_ok=True)
+    variant = ("" if not llm else ".llm") + (".withheld" if withhold else "") + (".stub" if stub else "")
+    path = OUT / f"{case_id}.{mode}{variant}.json"
+    path.write_text(json.dumps(out, default=_dump, indent=1))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--case")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--mode", choices=["live", "offline"], default="offline")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--llm", action="store_true")
+    g.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--stub-llm", action="store_true", help="labeled stub; plumbing only")
+    ap.add_argument("--withhold-evidence", action="store_true")
+    ap.add_argument("--cases-file", default="cases.json")
+    ap.add_argument("--out", default="results/cases")
+    a = ap.parse_args(argv)
+    global CASES_FILE, OUT
+    CASES_FILE, OUT = ROOT / a.cases_file, ROOT / a.out
+    if a.mode == "offline" and a.llm:
+        ap.error("--mode offline never calls the model provider; use --stub-llm (labeled stub) or --mode live --llm")
+    ids = [c["case_id"] for c in json.loads(CASES_FILE.read_text())["cases"]] if a.all else [a.case]
+    for cid in ids:
+        try:
+            o = run(cid, a.mode, a.llm or a.stub_llm, a.withhold_evidence, a.stub_llm)
+        except OfflineMiss as e:
+            print(f"{cid}: OFFLINE MISS (fixture not cached): {e}", file=sys.stderr)
+            continue
+        except Exception as e:  # noqa: BLE001 - one broken case must not stop the batch; recorded as error
+            print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
+            OUT.mkdir(parents=True, exist_ok=True)
+            (OUT / f"{cid}.{a.mode}.error.json").write_text(json.dumps({"case_id": cid, "error": f"{type(e).__name__}: {e}"}))
+            continue
+        r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None
+        main_c = next((x for x in o["comparisons"] if x.comparison_id == r["comparison_id"]), c)
+        print(f"{cid} [{a.mode}] status={r['status']} delta={main_c.delta if main_c else None} "
+              f"pair={main_c.pair_label if main_c else None} evidence={len(o['evidence'])} llm={r['llm_label']} "
+              f"budget={o['sec_budget']['total']}")
+        if r.get("llm_status"):
+            print(f"   llm_status={r['llm_status']} citations_ok={r['citation_check']['ok']} cost={r['metrics']['estimated_cost_usd']}")
+
+
+if __name__ == "__main__":
+    main()

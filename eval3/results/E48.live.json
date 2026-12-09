@@ -1,0 +1,1016 @@
+{
+ "report": {
+  "case_id": "E48",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:09+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E48:0000950170-25-031056->0000950170-25-075366",
+  "confirming_evidence_ids": [
+   "ev-66e1e6e628",
+   "ev-3a29ff6c0c",
+   "ev-d57f2e37d2",
+   "ev-b5d33a2e3d"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E48:0000950170-25-031056->0000950170-25-075366",
+   "case_id": "E48",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000926282",
+    "entity": "ADTRAN Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-450872000",
+    "raw_value": "-450872000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-031056",
+     "form": "10-K",
+     "filed": "2025-03-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025031056/adtn-20241231_htm.xml",
+     "locator": "xbrl:adtn-20241231_htm.xml#F_454f9677-b520-42e7-996e-cbf1e20206fe",
+     "sha256": "1e0eff7d4664a2095abc876dfef425b70ba5b7593a4fee4361780404d2bfb51a",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000926282",
+    "entity": "ADTRAN Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-459891000",
+    "raw_value": "-459891000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-075366",
+     "form": "10-K/A",
+     "filed": "2025-05-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+     "locator": "xbrl:adtn-20241231_htm.xml#F_49ed2de0-968a-40d6-b5b8-5bfb68114e7c",
+     "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-9019000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000950170-25-075366"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-450872000",
+   "raw_value": "-450872000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-031056",
+    "form": "10-K",
+    "filed": "2025-03-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-031056:None",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-459891000",
+   "raw_value": "-459891000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-075366:None",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-459891000",
+   "raw_value": "-459891000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-073878",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-073878:CY2024",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-441048000",
+   "raw_value": "-441048000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-031056",
+    "form": "10-K",
+    "filed": "2025-03-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-031056:None",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-450067000",
+   "raw_value": "-450067000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-075366:None",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-450067000",
+   "raw_value": "-450067000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-073878",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000926282.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-073878:CY2024",
+    "sha256": "402a2d5462da22e7fd80c72adc7ab51ccca1885d13115f4a995c5ac99c4afe75",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-441048000",
+   "raw_value": "-441048000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-031056",
+    "form": "10-K",
+    "filed": "2025-03-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025031056/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_e0f7e130-ec5d-4096-9e29-2e1319409090",
+    "sha256": "1e0eff7d4664a2095abc876dfef425b70ba5b7593a4fee4361780404d2bfb51a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1000",
+   "raw_value": "-1000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-031056",
+    "form": "10-K",
+    "filed": "2025-03-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025031056/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_4c0b9283-5303-4cf6-9e4e-de1edfcbfdbb",
+    "sha256": "1e0eff7d4664a2095abc876dfef425b70ba5b7593a4fee4361780404d2bfb51a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-450872000",
+   "raw_value": "-450872000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-031056",
+    "form": "10-K",
+    "filed": "2025-03-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025031056/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_454f9677-b520-42e7-996e-cbf1e20206fe",
+    "sha256": "1e0eff7d4664a2095abc876dfef425b70ba5b7593a4fee4361780404d2bfb51a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-450067000",
+   "raw_value": "-450067000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_00455901-3a56-4db8-a526-69588756798f",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-450872000",
+   "raw_value": "-450872000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_d05d37ea-3bd9-4a2f-968d-d75079ac08b5[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9019000",
+   "raw_value": "-9019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_8986714b-2000-450f-bf1e-c4e628e31aaf[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-459891000",
+   "raw_value": "-459891000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_49ed2de0-968a-40d6-b5b8-5bfb68114e7c",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-441048000",
+   "raw_value": "-441048000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_d6ccc12a-5fe3-4924-a930-c42488890499[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9019000",
+   "raw_value": "-9019000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_99544698-2f7a-4ab2-a536-99e30073e344[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1000",
+   "raw_value": "-1000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-075366",
+    "form": "10-K/A",
+    "filed": "2025-05-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231_htm.xml",
+    "locator": "xbrl:adtn-20241231_htm.xml#F_9f0dd26c-cccd-4df1-b133-65421f452a2c",
+    "sha256": "c00d2cc8ce524204da231a4e63ada68feb1a37286adcbad7cfa24743e1d4255b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-450067000",
+   "raw_value": "-450067000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-073878",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000119312526073878/adtn-20251231_htm.xml",
+    "locator": "xbrl:adtn-20251231_htm.xml#F_db0bafb2-3032-4ad8-8309-ebd21033869c",
+    "sha256": "f6bc8028e0a6b664e489ef1813248737630d8b82b9cb417a6b1defdc4ef15d38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1000",
+   "raw_value": "-1000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-073878",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000119312526073878/adtn-20251231_htm.xml",
+    "locator": "xbrl:adtn-20251231_htm.xml#F_801d6f66-6886-4005-9fa2-0e1242f758b5",
+    "sha256": "f6bc8028e0a6b664e489ef1813248737630d8b82b9cb417a6b1defdc4ef15d38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000926282",
+   "entity": "ADTRAN Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-459891000",
+   "raw_value": "-459891000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-073878",
+    "form": "10-K",
+    "filed": "2026-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/926282/000119312526073878/adtn-20251231_htm.xml",
+    "locator": "xbrl:adtn-20251231_htm.xml#F_4208f433-48bb-497d-ad45-5d45c873ad00",
+    "sha256": "f6bc8028e0a6b664e489ef1813248737630d8b82b9cb417a6b1defdc4ef15d38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-988b21a216",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 803",
+   "locator": "adtn-20241231.htm#block=803;char=519994",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | Adj Reference As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue | Network Solutions 181,488 \u2014 181,488 541,955 \u2014 541,955 | Services & Support 46,216 \u2014 46,216 137,913 \u2014 137,913 | Total Revenue 227,704 \u2014 227,704 679,868 \u2014 679,868 | Cost of Revenue | Network Solutions ADJ 3 126,103 2,217 128,320 376,886 4,473 381,359 | Network Solutions - Inventory Write Down ( 328 \u2014 ( 328 8,597 \u2014 8,597 | Services & Support 16,678 \u2014 16,678 55,304 \u2014 55,304 | Total Cost of Revenue 142,453 2,217 144,670 440,787 4,473 445,260 | Gross Profit 85,251 ( 2,217 83,034 239,081 ( 4,473 234,608 | Selling, general and administrative expenses 57,621 ( 71 57,550 176,214 ( 309 175,905 | Research and development expenses 51,614 ( 37 51,577 172,253 ( 109 172,144 | Goodwill impairment ADJ 4 \u2014 \u2014 \u2014 292,583 4,770 297,353 | Operating Loss ( 23,984 ( 2,109 ( 26,093 ( 401,969 ( 8,825 ( 410,794 | Interest and dividend income 664 \u2014 664 1,427 \u2014 1,427 | Interest expense ( 5,679 \u2014 ( 5,679 ( 17,183 \u2014 ( 17,183 | Net investment gain (loss) 1,382 \u2014 1,382 4,507 \u2014 4,507 | Other income (expense), net ( 850 \u2014 ( 850 ( 441 \u2014 ( 441 | Loss Before Income Taxes ( 28,467 ( 2,109 ( 30,576 ( 413,659 ( 8,825 ( 422,484 | Income tax (expense) benefit ( 390 \u2014 ( 390 16,121 \u2014 16,121 | Net Loss ( 28,857 ( 2,109 ( 30,966 ( 397,538 ( 8,825 ( 406,363 | Net Income attributable to non-controlling interest (1) 2,382 \u2014 2,382 7,417 \u2014 7,417 | Net Loss at",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-1f9f19255e",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 799",
+   "locator": "adtn-20241231.htm#block=799;char=519455",
+   "text": "Three Months Ended March 31, 2024 | Adj Reference As Reported Adjustment As Restated | Revenue | Network Solutions 181,273 \u2014 181,273 | Services & Support 44,900 \u2014 44,900 | Total Revenue 226,173 \u2014 226,173 | Cost of Revenue | Network Solutions ADJ 3 126,326 1,940 128,266 | Network Solutions - inventory write-down and other charges 8,782 \u2014 8,782 | Services & Support 18,810 \u2014 18,810 | Total Cost of Revenue 153,918 1,940 155,858 | Gross Profit 72,255 ( 1,940 70,315 | Selling, general and administrative expenses 59,100 ( 109 58,991 | Research and development expenses 60,251 ( 36 60,215 | Goodwill impairment ADJ 4 292,583 4,770 297,353 | Operating Loss ( 339,679 ( 6,565 ( 346,244 | Interest and dividend income 397 \u2014 397 | Interest expense ( 4,598 \u2014 ( 4,598 | Net investment gain 2,253 \u2014 2,253 | Other income (expense), net 1,310 \u2014 1,310 | Loss Before Income Taxes ( 340,317 ( 6,565 ( 346,882 | Income tax benefit 18,647 \u2014 18,647 | Net Loss ( 321,670 ( 6,565 ( 328,235 | Less: Net Income (Loss) attributable to non-controlling interest (1) ADJ 1 2,880 ( 350 2,530 | Net Loss attributable to ADTRAN Holdings, Inc. ( 324,550 ( 6,215 ( 330,765 | Weighted average shares outstanding \u2013 basic 78,814 78,814 78,814 | Weighted average shares outstanding \u2013 diluted 78,814 78,814 78,814 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 4.12 ( 0.08 ( 4.20 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 4.12 ( 0.08 ( 4.20 | Net Loss ( 321,670 ( 6,565 ( 328,23",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-66e1e6e628",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 805",
+   "locator": "adtn-20241231.htm#block=805;char=520286",
+   "text": "Three Months Ended December 31, 2024 | Adj Reference As Reported Adjustment As Restated | Revenue | Network Solutions 197,009 \u2014 197,009 | Services & Support 45,843 \u2014 45,843 | Total Revenue 242,852 \u2014 242,852 | Cost of Revenue | Network Solutions ADJ 3 134,184 1,677 135,861 | Network Solutions - Inventory Write Down \u2014 \u2014 \u2014 | Services & Support 17,435 \u2014 17,435 | Total Cost of Revenue 151,619 1,677 153,296 | Gross Profit 91,233 ( 1,677 89,556 | Selling, general and administrative expenses 57,155 ( 142 57,013 | Research and development expenses 49,210 104 49,314 | Goodwill impairment \u2014 \u2014 \u2014 | Operating Loss ( 15,132 ( 1,639 ( 16,771 | Interest and dividend income 1,631 \u2014 1,631 | Interest expense ( 4,870 \u2014 ( 4,870 | Net investment gain (loss) ( 920 \u2014 ( 920 | Other income (expense), net 687 \u2014 687 | Loss Before Income Taxes ( 18,604 ( 1,639 ( 20,243 | Income tax (expense) benefit ADJ 4 ( 24,906 1,445 ( 23,461 | Net Loss ( 43,510 ( 194 ( 43,704 | Net Income attributable to non-controlling interest (1) 2,407 \u2014 2,407 | Net Loss attributable to ADTRAN Holdings, Inc. ( 45,917 ( 194 ( 46,111 | Weighted average shares outstanding \u2013 basic 79,091 79,091 79,091 | Weighted average shares outstanding \u2013 diluted 79,091 79,091 79,091 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 0.58 ( 0.00 ( 0.58 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 0.58 ( 0.00 ( 0.58 | Net Loss ( 43,510 ( 194 ( 43,704 | Other Comprehensive Income (Loss), net of tax | De",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-26614692a6",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 801",
+   "locator": "adtn-20241231.htm#block=801;char=519705",
+   "text": "Three Months Ended June 30, 2024 Six Months Ended June 30, 2024 | Adj Reference As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue | Network Solutions 179,194 \u2014 179,194 360,467 \u2014 360,467 | Services & Support 46,797 \u2014 46,797 91,697 \u2014 91,697 | Total Revenue 225,991 \u2014 225,991 452,164 \u2014 452,164 | Cost of Revenue | Network Solutions ADJ 3 124,457 316 124,773 250,783 2,256 253,039 | Network Solutions - Inventory Write Down 143 \u2014 143 8,925 \u2014 8,925 | Services & Support 19,816 \u2014 19,816 38,626 \u2014 38,626 | Total Cost of Revenue 144,416 316 144,732 298,334 2,256 300,590 | Gross Profit 81,575 ( 316 81,259 153,830 ( 2,256 151,574 | Selling, general and administrative expenses 59,493 ( 129 59,364 118,593 ( 238 118,355 | Research and development expenses 60,388 ( 36 60,352 120,639 ( 72 120,567 | Goodwill impairment \u2014 \u2014 \u2014 292,583 4,770 297,353 | Operating Loss ( 38,306 ( 151 ( 38,457 ( 377,985 ( 6,716 ( 384,701 | Interest and dividend income 366 \u2014 366 763 \u2014 763 | Interest expense ( 6,906 \u2014 ( 6,906 ( 11,504 \u2014 ( 11,504 | Net investment gain (loss) 872 \u2014 872 3,125 \u2014 3,125 | Other income (expense), net ( 901 \u2014 ( 901 409 \u2014 409 | Loss Before Income Taxes ( 44,875 ( 151 ( 45,026 ( 385,192 ( 6,716 ( 391,908 | Income tax (expense) benefit ( 2,136 \u2014 ( 2,136 16,511 \u2014 16,511 | Net Loss ( 47,011 ( 151 ( 47,162 ( 368,681 ( 6,716 ( 375,397 | Net Income (Loss) attributable to non-controlling interest (1) ADJ 1 2,854 ( 349 2,505 5,734 ( 699 5,035 | Net Loss attributable to ADTRAN H",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-3a29ff6c0c",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 531",
+   "locator": "adtn-20241231.htm#block=531;char=382158",
+   "text": "Year Ended December 31, 2024 | Adj Reference As Reported Adjustment As Restated | Revenue | Network Solutions 738,964 \u2014 738,964 | Services & Support 183,756 \u2014 183,756 | Total Revenue 922,720 \u2014 922,720 | Cost of Revenue | Network Solutions ADJ 3 511,070 6,150 517,220 | Network Solutions - inventory write-down and other charges 8,597 \u2014 8,597 | Services & Support 72,739 \u2014 72,739 | Total Cost of Revenue 592,406 6,150 598,556 | Gross Profit 330,314 ( 6,150 324,164 | Selling, general and administrative expenses 233,369 ( 451 232,918 | Research and development expenses 221,463 ( 5 221,458 | Goodwill impairment ADJ 4 292,583 4,770 297,353 | Operating Loss ( 417,101 ( 10,464 ( 427,565 | Interest and dividend income 3,058 \u2014 3,058 | Interest expense ( 22,053 \u2014 ( 22,053 | Net investment gain 3,587 \u2014 3,587 | Other income, net 246 \u2014 246 | Loss Before Income Taxes ( 432,263 ( 10,464 ( 442,727 | Income tax expense ADJ 4 ( 8,785 1,445 ( 7,340 | Net Loss ( 441,048 ( 9,019 ( 450,067 | Less: Net Income attributable to non-controlling interest (1) 9,824 \u2014 9,824 | Net Loss attributable to ADTRAN Holdings, Inc. ( 450,872 ( 9,019 ( 459,891 | Weighted average shares outstanding \u2013 basic 78,928 78,928 78,928 | Weighted average shares outstanding \u2013 diluted 78,928 78,928 78,928 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 5.67 ( 0.12 ( 5.79 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 5.67 ( 0.12 ( 5.79 | Net Loss ( 441,048 ( 9,019 ( 450,067 | Other",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-b450ba242c",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 533",
+   "locator": "adtn-20241231.htm#block=533;char=382399",
+   "text": "Year Ended December 31, 2023 | Adj Reference As Reported Adjustment As Restated | Revenue | Network Solutions 974,389 \u2014 974,389 | Services & Support 174,711 \u2014 174,711 | Total Revenue 1,149,100 \u2014 1,149,100 | Cost of Revenue | Network Solutions ADJ 3 722,582 1,936 724,518 | Network Solutions - Inventory Write Down 24,313 \u2014 24,313 | Services & Support 69,142 \u2014 69,142 | Total Cost of Revenue 816,037 1,936 817,973 | Gross Profit 333,063 ( 1,936 331,127 | Selling, general and administrative expenses 258,149 461 258,610 | Research and development expenses 258,311 \u2014 258,311 | Goodwill impairment 37,874 \u2014 37,874 | Operating Loss ( 221,271 ( 2,397 ( 223,668 | Interest and dividend income 2,340 \u2014 2,340 | Interest expense ( 16,299 \u2014 ( 16,299 | Net investment gain 2,754 \u2014 2,754 | Other income (expense), net 1,266 \u2014 1,266 | Loss Before Income Taxes ( 231,210 ( 2,397 ( 233,607 | Income tax expense ADJ 4 ( 28,133 ( 166 ( 28,299 | Net Loss ( 259,343 ( 2,563 ( 261,906 | Net Income attributable to non-controlling interest (1) ADJ 1 8,345 ( 1,399 6,946 | Net Loss attributable to ADTRAN Holdings, Inc. ( 267,688 ( 1,164 ( 268,852 | Weighted average shares outstanding \u2013 basic 78,416 78,416 78,416 | Weighted average shares outstanding \u2013 diluted 78,416 78,416 78,416 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 3.41 ( 0.01 ( 3.43 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 3.41 ( 0.01 ( 3.43 | Net Loss ( 259,343 ( 2,563 ( 261,906 | Other Compreh",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-d57f2e37d2",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 734",
+   "locator": "adtn-20241231.htm#block=734;char=487935",
+   "text": "(In thousands) Unrealized Gains (Losses) on Available- for-Sale Securities Defined Benefit Plan Adjustments Foreign Currency Adjustments ASU 2018-02 Adoption (1) Total | Balance as of December 31, 2022 ( 836 ( 1,016 27,593 385 26,126 | Other comprehensive (loss) income before reclassifications 734 ( 1,590 22,822 \u2014 21,966 | Amounts reclassified from accumulated other comprehensive (loss) income ( 280 100 \u2014 \u2014 ( 180 | Net current period other comprehensive income (loss) 454 ( 1,490 22,822 \u2014 21,786 | Less: Other comprehensive income attributable to non-controlling interest, net of tax \u2014 \u2014 382 \u2014 382 | Balance as of December 31, 2023 (Restated) ( 382 ( 2,506 50,033 385 47,530 | Other comprehensive (loss) income before reclassifications ( 160 1,640 ( 37,755 \u2014 ( 36,275 | Amounts reclassified from accumulated other comprehensive income (loss) 160 ( 161 \u2014 \u2014 ( 1 | Net current period other comprehensive income (loss) \u2014 1,479 ( 37,755 \u2014 ( 36,276 | Balance as of December 31, 2024 (Restated) ( 382 ( 1,027 12,278 385 11,254",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-ad9586721f",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 493",
+   "locator": "adtn-20241231.htm#block=493;char=360932",
+   "text": "2024 (Restated) 2023 (Restated) 2022 | Revenue | Network Solutions 738,964 974,389 916,793 | Services & Support 183,756 174,711 108,743 | Total Revenue 922,720 1,149,100 1,025,536 | Cost of Revenue | Network Solutions 517,220 724,518 647,105 | Network Solutions - charges and inventory write-down 8,597 24,313 \u2014 | Services & Support 72,739 69,142 51,179 | Total Cost of Revenue 598,556 817,973 698,284 | Gross Profit 324,164 331,127 327,252 | Selling, general and administrative expenses 232,918 258,610 208,889 | Research and development expenses 221,458 258,311 173,757 | Asset impairment \u2014 \u2014 17,433 | Goodwill impairment 297,353 37,874 \u2014 | Operating Loss ( 427,565 ( 223,668 ( 72,827 | Interest and dividend income 3,058 2,340 2,123 | Interest expense ( 22,053 ( 16,299 ( 3,437 | Net investment gain (loss) 3,587 2,754 ( 11,339 | Other income, net 246 1,266 14,517 | Loss Before Income Taxes ( 442,727 ( 233,607 ( 70,963 | Income tax (expense) benefit ( 7,340 ( 28,299 62,075 | Net Loss ( 450,067 ( 261,906 ( 8,888 | Net Income (Loss) attributable to non-controlling interest (1) 9,824 6,946 ( 6,851 | Net Loss attributable to ADTRAN Holdings, Inc. ( 459,891 ( 268,852 ( 2,037 | Weighted average shares outstanding \u2013 basic 78,928 78,416 62,346 | Weighted average shares outstanding \u2013 diluted 78,928 78,416 62,346 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 5.79 (2) ( 3.43 ( 0.03 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 5.79 (2) ( 3.43",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-905ffa670e",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 496",
+   "locator": "adtn-20241231.htm#block=496;char=361864",
+   "text": "2024 (Restated) 2023 (Restated) 2022 | Net Loss ( 450,067 ( 261,906 ( 8,888 | Other Comprehensive (Loss) Income, net of tax | Net unrealized gain (loss) on available-for-sale securities \u2014 454 ( 284 | Defined benefit plan adjustments 1,479 ( 1,490 4,597 | Foreign currency translation (loss) gain ( 37,755 22,822 53,396 | Other Comprehensive (Loss) Income, net of tax ( 36,276 21,786 57,709 | Comprehensive (Loss) Income, net of tax ( 486,343 ( 240,120 48,821 | Less: Comprehensive Income attributable to non-controlling interest 9,824 7,328 12,818 | Comprehensive (Loss) Income attributable to ADTRAN Holdings, Inc., net of tax ( 496,167 ( 247,448 36,003",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-4e4d98b491",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A table block 320",
+   "locator": "adtn-20241231.htm#block=320;char=234792",
+   "text": "Year Ended December 31, | 2024 (Restated) 2023 (Restated) 2022 | Revenue | Network Solutions 80.1 % 84.8 % 89.4 % | Services & Support 19.9 15.2 10.6 | Total Revenue 100.0 100.0 100.0 | Cost of Revenue | Network Solutions 56.1 63.1 63.1 | Network Solutions - other (credits), charges and inventory write-down 0.9 2.1 \u2014 | Services & Support 7.9 6.0 5.0 | Total Cost of Revenue 64.9 71.2 68.1 | Gross Profit 35.1 28.8 31.9 | Selling, general and administrative expenses 25.2 22.5 20.4 | Research and development expenses 24.0 22.5 16.9 | Asset impairment \u2014 \u2014 1.7 | Goodwill impairments 32.2 3.3 \u2014 | Operating Loss (46.3 (19.5 (7.1 | Interest and dividend income 0.3 0.2 0.2 | Interest expense (2.4 (1.4 (0.3 | Net investment gain (loss) 0.4 0.2 (1.1 | Other income, net \u2014 0.1 1.4 | Loss Before Income Taxes (48.0 (20.3 (6.9 | Income tax (expense) benefit (0.8 (2.5 6.1 | Net Loss (48.8 )% (22.8 )% (0.9 )% | Net Income (loss) attributable to non-controlling interest 1.1 0.6 (0.7 | Net Loss attributable to ADTRAN Holdings, Inc. (49.8 )% (23.4 )% (0.2 )%",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  },
+  {
+   "evidence_id": "ev-e672760358",
+   "accession": "0000950170-25-031056",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025031056/adtn-20241231.htm",
+   "filed": "2025-03-03",
+   "section": "10-K table block 502",
+   "locator": "adtn-20241231.htm#block=502;char=362096",
+   "text": "For the Year Ended December 31, 2023 | (In thousands) As Previously Reported Revision As Revised | Less: Net Income attributable to non-controlling interest 8,345 ( 1,399 (a) 6,946 | Net Loss attributable to ADTRAN Holdings, Inc. ( 267,688 1,399 (a) ( 266,289 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 basic ( 3.41 0.02 (a) ( 3.39 | Loss per common share attributable to ADTRAN Holdings, Inc. \u2013 diluted ( 3.41 0.02 (a) ( 3.39 | Foreign currency translation gain 22,753 4 (a) 22,757 | Other Comprehensive Income, net of tax 21,717 4 21,721 | Comprehensive Loss, net of tax ( 237,626 4 ( 237,622 | Less: Comprehensive Income attributable to non-controlling interest, net of tax 8,727 ( 1,399 (a) 7,328 | Comprehensive Loss attributable to ADTRAN Holdings, Inc., net of tax ( 246,353 1,403 (a) ( 244,950",
+   "sha256": "d754503f9ee16595745ad5a7414b3d29f10f50c7514e3389a37b58ddecc22fb6"
+  },
+  {
+   "evidence_id": "ev-b5d33a2e3d",
+   "accession": "0000950170-25-075366",
+   "url": "https://www.sec.gov/Archives/edgar/data/926282/000095017025075366/adtn-20241231.htm",
+   "filed": "2025-05-20",
+   "section": "10-K/A text block 523",
+   "locator": "adtn-20241231.htm#block=523;char=378851",
+   "text": "Furthermore, we made adjustments to correct for other previously identified immaterial errors. The impact of the correction of the misstatements and errors on the Consolidated Financial Statements for the years ended December 31, 2024 and 2023, as well as previously identified immaterial errors which have now been corrected, is summarized below. The Company has also restated impacted amounts within the accompanying footnotes to the Consolidated Financial Statements. The impact of the correction of the misstatements and errors on the Consolidated Statements of Cash Flows were driven by changes in the related Consolidated Balance Sheet and Consolidated Statement of Loss and Comprehensive Income (Loss) line items. Below is a summary description of the significant errors: ADJ 1:",
+   "sha256": "cba32aa026713b93fb6e49f88a140d79ba7bc37981556dd5905262c9960acd38"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 13
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-031056 10-K 2025-03-03",
+      "0000950170-25-075366 10-K/A 2025-05-20",
+      "0001193125-26-073878 10-K 2026-02-26"
+     ],
+     "excluded_count": 42,
+     "excluded_sample": [
+      [
+       "0001193125-26-449723",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-331632",
+       "10-Q",
+       "2026-08-04",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-031056",
+     "10-K",
+     "2025-03-03",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-070473",
+     "8-K",
+     "2025-05-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-075366",
+     "10-K/A",
+     "2025-05-20",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-073878",
+     "10-K",
+     "2026-02-26",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-988b21a216",
+     "score": 44,
+     "accession": "0000950170-25-075366",
+     "block": 803,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1f9f19255e",
+     "score": 43,
+     "accession": "0000950170-25-075366",
+     "block": 799,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-66e1e6e628",
+     "score": 43,
+     "accession": "0000950170-25-075366",
+     "block": 805,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-26614692a6",
+     "score": 42,
+     "accession": "0000950170-25-075366",
+     "block": 801,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3a29ff6c0c",
+     "score": 37,
+     "accession": "0000950170-25-075366",
+     "block": 531,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b450ba242c",
+     "score": 37,
+     "accession": "0000950170-25-075366",
+     "block": 533,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d57f2e37d2",
+     "score": 30,
+     "accession": "0000950170-25-075366",
+     "block": 734,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ad9586721f",
+     "score": 28,
+     "accession": "0000950170-25-075366",
+     "block": 493,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-905ffa670e",
+     "score": 26,
+     "accession": "0000950170-25-075366",
+     "block": 496,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4e4d98b491",
+     "score": 24,
+     "accession": "0000950170-25-075366",
+     "block": 320,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e672760358",
+     "score": 21,
+     "accession": "0000950170-25-031056",
+     "block": 502,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b5d33a2e3d",
+     "score": 21,
+     "accession": "0000950170-25-075366",
+     "block": 523,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "E47": 18,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E48": 10
+  },
+  "total": 1000
+ },
+ "sec_requests_this_run": {
+  "network": 10,
+  "cache_hit": 2
+ }
+}

@@ -1,0 +1,550 @@
+{
+ "report": {
+  "case_id": "E07",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:20:05+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E07:0001213900-24-028705->0001213900-24-029807",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-072168, 2025-08-05); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E07:0001213900-24-028705->0001213900-24-029807",
+   "case_id": "E07",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001397047",
+    "entity": "FLEXSHOPPER, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4233617",
+    "raw_value": "-4233617",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-028705",
+     "form": "10-K",
+     "filed": "2024-04-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex_htm.xml",
+     "locator": "xbrl:ea0201176-10k_flex_htm.xml#ixv-22467",
+     "sha256": "1e97580eabfa55be3c8f8830316fdc1d024ec5596f209d51a1227f93eda038ea",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001397047",
+    "entity": "FLEXSHOPPER, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4233617",
+    "raw_value": "-4233617",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-029807",
+     "form": "10-K/A",
+     "filed": "2024-04-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex_htm.xml",
+     "locator": "xbrl:ea0203198-10ka1_flex_htm.xml#ixv-12133",
+     "sha256": "eb9d5779666a62fe2c472f6b0cf09df0b7da209127491e52a008e1dade8cd99c",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001397047",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-028705",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397047.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-028705:None",
+    "sha256": "5fde89a4d53e568b20dca6df1d1a79affd3cb6b9b3e3d0b9a56f49a5b7d6c0d6",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001397047",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-029807",
+    "form": "10-K/A",
+    "filed": "2024-04-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397047.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-029807:CY2023",
+    "sha256": "5fde89a4d53e568b20dca6df1d1a79affd3cb6b9b3e3d0b9a56f49a5b7d6c0d6",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001397047",
+   "entity": "FLEXSHOPPER, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-028705",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex_htm.xml",
+    "locator": "xbrl:ea0201176-10k_flex_htm.xml#ixv-22520",
+    "sha256": "1e97580eabfa55be3c8f8830316fdc1d024ec5596f209d51a1227f93eda038ea",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001397047",
+   "entity": "FLEXSHOPPER, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-028705",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex_htm.xml",
+    "locator": "xbrl:ea0201176-10k_flex_htm.xml#ixv-22467",
+    "sha256": "1e97580eabfa55be3c8f8830316fdc1d024ec5596f209d51a1227f93eda038ea",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001397047",
+   "entity": "FLEXSHOPPER, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-029807",
+    "form": "10-K/A",
+    "filed": "2024-04-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex_htm.xml",
+    "locator": "xbrl:ea0203198-10ka1_flex_htm.xml#ixv-12186",
+    "sha256": "eb9d5779666a62fe2c472f6b0cf09df0b7da209127491e52a008e1dade8cd99c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001397047",
+   "entity": "FLEXSHOPPER, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4233617",
+   "raw_value": "-4233617",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-029807",
+    "form": "10-K/A",
+    "filed": "2024-04-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex_htm.xml",
+    "locator": "xbrl:ea0203198-10ka1_flex_htm.xml#ixv-12133",
+    "sha256": "eb9d5779666a62fe2c472f6b0cf09df0b7da209127491e52a008e1dade8cd99c",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c188bbcdd3",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K table block 235",
+   "locator": "ea0201176-10k_flex.htm#block=235;char=155409",
+   "text": "2023 2022 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss)/ income ( 4,233,617 13,631,719 | Adjustments to reconcile net (loss)/ income to net cash used in operating activities: | Depreciation and impairment of lease merchandise 56,288,128 72,556,431 | Other depreciation and amortization 7,881,110 4,769,614 | Amortization of debt issuance costs 571,538 228,843 | Amortization of discount on the promissory note related to acquisition 236,952 19,747 | Compensation expense related to stock-based compensation 1,677,708 997,830 | Provision for doubtful accounts 42,505,647 57,420,480 | Interest in kind added to promissory notes balance - 155,093 | Deferred income tax ( 929,533 ( 17,282,364 | Net change in fair value of promissory note related to acquisiton ( 3,678,689 - | Gain on bargain purchase - ( 14,461,274 | Net changes in the fair value of loan receivables at fair value ( 10,217,854 9,559,979 | Changes in operating assets and liabilities, net of effects of acquisition: | Lease receivables ( 51,760,694 ( 67,487,369 | Loan receivables at fair value 7,356,068 ( 25,612,049 | Prepaid expenses and other assets 177,169 ( 1,670,836 | Lease merchandise ( 53,869,127 ( 63,164,760 | Purchase consideration payable related to acquisition 208,921 164,102 | Promissory note related to acquisition 283,266 - | Lease liabilities ( 30,268 ( 14,488 | Accounts payable 627,905 ( 1,976,844 | Accrued payroll and related taxes 267,377 ( 80,258 | Accrued expenses ( 26,527 1,009,468 | Net cash used in",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-7739d70b76",
+   "accession": "0001213900-24-029807",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex.htm",
+   "filed": "2024-04-03",
+   "section": "10-K/A table block 41",
+   "locator": "ea0203198-10ka1_flex.htm#block=41;char=12408",
+   "text": "2023 2022 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss)/ income ( 4,233,617 13,631,719 | Adjustments to reconcile net (loss)/ income to net cash used in operating activities: | Depreciation and impairment of lease merchandise 56,288,128 72,556,431 | Other depreciation and amortization 7,881,110 4,769,614 | Amortization of debt issuance costs 571,538 228,843 | Amortization of discount on the promissory note related to acquisition 236,952 19,747 | Compensation expense related to stock-based compensation 1,677,708 997,830 | Provision for doubtful accounts 42,505,647 57,420,480 | Interest in kind added to promissory notes balance - 155,093 | Deferred income tax ( 929,533 ( 17,282,364 | Net change in fair value of promissory note related to acquisiton ( 3,678,689 - | Gain on bargain purchase - ( 14,461,274 | Net changes in the fair value of loan receivables at fair value ( 10,217,854 9,559,979 | Changes in operating assets and liabilities, net of effects of acquisition: | Lease receivables ( 51,760,694 ( 67,487,369 | Loan receivables at fair value 7,356,068 ( 25,612,049 | Prepaid expenses and other assets 177,169 ( 1,670,836 | Lease merchandise ( 53,869,127 ( 63,164,760 | Purchase consideration payable related to acquisition 208,921 164,102 | Promissory note related to acquisition 283,266 - | Lease liabilities ( 30,268 ( 14,488 | Accounts payable 627,905 ( 1,976,844 | Accrued payroll and related taxes 267,377 ( 80,258 | Accrued expenses ( 26,527 1,009,468 | Net cash used in",
+   "sha256": "1adbf1a7a7909039cd8f380acee0c933a7f7f3a9eaa4799cb4d7370d2f97d55c"
+  },
+  {
+   "evidence_id": "ev-4e67378980",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 90",
+   "locator": "ea0201176-10k_flex.htm#block=90;char=63449",
+   "text": "Further, our overall operating efficiency and margins will depend in large part on our ability to maintain a high degree of automation in the loan application process and achieve incremental improvements in the degree of automation. If our models fail to adequately predict the creditworthiness of borrowers due to the design of our models or programming or other errors, and our models do not detect and account for such errors, or any of the other components of our credit decision process fails, we and our bank partner may experience higher than forecasted losses.",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-3320eeb128",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 93",
+   "locator": "ea0201176-10k_flex.htm#block=93;char=65291",
+   "text": "Material errors or inaccuracies in such models could lead us to make inaccurate or sub-optimal operational or strategic decisions, which could adversely affect our business, financial condition, and results of operations. Additionally, errors or inaccuracies in our models could result in any person exposed to the credit risk of loans facilitated on our platform, whether it be us, our bank partner or our sources of capital, experiencing higher than expected losses or lower than desired returns, which could impair our ability to retain existing or attract new bank partner and sources of capital, reduce the number, or limit the types, of loans bank partner and sources of capital are willing to fund, and limit our ability to increase commitments under our credit facilities.",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-c7d1c9c64c",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K table block 549",
+   "locator": "ea0201176-10k_flex.htm#block=549;char=296387",
+   "text": "10.46 Amendment to Subordinated Debt Financing Commitment Letter and Second Amended and Restated Subordinated Promissory Note between FlexShopper, LLC and NRNS Capital Holdings LLC (previously filed as Exhibit 10.2 to the Company\u2019s Current Report on Form 8-K filed on March 25, 2021 and incorporated herein by reference). | 10.47+ Amendment to the FlexShopper, Inc. 2018 Omnibus Equity Compensation Plan (previously filed as Appendix A to the Company\u2019s Definitive Proxy Statement filed on April 29, 2021 and incorporated herein by reference). | 10.48 Amendment No. 14 to Credit Agreement, dated December 28, 2021, between FlexShopper 2, LLC and WE 2014-1, LLC. (previously filed as Exhibit 10.1 to the Company\u2019s Current Report on Form 8-K filed on December 28, 2021 and incorporated herein by reference). | 10.49 Amendment dated February 2, 2022 to Subordinated Debt Financing Commitment Letter and Second Amended and Restated Subordinated Promissory Note between FlexShopper, LLC and NRNS Capital Holdings LLC. (previously filed as Exhibit 10.1 to the Company\u2019s Current Report on Form 8-K filed on February 4, 2022 and incorporated herein by reference). | 10.51 + Amended and Restated Employment Agreement, dated as of February 23, 2022, between FlexShopper, Inc. and H. Russell Heiser Jr. (previously filed as Exhibit 10.2 to the Company\u2019s Current Report on Form 8-K filed on February 25, 2022 and incorporated herein by reference). | 10.52 Amendment No. 15 to Credit Agreement, dated as of March 8",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-ff515a6a02",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 8",
+   "locator": "ea0201176-10k_flex.htm#block=8;char=2806",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates of the Registrant, as of the last business day of the Registrant\u2019s most recently completed second fiscal quarter, was approximately $ 16,272,000 (based on the price at which the Registrant\u2019s common stock was last sold on June 30, 2023 of $1.28 per share). The number of shares outstanding of the Registrant\u2019s common stock, as of April 1, 2024, was 21,752,304 . Documents incorporated by reference :",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-9708359307",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 89",
+   "locator": "ea0201176-10k_flex.htm#block=89;char=62608",
+   "text": "We can provide no assurances that said future employment contracts and/or their current compensation is or will be on commercially reasonable terms to us in order to retain our key personnel. The loss of any of our key personnel could harm our business. If we are unable to continue to improve our artificial intelligence (\u201cAI\u201d) models or if our AI models contain errors or are otherwise ineffective, our growth prospects, business, financial condition and results of operations would be adversely affected. Our ability to attract customers to our platform and increase the number of loans facilitated on our platform will depend in large part on our ability to effectively evaluate a borrower\u2019s creditworthiness and likelihood of default and, based on that evaluation, offer competitively priced leases and loans and higher approval rates.",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-2d520f3e33",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 91",
+   "locator": "ea0201176-10k_flex.htm#block=91;char=64018",
+   "text": "Any of the foregoing could result in sub-optimally priced leases and loans, incorrect approvals or denials of leases and loans, or higher than expected lease and loan losses, which in turn could adversely affect our ability to attract new borrowers and bank partner to our platform, increase the number of leases and loans facilitated on our platform or maintain or increase the average size of leases and loans facilitated on our platform. Our models also target and optimize other aspects of the lending process, such as borrower acquisition cost, fraud detection, and stacking.",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-603e2d2785",
+   "accession": "0001213900-24-028705",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024028705/ea0201176-10k_flex.htm",
+   "filed": "2024-04-01",
+   "section": "10-K text block 107",
+   "locator": "ea0201176-10k_flex.htm#block=107;char=76023",
+   "text": "We may also have difficulty with securing adequate funding for any such new loan products and services, and if we are unable to do so, our ability to develop and grow these new offerings and services will be impaired. If we are unable to effectively manage the foregoing risks, our growth prospects, business, financial condition and results of operations could be adversely affected. We are subject to sales, income and other taxes, which can be difficult and complex to calculate due to the nature of our business. A failure to correctly calculate and pay such taxes could result in substantial tax liabilities and a material adverse effect on our results of operations. The application of indirect taxes, such as sales tax, is a complex and evolving issue, particularly with respect to the LTO industry generally and our virtual LTO business more specifically.",
+   "sha256": "97cd691d4cefb59f370090a7b9edd82e39ffa06d627ec77f53e69dba399ffb44"
+  },
+  {
+   "evidence_id": "ev-7b88cf3ce1",
+   "accession": "0001213900-24-029807",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex.htm",
+   "filed": "2024-04-03",
+   "section": "10-K/A text block 8",
+   "locator": "ea0203198-10ka1_flex.htm#block=8;char=2824",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates of the Registrant, as of the last business day of the Registrant\u2019s most recently completed second fiscal quarter, was approximately $ 16,272,000 (based on the price at which the Registrant\u2019s common stock was last sold on June 30, 2023 of $1.28 per share). The number of shares outstanding of the Registrant\u2019s common stock, as of April 3, 2024, was 21,752,304 . Documents incorporated by reference : None",
+   "sha256": "1adbf1a7a7909039cd8f380acee0c933a7f7f3a9eaa4799cb4d7370d2f97d55c"
+  },
+  {
+   "evidence_id": "ev-56c55221cd",
+   "accession": "0001213900-24-029807",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390024029807/ea0203198-10ka1_flex.htm",
+   "filed": "2024-04-03",
+   "section": "10-K/A text block 10",
+   "locator": "ea0203198-10ka1_flex.htm#block=10;char=3713",
+   "text": "Explanatory Note This Amendment No. 1 on Form 10-K/A amends the FlexShopper, Inc. (\u201cFlexShopper\u201d or the \u201cCompany\u201d) Annual Report on Form 10-K for the fiscal year ended December 31, 2023, as filed with the Securities and Exchange Commission (\u201cSEC\u201d) on April 1, 2024 (the \u201cOriginal Filing\u201d). We are filing this Amendment No. 1 to correct the basic and diluted weighted average common shares and the basic and diluted loss per common shares as of December 31, 2023 in the Consolidated Statements of Operations and in Note 2 to the Consolidated Financial Statement, as those numbers were reported inaccurately in the Original Filing. As required by Rule 12b-15 under the Securities Exchange Act of 1934, new certifications of our principal executive officer and principal financial officer are being filed as exhibits to this Amendment No. 1 on Form 10-K/A.",
+   "sha256": "1adbf1a7a7909039cd8f380acee0c933a7f7f3a9eaa4799cb4d7370d2f97d55c"
+  },
+  {
+   "evidence_id": "ev-847246fbaa",
+   "accession": "0001213900-25-072168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397047/000121390025072168/ea0251867-8k_flex.htm",
+   "filed": "2025-08-05",
+   "section": "8-K text block 16",
+   "locator": "ea0251867-8k_flex.htm#block=16;char=2501",
+   "text": "The draw period allows the Borrower to borrow funds from the Lender under the credit facility extended pursuant to the Credit Agreement, subject to, among other things, the maximum borrowing limit of the credit facility and sufficient collateral. The foregoing summary description of the Amendment is qualified in its entirety by reference to the full text thereof, a copy of which is attached hereto as Exhibit 10.1 and incorporated herein in its entirety. Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. Non-Reliance Determination .",
+   "sha256": "a4b12e1612c0622f95ceae0816e0534dc5269f8f7ab57cddb445a3f9fe852523"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001213900-24-028705 10-K 2024-04-01",
+      "0001213900-24-029807 10-K/A 2024-04-03"
+     ],
+     "excluded_count": 73,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-028705",
+     "10-K",
+     "2024-04-01",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-24-029807",
+     "10-K/A",
+     "2024-04-03",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-072168",
+     "8-K",
+     "2025-08-05",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-c188bbcdd3",
+     "score": 11,
+     "accession": "0001213900-24-028705",
+     "block": 235,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7739d70b76",
+     "score": 11,
+     "accession": "0001213900-24-029807",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4e67378980",
+     "score": 4,
+     "accession": "0001213900-24-028705",
+     "block": 90,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3320eeb128",
+     "score": 4,
+     "accession": "0001213900-24-028705",
+     "block": 93,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c7d1c9c64c",
+     "score": 4,
+     "accession": "0001213900-24-028705",
+     "block": 549,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff515a6a02",
+     "score": 3,
+     "accession": "0001213900-24-028705",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9708359307",
+     "score": 3,
+     "accession": "0001213900-24-028705",
+     "block": 89,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2d520f3e33",
+     "score": 3,
+     "accession": "0001213900-24-028705",
+     "block": 91,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-603e2d2785",
+     "score": 3,
+     "accession": "0001213900-24-028705",
+     "block": 107,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7b88cf3ce1",
+     "score": 3,
+     "accession": "0001213900-24-029807",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-56c55221cd",
+     "score": 3,
+     "accession": "0001213900-24-029807",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-847246fbaa",
+     "score": 3,
+     "accession": "0001213900-25-072168",
+     "block": 16,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "EVAL": 8,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 287
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 9
+ }
+}

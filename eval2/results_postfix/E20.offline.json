@@ -1,0 +1,663 @@
+{
+ "report": {
+  "case_id": "E20",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:31+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E20:0001477932-24-004933->0001477932-25-005799",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001477932-25-001523, 2025-03-06); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E20:0001477932-24-004933->0001477932-25-005799",
+   "case_id": "E20",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001134982",
+    "entity": "APPLE iSPORTS GROUP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1183714",
+    "raw_value": "-1183714",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-24-004933",
+     "form": "10-Q",
+     "filed": "2024-08-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q_htm.xml",
+     "locator": "xbrl:pvnc_10q_htm.xml#fid_1054",
+     "sha256": "2910c60faada773bdbb2c2e0f5037196d955bc685e5a82d11313fbef3fad72f1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001134982",
+    "entity": "APPLE iSPORTS GROUP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1183714",
+    "raw_value": "-1183714",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-25-005799",
+     "form": "10-Q",
+     "filed": "2025-08-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225005799/aapi_10q_htm.xml",
+     "locator": "xbrl:aapi_10q_htm.xml#fid_1940",
+     "sha256": "40e7d2b4035fc63d5411c7c432c3ded8f1f1cc55b20a32aa2313bf4e182e8376",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001134982",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-004933",
+    "form": "10-Q",
+    "filed": "2024-08-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001134982.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-24-004933:None",
+    "sha256": "f311f53f9f351f0afa70c7a117279ba0ad4f6f7a8a28f1807402e0a852919a0e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-005799",
+    "form": "10-Q",
+    "filed": "2025-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001134982.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-25-005799:None",
+    "sha256": "f311f53f9f351f0afa70c7a117279ba0ad4f6f7a8a28f1807402e0a852919a0e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-004933",
+    "form": "10-Q",
+    "filed": "2024-08-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001134982.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-24-004933:None",
+    "sha256": "f311f53f9f351f0afa70c7a117279ba0ad4f6f7a8a28f1807402e0a852919a0e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-005799",
+    "form": "10-Q",
+    "filed": "2025-08-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001134982.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-25-005799:None",
+    "sha256": "f311f53f9f351f0afa70c7a117279ba0ad4f6f7a8a28f1807402e0a852919a0e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": "APPLE iSPORTS GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-004933",
+    "form": "10-Q",
+    "filed": "2024-08-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q_htm.xml",
+    "locator": "xbrl:pvnc_10q_htm.xml#fid_1073",
+    "sha256": "2910c60faada773bdbb2c2e0f5037196d955bc685e5a82d11313fbef3fad72f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": "APPLE iSPORTS GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-004933",
+    "form": "10-Q",
+    "filed": "2024-08-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q_htm.xml",
+    "locator": "xbrl:pvnc_10q_htm.xml#fid_1054",
+    "sha256": "2910c60faada773bdbb2c2e0f5037196d955bc685e5a82d11313fbef3fad72f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": "APPLE iSPORTS GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-005799",
+    "form": "10-Q",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225005799/aapi_10q_htm.xml",
+    "locator": "xbrl:aapi_10q_htm.xml#fid_1940",
+    "sha256": "40e7d2b4035fc63d5411c7c432c3ded8f1f1cc55b20a32aa2313bf4e182e8376",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001134982",
+   "entity": "APPLE iSPORTS GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1183714",
+   "raw_value": "-1183714",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-005799",
+    "form": "10-Q",
+    "filed": "2025-08-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225005799/aapi_10q_htm.xml",
+    "locator": "xbrl:aapi_10q_htm.xml#fid_1960",
+    "sha256": "40e7d2b4035fc63d5411c7c432c3ded8f1f1cc55b20a32aa2313bf4e182e8376",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-866e967802",
+   "accession": "0001477932-24-004933",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q.htm",
+   "filed": "2024-08-15",
+   "section": "10-Q table block 33",
+   "locator": "pvnc_10q.htm#block=33;char=3295",
+   "text": "Six Months Ended | June 30, | 2024 2023 | Cash flows from operating activities | Net loss ( 1,183,714 ( 1,688,426 | Adjustments to reconcile net loss to net cash used in operating activities: | Foreign exchange (gain) loss ( 351 14,001 | Forgiveness of debt 659,133 - | Change in operating assets and liabilities: | Good and services tax receivable 26,482 ( 25,544 | Accrued interest income ( 171 - | Accounts payable and accrued expenses ( 1,063,791 695,799 | Accrued interest \u2013 related party 39,364 20,853 | Accrued payroll ( 38,684 318,010 | Prepaid and other assets ( 2,600 - | Deposits ( 39,548 - | Net cash used in operating activities ( 1,603,880 ( 665,307 | Cash flows from investing activities | Notes receivable ( 80,000 - | Net cash used in investing activities ( 80,000 - | Cash flows from financing activities | Advances to related party - 300 | Proceeds from loans payable from related parties 551,152 570,991 | Payments to loans payable from related parties ( 138,915 ( 45,549 | Proceeds from issuance of common stock 1,294,900 100,000 | Net cash provided by financing activities 1,707,137 625,742 | Effect of changes in exchange rates on cash and cash equivalents 17,920 20,599 | Net increase (decrease) in cash and cash equivalents 41,177 ( 18,966 | Cash and cash equivalents, beginning of period 673 19,857 | Cash and cash equivalents, end of period 41,850 891 | Supplemental disclosure of cash flow information: | Cash paid for interest - - | Cash paid for income tax - -",
+   "sha256": "53f3a71fdf2f2590e790aae7bb0b851066c5e9cf26ed592e32aa0a648b8799d4"
+  },
+  {
+   "evidence_id": "ev-f49b719529",
+   "accession": "0001477932-25-005799",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225005799/aapi_10q.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q table block 33",
+   "locator": "aapi_10q.htm#block=33;char=3293",
+   "text": "Six Months Ended | June 30, | 2025 2024 | Cash flows from operating activities | Net loss ( 3,738,329 ( 1,183,714 | Adjustments to reconcile net loss to net cash used in operating activities: | Foreign exchange (gain) loss ( 107,926 ( 351 | Forgiveness of debt - ( 659,133 | Change in operating assets and liabilities: | Good and services tax receivable 42,669 26,482 | Accrued interest income ( 1,984 ( 171 | Accounts payable and accrued expenses 259,559 254,475 | Accounts payable and accrued expenses \u2013 related parties 107,682 - | Accrued interest \u2013 related party 19,431 39,364 | Accrued payroll ( 105,934 ( 38,684 | Prepaid and other assets 8,060 ( 2,600 | Deposits ( 149,900 ( 39,548 | Net cash used in operating activities ( 3,666,671 ( 1,603,880 | Cash flows from investing activities | Notes receivable ( 600 ( 80,000 | Net cash used in investing activities ( 600 ( 80,000 | Cash flows from financing activities | Proceeds from loan payable from related parties 900,146 551,152 | Payments to loans payable from related parties ( 52,035 ( 138,915 | Proceeds from conversion of loan to common stock 2,845,199 1,294,900 | Net cash provided by financing activities 3,693,310 1,707,137 | Effect of changes in exchange rates on cash and cash equivalents 493 17,920 | Net increase (decrease) in cash and cash equivalents 26,532 41,177 | Cash and cash equivalents, beginning of period 42,167 673 | Cash and cash equivalents, end of period 68,699 41,850 | Supplemental disclosure of cash flow informat",
+   "sha256": "9ae73ce7cf3eb85b1a03066e4f303a9e43fbcb2792bab766da7fdc381b1b8354"
+  },
+  {
+   "evidence_id": "ev-b50e6bad8d",
+   "accession": "0001477932-25-001134",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225001134/aapi_8ka.htm",
+   "filed": "2025-02-19",
+   "section": "8-K/A text block 11",
+   "locator": "aapi_8ka.htm#block=11;char=1206",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On January 7, 2025, the Company filed a Form 8-K- Item 402 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review (\u201cOriginal Filing\u201d). The Original Filing related to its Form 10-Q for the quarterly periods ended June 30, 2024 (\u201cPreviously Issued Financial Statements\u201d) and the re-pricing of a private placement previously issued at $1.00 per share for a total of 80,000 shares of common stock. The re-pricing dropped the purchase price to $0.25 per share which resulted in the issuance of 320,000 additional shares of common stock. The Original Filing contemplated the increase in the Company\u2019s net loss for the June 30, 2024 period by $80,000.",
+   "sha256": "b890be9fdac95e04785a1bb77b82b72dc338894be52a1b30a03281be9dda5b12"
+  },
+  {
+   "evidence_id": "ev-c2c5a54775",
+   "accession": "0001477932-25-001523",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225001523/aapi_8ka.htm",
+   "filed": "2025-03-06",
+   "section": "8-K/A text block 11",
+   "locator": "aapi_8ka.htm#block=11;char=771",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On January 7, 2025, the Company filed a Form 8-K- Item 402 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review (\u201cOriginal Filing\u201d). The Original Filing related to its Form 10-Q for the quarterly periods ended June 30, 2024 (\u201cPreviously Issued Financial Statements\u201d) and the re-pricing of a private placement previously issued at $1.00 per share for a total of 80,000 shares of common stock. The re-pricing dropped the purchase price to $0.25 per share which resulted in the issuance of 320,000 additional shares of common stock. The Original Filing contemplated the increase in the Company\u2019s net loss for the June 30, 2024 period by $80,000.",
+   "sha256": "971a644714722defc04fa10b5192c7d7682750dae2bceb47034a1db420dc4147"
+  },
+  {
+   "evidence_id": "ev-0a10f734f3",
+   "accession": "0001477932-25-000093",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225000093/aapi_8k.htm",
+   "filed": "2025-01-07",
+   "section": "8-K text block 12",
+   "locator": "aapi_8k.htm#block=12;char=1122",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. The Company has previously filed its Form 10-Q for the quarterly periods ended June 30, 2024 (\u201cPreviously Issued Financial Statements\u201d) During the quarter ended June 30, 2024, the Company re-priced a private placement previously issued at $1.25 per share for a total of 80,000 shares of common stock which were not properly accounted for in the Previously Issued Financial Statements. The re-pricing dropped the purchase price to $0.25 per share which resulted in the issuance of 320,000 additional shares of common stock and increased the net loss for the period by $80,000.",
+   "sha256": "7737a3ce054a625671aa83721a153c3a4f6e65fae9a8c247122cace13eaf2058"
+  },
+  {
+   "evidence_id": "ev-0508f0facc",
+   "accession": "0001477932-25-001523",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225001523/aapi_8ka.htm",
+   "filed": "2025-03-06",
+   "section": "8-K/A text block 12",
+   "locator": "aapi_8ka.htm#block=12;char=1591",
+   "text": "After further analysis, on February 14, 2025, the Company concluded that the referenced net loss was not warranted. The Company determined that Accounting Standards Codification (ASC) 505-10-25-2 was appropriate which would indicate that only a non-material reclass between common stock and additional paid in capital for the par value of the shares was required, which would not necessitate a restatement of the financials as presented. As a result, the Company will not be restating the Previously Issued Financial Statements. The Company\u2019s Chief Financial Officer and Company consultants communicated with the Company\u2019s independent accountant regarding this matter.",
+   "sha256": "971a644714722defc04fa10b5192c7d7682750dae2bceb47034a1db420dc4147"
+  },
+  {
+   "evidence_id": "ev-11a352ac81",
+   "accession": "0001477932-25-000093",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225000093/aapi_8k.htm",
+   "filed": "2025-01-07",
+   "section": "8-K text block 14",
+   "locator": "aapi_8k.htm#block=14;char=2427",
+   "text": "In addition, as of June 30, 2024 for the six months ended, corporate expenses were incorrectly recorded as $280,609 when the actual amount was $360,609 and as of June 30, 2024 for the three months ended, corporate expenses were incorrectly recorded as $141,617 when the actual amount was $221,617. Management has thoroughly discussed with the Company\u2019s current independent auditor the matters disclosed in the filing pursuant to this Item 4.02(a).",
+   "sha256": "7737a3ce054a625671aa83721a153c3a4f6e65fae9a8c247122cace13eaf2058"
+  },
+  {
+   "evidence_id": "ev-c021d15d2d",
+   "accession": "0001477932-25-001134",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225001134/aapi_8ka.htm",
+   "filed": "2025-02-19",
+   "section": "8-K/A text block 12",
+   "locator": "aapi_8ka.htm#block=12;char=2026",
+   "text": "After further analysis, the Company concluded that the referenced net loss was not warranted. As a result, the change in the financial statements is not material and the Company will not be restating the Previously Issued Financial Statements.",
+   "sha256": "b890be9fdac95e04785a1bb77b82b72dc338894be52a1b30a03281be9dda5b12"
+  },
+  {
+   "evidence_id": "ev-4e14194792",
+   "accession": "0001477932-24-004933",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q.htm",
+   "filed": "2024-08-15",
+   "section": "10-Q text block 127",
+   "locator": "pvnc_10q.htm#block=127;char=49078",
+   "text": "By enhancing access to accounting literature, identification of third-party professionals with whom to consult regarding complex accounting applications and consideration of additional staff with the requisite experience and training to supplement existing accounting professionals. If we identify any new material weakness in the future, any such newly identified material weakness could limit our ability to prevent or detect a misstatement of our accounts or disclosures that could result in a material misstatement of our annual or interim financial statements. In such case, we may be unable to maintain compliance with securities law requirements regarding the timely filing of periodic reports in addition to applicable stock exchange listing requirements, investors may lose confidence in our financial reporting, and our stock price may decline as a result.",
+   "sha256": "53f3a71fdf2f2590e790aae7bb0b851066c5e9cf26ed592e32aa0a648b8799d4"
+  },
+  {
+   "evidence_id": "ev-6b973b30a6",
+   "accession": "0001477932-25-000093",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225000093/aapi_8k.htm",
+   "filed": "2025-01-07",
+   "section": "8-K text block 13",
+   "locator": "aapi_8k.htm#block=13;char=1819",
+   "text": "On December 27, in connection with the Company\u2019s review and filing of its September 30, 2024 financial statements with our current independent auditor, the Company\u2019s management concluded that the Company's Previously Issued Financial Statements should be restated and no longer relied upon due to the Company not appropriately accounting for the total number of common shares outstanding and the amount of corporate expenses. As of June 30, 2024, the issued and outstanding shares of common stock were incorrectly reflected as 207,964,211 shares when the actual number of outstanding shares was 208,484,211.",
+   "sha256": "7737a3ce054a625671aa83721a153c3a4f6e65fae9a8c247122cace13eaf2058"
+  },
+  {
+   "evidence_id": "ev-24d5fcb8a9",
+   "accession": "0001477932-25-005799",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793225005799/aapi_10q.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q text block 145",
+   "locator": "aapi_10q.htm#block=145;char=57008",
+   "text": "These remediation measures may be time-consuming and costly, and there is no assurance that these initiatives will ultimately have the intended effects. Management has implemented remediation steps to improve our disclosure controls and procedures and our internal control over financial reporting. By enhancing access to accounting literature, identification of third-party professionals with whom to consult regarding complex accounting applications, and consideration of additional staff with the requisite experience and training to supplement existing accounting professionals. If we identify any new material weakness in the future, any such newly identified material weakness could limit our ability to prevent or detect a misstatement of our accounts or disclosures that could result in a material misstatement of our annual or interim financial statements.",
+   "sha256": "9ae73ce7cf3eb85b1a03066e4f303a9e43fbcb2792bab766da7fdc381b1b8354"
+  },
+  {
+   "evidence_id": "ev-3ddb61ba39",
+   "accession": "0001477932-24-004933",
+   "url": "https://www.sec.gov/Archives/edgar/data/1134982/000147793224004933/pvnc_10q.htm",
+   "filed": "2024-08-15",
+   "section": "10-Q text block 125",
+   "locator": "pvnc_10q.htm#block=125;char=47443",
+   "text": "Based on that evaluation, the Company\u2019s management concluded, as of the end of the period covered by this report, that the Company\u2019s disclosure controls and procedures were not effective in recording, processing, summarizing, and reporting information required to be disclosed, within the time periods specified in the Commission\u2019s rules and forms, and that such information was not accumulated and communicated to management, including the principal executive officer and the principal financial officer, to allow timely decisions regarding required disclosures. Due to this material weakness, the Company\u2019s accounting for research and development expense for 2023 was not accurately accounted for and led to the restatement of the Company\u2019s Quarterly Reports on Form 10-Q for the quarterly periods ended March 31, 2023, June 30, 2023, and September 30, 2023.",
+   "sha256": "53f3a71fdf2f2590e790aae7bb0b851066c5e9cf26ed592e32aa0a648b8799d4"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 4
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0001477932-24-004933 10-Q 2024-08-15",
+      "0001477932-24-008353 10-Q 2024-12-27",
+      "0001477932-25-002341 10-K 2025-04-01",
+      "0001477932-25-004015 10-Q 2025-05-20",
+      "0001477932-25-005799 10-Q 2025-08-14",
+      "0001477932-25-008337 10-Q 2025-11-14"
+     ],
+     "excluded_count": 75,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001477932-24-004933",
+     "10-Q",
+     "2024-08-15",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-000093",
+     "8-K",
+     "2025-01-07",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001477932-25-001134",
+     "8-K/A",
+     "2025-02-19",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001477932-25-001523",
+     "8-K/A",
+     "2025-03-06",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001477932-25-005799",
+     "10-Q",
+     "2025-08-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-866e967802",
+     "score": 11,
+     "accession": "0001477932-24-004933",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f49b719529",
+     "score": 11,
+     "accession": "0001477932-25-005799",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b50e6bad8d",
+     "score": 5,
+     "accession": "0001477932-25-001134",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c2c5a54775",
+     "score": 5,
+     "accession": "0001477932-25-001523",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0a10f734f3",
+     "score": 4,
+     "accession": "0001477932-25-000093",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0508f0facc",
+     "score": 4,
+     "accession": "0001477932-25-001523",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-11a352ac81",
+     "score": 3,
+     "accession": "0001477932-25-000093",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c021d15d2d",
+     "score": 3,
+     "accession": "0001477932-25-001134",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4e14194792",
+     "score": 2,
+     "accession": "0001477932-24-004933",
+     "block": 127,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6b973b30a6",
+     "score": 2,
+     "accession": "0001477932-25-000093",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-24d5fcb8a9",
+     "score": 2,
+     "accession": "0001477932-25-005799",
+     "block": 145,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3ddb61ba39",
+     "score": 1,
+     "accession": "0001477932-24-004933",
+     "block": 125,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 19
+ }
+}

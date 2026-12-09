@@ -1,0 +1,594 @@
+{
+ "report": {
+  "case_id": "C06",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:41+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C06:0001641172-25-000990->0001493152-26-016874",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C06:0001641172-25-000990->0001493152-26-016874",
+   "case_id": "C06",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001211805",
+    "entity": "MY SIZE, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3995000",
+    "raw_value": "-3995000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-000990",
+     "form": "10-K",
+     "filed": "2025-03-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000237",
+     "sha256": "f90698c0242d3355f8de59feb0719471d1f644d8a7ec3ccbad52ab39b7fcc39b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001211805",
+    "entity": "MY SIZE, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3995000",
+    "raw_value": "-3995000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-26-016874",
+     "form": "10-K",
+     "filed": "2026-04-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000241",
+     "sha256": "e78c9cee88a8648846f4162391e64af8b78a124ee6f59627ec57bc93614fdfc3",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001211805",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3995000",
+   "raw_value": "-3995000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-000990",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001211805.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-000990:None",
+    "sha256": "56034985045ba3f32aa6a96ce015558e5021bc0a603633f5e4da0c5636e724c7",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001211805",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3995000",
+   "raw_value": "-3995000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-016874",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001211805.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-016874:None",
+    "sha256": "56034985045ba3f32aa6a96ce015558e5021bc0a603633f5e4da0c5636e724c7",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001211805",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "3995000",
+   "raw_value": "3995000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-024835",
+    "form": "PRE 14A",
+    "filed": "2026-05-21",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001211805.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-024835:None",
+    "sha256": "56034985045ba3f32aa6a96ce015558e5021bc0a603633f5e4da0c5636e724c7",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001211805",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "3995000",
+   "raw_value": "3995000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-026749",
+    "form": "DEF 14A",
+    "filed": "2026-06-02",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001211805.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-26-026749:CY2024",
+    "sha256": "56034985045ba3f32aa6a96ce015558e5021bc0a603633f5e4da0c5636e724c7",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001211805",
+   "entity": "MY SIZE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3995000",
+   "raw_value": "-3995000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-000990",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000237",
+    "sha256": "f90698c0242d3355f8de59feb0719471d1f644d8a7ec3ccbad52ab39b7fcc39b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001211805",
+   "entity": "MY SIZE, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3995000",
+   "raw_value": "-3995000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-26-016874",
+    "form": "10-K",
+    "filed": "2026-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000241",
+    "sha256": "e78c9cee88a8648846f4162391e64af8b78a124ee6f59627ec57bc93614fdfc3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-103b026cb8",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 140",
+   "locator": "form10-k.htm#block=140;char=56055",
+   "text": "Real or perceived errors, failures, or bugs in our products could adversely affect our operating results and growth prospects. We update our products on a frequent basis. Despite efforts to test our updates, errors, failures or bugs may not be found in our products until after they are deployed to a customer. We have discovered and expect we will continue to discover errors, failures and bugs in our products and anticipate that certain of these errors, failures and bugs will only be discovered and remediated after deployment. Real or perceived errors, failures or bugs in our platform could result in negative publicity, government inquiries, loss of or delay in market acceptance of our products, loss of competitive position, or claims by customers for losses sustained by them.",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-50bdd2fa75",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 196",
+   "locator": "form10-k.htm#block=196;char=95237",
+   "text": "Real or perceived errors, failures, or bugs in our products could adversely affect our operating results and growth prospects. We update our products on a frequent basis. Despite efforts to test our updates, errors, failures or bugs may not be found in our products until after they are deployed to a customer. We have discovered and expect we will continue to discover errors, failures and bugs in our products and anticipate that certain of these errors, failures and bugs will only be discovered and remediated after deployment. Real or perceived errors, failures or bugs in our platform could result in negative publicity, government inquiries, loss of or delay in market acceptance of our products, loss of competitive position, or claims by customers for losses sustained by them.",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  },
+  {
+   "evidence_id": "ev-96fd9e79d8",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 657",
+   "locator": "form10-k.htm#block=657;char=265855",
+   "text": "Exhibit Number Description | 3.1 Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Form on Form 8-K filed on March 23, 2017) | 3.2 Amended and Restated By-Laws of My Size, Inc. (incorporated by reference to Exhibit 3.2 to the Company\u2019s Annual Report on Form 10-K filed on March 4, 2016) | 3.3 Amendment to Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to the Company\u2019s Current Report on Form 8-K filed on February 20, 2018) | 3.4 Second Amended and Restated By-Laws of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed on April 24, 2018) | 3.5 Certificate of Amendment of Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to the Company\u2019s Current Report on Form 8-K filed on November 18, 2019) | 3.6 Certificate of Amendment of Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed on January 7, 2022) | 3.7 Amendment No. 1 to Second Amended and Restated By-Laws (incorporated by reference to Exhibit 3.2 to the Company\u2019s Current Report on Form 8-K filed on January 7, 2022) | 3.8 Certificate of Amendment to Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K f",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-18baca9f7c",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 497",
+   "locator": "form10-k.htm#block=497;char=256521",
+   "text": "Exhibit Number Description | 3.1 Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Form on Form 8-K filed on March 23, 2017) | 3.2 Amended and Restated By-Laws of My Size, Inc. (incorporated by reference to Exhibit 3.2 to the Company\u2019s Annual Report on Form 10-K filed on March 4, 2016) | 3.3 Amendment to Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to the Company\u2019s Current Report on Form 8-K filed on February 20, 2018) | 3.4 Second Amended and Restated By-Laws of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed on April 24, 2018) | 3.5 Certificate of Amendment of Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to the Company\u2019s Current Report on Form 8-K filed on November 18, 2019) | 3.6 Certificate of Amendment of Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed on January 7, 2022) | 3.7 Amendment No. 1 to Second Amended and Restated By-Laws (incorporated by reference to Exhibit 3.2 to the Company\u2019s Current Report on Form 8-K filed on January 7, 2022) | 3.8 Certificate of Amendment to Amended and Restated Certificate of Incorporation of My Size, Inc. (incorporated by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K f",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  },
+  {
+   "evidence_id": "ev-e6e80ab181",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 344",
+   "locator": "form10-k.htm#block=344;char=168127",
+   "text": "Year ended December 31, | 2024 2023 | Cash flows from operating activities: | Net loss ( 3,995 ( 6,380 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 20 27 | Loss on Disposal of property and equipment 29 - | Change in operating lease right-of-use asset 147 137 | Amortization of intangible assets 294 302 | Foreign exchange differences - ( 99 | Change in liabilities to related parties ( 442 ( 93 | Interest on long term liabilities 47 57 | Interest paid ( 41 ( 23 | Revaluation of investment in marketable securities ( 1 41 | Deferred tax benefits - ( 328 | Change in Investment in JV - 71 | Stock based compensation 390 453 | Change in inventory 112 ( 1,839 | Impairment of goodwill 631 671 | Change in account receivables 335 1,200 | Changes in operating lease liabilities ( 96 ( 115 | Change in other receivables and prepaid expenses ( 268 ( 84 | Change in trade payables ( 65 ( 306 | Change in other payables ( 189 202 | Net cash used in operating activities ( 3,092 ( 6,106 | Cash flows from investing activities: | Proceeds from short term deposits 22 - | Proceeds from liquidating JV 38 - | Purchase of property and equipment ( 7 ( 7 | Net cash (used in) provided by investing activities 53 ( 7 | Cash flows from financing activities: | Proceeds from issuance of shares, net of issuance costs and exercise of warrants 5,829 6,258 | Loans received 500 - | Repayment of loans ( 735 ( 124 | Net cash provided by financing activities 5,594 6,134 | Ef",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-43618b017f",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K table block 547",
+   "locator": "form10-k.htm#block=547;char=265283",
+   "text": "Year ended December 31, | 2025 2024 | Cash flows from operating activities: | Net loss ( 5,852 ( 3,995 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 18 20 | Loss on Disposal of property and equipment - 29 | Change in operating lease right-of-use asset 17 147 | Amortization of intangible assets 324 294 | Change in liabilities to related parties ( 58 ( 442 | Interest on long term liabilities - 47 | Interest paid ( 7 ( 41 | Revaluation of investment in marketable securities 5 ( 1 | Stock based compensation 517 390 | Change in inventory ( 142 112 | Impairment of goodwill 144 631 | Change in account receivables ( 828 335 | Change in operating lease liabilities ( 12 ( 96 | Chane in other non-current assets ( 10 - | Change in other receivables and prepaid expenses 187 ( 268 | Change in trade payables 82 ( 65 | Change in other payables 623 ( 189 | Change in Seller Payable ( 150 - | Net cash used in operating activities ( 5,142 ( 3,092 | Cash flows from investing activities: | Proceeds from short term deposits 7 22 | Purchase of Percentil ( 45 - | Purchase of Shoe size me ( 142 - | Proceeds from liquidating JV - 38 | Purchase of property and equipment ( 16 ( 7 | Net cash (used in) provided by investing activities ( 196 53 | Cash flows from financing activities: | Proceeds from issuance of shares, net of issuance costs and exercise of warrants 3,130 5,829 | Loans received - 500 | Repayment of loans ( 135 ( 735 | Net cash provided by financ",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  },
+  {
+   "evidence_id": "ev-14cfbb8e31",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 9",
+   "locator": "form10-k.htm#block=9;char=2712",
+   "text": "\u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive- based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 The aggregate market value of voting and non-voting common equity held by non-affiliates of the registrant as of June 30, 2024, the last business day of the registrant\u2019s most recently completed second fiscal quarter, was approximately $ 2.64 million. Number of shares of common stock outstanding as of March 10, 2025 was 2,110,748 . Documents Incorporated by Reference: None .",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-5d1aa3bf2a",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 141",
+   "locator": "form10-k.htm#block=141;char=56843",
+   "text": "In such an event, we may be required, or may choose, for customer relations or other reasons, to expend additional resources in order to help correct the problem. We could be harmed by improper disclosure or loss of sensitive or confidential company, employee, or customer data, including personal data. In connection with the operation of our business, we store, process and transmit data, including personal and payment information, about our employees and customers, a portion of which is confidential and/or personally sensitive. Unauthorized disclosure or loss of sensitive or confidential data may occur through a variety of methods.",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-d1f6276210",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 197",
+   "locator": "form10-k.htm#block=197;char=96025",
+   "text": "In such an event, we may be required, or may choose, for customer relations or other reasons, to expend additional resources in order to help correct the problem. We could be harmed by improper disclosure or loss of sensitive or confidential company, employee, or customer data, including personal data. In connection with the operation of our business, we store, process and transmit data, including personal and payment information, about our employees and customers, a portion of which is confidential and/or personally sensitive. Unauthorized disclosure or loss of sensitive or confidential data may occur through a variety of methods.",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  },
+  {
+   "evidence_id": "ev-fd1b9a8e4d",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 520",
+   "locator": "form10-k.htm#block=520;char=259600",
+   "text": "Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the consolidated financial statements are free of material misstatement, whether due to error or fraud. The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits, we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company\u2019s internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the consolidated financial statements, whether due to error or fraud, and performing procedures that respond to those risks.",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  },
+  {
+   "evidence_id": "ev-037f8a29d8",
+   "accession": "0001641172-25-000990",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000164117225000990/form10-k.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 95",
+   "locator": "form10-k.htm#block=95;char=33445",
+   "text": "\u25cf If we do not develop enhancements to our products and introduce new products that achieve market acceptance, our business, results of operations and financial condition could be adversely affected. | \u25cf The mobile technology industry is subject to rapid technological change and, to compete, we must continually enhance our mobile device applications and custom development services. | \u25cf Our growth depends, in part, on the success of our strategic relationships with third parties. | \u25cf Changes in economic conditions could materially affect our business, financial condition and results of operations. | \u25cf We rely upon third parties to provide distribution for our applications, and disruption in these services could harm our business. | \u25cf We rely on third-party hosting and cloud computing providers to operate certain aspects of our business. Any failure, disruption or significant interruption in our network or hosting and cloud services could adversely impact our operations and harm our business. | \u25cf Real or perceived errors, failures, or bugs in our products could adversely affect our operating results and growth prospects. | \u25cf We could be harmed by improper disclosure or loss of sensitive or confidential company, employee, or customer data, including personal data. | \u25cf A material breach in security relating to our information systems and regulation related to such breaches could adversely affect us. | \u25cf Our products and our business are subject to a variety of U.S. and internatio",
+   "sha256": "f29d7d0c463da91473b62e67b0bb8cd7e1a6d8f3b4378b70e844d359836abbc9"
+  },
+  {
+   "evidence_id": "ev-90df11a10e",
+   "accession": "0001493152-26-016874",
+   "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226016874/form10-k.htm",
+   "filed": "2026-04-15",
+   "section": "10-K text block 9",
+   "locator": "form10-k.htm#block=9;char=2832",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive- based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined by Rule 12b-2 of the Exchange Act) Yes \u2610 No \u2612 The aggregate market value of voting and non-voting common equity held by non-affiliates of the registrant as of June 30, 2025, the last business day of the registrant\u2019s most recently completed second fiscal quarter, was approximately $ 4 million. Number of shares of common stock outstanding as of April 14, 2026 was 4,818,164 . Documents Incorporated by Reference: None .",
+   "sha256": "43934a20851407bd022bd3dfaede308d92f657e85617e2862a81a2c067259b4a"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001641172-25-000990 10-K 2025-03-27",
+      "0001493152-26-016874 10-K 2026-04-15"
+     ],
+     "excluded_count": 68,
+     "excluded_sample": [
+      [
+       "0001493152-26-053237",
+       "10-Q",
+       "2026-11-19",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-037750",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001641172-25-000990",
+     "10-K",
+     "2025-03-27",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-26-016874",
+     "10-K",
+     "2026-04-15",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-103b026cb8",
+     "score": 11,
+     "accession": "0001641172-25-000990",
+     "block": 140,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-50bdd2fa75",
+     "score": 11,
+     "accession": "0001493152-26-016874",
+     "block": 196,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-96fd9e79d8",
+     "score": 9,
+     "accession": "0001641172-25-000990",
+     "block": 657,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-18baca9f7c",
+     "score": 9,
+     "accession": "0001493152-26-016874",
+     "block": 497,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e6e80ab181",
+     "score": 7,
+     "accession": "0001641172-25-000990",
+     "block": 344,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-43618b017f",
+     "score": 7,
+     "accession": "0001493152-26-016874",
+     "block": 547,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-14cfbb8e31",
+     "score": 5,
+     "accession": "0001641172-25-000990",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5d1aa3bf2a",
+     "score": 5,
+     "accession": "0001641172-25-000990",
+     "block": 141,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d1f6276210",
+     "score": 5,
+     "accession": "0001493152-26-016874",
+     "block": 197,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fd1b9a8e4d",
+     "score": 4,
+     "accession": "0001493152-26-016874",
+     "block": 520,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-037f8a29d8",
+     "score": 3,
+     "accession": "0001641172-25-000990",
+     "block": 95,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-90df11a10e",
+     "score": 3,
+     "accession": "0001493152-26-016874",
+     "block": 9,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "report": {
+  "case_id": "E28",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:27:35+00:00",
+  "as_of": "2026-06-30",
+  "status": "insufficient_evidence",
+  "comparison_id": "E28:none",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E28:none",
+   "case_id": "E28",
+   "status": "insufficient_evidence",
+   "reason": "no candidate fact found for the requested concept/period",
+   "original": null,
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001015383",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2019-04-01",
+    "end": "2020-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14556680",
+   "raw_value": "-14556680",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-20-016303",
+    "form": "10-K",
+    "filed": "2020-08-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-20-016303:None",
+    "sha256": "1db503806a09e7e4d34f3e2ed1a17a0341b743aab80f8ebb81240f977a402302",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001015383",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2019-04-01",
+    "end": "2020-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14556680",
+   "raw_value": "-14556680",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-21-015547",
+    "form": "10-K",
+    "filed": "2021-06-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-21-015547:None",
+    "sha256": "1db503806a09e7e4d34f3e2ed1a17a0341b743aab80f8ebb81240f977a402302",
+    "method": "companyfacts"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d451821cf7",
+   "accession": "0001493152-24-039407",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315224039407/form8-k.htm",
+   "filed": "2024-10-03",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=2543",
+   "text": "and (iii) appropriately valued unrestricted stock awards to officers, directors, employees and others in fiscal years 2020 through 2022 (collectively the \u201cInvestigation Issues.\u201d) The Investigation is ongoing, and therefore, the Company at this time is unable to determine whether it must correct financial statements for the Affected Periods, or if such corrections are necessary, quantified such corrections. If the Investigation concludes that financial statements in the Affected Periods must be restated, the Company will diligently pursue completion and filing of such restatements as soon as reasonably practicable. The Company\u2019s management has concluded that in light of the above, a material weakness existed in the Company\u2019s internal control over financial reporting during the Affected Periods and that the Company\u2019s disclosure controls and procedures were not effective.",
+   "sha256": "04640e8e95206c89d4bb9b7f2c8a82e72b9da7f7dbd562632e6df57f90bf445b"
+  },
+  {
+   "evidence_id": "ev-5239543551",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 16",
+   "locator": "form8-k.htm#block=16;char=4977",
+   "text": "On February 24, 2025, the Audit Committee, after consultation with the Company\u2019s management and its accounting advisors and consultants, concluded that the previously reported financial statements as of and for (i) the years ended March 31, 2020, 2019 and 2018 and December 31, 2017, (ii) all interim periods within such years and (iii) the transition period (the \u201c Transition Period \u201d) from January 1, 2018 to March 31, 2018 (collectively, the \u201c Prior Periods \u201d), including the auditors\u2019 reports on the financial statements for all fiscal years within the Prior Periods and the Transition Period (collectively, the \u201c Prior Period Financial Statements \u201d), should no longer be relied upon due to errors in such financial statements as addressed in FASB ASC Topic 250, Accounting Changes and Error Corrections .",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-8870cb90cb",
+   "accession": "0001493152-24-039407",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315224039407/form8-k.htm",
+   "filed": "2024-10-03",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1308",
+   "text": "Item 4.02 \u2013 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On September 27, 2024, the Company received a communication from its independent registered public accounting firm, Pannell Kerr Forster of Texas, P.C (\u201cPKF\u201d), in which PKF requested that the Company take action to disclose that the following historical financial statements and auditors\u2019 reports previously reported by the Company should no longer be relied upon:",
+   "sha256": "04640e8e95206c89d4bb9b7f2c8a82e72b9da7f7dbd562632e6df57f90bf445b"
+  },
+  {
+   "evidence_id": "ev-22d78fe951",
+   "accession": "0001493152-24-039407",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315224039407/form8-k.htm",
+   "filed": "2024-10-03",
+   "section": "8-K text block 12",
+   "locator": "form8-k.htm#block=12;char=3425",
+   "text": "To address this material weakness, management has devoted, and plans to continue to devote, significant effort and resources to the remediation and improvement of Company\u2019s internal control over financial reporting. The Audit Committee of the Board, through its Chair, has discussed the matters disclosed in this Current Report on Form 8-K pursuant to this Item 4.02 with PKF. Pursuant to Item 4.02(c), the Company has provided PKF with the opportunity to review this disclosure and PKF reviewed and approved its filing. Safe Harbor This Current Report on Form 8-K contains express or implied \u201cforward-looking statements\u201d within the meaning of the \u201csafe harbor\u201d provisions of the U.S. Private Securities Litigation Reform Act of 1995. Forward-looking statements can be identified by words such as:",
+   "sha256": "04640e8e95206c89d4bb9b7f2c8a82e72b9da7f7dbd562632e6df57f90bf445b"
+  },
+  {
+   "evidence_id": "ev-17fa513ba7",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K table block 15",
+   "locator": "form8-k.htm#block=15;char=4967",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review.",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-5783e1c073",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 18",
+   "locator": "form8-k.htm#block=18;char=6562",
+   "text": "The Company discussed the matters described in this Item 4.02 with the Company\u2019s current independent registered public accounting firm, Pannell Kerr Forster of Texas, P.C., and Marcum LLP, who served as the Company\u2019s independent registered public accounting firm from April 22, 2020 through April 8, 2021. The Company did not discuss the matters described in this Item 4.02with KWCO, PC (\u201c KWCO \u201d), who served as the Company\u2019s independent registered public accounting firm from April 20, 2017 to April 22, 2020, as KWCO is no longer registered with the Public Company Accounting Oversight Board. Cautionary Note Regarding Forward-Looking Statements This Current Report on Form 8-K contains express or implied \u201cforward-looking statements\u201d within the meaning of the \u201csafe harbor\u201d provisions of the U.S. Private Securities Litigation Reform Act of 1995.",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-48419701c3",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 20",
+   "locator": "form8-k.htm#block=20;char=8126",
+   "text": "Because forward-looking statements relate to the future, they are subject to inherent uncertainties, risks and changes in circumstances that are difficult to predict and many of which are outside of the Company\u2019s control. Important factors that could cause actual results to differ materially from those described in forward-looking statements include, but are not limited to, the timing of completion of the Investigation; Nasdaq\u2019s acceptance of the Updated Plan, and the duration of any extension that may be granted by Nasdaq; the potential inability to meet Nasdaq\u2019s continued listing requirements; uncertainties associated with the Company\u2019s preparation of the Form 10-Q and the related financial statements, including the possibility that accounting errors or corrections will be identified;",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-256f8d6ce9",
+   "accession": "0001493152-24-039407",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315224039407/form8-k.htm",
+   "filed": "2024-10-03",
+   "section": "8-K text block 10",
+   "locator": "form8-k.htm#block=10;char=1805",
+   "text": "As previously reported on September 24, 2024, based in part on information provided by PKF, a Special Committee of the Board of Directors (\u201cBoard\u201d) of Ammo, Inc. (\u201cCompany\u201d or \u201cAMMO\u201d) retained a law firm to conduct an independent investigation (\u201cInvestigation\u201d), focused on fiscal years 2020 through 2023, including determining whether the Company and its management control persons at the time: (i) accurately disclosed all executive officers, members of management, and potential related party transactions in fiscal years 2020 through 2023; (ii) properly characterized certain fees paid for investor relations and legal services as reductions of proceeds from capital raises rather than period expenses in fiscal years 2021 and 2022;",
+   "sha256": "04640e8e95206c89d4bb9b7f2c8a82e72b9da7f7dbd562632e6df57f90bf445b"
+  },
+  {
+   "evidence_id": "ev-ad7f0dcada",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1307",
+   "text": "EXPLANATORY NOTE As previously disclosed, AMMO, Inc. (the \u201c Company \u201d) reported that the Company\u2019s financial statements as of and for the years ended March 31, 2024, 2023, 2022 and 2021, as well as all interim periods within such years (collectively, the \u201c Initial Affected Periods \u201d), including the auditors\u2019 reports on the financial statements for all fiscal years within the Initial Affected Periods and the auditors\u2019 report on internal controls for the years ended March 31, 2024 and 2023 (collectively, the \u201c Initial Affected Financial Statements \u201d), should no longer be relied upon. Furthermore, as previously disclosed, the Company\u2019s management concluded that a material weakness existed in the Company\u2019s internal control over financial reporting during the Initial Affected Periods and that the Company\u2019s disclosure controls and procedures were not effective.",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-3e6b72b862",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=2949",
+   "text": "As reported in the Form 12b-25, the Form 10-Q cannot be filed within the prescribed time period without unreasonable effort or expense because (i) the Audit Committee of the Board of Directors (the \u201c Audit Committee \u201d), in consultation with the Company\u2019s management, has determined that the financial statements for certain historical periods must be restated and (ii) an independent investigation (the \u201c Investigation \u201d) conducted by a law firm retained by a Special Committee of the Board of Directors of the Company, while nearing its conclusion, is still ongoing. The Company has until March 6, 2025, to submit an updated plan to regain compliance with the Listing Rule (the \u201c Updated Plan \u201d). The Company intends to timely submit the Updated Plan.",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  },
+  {
+   "evidence_id": "ev-87fdd24c30",
+   "accession": "0001493152-25-008231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015383/000149315225008231/form8-k.htm",
+   "filed": "2025-02-25",
+   "section": "8-K text block 17",
+   "locator": "form8-k.htm#block=17;char=5788",
+   "text": "Furthermore, the Company\u2019s management concluded that a material weakness existed in the Company\u2019s internal control over financial reporting during the Prior Periods and that the Company\u2019s disclosure controls and procedures were not effective. The Audit Committee reached its conclusion based on a determination that the Prior Period Financial Statements contained accounting and financial reporting errors resulting primarily from (i) inaccurate valuation of and accounting for share-based compensation awards granted to employees and nonemployee directors, and issued in exchange for goods and services, (ii) inappropriate capitalization of certain share issuance costs, and (iii) in appropriate accounting for certain convertible notes and warrants issued by the Company.",
+   "sha256": "f93a8cd363cd1b755613f920841088e586d1636a4cdac445c52e729513d95961"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 0
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2019-04-01",
+      "end": "2020-03-31"
+     },
+     "selected": [
+      "0001493152-20-016303 10-K 2020-08-19",
+      "0001493152-21-015547 10-K 2021-06-29"
+     ],
+     "excluded_count": 85,
+     "excluded_sample": [
+      [
+       "0001193125-26-461808",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-341113",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-039407",
+     "8-K",
+     "2024-10-03",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-008231",
+     "8-K",
+     "2025-02-25",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-d451821cf7",
+     "score": 5,
+     "accession": "0001493152-24-039407",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5239543551",
+     "score": 5,
+     "accession": "0001493152-25-008231",
+     "block": 16,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8870cb90cb",
+     "score": 4,
+     "accession": "0001493152-24-039407",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-22d78fe951",
+     "score": 2,
+     "accession": "0001493152-24-039407",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-17fa513ba7",
+     "score": 2,
+     "accession": "0001493152-25-008231",
+     "block": 15,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5783e1c073",
+     "score": 2,
+     "accession": "0001493152-25-008231",
+     "block": 18,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-48419701c3",
+     "score": 2,
+     "accession": "0001493152-25-008231",
+     "block": 20,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-256f8d6ce9",
+     "score": 1,
+     "accession": "0001493152-24-039407",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ad7f0dcada",
+     "score": 1,
+     "accession": "0001493152-25-008231",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3e6b72b862",
+     "score": 1,
+     "accession": "0001493152-25-008231",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-87fdd24c30",
+     "score": 1,
+     "accession": "0001493152-25-008231",
+     "block": 17,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E28": 4
+  },
+  "total": 628
+ },
+ "sec_requests_this_run": {
+  "network": 4,
+  "cache_hit": 2
+ }
+}

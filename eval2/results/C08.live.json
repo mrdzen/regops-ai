@@ -1,0 +1,790 @@
+{
+ "report": {
+  "case_id": "C08",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:27:58+00:00",
+  "as_of": "2026-06-30",
+  "status": "no_correction_found",
+  "comparison_id": "C08:0000950170-25-027728->0001437749-26-005601",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C08:0000950170-25-027728->0001437749-26-005601",
+   "case_id": "C08",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001854139",
+    "entity": "Zevia PBC",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-23783000",
+    "raw_value": "-23783000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-027728",
+     "form": "10-K",
+     "filed": "2025-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231_htm.xml",
+     "locator": "xbrl:zvia-20241231_htm.xml#F_ad891e5d-aa2c-43a7-9809-d460700278a6",
+     "sha256": "45e5ba135bd4acf0711fb4c51339fb3190f7ca8783b3f52739b0800fb6b8ce9a",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001854139",
+    "entity": "Zevia PBC",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-23783000",
+    "raw_value": "-23783000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001437749-26-005601",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+     "locator": "xbrl:zvia20251231_10k_htm.xml#c140554474",
+     "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001854139",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-20005000",
+   "raw_value": "-20005000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854139.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437749-26-005601:CY2024",
+    "sha256": "638779cc432901b2e4f212f29923c394d6c7248a281cff82f96c579ba780ac6f",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-23783000",
+   "raw_value": "-23783000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-027728",
+    "form": "10-K",
+    "filed": "2025-02-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854139.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-027728:None",
+    "sha256": "638779cc432901b2e4f212f29923c394d6c7248a281cff82f96c579ba780ac6f",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-23783000",
+   "raw_value": "-23783000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001854139.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001437749-26-005601:CY2024",
+    "sha256": "638779cc432901b2e4f212f29923c394d6c7248a281cff82f96c579ba780ac6f",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-23783000",
+   "raw_value": "-23783000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-027728",
+    "form": "10-K",
+    "filed": "2025-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231_htm.xml",
+    "locator": "xbrl:zvia-20241231_htm.xml#F_ad891e5d-aa2c-43a7-9809-d460700278a6",
+    "sha256": "45e5ba135bd4acf0711fb4c51339fb3190f7ca8783b3f52739b0800fb6b8ce9a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "us-gaap:CommonClassAMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-23783000",
+   "raw_value": "-23783000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-027728",
+    "form": "10-K",
+    "filed": "2025-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231_htm.xml",
+    "locator": "xbrl:zvia-20241231_htm.xml#F_781e63f1-cfa3-4863-81b8-dbb35e489b11",
+    "sha256": "45e5ba135bd4acf0711fb4c51339fb3190f7ca8783b3f52739b0800fb6b8ce9a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "us-gaap:CommonClassAMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-19947000",
+   "raw_value": "-19947000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-027728",
+    "form": "10-K",
+    "filed": "2025-02-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231_htm.xml",
+    "locator": "xbrl:zvia-20241231_htm.xml#F_587fa49e-9580-4619-a77c-a0f610c1ac31",
+    "sha256": "45e5ba135bd4acf0711fb4c51339fb3190f7ca8783b3f52739b0800fb6b8ce9a",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-20005000",
+   "raw_value": "-20005000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554478",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "us-gaap:CommonClassAMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554547",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "us-gaap:CommonClassBMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554549",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554550",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-20005000",
+   "raw_value": "-20005000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554551",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3778000",
+   "raw_value": "-3778000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554552",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001854139",
+   "entity": "Zevia PBC",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-23783000",
+   "raw_value": "-23783000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437749-26-005601",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k_htm.xml",
+    "locator": "xbrl:zvia20251231_10k_htm.xml#c140554474",
+    "sha256": "148fe98522bb08da2e4ac19ae29624fd5f25b1d736b9b4456259e889fd9fcd7c",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-cea87f5505",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K table block 468",
+   "locator": "zvia-20241231.htm#block=468;char=312601",
+   "text": "Year Ended December 31, | 2024 2023 | (in thousands, except for share and per share amounts) | Net loss per share: | Numerator: | Net loss and comprehensive loss ( 23,783 ( 28,322 | Less: net loss attributable to non-controlling interests 3,778 6,828 | Add: adjustment to reallocate net loss to controlling interest 58 (1) 800 (1) | Net loss to Zevia PBC - basic ( 19,947 ( 20,694 | Denominator: | Weighted-average shares of Class A common stock outstanding \u2013 basic 58,405,992 49,898,784 | Add: weighted average shares of vested and unreleased RSUs 277,453 (2) 719,974 (2) | Weighted-average basic and diluted shares 58,683,445 50,618,758 | Loss per share of Class A common stock \u2013 basic ( 0.34 ( 0.41 | Loss per share of Class A common stock \u2013 diluted ( 0.34 ( 0.41",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-5bc44776a7",
+   "accession": "0001437749-26-005601",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k.htm",
+   "filed": "2026-02-25",
+   "section": "10-K table block 532",
+   "locator": "zvia20251231_10k.htm#block=532;char=302762",
+   "text": "Year Ended December 31, | 2025 2024 | (in thousands, except for share and per share amounts) | Net loss per share: | Numerator: | Net loss and comprehensive loss ( 11,166 ( 23,783 | Less: net loss attributable to non-controlling interests 1,246 3,778 | Add: adjustment to reallocate net loss to controlling interest ( 163 (1) 58 (1) | Net loss to Zevia PBC - basic and diluted ( 10,083 ( 19,947 | Denominator: | Weighted-average shares of Class A common stock outstanding \u2013 basic 66,002,515 58,405,992 | Add: weighted average shares of vested and unreleased RSUs 13,640 (2) 277,453 (2) | Weighted-average basic and diluted shares 66,016,155 58,683,445 | Loss per share of Class A common stock \u2013 basic ( 0.15 ( 0.34 | Loss per share of Class A common stock \u2013 diluted ( 0.15 ( 0.34",
+   "sha256": "33fd3b8d3b8f9735ab4333c672d3394bdc636757c9a5b56f810ed5f3e7c4dad7"
+  },
+  {
+   "evidence_id": "ev-842598e674",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K table block 376",
+   "locator": "zvia-20241231.htm#block=376;char=263983",
+   "text": "Year Ended December 31, | (in thousands) 2024 2023 | Operating activities: | Net loss ( 23,783 ( 28,322 | Adjustments to reconcile net loss to net cash provided by (used in) operating activities: | Non-cash lease expense 587 567 | Sublease impairment loss 351 \u2014 | Depreciation and amortization 1,329 1,615 | Loss on disposal of property, equipment and software, net 57 480 | Amortization of debt issuance cost 76 76 | Equity-based compensation 4,961 8,279 | Changes in operating assets and liabilities: | Accounts receivable, net 324 ( 42 | Inventories 15,932 ( 6,974 | Prepaid expenses and other assets 3,220 ( 2,573 | Accounts payable ( 5,863 13,640 | Accrued expenses and other current liabilities 2,367 ( 2,435 | Operating lease liabilities ( 635 ( 585 | Other non-current liabilities 58 \u2014 | Net cash used in operating activities ( 1,019 ( 16,274 | Investing activities: | Purchases of property, equipment and software ( 283 ( 1,624 | Proceeds from sales of property, equipment and software \u2014 2,429 | Net cash (used in) provided by investing activities ( 283 805 | Financing activities: | Proceeds from revolving line of credit 8,000 \u2014 | Repayment of revolving line of credit ( 8,000 \u2014 | Proceeds from exercise of stock options \u2014 25 | Net cash provided by financing activities \u2014 25 | Net change from operating, investing, and financing activities ( 1,302 ( 15,444 | Cash and cash equivalents at beginning of period 31,955 47,399 | Cash and cash equivalents at end of period 30,653 31,955 | Non-ca",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-95230775c9",
+   "accession": "0001437749-26-005601",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k.htm",
+   "filed": "2026-02-25",
+   "section": "10-K table block 442",
+   "locator": "zvia20251231_10k.htm#block=442;char=254531",
+   "text": "Year Ended December 31, | (in thousands) 2025 2024 | Operating activities: | Net loss ( 11,166 ( 23,783 | Adjustments to reconcile net loss to net cash used in operating activities: | Non-cash lease expense 550 587 | Sublease impairment loss \u2014 351 | Depreciation and amortization 868 1,329 | Loss on disposal of property, equipment and software, net 7 57 | Amortization of debt issuance cost 76 76 | Equity-based compensation 3,763 4,961 | Changes in operating assets and liabilities: | Accounts receivable, net ( 311 324 | Inventories ( 1,775 15,932 | Prepaid expenses and other assets 534 3,220 | Accounts payable 2,008 ( 5,863 | Accrued expenses and other current liabilities 1,388 2,367 | Operating lease liabilities ( 645 ( 635 | Other non-current liabilities \u2014 58 | Net cash used in operating activities ( 4,703 ( 1,019 | Investing activities: | Purchases of property, equipment and software ( 307 ( 283 | Net cash used in investing activities ( 307 ( 283 | Financing activities: | Proceeds from revolving line of credit \u2014 8,000 | Repayment of revolving line of credit \u2014 ( 8,000 | Proceeds from exercise of stock options 59 \u2014 | Financing costs paid ( 348 \u2014 | Net cash used in financing activities ( 289 \u2014 | Net change from operating, investing, and financing activities ( 5,299 ( 1,302 | Cash and cash equivalents at beginning of period 30,653 31,955 | Cash and cash equivalents at end of period 25,354 30,653 | Non-cash investing and financing activities | Capital expenditures included in acc",
+   "sha256": "33fd3b8d3b8f9735ab4333c672d3394bdc636757c9a5b56f810ed5f3e7c4dad7"
+  },
+  {
+   "evidence_id": "ev-b616fe1bb0",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K text block 195",
+   "locator": "zvia-20241231.htm#block=195;char=142466",
+   "text": "Tax rates at the federal, state and local levels may be subject to significant change. If our effective tax rate increases, our operating results and cash flow could be adversely affected. Our effective income tax rate can vary significantly between periods due to a number of complex factors including, but not limited to, projected levels of taxable income in each jurisdiction, tax audits conducted and settled by various tax authorities, and adjustments to income taxes upon finalization of income tax returns. We may be required to pay additional taxes because of the U.S. federal partnership audit rules and potentially also state and local tax rules. Under the U.S.",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-083478d089",
+   "accession": "0001437749-26-005601",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k.htm",
+   "filed": "2026-02-25",
+   "section": "10-K text block 219",
+   "locator": "zvia20251231_10k.htm#block=219;char=139035",
+   "text": "Tax rates at the federal, state and local levels may be subject to significant change. If our effective tax rate increases, our operating results and cash flow could be adversely affected. Our effective income tax rate can vary significantly between periods due to a number of complex factors including, but not limited to, projected levels of taxable income in each jurisdiction, tax audits conducted and settled by various tax authorities, and adjustments to income taxes upon finalization of income tax returns. We may be required to pay additional taxes because of the U.S. federal partnership audit rules and potentially also state and local tax rules. Under the U.S.",
+   "sha256": "33fd3b8d3b8f9735ab4333c672d3394bdc636757c9a5b56f810ed5f3e7c4dad7"
+  },
+  {
+   "evidence_id": "ev-8f077bf2da",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K text block 196",
+   "locator": "zvia-20241231.htm#block=196;char=143139",
+   "text": "federal partnership audit rules, subject to certain exceptions, audit adjustments to items of income, gain, loss, deduction, or credit of an entity (and any holder\u2019s share thereof) are determined, and taxes, interest, and penalties attributable thereto, are assessed and collected, at the entity level. Zevia LLC (or any of its applicable subsidiaries or other entities in which Zevia LLC directly or indirectly invests that are treated as partnerships for U.S. federal income tax purposes) may be required to pay additional taxes, interest and penalties as a result of an audit adjustment, and Zevia PBC, as a member of Zevia LLC (or such other entities), could be required to indirectly bear the economic burden of those taxes, interest, and penalties even though we may not otherwise have been required to pay additional corporate-level taxes as a result of the related audit adjustment.",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-e8a5ff484f",
+   "accession": "0001437749-26-005601",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k.htm",
+   "filed": "2026-02-25",
+   "section": "10-K text block 220",
+   "locator": "zvia20251231_10k.htm#block=220;char=139708",
+   "text": "federal partnership audit rules, subject to certain exceptions, audit adjustments to items of income, gain, loss, deduction, or credit of an entity (and any holder\u2019s share thereof) are determined, and taxes, interest, and penalties attributable thereto, are assessed and collected, at the entity level. Zevia LLC (or any of its applicable subsidiaries or other entities in which Zevia LLC directly or indirectly invests that are treated as partnerships for U.S. federal income tax purposes) may be required to pay additional taxes, interest and penalties as a result of an audit adjustment, and Zevia PBC, as a member of Zevia LLC (or such other entities), could be required to indirectly bear the economic burden of those taxes, interest, and penalties even though we may not otherwise have been required to pay additional corporate-level taxes as a result of the related audit adjustment.",
+   "sha256": "33fd3b8d3b8f9735ab4333c672d3394bdc636757c9a5b56f810ed5f3e7c4dad7"
+  },
+  {
+   "evidence_id": "ev-392620c960",
+   "accession": "0001437749-26-005601",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005601/zvia20251231_10k.htm",
+   "filed": "2026-02-25",
+   "section": "10-K text block 480",
+   "locator": "zvia20251231_10k.htm#block=480;char=280434",
+   "text": "The effect of a change in tax rates on DTAs and DTLs is recognized in income in the period that includes the enactment date. We recognize DTAs to the extent that we believe that these assets are more likely than not to be realized. In making such a determination, we consider all available positive and negative evidence, including future reversals of existing taxable temporary differences, projected future taxable income, tax-planning strategies, carryback potential if permitted under the tax law, and results of recent operations. If we determine that we would be able to realize our DTAs in the future in excess of their net recorded amount, we would make an adjustment to the DTA valuation allowance, which would reduce the provision for income taxes.",
+   "sha256": "33fd3b8d3b8f9735ab4333c672d3394bdc636757c9a5b56f810ed5f3e7c4dad7"
+  },
+  {
+   "evidence_id": "ev-c0fdc2489b",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K text block 412",
+   "locator": "zvia-20241231.htm#block=412;char=290744",
+   "text": "In making such a determination, we consider all available positive and negative evidence, including future reversals of existing taxable temporary differences, projected future taxable income, tax-planning strategies, carryback potential if permitted under the tax law, and results of recent operations. If we determine that we would be able to realize our DTAs in the future in excess of their net recorded amount, we would make an adjustment to the DTA valuation allowance, which would reduce the provision for income taxes.",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-26bb562fc8",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K text block 368",
+   "locator": "zvia-20241231.htm#block=368;char=262072",
+   "text": "We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud. The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits, we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company\u2019s internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks.",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  },
+  {
+   "evidence_id": "ev-517e0a7594",
+   "accession": "0000950170-25-027728",
+   "url": "https://www.sec.gov/Archives/edgar/data/1854139/000095017025027728/zvia-20241231.htm",
+   "filed": "2025-02-26",
+   "section": "10-K table block 500",
+   "locator": "zvia-20241231.htm#block=500;char=330840",
+   "text": "Exhibit No. Description of Exhibit | 3.1 Amended and Restated Certificate of Incorporation (incorporated herein by reference to Exhibit 3.1 to the Company\u2019s Current Report on Form 8-K filed on July 26, 2021). | 3.2 Amended and Restated Bylaws (incorporated herein by reference to Exhibit 3.2 to the Company\u2019s Current Report on Form 8-K filed on July 26, 2021). | 4.1 Description of Securities (incorporated herein by reference to Exhibit 4.1 to the Company\u2019s Annual Report on Form 10-K filed on March 11, 2022) | 10.1 Thirteenth Amended and Restated Limited Liability Company Agreement of Zevia LLC Agreement dated as of July 21, 2021 (incorporated by reference to Exhibit 10.1 of the Company\u2019s Periodic Report on Form 10-Q filed August 13, 2021). | 10.2 Tax Receivable Agreement dated as of July 21, 2021 (incorporated by reference to Exhibit 10.2 of the Company\u2019s Periodic Report on Form 10-Q filed on August 13, 2021). | 10.3 Zevia PBC Eleventh Amended and Restated Registration Rights Agreement dated July 21, 2021 (incorporated by reference to Exhibit 10.3 of the Company\u2019s Periodic Report on Form 10-Q, filed on August 13, 2021). | 10.4 Form of Indemnification Agreement entered into with Directors and Executive Officers (incorporated by reference to Exhibit 10.4 of the Company\u2019s Registration Statement on Form S-1/A filed on July 12, 2021). | 10.5# Zevia PBC 2021 Equity Incentive Plan (incorporated herein by reference to Exhibit 99.1 to the Company\u2019s Registration Statement on Form S-8 fil",
+   "sha256": "a06e147c1ea1f5d55166da702767a74e8c05b606e68b151e64e35b6e676bbb0b"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-027728 10-K 2025-02-26",
+      "0001437749-26-005601 10-K 2026-02-25"
+     ],
+     "excluded_count": 20,
+     "excluded_sample": [
+      [
+       "0001437749-26-034949",
+       "10-Q",
+       "2026-11-04",
+       "filed after as_of"
+      ],
+      [
+       "0001437749-26-025925",
+       "10-Q",
+       "2026-08-05",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-027728",
+     "10-K",
+     "2025-02-26",
+     "source of compared fact"
+    ],
+    [
+     "0001437749-26-005601",
+     "10-K",
+     "2026-02-25",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-cea87f5505",
+     "score": 17,
+     "accession": "0000950170-25-027728",
+     "block": 468,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5bc44776a7",
+     "score": 17,
+     "accession": "0001437749-26-005601",
+     "block": 532,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-842598e674",
+     "score": 11,
+     "accession": "0000950170-25-027728",
+     "block": 376,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-95230775c9",
+     "score": 11,
+     "accession": "0001437749-26-005601",
+     "block": 442,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b616fe1bb0",
+     "score": 9,
+     "accession": "0000950170-25-027728",
+     "block": 195,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-083478d089",
+     "score": 9,
+     "accession": "0001437749-26-005601",
+     "block": 219,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8f077bf2da",
+     "score": 7,
+     "accession": "0000950170-25-027728",
+     "block": 196,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e8a5ff484f",
+     "score": 7,
+     "accession": "0001437749-26-005601",
+     "block": 220,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-392620c960",
+     "score": 7,
+     "accession": "0001437749-26-005601",
+     "block": 480,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c0fdc2489b",
+     "score": 5,
+     "accession": "0000950170-25-027728",
+     "block": 412,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-26bb562fc8",
+     "score": 4,
+     "accession": "0000950170-25-027728",
+     "block": 368,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-517e0a7594",
+     "score": 4,
+     "accession": "0000950170-25-027728",
+     "block": 500,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C08": 7
+  },
+  "total": 676
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 1
+ }
+}

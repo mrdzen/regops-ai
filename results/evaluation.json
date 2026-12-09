@@ -1,0 +1,322 @@
+{
+ "cases": {
+  "N01.live": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "no_correction_found",
+   "run_mode": "live"
+  },
+  "N01.offline": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "no_correction_found",
+   "run_mode": "offline"
+  },
+  "N01_TRAP.live": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "alt_period_rejected": true
+   },
+   "status": "not_comparable",
+   "run_mode": "live"
+  },
+  "N01_TRAP.offline": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "alt_period_rejected": true
+   },
+   "status": "not_comparable",
+   "run_mode": "offline"
+  },
+  "P01.live": {
+   "pass": false,
+   "checks": {
+    "status": false,
+    "original": true,
+    "revised": false,
+    "delta": false,
+    "original_accession": true,
+    "revised_accession": false
+   },
+   "status": "insufficient_evidence",
+   "run_mode": "live"
+  },
+  "P01.offline": {
+   "pass": false,
+   "checks": {
+    "status": false,
+    "original": true,
+    "revised": false,
+    "delta": false,
+    "original_accession": true,
+    "revised_accession": false
+   },
+   "status": "insufficient_evidence",
+   "run_mode": "offline"
+  },
+  "P01_FILED.live": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "live"
+  },
+  "P01_FILED.offline": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "offline"
+  },
+  "P01_PRE.live": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "no_future_filings_used": true
+   },
+   "status": "insufficient_evidence",
+   "run_mode": "live"
+  },
+  "P01_PRE.offline": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "no_future_filings_used": true
+   },
+   "status": "insufficient_evidence",
+   "run_mode": "offline"
+  },
+  "P02.live": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "live"
+  },
+  "P02.offline": {
+   "pass": true,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": true,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "offline"
+  },
+  "P03.live": {
+   "pass": false,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": false,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "live"
+  },
+  "P03.offline": {
+   "pass": false,
+   "checks": {
+    "status": true,
+    "original": true,
+    "revised": true,
+    "delta": true,
+    "original_accession": false,
+    "revised_accession": true
+   },
+   "status": "confirmed_correction",
+   "run_mode": "offline"
+  }
+ },
+ "llm_runs": {
+  "N01.live.llm.withheld": {
+   "llm_label": "live",
+   "deterministic_status": "no_correction_found",
+   "llm_status": "no_correction_found",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [
+     0,
+     1
+    ],
+    "ok": false,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 712,
+    "output_tokens": 133,
+    "latency_ms": 1645,
+    "estimated_cost_usd": 0.0011325,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": true
+  },
+  "P01_FILED.live.llm": {
+   "llm_label": "live",
+   "deterministic_status": "confirmed_correction",
+   "llm_status": "confirmed_correction",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [],
+    "ok": true,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 3943,
+    "output_tokens": 334,
+    "latency_ms": 2879,
+    "estimated_cost_usd": 0.00446025,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": false
+  },
+  "P01_FILED.live.llm.withheld": {
+   "llm_label": "live",
+   "deterministic_status": "insufficient_evidence",
+   "llm_status": "insufficient_evidence",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [
+     0,
+     1
+    ],
+    "ok": false,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 868,
+    "output_tokens": 265,
+    "latency_ms": 2510,
+    "estimated_cost_usd": 0.0018435,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": true
+  },
+  "P01_PRE.live.llm": {
+   "llm_label": "live",
+   "deterministic_status": "insufficient_evidence",
+   "llm_status": "insufficient_evidence",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [],
+    "ok": true,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 2054,
+    "output_tokens": 280,
+    "latency_ms": 3519,
+    "estimated_cost_usd": 0.0028005,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": false
+  },
+  "P02.live.llm": {
+   "llm_label": "live",
+   "deterministic_status": "confirmed_correction",
+   "llm_status": "confirmed_correction",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [],
+    "ok": true,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 5737,
+    "output_tokens": 438,
+    "latency_ms": 3859,
+    "estimated_cost_usd": 0.00627375,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": false
+  },
+  "P02.live.llm.run1": {
+   "llm_label": "live",
+   "deterministic_status": "confirmed_correction",
+   "llm_status": "confirmed_correction",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [],
+    "ok": true,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 5737,
+    "output_tokens": 342,
+    "latency_ms": 5636,
+    "estimated_cost_usd": 0.00584175,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": false
+  },
+  "P03.live.llm": {
+   "llm_label": "live",
+   "deterministic_status": "confirmed_correction",
+   "llm_status": "confirmed_correction",
+   "citation_check": {
+    "unknown_or_invalid_citations": [],
+    "uncited_claims": [],
+    "ok": true,
+    "note": "ID/date/locator validation only; semantic support needs manual review"
+   },
+   "metrics": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "input_tokens": 4167,
+    "output_tokens": 439,
+    "latency_ms": 3414,
+    "estimated_cost_usd": 0.00510075,
+    "prompt_hash": "530369db2668"
+   },
+   "withheld": false
+  }
+ },
+ "summary": {
+  "deterministic_pass": 10,
+  "deterministic_total": 14
+ }
+}

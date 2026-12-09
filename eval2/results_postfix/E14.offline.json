@@ -1,0 +1,1259 @@
+{
+ "report": {
+  "case_id": "E14",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:24+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E14:0001558370-24-015753->0001558370-25-011813",
+  "confirming_evidence_ids": [
+   "ev-0a56bef846",
+   "ev-ead53d764a"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E14:0001558370-24-015753->0001558370-25-011813",
+   "case_id": "E14",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001864531",
+    "entity": "VSee Health,\u00a0Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-52084317",
+    "raw_value": "-52084317",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001558370-24-015753",
+     "form": "10-Q",
+     "filed": "2024-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837024015753/vsee-20240930x10q_htm.xml",
+     "locator": "xbrl:vsee-20240930x10q_htm.xml#Tc_1AyXoVttvEGSt5gOMzY53A_37_9",
+     "sha256": "8a62e78a6e8ebbbf006fd5af0f4e07690389387faa8b37c1550aed8fa9eede8e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001864531",
+    "entity": "VSee Health,\u00a0Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-54493913",
+    "raw_value": "-54493913",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001558370-25-011813",
+     "form": "10-K",
+     "filed": "2025-08-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+     "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_jBLCp8GeYUKaPSUWa_1DxQ_19_3",
+     "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-2409596",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001558370-25-011813"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-24-015753",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001558370-24-015753:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001558370-25-011813:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001558370-25-011815:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001185185-25-001744:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-24-015753",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001558370-24-015753:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001558370-25-011813:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001558370-25-011815:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864531.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001185185-25-001744:None",
+    "sha256": "d2713b88cc803b77ba3bcac02a70b460d73c9a32d77211bc12236ba85b2bf577",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-24-015753",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837024015753/vsee-20240930x10q_htm.xml",
+    "locator": "xbrl:vsee-20240930x10q_htm.xml#Tc_ExRfdOeY80iZmRxGTqW52Q_35_9",
+    "sha256": "8a62e78a6e8ebbbf006fd5af0f4e07690389387faa8b37c1550aed8fa9eede8e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-24-015753",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837024015753/vsee-20240930x10q_htm.xml",
+    "locator": "xbrl:vsee-20240930x10q_htm.xml#Tc_1AyXoVttvEGSt5gOMzY53A_37_9",
+    "sha256": "8a62e78a6e8ebbbf006fd5af0f4e07690389387faa8b37c1550aed8fa9eede8e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_8u-8jnYIa0uBBeAdTxGIqw_19_1[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_JxAt7he1n0-NCNDAfr-CRA_19_2[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_jBLCp8GeYUKaPSUWa_1DxQ_19_3",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_2-lu88m9Ak6aBe1CShuHgg_18_1[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_npB158Yrf0Cyou52Ug3U_A_18_2[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011813",
+    "form": "10-K",
+    "filed": "2025-08-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k_htm.xml",
+    "locator": "xbrl:vsee-20241231x10k_htm.xml#Tc_Fj2cCBjIvkie5Cn84ThVIg_18_3",
+    "sha256": "1d6fb766b420f629eea21dc7b3fcfd582724b63859d1d3273dbf8aabc10ae44d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_SKrUw6m52k-auqyMpM-Odg_19_1[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_5-f1M7oql0KukMY_uUBZGg_19_2[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_NEToQS4CBEuLQ7Rould3dw_19_3",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_2JPZm9PLo0qSi0fH79b3Zg_18_1[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_UMwC2TXWiUijYFXEdsE6pQ_18_2[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-011815",
+    "form": "10-K/A",
+    "filed": "2025-08-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka_htm.xml",
+    "locator": "xbrl:vsee-20241231x10ka_htm.xml#Tc_Mwbt8oWcdUmOvTkZ0uh2rA_18_3",
+    "sha256": "a6396dad3a4f7dd0151a7b82ad52fbb7841db1b7299fd8e5477b24e78937c64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-14519",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-15012[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-15013[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-52084317",
+   "raw_value": "-52084317",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-15009[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2409596",
+   "raw_value": "-2409596",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-15010[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001864531",
+   "entity": "VSee Health,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-54493913",
+   "raw_value": "-54493913",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001185185-25-001744",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025_htm.xml",
+    "locator": "xbrl:vsee10q093025_htm.xml#ixv-15014",
+    "sha256": "17c49fb055a5dda70b9cd2201a5961bb8db9efc5c4356811cbc9c1f8b9cf1936",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-146cada3b6",
+   "accession": "0001558370-25-011813",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k.htm",
+   "filed": "2025-08-28",
+   "section": "10-K table block 517",
+   "locator": "vsee-20241231x10k.htm#block=517;char=252809",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b For the Years Ended December 31, | \u200b \u200b 2024 2023 | \u200b \u200b \u200b \u200b \u200b (Restated) | Revenues \u200b \u200b | Subscription fees \u200b 4,115,126 \u200b 4,044,807 | Professional services and other fees \u200b 2,108,307 \u200b 1,063,114 | Technical engineering fees \u200b 1,980,186 \u200b 657,968 | Patient fees \u200b 1,207,343 \u200b \u2014 | Telehealth fees \u200b 1,003,510 \u200b \u2014 | Institutional fees \u200b 6,880 \u200b \u2014 | Total revenues \u200b 10,421,352 \u200b 5,765,889 | Cost of revenues \u200b 3,243,772 \u200b 1,933,195 | Gross margin \u200b 7,177,580 \u200b 3,832,694 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Operating expenses \u200b \u200b | Compensation and related benefits \u200b 5,306,458 \u200b 4,417,028 | General and administrative expenses \u200b 6,553,961 \u200b 1,202,456 | Goodwill impairment charges \u200b 56,675,210 \u200b \u2014 | Transaction expenses \u200b 792,796 \u200b 86,799 | Total operating expenses \u200b 69,328,425 \u200b 5,706,283 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Net operating loss \u200b ( 62,150,845 ) \u200b ( 1,873,589 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Other income (expense) \u200b \u200b | Interest expense \u200b ( 211,459 ) \u200b ( 191,323 ) | Other income (expense), net \u200b \u200b 504 \u200b \u200b ( 20,114 ) | Change in fair value of financial instruments \u200b \u200b 6,176,097 \u200b \u200b \u2014 | Loss on issuance of financial instruments \u200b \u200b ( 2,513,234 ) \u200b \u200b \u2014 | Loss on extinguishment of debt \u200b \u200b ( 645,979 ) \u200b \u200b \u2014 | Change in fair value on embedded derivative \u200b \u200b \u2014 \u200b \u200b 90,200 | Gain on forgiveness of debt \u200b \u200b \u2014 \u200b \u200b 107,862 | Total other income (expense), net \u200b 2,805,929 \u200b ( 13,375 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Loss before benefit from (provision for) income taxes \u200b ( 59,344,916 ) \u200b ( 1,886,964 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Benefit fr",
+   "sha256": "ea2f206d758e154825efa8df4cb37450ba2a523c170906a53431109252be5be1"
+  },
+  {
+   "evidence_id": "ev-20ee5acbe9",
+   "accession": "0001558370-25-011815",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka.htm",
+   "filed": "2025-08-29",
+   "section": "10-K/A table block 513",
+   "locator": "vsee-20241231x10ka.htm#block=513;char=249919",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b For the Years Ended December 31, | \u200b \u200b 2024 2023 | \u200b \u200b \u200b \u200b \u200b (Restated) | Revenues \u200b \u200b | Subscription fees \u200b 4,115,126 \u200b 4,044,807 | Professional services and other fees \u200b 2,108,307 \u200b 1,063,114 | Technical engineering fees \u200b 1,980,186 \u200b 657,968 | Patient fees \u200b 1,207,343 \u200b \u2014 | Telehealth fees \u200b 1,003,510 \u200b \u2014 | Institutional fees \u200b 6,880 \u200b \u2014 | Total revenues \u200b 10,421,352 \u200b 5,765,889 | Cost of revenues \u200b 3,243,772 \u200b 1,933,195 | Gross margin \u200b 7,177,580 \u200b 3,832,694 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Operating expenses \u200b \u200b | Compensation and related benefits \u200b 5,306,458 \u200b 4,417,028 | General and administrative expenses \u200b 6,553,961 \u200b 1,202,456 | Goodwill impairment charges \u200b 56,675,210 \u200b \u2014 | Transaction expenses \u200b 792,796 \u200b 86,799 | Total operating expenses \u200b 69,328,425 \u200b 5,706,283 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Net operating loss \u200b ( 62,150,845 ) \u200b ( 1,873,589 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Other income (expense) \u200b \u200b | Interest expense \u200b ( 211,459 ) \u200b ( 191,323 ) | Other income (expense), net \u200b \u200b 504 \u200b \u200b ( 20,114 ) | Change in fair value of financial instruments \u200b \u200b 6,176,097 \u200b \u200b \u2014 | Loss on issuance of financial instruments \u200b \u200b ( 2,513,234 ) \u200b \u200b \u2014 | Loss on extinguishment of debt \u200b \u200b ( 645,979 ) \u200b \u200b \u2014 | Change in fair value on embedded derivative \u200b \u200b \u2014 \u200b \u200b 90,200 | Gain on forgiveness of debt \u200b \u200b \u2014 \u200b \u200b 107,862 | Total other income (expense), net \u200b 2,805,929 \u200b ( 13,375 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Loss before benefit from (provision for) income taxes \u200b ( 59,344,916 ) \u200b ( 1,886,964 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Benefit fr",
+   "sha256": "48144d53eb47e6162d60b4cf7fbe97f44d13fc53a0f7dfe8d667064860e9b193"
+  },
+  {
+   "evidence_id": "ev-ecf3f7ac61",
+   "accession": "0001185185-25-001744",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 16",
+   "locator": "vsee10q093025.htm#block=16;char=6348",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, September 30, | 2025 2024 2025 2024 | (Restated) (Restated) | Revenues | Subscription fees 894,514 1,037,457 2,602,186 3,080,085 | Professional services and other fees 603,696 396,455 2,524,853 1,145,930 | Technical engineering fees 163,523 806,456 993,493 1,284,345 | Patient fees 882,529 623,198 2,069,565 654,718 | Telehealth fees 1,436,393 485,971 2,499,662 516,540 | Institutional fees \u2014 4,900 2,500 5,380 | Total revenues 3,980,655 3,354,437 10,692,259 6,686,998 | Cost of revenues 1,907,359 569,734 5,170,500 1,890,557 | Gross margin 2,073,296 2,784,703 5,521,759 4,796,441 | Operating expenses | Compensation and related benefits 1,213,678 1,730,369 4,543,136 3,536,689 | Goodwill impairment charges \u2014 56,675,210 \u2014 56,675,210 | General and administrative 2,917,139 2,218,289 7,122,202 2,997,525 | Transaction expenses \u2014 455,834 \u2014 710,479 | Total operating expenses 4,130,817 61,079,702 11,665,338 63,919,903 | Net operating loss ( 2,057,521 ( 58,294,999 ( 6,143,579 ( 59,123,462 | Other income (expense) | Interest expense ( 755,866 ( 115,385 ( 1,727,110 ( 466,530 | Other (expense) income, net ( 5 ( 2 183,004 \u2014 | Change in fair value of financial instruments 2,828,647 5,737,606 1,412,351 6,285,706 | Loss on extinguishment of loan \u2014 ( 645,979 ( 126,125 ( 645,979 | Loss on issuance of financial instruments ( 305,000 ( 595,000 ( 443,020 ( 2,213,234 | Total other income (expense), net 1,767,776 4,381,240 ( 700,900 2,959",
+   "sha256": "e9c21bfad262a557e3828b430d90b944d0ab846d67b80db0a0018a1593285f96"
+  },
+  {
+   "evidence_id": "ev-0a56bef846",
+   "accession": "0001558370-25-011813",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k.htm",
+   "filed": "2025-08-28",
+   "section": "10-K table block 677",
+   "locator": "vsee-20241231x10k.htm#block=677;char=276777",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the three months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees $ 806,456 $ - $ 806,456 | Total Revenue 3,354,437 - 3,354,437 | Cost of revenues 941,388 ( 371,654 ) 569,734 | Gross margin 2,413,049 371,654 2,784,703 | Compensation and related benefits 1,678,627 51,742 1,730,369 | General and administrative expenses 2,170,217 48,072 2,218,289 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 646,303 ( 190,469 ) 455,834 | Total operating expenses 59,479,147 1,600,555 61,079,702 | Net operating loss ( 57,066,098 ) ( 1,228,901 ) ( 58,294,999 ) | Interest expense ( 232,082 ) 116,697 ( 115,385 ) | Loss on extinguishment ( 740,979 ) 95,000 ( 645,979 ) | Loss on issuance of financial instruments - ( 595,000 ) ( 595,000 ) | Total other income (expense) 4,764,543 ( 383,303 ) 4,381,240 | Loss before income taxes ( 52,301,555 ) ( 1,612,204 ) ( 53,913,759 ) | Benefit (provision) from income tax 550,030 ( 558,832 ) ( 8,802 ) | Net loss ( 51,751,525 ) ( 2,171,036 ) ( 53,922,561 ) | Net loss attributable to stockholders ( 51,751,525 ) ( 2,171,036 ) ( 53,922,561 ) | Basic and diluted net loss per share ($ 3.43 ) ($ 0.15 ) ($ 3.58 )",
+   "sha256": "ea2f206d758e154825efa8df4cb37450ba2a523c170906a53431109252be5be1"
+  },
+  {
+   "evidence_id": "ev-ead53d764a",
+   "accession": "0001558370-25-011813",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k.htm",
+   "filed": "2025-08-28",
+   "section": "10-K table block 679",
+   "locator": "vsee-20241231x10k.htm#block=679;char=276815",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the nine months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees $ 1,159,345 $ 125,000 $ 1,284,345 | Total Revenue 6,561,998 125,000 6,686,998 | Cost of revenues 1,814,281 76,276 1,890,557 | Gross margin 4,747,717 48,724 4,796,441 | Compensation and related benefits 3,490,615 46,074 3,536,689 | General and administrative expenses 2,830,615 166,910 2,997,525 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 1,653,448 ( 942,969 ) 710,479 | Total operating expenses 62,958,678 961,225 63,919,903 | Net operating loss ( 58,210,961 ) ( 912,501 ) ( 59,123,462 ) | Interest expense ( 591,087 ) 124,557 ( 466,530 ) | Loss on extinguishment ( 740,979 ) 95,000 ( 645,979 ) | Loss on issuance of financial instruments ( 1,618,234 ) ( 595,000 ) ( 2,213,234 ) | Total other income (expense) 3,335,406 ( 375,443 ) 2,959,963 | Loss before income taxes ( 54,875,555 ) ( 1,287,944 ) ( 56,163,499 ) | Benefit from income tax 2,791,238 ( 1,121,652 ) 1,669,586 | Net loss ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 ) | Net loss attributable to stockholders ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 ) | Basic and diluted net loss per share ($ 6.24 ) ($ 0.29 ) ($ 6.53 )",
+   "sha256": "ea2f206d758e154825efa8df4cb37450ba2a523c170906a53431109252be5be1"
+  },
+  {
+   "evidence_id": "ev-1d20350324",
+   "accession": "0001558370-25-011815",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka.htm",
+   "filed": "2025-08-29",
+   "section": "10-K/A table block 662",
+   "locator": "vsee-20241231x10ka.htm#block=662;char=273820",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the three months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees $ 806,456 $ - $ 806,456 | Total Revenue 3,354,437 - 3,354,437 | Cost of revenues 941,388 ( 371,654 ) 569,734 | Gross margin 2,413,049 371,654 2,784,703 | Compensation and related benefits 1,678,627 51,742 1,730,369 | General and administrative expenses 2,170,217 48,072 2,218,289 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 646,303 ( 190,469 ) 455,834 | Total operating expenses 59,479,147 1,600,555 61,079,702 | Net operating loss ( 57,066,098 ) ( 1,228,901 ) ( 58,294,999 ) | Interest expense ( 232,082 ) 116,697 ( 115,385 ) | Loss on extinguishment ( 740,979 ) 95,000 ( 645,979 ) | Loss on issuance of financial instruments - ( 595,000 ) ( 595,000 ) | Total other income (expense) 4,764,543 ( 383,303 ) 4,381,240 | Loss before income taxes ( 52,301,555 ) ( 1,612,204 ) ( 53,913,759 ) | Benefit (provision) from income tax 550,030 ( 558,832 ) ( 8,802 ) | Net loss ( 51,751,525 ) ( 2,171,036 ) ( 53,922,561 ) | Net loss attributable to stockholders ( 51,751,525 ) ( 2,171,036 ) ( 53,922,561 ) | Basic and diluted net loss per share ($ 3.43 ) ($ 0.15 ) ($ 3.58 )",
+   "sha256": "48144d53eb47e6162d60b4cf7fbe97f44d13fc53a0f7dfe8d667064860e9b193"
+  },
+  {
+   "evidence_id": "ev-9137122692",
+   "accession": "0001558370-25-011815",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka.htm",
+   "filed": "2025-08-29",
+   "section": "10-K/A table block 664",
+   "locator": "vsee-20241231x10ka.htm#block=664;char=273835",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the nine months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees $ 1,159,345 $ 125,000 $ 1,284,345 | Total Revenue 6,561,998 125,000 6,686,998 | Cost of revenues 1,814,281 76,276 1,890,557 | Gross margin 4,747,717 48,724 4,796,441 | Compensation and related benefits 3,490,615 46,074 3,536,689 | General and administrative expenses 2,830,615 166,910 2,997,525 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 1,653,448 ( 942,969 ) 710,479 | Total operating expenses 62,958,678 961,225 63,919,903 | Net operating loss ( 58,210,961 ) ( 912,501 ) ( 59,123,462 ) | Interest expense ( 591,087 ) 124,557 ( 466,530 ) | Loss on extinguishment ( 740,979 ) 95,000 ( 645,979 ) | Loss on issuance of financial instruments ( 1,618,234 ) ( 595,000 ) ( 2,213,234 ) | Total other income (expense) 3,335,406 ( 375,443 ) 2,959,963 | Loss before income taxes ( 54,875,555 ) ( 1,287,944 ) ( 56,163,499 ) | Benefit from income tax 2,791,238 ( 1,121,652 ) 1,669,586 | Net loss ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 ) | Net loss attributable to stockholders ( 52,084,317 ) ( 2,409,596 ) ( 54,493,913 ) | Basic and diluted net loss per share ($ 6.24 ) ($ 0.29 ) ($ 6.53 )",
+   "sha256": "48144d53eb47e6162d60b4cf7fbe97f44d13fc53a0f7dfe8d667064860e9b193"
+  },
+  {
+   "evidence_id": "ev-e06d66b6f1",
+   "accession": "0001185185-25-001744",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 46",
+   "locator": "vsee10q093025.htm#block=46;char=11952",
+   "text": "Consolidated Statement of Operations for the three months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees 806,456 - 806,456 | Total Revenue 3,354,437 - 3,354,437 | Cost of revenues 941,388 ( 371,654 569,734 | Gross margin 2,413,049 371,654 2,784,703 | Compensation and related benefits 1,678,627 51,742 1,730,369 | General and administrative expenses 2,170,217 48,072 2,218,289 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 646,303 ( 190,469 455,834 | Total operating expenses 59,479,147 1,600,555 61,079,702 | Net operating loss ( 57,066,098 ( 1,228,901 ( 58,294,999 | Interest expense ( 232,082 116,697 ( 115,385 | Loss on extinguishment ( 740,979 95,000 ( 645,979 | Loss on issuance of financial instruments - ( 595,000 ( 595,000 | Total other income (expense) 4,764,543 ( 383,303 4,381,240 | Loss before income taxes ( 52,301,555 ( 1,612,204 ( 53,913,759 | Benefit (provision) from income tax 550,030 ( 558,832 ( 8,802 | Net loss ( 51,751,525 ( 2,171,036 ( 53,922,561 | Net loss attributable to stockholders ( 51,751,525 ( 2,171,036 ( 53,922,561 | Basic and diluted net loss per share ( 3.43 ( 0.15 ( 3.58",
+   "sha256": "e9c21bfad262a557e3828b430d90b944d0ab846d67b80db0a0018a1593285f96"
+  },
+  {
+   "evidence_id": "ev-d1655721f4",
+   "accession": "0001185185-25-001744",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518525001744/vsee10q093025.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 47",
+   "locator": "vsee10q093025.htm#block=47;char=11964",
+   "text": "Consolidated Statement of Operations for the nine months ended September 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees 1,159,345 125,000 1,284,345 | Total Revenue 6,561,998 125,000 6,686,998 | Cost of revenues 1,814,281 76,276 1,890,557 | Gross margin 4,747,717 48,724 4,796,441 | Compensation and related benefits 3,490,615 46,074 3,536,689 | General and administrative expenses 2,830,615 166,910 2,997,525 | Goodwill impairment charges 54,984,000 1,691,210 56,675,210 | Transaction expenses 1,653,448 ( 942,969 710,479 | Total operating expenses 62,958,678 961,225 63,919,903 | Net operating loss ( 58,210,961 ( 912,501 ( 59,123,462 | Interest expense ( 591,087 124,557 ( 466,530 | Loss on extinguishment ( 740,979 95,000 ( 645,979 | Loss on issuance of financial instruments ( 1,618,234 ( 595,000 ( 2,213,234 | Total other income (expense) 3,335,406 ( 375,443 2,959,963 | Loss before income taxes ( 54,875,555 ( 1,287,944 ( 56,163,499 | Benefit from income tax 2,791,238 ( 1,121,652 1,669,586 | Net loss ( 52,084,317 ( 2,409,596 ( 54,493,913 | Net loss attributable to stockholders ( 52,084,317 ( 2,409,596 ( 54,493,913 | Basic and diluted net loss per share ( 6.24 ( 0.29 ( 6.53",
+   "sha256": "e9c21bfad262a557e3828b430d90b944d0ab846d67b80db0a0018a1593285f96"
+  },
+  {
+   "evidence_id": "ev-57aae4392a",
+   "accession": "0001558370-25-011813",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k.htm",
+   "filed": "2025-08-28",
+   "section": "10-K table block 638",
+   "locator": "vsee-20241231x10k.htm#block=638;char=274945",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the three months ended June 30, 2024 As Reported Adjustment As Restated | Cost of revenues $ 486,640 $ 447,930 $ 934,570 | Gross margin 1,224,926 ( 447,930 ) 776,996 | Compensation and related benefits 918,411 ( 5,668 ) 912,743 | General and administrative expenses 509,050 59,419 568,469 | Transaction expenses 980,807 ( 752,500 ) 228,307 | Total operating expenses 2,408,268 ( 698,749 ) 1,709,519 | Net operating loss ( 1,183,342 ) 250,819 ( 932,523 ) | Interest expense ( 349,695 ) 7,860 ( 341,835 ) | Total other income (expense), net ( 1,419,827 ) 7,860 ( 1,411,967 ) | Loss before income taxes ( 2,603,169 ) 258,679 ( 2,344,490 ) | Benefit from income tax 2,241,208 ( 562,820 ) 1,678,388 | Net loss ( 361,961 ) ( 304,141 ) ( 666,102 ) | Net loss attributable to stockholders ( 329,981 ) ( 304,141 ) ( 634,122 ) | Basic and diluted net loss per share ($ 0.06 ) ($ 0.06 ) ($ 0.12 )",
+   "sha256": "ea2f206d758e154825efa8df4cb37450ba2a523c170906a53431109252be5be1"
+  },
+  {
+   "evidence_id": "ev-6798bbcfe5",
+   "accession": "0001558370-25-011813",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011813/vsee-20241231x10k.htm",
+   "filed": "2025-08-28",
+   "section": "10-K table block 640",
+   "locator": "vsee-20241231x10k.htm#block=640;char=274960",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the six months ended June 30, 2024 As Reported Adjustment As Restated | Revenues, technical engineering fees $ 352,889 $ 125,000 $ 477,889 | Total Revenue 3,207,561 125,000 3,332,561 | Cost of revenues 872,893 447,930 1,320,823 | Gross margin 2,334,668 ( 322,930 ) 2,011,738 | Compensation and related benefits 1,811,988 ( 5,668 ) 1,806,320 | General and administrative expenses 660,398 118,838 779,236 | Transaction expenses 1,007,145 ( 752,500 ) 254,645 | Total operating expenses 3,479,531 ( 639,330 ) 2,840,201 | Net operating loss ( 1,144,863 ) 316,400 ( 828,463 ) | Interest expense ( 359,005 ) 7,860 ( 351,145 ) | Total other income (expense), net ( 1,429,137 ) 7,860 ( 1,421,277 ) | Loss before income taxes ( 2,574,000 ) 324,260 ( 2,249,740 ) | Benefit from income tax 2,241,208 ( 562,820 ) 1,678,388 | Net loss ( 332,792 ) ( 238,560 ) ( 571,352 ) | Net loss attributable to stockholders ( 332,792 ) ( 238,560 ) ( 571,352 ) | Basic and diluted net loss per share ($ 0.07 ) ($ 0.04 ) ($ 0.11 )",
+   "sha256": "ea2f206d758e154825efa8df4cb37450ba2a523c170906a53431109252be5be1"
+  },
+  {
+   "evidence_id": "ev-5c4aa5426d",
+   "accession": "0001558370-25-011815",
+   "url": "https://www.sec.gov/Archives/edgar/data/1864531/000155837025011815/vsee-20241231x10ka.htm",
+   "filed": "2025-08-29",
+   "section": "10-K/A table block 623",
+   "locator": "vsee-20241231x10ka.htm#block=623;char=271965",
+   "text": "\u200b \u200b \u200b \u200b | Consolidated Statement of Operations for the three months ended June 30, 2024 As Reported Adjustment As Restated | Cost of revenues $ 486,640 $ 447,930 $ 934,570 | Gross margin 1,224,926 ( 447,930 ) 776,996 | Compensation and related benefits 918,411 ( 5,668 ) 912,743 | General and administrative expenses 509,050 59,419 568,469 | Transaction expenses 980,807 ( 752,500 ) 228,307 | Total operating expenses 2,408,268 ( 698,749 ) 1,709,519 | Net operating loss ( 1,183,342 ) 250,819 ( 932,523 ) | Interest expense ( 349,695 ) 7,860 ( 341,835 ) | Total other income (expense), net ( 1,419,827 ) 7,860 ( 1,411,967 ) | Loss before income taxes ( 2,603,169 ) 258,679 ( 2,344,490 ) | Benefit from income tax 2,241,208 ( 562,820 ) 1,678,388 | Net loss ( 361,961 ) ( 304,141 ) ( 666,102 ) | Net loss attributable to stockholders ( 329,981 ) ( 304,141 ) ( 634,122 ) | Basic and diluted net loss per share ($ 0.06 ) ($ 0.06 ) ($ 0.12 )",
+   "sha256": "48144d53eb47e6162d60b4cf7fbe97f44d13fc53a0f7dfe8d667064860e9b193"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 8,
+    "filing_xbrl": 20
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001558370-24-015753 10-Q 2024-11-14",
+      "0001558370-25-011813 10-K 2025-08-28",
+      "0001558370-25-011815 10-K/A 2025-08-29",
+      "0001185185-25-001450 10-Q 2025-10-15",
+      "0001185185-25-001448 10-Q 2025-10-15",
+      "0001185185-25-001744 10-Q 2025-11-14",
+      "0001185185-25-001818 10-Q/A 2025-11-20",
+      "0001185185-26-001202 10-K 2026-03-31"
+     ],
+     "excluded_count": 14,
+     "excluded_sample": [
+      [
+       "0001185185-26-005491",
+       "10-Q",
+       "2026-11-17",
+       "filed after as_of"
+      ],
+      [
+       "0001185185-26-003549",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001558370-24-015753",
+     "10-Q",
+     "2024-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0001558370-25-011813",
+     "10-K",
+     "2025-08-28",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-084843",
+     "8-K",
+     "2025-08-28",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001558370-25-011815",
+     "10-K/A",
+     "2025-08-29",
+     "source of compared fact"
+    ],
+    [
+     "0001185185-25-001744",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-146cada3b6",
+     "score": 25,
+     "accession": "0001558370-25-011813",
+     "block": 517,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-20ee5acbe9",
+     "score": 25,
+     "accession": "0001558370-25-011815",
+     "block": 513,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ecf3f7ac61",
+     "score": 24,
+     "accession": "0001185185-25-001744",
+     "block": 16,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0a56bef846",
+     "score": 21,
+     "accession": "0001558370-25-011813",
+     "block": 677,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ead53d764a",
+     "score": 21,
+     "accession": "0001558370-25-011813",
+     "block": 679,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1d20350324",
+     "score": 21,
+     "accession": "0001558370-25-011815",
+     "block": 662,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9137122692",
+     "score": 21,
+     "accession": "0001558370-25-011815",
+     "block": 664,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e06d66b6f1",
+     "score": 21,
+     "accession": "0001185185-25-001744",
+     "block": 46,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d1655721f4",
+     "score": 21,
+     "accession": "0001185185-25-001744",
+     "block": 47,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-57aae4392a",
+     "score": 17,
+     "accession": "0001558370-25-011813",
+     "block": 638,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6798bbcfe5",
+     "score": 17,
+     "accession": "0001558370-25-011813",
+     "block": 640,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5c4aa5426d",
+     "score": 17,
+     "accession": "0001558370-25-011815",
+     "block": 623,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 23
+ }
+}

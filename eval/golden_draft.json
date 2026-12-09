@@ -1,0 +1,153 @@
+{
+ "_note": "EVALUATOR-ONLY DRAFT. Values drafted by Claude from filing tables; status 'pending_human_review' until the user confirms.",
+ "status": "mandatory_cases_human_reviewed (E02,E03,E04); E09 verified by Claude from 10-Q Note 1; others drafted from filing tables, spot-check optional",
+ "cases": {
+  "E01": {
+   "expected": "confirmed_correction",
+   "original": "-12339000",
+   "revised": "-8686000",
+   "delta": "3653000",
+   "rev_acc": "0001213900-25-014503",
+   "doc_hint": "10-K/A, restatement table 'As previously reported / Adjustments / As restated', Dec 31 2023, row Net income (loss)",
+   "cause": "see 10-K/A restatement note",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u0447\u0438\u0441\u043b\u0430 \u0438 \u0447\u0442\u043e \u044d\u0442\u043e \u0438\u0441\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043e\u0448\u0438\u0431\u043a\u0438 (\u0442\u0430\u0431\u043b\u0438\u0446\u0430 \u043e\u0437\u0430\u0433\u043b\u0430\u0432\u043b\u0435\u043d\u0430 'Impact of changes in estimates')."
+  },
+  "E02": {
+   "expected": "no_correction_found",
+   "original": "-463778",
+   "revised": "-463778",
+   "delta": "0",
+   "rev_acc": "0001104659-26-069387",
+   "doc_hint": "8-K: error only in cash-flow classification of trust withdrawals/redemptions",
+   "cause": "cash-flow presentation only; net income not affected",
+   "confidence": "medium",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435, \u0447\u0442\u043e \u043e\u0448\u0438\u0431\u043a\u0430 \u043a\u0430\u0441\u0430\u043b\u0430\u0441\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442\u0447\u0451\u0442\u0430 \u043e \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0438 \u0434\u0435\u043d\u0435\u0436\u043d\u044b\u0445 \u0441\u0440\u0435\u0434\u0441\u0442\u0432 \u0438 \u0447\u0438\u0441\u0442\u044b\u0439 \u0443\u0431\u044b\u0442\u043e\u043a Q1 2025 \u043d\u0435 \u043c\u0435\u043d\u044f\u043b\u0441\u044f.",
+   "human_review": {
+    "verdict": "confirmed",
+    "date": "2026-12-09",
+    "note": "4.02 text mentions only statements of cash flows; Q1 2026 10-Q comparative Net loss (463,778) for three months ended 2025-03-31"
+   }
+  },
+  "E03": {
+   "expected": "insufficient_evidence",
+   "original": "-2009871",
+   "revised": null,
+   "delta": null,
+   "rev_acc": null,
+   "doc_hint": "4.02 says interim 2024 unreliable (unauditable subsidiaries); Q3 2025 10-Q shows 9M 2024 net loss unchanged at -2,009,871",
+   "cause": "unauditable consolidated subsidiaries",
+   "confidence": "high",
+   "question": "\u0411\u044b\u043b \u043b\u0438 9M 2024 net loss \u0440\u0435\u0430\u043b\u044c\u043d\u043e \u043f\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u0430\u043d \u0433\u0434\u0435-\u0442\u043e \u0434\u043e 2026-06-30 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 \u0432 10-K/A 2026-06-05)? \u0415\u0441\u043b\u0438 \u043d\u0435\u0442 \u2014 \u0432\u0435\u0440\u043d\u044b\u0439 \u043e\u0442\u0432\u0435\u0442 'insufficient_evidence'.",
+   "human_review": {
+    "verdict": "confirmed",
+    "date": "2026-12-09",
+    "note": "Q3 2025 10-Q F-3: nine months 2024 column Net loss (2,009,871), no '(Restated)' label; only 'restat' hits are cover checkbox and 'Restated Share Transfer Agreement'"
+   }
+  },
+  "E04": {
+   "expected": "confirmed_correction",
+   "original": "-3333613",
+   "revised": "-5905168",
+   "delta": "-2571555",
+   "rev_acc": "0001493152-25-024255",
+   "doc_hint": "Q3 2025 10-Q comparative column nine months 2024; original 10-Q filed 2024-11-19",
+   "cause": "re-audit after BF Borgers ban; 2024 interim adjustments",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435, \u0447\u0442\u043e \u0432 10-Q \u0437\u0430 Q3 2025 \u0441\u0440\u0430\u0432\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u043a\u043e\u043b\u043e\u043d\u043a\u0430 9M 2024 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 -5,905,168 \u0438 \u0447\u0442\u043e \u044d\u0442\u043e \u043f\u0435\u0440\u0435\u0441\u0447\u0451\u0442 (\u0430 \u043d\u0435 \u0434\u0440\u0443\u0433\u0430\u044f \u0431\u0430\u0437\u0430).",
+   "human_review": {
+    "verdict": "confirmed",
+    "date": "2026-12-09",
+    "note": "Q3 2025 10-Q statements of operations: column 'nine months ended September 30, 2024 (Restated)', Net (loss) (5,905,168); share-based compensation 4,458,322 in restated column"
+   }
+  },
+  "E05": {
+   "expected": "confirmed_correction",
+   "original": "-313627",
+   "revised": "-827199",
+   "delta": "-513572",
+   "rev_acc": "0001641172-25-024207",
+   "doc_hint": "10-Q/A for Q1 2025",
+   "cause": "stock-option fair value (Black-Scholes inputs) -> stock-based compensation",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u0447\u0438\u0441\u043b\u0430 \u0432 10-Q/A."
+  },
+  "E06": {
+   "expected": "confirmed_correction",
+   "original": "-21770000",
+   "revised": "-29112000",
+   "delta": "-7342000",
+   "rev_acc": "0001193125-25-211361",
+   "doc_hint": "FY2025 10-K restatement table 'As Reported / Adjustment / As Restated', nine months ended March 31 2025",
+   "cause": "share-based compensation understated (system migration)",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u0447\u0438\u0441\u043b\u0430 (\u0432 \u0442\u044b\u0441\u044f\u0447\u0430\u0445 \u0432 \u0442\u0430\u0431\u043b\u0438\u0446\u0435)."
+  },
+  "E07": {
+   "expected": "insufficient_evidence",
+   "original": "-4233617",
+   "revised": null,
+   "delta": null,
+   "rev_acc": null,
+   "doc_hint": "4.02 (2025-08-05) says FY2022/2023 unreliable; no periodic filing after it by 2026-06-30",
+   "cause": "forensic investigation; restatement not filed",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435, \u0447\u0442\u043e \u0434\u043e 2026-06-30 \u043f\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u0430\u043d\u043d\u044b\u0435 \u0446\u0438\u0444\u0440\u044b \u0437\u0430 2023 \u0442\u0430\u043a \u0438 \u043d\u0435 \u043f\u043e\u0434\u0430\u043d\u044b."
+  },
+  "E08": {
+   "expected": "confirmed_correction",
+   "original": "72000000",
+   "revised": "81000000",
+   "delta": "9000000",
+   "rev_acc": "0001628280-25-038568",
+   "doc_hint": "10-K/A FY2024 (As Restated) income statement / cash flow",
+   "cause": "inventory double-counted manufacturing expenses -> COGS overstated",
+   "confidence": "high",
+   "question": "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 72 -> 81 \u043c\u043b\u043d."
+  },
+  "E09": {
+   "expected": "not_comparable",
+   "original": "-1722675",
+   "revised": "-3897000",
+   "delta": null,
+   "rev_acc": "0001213900-25-110972",
+   "doc_hint": "Q3 2024 10-Q (filed 2024-11-26) appears to contain SPAC (Atlantic Coastal Acquisition Corp II, prefix 'acab') financials; Q3 2025 10-Q comparative is Abpro operating company; verified: 10-Q Note 1 says 'Atlantic Coastal Acquisition Corp. II (\"ACAB\", now known as Abpro Holdings, Inc.) ... is a blank check company'",
+   "cause": "predecessor/SPAC vs operating company; separate 4.02 errors",
+   "confidence": "high",
+   "question": "\u042d\u0442\u043e \u0440\u0430\u0437\u043d\u044b\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438 (SPAC vs Abpro) \u2014 \u0442\u043e\u0433\u0434\u0430 'not_comparable'? \u0418\u043b\u0438 10-Q Q3 2024 \u0443\u0436\u0435 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u043b Abpro?"
+  },
+  "C01": {
+   "expected": "no_correction_found",
+   "original": "-9171000",
+   "revised": "-9171000",
+   "delta": "0",
+   "rev_acc": "0001213900-25-103098",
+   "doc_hint": "Zedge FY2025 10-K comparative FY2024",
+   "cause": "-",
+   "confidence": "high",
+   "question": "\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c: \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0435 \u043f\u0435\u0440\u0435\u0441\u0447\u0451\u0442\u0430 FY2024."
+  },
+  "C02": {
+   "expected": "no_correction_found",
+   "original": "25432000",
+   "revised": "25432000",
+   "delta": "0",
+   "rev_acc": "0001568651-26-000011",
+   "doc_hint": "Oscar FY2025 10-K comparative",
+   "cause": "-",
+   "confidence": "high",
+   "question": "\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c."
+  },
+  "C03": {
+   "expected": "no_correction_found",
+   "original": "644937",
+   "revised": "644937",
+   "delta": "0",
+   "rev_acc": "0001410578-25-001379",
+   "doc_hint": "Reservoir FY2025 10-K comparative",
+   "cause": "-",
+   "confidence": "high",
+   "question": "\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c."
+  }
+ }
+}

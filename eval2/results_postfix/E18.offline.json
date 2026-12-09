@@ -1,0 +1,1109 @@
+{
+ "report": {
+  "case_id": "E18",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-09T19:41:30+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E18:0001493152-24-012417->0001641172-25-004833",
+  "confirming_evidence_ids": [
+   "ev-d1413b621e",
+   "ev-55e7a9f9c9"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E18:0001493152-24-012417->0001641172-25-004833",
+   "case_id": "E18",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001397183",
+    "entity": "IVEDA SOLUTIONS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3235124",
+    "raw_value": "-3235124",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-012417",
+     "form": "10-K",
+     "filed": "2024-04-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1397183/000149315224012417/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000239",
+     "sha256": "b961b29e313018e7eed9da1a0c0c45e572ffec610b191694fe5e05a5be357432",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001397183",
+    "entity": "IVEDA SOLUTIONS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4142666",
+    "raw_value": "-4142666",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-004833",
+     "form": "10-K",
+     "filed": "2025-04-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000248",
+     "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-907542",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001641172-25-004833"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001397183",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-012417",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397183.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-012417:None",
+    "sha256": "d3a43be5a666f2d4aa3ce265728cf20e21ddd9961e1bd80afa60ef60acb7251f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397183.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-004833:None",
+    "sha256": "d3a43be5a666f2d4aa3ce265728cf20e21ddd9961e1bd80afa60ef60acb7251f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397183.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-015284:CY2023",
+    "sha256": "d3a43be5a666f2d4aa3ce265728cf20e21ddd9961e1bd80afa60ef60acb7251f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397183.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001641172-25-004833:None",
+    "sha256": "d3a43be5a666f2d4aa3ce265728cf20e21ddd9961e1bd80afa60ef60acb7251f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397183.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001641172-25-015284:CY2023",
+    "sha256": "d3a43be5a666f2d4aa3ce265728cf20e21ddd9961e1bd80afa60ef60acb7251f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-012417",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000149315224012417/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000415",
+    "sha256": "b961b29e313018e7eed9da1a0c0c45e572ffec610b191694fe5e05a5be357432",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-012417",
+    "form": "10-K",
+    "filed": "2024-04-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000149315224012417/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000239",
+    "sha256": "b961b29e313018e7eed9da1a0c0c45e572ffec610b191694fe5e05a5be357432",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000248",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000330",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001028",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001306[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-907542",
+   "raw_value": "-907542",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001307[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001308[srt:RestatementAxis=IVDA:RestatedMember]",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001415[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-792612",
+   "raw_value": "-792612",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-004833",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001416[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "e47c12b61a4618304469e0f26c9b24b416e324befd1a73df9e9bb39a09efed96",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000249",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000331",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001032",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001310[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-907542",
+   "raw_value": "-907542",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001311[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4142666",
+   "raw_value": "-4142666",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001312[srt:RestatementAxis=IVDA:RestatedMember]",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3235124",
+   "raw_value": "-3235124",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001419[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001397183",
+   "entity": "IVEDA SOLUTIONS, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-792612",
+   "raw_value": "-792612",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-015284",
+    "form": "10-K/A",
+    "filed": "2025-06-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact001420[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "a04a909af15a78aee07b3252d31ab5c4056ccdadb6a5cecba6e0f36982b64198",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-7909ccd6f8",
+   "accession": "0001641172-25-004833",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 325",
+   "locator": "form10-k.htm#block=325;char=165377",
+   "text": "2024 2023 (Restated) | REVENUE | Equipment Sales 5,592,395 6,052,298 | Service Revenue 428,244 443,567 | Other Revenue - - | TOTAL REVENUE 6,020,639 6,495,865 | COST OF REVENUE 4,719,005 5,428,261 | GROSS PROFIT 1,301,634 1,067,604 | OPERATING EXPENSES | General & Administrative 5,008,587 4,311,367 | Research and Development 363,350 797,112 | Total Operating Expenses 5,371,937 5,108,479 | LOSS FROM OPERATIONS ( 4,070,303 ( 4,040,875 | OTHER INCOME (EXPENSE) | Miscellaneous Income (Expense) 34,323 ( 28,099 | Loss from investment in Iveda Phils JV - ( 180,000 | Interest Income 113,728 131,870 | Interest Expense ( 26,183 ( 7,254 | Total Other Income (Expense) 121,868 ( 83,483 | LOSS BEFORE INCOME TAXES ( 3,948,435 ( 4,124,358 | BENEFIT (PROVISION) FOR INCOME TAXES ( 32,385 ( 18,308 | NET LOSS ( 3,980,820 ( 4,142,666 | BASIC AND DILUTED LOSS PER SHARE ( 1.81 ( 2.07 | WEIGHTED AVERAGE SHARES 2,203,893 1,996,678",
+   "sha256": "5c8472735107f90d61acc6fa042f57f0bbd73eb0be9c443188187b62fd908811"
+  },
+  {
+   "evidence_id": "ev-53f6761a42",
+   "accession": "0001641172-25-015284",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka.htm",
+   "filed": "2025-06-16",
+   "section": "10-K/A table block 368",
+   "locator": "form10-ka.htm#block=368;char=167890",
+   "text": "2024 2023 (Restated) | REVENUE | Equipment Sales 5,592,395 6,052,298 | Service Revenue 428,244 443,567 | Other Revenue - - | TOTAL REVENUE 6,020,639 6,495,865 | COST OF REVENUE 4,719,005 5,428,261 | GROSS PROFIT 1,301,634 1,067,604 | OPERATING EXPENSES | General & Administrative 5,008,587 4,311,367 | Research and Development 363,350 797,112 | Total Operating Expenses 5,371,937 5,108,479 | LOSS FROM OPERATIONS ( 4,070,303 ( 4,040,875 | OTHER INCOME (EXPENSE) | Miscellaneous Income (Expense) 34,323 ( 28,099 | Loss from investment in Iveda Phils JV - ( 180,000 | Interest Income 113,728 131,870 | Interest Expense ( 26,183 ( 7,254 | Total Other Income (Expense) 121,868 ( 83,483 | LOSS BEFORE INCOME TAXES ( 3,948,435 ( 4,124,358 | BENEFIT (PROVISION) FOR INCOME TAXES ( 32,385 ( 18,308 | NET LOSS ( 3,980,820 ( 4,142,666 | BASIC AND DILUTED LOSS PER SHARE ( 1.81 ( 2.07 | WEIGHTED AVERAGE SHARES 2,203,893 1,996,678",
+   "sha256": "2f9815be643f66086c7ac06a9069b1d9976f2156240174e4b2fb95deb9c4f66b"
+  },
+  {
+   "evidence_id": "ev-e2ba8944a8",
+   "accession": "0001641172-25-015284",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka.htm",
+   "filed": "2025-06-16",
+   "section": "10-K/A table block 262",
+   "locator": "form10-ka.htm#block=262;char=127973",
+   "text": "Accumulated Deficit Total Stockholders\u2019 Equity | Balance, March 31, 2024 as previously reported (49,049,993 4,645,074 | Correction of Prior Period Adjustments (346,560 ) [1][2] (346,560 | Capitalized Software expensed to Research and Development (981,012 ) [3] (981,012 | Iveda Portion of JV Loss not consolidated (107,928 ) [4] 3,101 | Balance, March 31, 2024 as restated (50,485,493 3,320,603 | Balance, June 30, 2024 as previously reported (49,544,271 4,236,028 | Correction of Prior Period Adjustments (346,560 ) [1][2] (346,560 | Capitalized Software expensed to Research and Development (1,092,712 ) [3] (1,092,712 | Iveda Portion of JV Loss not consolidated (100,930 ) [4] 19,450 | Balance, June 30, 2024 as restated (51,084,473 2,816,206 | Balance, September 30, 2024 as previously reported (50,099,282 5,531,243 | Correction of Prior Period Adjustments (346,560 ) [1][2] (346,560 | Capitalized Software expensed to Research and Development (1,131,962 ) [3] (1,131,962 | Iveda Portion of JV Loss not consolidated (88,044 ) [4] 45,525 | Balance, September 30, 2024 as restated (51,665,848 4,098,246",
+   "sha256": "2f9815be643f66086c7ac06a9069b1d9976f2156240174e4b2fb95deb9c4f66b"
+  },
+  {
+   "evidence_id": "ev-fe91110faa",
+   "accession": "0001641172-25-004772",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004772/form8-k.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 40",
+   "locator": "form8-k.htm#block=40;char=7432",
+   "text": "for the three months ended March 31, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 1,342,863 (17,504 ) [4] 1,325,359 | Research and Development - 188,400 [3] 188,400 | Total Operating Expenses 1,342,863 170,896 [3][4] 1,513,759 | Loss Before Income Taxes (1,087,356 (170,896 ) [3][4] (1,258,252 | Net Loss (1,118,700 (170,896 ) [3][4] (1,289,596 | Net loss attributable to Non-controlling Interest 10,502 (10,502 ) [4] - | Net loss attributable to Iveda Solutions, Inc. (1,108,198 (181,398 ) [3][4] (1,289,596 | Basic and Diluted Cost per Share (0.04 (0.67 )* | Weighted Average Shares Outstanding 15,498,689 1,937,336",
+   "sha256": "d5bb94045c3a66b2366d2cd61b94de5906c79d3b535f0218d567e71203a7db35"
+  },
+  {
+   "evidence_id": "ev-14b6a23248",
+   "accession": "0001641172-25-004772",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004772/form8-k.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 41",
+   "locator": "form8-k.htm#block=41;char=7444",
+   "text": "For the six months ended June 30, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 2,358,231 (34,998 ) [4] 2,323,233 | Research and Development - 300,100 [3] 300,100 | Total Operating Expenses 2,358,231 265,102 [3][4] 2,623,333 | Loss Before Income Taxes (1,590,880 (265,102 ) [3][4] (1,855,982 | Net Loss (1,623,475 (265,102 ) [3][4] (1,888,577 | Net loss attributable to Non-controlling Interest 20,999 (20,999 ) [4] - | Net loss attributable to Iveda Solutions, Inc. (1,602,476 (286,101 ) [3][4] (1,888,577 | Basic and Diluted Cost per Share (0.08 (0.95 )* | Weighted Average Shares Outstanding 15,926,952 1,990,869",
+   "sha256": "d5bb94045c3a66b2366d2cd61b94de5906c79d3b535f0218d567e71203a7db35"
+  },
+  {
+   "evidence_id": "ev-284ea9c337",
+   "accession": "0001641172-25-004772",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004772/form8-k.htm",
+   "filed": "2025-04-15",
+   "section": "8-K table block 42",
+   "locator": "form8-k.htm#block=42;char=7456",
+   "text": "For the nine months ended September 30, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 3,370,549 (67,153 ) [4] 3,303,396 | Research and Development - 339,350 [3] 339,350 | Total Operating Expenses 3,370,549 272,197 [3][4] 3,642,746 | Loss Before Income Taxes (2,165,353 (272,197 ) [3][4] (2,437,550 | Net Loss (2,197,817 (272,197 ) [3][4] (2,470,014 | Net loss attributable to Non-controlling Interest 40,330 (40,330 ) [4] - | Net Loss attributable to Iveda Solutions, Inc. (2,157,487 (312,527 ) [3][4] (2,470,014 | Basic and Diluted Cost per Share (0.13 (1.24 )* | Weighted Average Shares Outstanding 15,941,265 1,992,658",
+   "sha256": "d5bb94045c3a66b2366d2cd61b94de5906c79d3b535f0218d567e71203a7db35"
+  },
+  {
+   "evidence_id": "ev-004c1ca0ac",
+   "accession": "0001641172-25-015284",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka.htm",
+   "filed": "2025-06-16",
+   "section": "10-K/A table block 256",
+   "locator": "form10-ka.htm#block=256;char=127785",
+   "text": "for the three months ended March 31, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 1,342,863 (17,504 ) [4] 1,325,359 | Research and Development - 188,400 [3] 188,400 | Total Operating Expenses 1,342,863 170,896 [3][4] 1,513,759 | Loss Before Income Taxes (1,087,356 (170,896 ) [3][4] (1,258,252 | Net Loss (1,118,700 (170,896 ) [3][4] (1,289,596 | Net loss attributable to Non-contolling Interest 10,502 (10,502 ) [4] - | Net loss attributable to Iveda Solutions, Inc (1,108,198 (181,398 ) [3][4] (1,289,596 | Basic and Diluted Cost per Share * (0.55 (0.64 | Weighted Average Shares * 2,021,236 2,021,236",
+   "sha256": "2f9815be643f66086c7ac06a9069b1d9976f2156240174e4b2fb95deb9c4f66b"
+  },
+  {
+   "evidence_id": "ev-ec4f5c4837",
+   "accession": "0001641172-25-015284",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka.htm",
+   "filed": "2025-06-16",
+   "section": "10-K/A table block 257",
+   "locator": "form10-ka.htm#block=257;char=127797",
+   "text": "For the six months ended June 30, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 2,358,231 (34,998 ) [4] 2,323,233 | Research and Development - 300,100 [3] 300,100 | Total Operating Expenses 2,358,231 265,102 [3][4] 2,623,333 | Loss Before Income Taxes (1,590,880 (265,102 ) [3][4] (1,855,982 | Net Loss (1,623,475 (265,102 ) [3][4] (1,888,577 | Net loss attributable to Non-contolling Interest 20,999 (20,999 ) [4] - | Net loss attributable to Iveda Solutions, Inc (1,602,476 (286,101 ) [3][4] (1,888,577 | Basic and Diluted Cost per Share * (0.79 (0.93 | Weighted Average Shares * 2,025,820 2,025,820",
+   "sha256": "2f9815be643f66086c7ac06a9069b1d9976f2156240174e4b2fb95deb9c4f66b"
+  },
+  {
+   "evidence_id": "ev-2bc6c0dfc8",
+   "accession": "0001641172-25-015284",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225015284/form10-ka.htm",
+   "filed": "2025-06-16",
+   "section": "10-K/A table block 258",
+   "locator": "form10-ka.htm#block=258;char=127809",
+   "text": "For the nine months ended September 30, 2024 | As Previously Reported Adjustments As Restated | General and Administrative Expenses 3,370,549 (67,153 ) [4] 3,303,396 | Research and Development - 339,350 [3] 339,350 | Total Operating Expenses 3,370,549 272,197 [3][4] 3,642,746 | Interest Expense (15,420 64 [4] (15,356 | Loss Before Income Taxes (2,165,353 (272,133 ) [3][4] (2,437,486 | Net Loss (2,197,817 (272,133 ) [3][4] (2,469,950 | Net loss attributable to Non-contolling Interest 40,330 (40,330 ) [4] - | Net Loss attributable to Iveda Solutions, Inc. (2,157,487 (312,463 ) [3][4] (2,469,950 | Basic and Diluted Cost per Share * (1.05 (1.20 | Weighted Average Shares * 2,055,649 2,055,649",
+   "sha256": "2f9815be643f66086c7ac06a9069b1d9976f2156240174e4b2fb95deb9c4f66b"
+  },
+  {
+   "evidence_id": "ev-10b3c9445d",
+   "accession": "0001493152-24-012417",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000149315224012417/form10-k.htm",
+   "filed": "2024-04-01",
+   "section": "10-K table block 322",
+   "locator": "form10-k.htm#block=322;char=162778",
+   "text": "Common Shares Common Stock Amount Preferred Shares Additional Paid-in-Capital Accumulated Deficit Accumulated Other Comprehensive Income (loss) Total Stockholders\u2019 Equity(Deficit) | BALANCE AT December 31, 2021 9,668,369 97 - 40,727,518 ( 41,361,401 ( 143,493 ( 777,279 | Costs of Capital ( 1,613,470 ( 1,163,918 | Stock Based Compensation 120,581 120,581 | Common Stock issued for conversion error 65 - - - | Common Stock issued for services 215,000 1 219,899 219,900 | Warrants for Services 5,555 5,555 | Exercise of options and warrants 8,215 - 23,000 23,000 | Common Stock Offering for Cash 1,885,000 19 8,011,231 8,011,250 | Common Stock and Pre-Funded Warrant Offering for Cash \u2013 August 2022 3,289,474 33 4,999,803 4,999,836 | Warrants sold in Over allotment 2,797 2,797 | Net Loss - ( 3,345,270 ( 3,345,270 | Comprehensive Loss ( 77,150 ( 77,150 | 8 for 1 conversion adjustment 616 | BALANCE AT December 31, 2022 15,066,739 150 - 52,496,914 ( 44,706,671 ( 220,643 7,569,750 | Exercise of warrants issued August 2022 945,900 10 1,322,875 1,322,885 | Common Stock issued for services 157,252 2 138,544 138,546 | Joint Venture Non-Controlled Equity Interest ( 99,048 | Net Loss - ( 3,235,124 ( 3,235,124 | Comprehensive Loss ( 1,737 ( 1,737 | BALANCE AT December 31, 2023 16,169,891 162 - 54,065,633 ( 47,941,796 ( 222,380 5,802,572",
+   "sha256": "6826eae47770eecbdcfc4d77712c7145b21f8106bb1420b9fbf278a142bb0853"
+  },
+  {
+   "evidence_id": "ev-d1413b621e",
+   "accession": "0001641172-25-004833",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 452",
+   "locator": "form10-k.htm#block=452;char=212457",
+   "text": "As of December 31, 2023 | As Previously Reported Adjustments As Restated | Research and Development 4,500 792,612 797,112 | Loss from Investment in Iveda Phils JV - 180,000 180,000 | Eliminate JV G&A recorded 2023 162,686 ( 162,686 ) - | Eliminate JV Interest Income recorded 2023 ( 11 11 - | Eliminate Loss attributable to non-controlled interest ( 97,605 97,605 - | Net Loss ( 3,235,124 ( 907,542 ( 4,142,666 | Basic and Diluted Cost per Share 0.20 2.07 *",
+   "sha256": "5c8472735107f90d61acc6fa042f57f0bbd73eb0be9c443188187b62fd908811"
+  },
+  {
+   "evidence_id": "ev-55e7a9f9c9",
+   "accession": "0001641172-25-004833",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397183/000164117225004833/form10-k.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 455",
+   "locator": "form10-k.htm#block=455;char=212636",
+   "text": "Common Stock Common Stock Amount Additional Paid in Capital Accumulated Deficit Non-Controlling Interest Accumulated Other Comprehensive (Loss) Total Stockholders\u2019 Equity | Balance, December 31, 2022 as previously reported 1,883,342 19 52,497,045 ( 44,706,671 ( 220,643 7,569,750 | Correction of Deferred Tax Asset ( 146,560 ( 146,560 | Correction of Prior Period Intercompany Accounts Payable ( 200,000 ( 200,000 | Balance, December 31, 2022 as restated 1,883,342 19 52,497,045 ( 45,053,171 ( 220,643 7,223,190 | Balance, December 31, 2023 as previously reported 2,021,236 20 54,065,775 ( 47,941,796 ( 99,048 ( 222,380 5,802,571 | Correction of Deferred Tax Asset ( 146,560 ( 146,560 | Correction of Prior Period Intercompany Accounts Payable ( 200,000 ( 200,000 | Capitalized Software expensed to Research and Development ( 792,612 ( 792,612 | Expense Investment in Iveda Phils JV, net ( 114,929 99,048 962 ( 14,919 | Balance, December 31, 2023 as restated 2,021,236 20 54,065,775 ( 49,195,897 - ( 221,418 4,648,480",
+   "sha256": "5c8472735107f90d61acc6fa042f57f0bbd73eb0be9c443188187b62fd908811"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 18
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001493152-24-012417 10-K 2024-04-01",
+      "0001641172-25-004833 10-K 2025-04-15",
+      "0001641172-25-015284 10-K/A 2025-06-16"
+     ],
+     "excluded_count": 59,
+     "excluded_sample": [
+      [
+       "0001493152-26-052439",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-038440",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-012417",
+     "10-K",
+     "2024-04-01",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-004833",
+     "10-K",
+     "2025-04-15",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-004772",
+     "8-K",
+     "2025-04-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001641172-25-015284",
+     "10-K/A",
+     "2025-06-16",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-7909ccd6f8",
+     "score": 23,
+     "accession": "0001641172-25-004833",
+     "block": 325,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-53f6761a42",
+     "score": 23,
+     "accession": "0001641172-25-015284",
+     "block": 368,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e2ba8944a8",
+     "score": 18,
+     "accession": "0001641172-25-015284",
+     "block": 262,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fe91110faa",
+     "score": 15,
+     "accession": "0001641172-25-004772",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-14b6a23248",
+     "score": 15,
+     "accession": "0001641172-25-004772",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-284ea9c337",
+     "score": 15,
+     "accession": "0001641172-25-004772",
+     "block": 42,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-004c1ca0ac",
+     "score": 15,
+     "accession": "0001641172-25-015284",
+     "block": 256,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ec4f5c4837",
+     "score": 15,
+     "accession": "0001641172-25-015284",
+     "block": 257,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2bc6c0dfc8",
+     "score": 15,
+     "accession": "0001641172-25-015284",
+     "block": 258,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-10b3c9445d",
+     "score": 13,
+     "accession": "0001493152-24-012417",
+     "block": 322,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d1413b621e",
+     "score": 13,
+     "accession": "0001641172-25-004833",
+     "block": 452,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-55e7a9f9c9",
+     "score": 13,
+     "accession": "0001641172-25-004833",
+     "block": 455,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 686
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 12
+ }
+}

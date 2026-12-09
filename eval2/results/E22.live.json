@@ -1,0 +1,1499 @@
+{
+ "report": {
+  "case_id": "E22",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:26:40+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E22:0001262463-24-000015->0001262463-25-000080",
+  "confirming_evidence_ids": [
+   "ev-18fe848b7d",
+   "ev-ff406dbbaf"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E22:0001262463-24-000015->0001262463-25-000080",
+   "case_id": "E22",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001342916",
+    "entity": "HNO INTERNATIONAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-11-01",
+     "end": "2023-10-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1441335",
+    "raw_value": "-1441335",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001262463-24-000015",
+     "form": "10-K",
+     "filed": "2024-01-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246324000015/hnoi10k103123_htm.xml",
+     "locator": "xbrl:hnoi10k103123_htm.xml#ixv-16955",
+     "sha256": "f12c87316f35ebadd033cb089ec2f85f2ca2947d7c4c3ee925b1b57933ed4bc3",
+     "method": "filing_xbrl"
+    }
+   },
+   "revised": {
+    "cik": "0001342916",
+    "entity": "HNO INTERNATIONAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-11-01",
+     "end": "2023-10-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1927494",
+    "raw_value": "-1927494",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001262463-25-000080",
+     "form": "10-K",
+     "filed": "2025-03-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+     "locator": "xbrl:hnoi10312024k_htm.xml#Fact000247",
+     "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+     "method": "filing_xbrl"
+    }
+   },
+   "delta": "-486159",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001262463-25-000080"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-24-000015",
+    "form": "10-K",
+    "filed": "2024-01-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001262463-24-000015:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001262463-25-000080:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K",
+    "filed": "2025-06-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001262463-25-000141:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001985705-25-000033:CY2023",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-24-000015",
+    "form": "10-K",
+    "filed": "2024-01-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001262463-24-000015:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001262463-25-000080:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K",
+    "filed": "2025-06-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001262463-25-000141:None",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001342916.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001985705-25-000033:CY2023",
+    "sha256": "c2f7ba76f9cdf0b5516963cf4d7e0f6f61371491648eaefae913427ab5c2be10",
+    "method": "companyfacts"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-24-000015",
+    "form": "10-K",
+    "filed": "2024-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246324000015/hnoi10k103123_htm.xml",
+    "locator": "xbrl:hnoi10k103123_htm.xml#ixv-17027",
+    "sha256": "f12c87316f35ebadd033cb089ec2f85f2ca2947d7c4c3ee925b1b57933ed4bc3",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-24-000015",
+    "form": "10-K",
+    "filed": "2024-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246324000015/hnoi10k103123_htm.xml",
+    "locator": "xbrl:hnoi10k103123_htm.xml#ixv-16955",
+    "sha256": "f12c87316f35ebadd033cb089ec2f85f2ca2947d7c4c3ee925b1b57933ed4bc3",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-24-000015",
+    "form": "10-K",
+    "filed": "2024-01-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246324000015/hnoi10k103123_htm.xml",
+    "locator": "xbrl:hnoi10k103123_htm.xml#ixv-17038",
+    "sha256": "f12c87316f35ebadd033cb089ec2f85f2ca2947d7c4c3ee925b1b57933ed4bc3",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000335",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000247",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000426",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000751[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000752[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000753[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000817[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000818[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000080",
+    "form": "10-K",
+    "filed": "2025-03-20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k_htm.xml",
+    "locator": "xbrl:hnoi10312024k_htm.xml#Fact000819[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "26acf3a77c06282846ce28368498241f78f333fe3049f9d040e4ef9c77fe6d86",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000332",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000244",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000423",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000745[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000746[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000747[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000811[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000812[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001262463-25-000141",
+    "form": "10-K/A",
+    "filed": "2025-06-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka_htm.xml",
+    "locator": "xbrl:hnoi10312024ka_htm.xml#Fact000813[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "fd5dc1bf5bac6de3caaff6301a646c99838b0dad5aa04e898c629732a156b07c",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000333",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000245",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000424",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000746[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000747[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000748[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1441335",
+   "raw_value": "-1441335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000812[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-486159",
+   "raw_value": "-486159",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000813[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  },
+  {
+   "cik": "0001342916",
+   "entity": "HNO INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-11-01",
+    "end": "2023-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1927494",
+   "raw_value": "-1927494",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001985705-25-000033",
+    "form": "10-K/A",
+    "filed": "2025-09-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2_htm.xml",
+    "locator": "xbrl:hnoi10312024ka2_htm.xml#Fact000814[srt:RestatementAxis=hnoi:AsRestatedMember]",
+    "sha256": "83c7d1a6796f933991e78af31928e2f3a993ff3a0cd38d451274a25cd0457176",
+    "method": "filing_xbrl"
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-18fe848b7d",
+   "accession": "0001262463-25-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k.htm",
+   "filed": "2025-03-20",
+   "section": "10-K table block 260",
+   "locator": "hnoi10312024k.htm#block=260;char=87972",
+   "text": "Statement of Operations for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Revenue 13,000 \u2014 13,000 | Cost of goods sold ( 5,885 \u2014 ( 5,885 | Gross Profit 7,115 \u2014 7,115 | Operating expenses | Advertising and marketing 3,000 \u2014 3,000 | General and administrative expenses 1,358,868 21,560 1,380,428 | Stock based compensation 22,025 467,775 489,800 | Depreciation and amortization 40,116 ( 3,176 36,940 | Total Operating Expenses 1,424,009 486,159 1,910,168 | Other Income (Expenses) | Interest income 2,104 \u2014 2,104 | Interest expense ( 26,545 \u2014 ( 26,545 | Total Other (Expenses) ( 24,441 \u2014 ( 24,441 | Loss from Operations ( 1,441,335 ( 486,159 ( 1,927,494 | Net Loss ( 1,441,335 ( 486,159 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.00 \u2014 ( 0.00 | Weighted average number of common shares outstanding - basic and diluted 352,447,298 \u2014 352,447,298",
+   "sha256": "e1e0121dbabe67c19d9157983e290a32feecd811fafc9304ae5a909e0d9d585c"
+  },
+  {
+   "evidence_id": "ev-db28e731cc",
+   "accession": "0001262463-25-000141",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka.htm",
+   "filed": "2025-06-26",
+   "section": "10-K/A table block 261",
+   "locator": "hnoi10312024ka.htm#block=261;char=90831",
+   "text": "Statement of Operations for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Revenue 13,000 \u2014 13,000 | Cost of goods sold ( 5,885 \u2014 ( 5,885 | Gross Profit 7,115 \u2014 7,115 | Operating expenses | Advertising and marketing 3,000 \u2014 3,000 | General and administrative expenses 1,358,868 21,560 1,380,428 | Stock based compensation 22,025 467,775 489,800 | Depreciation and amortization 40,116 ( 3,176 36,940 | Total Operating Expenses 1,424,009 486,159 1,910,168 | Other Income (Expenses) | Interest income 2,104 \u2014 2,104 | Interest expense ( 26,545 \u2014 ( 26,545 | Total Other (Expenses) ( 24,441 \u2014 ( 24,441 | Loss from Operations ( 1,441,335 ( 486,159 ( 1,927,494 | Net Loss ( 1,441,335 ( 486,159 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.00 \u2014 ( 0.00 | Weighted average number of common shares outstanding - basic and diluted 352,447,298 \u2014 352,447,298",
+   "sha256": "cc532d45d2c75725e871a7986b80f28b2e5ce12b1ea1253b40f5722b51278427"
+  },
+  {
+   "evidence_id": "ev-d96512d634",
+   "accession": "0001985705-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2.htm",
+   "filed": "2025-09-22",
+   "section": "10-K/A table block 262",
+   "locator": "hnoi10312024ka2.htm#block=262;char=91299",
+   "text": "Statement of Operations for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Revenue 13,000 \u2014 13,000 | Cost of goods sold ( 5,885 \u2014 ( 5,885 | Gross Profit 7,115 \u2014 7,115 | Operating expenses | Advertising and marketing 3,000 \u2014 3,000 | General and administrative expenses 1,358,868 21,560 1,380,428 | Stock based compensation 22,025 467,775 489,800 | Depreciation and amortization 40,116 ( 3,176 36,940 | Total Operating Expenses 1,424,009 486,159 1,910,168 | Other Income (Expenses) | Interest income 2,104 \u2014 2,104 | Interest expense ( 26,545 \u2014 ( 26,545 | Total Other (Expenses) ( 24,441 \u2014 ( 24,441 | Loss from Operations ( 1,441,335 ( 486,159 ( 1,927,494 | Net Loss ( 1,441,335 ( 486,159 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.00 \u2014 ( 0.00 | Weighted average number of common shares outstanding - basic and diluted 352,447,298 \u2014 352,447,298",
+   "sha256": "fef5938503cec3ba877eea1eb546602f9985d9ded42f71798dfb5ab2f571fb54"
+  },
+  {
+   "evidence_id": "ev-ff406dbbaf",
+   "accession": "0001262463-25-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k.htm",
+   "filed": "2025-03-20",
+   "section": "10-K table block 266",
+   "locator": "hnoi10312024k.htm#block=266;char=88406",
+   "text": "Statement of Cash Flows for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Cash Flow from Operating Activities | Net loss ( 1,441,335 ( 486,159 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 40,116 ( 3,176 36,940 | Share based compensation 22,025 467,775 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party \u2014 \u2014 \u2014 | Increase in accounts payable 925 21,560 22,485 | Increase in accrued payroll \u2014 \u2014 \u2014 | Increase/(Decrease) in accrued interest payable 26,545 \u2014 26,545 | Payments of lease liabilities \u2014 \u2014 \u2014 | (Decrease) increase in payroll taxes 17,640 \u2014 17,640 | Net Cash Used in Operating Activities ( 1,334,084 \u2014 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances \u2014 \u2014 \u2014 | Proceeds from related party note payable 250,000 \u2014 250,000 | Proceeds from security deposits ( 93,200 \u2014 ( 93,200 | Proceeds from customer deposits \u2014 \u2014 \u2014 | Proceeds from sale of common stock subscription payable \u2014 \u2014 \u2014 | Proceeds from sale of common stock 2,335,033 \u2014 2,335,033 | Repayment of related party note payable ( 65,000 \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,426,833 \u2014 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 804,878 \u2014 ( 804,878 | Purchase of long term asset ( 103,821 \u2014 ( 103,821 | Net Cash Used in Investing Activities ( 908,699 \u2014 ( 908,699 | Net increase (decrease) i",
+   "sha256": "e1e0121dbabe67c19d9157983e290a32feecd811fafc9304ae5a909e0d9d585c"
+  },
+  {
+   "evidence_id": "ev-828c6b44a3",
+   "accession": "0001262463-25-000141",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka.htm",
+   "filed": "2025-06-26",
+   "section": "10-K/A table block 267",
+   "locator": "hnoi10312024ka.htm#block=267;char=91265",
+   "text": "Statement of Cash Flows for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Cash Flow from Operating Activities | Net loss ( 1,441,335 ( 486,159 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 40,116 ( 3,176 36,940 | Share based compensation 22,025 467,775 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party \u2014 \u2014 \u2014 | Increase in accounts payable 925 21,560 22,485 | Increase in accrued payroll \u2014 \u2014 \u2014 | Increase/(Decrease) in accrued interest payable 26,545 \u2014 26,545 | Payments of lease liabilities \u2014 \u2014 \u2014 | (Decrease) increase in payroll taxes 17,640 \u2014 17,640 | Net Cash Used in Operating Activities ( 1,334,084 \u2014 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances \u2014 \u2014 \u2014 | Proceeds from related party note payable 250,000 \u2014 250,000 | Proceeds from security deposits ( 93,200 \u2014 ( 93,200 | Proceeds from customer deposits \u2014 \u2014 \u2014 | Proceeds from sale of common stock subscription payable \u2014 \u2014 \u2014 | Proceeds from sale of common stock 2,335,033 \u2014 2,335,033 | Repayment of related party note payable ( 65,000 \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,426,833 \u2014 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 804,878 \u2014 ( 804,878 | Purchase of long term asset ( 103,821 \u2014 ( 103,821 | Net Cash Used in Investing Activities ( 908,699 \u2014 ( 908,699 | Net increase (decrease) i",
+   "sha256": "cc532d45d2c75725e871a7986b80f28b2e5ce12b1ea1253b40f5722b51278427"
+  },
+  {
+   "evidence_id": "ev-651e10c3ec",
+   "accession": "0001985705-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2.htm",
+   "filed": "2025-09-22",
+   "section": "10-K/A table block 268",
+   "locator": "hnoi10312024ka2.htm#block=268;char=91733",
+   "text": "Statement of Cash Flows for the year ended October 31, 2023 As Previously Reported Adjustment As Restated | Cash Flow from Operating Activities | Net loss ( 1,441,335 ( 486,159 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 40,116 ( 3,176 36,940 | Stock-based compensation 22,025 467,775 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party \u2014 \u2014 \u2014 | Increase in accounts payable 925 21,560 22,485 | Increase in accrued payroll \u2014 \u2014 \u2014 | Increase/(Decrease) in accrued interest payable 26,545 \u2014 26,545 | Payments of lease liabilities \u2014 \u2014 \u2014 | (Decrease) increase in payroll taxes 17,640 \u2014 17,640 | Net Cash Used in Operating Activities ( 1,334,084 \u2014 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances \u2014 \u2014 \u2014 | Proceeds from related party note payable 250,000 \u2014 250,000 | Proceeds from security deposits ( 93,200 \u2014 ( 93,200 | Proceeds from customer deposits \u2014 \u2014 \u2014 | Proceeds from sale of common stock subscription payable \u2014 \u2014 \u2014 | Proceeds from sale of common stock 2,335,033 \u2014 2,335,033 | Repayment of related party note payable ( 65,000 \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,426,833 \u2014 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 804,878 \u2014 ( 804,878 | Purchase of long term asset ( 103,821 \u2014 ( 103,821 | Net Cash Used in Investing Activities ( 908,699 \u2014 ( 908,699 | Net increase (decrease) i",
+   "sha256": "fef5938503cec3ba877eea1eb546602f9985d9ded42f71798dfb5ab2f571fb54"
+  },
+  {
+   "evidence_id": "ev-50432e7cb8",
+   "accession": "0001262463-25-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k.htm",
+   "filed": "2025-03-20",
+   "section": "10-K table block 236",
+   "locator": "hnoi10312024k.htm#block=236;char=84632",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF OPERATIONS | For the year Ended October 31, | 2024 2023 | As Restated | Revenue 4,241 13,000 | Cost of goods sold ( 3,688 ( 5,885 | Gross Profit 553 7,115 | Operating expenses | Advertising and marketing 7,408 3,000 | General and administrative expenses 1,937,633 1,380,428 | Share based compensation 83,988 489,800 | Depreciation and amortization 179,672 36,940 | Total Operating Expenses 2,208,701 1,910,168 | Other Income (Expenses) | Interest income 5,501 2,104 | Interest expense ( 27,575 ( 26,545 | Total Other (Expenses) ( 22,074 ( 24,441 | Loss from Operations ( 2,230,222 ( 1,927,494 | Net Loss ( 2,230,222 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.01 ( 0.01 | Weighted average number of common shares outstanding - basic and diluted 394,023,751 352,447,298 | The accompanying notes are an integral part of these financial statements.",
+   "sha256": "e1e0121dbabe67c19d9157983e290a32feecd811fafc9304ae5a909e0d9d585c"
+  },
+  {
+   "evidence_id": "ev-a91bf1e4f6",
+   "accession": "0001262463-25-000141",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka.htm",
+   "filed": "2025-06-26",
+   "section": "10-K/A table block 237",
+   "locator": "hnoi10312024ka.htm#block=237;char=87491",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF OPERATIONS | For the year Ended October 31, | 2024 2023 | As Restated | Revenue 4,241 13,000 | Cost of goods sold ( 3,688 ( 5,885 | Gross Profit 553 7,115 | Operating expenses | Advertising and marketing 7,408 3,000 | General and administrative expenses 2,021,621 1,870,228 | Depreciation and amortization 179,672 36,940 | Total Operating Expenses 2,208,701 1,910,168 | Other Income (Expenses) | Interest income 5,501 2,104 | Interest expense ( 27,575 ( 26,545 | Total Other (Expenses) ( 22,074 ( 24,441 | Loss from Operations ( 2,230,222 ( 1,927,494 | Net Loss ( 2,230,222 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.01 ( 0.01 | Weighted average number of common shares outstanding - basic and diluted 394,023,751 352,447,298 | The accompanying notes are an integral part of these financial statements.",
+   "sha256": "cc532d45d2c75725e871a7986b80f28b2e5ce12b1ea1253b40f5722b51278427"
+  },
+  {
+   "evidence_id": "ev-d433c14c45",
+   "accession": "0001985705-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2.htm",
+   "filed": "2025-09-22",
+   "section": "10-K/A table block 238",
+   "locator": "hnoi10312024ka2.htm#block=238;char=87959",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF OPERATIONS | For the year Ended October 31, | 2024 2023 | As Restated | Revenue 4,241 13,000 | Cost of goods sold ( 3,688 ( 5,885 | Gross Profit 553 7,115 | Operating expenses | Advertising and marketing 7,408 3,000 | General and administrative expenses 3,129,989 1,870,228 | Depreciation and amortization 179,672 36,940 | Total Operating Expenses 3,317,069 1,910,168 | Other Income (Expenses) | Interest income 5,501 2,104 | Interest expense ( 27,575 ( 26,545 | Total Other (Expenses) ( 22,074 ( 24,441 | Loss from Operations ( 3,338,590 ( 1,927,494 | Net Loss ( 3,338,590 ( 1,927,494 | PER SHARE AMOUNTS | Basic and diluted net loss per share ( 0.01 ( 0.01 | Weighted average number of common shares outstanding - basic and diluted 394,023,751 352,447,298 | The accompanying notes are an integral part of these financial statements.",
+   "sha256": "fef5938503cec3ba877eea1eb546602f9985d9ded42f71798dfb5ab2f571fb54"
+  },
+  {
+   "evidence_id": "ev-c0609de48e",
+   "accession": "0001262463-25-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000080/hnoi10312024k.htm",
+   "filed": "2025-03-20",
+   "section": "10-K table block 242",
+   "locator": "hnoi10312024k.htm#block=242;char=84710",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF CASH FLOWS | For the Year Ended October 31, | 2024 2023 | As Restated | Cash Flow from Operating Activities | Net loss ( 2,230,222 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 179,672 36,940 | Share based compensation 83,988 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party 56,392 \u2014 | Increase in accounts payable 115,545 22,485 | Increase in accrued payroll 17,762 | Increase/(Decrease) in accrued interest payable ( 12,425 26,545 | Payments of lease liabilities 1,412 \u2014 | (Decrease) increase in payroll taxes ( 14,802 17,640 | Net Cash Used in Operating Activities ( 1,802,678 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances 960,585 \u2014 | Proceeds from related party note payable \u2014 250,000 | Proceeds from security deposits 100,000 ( 93,200 | Proceeds from customer deposits 99 \u2014 | Proceeds from sale of common stock subscription payable ( 17,001 \u2014 | Proceeds from sale of common stock 958,929 2,335,033 | Repayment of related party note payable \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,002,612 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 381,934 ( 804,878 | Purchase of long term asset ( 32,904 ( 103,821 | Net Cash Used in Investing Activities ( 414,838 ( 908,699 | Net increase (decrease) in cash ( 214,904 184,050 | Cash at beginning of",
+   "sha256": "e1e0121dbabe67c19d9157983e290a32feecd811fafc9304ae5a909e0d9d585c"
+  },
+  {
+   "evidence_id": "ev-a20a5ee0c1",
+   "accession": "0001262463-25-000141",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000126246325000141/hnoi10312024ka.htm",
+   "filed": "2025-06-26",
+   "section": "10-K/A table block 243",
+   "locator": "hnoi10312024ka.htm#block=243;char=87569",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF CASH FLOWS | For the Year Ended October 31, | 2024 2023 | As Restated | Cash Flow from Operating Activities | Net loss ( 2,230,222 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 179,672 36,940 | Share based compensation 83,988 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party 56,392 \u2014 | Increase in accounts payable 115,545 22,485 | Increase in accrued payroll 17,762 | Increase/(Decrease) in accrued interest payable ( 12,425 26,545 | Payments of lease liabilities 1,412 \u2014 | (Decrease) increase in payroll taxes ( 14,802 17,640 | Net Cash Used in Operating Activities ( 1,802,678 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances 960,585 \u2014 | Proceeds from related party note payable \u2014 250,000 | Proceeds from security deposits 100,000 ( 93,200 | Proceeds from customer deposits 99 \u2014 | Proceeds from sale of common stock subscription payable ( 17,001 \u2014 | Proceeds from sale of common stock 958,929 2,335,033 | Repayment of related party note payable \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,002,612 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 381,934 ( 804,878 | Purchase of long term asset ( 32,904 ( 103,821 | Net Cash Used in Investing Activities ( 414,838 ( 908,699 | Net increase (decrease) in cash ( 214,904 184,050 | Cash at beginning of",
+   "sha256": "cc532d45d2c75725e871a7986b80f28b2e5ce12b1ea1253b40f5722b51278427"
+  },
+  {
+   "evidence_id": "ev-24a936c570",
+   "accession": "0001985705-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342916/000198570525000033/hnoi10312024ka2.htm",
+   "filed": "2025-09-22",
+   "section": "10-K/A table block 244",
+   "locator": "hnoi10312024ka2.htm#block=244;char=88037",
+   "text": "HNO INTERNATIONAL, INC. STATEMENTS OF CASH FLOWS | For the Year Ended October 31, | 2024 2023 | As Restated | Cash Flow from Operating Activities | Net loss ( 3,338,590 ( 1,927,494 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 179,672 36,940 | Stock-based compensation 1,192,356 489,800 | Changes in operating assets and liabilities: | Decrease in due from related party 56,392 \u2014 | Increase in accounts payable 115,545 22,485 | Increase in accrued payroll 17,762 | Increase/(Decrease) in accrued interest payable ( 12,425 26,545 | Payments of lease liabilities 1,412 \u2014 | (Decrease) increase in payroll taxes ( 14,802 17,640 | Net Cash Used in Operating Activities ( 1,802,678 ( 1,334,084 | Cash Flows from Financing Activities | Proceeds from related party advances 960,585 \u2014 | Proceeds from related party note payable \u2014 250,000 | Proceeds from security deposits 100,000 ( 93,200 | Proceeds from customer deposits 99 \u2014 | Proceeds from sale of common stock subscription payable ( 17,001 \u2014 | Proceeds from sale of common stock 958,929 2,335,033 | Repayment of related party note payable \u2014 ( 65,000 | Net Cash Provided by Financing Activities 2,002,612 2,426,833 | Cash Flows from Investing Activities | Purchase of property and equipment ( 381,934 ( 804,878 | Purchase of long term asset ( 32,904 ( 103,821 | Net Cash Used in Investing Activities ( 414,838 ( 908,699 | Net increase (decrease) in cash ( 214,904 184,050 | Cash at beginning",
+   "sha256": "fef5938503cec3ba877eea1eb546602f9985d9ded42f71798dfb5ab2f571fb54"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 8,
+    "filing_xbrl": 30
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2022-11-01",
+      "end": "2023-10-31"
+     },
+     "selected": [
+      "0001262463-24-000015 10-K 2024-01-29",
+      "0001262463-25-000080 10-K 2025-03-20",
+      "0001262463-25-000141 10-K/A 2025-06-26",
+      "0001985705-25-000033 10-K/A 2025-09-22"
+     ],
+     "excluded_count": 36,
+     "excluded_sample": [
+      [
+       "0001342916-26-000058",
+       "10-Q",
+       "2026-09-21",
+       "filed after as_of"
+      ],
+      [
+       "0001342916-26-000038",
+       "10-Q",
+       "2026-07-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001262463-24-000015",
+     "10-K",
+     "2024-01-29",
+     "source of compared fact"
+    ],
+    [
+     "0001262463-25-000061",
+     "8-K",
+     "2025-03-06",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001262463-25-000080",
+     "10-K",
+     "2025-03-20",
+     "source of compared fact"
+    ],
+    [
+     "0001262463-25-000141",
+     "10-K/A",
+     "2025-06-26",
+     "source of compared fact"
+    ],
+    [
+     "0001985705-25-000033",
+     "10-K/A",
+     "2025-09-22",
+     "source of compared fact"
+    ],
+    [
+     "0001985705-25-000032",
+     "8-K",
+     "2025-09-22",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-18fe848b7d",
+     "score": 15,
+     "accession": "0001262463-25-000080",
+     "block": 260,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-db28e731cc",
+     "score": 15,
+     "accession": "0001262463-25-000141",
+     "block": 261,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d96512d634",
+     "score": 15,
+     "accession": "0001985705-25-000033",
+     "block": 262,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff406dbbaf",
+     "score": 14,
+     "accession": "0001262463-25-000080",
+     "block": 266,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-828c6b44a3",
+     "score": 14,
+     "accession": "0001262463-25-000141",
+     "block": 267,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-651e10c3ec",
+     "score": 14,
+     "accession": "0001985705-25-000033",
+     "block": 268,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-50432e7cb8",
+     "score": 11,
+     "accession": "0001262463-25-000080",
+     "block": 236,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a91bf1e4f6",
+     "score": 11,
+     "accession": "0001262463-25-000141",
+     "block": 237,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d433c14c45",
+     "score": 11,
+     "accession": "0001985705-25-000033",
+     "block": 238,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c0609de48e",
+     "score": 10,
+     "accession": "0001262463-25-000080",
+     "block": 242,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a20a5ee0c1",
+     "score": 10,
+     "accession": "0001262463-25-000141",
+     "block": 243,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-24a936c570",
+     "score": 10,
+     "accession": "0001985705-25-000033",
+     "block": 244,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVALCTL": 7,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E22": 14
+  },
+  "total": 540
+ },
+ "sec_requests_this_run": {
+  "network": 14,
+  "cache_hit": 2
+ }
+}

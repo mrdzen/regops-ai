@@ -1,0 +1,1362 @@
+{
+ "report": {
+  "case_id": "E47",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-09T19:50:00+00:00",
+  "as_of": "2026-06-30",
+  "status": "confirmed_correction",
+  "comparison_id": "E47:0001479681-25-000022->0001628280-25-052951",
+  "confirming_evidence_ids": [
+   "ev-a9aa77c9ea",
+   "ev-5d64d98528",
+   "ev-c1f63e728d"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E47:0001479681-25-000022->0001628280-25-052951",
+   "case_id": "E47",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001479681",
+    "entity": "NUTEX HEALTH INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "14634000",
+    "raw_value": "14634000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001479681-25-000022",
+     "form": "10-Q",
+     "filed": "2025-05-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q_htm.xml",
+     "locator": "xbrl:nutx-20250331x10q_htm.xml#Tc_LMdDrOQjVEuy44TcxULdNA_36_3",
+     "sha256": "19638fe75f5ccc6e33f35c355c0d8b5c53a090c865776a0ae388dfa879952e02",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001479681",
+    "entity": "NUTEX HEALTH INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "21217000",
+    "raw_value": "21217000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-052951",
+     "form": "10-Q/A",
+     "filed": "2025-11-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+     "locator": "xbrl:nutx-20250331_htm.xml#f-158",
+     "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "6583000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001628280-25-052951"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "14634000",
+   "raw_value": "14634000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001479681-25-000022:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-052951:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-26-028849:CY2025Q1",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "44223000",
+   "raw_value": "44223000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001479681-25-000022:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-25-052951:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052957",
+    "form": "10-Q",
+    "filed": "2025-11-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-25-052957:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-053166",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-25-053166:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001479681.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-26-028849:None",
+    "sha256": "c463533d537cd988a253499fed58c2606169986900492d02073b5251cab55a6b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "14634000",
+   "raw_value": "14634000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q_htm.xml",
+    "locator": "xbrl:nutx-20250331x10q_htm.xml#Tc_LMdDrOQjVEuy44TcxULdNA_36_3",
+    "sha256": "19638fe75f5ccc6e33f35c355c0d8b5c53a090c865776a0ae388dfa879952e02",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "14634000",
+   "raw_value": "14634000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q_htm.xml",
+    "locator": "xbrl:nutx-20250331x10q_htm.xml#Tc_yVmZgJWkVEqUuNCl3gAjhg_6_11",
+    "sha256": "19638fe75f5ccc6e33f35c355c0d8b5c53a090c865776a0ae388dfa879952e02",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29589000",
+   "raw_value": "29589000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q_htm.xml",
+    "locator": "xbrl:nutx-20250331x10q_htm.xml#Tc_7f3xow0Ei026N7cFJ_fL3Q_6_14",
+    "sha256": "19638fe75f5ccc6e33f35c355c0d8b5c53a090c865776a0ae388dfa879952e02",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "44223000",
+   "raw_value": "44223000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001479681-25-000022",
+    "form": "10-Q",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q_htm.xml",
+    "locator": "xbrl:nutx-20250331x10q_htm.xml#Tc_jXizX5JlXkmiMkb84AvWhA_32_3",
+    "sha256": "19638fe75f5ccc6e33f35c355c0d8b5c53a090c865776a0ae388dfa879952e02",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052957",
+    "form": "10-Q",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052957/nutx-20250630_htm.xml",
+    "locator": "xbrl:nutx-20250630_htm.xml#f-289",
+    "sha256": "69a15a9079467aeec4caeb17352d7df9e98ae02c3ee47ea037f203a76a64d2b5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29589000",
+   "raw_value": "29589000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052957",
+    "form": "10-Q",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052957/nutx-20250630_htm.xml",
+    "locator": "xbrl:nutx-20250630_htm.xml#f-290",
+    "sha256": "69a15a9079467aeec4caeb17352d7df9e98ae02c3ee47ea037f203a76a64d2b5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052957",
+    "form": "10-Q",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052957/nutx-20250630_htm.xml",
+    "locator": "xbrl:nutx-20250630_htm.xml#f-291",
+    "sha256": "69a15a9079467aeec4caeb17352d7df9e98ae02c3ee47ea037f203a76a64d2b5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-209",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29589000",
+   "raw_value": "29589000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-210",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-154",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "14634000",
+   "raw_value": "14634000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-491[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "6583000",
+   "raw_value": "6583000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-492[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-158",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "44223000",
+   "raw_value": "44223000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-485[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "6583000",
+   "raw_value": "6583000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-052951",
+    "form": "10-Q/A",
+    "filed": "2025-11-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331_htm.xml",
+    "locator": "xbrl:nutx-20250331_htm.xml#f-486[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "37c5df37904c96dd72cfd0afd68f8cae9584c350b5c9e57367c35700554ca47f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-053166",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025053166/nutx-20250930_htm.xml",
+    "locator": "xbrl:nutx-20250930_htm.xml#f-319",
+    "sha256": "597951dde7792cd98c7cbd1e34dba2df01652dc09e41b4e8644e59f8cc0fcf11",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29589000",
+   "raw_value": "29589000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-053166",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025053166/nutx-20250930_htm.xml",
+    "locator": "xbrl:nutx-20250930_htm.xml#f-320",
+    "sha256": "597951dde7792cd98c7cbd1e34dba2df01652dc09e41b4e8644e59f8cc0fcf11",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-053166",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025053166/nutx-20250930_htm.xml",
+    "locator": "xbrl:nutx-20250930_htm.xml#f-321",
+    "sha256": "597951dde7792cd98c7cbd1e34dba2df01652dc09e41b4e8644e59f8cc0fcf11",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828026028849/nutx-20260331_htm.xml",
+    "locator": "xbrl:nutx-20260331_htm.xml#f-158",
+    "sha256": "8d9ebc1b3ace664ea465f9bff30c139a93c43e835b92851533db9d0327dbf3a5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "21217000",
+   "raw_value": "21217000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828026028849/nutx-20260331_htm.xml",
+    "locator": "xbrl:nutx-20260331_htm.xml#f-178",
+    "sha256": "8d9ebc1b3ace664ea465f9bff30c139a93c43e835b92851533db9d0327dbf3a5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29589000",
+   "raw_value": "29589000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828026028849/nutx-20260331_htm.xml",
+    "locator": "xbrl:nutx-20260331_htm.xml#f-179",
+    "sha256": "8d9ebc1b3ace664ea465f9bff30c139a93c43e835b92851533db9d0327dbf3a5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001479681",
+   "entity": "NUTEX HEALTH INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "50806000",
+   "raw_value": "50806000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-028849",
+    "form": "10-Q",
+    "filed": "2026-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828026028849/nutx-20260331_htm.xml",
+    "locator": "xbrl:nutx-20260331_htm.xml#f-154",
+    "sha256": "8d9ebc1b3ace664ea465f9bff30c139a93c43e835b92851533db9d0327dbf3a5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-22d345d1ec",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 143",
+   "locator": "nutx-20250331.htm#block=143;char=58437",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Revenue from external customers: | Hospital division 203,947 60,029 | Population health management division 7,842 7,424 | Total revenue 211,789 67,453 | Segment expenses: | Hospital division | Payroll 34,579 25,875 | Contract services 31,760 5,574 | Medical supplies 3,801 5,322 | Other hospital division expenses 11,269 8,052 | Hospital division expenses 81,409 44,823 | Population health management division expenses 6,950 8,288 | Total segment expenses 88,359 53,111 | Depreciation and amortization: | Hospital division 4,643 3,764 | Population health management division 340 421 | Real estate division 109 1 | Total depreciation and amortization 5,092 4,186 | Segment gross profit (loss): | Hospital division 117,895 10,471 | Population health management division 552 ( 314 ) | Real estate division ( 109 ) \u2014 | Total segment gross profit 118,338 10,157 | Consolidated operating income: | Total segment gross profit 118,338 10,157 | Corporate and other costs ( 37,677 ) ( 8,707 ) | Consolidated operating income 80,661 1,450 | Segment income: | Hospital division | Hospital division gross profit 117,895 10,471 | Interest expense, net 5,575 4,402 | Other expense (income) 3,354 ( 229 ) | Hospital division income before income taxes 108,966 6,298 | Population health management division income (loss) before income taxes 554 ( 330 ) | Real estate division loss before income taxes ( 109 ) ( 527 ) | Non-segment loss before income taxes ( ",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-ca7df703cb",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 41",
+   "locator": "nutx-20250331.htm#block=41;char=14956",
+   "text": "Three Months Ended March 31, | (In thousands, except share and per share amounts) 2025 2024 | (As Restated) | Revenue: | Hospital division 203,947 60,029 | Population health management division 7,842 7,424 | Total revenue 211,789 67,453 | Operating costs and expenses: | Payroll 34,860 27,003 | Contract services 38,655 11,319 | Medical supplies 3,801 5,322 | Depreciation and amortization 5,092 4,186 | Other 11,043 9,466 | Total operating costs and expenses 93,451 57,296 | Gross profit 118,338 10,157 | Corporate and other costs: | Stock-based compensation 27,642 49 | General and administrative expenses 10,035 8,658 | Total corporate and other costs 37,677 8,707 | Operating income (loss) 80,661 1,450 | Interest expense, net 6,120 4,444 | Gain on warrant liability \u2014 ( 2,601 ) | Other (income) expense 3,325 ( 241 ) | Income (loss) before taxes 71,216 ( 152 ) | Income tax expense 20,410 390 | Net income (loss) 50,806 ( 542 ) | Less: net income (loss) attributable to noncontrolling interests 29,589 ( 178 ) | Net income (loss) attributable to Nutex Health Inc. 21,217 ( 364 ) | Earnings (loss) per common share | Basic 3.74 ( 0.08 ) | Diluted 3.33 ( 0.08 )",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-e724db0040",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 191",
+   "locator": "nutx-20250331.htm#block=191;char=92248",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As restated) | Revenue: | Hospital division 203,947 60,029 | Population health management division 7,842 7,424 | Total revenue 211,789 67,453 | Segment gross profit: | Hospital division 117,895 10,471 | Population health management division 552 (314) | Real estate division (109) \u2014 | Total segment gross profit 118,338 10,157 | Corporate and other costs: | Stock-based compensation 27,642 49 | General and administrative expenses 10,035 8,658 | Total corporate and other costs 37,677 8,707 | Interest expense 6,120 4,444 | Gain on warrant liability \u2014 (2,601) | Other (income) expense 3,325 (241) | Income (loss) before taxes 71,216 (152) | Income tax expense 20,410 390 | Net income (loss) 50,806 (542) | Less: net income (loss) attributable to noncontrolling interests 29,589 (178) | Net income (loss) attributable to Nutex Health Inc. 21,217 (364) | Adjusted EBITDA (1) 72,821 (412)",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-a9aa77c9ea",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 69",
+   "locator": "nutx-20250331.htm#block=69;char=23838",
+   "text": "March 31, 2025 March 31, 2025 | As Previously Reported Adjustments As Restated | Total revenue 211,789 \u2014 211,789 | Total operating costs and expenses 93,451 \u2014 93,451 | Gross profit 118,338 \u2014 118,338 | Corporate and other costs: | Stock-based compensation 36,094 ( 8,452 ) 27,642 | General and administrative expenses 10,035 \u2014 10,035 | Total corporate and other costs 46,129 ( 8,452 ) 37,677 | Operating income (loss) 72,209 8,452 80,661 | Other expenses 9,445 \u2014 9,445 | Income before taxes 62,764 8,452 71,216 | Income tax expense 18,541 1,869 20,410 | Net income 44,223 6,583 50,806 | Less: net income attributable to noncontrolling interest 29,589 \u2014 29,589 | Net income attributable to Nutex Health Inc. 14,634 6,583 21,217 | Earnings per common share | Basic 2.65 1.09 3.74 | Diluted 2.56 0.77 3.33",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-6c7726b4f8",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 136",
+   "locator": "nutx-20250331.htm#block=136;char=56162",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Basic earnings (loss) per share: | Numerator: | Net income (loss) attributable to common stockholders 21,217 ( 364 ) | Denominator: | Weighted average shares used to compute basic EPS 5,667,076 4,849,235 | Basic earnings (loss) per share: 3.74 ( 0.08 ) | Diluted earnings (loss) per share: | Numerator: | Net income (loss) attributable to common stockholders 21,217 ( 364 ) | Dilutive net income attributable to common stockholders 21,472 | Denominator: | Weighted average shares used to compute basic EPS 5,667,076 4,849,235 | Dilutive effect of convertible note 179,500 \u2014 | Dilutive effect of common stock warrants 55,303 \u2014 | Dilutive effect of unvested restricted stock 101,534 \u2014 | Dilutive effect of contingently issuable shares 448,001 \u2014 | Weighted average shares used to compute diluted EPS 6,451,414 4,849,235 | Diluted earnings (loss) per share: 3.33 ( 0.08 )",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-5d64d98528",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A text block 135",
+   "locator": "nutx-20250331.htm#block=135;char=55320",
+   "text": "Note 12 \u2013 Income Taxes Income tax provisions for interim quarterly periods are generally based on an estimated annual effective income tax rate calculated separately from the effect of significant, infrequent or unusual items related specifically to interim periods. The income tax impact of discrete items is recognized in the period these occur. 24 Table of Cont ents Our effective tax rate was 28.7 % and ( 256.6 )% for the three months ended March 31, 2025 and 2024, respectively. The primary difference from the federal statutory rate of 21 % is related to state taxes, income of noncontrolling interests in flow-through entities and permanent differences for non-deductible expenses. Note 13 \u2013 Earnings (Loss) per Share (Restated) The following is the computation of earnings (loss) per basic and diluted share (dollars in thousands):",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-35efe1f697",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 46",
+   "locator": "nutx-20250331.htm#block=46;char=15383",
+   "text": "Three Months Ended March 31, | (In thousands) 2025 2024 | Cash flows from operating activities: (As Restated) | Net income (loss) 50,806 ( 542 ) | Adjustment to reconcile net income (loss) to net cash from operating activities: | Depreciation and amortization 5,092 4,186 | Gain on warrant liability \u2014 ( 2,601 ) | Stock-based compensation expense 27,642 49 | Changes to deferred taxes ( 2,500 ) ( 95 ) | Debt accretion expense 253 365 | Changes in operating assets and liabilities: | Accounts receivable ( 62,633 ) ( 2,909 ) | Accounts receivable - related party ( 656 ) ( 62 ) | Inventories ( 268 ) 415 | Prepaid expenses and other current assets ( 1,378 ) 796 | Operating right-of-use assets 406 273 | Accounts payable 10,222 ( 1,681 ) | Accounts payable - related party 1,334 475 | Operating lease liabilities ( 245 ) ( 376 ) | Accrued arbitration expenses 4,061 \u2014 | Accrued income tax expense 19,598 \u2014 | Accrued expenses and other current liabilities ( 769 ) 4,758 | Net cash from operating activities 50,965 3,051 | Cash flows from investing activities: | Acquisitions of property and equipment ( 64 ) ( 733 ) | Net cash from investing activities ( 64 ) ( 733 ) | Cash flows from financing activities: | Proceeds from lines of credit 3,864 \u2014 | Proceeds from long-term debt 157 2,915 | Repayments of lines of credit ( 292 ) ( 595 ) | Repayments of long-term debt ( 1,810 ) ( 4,388 ) | Repayments of finance leases ( 1,367 ) ( 968 ) | Proceeds from common stock issuance, net issuance costs \u2014 9,20",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-41eb8c2ea5",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 208",
+   "locator": "nutx-20250331.htm#block=208;char=103945",
+   "text": "Three Months Ended March 31, | 2025 2024 | Reconciliation of net income (loss) attributable to Nutex Health Inc. to Adjusted EBITDA: (As restated, updated) (As restated, prior) (Updated) (Prior) | Net income (loss) attributable to Nutex Health Inc. 21,217 21,217 (364) (364) | Depreciation and amortization 5,092 5,092 4,186 4,186 | Interest expense, net 6,120 6,120 4,444 4,444 | Income tax expense 20,410 20,410 390 390 | Allocation to noncontrolling interests (1,297) (1,297) (1,544) (1,544) | EBITDA 51,542 51,542 7,112 7,112 | Gain on warrant liability \u2014 \u2014 (2,601) (2,601) | Finance lease payments (1) (6,363) \u2014 (4,972) \u2014 | Stock-based compensation 27,642 27,642 49 49 | Adjusted EBITDA 72,821 79,184 (412) 4,560",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-6822be4cc8",
+   "accession": "0001479681-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000147968125000022/nutx-20250331x10q.htm",
+   "filed": "2025-05-13",
+   "section": "10-Q table block 28",
+   "locator": "nutx-20250331x10q.htm#block=28;char=7737",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Three Months Ended March 31, | (In thousands) 2025 2024 | Cash flows from operating activities: \u200b \u200b \u200b \u200b \u200b \u200b | Net income (loss) \u200b 44,223 \u200b ( 542 ) | Adjustments to reconcile net income (loss) to net cash from operating activities: \u200b \u200b \u200b \u200b \u200b | Depreciation and amortization \u200b 5,092 \u200b \u200b 4,186 | Gain on warrant liability \u200b \u200b - \u200b \u200b ( 2,601 ) | Stock-based compensation expense \u200b \u200b 36,094 \u200b \u200b 49 | Deferred tax (benefit) expense \u200b ( 2,500 ) \u200b \u200b ( 95 ) | Debt accretion expense \u200b 253 \u200b \u200b 365 | Changes in operating assets and liabilities, net of the effects of acquisitions: \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable \u200b \u200b ( 62,633 ) \u200b \u200b ( 2,909 ) | Accounts receivable - related party \u200b ( 656 ) \u200b \u200b ( 62 ) | Inventories \u200b \u200b ( 268 ) \u200b \u200b 415 | Prepaid expenses and other current assets \u200b ( 1,378 ) \u200b \u200b 796 | Operating right-of-use assets \u200b \u200b 406 \u200b \u200b 273 | Accounts payable \u200b 10,222 \u200b \u200b ( 1,681 ) | Accounts payable - related party \u200b \u200b 1,334 \u200b \u200b 475 | Operating lease liabilities \u200b \u200b ( 245 ) \u200b \u200b ( 376 ) | Accrued arbitration expenses \u200b \u200b 4,061 \u200b \u200b - | Accrued income tax expense \u200b \u200b 17,729 \u200b \u200b - | Accrued expenses and other current liabilities \u200b \u200b ( 769 ) \u200b \u200b 4,758 | Net cash from operating activities \u200b \u200b 50,965 \u200b \u200b 3,051 | \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from investing activities: \u200b \u200b \u200b \u200b \u200b | Acquisitions of property and equipment \u200b ( 64 ) \u200b \u200b ( 733 ) | Net cash from investing activities \u200b \u200b ( 64 ) \u200b \u200b ( 733 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from financing activities: \u200b \u200b \u200b \u200b \u200b \u200b | Proceeds from l",
+   "sha256": "68ab193c296021c60d4e70977f2bc5d6c107ea963307b2e58e95baf0965e7e12"
+  },
+  {
+   "evidence_id": "ev-c9cecc84f8",
+   "accession": "0001628280-25-053166",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025053166/nutx-20250930.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 36",
+   "locator": "nutx-20250930.htm#block=36;char=8375",
+   "text": "Nine Months Ended September 30, | (In thousands) 2025 2024 | Cash flows from operating activities: | Net income 163,749 ( 4,698 ) | Adjustment to reconcile net income to net cash from operating activities: | Depreciation and amortization 15,343 13,691 | Loss on warrant liability \u2014 1,073 | Impairment of assets \u2014 3,899 | Impairment of goodwill \u2014 3,197 | Derecognition of goodwill \u2014 453 | Stock-based compensation expense 119,606 1,952 | Changes to deferred taxes 22,942 ( 1,743 ) | Debt accretion expense 756 805 | Changes in operating assets and liabilities: | (Increase)/Decrease in Accounts receivable ( 154,960 ) ( 4,253 ) | (Increase)/Decrease in Accounts receivable - related party ( 3,751 ) 550 | (Increase)/Decrease in Inventories ( 308 ) 1,131 | (Increase)/Decrease in Income tax receivable ( 12,097 ) \u2014 | (Increase)/Decrease in Prepaid expenses and other current assets ( 6,376 ) ( 1,361 ) | (Increase)/Decrease in Operating right-of-use assets 518 411 | Increase/(Decrease) in Accounts payable 36,637 ( 7,975 ) | Increase/(Decrease) in Accounts payable - related party 3,276 ( 39 ) | Increase/(Decrease) in Operating lease liabilities ( 164 ) ( 692 ) | Increase/(Decrease) in Accrued arbitration expenses 16,571 \u2014 | Increase/(Decrease) in Accrued income tax expense ( 26,533 ) \u2014 | Increase/(Decrease) in Accrued expenses and other current liabilities 2,527 16,698 | Net cash provided by operating activities 177,736 23,099 | Cash flows from investing activities: | Acquisitions of property",
+   "sha256": "ed536d4f713bc497c60bdcaa86fb1f178472be755be94b64e611f5f1d9b42075"
+  },
+  {
+   "evidence_id": "ev-c1f63e728d",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A table block 73",
+   "locator": "nutx-20250331.htm#block=73;char=24205",
+   "text": "March 31, 2025 March 31, 2025 | As Previously Reported Adjustments As Restated | Net income 44,223 6,583 50,806 | Stock-based compensation expense 36,094 ( 8,452 ) 27,642 | Accrued income tax expense 17,729 1,869 19,598 | Other operating activities ( 47,081 ) \u2014 ( 47,081 ) | Net cash from operating activities 50,965 \u2014 50,965 | Net cash from investing activities ( 64 ) \u2014 ( 64 ) | Net cash from financing activities ( 6,812 ) \u2014 ( 6,812 ) | Net change in cash and cash equivalents 44,089 \u2014 44,089 | Cash and cash equivalents - beginning of the period 43,581 ( 2,941 ) 40,640 | Cash and cash equivalents - end of the period 87,670 ( 2,941 ) 84,729",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  },
+  {
+   "evidence_id": "ev-d58e678fa3",
+   "accession": "0001628280-25-052951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1479681/000162828025052951/nutx-20250331.htm",
+   "filed": "2025-11-18",
+   "section": "10-Q/A text block 27",
+   "locator": "nutx-20250331.htm#block=27;char=5879",
+   "text": "In addition, the Company identified certain immaterial adjustments to be made including related-party accounts payable balances amounting to $3.5 million that should be reclassified to equity, as the related-party accounts payable amounts were intended to be contribution amounts per certain Contribution Agreements with former owners of hospitals who transferred their interests to Nutex Health Holdco LLC effective April 1, 2022, a $2.9 million adjustment to reclassify restricted balances out of cash and cash equivalents and into restricted short-term investments, and an adjustment to accrued income tax expense of $2.4 million. These adjustments as of March 31, 2025 result in an increase to liabilities, a corresponding decrease to equity and an increase in net income.",
+   "sha256": "a4bc1650419c70cc03f0a7af3345fc8b5fe2be10ccbdb3e959ba2691a5345718"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 8,
+    "filing_xbrl": 22
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001479681-25-000022 10-Q 2025-05-13",
+      "0001628280-25-052957 10-Q 2025-11-18",
+      "0001628280-25-052951 10-Q/A 2025-11-18",
+      "0001628280-25-053166 10-Q 2025-11-19",
+      "0001628280-26-015168 10-K 2026-03-05",
+      "0001628280-26-028849 10-Q 2026-04-30"
+     ],
+     "excluded_count": 79,
+     "excluded_sample": [
+      [
+       "0001628280-26-070993",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-054268",
+       "10-Q",
+       "2026-08-06",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001479681-25-000022",
+     "10-Q",
+     "2025-05-13",
+     "source of compared fact"
+    ],
+    [
+     "0001479681-25-000068",
+     "8-K",
+     "2025-08-21",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001628280-25-052957",
+     "10-Q",
+     "2025-11-18",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-052951",
+     "10-Q/A",
+     "2025-11-18",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-053166",
+     "10-Q",
+     "2025-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-26-028849",
+     "10-Q",
+     "2026-04-30",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-22d345d1ec",
+     "score": 35,
+     "accession": "0001628280-25-052951",
+     "block": 143,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ca7df703cb",
+     "score": 27,
+     "accession": "0001628280-25-052951",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e724db0040",
+     "score": 21,
+     "accession": "0001628280-25-052951",
+     "block": 191,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a9aa77c9ea",
+     "score": 19,
+     "accession": "0001628280-25-052951",
+     "block": 69,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6c7726b4f8",
+     "score": 19,
+     "accession": "0001628280-25-052951",
+     "block": 136,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5d64d98528",
+     "score": 15,
+     "accession": "0001628280-25-052951",
+     "block": 135,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-35efe1f697",
+     "score": 12,
+     "accession": "0001628280-25-052951",
+     "block": 46,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-41eb8c2ea5",
+     "score": 12,
+     "accession": "0001628280-25-052951",
+     "block": 208,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6822be4cc8",
+     "score": 11,
+     "accession": "0001479681-25-000022",
+     "block": 28,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c9cecc84f8",
+     "score": 11,
+     "accession": "0001628280-25-053166",
+     "block": 36,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c1f63e728d",
+     "score": 9,
+     "accession": "0001628280-25-052951",
+     "block": 73,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d58e678fa3",
+     "score": 8,
+     "accession": "0001628280-25-052951",
+     "block": 27,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 9,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 23,
+   "E17": 10,
+   "E18": 10,
+   "E19": 10,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 10,
+   "E46": 11,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E47": 18
+  },
+  "total": 990
+ },
+ "sec_requests_this_run": {
+  "network": 18,
+  "cache_hit": 2
+ }
+}
