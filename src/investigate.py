@@ -42,6 +42,8 @@ ROW_LABELS = {"net loss": ["Net loss"], "net income (loss)": ["Net income (loss)
 
 
 CASES_FILE = ROOT / "cases.json"
+# A document is visible when its EDGAR filingDate (SEC calendar date, US Eastern) <= as_of, inclusive (SPEC-001).
+AS_OF_CONVENTION = "sec_filing_date_inclusive"
 
 
 def load_case(case_id: str) -> dict:
@@ -293,6 +295,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
     status, limitations, confirming = decide(cmp, evidence, filings, case, ex.get("former_names", []))
     report = {"case_id": case_id, "run_mode": mode, "seeded": False, "started": started, "as_of": case["as_of"],
+              "as_of_convention": AS_OF_CONVENTION,
               "status": status, "comparison_id": cmp.comparison_id, "confirming_evidence_ids": confirming,
               "comparison_notes": cmp.notes, "limitations": limitations, "claims": [],
               "missing_evidence": [], "llm_label": None, "metrics": None, "evidence_withheld": withhold}

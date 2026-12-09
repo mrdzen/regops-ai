@@ -38,6 +38,8 @@ def parse_instance(path):
         return et(path)
     return _own_parse_instance(path)
 
+# MVP support matrix (SPEC-001): only net income (loss) is verified (NetIncomeLoss, with the ProfitLoss fallback
+# guarded by `nci_flags`). The other entries are UNVERIFIED: kept for the spike cases, not offered in a catalog.
 CONCEPT_CANDIDATES: dict[str, list[str]] = {
     "accrued liabilities": ["us-gaap:AccruedLiabilitiesCurrent", "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
                             "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent"],
