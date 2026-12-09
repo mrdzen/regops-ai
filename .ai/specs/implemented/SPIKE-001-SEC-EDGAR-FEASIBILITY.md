@@ -1,7 +1,7 @@
 # SPIKE-001 — SEC EDGAR Data Feasibility
 
 **Project:** RegOps AI — Financial Restatement Investigation Agent  
-**Status:** Ready for execution; experiments not yet run  
+**Status:** Done (closed 2026-12-09: GO WITH RESTRICTIONS; results in `FINDINGS.md`)  
 **Date:** 2026-12-09  
 **Parent specification:** `RegOps_AI_TZ_v1.0.md`, sections 1–3 and 6  
 **Type:** Time-boxed technical discovery, not production implementation  

@@ -1,59 +1,59 @@
-# Проверка эталонов: пошаговые карточки
+# Golden answer check: step-by-step cards
 
-**Ваша задача.** Для каждой карточки открыть ссылку, нажать **Cmd+F**, ввести указанную фразу и посмотреть, совпадает ли
-число в документе с моим. В ответ напишите в чат, например, «E02 да, E03 да, E04 нет — там …». Номера ✅/✏️ в файле
-отмечать не нужно.
+**Your task.** For each card, open the link, press **Cmd+F**, type the given phrase and see whether the number in the
+document matches mine. Reply in the chat, for example: "E02 yes, E03 yes, E04 no — there …". There is no need to mark
+✅/✏️ in the file.
 
-Числа в документах часто даны в тысячах, а отрицательные стоят в скобках: `(12,339)` означает −12 339 000.
+Numbers in the documents are often given in thousands, and negative numbers are shown in parentheses: `(12,339)` means −12 339 000.
 
 ---
 
-## Обязательно (3 карточки, около 10 минут каждая)
+## Required (3 cards, about 10 minutes each)
 
-### E02 — Relativity Acquisition Corp: верно ли, что чистый убыток не менялся?
-Мой ответ: ошибка была только в отчёте о движении денежных средств, а чистый убыток за 1-й квартал 2025 года не изменился
-и равен −463 778.
-1. Откройте [8-K с уведомлением](https://www.sec.gov/Archives/edgar/data/1860484/000110465925075264/tm2517446d5_8k.htm)
-   и найдите **`Item 4.02`**. Прочтите абзац: говорится ли там только о cash flows, или упомянуты также net loss или
+### E02 — Relativity Acquisition Corp: is it true that the net loss did not change?
+My answer: the error was only in the statement of cash flows, and the net loss for Q1 2025 did not change
+and equals −463 778.
+1. Open the [8-K with the notice](https://www.sec.gov/Archives/edgar/data/1860484/000110465925075264/tm2517446d5_8k.htm)
+   and find **`Item 4.02`**. Read the paragraph: does it talk only about cash flows, or does it also mention net loss or
    income?
-2. Откройте [10-Q за 1-й квартал 2026](https://www.sec.gov/Archives/edgar/data/1860484/000110465926069387/tmb-20260331x10q.htm)
-   и найдите **`463,778`**. Число должно стоять в колонке «Three months ended March 31, 2025».
+2. Open the [10-Q for Q1 2026](https://www.sec.gov/Archives/edgar/data/1860484/000110465926069387/tmb-20260331x10q.htm)
+   and find **`463,778`**. The number should be in the "Three months ended March 31, 2025" column.
 
-➡️ **Вопрос:** «только cash flow» и убыток −463 778 не изменился — да или нет?
+➡️ **Question:** "cash flow only" and the loss of −463 778 did not change — yes or no?
 
-### E03 — Spectral Capital: был ли пересчитан убыток за 9 месяцев 2024 года?
-Мой ответ: компания объявила, что отчётности за промежуточные периоды 2024 года верить нельзя, но в 10-Q за 3-й квартал
-2025 года убыток за 9 месяцев 2024 года тот же, −2 009 871. Если пересчёта до 30.06.2026 не было, правильный ответ
-системы — «данных недостаточно».
-1. Откройте [10-Q за 3-й квартал 2025](https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm)
-   и найдите **`restat`**. Есть ли упоминание пересчёта 2024 года?
-2. Найдите **`2,009,871`**: стоит ли рядом пометка «As restated»?
+### E03 — Spectral Capital: was the loss for the 9 months of 2024 restated?
+My answer: the company announced that the financial statements for the 2024 interim periods can no longer be relied
+upon, but in the 10-Q for Q3 2025 the loss for the 9 months of 2024 is the same, −2 009 871. If there was no
+restatement by 30.06.2026, the correct system answer is "insufficient evidence".
+1. Open the [10-Q for Q3 2025](https://www.sec.gov/Archives/edgar/data/1131903/000109690625001828/fccn-20250930_10q.htm)
+   and find **`restat`**. Is there any mention of a 2024 restatement?
+2. Find **`2,009,871`**: is there an "As restated" label next to it?
 
-➡️ **Вопрос:** пересчёта 9 месяцев 2024 года нет — да или нет?
+➡️ **Question:** there is no restatement of the 9 months of 2024 — yes or no?
 
-### E04 — The Crypto Company: убыток за 9 месяцев 2024 года −3,33 млн → −5,91 млн?
-1. Откройте [исходный 10-Q (ноябрь 2024)](https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q.htm)
-   и найдите **`3,333,613`**. Это Net loss за 9 месяцев 2024 года?
-2. Откройте [10-Q за 3-й квартал 2025](https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q.htm)
-   и найдите **`5,905,168`**. Это Net loss за 9 месяцев 2024 года в сравнительной колонке?
-3. Найдите там же **`restat`**: объясняется ли, почему число изменилось?
+### E04 — The Crypto Company: loss for the 9 months of 2024 −3.33 million → −5.91 million?
+1. Open the [original 10-Q (November 2024)](https://www.sec.gov/Archives/edgar/data/1688126/000149315224046833/form10-q.htm)
+   and find **`3,333,613`**. Is this the Net loss for the 9 months of 2024?
+2. Open the [10-Q for Q3 2025](https://www.sec.gov/Archives/edgar/data/1688126/000149315225024255/form10-q.htm)
+   and find **`5,905,168`**. Is this the Net loss for the 9 months of 2024 in the comparative column?
+3. In the same document, find **`restat`**: does it explain why the number changed?
 
-➡️ **Вопрос:** было −3 333 613, стало −5 905 168, и это пересчёт — да или нет?
+➡️ **Question:** it was −3 333 613, it became −5 905 168, and this is a restatement — yes or no?
 
 ---
 
-## Выборочно (проверьте 2–3 любые, около 3 минут каждая)
+## Spot check (check any 2–3, about 3 minutes each)
 
-| Кейс | Ссылка | Cmd+F | Должно быть |
+| Case | Link | Cmd+F | Should be |
 |---|---|---|---|
-| E01 Healthcare Triangle, 2023 год | [10-K/A](https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm) | `As previously reported` | Строка Net income (loss): (12,339), 3,653, (8,686) |
-| E05 SHF Holdings, 1-й квартал 2025 | [10-Q/A](https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm) | `827,199` | Было (313,627), стало (827,199) |
-| E06 Benitec, 9 месяцев до 31.03.2025 | [10-K за FY2025](https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm) | `As Restated` | Таблица «Nine Months Ended March 31, 2025», Net loss: (21,770), (7,342), (29,112) |
-| E08 WK Kellogg, 2024 год | [10-K/A](https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm) | `As Restated` | Net income 2024: 72 → 81 млн |
-| E07 FlexShopper | [8-K](https://www.sec.gov/Archives/edgar/data/1397047/000121390025072168/ea0251867-8k_flex.htm) | `no longer be relied` | 2023 год объявлен недостоверным; пересчитанного 10-K/A после августа 2025 года нет |
-| C01–C03 (контроль) | Zedge, Oscar, Reservoir: годовые 10-K | — | Проверять не обязательно: значения совпали в двух отчётах |
+| E01 Healthcare Triangle, year 2023 | [10-K/A](https://www.sec.gov/Archives/edgar/data/1839285/000121390025014503/ea0230296-10ka1_healthcare.htm) | `As previously reported` | Net income (loss) row: (12,339), 3,653, (8,686) |
+| E05 SHF Holdings, Q1 2025 | [10-Q/A](https://www.sec.gov/Archives/edgar/data/1854963/000164117225024207/form10-qa.htm) | `827,199` | Was (313,627), became (827,199) |
+| E06 Benitec, 9 months to 31.03.2025 | [10-K for FY2025](https://www.sec.gov/Archives/edgar/data/1808898/000119312525211361/d57150d10k.htm) | `As Restated` | Table "Nine Months Ended March 31, 2025", Net loss: (21,770), (7,342), (29,112) |
+| E08 WK Kellogg, year 2024 | [10-K/A](https://www.sec.gov/Archives/edgar/data/1959348/000162828025038568/klg-20241228.htm) | `As Restated` | Net income 2024: 72 → 81 million |
+| E07 FlexShopper | [8-K](https://www.sec.gov/Archives/edgar/data/1397047/000121390025072168/ea0251867-8k_flex.htm) | `no longer be relied` | Year 2023 declared unreliable; there is no restated 10-K/A after August 2025 |
+| C01–C03 (control) | Zedge, Oscar, Reservoir: annual 10-Ks | — | Checking is optional: the values matched in two reports |
 
-## Уже решено, проверять не нужно
-- **E09 Abpro.** Я проверил: 10-Q за 3-й квартал 2024 года содержит отчётность SPAC «Atlantic Coastal Acquisition
-  Corp. II, now known as Abpro Holdings» (Note 1). Сравнивать его с отчётностью Abpro нельзя, верный ответ —
-  «несопоставимо».
+## Already resolved, no need to check
+- **E09 Abpro.** I checked: the 10-Q for Q3 2024 contains the financial statements of the SPAC "Atlantic Coastal Acquisition
+  Corp. II, now known as Abpro Holdings" (Note 1). It cannot be compared with Abpro's financial statements; the correct answer is
+  "not comparable".

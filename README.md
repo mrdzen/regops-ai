@@ -1,6 +1,7 @@
 # SPIKE-001 — SEC EDGAR data feasibility
 
-Time-boxed discovery code for `SPIKE-01.md`. Not production code. Results and the decision: `FINDINGS.md`.
+Time-boxed discovery code for `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`. Not production code. Results and the decision: `FINDINGS.md`.
+Product specification: `.ai/specs/PRODUCT.md`. Agent rules: `AGENTS.md`.
 
 ## Setup
 
@@ -28,7 +29,7 @@ uv run python -m src.evaluate --results results/                         # only 
 uv run pytest -q
 ```
 
-`--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 76 MB, gitignored). A live pass rebuilds it,
+`--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A live pass rebuilds it,
 and `results/fetch_manifest.json` lists every URL with its sha256.
 
 ## Cases
