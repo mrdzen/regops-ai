@@ -1,6 +1,6 @@
 # SPEC-001: Data Layer — Minimal Safety Fixes and Freeze
 
-Status: In progress
+Status: Done
 Date: 2026-12-09
 
 Product spec: `.ai/specs/PRODUCT.md` §3, §3.1, §9
@@ -182,7 +182,7 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
 - [x] 3.1 `as_of_convention` in the report — test that it is present.
 - [x] 3.2 Erratum script and `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`; correct the `AGENTS.md` headline.
 - [x] 3.3 Mark the unverified balance-sheet entries in `CONCEPT_CANDIDATES` (comment).
-- 3.4 Full suite and replay green; on approval, tag `baseline-a-v1`.
+- [x] 3.4 Full suite and replay green; on approval, tag `baseline-a-v1`.
 
 ## Risks
 
@@ -199,7 +199,8 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
 
 - `uv run pytest -q` green (state skips and whether `fixtures/raw/` was present).
 - Offline replay of `cases.json` and the `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` case files: statuses and
-  deltas unchanged against the phase 1.0 reference, except the P03 case documented above.
+  deltas unchanged against the phase 1.0 reference, except the predicted changes above (C08 moved to `insufficient_evidence`, accepted; E15 and E42
+  changed reason only; P03 did not move).
 - New tests for every rule above, each with a negative case.
 - Erratum published; `AGENTS.md` headline corrected; tag `baseline-a-v1` created on approval.
 
@@ -209,7 +210,7 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
 |---|---|---|---|
 | 1. NCI guards | Done | 2026-12-09 | 396 tests pass (14 new); replay vs `spike-001-final`: C08 moves (accepted), E15/E42 reason only, 66 unchanged |
 | 2. Business-combination guard | Done | 2026-12-09 | 409 tests pass (13 new); replay: no change vs phase 1, as predicted |
-| 3. Records and freeze | 3.1–3.3 done; 3.4 (tag) awaiting approval | 2026-12-09 | 411 tests pass (3 new); replay: no change vs phase 2; `as_of_convention` in all 69 reports |
+| 3. Records and freeze | Done | 2026-12-09 | 411 tests pass (3 new); replay: no change vs phase 2; `as_of_convention` in all 69 reports; tag `baseline-a-v1` on `main` (310a244, PR #4) after a green suite and replay there |
 
 ## Changelog
 
@@ -225,3 +226,4 @@ controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
   `submissions(..., meta=)`; no seen outcome moved.
 - Phase 3.1–3.3 implemented: `AS_OF_CONVENTION` in reports, `scripts/eval3_erratum.py`,
   `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`, corrected `AGENTS.md` headline, support-matrix comment.
+- Done: merged in PR #4 with a behaviour-neutral refactor; tagged `baseline-a-v1`; moved to `implemented/`.
