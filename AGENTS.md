@@ -1,0 +1,162 @@
+# RegOps AI (SPIKE-001) — Agent Guidelines
+
+Use this repo to answer one question: "Did company X correct metric Y for period Z, as known on date `as_of`? If so,
+from what value to what value, and on which SEC documents is that based?" Correctness beats coverage: uncertainty is a
+valid answer, a wrong number is not.
+
+- Product specification (master): `.ai/specs/PRODUCT.md`. Every implementation spec MUST conform to it.
+- Closed spike: `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` (`Status: Done`; historical statement of the experiment; read only for history) and its results and
+  GO WITH RESTRICTIONS decision, `FINDINGS.md`. Do not edit either.
+- Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`.
+- **The research is CLOSED (2026-12-09).** Next work is the MVP package in `FINDINGS.md` → "Status: CLOSED", built as
+  **one package** and followed by **one fresh blind eval** (product-owner decision).
+
+## Always
+
+1. **MUST read `.ai/lessons.md` at session start** and append a rule there after every user correction (format in the
+   file).
+2. **MUST check the Task Router below** and read every matching guide before writing code. One task often matches
+   several rows.
+3. **MUST keep money as `Decimal`, never float** (`src/models.py`). With EdgarTools, build `Decimal` from the string
+   field `value`, never from `numeric_value`, and always call `query(include_dimensions=True)`.
+4. **MUST route all SEC HTTP through `sec_client.SecClient`**, including any EdgarTools use and any eval tooling. It owns
+   the User-Agent, the 2 req/s cap, `Retry-After` retries, budgets (60 per case, 200 in total), the sha256 cache in
+   `fixtures/raw/` and the `OfflineMiss` offline mode.
+5. **MUST keep E3 compare pure** (`compare_facts.py`: no I/O, no LLM). Before a `Decimal` delta, both facts MUST match on
+   entity, concept, period, unit, scope, dimensions and accounting basis; any doubt gives `not_comparable`. Rounding
+   tolerance comes only from the facts' `decimals`.
+6. **MUST treat `dimensions=None` as "unknown"**, which is not equal to `{}` ("known to have no dimensions").
+7. **MUST NOT accept a number from a single source.** An XBRL value needs a correction table whose arithmetic adds up
+   (previous + adjustment = restated) or a later filing.
+8. **MUST keep the decision deterministic** (`investigate.decide`). `candidate_discrepancy` becomes
+   `confirmed_correction` only with correction language in evidence from the revising filing or an Item 4.02 8-K. An
+   Item 4.02 notice after the period blocks `no_correction_found` (deliberately kept).
+9. **MUST let the LLM only explain** (`llm.py`). It gets the computed comparison and evidence, may not change numbers or
+   status, its citations are validated against the evidence registry, and on disagreement the deterministic status wins
+   and the disagreement is logged in the limitations.
+10. **MUST apply `filter_as_of` inclusively** (filed date ≤ `as_of`). No future-data leakage anywhere.
+11. **MUST use only these statuses:** `confirmed_correction`, `candidate_discrepancy`, `no_correction_found`,
+    `not_comparable`, `insufficient_evidence`, `error`.
+12. **MUST write a spec before non-trivial work** (`.ai/specs/AGENTS.md` says what counts) and keep it in sync.
+13. **MUST write every repo artifact in English**: specs, code comments, docstrings, commit messages, AGENTS.md files,
+    skills (including trigger phrases), lessons, eval findings, golden briefs and docs, even when the task is given in
+    another language. No Russian text anywhere in the repo; `tests/test_harness.py` enforces it. Chat replies to the
+    user may follow the user's language.
+14. **MUST run the Validation Commands** and report their real output before claiming anything is done.
+
+## Ask First
+
+- Ask before starting, splitting or re-scoping any MVP package item: the package ships as one unit, then one fresh eval.
+- Ask before changing the decision rules (`investigate.decide`), the status set, the 4.02 blocking rule or the
+  "two sources" rule: each one moves eval scores.
+- Ask before adding a dependency or changing `pyproject.toml` / `uv.lock`.
+- Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
+- Ask before any `--llm` run (it costs money and sends data to OpenAI).
+- Ask before editing anything under `eval/`, `eval2/`, `eval3/`, or `golden/`.
+- Ask before committing; when committing, never add a `Co-Authored-By` trailer.
+
+## Never
+
+- Never read or import `golden/expected.json` (or any eval `golden*.json`) outside `src/evaluate.py`.
+- Never call sec.gov, EDGAR full-text search or EdgarTools' own fetching outside `SecClient`.
+- Never set `SEC_REQUESTS_PER_SECOND` above 2.
+- Never use `float` for money, deltas or tolerances.
+- Never let the LLM change a number or a status, or cite an evidence ID that is not in the registry.
+- Never re-score an old eval set as if it were unseen, or apply MVP fixes piecemeal "to see the score move".
+- Never view system output for a fresh eval before it is scored (see `.ai/skills/fresh-eval/SKILL.md`).
+- Never commit `.env`, `fixtures/raw/` or API keys.
+- Never run `--mode offline --llm` (it is refused by design).
+
+## Validation Commands
+
+```bash
+uv run pytest -q                                                          # all tests (~30 s); must stay green
+uv run pytest tests/test_compare.py -q                                    # fast: pure compare logic
+uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
+uv run python -m src.investigate --all --mode offline --no-llm           # replay from fixtures, no network
+uv run python -m src.evaluate --results results/                         # scores against golden/
+```
+
+- Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
+  `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
+  passes. A live pass rebuilds the fixtures.
+
+## Task Router — Where to Find Detailed Guidance
+
+| Task | Read first |
+|------|-----------|
+| Product requirements, MVP scope, target architecture, public status contract | `.ai/specs/PRODUCT.md` |
+| Start any non-trivial change, MVP package item, new feature | `.ai/specs/AGENTS.md`, `.ai/skills/spec-writing/SKILL.md` |
+| Check a spec is ready before coding | `.ai/skills/pre-implement-spec/SKILL.md` |
+| Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
+| Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
+| Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `eval3/EVAL3_FINDINGS.md`, `eval3/GOLDEN_BRIEF.md` |
+| SEC fetching, budgets, cache, offline mode | `src/sec_client.py`, `src/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
+| XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
+| Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
+| Evidence retrieval, decision rules | `src/retrieve_evidence.py`, `src/investigate.py`, `tests/test_decide_retrieval.py` |
+| LLM explanation step | `src/llm.py` |
+| Why a past case failed (E-numbers), spike scope | `FINDINGS.md`, `eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
+| Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
+| Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
+
+## Commands
+
+```bash
+uv sync                                                                   # Python >=3.12, deps pinned in uv.lock
+uv run pytest tests/test_compare.py::test_name -q                         # single test
+uv run python -m src.investigate --case P01_FILED --mode live --no-llm   # one case, live SEC (cache-first)
+uv run python -m src.investigate --case P02 --mode live --llm            # + OpenAI explanation
+uv run python -m src.investigate --case P02 --mode offline --stub-llm    # labeled stub, plumbing only
+uv run python -m src.investigate --all --cases-file eval3/cases_eval3.json --out eval3/results --mode live --no-llm
+```
+
+Environment (`.env`, copied from `.env.example`):
+- `EDGAR_IDENTITY` is required for live SEC requests.
+- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm`.
+- `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
+- `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
+
+## Architecture
+
+The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
+
+1. **E1 fetch** (`fetch_filings.py`) via `SecClient`, the only owner of SEC HTTP.
+2. **E2 extract** (`extract_facts.py`) builds versioned `FinancialFact`s from Company Facts (quick first step only: it
+   drops dimensions) and filing-level XBRL (carries the restatement-axis roles `as_previously_reported` / `adjustment` /
+   `as_restated`). Backends: `xbrl_edgartools.py` (default), `xbrl_instance.py` (lxml fallback, also reads
+   `dei:EntityRegistrantName`). `CONCEPT_CANDIDATES` is a hand-mapped list (known restriction). `html_tables.py` is a
+   narrow fallback for correction tables and statement rows.
+3. **E3 compare** (`compare_facts.py`): pure; see Always 5.
+4. **E4 evidence** (`retrieve_evidence.py`) selects documents filed by the cutoff, splits them into blocks, scores them by
+   keyword and keeps an evidence registry with IDs.
+5. **Decision** (`investigate.decide`): deterministic; see Always 8.
+6. **E5 LLM** (`llm.py`, OpenAI structured output): explains only; see Always 9.
+
+## Data and Leakage Separation
+
+- `cases.json` and `eval*/cases_eval*.json` hold **public inputs only**.
+- `golden/expected.json` is read **only** by `src/evaluate.py`.
+- Per-case output goes to `results/cases/<case_id>.<mode>[.<variant>].json`; `evaluate.py` aggregates into
+  `results/*.json(l)`.
+- `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
+  (2025-04-07).
+- `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
+- `eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. The honest headline is eval3: 25 unseen cases,
+  0 wrong answers, 12 of 15 corrections found with the exact delta.
+
+## Known Accepted Risk
+
+SPAC mergers and renames under one CIK can make a predecessor's filing look like the new company's. Not detected yet;
+part of the MVP package.
+
+## Harness Layout
+
+- `.ai/skills/<name>/SKILL.md` is the source of truth for skills; `.claude/skills/<name>` are committed relative
+  symlinks to it. Add both when creating a skill.
+- `.ai/specs/PRODUCT.md` is the master product spec; `.ai/specs/implementation/SPEC-NNN-<SLUG>.md` for implementation
+  specs (numbers reserved in `PRODUCT.md` §9); `.ai/specs/spikes/SPIKE-NNN-<SLUG>.md` for spikes; `.ai/specs/implemented/` holds Done ones (moved with `git mv`).
+- `docs/adr/ADR-NNN-<SLUG>.md` for accepted architecture decisions (why, alternatives, review triggers); never edit an
+  accepted ADR, supersede it with a new one.
+- `.ai/lessons.md` for learned rules.

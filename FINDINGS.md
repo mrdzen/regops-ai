@@ -1,11 +1,11 @@
 # SPIKE-001 Findings
 
-Date: 2026-12-09. Spec: `SPIKE-01.md`. All numbers below come from files in `results/` produced by the commands listed.
+Date: 2026-12-09. Spec: `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`. All numbers below come from files in `results/` produced by the commands listed.
 
 ## Status: CLOSED (2026-12-09)
 
 The research phase is finished. The decision is final for the MVP: **GO WITH RESTRICTIONS**, with the data layer as
-accepted in ADR-001 (`docs/adr/ADR-001-sec-data-layer.md`).
+accepted in ADR-001 (`docs/adr/ADR-001-SEC-DATA-LAYER.md`).
 
 **What to quote** (from eval3: 25 unseen cases, frozen code, blind golden answers, human spot-checks):
 - 0 wrong answers.
