@@ -1,7 +1,12 @@
 """SPEC-001 phase 1: noncontrolling-interest (NCI) guards against silent wrong-line comparisons."""
 from decimal import Decimal as D
+from types import SimpleNamespace
 
+import src.extract_facts as ef
+import src.investigate as inv
 from src.extract_facts import RESTATEMENT_AXIS, base_dims_key, html_row_nci_flags, nci_flags
+from src.xbrl_instance import RawFact
+from tests.test_compare import fact
 
 NI, PL = "us-gaap:NetIncomeLoss", "us-gaap:ProfitLoss"
 
@@ -53,11 +58,6 @@ def test_html_row_flag_only_with_nonzero_nci():
 
 
 # --- wiring: from_filing_xbrl and html_fallback, with I/O replaced by synthetic data (no SEC, no fixtures) ---
-from types import SimpleNamespace  # noqa: E402
-
-import src.extract_facts as ef  # noqa: E402
-import src.investigate as inv  # noqa: E402
-from src.xbrl_instance import RawFact  # noqa: E402
 
 PERIOD = {"kind": "duration", "start": "2024-01-01", "end": "2024-12-31"}
 FILING = {"accession": "0000000000-25-000001", "form": "10-K", "filed": "2025-02-26"}
@@ -118,7 +118,6 @@ def _html(monkeypatch):
 
 def test_html_fallback_flags_rows_from_filing_with_nci(monkeypatch):
     case, filings = _html(monkeypatch)
-    from tests.test_compare import fact
     reg = [fact("-1", acc=FILING["accession"], entity="Zevia PBC")]  # registrant name comes from the filing's XBRL
     facts, cmp = inv.html_fallback(None, case, filings, reg, {}, {FILING["accession"]: D("-5")})
     assert cmp.status == "candidate_discrepancy"            # without the flag this pair would go on to confirmation

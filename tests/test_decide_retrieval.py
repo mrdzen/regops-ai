@@ -144,10 +144,9 @@ def test_flagged_fact_blocks_confirmation():
 
 def test_profitloss_pair_with_nci_flag_is_insufficient():
     """SPEC-001 1.2: a pair built on the ProfitLoss fallback while NCI is nonzero never yields a delta answer."""
-    from decimal import Decimal as D
     from src.extract_facts import nci_flags
     o = fact("-63944509", decimals=0, concept="us-gaap:ProfitLoss")
     r = fact("-64891096", decimals=0, concept="us-gaap:ProfitLoss", acc="B", filed="2025-04-30")
-    r.quality_flags = nci_flags("us-gaap:ProfitLoss", r.value, r.value, D("-1220148"))
+    r.quality_flags = nci_flags("us-gaap:ProfitLoss", r.value, r.value, Decimal("-1220148"))
     st, lim, conf = decide(compare("X", o, r), [ev("restated net loss", acc="B")], [], CASE)
     assert st == "insufficient_evidence" and "profitloss_includes_nci" in lim[0] and conf == []

@@ -202,13 +202,16 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
     raw = parse_instance(inst)
     same_period = [f for f in raw if f.kind == period["kind"] and f.end == period["end"] and f.start == period.get("start")
                    and f.unit and "USD" in f.unit and "shares" not in f.unit]
-    profit = {tuple(sorted(f.dims.items())): f.value for f in same_period if f.qname == "us-gaap:ProfitLoss"}
-    profit_lines = {base_dims_key(f.dims) for f in same_period if f.qname == "us-gaap:ProfitLoss"}
-    nci, nci_base = {}, {}
+    # ProfitLoss and NCI of the period: by exact dimensions, and by base dimensions (without the restatement axis)
+    profit, profit_lines, nci, nci_base = {}, set(), {}, {}
     for f in same_period:
-        if f.qname in NCI_CONCEPTS:
-            nci.setdefault(tuple(sorted(f.dims.items())), f.value)
-            nci_base.setdefault(base_dims_key(f.dims), f.value)
+        dk, bk = tuple(sorted(f.dims.items())), base_dims_key(f.dims)
+        if f.qname == "us-gaap:ProfitLoss":
+            profit[dk] = f.value
+            profit_lines.add(bk)
+        elif f.qname in NCI_CONCEPTS:
+            nci.setdefault(dk, f.value)
+            nci_base.setdefault(bk, f.value)
     if nci_out is not None and nci.get(()) is not None:
         nci_out[filing["accession"]] = nci[()]
     for f in raw:
@@ -220,9 +223,8 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
         if key in seen:
             continue
         seen.add(key)
-        base = {k: v for k, v in f.dims.items() if k != RESTATEMENT_AXIS}
-        dk = tuple(sorted(f.dims.items()))
-        bk = base_dims_key(f.dims)
+        dk, bk = tuple(sorted(f.dims.items())), base_dims_key(f.dims)
+        base = dict(bk)
         flags = nci_flags(f.qname, f.value, profit.get(dk), nci.get(dk, nci_base.get(bk)), profit_tagged=bk in profit_lines)
         out.append(FinancialFact(quality_flags=flags,
             cik=cik, entity=entity, concept=f.qname, period=Period(**period), unit="USD", scope=_scope(base), dimensions=base,

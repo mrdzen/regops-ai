@@ -101,13 +101,14 @@ def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: lis
                 pr = mk(row["previously_reported"], "as_previously_reported", row["column_roles"].index("prev") + 1)
                 adj = mk(row["adjustment"], "adjustment", row["column_roles"].index("adj") + 1)
                 rv = mk(row["as_corrected"], "as_reported", row["column_roles"].index("corr") + 1)
+                row_flags = html_row_nci_flags(lab, nci_by_accession.get(f["accession"]))
                 for hf in (pr, adj, rv):
-                    hf.quality_flags = html_row_nci_flags(lab, nci_by_accession.get(f["accession"]))
+                    hf.quality_flags = list(row_flags)
                 cmp = compare(case["case_id"], pr, rv)
                 orig = find_original(client, case, filings, f, lab, pr.value, period, trace)
                 extra = []
                 if orig is not None:
-                    o = orig.model_copy(update={"scope": orig.scope, "quality_flags": html_row_nci_flags(
+                    o = orig.model_copy(update={"quality_flags": html_row_nci_flags(
                         lab, nci_by_accession.get(orig.source.accession))})
                     ic = compare(case["case_id"], o, rv)
                     if ic.status in ("candidate_discrepancy", "no_correction_found"):
@@ -216,9 +217,11 @@ def business_combination_signal(period_end: str, as_of: str, filings, former_nam
     (change in shell company status) or the end of a SPAC-like former name, dated after `period_end` and on or before
     `as_of`. Facts for the period may then come from the SPAC in one filing and from the operating company in another.
     Pure; dates after `as_of` are ignored (no future data)."""
-    for f in sorted(filings, key=lambda f: f["filed"]):
-        if f["form"].startswith("8-K") and "5.06" in (f.get("items") or "").split(",") and period_end < f["filed"] <= as_of:
-            return f"Item 5.06 8-K {f['accession']} filed {f['filed']}"
+    shell = [f for f in filings if f["form"].startswith("8-K") and "5.06" in (f.get("items") or "").split(",")
+             and period_end < f["filed"] <= as_of]
+    if shell:
+        f = min(shell, key=lambda f: f["filed"])
+        return f"Item 5.06 8-K {f['accession']} filed {f['filed']}"
     for n in former_names or []:
         to = (n.get("to") or "")[:10]
         if to and SPAC_NAME_RE.search(n.get("name") or "") and period_end < to <= as_of:
@@ -279,7 +282,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     comps = select_pairs(case_id, main, concepts)
     cmp = comps[0]
     if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
-        hf, hc = html_fallback(client, case, filings, facts, trace, ex.get("nci_by_accession"))
+        hf, hc = html_fallback(client, case, filings, facts, trace, ex["nci_by_accession"])
         if hc is not None:
             facts += hf
             comps.insert(0, hc)
@@ -293,7 +296,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
             cmp = trap
     fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
     evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
-    status, limitations, confirming = decide(cmp, evidence, filings, case, ex.get("former_names", []))
+    status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
     report = {"case_id": case_id, "run_mode": mode, "seeded": False, "started": started, "as_of": case["as_of"],
               "as_of_convention": AS_OF_CONVENTION,
               "status": status, "comparison_id": cmp.comparison_id, "confirming_evidence_ids": confirming,
