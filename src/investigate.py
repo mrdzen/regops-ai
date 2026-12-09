@@ -28,7 +28,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .compare_facts import compare, select_pairs
-from .extract_facts import CONCEPT_CANDIDATES, extract_case
+from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
 from .html_tables import correction_table_rows, period_from_phrase, statement_row
 from .models import Comparison, FinancialFact, Period, Source
@@ -68,10 +68,14 @@ def _end_phrase(end: str) -> str:
     return f"{MONTH[int(m) - 1]} {int(d)}"
 
 
-def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: list[FinancialFact], trace: dict):
+def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: list[FinancialFact], trace: dict,
+                  nci_by_accession: dict | None = None):
     """Correction-table fallback. The table alone yields a `correction_table_only` pair. An earlier filing whose
     statement row equals the 'previously reported' cell is recorded as corroboration; it becomes the original
-    of an independent pair only if its reporting entity matches the revised filing's registrant."""
+    of an independent pair only if its reporting entity matches the revised filing's registrant.
+    Row facts from a filing whose XBRL reports a nonzero noncontrolling interest are flagged (`html_row_nci`): the
+    matched row may be the group total rather than the parent's share (SPEC-001)."""
+    nci_by_accession = nci_by_accession or {}
     period, as_of, cid = case["period"], case["as_of"], case.get("base_case", case["case_id"])
     labels = ROW_LABELS.get(case["concept_hint"], [])
     periodic = sorted([f for f in filings if f["form"] in ("10-K", "10-K/A", "10-Q", "10-Q/A")
@@ -95,11 +99,14 @@ def html_fallback(client: SecClient, case: dict, filings: list[dict], facts: lis
                 pr = mk(row["previously_reported"], "as_previously_reported", row["column_roles"].index("prev") + 1)
                 adj = mk(row["adjustment"], "adjustment", row["column_roles"].index("adj") + 1)
                 rv = mk(row["as_corrected"], "as_reported", row["column_roles"].index("corr") + 1)
+                for hf in (pr, adj, rv):
+                    hf.quality_flags = html_row_nci_flags(lab, nci_by_accession.get(f["accession"]))
                 cmp = compare(case["case_id"], pr, rv)
                 orig = find_original(client, case, filings, f, lab, pr.value, period, trace)
                 extra = []
                 if orig is not None:
-                    o = orig.model_copy(update={"scope": orig.scope})
+                    o = orig.model_copy(update={"scope": orig.scope, "quality_flags": html_row_nci_flags(
+                        lab, nci_by_accession.get(orig.source.accession))})
                     ic = compare(case["case_id"], o, rv)
                     if ic.status in ("candidate_discrepancy", "no_correction_found"):
                         ic.reason += f"; original row value equals the correction table's previously-reported cell ({pr.value})"
@@ -246,7 +253,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     comps = select_pairs(case_id, main, concepts)
     cmp = comps[0]
     if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
-        hf, hc = html_fallback(client, case, filings, facts, trace)
+        hf, hc = html_fallback(client, case, filings, facts, trace, ex.get("nci_by_accession"))
         if hc is not None:
             facts += hf
             comps.insert(0, hc)

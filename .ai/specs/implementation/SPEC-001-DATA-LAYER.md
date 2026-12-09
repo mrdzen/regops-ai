@@ -1,6 +1,6 @@
 # SPEC-001: Data Layer — Minimal Safety Fixes and Freeze
 
-Status: Ready
+Status: In progress
 Date: 2026-12-09
 
 Product spec: `.ai/specs/PRODUCT.md` §3, §3.1, §9
@@ -143,24 +143,28 @@ All seen sets are regression only ("post-fix, seen").
 | P03 | correct | correct, **unless** its revising 10-Q tags nonzero NCI for the period | merger guard exempt (table-only); the new `html_row_nci` flag is the only thing that can move it. If it moves, verify manually that the "Net loss" row is the group total: then the old answer was on the wrong line and the move is the guard working, not a regression |
 | E14, E05, E43, P01_FILED, P02 | correct | correct (must not move) | de-SPAC before the period |
 | E26 | safe miss | safe miss (must not move) | existing `nci_tag_conflict` |
+| C08 (eval2 control, Zevia) | no_correction_found | **insufficient_evidence** (moves, accepted) | compared on the `ProfitLoss` fallback (group total, NCI −3,778,000) because `NetIncomeLoss` without dimensions is in one filing only; the parent line is tagged −19,947,000 (Class A) vs −20,005,000, so "no correction" was asserted on the wrong line. Found in the phase 1 replay; accepted by the user (2026-12-09), option A |
+| E15, E42 | safe miss | safe miss, new reason | E15 compared on `ProfitLoss` with NCI (`profitloss_includes_nci`); E42 `nci_unverifiable` |
+| E33 | correct | correct (must not move) | `ProfitLoss` fallback without NCI: no flag |
 | All other spike/eval/eval2/eval3 cases, N01_TRAP, controls | as today | unchanged | no flag or merger signal |
 
-Any other movement in the offline replay is an implementation bug, not a finding.
+Any other movement in the offline replay is an implementation bug, not a finding. Seen-set effect of C08: eval2
+controls 5/5 → 4/5 ("post-fix, seen"); no new wrong answer.
 
 ## Phases
 
 ### Phase 1: NCI guards
-- 1.0 Before any code change: offline replay of `cases.json` and the three spike case files on the tag
+- [x] 1.0 Before any code change: offline replay of `cases.json` and the three spike case files on the tag
   `spike-001-final`, written to the scratchpad. This is the reference for every later diff (the stored outputs under
   `spikes/001-sec-edgar/` come from older code: eval1 before its fixes, eval2 before the NCI guard). Restore
   `results/fetch_log.jsonl` and `results/fetch_manifest.json` afterwards.
-- 1.1 `nci_flags` — tests in a new `tests/test_nci_guards.py`: `ProfitLoss` with nonzero NCI flagged; `ProfitLoss`
+- [x] 1.1 `nci_flags` — tests in a new `tests/test_nci_guards.py`: `ProfitLoss` with nonzero NCI flagged; `ProfitLoss`
   with zero or absent NCI not flagged; `NetIncomeLoss` with NCI and no `ProfitLoss` flagged; `NetIncomeLoss` with NCI
   and a different `ProfitLoss` not flagged (negative case); `NetIncomeLoss == ProfitLoss` with NCI flagged as before;
   a previously-reported fact (RestatementAxis) found by its base dimensions.
-- 1.1a `nci_by_accession` and the `html_row_nci` flag — tests: HTML row facts from a filing with nonzero NCI flagged;
+- [x] 1.1a `nci_by_accession` and the `html_row_nci` flag — tests: HTML row facts from a filing with nonzero NCI flagged;
   zero NCI or unknown filing not flagged (negative case).
-- 1.2 `decide` returns `insufficient_evidence` with the flag text for a pair built on a flagged `ProfitLoss` fact —
+- [x] 1.2 `decide` returns `insufficient_evidence` with the flag text for a pair built on a flagged `ProfitLoss` fact —
   `tests/test_decide_retrieval.py`.
 
 ### Phase 2: Business-combination guard
@@ -199,6 +203,14 @@ Any other movement in the offline replay is an implementation bug, not a finding
 - New tests for every rule above, each with a negative case.
 - Erratum published; `AGENTS.md` headline corrected; tag `baseline-a-v1` created on approval.
 
+## Implementation Status
+
+| Phase | Status | Date | Notes |
+|---|---|---|---|
+| 1. NCI guards | Done | 2026-12-09 | 396 tests pass (14 new); replay vs `spike-001-final`: C08 moves (accepted), E15/E42 reason only, 66 unchanged |
+| 2. Business-combination guard | Not started | | |
+| 3. Records and freeze | Not started | | |
+
 ## Changelog
 
 ### 2026-12-09
@@ -207,3 +219,5 @@ Any other movement in the offline replay is an implementation bug, not a finding
   Status: Ready.
 - pre-implement-spec review applied: NCI guard for HTML rows, phase 1.0 reference replay at `spike-001-final`,
   `formerNames` plumbing named, base-dimension NCI lookup, SPAC name pattern and date parsing, pure `nci_flags`.
+- Phase 1 implemented: `nci_flags`, `base_dims_key`, `html_row_nci_flags`, `nci_by_accession`; C08 movement accepted
+  (option A) and added to Eval Predictions. Status: In progress.

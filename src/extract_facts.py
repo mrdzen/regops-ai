@@ -147,8 +147,49 @@ def nci_tag_conflict(value, profit_loss, nci) -> str | None:
     return None
 
 
+def base_dims_key(dims: dict) -> tuple:
+    """Dimension key without the restatement axis: previously-reported, adjustment and restated facts of one line share
+    it, so they are checked against the same NCI and ProfitLoss facts."""
+    return tuple(sorted((k, v) for k, v in dims.items() if k != RESTATEMENT_AXIS))
+
+
+def nci_flags(qname: str, value, profit_loss, nci, profit_tagged: bool | None = None) -> list[str]:
+    """Quality flags for net-income facts of a company with a nonzero noncontrolling interest (NCI). Pure.
+
+    `profit_loss` is the ProfitLoss value in the fact's exact context (None if absent there); `profit_tagged` says
+    whether ProfitLoss is tagged for the line at all (defaults to `profit_loss is not None`); `nci` is the NCI value
+    for the line (None = unknown). With NCI zero or unknown nothing is flagged.
+    - ProfitLoss is the group total including NCI, never net income attributable to the parent.
+    - NetIncomeLoss with NCI but no ProfitLoss tagged cannot be checked against the group total.
+    - NetIncomeLoss equal to ProfitLoss: see `nci_tag_conflict` (eval2 E26)."""
+    if nci is None or nci == 0:
+        return []
+    if profit_tagged is None:
+        profit_tagged = profit_loss is not None
+    if qname == "us-gaap:ProfitLoss":
+        return [f"profitloss_includes_nci: ProfitLoss {value} includes noncontrolling interest {nci}; it is not net "
+                f"income attributable to the parent"]
+    if qname != "us-gaap:NetIncomeLoss":
+        return []
+    if not profit_tagged:
+        return [f"nci_unverifiable: noncontrolling interest is {nci} but ProfitLoss is not tagged, so NetIncomeLoss "
+                f"{value} cannot be checked against the group total"]
+    flag = nci_tag_conflict(value, profit_loss, nci)
+    return [flag] if flag else []
+
+
+def html_row_nci_flags(label: str, nci) -> list[str]:
+    """Flag for an HTML statement row taken from a filing whose XBRL reports a nonzero NCI for the period: the
+    "Net loss" / "Net income (loss)" row may be the group total. `nci` None = filing not XBRL-parsed (unknown). Pure."""
+    if nci is None or nci == 0:
+        return []
+    return [f'html_row_nci: the "{label}" row may include noncontrolling interest {nci}; it is not verified as net '
+            f"income attributable to the parent"]
+
+
 def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[str], period: dict,
-                     case_id: str) -> list[FinancialFact]:
+                     case_id: str, nci_out: dict | None = None) -> list[FinancialFact]:
+    """`nci_out`, if given, receives {accession: NCI value of the period without dimensions} when the filing tags one."""
     files = fetch_xbrl_files(client, cik, filing, case_id)
     res = files.get("_htm.xml")
     if not res:
@@ -160,10 +201,14 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
     same_period = [f for f in raw if f.kind == period["kind"] and f.end == period["end"] and f.start == period.get("start")
                    and f.unit and "USD" in f.unit and "shares" not in f.unit]
     profit = {tuple(sorted(f.dims.items())): f.value for f in same_period if f.qname == "us-gaap:ProfitLoss"}
-    nci = {}
+    profit_lines = {base_dims_key(f.dims) for f in same_period if f.qname == "us-gaap:ProfitLoss"}
+    nci, nci_base = {}, {}
     for f in same_period:
         if f.qname in NCI_CONCEPTS:
             nci.setdefault(tuple(sorted(f.dims.items())), f.value)
+            nci_base.setdefault(base_dims_key(f.dims), f.value)
+    if nci_out is not None and nci.get(()) is not None:
+        nci_out[filing["accession"]] = nci[()]
     for f in raw:
         if f.qname not in concepts or f.kind != period["kind"] or f.end != period["end"] or f.start != period.get("start"):
             continue
@@ -175,8 +220,9 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
         seen.add(key)
         base = {k: v for k, v in f.dims.items() if k != RESTATEMENT_AXIS}
         dk = tuple(sorted(f.dims.items()))
-        flag = nci_tag_conflict(f.value, profit.get(dk), nci.get(dk)) if f.qname == "us-gaap:NetIncomeLoss" else None
-        out.append(FinancialFact(quality_flags=[flag] if flag else [],
+        bk = base_dims_key(f.dims)
+        flags = nci_flags(f.qname, f.value, profit.get(dk), nci.get(dk, nci_base.get(bk)), profit_tagged=bk in profit_lines)
+        out.append(FinancialFact(quality_flags=flags,
             cik=cik, entity=entity, concept=f.qname, period=Period(**period), unit="USD", scope=_scope(base), dimensions=base,
             accounting_basis="US-GAAP", value=f.value, raw_value=f.raw, decimals=f.decimals, role=_role(f.dims),
             source=Source(accession=filing["accession"], form=filing["form"], filed=filing["filed"],
@@ -193,6 +239,7 @@ def extract_case(case: dict, client: SecClient) -> dict:
     rows = submissions(client, cik, case["case_id"])
     periods = [period] + ([case["compare_against_period"]] if case.get("compare_against_period") else [])
     facts: list[FinancialFact] = []
+    nci_by_accession: dict = {}
     trace = {"concept_candidates": concepts, "methods": {}, "discovery": []}
     cf, cf_sha = company_facts(client, cik, case["case_id"])
     for p in periods:
@@ -206,8 +253,9 @@ def extract_case(case: dict, client: SecClient) -> dict:
                                    "excluded_sample": [(e["accession"], e["form"], e["filed"], e["excluded_reason"]) for e in exc
                                                        if e["excluded_reason"] == "filed after as_of"][:10]})
         for filing in sel:
-            ff = from_filing_xbrl(client, cik, filing, concepts, p, case["case_id"])
+            ff = from_filing_xbrl(client, cik, filing, concepts, p, case["case_id"],
+                                  nci_out=nci_by_accession if p == period else None)
             facts += ff
             trace["methods"].setdefault("filing_xbrl", 0)
             trace["methods"]["filing_xbrl"] += len(ff)
-    return {"facts": facts, "trace": trace, "filings": rows}
+    return {"facts": facts, "trace": trace, "filings": rows, "nci_by_accession": nci_by_accession}
