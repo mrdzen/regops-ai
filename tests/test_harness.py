@@ -112,7 +112,7 @@ def test_implemented_specs_are_done_and_well_named():
 def test_spec_files_are_linked_by_current_path():
     for path in (SPECS / "implemented").glob("*.md"):
         prefix = "-".join(path.name.split("-")[:2])  # e.g. SPIKE-001
-        for doc in ("AGENTS.md", "README.md", "FINDINGS.md", ".ai/specs/PRODUCT.md"):
+        for doc in ("AGENTS.md", "README.md", "spikes/001-sec-edgar/FINDINGS.md", ".ai/specs/PRODUCT.md"):
             text = (ROOT / doc).read_text(encoding="utf-8")
             for other in ("spikes", "implementation"):
                 assert f".ai/specs/{other}/{prefix}" not in text, f"{doc} links a moved spec: {path.name}"
@@ -124,7 +124,7 @@ ADR_NAME_RE = re.compile(r"^ADR-\d{3}-[A-Z0-9]+(-[A-Z0-9]+)*\.md$")
 def test_adr_names_and_links():
     adrs = list((ROOT / "docs" / "adr").glob("*.md"))
     assert adrs, "no ADRs found in docs/adr"
-    docs = [ROOT / d for d in ("AGENTS.md", "README.md", "FINDINGS.md", ".ai/specs/PRODUCT.md")]
+    docs = [ROOT / d for d in ("AGENTS.md", "README.md", "spikes/001-sec-edgar/FINDINGS.md", ".ai/specs/PRODUCT.md")]
     texts = "\n".join(d.read_text(encoding="utf-8") for d in docs)
     linked = set(re.findall(r"docs/adr/(ADR-\d{3}[^`)\s]*\.md)", texts))
     for path in adrs:

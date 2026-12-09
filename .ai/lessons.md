@@ -27,14 +27,15 @@ so `pytest -q` can look green while the replay path was never exercised.
 because the fixes were designed from those very failures.
 **Rule**: Old eval sets are regression checks only; quote them as "post-fix, seen", never as unseen accuracy. Unseen
 accuracy comes only from a fresh eval run with `fresh-eval`.
-**Applies to**: `eval*/`, `FINDINGS.md`, any accuracy claim.
+**Applies to**: `spikes/001-sec-edgar/eval*/`, `spikes/001-sec-edgar/FINDINGS.md`, any accuracy claim.
 
 ## Restore `results/fetch_log.jsonl` after running tests
 
 **Context**: `uv run pytest -q` (offline replay tests) appends cache-hit entries to the tracked `results/fetch_log.jsonl`
 (~138 lines per run), so every test run dirties the tree.
 **Rule**: After test runs, `git checkout -- results/fetch_log.jsonl` unless the change is a deliberate live pass; never
-commit test-run noise in it.
+commit test-run noise in it. An offline replay with `--out` elsewhere still rewrites `results/fetch_manifest.json`:
+restore it too.
 **Applies to**: `check-and-commit`, `implement-spec`, `review-gate`.
 
 ## Do not enforce the English-only rule with a test
@@ -43,3 +44,12 @@ commit test-run noise in it.
 redundant noise when CI was added.
 **Rule**: The English-only rule lives in `AGENTS.md` (Always 13) as an instruction only; do not add tests or CI checks for it.
 **Applies to**: `tests/test_harness.py`, `.github/workflows/`.
+
+## Treat PRODUCT.md as a proposal to challenge, not as ground truth
+
+**Context**: While drafting SPEC-001, options were derived from PRODUCT.md taken literally (e.g. "migrate to
+`backend/`, keep the spike frozen") without checking whether its assumptions hold; the product owner corrected this.
+**Rule**: When a spec or decision leans on PRODUCT.md, verify its assumptions against the repo and the findings, point
+out contradictions or weak requirements, and propose alternatives (including "drop it" or "do it later"). Changing
+PRODUCT.md itself still needs product-owner approval.
+**Applies to**: `spec-writing`, `pre-implement-spec`, every SPEC-NNN.

@@ -38,7 +38,7 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 ## 6. Leakage and eval integrity
 - [ ] No pipeline module reads `golden/` or any eval `golden*.json`; only `src/evaluate.py` does.
 - [ ] `cases*.json` contain public inputs only (no expected status or values).
-- [ ] Frozen eval directories (`eval/`, `eval2/`, `eval3/`) are not modified.
+- [ ] Frozen eval directories (`spikes/001-sec-edgar/eval/`, `spikes/001-sec-edgar/eval2/`, `spikes/001-sec-edgar/eval3/`) are not modified.
 - [ ] No accuracy claim quotes a re-run of an old eval set as unseen.
 
 ## 7. Tests
@@ -50,4 +50,4 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] New or changed specs, comments, docstrings, commit messages and docs are in English.
 - [ ] Active spec updated (progress, changelog) if one covers the change.
 - [ ] `AGENTS.md` updated if a new rule or module was introduced.
-- [ ] `FINDINGS.md` and eval findings stay unchanged unless the user asked.
+- [ ] `spikes/001-sec-edgar/FINDINGS.md` and eval findings stay unchanged unless the user asked.

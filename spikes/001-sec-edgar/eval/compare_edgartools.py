@@ -3,7 +3,7 @@
 For each instance, both sides produce numeric facts keyed by
 (concept, period, unit, dimensions, value, decimals). Reports matches and differences per filing
 and, separately, the facts the restatement pipeline depends on (NetIncomeLoss + RestatementAxis).
-Run: uv run python eval/compare_edgartools.py
+Run: uv run python spikes/001-sec-edgar/eval/compare_edgartools.py
 """
 import json, socket, sys, warnings
 from collections import Counter
@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from edgar.xbrl import XBRL  # noqa: E402
 from src.xbrl_instance import parse_instance  # noqa: E402
@@ -108,7 +108,7 @@ def main():
             tot[f] += r[f]
     tot["filings"] = len(rows)
     out = {"totals": dict(tot), "difference_kinds": dict(kinds), "examples": examples, "filings": rows}
-    (ROOT / "eval/edgartools_crosscheck.json").write_text(json.dumps(out, indent=1, default=str))
+    (Path(__file__).resolve().parent / "edgartools_crosscheck.json").write_text(json.dumps(out, indent=1, default=str))
     print(json.dumps({"totals": dict(tot), "difference_kinds": dict(kinds)}, indent=1))
     for e in examples[:8]:
         print(e)
