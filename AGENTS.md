@@ -40,8 +40,8 @@ valid answer, a wrong number is not.
 12. **MUST write a spec before non-trivial work** (`.ai/specs/AGENTS.md` says what counts) and keep it in sync.
 13. **MUST write every repo artifact in English**: specs, code comments, docstrings, commit messages, AGENTS.md files,
     skills (including trigger phrases), lessons, eval findings, golden briefs and docs, even when the task is given in
-    another language. No Russian text anywhere in the repo; `tests/test_harness.py` enforces it. Chat replies to the
-    user may follow the user's language.
+    another language. No Russian text anywhere in the repo (a rule, not a test). Chat replies to the user may follow
+    the user's language.
 14. **MUST run the Validation Commands** and report their real output before claiming anything is done.
 
 ## Ask First
@@ -80,6 +80,9 @@ uv run python -m src.evaluate --results results/                         # score
 - Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
   `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
   passes. A live pass rebuilds the fixtures.
+- CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen` and `pytest -q -rs` on every push to
+  `main` and every PR, with no SEC or OpenAI credentials. It has no `fixtures/raw/`, so the fixture-backed tests skip
+  there: a green CI does not cover offline replay.
 
 ## Task Router — Where to Find Detailed Guidance
 

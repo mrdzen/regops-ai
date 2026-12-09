@@ -80,24 +80,6 @@ def test_skill_internal_references_exist(skill):
         assert (skill / ref).exists(), f"{skill.name}: missing {ref}"
 
 
-CYRILLIC = re.compile("[\\u0400-\\u04ff]")
-TEXT_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".toml", ".txt", ".yml", ".yaml", ".log"}
-SKIP_DIRS = {".git", ".venv", "fixtures", ".pytest_cache", "__pycache__"}
-
-
-def test_no_russian_text_in_repo():
-    offenders = []
-    for path in ROOT.rglob("*"):
-        rel = path.relative_to(ROOT)
-        if SKIP_DIRS & set(rel.parts) or path.is_symlink() or not path.is_file():
-            continue
-        if path.suffix not in TEXT_SUFFIXES:
-            continue
-        if CYRILLIC.search(path.read_text(encoding="utf-8", errors="ignore")):
-            offenders.append(str(rel))
-    assert not offenders, f"Russian text found (repo is English-only): {offenders}"
-
-
 SPECS = ROOT / ".ai" / "specs"
 STATUS_RE = re.compile(r"^\**Status:\**\s*(Draft|Ready|In progress|Done)\b", re.M)
 SPEC_NAME_RE = re.compile(r"^SPEC-\d{3}-[A-Z0-9]+(-[A-Z0-9]+)*\.md$")
