@@ -36,3 +36,10 @@ accuracy comes only from a fresh eval run with `fresh-eval`.
 **Rule**: After test runs, `git checkout -- results/fetch_log.jsonl` unless the change is a deliberate live pass; never
 commit test-run noise in it.
 **Applies to**: `check-and-commit`, `implement-spec`, `review-gate`.
+
+## Do not enforce the English-only rule with a test
+
+**Context**: `test_no_russian_text_in_repo` scanned the whole repo for Cyrillic; the product owner removed it as
+redundant noise when CI was added.
+**Rule**: The English-only rule lives in `AGENTS.md` (Always 13) as an instruction only; do not add tests or CI checks for it.
+**Applies to**: `tests/test_harness.py`, `.github/workflows/`.
