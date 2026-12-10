@@ -1,6 +1,6 @@
 # SPEC-003: RAG Verification — Value-Based Confirmation and Checked Causes
 
-Status: In progress
+Status: Done
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §4 (completion condition, initial RAG), §5 (cause status), §9
@@ -369,6 +369,10 @@ The plan loop worked with `agent-v3` in all four runs (no schema rejection, no b
 ## Changelog
 
 ### 2026-12-10
+- Status: Done; moved to `.ai/specs/implemented/` (approved). Step 4.3, the `baseline-a-v1.3` tag on `main`,
+  follows the merge of PR #16 (asked for first)
+- Simplification pass: one `_screened` filter shared by both confirmation rules, simpler `_table_scale`, unused
+  `SCALE_WORDS` removed, `rejected_quote` always set; tests tidied; replay identical on the 69 seen cases
 - Code-review fixes: value rule reads before | adjustment | after consecutively, header words on word boundaries
   after the word rule's filters, no non-GAAP or EBITDA blocks; quote normalisation widened, `rejected_quote` kept;
   plan task names the value rule (prompt `agent-v4`); replay identical on the 69 seen cases (approved)
