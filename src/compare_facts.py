@@ -10,6 +10,7 @@ as corrections.
 
 `filter_as_of(items, as_of)` keeps only items whose filing date is <= as_of (inclusive).
 """
+
 from __future__ import annotations
 
 from decimal import Decimal
@@ -60,18 +61,32 @@ def _rounding_only(a: FinancialFact, b: FinancialFact, delta: Decimal) -> bool:
     return abs(delta) <= tol
 
 
-def compare(case_id: str, original: FinancialFact, revised: FinancialFact, mapping_verified: str | None = None) -> Comparison:
+def compare(
+    case_id: str, original: FinancialFact, revised: FinancialFact, mapping_verified: str | None = None
+) -> Comparison:
     """`mapping_verified`: a human-readable justification that two different QNames denote the same
     line (e.g. the corrected filing's own 'previously reported' fact equals the original filing's fact
     for the same entity, period and dimensions). None means concepts must be identical."""
     cid = f"{case_id}:{original.source.accession}->{revised.source.accession}"
     reason = _ctx_mismatch(original, revised, bool(mapping_verified))
     if reason:
-        return Comparison(comparison_id=cid, case_id=case_id, status="not_comparable", reason=reason,
-                          original=original, revised=revised)
+        return Comparison(
+            comparison_id=cid,
+            case_id=case_id,
+            status="not_comparable",
+            reason=reason,
+            original=original,
+            revised=revised,
+        )
     if original.source.filed > revised.source.filed:
-        return Comparison(comparison_id=cid, case_id=case_id, status="not_comparable",
-                          reason="'original' was filed after 'revised'", original=original, revised=revised)
+        return Comparison(
+            comparison_id=cid,
+            case_id=case_id,
+            status="not_comparable",
+            reason="'original' was filed after 'revised'",
+            original=original,
+            revised=revised,
+        )
     delta = revised.value - original.value
     independent = original.source.accession != revised.source.accession
     label = "independent" if independent else "correction_table_only"
@@ -83,8 +98,17 @@ def compare(case_id: str, original: FinancialFact, revised: FinancialFact, mappi
         status, why = "candidate_discrepancy", "values differ for comparable context; cause not yet confirmed"
     if mapping_verified:
         why += f"; mapping {original.concept} -> {revised.concept} verified: {mapping_verified}"
-    return Comparison(comparison_id=cid, case_id=case_id, status=status, reason=why, original=original,
-                      revised=revised, delta=delta, independent_sources=independent, pair_label=label)
+    return Comparison(
+        comparison_id=cid,
+        case_id=case_id,
+        status=status,
+        reason=why,
+        original=original,
+        revised=revised,
+        delta=delta,
+        independent_sources=independent,
+        pair_label=label,
+    )
 
 
 def filter_as_of(items: Iterable[T], as_of: str, key=lambda x: x["filed"]) -> list[T]:
@@ -108,25 +132,56 @@ def select_pairs(case_id: str, facts: list[FinancialFact], concept_order: list[s
     xf = [f for f in facts if f.source.method in ("filing_xbrl", "html_table")]
     rank = {c: i for i, c in enumerate(concept_order)}
     out: list[Comparison] = []
-    prev = sorted([f for f in xf if f.role == "as_previously_reported"],
-                  key=lambda f: (len(f.dimensions or {}), rank.get(f.concept, 99)))
+    prev = sorted(
+        [f for f in xf if f.role == "as_previously_reported"],
+        key=lambda f: (len(f.dimensions or {}), rank.get(f.concept, 99)),
+    )
     if prev:
         pr = prev[0]
-        revised = [f for f in xf if f.role == "as_reported" and f.source.accession == pr.source.accession
-                   and f.concept == pr.concept and _dkey(f.dimensions) == _dkey(pr.dimensions)]
+        revised = [
+            f
+            for f in xf
+            if f.role == "as_reported"
+            and f.source.accession == pr.source.accession
+            and f.concept == pr.concept
+            and _dkey(f.dimensions) == _dkey(pr.dimensions)
+        ]
         notes = []
         if not revised:
             # filer may mis-tag the corrected total; use a LATER filing's as-reported value for the same concept/dims
-            later = [f for f in xf if f.role == "as_reported" and f.source.filed > pr.source.filed
-                     and f.concept == pr.concept and _dkey(f.dimensions) == _dkey(pr.dimensions)]
+            later = [
+                f
+                for f in xf
+                if f.role == "as_reported"
+                and f.source.filed > pr.source.filed
+                and f.concept == pr.concept
+                and _dkey(f.dimensions) == _dkey(pr.dimensions)
+            ]
             if not later:
-                return [Comparison(comparison_id=f"{case_id}:no-revised", case_id=case_id, status="insufficient_evidence",
-                                   reason="previously-reported value tagged but no restated value found")]
+                return [
+                    Comparison(
+                        comparison_id=f"{case_id}:no-revised",
+                        case_id=case_id,
+                        status="insufficient_evidence",
+                        reason="previously-reported value tagged but no restated value found",
+                    )
+                ]
             revised = sorted(later, key=lambda f: (f.source.filed, -(f.decimals if f.decimals is not None else 99)))
-            notes.append(f"restated value not tagged as such in {pr.source.accession}; taken from later filing {revised[0].source.accession}")
-        rv = sorted(revised, key=lambda f: -(f.decimals if f.decimals is not None else 99))[0] if len({f.source.accession for f in revised}) == 1 else revised[0]
-        earlier = [f for f in xf if f.role == "as_reported" and f.source.filed < pr.source.filed
-                   and _dkey(f.dimensions) == _dkey(pr.dimensions)]
+            notes.append(
+                f"restated value not tagged as such in {pr.source.accession}; taken from later filing {revised[0].source.accession}"
+            )
+        rv = (
+            sorted(revised, key=lambda f: -(f.decimals if f.decimals is not None else 99))[0]
+            if len({f.source.accession for f in revised}) == 1
+            else revised[0]
+        )
+        earlier = [
+            f
+            for f in xf
+            if f.role == "as_reported"
+            and f.source.filed < pr.source.filed
+            and _dkey(f.dimensions) == _dkey(pr.dimensions)
+        ]
         same = [f for f in earlier if f.concept == pr.concept]
         if same:
             # prefer the earliest filing; within it the fact equal to previously-reported, else the most precise
@@ -135,7 +190,9 @@ def select_pairs(case_id: str, facts: list[FinancialFact], concept_order: list[s
             o = sorted(cands, key=lambda f: (f.value != pr.value, -(f.decimals if f.decimals is not None else 99)))[0]
             c = compare(case_id, o, rv)
             if o.value != pr.value:
-                c.notes.append(f"original filing value {o.value} differs from the corrected filing's 'previously reported' {pr.value}")
+                c.notes.append(
+                    f"original filing value {o.value} differs from the corrected filing's 'previously reported' {pr.value}"
+                )
                 c.status, c.reason, c.delta = "not_comparable", c.reason + "; original != previously reported", None
             c.notes += notes
             out.append(c)
@@ -144,12 +201,26 @@ def select_pairs(case_id: str, facts: list[FinancialFact], concept_order: list[s
             concepts = {f.concept for f in mapped}
             if len(concepts) == 1:
                 o = sorted(mapped, key=lambda f: f.source.filed)[0]
-                out.append(compare(case_id, o, rv, mapping_verified=(
-                    f"{pr.source.accession} tags {pr.concept}{pr.dimensions} as previously reported = {pr.value}, "
-                    f"equal to {o.concept}{o.dimensions} in original filing {o.source.accession}")))
+                out.append(
+                    compare(
+                        case_id,
+                        o,
+                        rv,
+                        mapping_verified=(
+                            f"{pr.source.accession} tags {pr.concept}{pr.dimensions} as previously reported = {pr.value}, "
+                            f"equal to {o.concept}{o.dimensions} in original filing {o.source.accession}"
+                        ),
+                    )
+                )
             elif len(concepts) > 1:
-                out.append(Comparison(comparison_id=f"{case_id}:ambiguous", case_id=case_id, status="not_comparable",
-                                      reason=f"ambiguous original concept mapping: {sorted(concepts)}"))
+                out.append(
+                    Comparison(
+                        comparison_id=f"{case_id}:ambiguous",
+                        case_id=case_id,
+                        status="not_comparable",
+                        reason=f"ambiguous original concept mapping: {sorted(concepts)}",
+                    )
+                )
             else:
                 out.append(compare(case_id, pr, rv))  # same accession -> correction_table_only
         for c in out:
@@ -166,8 +237,20 @@ def select_pairs(case_id: str, facts: list[FinancialFact], concept_order: list[s
             out.append(compare(case_id, vs[0], vs[-1]))
             return out
     if keys:
-        return [Comparison(comparison_id=f"{case_id}:single-version", case_id=case_id, status="insufficient_evidence",
-                           reason="only one filing version of the fact is visible as of the cutoff",
-                           original=by_key[keys[0]][0])]
-    return [Comparison(comparison_id=f"{case_id}:none", case_id=case_id, status="insufficient_evidence",
-                       reason="no candidate fact found for the requested concept/period")]
+        return [
+            Comparison(
+                comparison_id=f"{case_id}:single-version",
+                case_id=case_id,
+                status="insufficient_evidence",
+                reason="only one filing version of the fact is visible as of the cutoff",
+                original=by_key[keys[0]][0],
+            )
+        ]
+    return [
+        Comparison(
+            comparison_id=f"{case_id}:none",
+            case_id=case_id,
+            status="insufficient_evidence",
+            reason="no candidate fact found for the requested concept/period",
+        )
+    ]

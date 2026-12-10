@@ -1,4 +1,5 @@
 """Deterministic status decision, retrieval candidate selection, citation validation and table guards."""
+
 from decimal import Decimal
 
 from src.compare_facts import compare
@@ -9,20 +10,48 @@ from src.models import Claim, Evidence, LLMReport
 from src.retrieve_evidence import candidate_documents
 from tests.test_compare import fact
 
-CASE = {"case_id": "X", "concept_hint": "total net sales", "as_of": "2025-11-01",
-        "period": {"kind": "duration", "start": "2023-10-01", "end": "2024-09-28"}}
+CASE = {
+    "case_id": "X",
+    "concept_hint": "total net sales",
+    "as_of": "2025-11-01",
+    "period": {"kind": "duration", "start": "2023-10-01", "end": "2024-09-28"},
+}
 
 
 def ev(text, acc="B", filed="2025-10-31", eid="ev-1"):
-    return Evidence(evidence_id=eid, accession=acc, url="u", filed=filed, section="10-K text block 1",
-                    locator="x.htm#block=1;char=0", text=text, sha256="s")
+    return Evidence(
+        evidence_id=eid,
+        accession=acc,
+        url="u",
+        filed=filed,
+        section="10-K text block 1",
+        locator="x.htm#block=1;char=0",
+        text=text,
+        sha256="s",
+    )
 
 
 def _cmp(delta=1_000_000):
-    o = fact("391035000000", kind="duration", start="2023-10-01", end="2024-09-28", decimals=-6, entity="Apple Inc.",
-             concept="us-gaap:Revenues")
-    r = fact(str(391035000000 + delta), kind="duration", start="2023-10-01", end="2024-09-28", decimals=-6,
-             entity="Apple Inc.", concept="us-gaap:Revenues", acc="B", filed="2025-10-31")
+    o = fact(
+        "391035000000",
+        kind="duration",
+        start="2023-10-01",
+        end="2024-09-28",
+        decimals=-6,
+        entity="Apple Inc.",
+        concept="us-gaap:Revenues",
+    )
+    r = fact(
+        str(391035000000 + delta),
+        kind="duration",
+        start="2023-10-01",
+        end="2024-09-28",
+        decimals=-6,
+        entity="Apple Inc.",
+        concept="us-gaap:Revenues",
+        acc="B",
+        filed="2025-10-31",
+    )
     return compare("X", o, r)
 
 
@@ -30,8 +59,10 @@ def test_clawback_boilerplate_does_not_confirm():
     """QA scenario: N01 with an injected +1M difference must not become confirmed_correction from 10-K cover text."""
     c = _cmp(10_000_000)
     assert c.status == "candidate_discrepancy"
-    boiler = ev("Indicate by check mark whether any of those error corrections are restatements that required a recovery "
-                "analysis of incentive-based compensation (§240.10D-1(b)). Total net sales September 28, 2024.")
+    boiler = ev(
+        "Indicate by check mark whether any of those error corrections are restatements that required a recovery "
+        "analysis of incentive-based compensation (§240.10D-1(b)). Total net sales September 28, 2024."
+    )
     legal = ev("Restated Articles of Incorporation; total net sales for September 28, 2024", eid="ev-2")
     status, lim, conf = decide(c, [boiler, legal], [], CASE)
     assert status == "insufficient_evidence" and conf == []
@@ -45,7 +76,9 @@ def test_correction_without_period_or_line_does_not_confirm():
 
 def test_specific_disclosure_confirms():
     c = _cmp(10_000_000)
-    e = ev("As of September 28, 2024 | As Previously Reported Adjustment As Restated | Total net sales 391,035 10 391,045")
+    e = ev(
+        "As of September 28, 2024 | As Previously Reported Adjustment As Restated | Total net sales 391,035 10 391,045"
+    )
     status, _, conf = decide(c, [e], [], CASE)
     assert status == "confirmed_correction" and conf == ["ev-1"]
 
@@ -58,8 +91,13 @@ def test_evidence_from_unrelated_filing_does_not_confirm():
 
 def test_single_version_is_insufficient_not_no_correction():
     from src.models import Comparison
-    c = Comparison(comparison_id="x", case_id="X", status="insufficient_evidence",
-                   reason="only one filing version of the fact is visible as of the cutoff")
+
+    c = Comparison(
+        comparison_id="x",
+        case_id="X",
+        status="insufficient_evidence",
+        reason="only one filing version of the fact is visible as of the cutoff",
+    )
     assert decide(c, [], [], CASE)[0] == "insufficient_evidence"
 
 
@@ -78,11 +116,17 @@ def test_candidate_documents_cutoff_and_old_402():
 
 def test_validate_citations_rejects_unknown_and_future():
     reg = [ev("x", eid="ev-ok"), ev("y", filed="2026-01-01", eid="ev-future")]
-    rep = LLMReport(status="confirmed_correction", claims=[Claim(statement="a", evidence_ids=["ev-ok"]),
-                                                           Claim(statement="b", evidence_ids=["ev-made-up"]),
-                                                           Claim(statement="c", evidence_ids=["ev-future"]),
-                                                           Claim(statement="d", evidence_ids=[])],
-                    missing_evidence=[], limitations=[])
+    rep = LLMReport(
+        status="confirmed_correction",
+        claims=[
+            Claim(statement="a", evidence_ids=["ev-ok"]),
+            Claim(statement="b", evidence_ids=["ev-made-up"]),
+            Claim(statement="c", evidence_ids=["ev-future"]),
+            Claim(statement="d", evidence_ids=[]),
+        ],
+        missing_evidence=[],
+        limitations=[],
+    )
     chk = validate_citations(rep, reg, "2025-11-01")
     assert not chk["ok"]
     assert {b["evidence_id"] for b in chk["unknown_or_invalid_citations"]} == {"ev-made-up", "ev-future"}
@@ -118,6 +162,7 @@ def test_non_reliance_notice_blocks_no_correction():
 
 def test_custom_restated_member_is_corrected_total():
     from src.extract_facts import _role
+
     assert _role({"srt:RestatementAxis": "bntc:AsRestatedMember"}) == "as_reported"
     assert _role({"srt:RestatementAxis": "anna:AsCorrectedMember"}) == "as_reported"
     assert _role({"srt:RestatementAxis": "srt:RestatementAdjustmentMember"}) == "adjustment"
@@ -129,10 +174,11 @@ def test_nci_tag_conflict_flag():
     from decimal import Decimal as D
 
     from src.extract_facts import nci_tag_conflict
-    assert nci_tag_conflict(D("-64891096"), D("-64891096"), D("-1220148"))          # Camber: group total tagged as parent
+
+    assert nci_tag_conflict(D("-64891096"), D("-64891096"), D("-1220148"))  # Camber: group total tagged as parent
     assert nci_tag_conflict(D("-63670948"), D("-64891096"), D("-1220148")) is None  # correct tagging
-    assert nci_tag_conflict(D("-100"), D("-100"), D("0")) is None                   # no NCI: equality is expected
-    assert nci_tag_conflict(D("-100"), None, D("-5")) is None                       # no ProfitLoss tagged: cannot check
+    assert nci_tag_conflict(D("-100"), D("-100"), D("0")) is None  # no NCI: equality is expected
+    assert nci_tag_conflict(D("-100"), None, D("-5")) is None  # no ProfitLoss tagged: cannot check
 
 
 def test_flagged_fact_blocks_confirmation():
@@ -147,6 +193,7 @@ def test_flagged_fact_blocks_confirmation():
 def test_profitloss_pair_with_nci_flag_is_insufficient():
     """SPEC-001 1.2: a pair built on the ProfitLoss fallback while NCI is nonzero never yields a delta answer."""
     from src.extract_facts import nci_flags
+
     o = fact("-63944509", decimals=0, concept="us-gaap:ProfitLoss")
     r = fact("-64891096", decimals=0, concept="us-gaap:ProfitLoss", acc="B", filed="2025-04-30")
     r.quality_flags = nci_flags("us-gaap:ProfitLoss", r.value, r.value, Decimal("-1220148"))

@@ -13,6 +13,7 @@ How it works:
   filing date, document sha256, block index and character offset: these are the local locators.
 - `withhold=True` returns an empty registry (abstention test).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -26,9 +27,20 @@ from .sec_client import SecClient
 
 MAX_DOCS = 8
 MAX_CHUNKS = 12
-CORRECTION_TERMS = [r"restat\w*", r"correct(ion|ed|ing)?", r"\berrors?\b", r"previously reported", r"non-reliance",
-                    r"should no longer be relied", r"item 4\.02", r"immaterial", r"misstat\w*", r"as corrected",
-                    r"revision", r"adjustments? to"]
+CORRECTION_TERMS = [
+    r"restat\w*",
+    r"correct(ion|ed|ing)?",
+    r"\berrors?\b",
+    r"previously reported",
+    r"non-reliance",
+    r"should no longer be relied",
+    r"item 4\.02",
+    r"immaterial",
+    r"misstat\w*",
+    r"as corrected",
+    r"revision",
+    r"adjustments? to",
+]
 
 
 def _blocks(html: bytes) -> list[tuple[str, str, int]]:
@@ -70,7 +82,9 @@ def _blocks(html: bytes) -> list[tuple[str, str, int]]:
     return out
 
 
-def candidate_documents(filings: list[dict], fact_accessions: set[str], period_end: str, as_of: str) -> tuple[list[dict], list[dict]]:
+def candidate_documents(
+    filings: list[dict], fact_accessions: set[str], period_end: str, as_of: str
+) -> tuple[list[dict], list[dict]]:
     sel, exc = [], []
     for f in filings:
         if f["filed"] < period_end:
@@ -89,12 +103,16 @@ def candidate_documents(filings: list[dict], fact_accessions: set[str], period_e
     return sel, exc
 
 
-def retrieve(client: SecClient, cik: str, case: dict, filings: list[dict], fact_accessions: set[str],
-             withhold: bool = False) -> tuple[list[Evidence], dict]:
+def retrieve(
+    client: SecClient, cik: str, case: dict, filings: list[dict], fact_accessions: set[str], withhold: bool = False
+) -> tuple[list[Evidence], dict]:
     docs, excluded = candidate_documents(filings, fact_accessions, case["period"]["end"], case["as_of"])
-    trace = {"candidate_docs": [(d["accession"], d["form"], d["filed"], d["why"]) for d in docs],
-             "excluded_docs": [(d["accession"], d["form"], d["filed"], d["excluded_reason"]) for d in excluded],
-             "withheld": withhold, "scored": []}
+    trace = {
+        "candidate_docs": [(d["accession"], d["form"], d["filed"], d["why"]) for d in docs],
+        "excluded_docs": [(d["accession"], d["form"], d["filed"], d["excluded_reason"]) for d in excluded],
+        "withheld": withhold,
+        "scored": [],
+    }
     if withhold:
         return [], trace
     concept_terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
@@ -114,8 +132,19 @@ def retrieve(client: SecClient, cik: str, case: dict, filings: list[dict], fact_
     ev = []
     for score, d, bi, kind, text, off, sha in scored[:MAX_CHUNKS]:
         eid = "ev-" + hashlib.sha1(f"{d['accession']}:{bi}".encode()).hexdigest()[:10]
-        ev.append(Evidence(evidence_id=eid, accession=d["accession"], url=filing_doc_url(cik, d["accession"], d["primary_doc"]),
-                           filed=d["filed"], section=f"{d['form']} {kind} block {bi}",
-                           locator=f"{d['primary_doc']}#block={bi};char={off}", text=text[:1500], sha256=sha))
-        trace["scored"].append({"evidence_id": eid, "score": score, "accession": d["accession"], "block": bi, "kind": kind})
+        ev.append(
+            Evidence(
+                evidence_id=eid,
+                accession=d["accession"],
+                url=filing_doc_url(cik, d["accession"], d["primary_doc"]),
+                filed=d["filed"],
+                section=f"{d['form']} {kind} block {bi}",
+                locator=f"{d['primary_doc']}#block={bi};char={off}",
+                text=text[:1500],
+                sha256=sha,
+            )
+        )
+        trace["scored"].append(
+            {"evidence_id": eid, "score": score, "accession": d["accession"], "block": bi, "kind": kind}
+        )
     return ev, trace

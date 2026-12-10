@@ -11,6 +11,7 @@ How it works:
 - Offline mode (`offline=True`) never touches the network: a cache miss raises `OfflineMiss`.
 - Every attempt (hit or miss) is appended to results/fetch_log.jsonl.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -152,7 +153,7 @@ class SecClient:
                 if attempt >= 3:
                     self._save_index()
                     raise
-                time.sleep(2 ** attempt)
+                time.sleep(2**attempt)
                 continue
             self._log(url=url, status=r.status_code, cache="miss", attempt=attempt)
             if r.status_code in (403, 429) or r.status_code >= 500:
@@ -162,21 +163,29 @@ class SecClient:
                         raise SecBlocked(f"{r.status_code} persisted for {url}")
                     r.raise_for_status()
                 ra = r.headers.get("Retry-After")
-                time.sleep(min(float(ra), 60) if ra and ra.isdigit() else 2 ** attempt * 2)
+                time.sleep(min(float(ra), 60) if ra and ra.isdigit() else 2**attempt * 2)
                 continue
             break
 
         if r.status_code != 200:
             self._save_index()
             self._log(url=url, status=r.status_code, cache="miss", note="non-200 not cached")
-            return FetchResult(url, r.status_code, r.content, hashlib.sha256(r.content).hexdigest(), _now(), False, path)
+            return FetchResult(
+                url, r.status_code, r.content, hashlib.sha256(r.content).hexdigest(), _now(), False, path
+            )
 
         content = r.content
         sha = hashlib.sha256(content).hexdigest()
         path.write_bytes(content)
         ts = _now()
-        self._index[key] = {"url": url, "status": 200, "sha256": sha, "retrieved_at": ts,
-                            "content_type": r.headers.get("content-type"), "bytes": len(content)}
+        self._index[key] = {
+            "url": url,
+            "status": 200,
+            "sha256": sha,
+            "retrieved_at": ts,
+            "content_type": r.headers.get("content-type"),
+            "bytes": len(content),
+        }
         self._save_index()
         return FetchResult(url, 200, content, sha, ts, False, path)
 

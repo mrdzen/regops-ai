@@ -5,6 +5,7 @@ Values come from the string `value` field into Decimal (never `numeric_value`, w
 Units are resolved from the instance's unit definitions to measures (e.g. iso4217:USD), as the own
 parser does; the dataframe's `unit_ref` is only the filer-chosen unit id.
 """
+
 from __future__ import annotations
 
 import warnings
@@ -35,6 +36,7 @@ def _measure(units: dict, ref):
 
 def parse_instance(path: Path) -> list[RawFact]:
     from edgar.xbrl import XBRL
+
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         x = XBRL.from_files(instance_file=path)
@@ -57,8 +59,19 @@ def parse_instance(path: Path) -> list[RawFact]:
         except ValueError:
             dec = None
         inst = _s(r.get("period_instant"))
-        out.append(RawFact(qname=r["concept"], context=f"{r.get('period_key')}|{sorted(dims.items())}",
-                           kind="instant" if inst else "duration", start=None if inst else _s(r.get("period_start")),
-                           end=inst or _s(r.get("period_end")), dims=dims, unit=_measure(units, r.get("unit_ref")),
-                           decimals=dec, raw=str(raw), value=v, fact_id=_s(r.get("fact_id"))))
+        out.append(
+            RawFact(
+                qname=r["concept"],
+                context=f"{r.get('period_key')}|{sorted(dims.items())}",
+                kind="instant" if inst else "duration",
+                start=None if inst else _s(r.get("period_start")),
+                end=inst or _s(r.get("period_end")),
+                dims=dims,
+                unit=_measure(units, r.get("unit_ref")),
+                decimals=dec,
+                raw=str(raw),
+                value=v,
+                fact_id=_s(r.get("fact_id")),
+            )
+        )
     return out

@@ -17,6 +17,7 @@ How it works (per case):
 The concept hint is mapped to a small list of candidate us-gaap QNames (CONCEPT_CANDIDATES); this is
 an explicit, documented limitation, not a general taxonomy mapper.
 """
+
 from __future__ import annotations
 
 import json
@@ -35,22 +36,34 @@ def parse_instance(path):
     """XBRL fact source; default EdgarTools adapter; XBRL_BACKEND=own uses the lxml parser (same RawFact output)."""
     if os.getenv("XBRL_BACKEND", "edgartools").lower() == "edgartools":
         from .xbrl_edgartools import parse_instance as et
+
         return et(path)
     return _own_parse_instance(path)
+
 
 # MVP support matrix (SPEC-001): only net income (loss) is verified (NetIncomeLoss, with the ProfitLoss fallback
 # guarded by `nci_flags`). The other entries are UNVERIFIED: kept for the spike cases, not offered in a catalog.
 CONCEPT_CANDIDATES: dict[str, list[str]] = {
-    "accrued liabilities": ["us-gaap:AccruedLiabilitiesCurrent", "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
-                            "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent"],
+    "accrued liabilities": [
+        "us-gaap:AccruedLiabilitiesCurrent",
+        "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+        "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+    ],
     "net income (loss)": ["us-gaap:NetIncomeLoss", "us-gaap:ProfitLoss"],
     "net loss": ["us-gaap:NetIncomeLoss", "us-gaap:ProfitLoss"],
     "total net sales": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:Revenues"],
     "revenue": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:Revenues"],
 }
 RESTATEMENT_AXIS = "srt:RestatementAxis"
-SCOPE_AXES = ("ConsolidationItemsAxis", "StatementBusinessSegmentsAxis", "SegmentReportingInformation",
-              "StatementGeographicalAxis", "ProductOrServiceAxis", "LegalEntityAxis", "StatementEquityComponentsAxis")
+SCOPE_AXES = (
+    "ConsolidationItemsAxis",
+    "StatementBusinessSegmentsAxis",
+    "SegmentReportingInformation",
+    "StatementGeographicalAxis",
+    "ProductOrServiceAxis",
+    "LegalEntityAxis",
+    "StatementEquityComponentsAxis",
+)
 PERIODIC = {"10-K", "10-K/A", "10-Q", "10-Q/A"}
 
 
@@ -88,7 +101,9 @@ def discover_filings(rows: list[dict], period: dict, as_of: str, cap: int = 8) -
     return selected, excluded
 
 
-def from_companyfacts(cf: dict, cik: str, concepts: list[str], period: dict, as_of: str, sha: str) -> list[FinancialFact]:
+def from_companyfacts(
+    cf: dict, cik: str, concepts: list[str], period: dict, as_of: str, sha: str
+) -> list[FinancialFact]:
     out = []
     for qn in concepts:
         ns, name = qn.split(":")
@@ -101,14 +116,28 @@ def from_companyfacts(cf: dict, cik: str, concepts: list[str], period: dict, as_
                     continue
                 if f["filed"] > as_of:  # point-in-time: future versions are dropped before anything else
                     continue
-                out.append(FinancialFact(
-                    cik=cik, concept=qn, period=Period(**period), unit=unit, scope=None, dimensions=None,
-                    accounting_basis="US-GAAP" if ns == "us-gaap" else None, value=Decimal(str(f["val"])),
-                    raw_value=str(f["val"]), source=Source(
-                        accession=f["accn"], form=f["form"], filed=f["filed"],
-                        url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json",
-                        locator=f"companyfacts:{qn}:{unit}:{f['accn']}:{f.get('frame')}", sha256=sha,
-                        method="companyfacts")))
+                out.append(
+                    FinancialFact(
+                        cik=cik,
+                        concept=qn,
+                        period=Period(**period),
+                        unit=unit,
+                        scope=None,
+                        dimensions=None,
+                        accounting_basis="US-GAAP" if ns == "us-gaap" else None,
+                        value=Decimal(str(f["val"])),
+                        raw_value=str(f["val"]),
+                        source=Source(
+                            accession=f["accn"],
+                            form=f["form"],
+                            filed=f["filed"],
+                            url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json",
+                            locator=f"companyfacts:{qn}:{unit}:{f['accn']}:{f.get('frame')}",
+                            sha256=sha,
+                            method="companyfacts",
+                        ),
+                    )
+                )
     return out
 
 
@@ -132,9 +161,11 @@ def _scope(dims: dict[str, str]) -> str | None:
     return "consolidated"
 
 
-NCI_CONCEPTS = ("us-gaap:NetIncomeLossAttributableToNoncontrollingInterest",
-                "us-gaap:IncomeLossAttributableToNoncontrollingInterest",
-                "us-gaap:MinorityInterestInNetIncomeLossOfConsolidatedEntities")
+NCI_CONCEPTS = (
+    "us-gaap:NetIncomeLossAttributableToNoncontrollingInterest",
+    "us-gaap:IncomeLossAttributableToNoncontrollingInterest",
+    "us-gaap:MinorityInterestInNetIncomeLossOfConsolidatedEntities",
+)
 
 
 def nci_tag_conflict(value, profit_loss, nci) -> str | None:
@@ -144,8 +175,10 @@ def nci_tag_conflict(value, profit_loss, nci) -> str | None:
     if nci is None or profit_loss is None or nci == 0:
         return None
     if value == profit_loss:
-        return (f"nci_tag_conflict: NetIncomeLoss {value} equals consolidated ProfitLoss while noncontrolling interest is "
-                f"{nci}; the tagged value likely includes the noncontrolling interest")
+        return (
+            f"nci_tag_conflict: NetIncomeLoss {value} equals consolidated ProfitLoss while noncontrolling interest is "
+            f"{nci}; the tagged value likely includes the noncontrolling interest"
+        )
     return None
 
 
@@ -169,13 +202,17 @@ def nci_flags(qname: str, value, profit_loss, nci, profit_tagged: bool | None = 
     if profit_tagged is None:
         profit_tagged = profit_loss is not None
     if qname == "us-gaap:ProfitLoss":
-        return [f"profitloss_includes_nci: ProfitLoss {value} includes noncontrolling interest {nci}; it is not net "
-                f"income attributable to the parent"]
+        return [
+            f"profitloss_includes_nci: ProfitLoss {value} includes noncontrolling interest {nci}; it is not net "
+            f"income attributable to the parent"
+        ]
     if qname != "us-gaap:NetIncomeLoss":
         return []
     if not profit_tagged:
-        return [f"nci_unverifiable: noncontrolling interest is {nci} but ProfitLoss is not tagged, so NetIncomeLoss "
-                f"{value} cannot be checked against the group total"]
+        return [
+            f"nci_unverifiable: noncontrolling interest is {nci} but ProfitLoss is not tagged, so NetIncomeLoss "
+            f"{value} cannot be checked against the group total"
+        ]
     flag = nci_tag_conflict(value, profit_loss, nci)
     return [flag] if flag else []
 
@@ -185,12 +222,21 @@ def html_row_nci_flags(label: str, nci) -> list[str]:
     "Net loss" / "Net income (loss)" row may be the group total. `nci` None = filing not XBRL-parsed (unknown). Pure."""
     if nci is None or nci == 0:
         return []
-    return [f'html_row_nci: the "{label}" row may include noncontrolling interest {nci}; it is not verified as net '
-            f"income attributable to the parent"]
+    return [
+        f'html_row_nci: the "{label}" row may include noncontrolling interest {nci}; it is not verified as net '
+        f"income attributable to the parent"
+    ]
 
 
-def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[str], period: dict,
-                     case_id: str, nci_out: dict | None = None) -> list[FinancialFact]:
+def from_filing_xbrl(
+    client: SecClient,
+    cik: str,
+    filing: dict,
+    concepts: list[str],
+    period: dict,
+    case_id: str,
+    nci_out: dict | None = None,
+) -> list[FinancialFact]:
     """`nci_out`, if given, receives {accession: NCI value of the period without dimensions} when the filing tags one."""
     files = fetch_xbrl_files(client, cik, filing, case_id)
     res = files.get("_htm.xml")
@@ -200,8 +246,16 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
     entity = registrant_name(inst)
     seen, out = set(), []
     raw = parse_instance(inst)
-    same_period = [f for f in raw if f.kind == period["kind"] and f.end == period["end"] and f.start == period.get("start")
-                   and f.unit and "USD" in f.unit and "shares" not in f.unit]
+    same_period = [
+        f
+        for f in raw
+        if f.kind == period["kind"]
+        and f.end == period["end"]
+        and f.start == period.get("start")
+        and f.unit
+        and "USD" in f.unit
+        and "shares" not in f.unit
+    ]
     # ProfitLoss and NCI of the period: by exact dimensions, and by base dimensions (without the restatement axis)
     profit, profit_lines, nci, nci_base = {}, set(), {}, {}
     for f in same_period:
@@ -215,7 +269,12 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
     if nci_out is not None and nci.get(()) is not None:
         nci_out[filing["accession"]] = nci[()]
     for f in raw:
-        if f.qname not in concepts or f.kind != period["kind"] or f.end != period["end"] or f.start != period.get("start"):
+        if (
+            f.qname not in concepts
+            or f.kind != period["kind"]
+            or f.end != period["end"]
+            or f.start != period.get("start")
+        ):
             continue
         if not f.unit or "USD" not in f.unit or "shares" in f.unit:
             continue
@@ -225,15 +284,36 @@ def from_filing_xbrl(client: SecClient, cik: str, filing: dict, concepts: list[s
         seen.add(key)
         dk, bk = tuple(sorted(f.dims.items())), base_dims_key(f.dims)
         base = dict(bk)
-        flags = nci_flags(f.qname, f.value, profit.get(dk), nci.get(dk, nci_base.get(bk)), profit_tagged=bk in profit_lines)
-        out.append(FinancialFact(quality_flags=flags,
-            cik=cik, entity=entity, concept=f.qname, period=Period(**period), unit="USD", scope=_scope(base), dimensions=base,
-            accounting_basis="US-GAAP", value=f.value, raw_value=f.raw, decimals=f.decimals, role=_role(f.dims),
-            source=Source(accession=filing["accession"], form=filing["form"], filed=filing["filed"],
-                          url=res.url,  # the XBRL instance actually parsed; sha256 below is of this file
-                          locator=f"xbrl:{inst_name}#{f.fact_id or f.context}"
-                                  + (f"[{RESTATEMENT_AXIS}={f.dims[RESTATEMENT_AXIS]}]" if RESTATEMENT_AXIS in f.dims else ""),
-                          sha256=sha, method="filing_xbrl")))
+        flags = nci_flags(
+            f.qname, f.value, profit.get(dk), nci.get(dk, nci_base.get(bk)), profit_tagged=bk in profit_lines
+        )
+        out.append(
+            FinancialFact(
+                quality_flags=flags,
+                cik=cik,
+                entity=entity,
+                concept=f.qname,
+                period=Period(**period),
+                unit="USD",
+                scope=_scope(base),
+                dimensions=base,
+                accounting_basis="US-GAAP",
+                value=f.value,
+                raw_value=f.raw,
+                decimals=f.decimals,
+                role=_role(f.dims),
+                source=Source(
+                    accession=filing["accession"],
+                    form=filing["form"],
+                    filed=filing["filed"],
+                    url=res.url,  # the XBRL instance actually parsed; sha256 below is of this file
+                    locator=f"xbrl:{inst_name}#{f.fact_id or f.context}"
+                    + (f"[{RESTATEMENT_AXIS}={f.dims[RESTATEMENT_AXIS]}]" if RESTATEMENT_AXIS in f.dims else ""),
+                    sha256=sha,
+                    method="filing_xbrl",
+                ),
+            )
+        )
     return out
 
 
@@ -253,15 +333,29 @@ def extract_case(case: dict, client: SecClient) -> dict:
         trace["methods"].setdefault("companyfacts", 0)
         trace["methods"]["companyfacts"] += len(cff)
         sel, exc = discover_filings(rows, p, as_of)
-        trace["discovery"].append({"period": p, "selected": [s["accession"] + " " + s["form"] + " " + s["filed"] for s in sel],
-                                   "excluded_count": len(exc),
-                                   "excluded_sample": [(e["accession"], e["form"], e["filed"], e["excluded_reason"]) for e in exc
-                                                       if e["excluded_reason"] == "filed after as_of"][:10]})
+        trace["discovery"].append(
+            {
+                "period": p,
+                "selected": [s["accession"] + " " + s["form"] + " " + s["filed"] for s in sel],
+                "excluded_count": len(exc),
+                "excluded_sample": [
+                    (e["accession"], e["form"], e["filed"], e["excluded_reason"])
+                    for e in exc
+                    if e["excluded_reason"] == "filed after as_of"
+                ][:10],
+            }
+        )
         for filing in sel:
-            ff = from_filing_xbrl(client, cik, filing, concepts, p, case["case_id"],
-                                  nci_out=nci_by_accession if p == period else None)
+            ff = from_filing_xbrl(
+                client, cik, filing, concepts, p, case["case_id"], nci_out=nci_by_accession if p == period else None
+            )
             facts += ff
             trace["methods"].setdefault("filing_xbrl", 0)
             trace["methods"]["filing_xbrl"] += len(ff)
-    return {"facts": facts, "trace": trace, "filings": rows, "nci_by_accession": nci_by_accession,
-            "former_names": meta.get("former_names", [])}
+    return {
+        "facts": facts,
+        "trace": trace,
+        "filings": rows,
+        "nci_by_accession": nci_by_accession,
+        "former_names": meta.get("former_names", []),
+    }

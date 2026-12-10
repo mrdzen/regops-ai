@@ -15,6 +15,7 @@ How it works:
 Nothing here invents numbers: only cells present in the source are returned, with table index and row
 index as the locator.
 """
+
 from __future__ import annotations
 
 import re
@@ -26,8 +27,10 @@ import warnings
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 NUM = re.compile(r"^\(?-?\$?\s*\(?[\d,]+(\.\d+)?\)?$")
-PERIOD = re.compile(r"(?i)(three|six|nine|twelve)\s+months\s+ended\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})|"
-                    r"(year)\s+ended\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})")
+PERIOD = re.compile(
+    r"(?i)(three|six|nine|twelve)\s+months\s+ended\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})|"
+    r"(year)\s+ended\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})"
+)
 
 
 def _norm(s: str) -> str:
@@ -93,10 +96,22 @@ def correction_table_rows(html: bytes | str, label: str) -> list[dict]:
             continue
         ri, r = hit
         nums = [parse_number(c) for c in r[1:]]
-        cols = [c.lower() for c in re.findall(r"(?i)previously reported|originally reported|correction|adjustments?|as corrected|as restated|restated|as revised", head)]
+        cols = [
+            c.lower()
+            for c in re.findall(
+                r"(?i)previously reported|originally reported|correction|adjustments?|as corrected|as restated|restated|as revised",
+                head,
+            )
+        ]
         role_of = []
         for c in cols:
-            role = "prev" if ("previously" in c or "originally" in c) else "adj" if c.startswith(("correction", "adjust")) else "corr"
+            role = (
+                "prev"
+                if ("previously" in c or "originally" in c)
+                else "adj"
+                if c.startswith(("correction", "adjust"))
+                else "corr"
+            )
             if role not in role_of:
                 role_of.append(role)
         if len(nums) < 3 or any(n is None for n in nums[:3]) or sorted(role_of[:3]) != ["adj", "corr", "prev"]:
@@ -104,10 +119,22 @@ def correction_table_rows(html: bytes | str, label: str) -> list[dict]:
         scale = 3 if re.search(r"in thousands", head) else 6 if re.search(r"in millions", head) else 0
         vals = {role_of[i]: nums[i] * (Decimal(10) ** scale) for i in range(3)}
         m = PERIOD.search(_header_text(t))
-        out.append({"table_index": ti, "row_index": ri, "row_label": r[0], "cells": r[1:4],
-                    "previously_reported": vals["prev"], "adjustment": vals["adj"], "as_corrected": vals["corr"],
-                    "column_roles": role_of[:3], "scale": scale, "foots": vals["prev"] + vals["adj"] == vals["corr"],
-                    "period_phrase": m.group(0) if m else None, "header": _header_text(t)[:300]})
+        out.append(
+            {
+                "table_index": ti,
+                "row_index": ri,
+                "row_label": r[0],
+                "cells": r[1:4],
+                "previously_reported": vals["prev"],
+                "adjustment": vals["adj"],
+                "as_corrected": vals["corr"],
+                "column_roles": role_of[:3],
+                "scale": scale,
+                "foots": vals["prev"] + vals["adj"] == vals["corr"],
+                "period_phrase": m.group(0) if m else None,
+                "header": _header_text(t)[:300],
+            }
+        )
     return out
 
 
@@ -123,20 +150,48 @@ def statement_row(html: bytes | str, label: str, header_must: list[str]) -> list
             continue
         ri, r = hit
         vals = [parse_number(c) for c in r[1:]]
-        out.append({"table_index": ti, "row_index": ri, "row_label": r[0], "cells": r[1:], "values": vals,
-                    "header": _header_text(t)[:300]})
+        out.append(
+            {
+                "table_index": ti,
+                "row_index": ri,
+                "row_label": r[0],
+                "cells": r[1:],
+                "values": vals,
+                "header": _header_text(t)[:300],
+            }
+        )
     return out
 
 
 PERIOD_START = {"three": 3, "six": 6, "nine": 9, "twelve": 12, "year": 12}
-MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
-                                       "september", "october", "november", "december"], 1)}
+MONTHS = {
+    m: i
+    for i, m in enumerate(
+        [
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december",
+        ],
+        1,
+    )
+}
 
 
 def period_from_phrase(phrase: str) -> dict | None:
     """'Nine Months Ended September 30, 2024' -> duration 2024-01-01..2024-09-30 (assumes the period
     ends on a month end and starts on the first day of the month N-1 months earlier)."""
-    m = re.match(r"(?i)(three|six|nine|twelve|year)\s+(?:months\s+)?ended\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})", phrase)
+    m = re.match(
+        r"(?i)(three|six|nine|twelve|year)\s+(?:months\s+)?ended\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})", phrase
+    )
     if not m:
         return None
     n = PERIOD_START[m.group(1).lower()]
