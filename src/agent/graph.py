@@ -33,6 +33,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Checkpointer
 from pydantic import ValidationError
 
+from ..chat_model import estimate_tokens, usage_tokens
 from ..investigate import AS_OF_CONVENTION, baseline, decide
 from ..models import Case, Evidence
 from ..sec_client import SecClient, write_atomic
@@ -43,7 +44,6 @@ from .budget import (
     charge_model_call,
     check_model_call,
     check_tool_call,
-    estimate_tokens,
     new_counters,
 )
 from .prompts import (
@@ -84,14 +84,6 @@ class Runtime:
 
 def _chars(messages: list[BaseMessage]) -> int:
     return sum(len(str(m.content)) + len(dumps(getattr(m, "tool_calls", None) or "")) for m in messages)
-
-
-def _usage(msg: BaseMessage, est_input: int) -> tuple[int, int]:
-    """Actual token usage, or a conservative estimate when the provider returns none."""
-    u = getattr(msg, "usage_metadata", None)
-    if u:
-        return int(u.get("input_tokens", 0)), int(u.get("output_tokens", 0))
-    return est_input, estimate_tokens(len(str(msg.content)) + len(dumps(getattr(msg, "tool_calls", None) or "")))
 
 
 def _registry(state: InvestigationState) -> list[Evidence]:
@@ -265,7 +257,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
             return budget_stop(detail)
         c["cycles"] += 1
         ai = rt.model.bind_tools(TOOL_SPECS).invoke(msgs)
-        charge_model_call(c, prices, *_usage(ai, est))
+        charge_model_call(c, prices, *usage_tokens(ai, est))
         msgs.append(ai)
         upd: dict[str, Any] = {"messages": msgs, "counters": c}
         if not getattr(ai, "tool_calls", None):
@@ -349,7 +341,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
         if detail := check_model_call(c, limits, prices, est, rt.clock()):
             return {"draft": {"note": f"no explanation: {detail}"}}
         ai = rt.model.bind_tools([SUBMIT_REPORT_SPEC], tool_choice="submit_report").invoke(msgs)
-        charge_model_call(c, prices, *_usage(ai, est))
+        charge_model_call(c, prices, *usage_tokens(ai, est))
         calls = [tc for tc in getattr(ai, "tool_calls", None) or [] if tc["name"] == "submit_report"]
         if not calls:
             return {"counters": c, "draft": {"note": "model returned no report"}}

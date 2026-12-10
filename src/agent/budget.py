@@ -8,7 +8,6 @@ is used for checks and costs, and the report says the prices were not known. Mon
 
 from __future__ import annotations
 
-import math
 import os
 from dataclasses import dataclass
 from decimal import Decimal
@@ -66,10 +65,6 @@ def new_counters(started_at: float) -> Counters:
         "cost_usd": Decimal(0),
         "started_at": started_at,
     }
-
-
-def estimate_tokens(chars: int) -> int:
-    return math.ceil(chars / 3.5)
 
 
 def time_left(c: Counters, limits: Limits, now: float) -> str | None:

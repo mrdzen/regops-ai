@@ -234,9 +234,15 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   time from the run's start, so a run resumed after a long gap stops with `timeout` and still writes its report.
 
 ### Phase 4: Live model and the seen development batch
-- 4.1 `src/chat_model.py` (LangChain `ChatOpenAI` factory, token and cost accounting from response usage, pre-call
+- [x] 4.1 `src/chat_model.py` (LangChain `ChatOpenAI` factory, token and cost accounting from response usage, pre-call
   budget check with the price ceiling), `src/agent/run.py` CLI — tests: cost accounting and the pre-call refusal
   with the fake model; `--mode offline --model live` refused.
+- Design details settled in 4.1: `src/chat_model.py` builds `ChatOpenAI` (output capped at `max_output_tokens`,
+  `store=False`, one retry, 60 s timeout) and reads token usage from the response (estimate when absent); the token
+  estimate moved there from `budget.py` so phase 5 can share it. The CLI refuses a live-model batch whose worst case
+  (cases x per-run cost limit) exceeds `--batch-usd` (default: one run's limit), refuses `--run-id` with several
+  cases or without `DATABASE_URL`, and prices a fake model at zero. `--all`, repeated `--case`, `--no-checkpoint`,
+  `--out` and `--results-dir` added; a failing case is written as `<case>.<mode>.error.json`, as in baseline A.
 - 4.2 Live batch 1, **asked for first**: E10, E13, E16, E45, two confirmed cases and two Item 4.02 refusals; ceiling
   $1.60 and 120 new SEC requests. Review each trace and each flip against its passage (never against golden files).
 - 4.3 Prompt or tool fixes from 4.2 with tests; at most one more asked-for batch.
@@ -284,6 +290,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
 | 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
 | 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
+| 4. Live model and the seen batch | In progress | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 waits for approval |
 
 ## Changelog
 
@@ -291,6 +298,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 4.1 done: live chat-model factory and the agent CLI; live batch not run
 - Phase 3 done: resume and replay by `run_id` with the PostgreSQL checkpointer
 - Phase 2 done: graph, budgets, stop reasons, final gate, shared `investigate.baseline()`; shared `no_network` test fixture
 - Phase 1 done: five read-only tools and keyword search; `get_evidence` takes block references; index pages excluded
