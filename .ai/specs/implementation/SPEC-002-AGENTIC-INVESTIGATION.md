@@ -4,7 +4,8 @@ Status: Ready
 Date: 2026-12-09
 
 Product spec: `.ai/specs/PRODUCT.md` §4 (workflow), §7 (strategies A/B/C), §9
-Builds on: Git tag `baseline-a-v1.1` (frozen deterministic pipeline, strategy A)
+Builds on: Git tag `baseline-a-v1.1` (frozen deterministic pipeline, strategy A, after SPEC-000; same answers as
+`baseline-a-v1`)
 
 ## TLDR
 
@@ -254,6 +255,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 ## Done Criteria
 
 - `uv run pytest -q` green; skips stated; PostgreSQL-backed tests run in CI.
+- `ruff check .`, `ruff format --check .` and `mypy` clean with no new exceptions; `src/agent/` fully typed (SPEC-000).
 - Offline replay of the four seen case files with `--no-llm` identical to `baseline-a-v1.1` (statuses, deltas, pairs,
   limitations).
 - Agent run over `cases.json` with the "stop immediately" fake model reproduces every baseline status.
@@ -276,6 +278,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Q2 resolved: LangGraph plus LangChain for model and tools (first answer "no LangChain wrappers" revised)
 - Q3 resolved: PostgreSQL checkpointer now
 - Status: Ready; `investigate.baseline()` extraction approved
+- Rebased on `baseline-a-v1.1` (SPEC-000 merged meanwhile); ruff / mypy added to Done Criteria
 - Open Questions closed; design, predictions, phases and risks written
 - Q10 resolved: strategy B not built here; decision moved to SPEC-004
 - Q9 resolved: seen cases only, fake model in CI, live batches on request
