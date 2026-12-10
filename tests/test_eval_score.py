@@ -196,11 +196,13 @@ def test_score_run_counts_add_up_and_a_result_outside_golden_raises() -> None:
 # --- 1.2 eval3 regression -------------------------------------------------------------------------------------------
 
 
-@pytest.mark.skipif(not (EVAL3 / "golden.json").exists(), reason="eval3 record not present")
+@pytest.mark.skipif(not (EVAL3 / "score.json").exists(), reason="eval3 record not present")
 def test_scorer_reproduces_the_eval3_score() -> None:
-    golden = ev.load_eval_golden(EVAL3 / "golden.json")
-    score = ev.score_run(golden, ev.load_run(EVAL3 / "results"))
+    # Golden files are read only by src/evaluate.py: rebuild the two golden fields scoring uses (expected, delta)
+    # from the stored eval3 score instead of opening eval3/golden.json.
     stored = json.loads((EVAL3 / "score.json").read_text(encoding="utf-8"))["cases"]
+    golden = {cid: gold(want["expected"], want["golden_delta"]) for cid, want in stored.items()}
+    score = ev.score_run(golden, ev.load_run(EVAL3 / "results"))
     assert len(stored) == 25 and set(score["cases"]) == set(stored)
     keys = ("expected", "system", "golden_delta", "system_delta", "outcome")
     for cid, want in stored.items():
