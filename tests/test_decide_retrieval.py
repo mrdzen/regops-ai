@@ -106,7 +106,8 @@ def test_table_that_does_not_foot_is_flagged():
 
 
 def test_non_reliance_notice_blocks_no_correction():
-    o = fact("100000", decimals=0); r = fact("100000", decimals=0, acc="B", filed="2025-10-31")
+    o = fact("100000", decimals=0)
+    r = fact("100000", decimals=0, acc="B", filed="2025-10-31")
     c = compare("X", o, r)
     assert c.status == "no_correction_found"
     notice = [{"accession": "N", "form": "8-K", "filed": "2025-05-01", "items": "4.02"}]
@@ -126,6 +127,7 @@ def test_custom_restated_member_is_corrected_total():
 
 def test_nci_tag_conflict_flag():
     from decimal import Decimal as D
+
     from src.extract_facts import nci_tag_conflict
     assert nci_tag_conflict(D("-64891096"), D("-64891096"), D("-1220148"))          # Camber: group total tagged as parent
     assert nci_tag_conflict(D("-63670948"), D("-64891096"), D("-1220148")) is None  # correct tagging

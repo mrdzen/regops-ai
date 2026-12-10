@@ -4,7 +4,6 @@ import ast
 import hashlib
 import json
 import socket
-from decimal import Decimal
 from pathlib import Path
 
 import pytest

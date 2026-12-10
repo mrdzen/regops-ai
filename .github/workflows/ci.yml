@@ -38,6 +38,12 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --frozen
 
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Type check
+        run: uv run mypy
+
       # fixtures/raw/ is gitignored, so fixture-backed tests skip here; -rs prints each skip reason.
       - name: Run tests
         run: uv run pytest -q -rs

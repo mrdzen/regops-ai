@@ -14,5 +14,50 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "lxml-stubs>=0.5.1",
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["spikes", "fixtures"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, B bugbear, UP pyupgrade.
+select = ["E", "W", "F", "I", "B", "UP"]
+# E501: line length is left to `ruff format`.
+ignore = ["E501"]
+
+# Baseline of findings that predate the linter (2026-12-10). `src/` was left untouched when the linter was added;
+# delete an entry in the same change that fixes it. Do not add entries for new code.
+[tool.ruff.lint.per-file-ignores]
+"src/compare_facts.py" = ["UP035", "UP047"]
+"src/extract_facts.py" = ["I001", "F401"]
+"src/fetch_filings.py" = ["F401", "B007", "E402"]
+"src/html_tables.py" = ["I001"]
+"src/investigate.py" = ["E731", "B023", "UP017"]
+"src/llm.py" = ["E741", "UP017"]
+"src/sec_client.py" = ["UP017"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+# Baseline of modules with type errors that predate the type checker (2026-12-10, 31 errors). They are still
+# analysed, only their own errors are hidden. Delete a module from this list in the same change that fixes it.
+[[tool.mypy.overrides]]
+module = [
+    "src.extract_facts",
+    "src.html_tables",
+    "src.investigate",
+    "src.llm",
+    "src.retrieve_evidence",
+    "src.xbrl_instance",
+]
+ignore_errors = true
