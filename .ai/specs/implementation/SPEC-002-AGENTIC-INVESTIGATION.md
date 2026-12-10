@@ -1,6 +1,6 @@
 # SPEC-002: Agentic Investigation
 
-Status: Ready
+Status: In progress
 Date: 2026-12-09
 
 Product spec: `.ai/specs/PRODUCT.md` §4 (workflow), §7 (strategies A/B/C), §9
@@ -182,11 +182,11 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 ## Phases
 
 ### Phase 0: Dependencies and PostgreSQL
-- 0.1 Add `langgraph`, `langchain-openai`, `langgraph-checkpoint-postgres`, `psycopg[binary]` to `pyproject.toml`;
+- [x] 0.1 Add `langgraph`, `langchain-openai`, `langgraph-checkpoint-postgres`, `psycopg[binary]` to `pyproject.toml`;
   refresh `uv.lock`; confirm resolution on Python 3.12 (CI) and 3.15 (local) — tests: existing suite unchanged.
-- 0.2 `docker-compose.yml` with one PostgreSQL service; `DATABASE_URL` in `.env.example`; PostgreSQL service
+- [x] 0.2 `docker-compose.yml` with one PostgreSQL service; `DATABASE_URL` in `.env.example`; PostgreSQL service
   container and `DATABASE_URL` in `.github/workflows/ci.yml`.
-- 0.3 `tests/conftest.py` fixture `pg_checkpointer`: skips with a reason when `DATABASE_URL` is unset, **fails**
+- [x] 0.3 `tests/conftest.py` fixture `pg_checkpointer`: skips with a reason when `DATABASE_URL` is unset, **fails**
   instead when `CI` is set — tests: `tests/test_agent_checkpoint.py::test_roundtrip_decimal_and_models`,
   `::test_missing_database_fails_in_ci` (negative).
 
@@ -267,6 +267,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 
 | Phase | Status | Date | Notes |
 |---|---|---|---|
+| 0. Dependencies and PostgreSQL | Done | 2026-12-10 | 4 direct deps (87 packages locked; imports checked on 3.12 and 3.15); `docker-compose.yml` (postgres:17 on 127.0.0.1:55432); CI service container; `Decimal` and pydantic models round-trip through `PostgresSaver` with no deserialization warnings; 439 passed, 0 skipped locally; without `DATABASE_URL` the round-trip test skips locally and fails in CI |
 
 ## Changelog
 
@@ -274,6 +275,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 0 done: dependencies, PostgreSQL (local and CI), checkpoint round-trip tests
 - Q1 resolved: wider evidence, same rules
 - Q2 resolved: LangGraph plus LangChain for model and tools (first answer "no LangChain wrappers" revised)
 - Q3 resolved: PostgreSQL checkpointer now

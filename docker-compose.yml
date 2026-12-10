@@ -1,0 +1,23 @@
+# Local services for development and tests. SPEC-002 uses PostgreSQL only for LangGraph checkpoints;
+# the application schema arrives in SPEC-005.
+#   docker compose up -d postgres
+#   DATABASE_URL=postgresql://regops:regops@localhost:55432/regops   (copy into .env)
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: regops
+      POSTGRES_PASSWORD: regops  # local development only; never used outside this machine
+      POSTGRES_DB: regops
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regops -d regops"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
