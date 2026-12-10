@@ -128,8 +128,8 @@ baseline ──► route ──► plan ──► act ──► verify ──►
 | `list_filings` | forms?, filed_from?, filed_to? | accession, form, filed, items, primary doc | only the case's CIK; only `period end ≤ filed ≤ as_of` |
 | `get_financial_facts` | accession? | baseline facts with provenance | read-only view |
 | `compare_facts` | two fact ids | pure `compare` result | does not feed the decision |
-| `search_filing_sections` | accession, document?, query terms (≤ 8), top_k (≤ 8) | block ids, kind, score, 300-char excerpt | accession must be in the visible list; document must be in that filing's index; counts against the 15-request budget |
-| `get_evidence` | block ids (≤ 4) | full block (≤ 1,500 chars) registered as `Evidence` | same; stable id; locator keeps the baseline `<doc>#block=N;char=M` form that `validate_citations` checks. Only registered blocks reach `decide` |
+| `search_filing_sections` | accession, document?, query terms (≤ 8), top_k (≤ 8) | evidence id, block index, kind, score, 300-char excerpt; the filing's text documents | accession must be in the visible list; a non-primary document must be a text document in the filing's index (EDGAR index pages, viewer pages and the full submission `.txt` excluded); the primary document stays searchable when the index is not cached; counts against the 15-request budget |
+| `get_evidence` | block references (≤ 4): accession, document?, block index — stateless, so a resumed run needs no in-memory map | full block (≤ 1,500 chars) registered as `Evidence` | same; stable id; locator keeps the baseline `<doc>#block=N;char=M` form that `validate_citations` checks. Only registered blocks reach `decide` |
 
 - Search reuses the baseline block splitter (`retrieve_evidence._blocks`) and scores blocks by the supplied terms;
   no embeddings.
@@ -191,11 +191,11 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   `::test_missing_database_fails_in_ci` (negative).
 
 ### Phase 1: Tools and search (no model)
-- 1.1 `src/agent/tools.py`, `src/agent/search.py` — tests `tests/test_agent_tools.py`: listing hides filings after
+- [x] 1.1 `src/agent/tools.py`, `src/agent/search.py` — tests `tests/test_agent_tools.py`: listing hides filings after
   `as_of` and before the period end; unknown accession, other CIK's accession, document not in the index and
   oversized arguments are refused (negative); 16th SEC request refused; `OfflineMiss` becomes a typed error;
   sockets blocked.
-- 1.2 Evidence ids: primary-document block id equals the baseline id; exhibit block ids differ from primary ones —
+- [x] 1.2 Evidence ids: primary-document block id equals the baseline id; exhibit block ids differ from primary ones —
   tests: `::test_evidence_id_matches_baseline`, `::test_exhibit_id_does_not_collide`.
 
 ### Phase 2: Graph with a fake model
@@ -268,6 +268,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | Phase | Status | Date | Notes |
 |---|---|---|---|
 | 0. Dependencies and PostgreSQL | Done | 2026-12-10 | 4 direct deps (87 packages locked; imports checked on 3.12 and 3.15); `docker-compose.yml` (postgres:17 on 127.0.0.1:55432); CI service container; `Decimal` and pydantic models round-trip through `PostgresSaver` with no deserialization warnings; 439 passed, 0 skipped locally; without `DATABASE_URL` the round-trip test skips locally and fails in CI |
+| 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
 
 ## Changelog
 
@@ -275,6 +276,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 1 done: five read-only tools and keyword search; `get_evidence` takes block references; index pages excluded
 - Phase 0 done: dependencies, PostgreSQL (local and CI), checkpoint round-trip tests
 - Q1 resolved: wider evidence, same rules
 - Q2 resolved: LangGraph plus LangChain for model and tools (first answer "no LangChain wrappers" revised)
