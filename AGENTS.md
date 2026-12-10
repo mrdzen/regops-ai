@@ -189,9 +189,11 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
   or `logs/` is opened. The pool indexes it lists as the reserve in `selection.json` stay unused for the next fresh
   eval.
 - `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. Paths quoted inside
-  `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The honest headline is eval3: 25 unseen cases,
-  0 wrong answers, 18 of 25 correct, 11 of 14 expected corrections confirmed (10 with the exact delta); see
-  `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`.
+  `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The previous headline is eval3: 25 unseen cases,
+  0 wrong answers, 18 of 25 correct (see `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`).
+- The honest headline is eval4 (SPEC-004, `benchmarks/eval4/RESULTS.md`): 38 unseen cases, 0 wrong answers in every
+  strategy and run; A 20 of 38 correct (12 of 19 expected corrections, all exact), C 21 of 38 in each of 3 runs (one
+  case more, E65). One case is not a statistical claim; eval4 is now a seen set.
 
 ## Known Accepted Risk
 

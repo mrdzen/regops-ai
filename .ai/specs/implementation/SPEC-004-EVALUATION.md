@@ -293,7 +293,7 @@ today's code is a seen figure, used only as a prior):
   `tests/test_agent_graph.py` (present, non-negative, taken from an injected fake clock; fake model).
 - 1.6 Harness: `fresh-eval` skill updated for the A/B/C runs (freeze covers `src/**/*.py` and `uv.lock`, results
   per strategy, cause field, error re-run rule); `AGENTS.md` (commands, Data and Leakage: `benchmarks/eval4/`,
-  reserve); `README.md` benchmark command. PRODUCT.md §7 and §9 status notes are asked for first.
+  reserve); `README.md` benchmark command. PRODUCT.md §7 and §10 status notes are asked for first.
 - 1.7 Validation Commands green; offline replay of the seen sets unchanged; tag `eval4-freeze` on this phase's
   commit of the spec branch (all runs use that commit; `main` receives it with the spec's PR, which is merged with
   a merge commit, never squashed or rebased, so the tagged commit stays in `main`'s history).
@@ -360,6 +360,7 @@ today's code is a seen figure, used only as a prior):
 | 5 | 5.1 score | done | all eight runs scored; A 20/38, C 21/38 in every run, 0 wrong anywhere; criterion held (E65); ADR threshold not triggered (15/38) |
 | 5 | 5.2 hand scoring | done | causes 140 claims (quoted not supporting B1 3/65, C1 2/44), search misses (E58, E62: rule_refused), refusal classes; product-owner spot-check 2026-12-11: E65, E56, E77 confirmed in filings, E51 and E71 counted (predecessor figures, immaterial revision), disputed causes scored as drafted; no golden change |
 | 5 | 5.3 findings | done | predictions against actuals (A correct below range: Item 4.02 rule), verdicts (criterion held narrowly; ADR threshold not triggered, one-case margin), recommendations on the five waiting decisions |
+| 5 | 5.4 docs | done except Done | PRODUCT.md v1.6 status notes in §7 and §10 (product owner approved), README Results section, AGENTS.md headline; spec stays In progress until the product owner closes it |
 
 ## Done Criteria
 
@@ -375,6 +376,7 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phase 5.4 docs: PRODUCT.md v1.6 notes, README results, AGENTS.md headline; spec not yet Done
 - Phases 5.2 and 5.3 done: product-owner spot-check (no golden change), findings, verdicts, recommendations
 - Phase 5.1 done and 5.2 drafted: scores, summary, RESULTS.md, cause scores; spot-check pending
 - Phase 4 done: eight blind runs, no errors, $2.974 model spend
