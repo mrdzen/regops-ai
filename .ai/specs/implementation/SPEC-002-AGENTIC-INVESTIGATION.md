@@ -243,8 +243,28 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   (cases x per-run cost limit) exceeds `--batch-usd` (default: one run's limit), refuses `--run-id` with several
   cases or without `DATABASE_URL`, and prices a fake model at zero. `--all`, repeated `--case`, `--no-checkpoint`,
   `--out` and `--results-dir` added; a failing case is written as `<case>.<mode>.error.json`, as in baseline A.
-- 4.2 Live batch 1, **asked for first**: E10, E13, E16, E45, two confirmed cases and two Item 4.02 refusals; ceiling
+- [x] 4.2 Live batch 1, **asked for first**: E10, E13, E16, E45, two confirmed cases and two Item 4.02 refusals; ceiling
   $1.60 and 120 new SEC requests. Review each trace and each flip against its passage (never against golden files).
+- Live batch 1 results (2026-12-10, `gpt-5.4-mini-2026-03-17`, **seen cases, not an accuracy figure**): $0.2126 of
+  $1.60, 4 new SEC requests, no errors, no budget stop.
+  - E16 flipped to `confirmed_correction` (stop `evidence_sufficient`, 3 cycles). Read against its passage: block 376
+    of the revising 10-K is a restatement table for September 30, 2024 with "As Reported (14,384,526) / Adjustments
+    (2,769,719) / As Restated (17,154,245)", the comparison's two values and its delta. Correct.
+  - E11, E14 (`confirmed_correction`, status locked) and E12, E19 (Item 4.02 refusals) did not move, as predicted.
+  - E45 did not flip although the agent registered the right passage: block 558 of the revising 10-K/A, "Year ended
+    December 31, 2024 | As Previously Stated 3,154,207 | Restatement Adjustments (1,392,298) | As Restated 1,761,909".
+    `confirming_evidence` refuses it on wording: the hint word "loss" is absent ("Net income") and the table says
+    "previously stated", not "previously reported".
+  - E10 did not flip: block 33 of the revising 10-Q is an "As reported / Correction / As revised" table for the period,
+    but none of the `STRONG` correction phrases appears in it ("correction" alone is not one).
+  - E13 did not flip: the agent registered only a footnote ("Also restated as presented in Note 1") without the line.
+  - Tool errors the model caused: search terms over 60 characters (2), accessions outside the visible list (2), a
+    block index past the document end (1); all returned as typed errors.
+  - Finding: the wider search works (the right table was found in E16, E45 and E10); the word-based rule is now the
+    limit. A value-based check (the comparison's values and delta appear in a correction table of an accepted
+    source) would accept E45 and E10. It changes `decide` (Ask First).
+  - Decision (product owner, 2026-12-10): the value-based check moves to SPEC-003. SPEC-002 keeps `decide`
+    unchanged, so strategies A and C share one rule and A stays frozen as `baseline-a-v1.1` for SPEC-004.
 - 4.3 Prompt or tool fixes from 4.2 with tests; at most one more asked-for batch.
 
 ### Phase 5: `src/llm.py` on the LangChain interface
@@ -290,7 +310,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
 | 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
 | 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
-| 4. Live model and the seen batch | In progress | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 waits for approval |
+| 4. Live model and the seen batch | In progress | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 done (seen, $0.21, 4 SEC requests): E16 flipped correctly; E45 and E10 found the right table but the word rule refused it; locked and 4.02 cases unchanged |
 
 ## Changelog
 
@@ -298,6 +318,8 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Value-based confirmation check moved to SPEC-003; `decide` unchanged in SPEC-002
+- Phase 4.2 done: live batch 1 on 8 seen cases; one correct flip (E16); rule wording limits E45 and E10
 - Phase 4.1 done: live chat-model factory and the agent CLI; live batch not run
 - Phase 3 done: resume and replay by `run_id` with the PostgreSQL checkpointer
 - Phase 2 done: graph, budgets, stop reasons, final gate, shared `investigate.baseline()`; shared `no_network` test fixture
