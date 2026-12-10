@@ -123,7 +123,7 @@ uv run python -m src.evaluate --results results/                         # score
 | Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
 | Evidence retrieval, decision rules | `src/retrieve_evidence.py`, `src/investigate.py`, `tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `src/llm.py`, `src/chat_model.py` |
-| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implementation/SPEC-002-AGENTIC-INVESTIGATION.md`, `src/agent/graph.py`, `src/agent/tools.py`, `tests/test_agent_graph.py` |
+| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `src/agent/graph.py`, `src/agent/tools.py`, `tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |

@@ -1,6 +1,6 @@
 # SPEC-002: Agentic Investigation
 
-Status: In progress
+Status: Done
 Date: 2026-12-09
 
 Product spec: `.ai/specs/PRODUCT.md` §4 (workflow), §7 (strategies A/B/C), §9
@@ -378,6 +378,7 @@ Known limitations kept (accepted, not fixed in SPEC-002):
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Status: Done; moved to `.ai/specs/implemented/` (user)
 - One cost accounting for E5 and the agent (`chat_model.Prices`, `usage_tokens`); E5 run record gains
   `prices_known` and `usage_reported`, and its cost is never null for a reply
 - Cleanup review (no behaviour change): documents and filing indexes read once per run, not once per cycle; one

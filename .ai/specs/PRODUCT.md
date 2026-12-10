@@ -219,7 +219,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/PRODUCT.md` | Current master specification (this document) |
 | `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` | Historical statement of the experiment (done) |
 | `.ai/specs/implemented/SPEC-001-DATA-LAYER.md` | Minimal safety fixes in `src/`, support matrix, regression, freeze as baseline A; deferred coverage designs |
-| `.ai/specs/implementation/SPEC-002-AGENTIC-INVESTIGATION.md` | LangGraph, state, router, tools, adaptive loop and recovery |
+| `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md` | LangGraph, state, router, tools, adaptive loop and recovery |
 | `.ai/specs/implementation/SPEC-003-RAG-VERIFICATION.md` | Retrieval, citations, final verification gate |
 | `.ai/specs/implementation/SPEC-004-EVALUATION.md` | Dataset, three-strategy experiment, reproducible score artifacts |
 | `.ai/specs/implementation/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
