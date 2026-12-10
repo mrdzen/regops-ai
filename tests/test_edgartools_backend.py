@@ -1,4 +1,5 @@
 """EdgarTools adapter must yield the same distinct facts as the own parser on every cached instance."""
+
 import json
 from pathlib import Path
 
@@ -9,8 +10,11 @@ from src.xbrl_instance import parse_instance as own_parse
 
 RAW = Path(__file__).resolve().parents[1] / "fixtures/raw"
 INDEX = RAW / "index.json"
-FILES = ([RAW / k for k, m in json.loads(INDEX.read_text()).items() if k != "_budget" and m["url"].endswith("_htm.xml")]
-         if INDEX.exists() else [])
+FILES = (
+    [RAW / k for k, m in json.loads(INDEX.read_text()).items() if k != "_budget" and m["url"].endswith("_htm.xml")]
+    if INDEX.exists()
+    else []
+)
 
 
 def _unit(u):

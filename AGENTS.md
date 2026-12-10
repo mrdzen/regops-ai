@@ -76,6 +76,7 @@ valid answer, a wrong number is not.
 ```bash
 uv run pytest -q                                                          # all tests (~30 s); must stay green
 uv run ruff check .                                                       # lint; must stay clean
+uv run ruff format --check .                                              # formatting; `ruff format .` fixes it
 uv run mypy                                                               # type check of src/; must stay clean
 uv run pytest tests/test_compare.py -q                                    # fast: pure compare logic
 uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
@@ -86,9 +87,9 @@ uv run python -m src.evaluate --results results/                         # score
 - Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
   `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
   passes. A live pass rebuilds the fixtures.
-- CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `mypy` and
-  `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials. It has no `fixtures/raw/`,
-  so the fixture-backed tests skip there: a green CI does not cover offline replay.
+- CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `ruff format --check .`,
+  `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials. It has no
+  `fixtures/raw/`, so the fixture-backed tests skip there: a green CI does not cover offline replay.
 - `ruff` and `mypy` are configured in `pyproject.toml`. Findings that predate them are listed there as a baseline
   (`per-file-ignores`, `[[tool.mypy.overrides]]`): remove an entry in the change that fixes it, never add one for
   new code.

@@ -3,6 +3,7 @@
 `dimensions=None` means "unknown" and is deliberately NOT equal to `{}` (known: no dimensions).
 `scope` / `accounting_basis` may be None when the source does not establish them.
 """
+
 from __future__ import annotations
 
 from decimal import Decimal
@@ -11,8 +12,14 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Method = Literal["companyfacts", "filing_xbrl", "html_table"]
-Status = Literal["confirmed_correction", "candidate_discrepancy", "no_correction_found",
-                 "not_comparable", "insufficient_evidence", "error"]
+Status = Literal[
+    "confirmed_correction",
+    "candidate_discrepancy",
+    "no_correction_found",
+    "not_comparable",
+    "insufficient_evidence",
+    "error",
+]
 
 
 class Period(BaseModel):
@@ -81,6 +88,7 @@ class Claim(BaseModel):
 
 class LLMReport(BaseModel):
     """Schema the LLM must fill. Values/deltas/sources stay owned by Python."""
+
     status: Literal["confirmed_correction", "no_correction_found", "not_comparable", "insufficient_evidence"]
     claims: list[Claim]
     missing_evidence: list[str]

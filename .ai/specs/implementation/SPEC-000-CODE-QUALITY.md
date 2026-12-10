@@ -1,6 +1,6 @@
 # SPEC-000: Code Quality — Formatting, Lint/Type Baseline and Audit Fixes
 
-Status: Ready
+Status: In progress
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1 (frozen pipeline kept in place in `src/`), §9
@@ -70,11 +70,13 @@ The pipeline works (eval3: 0 wrong answers) but was written as a spike:
 
 No pipeline stage changes behaviour. Each phase is a behaviour-neutral refactor checked by the replay diff.
 
-1. **Replay snapshot tool.** `scripts/replay_snapshot.py RESULTS_DIR` reads `RESULTS_DIR/*.json` and prints a canonical
-   JSON summary per case (the fields listed under Decisions; run-dependent fields such as `started`, `sec_budget` and
-   `sec_requests_this_run` are excluded). The reference snapshot is taken once at the PR #6 merge commit and kept
-   outside the repo (scratch directory); after each phase the replay is re-run and the summaries must be equal
-   (`diff` prints nothing).
+1. **Replay check, no new code.** Each per-case output is normalized with
+   `jq -S 'del(.report.started, .sec_budget, .sec_requests_this_run)'` (drops the run-dependent fields, sorts keys)
+   and two runs are compared with `diff -r`. This covers a superset of the fields listed under Decisions (also facts,
+   evidence, limitations and the trace). A case that produced no output (an offline miss writes no file) is caught by
+   comparing the number of output files with the number of cases in each case file. The reference is taken once at
+   the PR #6 merge commit and kept outside the repo (scratch directory); after each phase the replay is re-run and
+   `diff -r` must print nothing.
 2. **Formatting** with `ruff format`, enforced in CI by `ruff format --check .`.
 3. **Baseline burn-down**, file by file; each fix removes its own entry from `per-file-ignores` or
    `[[tool.mypy.overrides]]`. Non-mechanical items:
@@ -144,16 +146,16 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 ## Phases
 
 ### Phase 0: Reference snapshot
-- 0.1 `scripts/replay_snapshot.py` — tests: `tests/test_replay_snapshot.py` (excludes run-dependent fields; a changed
-  delta shows up in the summary; negative: an `.error.json` file is reported, not skipped).
-- 0.2 At the PR #6 merge commit, replay the four case files offline into a scratch directory and store the reference
-  summary there; restore `results/fetch_log.jsonl` and `results/fetch_manifest.json` afterwards.
+- [x] 0.1 Check that the normalization is sufficient: two replays of unchanged code differ in all 69 raw files and
+  are identical after normalization.
+- [x] 0.2 At the PR #6 merge commit, replay the four case files offline into a scratch directory and store the
+  normalized reference there; restore `results/fetch_log.jsonl` and `results/fetch_manifest.json` afterwards.
 
 ### Phase 1: Formatting (own PR)
-- 1.1 `uv run ruff format src tests scripts`; add `ruff format --check .` to CI, `AGENTS.md` Validation Commands and the
+- [x] 1.1 `uv run ruff format src tests scripts`; add `ruff format --check .` to CI, `AGENTS.md` Validation Commands and the
   `check-and-commit` skill.
-- 1.2 Second commit: `.git-blame-ignore-revs` with the formatting commit hash.
-- 1.3 Replay diff empty; full suite green.
+- [x] 1.2 Second commit: `.git-blame-ignore-revs` with the formatting commit hash.
+- [x] 1.3 Replay diff empty; full suite green.
 
 ### Phase 2: Lint and type baseline (own PR)
 - 2.1 Mechanical ruff fixes (imports, `datetime.UTC`, `collections.abc`, PEP 695 generic, `l` → `line`, mid-file
@@ -208,9 +210,19 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 - A test run leaves `results/` unchanged.
 - Tag `baseline-a-v1.1` pushed (on approval) and SPEC-002 refers to it.
 
+## Implementation Status
+
+| Phase | Status | Date | Result |
+|---|---|---|---|
+| 0. Reference snapshot | Done | 2026-12-10 | No code added: the planned snapshot script was dropped for a `jq` normalization (user decision). Reference replay at `2d45087` (`src/` identical): 69 of 69 cases produced output, 0 errors, 0 offline misses; two runs identical after normalization (raw files differ in all 69). Statuses (seen): 25 `confirmed_correction`, 25 `insufficient_evidence`, 13 `no_correction_found`, 6 `not_comparable`. sha256 prefix of the normalized tree: `be5045fe0742`. |
+| 1. Formatting | Done | 2026-12-10 | `ruff format` on 22 files (1210+/334-); `ruff format --check .` in CI, `AGENTS.md` and `check-and-commit`. 411 passed, 0 skipped; ruff and mypy clean; offline replay of 69 seen cases identical to the reference (`diff -r` empty). |
+
 ## Changelog
 
 ### 2026-12-10
 - Skeleton with Open Questions; answered by the user: number SPEC-000 (first proposed as
   SPEC-001.5, changed to fit the naming rule), scope "everything", new tag
   `baseline-a-v1.1`. Full specification; status Ready.
+- Phase 0 done: reference replay of the 69 seen cases; replay check by `jq` normalization and `diff -r` instead of a
+  snapshot script (user decision: less code); status In progress.
+- Phase 1 done: `ruff format` applied, format check added to CI; replay identical.

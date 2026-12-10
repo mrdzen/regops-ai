@@ -5,6 +5,7 @@ note) and keeps no context IDs. This reads the filing's extracted instance (`*_h
 every numeric fact with: QName, context id, period, explicit dimensions, unit, decimals, raw value
 and fact id. No values are scaled: XBRL instance values are already in base units.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -89,7 +90,19 @@ def parse_instance(path: Path) -> list[RawFact]:
             continue
         kind, start, end, dims = contexts[cref]
         dec = el.get("decimals")
-        out.append(RawFact(qname=qn(el.tag), context=cref, kind=kind, start=start, end=end, dims=dims,
-                           unit=units.get(uref, uref), decimals=None if dec in (None, "INF") else int(dec),
-                           raw=txt, value=val, fact_id=el.get("id")))
+        out.append(
+            RawFact(
+                qname=qn(el.tag),
+                context=cref,
+                kind=kind,
+                start=start,
+                end=end,
+                dims=dims,
+                unit=units.get(uref, uref),
+                decimals=None if dec in (None, "INF") else int(dec),
+                raw=txt,
+                value=val,
+                fact_id=el.get("id"),
+            )
+        )
     return out

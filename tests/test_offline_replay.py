@@ -1,5 +1,6 @@
 """Offline replay (E6): sockets are blocked; the pipeline must reproduce the saved deterministic outputs
 from checksummed fixtures. Requires fixtures/raw (created by a prior live run); skipped otherwise."""
+
 import ast
 import hashlib
 import json
@@ -12,13 +13,16 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "fixtures" / "raw"
 CASES = [c["case_id"] for c in json.loads((ROOT / "cases.json").read_text())["cases"]]
 
-needs_fixtures = pytest.mark.skipif(not (RAW / "index.json").exists(), reason="no cached fixtures; run a live pass first")
+needs_fixtures = pytest.mark.skipif(
+    not (RAW / "index.json").exists(), reason="no cached fixtures; run a live pass first"
+)
 
 
 @pytest.fixture
 def no_network(monkeypatch):
     def guard(*a, **k):
         raise AssertionError("network access attempted in offline mode")
+
     monkeypatch.setattr(socket.socket, "connect", guard)
     monkeypatch.setattr(socket, "create_connection", guard)
     monkeypatch.setattr(socket, "getaddrinfo", guard)
@@ -37,6 +41,7 @@ def test_fixture_hashes():
 @pytest.mark.parametrize("case_id", CASES)
 def test_offline_replay_matches_live(case_id, no_network, tmp_path, monkeypatch):
     from src import investigate
+
     monkeypatch.setattr(investigate, "OUT", tmp_path)
     out = investigate.run(case_id, "offline", llm=False)
     assert out["report"]["run_mode"] == "offline"
@@ -53,6 +58,7 @@ def test_offline_replay_matches_live(case_id, no_network, tmp_path, monkeypatch)
 
 def test_offline_llm_refused():
     from src import investigate
+
     with pytest.raises(SystemExit):
         investigate.main(["--case", "P02", "--mode", "offline", "--llm"])
 
@@ -66,12 +72,19 @@ def test_investigation_never_reads_golden():
         tree = ast.parse(p.read_text())
         docs = set()
         for node in ast.walk(tree):
-            if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body and \
-                    isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant):
+            if (
+                isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef))
+                and node.body
+                and isinstance(node.body[0], ast.Expr)
+                and isinstance(node.body[0].value, ast.Constant)
+            ):
                 docs.add(id(node.body[0].value))
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs:
-                assert "expected.json" not in node.value and "golden" not in node.value.lower(), (p.name, node.value[:80])
+                assert "expected.json" not in node.value and "golden" not in node.value.lower(), (
+                    p.name,
+                    node.value[:80],
+                )
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 names = [a.name for a in node.names] + [getattr(node, "module", "") or ""]
                 assert not any("evaluate" in n for n in names), p.name
@@ -79,11 +92,21 @@ def test_investigation_never_reads_golden():
 
 def test_cases_json_has_no_answers():
     txt = (ROOT / "cases.json").read_text()
-    for forbidden in ("1666000", "2025000", "26148000", "7198000", "3321445", "3016516", "391035000000", "0001829126-25"):
+    for forbidden in (
+        "1666000",
+        "2025000",
+        "26148000",
+        "7198000",
+        "3321445",
+        "3016516",
+        "391035000000",
+        "0001829126-25",
+    ):
         assert forbidden not in txt
 
 
 def test_llm_prompt_contains_no_golden_values():
     from src.llm import SYSTEM
+
     for forbidden in ("359", "18,950", "304,929", "legal fees", "wrong sign"):
         assert forbidden not in SYSTEM

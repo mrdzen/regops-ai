@@ -14,6 +14,7 @@ How it works:
   locators. It cannot establish semantic support; that is a manual review step.
 - `StubLLM` is an explicitly labeled stub for plumbing tests only (never reported as a live result).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -62,19 +63,40 @@ def spent_so_far() -> float:
 
 
 def build_input(case: dict, cmp: Comparison, evidence: list[Evidence]) -> str:
-    c = {"case_id": case["case_id"], "concept_hint": case["concept_hint"], "period": case["period"], "as_of": case["as_of"],
-         "comparison_status": cmp.status, "reason": cmp.reason,
-         "original": None if not cmp.original else {"value": str(cmp.original.value), "concept": cmp.original.concept,
-                                                   "dimensions": cmp.original.dimensions, "accession": cmp.original.source.accession,
-                                                   "filed": cmp.original.source.filed, "form": cmp.original.source.form},
-         "revised": None if not cmp.revised else {"value": str(cmp.revised.value), "concept": cmp.revised.concept,
-                                                 "dimensions": cmp.revised.dimensions, "accession": cmp.revised.source.accession,
-                                                 "filed": cmp.revised.source.filed, "form": cmp.revised.source.form},
-         "delta_revised_minus_original": None if cmp.delta is None else str(cmp.delta), "pair_label": cmp.pair_label}
+    c = {
+        "case_id": case["case_id"],
+        "concept_hint": case["concept_hint"],
+        "period": case["period"],
+        "as_of": case["as_of"],
+        "comparison_status": cmp.status,
+        "reason": cmp.reason,
+        "original": None
+        if not cmp.original
+        else {
+            "value": str(cmp.original.value),
+            "concept": cmp.original.concept,
+            "dimensions": cmp.original.dimensions,
+            "accession": cmp.original.source.accession,
+            "filed": cmp.original.source.filed,
+            "form": cmp.original.source.form,
+        },
+        "revised": None
+        if not cmp.revised
+        else {
+            "value": str(cmp.revised.value),
+            "concept": cmp.revised.concept,
+            "dimensions": cmp.revised.dimensions,
+            "accession": cmp.revised.source.accession,
+            "filed": cmp.revised.source.filed,
+            "form": cmp.revised.source.form,
+        },
+        "delta_revised_minus_original": None if cmp.delta is None else str(cmp.delta),
+        "pair_label": cmp.pair_label,
+    }
     parts = ["COMPARISON:\n" + json.dumps(c, indent=1), "EVIDENCE:"]
     budget = MAX_INPUT_CHARS - len(parts[0])
     for e in evidence:
-        block = f"<evidence id=\"{e.evidence_id}\" accession=\"{e.accession}\" filed=\"{e.filed}\" section=\"{e.section}\">\n{e.text}\n</evidence>"
+        block = f'<evidence id="{e.evidence_id}" accession="{e.accession}" filed="{e.filed}" section="{e.section}">\n{e.text}\n</evidence>'
         if len(block) > budget:
             break
         parts.append(block)
@@ -94,8 +116,12 @@ def validate_citations(report: LLMReport, evidence: list[Evidence], as_of: str) 
             e = reg.get(eid)
             if e is None or e.filed > as_of or "#block=" not in e.locator:
                 bad.append({"claim": i, "evidence_id": eid})
-    return {"unknown_or_invalid_citations": bad, "uncited_claims": uncited,
-            "ok": not bad and not uncited, "note": "ID/date/locator validation only; semantic support needs manual review"}
+    return {
+        "unknown_or_invalid_citations": bad,
+        "uncited_claims": uncited,
+        "ok": not bad and not uncited,
+        "note": "ID/date/locator validation only; semantic support needs manual review",
+    }
 
 
 class OpenAILLM:
@@ -104,6 +130,7 @@ class OpenAILLM:
     def __init__(self) -> None:
         load_dotenv(ROOT / ".env")
         from openai import OpenAI
+
         self.model = os.getenv("LLM_MODEL", "").strip()
         if not os.getenv("OPENAI_API_KEY") or not self.model:
             raise RuntimeError("OPENAI_API_KEY and LLM_MODEL must be set for a live LLM run")
@@ -116,10 +143,19 @@ class OpenAILLM:
         worst = (est_in_tokens * (pin or CEILING_IN) + MAX_OUTPUT_TOKENS * (pout or CEILING_OUT)) / 1e6
         prompt_hash = hashlib.sha256((PROMPT_VERSION + SYSTEM).encode()).hexdigest()[:12]
         from datetime import datetime, timezone
-        meta = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run_mode": "live",
-                "case_id": case["case_id"], "model": self.model, "prompt_version": PROMPT_VERSION, "prompt_hash": prompt_hash,
-                "input_chars": len(user), "evidence_ids": [e.evidence_id for e in evidence], "calls": [],
-                "label": self.label}
+
+        meta = {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "run_mode": "live",
+            "case_id": case["case_id"],
+            "model": self.model,
+            "prompt_version": PROMPT_VERSION,
+            "prompt_hash": prompt_hash,
+            "input_chars": len(user),
+            "evidence_ids": [e.evidence_id for e in evidence],
+            "calls": [],
+            "label": self.label,
+        }
         report, err = None, None
         for attempt in (1, 2):
             if worst * 2 > RUN_BUDGET_USD or spent_so_far() + worst > SPIKE_BUDGET_USD:
@@ -127,14 +163,29 @@ class OpenAILLM:
                 break
             t0 = time.monotonic()
             try:
-                resp = self.client.responses.parse(model=self.model, instructions=SYSTEM, input=user, text_format=LLMReport,
-                                                   max_output_tokens=MAX_OUTPUT_TOKENS, store=False)
+                resp = self.client.responses.parse(
+                    model=self.model,
+                    instructions=SYSTEM,
+                    input=user,
+                    text_format=LLMReport,
+                    max_output_tokens=MAX_OUTPUT_TOKENS,
+                    store=False,
+                )
                 lat = int((time.monotonic() - t0) * 1000)
                 u = resp.usage
                 it, ot = (u.input_tokens, u.output_tokens) if u else (None, None)
                 cost = (it * pin + ot * pout) / 1e6 if (u and pin is not None and pout is not None) else None
-                meta["calls"].append({"attempt": attempt, "response_model": resp.model, "input_tokens": it, "output_tokens": ot,
-                                      "latency_ms": lat, "estimated_cost_usd": cost, "status": resp.status})
+                meta["calls"].append(
+                    {
+                        "attempt": attempt,
+                        "response_model": resp.model,
+                        "input_tokens": it,
+                        "output_tokens": ot,
+                        "latency_ms": lat,
+                        "estimated_cost_usd": cost,
+                        "status": resp.status,
+                    }
+                )
                 report = resp.output_parsed
                 if report is None:
                     raise ValueError(f"no parsed output (status={resp.status})")
@@ -143,7 +194,9 @@ class OpenAILLM:
                 break
             except (ValidationError, ValueError, Exception) as e:  # noqa: BLE001 - record any failure, retry once
                 err = f"{type(e).__name__}: {str(e)[:300]}"
-                meta["calls"].append({"attempt": attempt, "error": err, "latency_ms": int((time.monotonic() - t0) * 1000)})
+                meta["calls"].append(
+                    {"attempt": attempt, "error": err, "latency_ms": int((time.monotonic() - t0) * 1000)}
+                )
         meta["error"] = err
         costs = [c.get("estimated_cost_usd") for c in meta["calls"] if "estimated_cost_usd" in c]
         meta["estimated_cost_usd"] = sum(costs) if costs and all(c is not None for c in costs) else None
@@ -159,6 +212,7 @@ class OpenAILLM:
 
 class StubLLM:
     """Plumbing-only stub. Its output is labeled and never counts as a live AI result."""
+
     label = "STUB_NOT_A_MODEL_RESULT"
     model = "stub"
 

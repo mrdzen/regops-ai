@@ -1,4 +1,5 @@
 """Structure checks for the AI harness (AGENTS.md, .ai/skills, .claude/skills symlinks)."""
+
 import re
 from pathlib import Path
 
@@ -90,9 +91,7 @@ def test_specs_root_holds_only_product_and_rules():
     assert {p.name for p in SPECS.glob("*.md")} == {"AGENTS.md", "PRODUCT.md"}
 
 
-@pytest.mark.parametrize(
-    "folder,pattern", [("implementation", SPEC_NAME_RE), ("spikes", SPIKE_NAME_RE)]
-)
+@pytest.mark.parametrize("folder,pattern", [("implementation", SPEC_NAME_RE), ("spikes", SPIKE_NAME_RE)])
 def test_spec_names_and_status(folder, pattern):
     for path in (SPECS / folder).glob("*.md"):
         if folder == "implementation" and path.name.startswith("SPIKE-"):
