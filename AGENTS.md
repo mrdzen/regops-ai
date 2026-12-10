@@ -91,6 +91,7 @@ uv run pytest tests/test_compare.py -q                                    # fast
 uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
 uv run python -m src.investigate --all --mode offline --no-llm           # replay from fixtures, no network
 uv run python -m src.evaluate --results results/                         # scores against golden/
+uv run python -m src.evaluate --score benchmarks/eval4                   # scores every eval4 run (SPEC-004)
 ```
 
 - The PostgreSQL tests (agent checkpoints and recovery) need `DATABASE_URL` and the Docker service above. Without them
@@ -120,7 +121,7 @@ uv run python -m src.evaluate --results results/                         # score
 | Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
-| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implementation/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
 | SEC fetching, budgets, cache, offline mode | `src/sec_client.py`, `src/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
 | Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
@@ -182,6 +183,11 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
   (2025-04-07).
 - `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
+- `benchmarks/eval4/` is the A/B/C eval of SPEC-004: public cases in `cases_eval4.json`, golden answers in
+  `golden.json` (read only by `src/evaluate.py --score`), one `results/<label>/` and `logs/<label>/` per run, scores
+  in `score/`, `summary.json` and the generated `RESULTS.md`. Until every run is scored, nothing under its `results/`
+  or `logs/` is opened. The pool indexes it lists as the reserve in `selection.json` stay unused for the next fresh
+  eval.
 - `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. Paths quoted inside
   `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The honest headline is eval3: 25 unseen cases,
   0 wrong answers, 18 of 25 correct, 11 of 14 expected corrections confirmed (10 with the exact delta); see

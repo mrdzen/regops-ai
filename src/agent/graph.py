@@ -86,6 +86,7 @@ class Runtime:
     baseline_fn: Callable[..., dict[str, Any]] = baseline
     model_label: str = "live"
     doc_caches: dict[str, DocCache] = field(default_factory=dict)  # by run_id: documents read in earlier cycles
+    invoked_at: dict[str, float] = field(default_factory=dict)  # by run_id: clock at this process's invocation
 
 
 # --- helpers --------------------------------------------------------------------------------------------------------
@@ -452,6 +453,9 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
 
     def n_persist(state: InvestigationState) -> dict[str, Any]:
         report = build_report(state, rt)
+        started = rt.invoked_at.get(state["run_id"])
+        # Wall time of this invocation (the last one for a resumed run); kept out of the graph state, SPEC-004.
+        report["duration_s"] = None if started is None else round(rt.clock() - started, 3)
         rt.out_dir.mkdir(parents=True, exist_ok=True)
         path = report_path(rt.out_dir, state["case"]["case_id"], rt.mode, rt.model_label)
         write_atomic(path, json.dumps(report, default=str, indent=1))
@@ -567,6 +571,7 @@ def run_agent(
     rid = run_id or f"{case['case_id']}-{uuid.uuid4().hex[:12]}"
     app = build_graph(rt).compile(checkpointer=checkpointer)
     cfg: RunnableConfig = {"configurable": {"thread_id": rid}, "recursion_limit": 100}
+    rt.invoked_at[rid] = rt.clock()
     if checkpointer is not None and (snap := app.get_state(cfg)).values:
         stored: dict[str, Any] = snap.values
         if stored["case"] != case:

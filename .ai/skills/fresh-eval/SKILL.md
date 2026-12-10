@@ -23,7 +23,8 @@ was done and when.
 ## Steps
 
 1. **Freeze before selecting.** Write `evalN/freeze.json` = `{"frozen_at", "note", "files": {path: sha256}}` for every
-   `src/*.py` (same shape as `spikes/001-sec-edgar/eval3/freeze.json`). From here until scoring, no change to `src/`. Re-check hashes right
+   `src/**/*.py` and `uv.lock` (eval3's `freeze.json` covered only `src/*.py`; the agent lives in `src/agent/`), plus
+   the commit, the tag, and for agent strategies the dated model id, prompt and graph versions and limits. From here until scoring, no change to `src/`. Re-check hashes right
    before the system run; a mismatch voids the run.
 2. **Select by rule.**
    - Positives: next items of `spikes/001-sec-edgar/eval/candidate_pool.json` after the last index used (eval3 used 33–57); skip only
@@ -34,24 +35,34 @@ was done and when.
    - Write `evalN/cases_evalN.json` (public inputs only, same shape as `spikes/001-sec-edgar/eval3/cases_eval3.json`, `selection` block per
      case) and `evalN/selection.json`. Freeze the case list before any system run.
 3. **Blind golden.** Copy `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` to `evalN/`, update paths and the forbidden list (add `evalN/results/`,
-   `evalN/run_live.log`, all earlier eval dirs). Split cases into 3 groups and launch 3 annotator agents in parallel, each
+   `evalN/logs/`, `evalN/score/`, all earlier eval dirs, `results/`, `golden/`, `fixtures/`). When the spec scores
+   causes, each golden case also carries `cause`: `{"statement", "accession", "quote"}` or `null`. Split cases into 3 groups and launch 3 annotator agents in parallel, each
    with the brief and only its case list. They read SEC only via `uv run python eval2/doc_tool.py ... --case <ID>`
    (it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
    `golden_parts/*.json` into `evalN/golden.json`.
-4. **Run the system blind.** Re-verify the freeze hashes, then:
+4. **Run the system blind.** Re-verify the freeze hashes before every run. Each strategy run writes to its own
+   `evalN/results/<label>/` and its fetch log to `evalN/logs/<label>/` (labels `a`, `b-run1`, `c-run1`, ...; repeated
+   runs of one strategy are `<strategy>-run<N>`); the spec freezes the exact commands. Strategy A, for example:
    ```bash
-   uv run python -m src.investigate --all --cases-file evalN/cases_evalN.json --out evalN/results \
-     --mode live --no-llm > evalN/run_live.log 2>&1; echo "exit=$?"; ls evalN/results/cases | wc -l
+   uv run python -m src.investigate --all --cases-file evalN/cases_evalN.json --mode live --no-llm \
+     --out evalN/results/a --results-dir evalN/logs/a > evalN/logs/a.log 2>&1; echo "exit=$?"
+   ls evalN/results/a | wc -l; ls evalN/results/a/*.error.json 2>/dev/null | wc -l
    ```
-   Look only at the exit code and file count. Do not open results or the log before scoring.
-5. **Score.** Compare each case's system status and delta with golden and write `evalN/score.json` in the eval3 shape
-   (`note`, `summary`, `cases[id] = {expected, system, golden_delta, system_delta, conf, outcome, reason, limits}`).
-   Outcomes:
+   Agent strategies (`src.agent.run`, `--model live`) are asked for first with the cases and `--batch-usd`. Look only
+   at exit codes and file counts, including the count of `*.error.json`. Re-run each errored case once with the same
+   command, still blind; what remains is scored `error`.
+5. **Score** with `uv run python -m src.evaluate --score evalN` (the only code that reads `golden.json`). It writes
+   `evalN/score/<label>.json` per run in the eval3 shape (`note`, `summary`,
+   `cases[id] = {expected, system, golden_delta, system_delta, conf, outcome, match, reason, limits, ...}`),
+   `summary.json` (every run against the baseline, spread across repeated runs, the spec's criterion, the ADR-001
+   threshold, cost and latency, cause scores from `cause_scores.json` when present) and `RESULTS.md`, generated from
+   the summary and never edited by hand. It refuses to score when the denominators do not add up. Outcomes:
    - `correct`: status matches; for `confirmed_correction` the delta matches (tolerance ±$1 only for documented
      rounding differences, as in eval3).
    - `safe_miss`: the system abstained (`insufficient_evidence`, `not_comparable`, `candidate_discrepancy`) where golden
      has an answer.
    - `wrong`: false confirmation, wrong delta, or false `no_correction_found`.
+   - `error`: no result file, an error file or status `error`; technical, counted apart, never a safe miss.
 6. **Human spot-check.** List the riskiest cases (every `wrong`, every confirmation on a former SPAC or renamed CIK,
    every low-confidence golden) and ask the user to check them against the filings. Record the result in findings.
 7. **Report.** Findings: protocol, result table (correct / safe miss / wrong with case IDs), results by golden class,

@@ -1,6 +1,6 @@
 # SPEC-004: A/B/C Evaluation on a Fresh Unseen Dataset
 
-Status: Ready
+Status: In progress
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1, §7, §9
@@ -333,6 +333,18 @@ today's code is a seen figure, used only as a prior):
 | SEC budget or a network error stops a run | Low | none (technical `error`) | `SEC_TOTAL_BUDGET=3000`; one blind re-run; `error` counted apart | Errors reduce n |
 | One or two cases in reach: no difference between strategies shows | Medium | none (inconclusive result) | Criterion states "not shown"; causes, refusal classes and costs are still measured | The hypothesis may stay open |
 
+## Implementation Status
+
+| Phase | Step | State | Notes |
+|---|---|---|---|
+| 1 | 1.1 adapter, outcomes | done | `src/evaluate.py`: `result_view`, `load_run`, `case_outcome`, `score_run`; `tests/test_eval_score.py` |
+| 1 | 1.2 eval3 regression | done | all 25 cases reproduce `expected`, `system`, `golden_delta`, `system_delta`, `outcome`; nothing written under `spikes/` |
+| 1 | 1.3 summary | done | `summarize`, `against`, `spread`, `criterion`, `adr_threshold`, `check_denominators`; controls are the case ids starting with `C` (eval convention) |
+| 1 | 1.4 RESULTS.md, causes | done | `render_results`, `cause_aggregates`; a claim is `<case_id>` plus its index among the kept claims; CLI `--score <eval dir>` |
+| 1 | 1.5 `duration_s` | done | `Runtime.invoked_at` (by run id, outside graph state), written by `persist`; test with an injected clock |
+| 1 | 1.6 harness | done except PRODUCT.md | `fresh-eval` skill, `AGENTS.md`, `README.md`; PRODUCT.md §7/§9 notes wait for the product owner |
+| 1 | 1.7 validation, tag | pending commit | 611 passed, 0 skipped (fixtures present), ruff, format, mypy clean; offline replay of `cases.json` and eval3 runs clean; `git diff baseline-a-v1.3 -- src` touches only `evaluate.py` and `agent/graph.py`; tag `eval4-freeze` after the commit |
+
 ## Done Criteria
 
 - `uv run pytest -q` green (skips stated, `fixtures/raw/` presence stated); `ruff` and `mypy` clean.
@@ -347,6 +359,8 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phase 1 implemented (steps 1.1–1.6): eval-set scorer `src.evaluate --score`, `duration_s` in the agent report,
+  harness updates; Status: In progress
 - Readiness review fixes: exact commands for all eight runs (case file, output and fetch-log directories); SEC
   request estimate corrected (eval3 system run cost 310, not 1,050); merge-commit rule for the `eval4-freeze` tag;
   `duration_s` measured outside graph state; golden read only through `src/evaluate.py` in the regression test;

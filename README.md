@@ -26,6 +26,7 @@ uv run python -m src.investigate --case P02 --mode live --llm            # + Ope
 uv run python -m src.investigate --case P01_FILED --mode live --llm --withhold-evidence   # abstention test
 uv run python -m src.investigate --case P02 --mode offline --stub-llm   # labeled stub, plumbing only
 uv run python -m src.evaluate --results results/                         # only module that reads golden/
+uv run python -m src.evaluate --score benchmarks/eval4                   # score every eval4 run: score/, summary.json, RESULTS.md
 uv run pytest -q
 ```
 
