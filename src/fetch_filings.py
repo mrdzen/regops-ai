@@ -12,8 +12,10 @@ Discovery mode selects filings purely from metadata (form type + filed date <= a
 from __future__ import annotations
 
 import json
-from pathlib import Path
+import os
+from typing import Any
 
+from .models import FilingRow
 from .sec_client import RESULTS, FetchResult, SecClient
 
 MANIFEST = RESULTS / "fetch_manifest.json"
@@ -21,14 +23,14 @@ MANIFEST = RESULTS / "fetch_manifest.json"
 
 def _rc(client: SecClient, case_id: str) -> str:
     """Manifest rows use the run's own case id (e.g. P01_FILED), not the budget bucket (P01)."""
-    return getattr(client, "run_case", None) or case_id
+    return client.run_case or case_id
 
 
 def cik10(cik: str) -> str:
     return str(int(cik)).zfill(10)
 
 
-def _manifest() -> list[dict]:
+def _manifest() -> list[FilingRow]:
     return json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
 
 
@@ -67,7 +69,7 @@ def record(
     MANIFEST.write_text(json.dumps(sorted(rows, key=lambda r: (r["case_id"], r["url"])), indent=1))
 
 
-def submissions(client: SecClient, cik: str, case_id: str, meta: dict | None = None) -> list[dict]:
+def submissions(client: SecClient, cik: str, case_id: str, meta: dict[str, Any] | None = None) -> list[FilingRow]:
     """Filing rows of the `recent` page. `meta`, if given, receives `former_names` (the registrant's `formerNames`
     entries as published today: callers must apply the as-of cutoff to their dates)."""
     url = f"https://data.sec.gov/submissions/CIK{cik10(cik)}.json"
@@ -76,14 +78,11 @@ def submissions(client: SecClient, cik: str, case_id: str, meta: dict | None = N
     data = json.loads(res.content)
     if meta is not None:
         meta["former_names"] = list(data.get("formerNames") or [])
-    rows = _flatten(data["filings"]["recent"])
-    for extra in data["filings"].get("files", []):
-        # older metadata pages: only fetched when needed by caller (see `older=True`)
-        pass
-    return rows
+    # Only the `recent` page is read; older metadata pages (`filings.files`) are not fetched.
+    return _flatten(data["filings"]["recent"])
 
 
-def _flatten(recent: dict) -> list[dict]:
+def _flatten(recent: dict) -> list[FilingRow]:
     n = len(recent["accessionNumber"])
     return [
         {
@@ -113,7 +112,7 @@ def filing_doc_url(cik: str, accession: str, doc: str) -> str:
 
 
 def fetch_doc(
-    client: SecClient, cik: str, filing: dict, doc: str, case_id: str, kind: str, method: str = "discovery"
+    client: SecClient, cik: str, filing: FilingRow, doc: str, case_id: str, kind: str, method: str = "discovery"
 ) -> FetchResult:
     res = client.get(filing_doc_url(cik, filing["accession"], doc))
     record(
@@ -129,7 +128,7 @@ def fetch_doc(
     return res
 
 
-def filing_index(client: SecClient, cik: str, filing: dict, case_id: str) -> list[dict]:
+def filing_index(client: SecClient, cik: str, filing: FilingRow, case_id: str) -> list[FilingRow]:
     """Directory listing of a filing (index.json) -> list of {name, size, ...}."""
     url = filing_doc_url(cik, filing["accession"], "index.json")
     res = client.get(url)
@@ -145,8 +144,6 @@ def filing_index(client: SecClient, cik: str, filing: dict, case_id: str) -> lis
     return json.loads(res.content)["directory"]["item"]
 
 
-import os
-
 # Only the instance is needed by our parser; linkbases are fetched only when XBRL_FULL=1 (e.g. for EdgarTools).
 XBRL_SUFFIXES = (
     ("_htm.xml", ".xsd", "_cal.xml", "_def.xml", "_lab.xml", "_pre.xml")
@@ -155,7 +152,7 @@ XBRL_SUFFIXES = (
 )
 
 
-def fetch_xbrl_files(client: SecClient, cik: str, filing: dict, case_id: str) -> dict[str, FetchResult]:
+def fetch_xbrl_files(client: SecClient, cik: str, filing: FilingRow, case_id: str) -> dict[str, FetchResult]:
     """Fetch the inline-XBRL extracted instance + taxonomy extension files through our limiter.
     Returns {suffix: local_path}. EdgarTools then parses these offline (XBRL.from_files)."""
     items = filing_index(client, cik, filing, case_id)

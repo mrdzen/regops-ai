@@ -126,3 +126,20 @@ def test_as_of_convention_matches_filter():
     assert AS_OF_CONVENTION == "sec_filing_date_inclusive"
     rows = [{"filed": "2025-04-06"}, {"filed": "2025-04-07"}, {"filed": "2025-04-08"}]
     assert [r["filed"] for r in filter_as_of(rows, "2025-04-07")] == ["2025-04-06", "2025-04-07"]
+
+
+def test_xbrl_context_without_period_names_the_context(tmp_path):
+    """SPEC-000 2.4: a malformed context fails with a clear ValueError, never yields a fact."""
+    import pytest
+
+    from src.xbrl_instance import parse_instance
+
+    inst = tmp_path / "bad_htm.xml"
+    inst.write_text(
+        '<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance">'
+        '<xbrli:context id="c-broken"><xbrli:entity/></xbrli:context>'
+        "</xbrli:xbrl>",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="c-broken"):
+        parse_instance(inst)

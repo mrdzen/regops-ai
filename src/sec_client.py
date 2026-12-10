@@ -19,8 +19,9 @@ import json
 import os
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import httpx
 from dotenv import load_dotenv
@@ -60,7 +61,7 @@ class FetchResult:
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def url_key(url: str) -> str:
@@ -71,6 +72,7 @@ def url_key(url: str) -> str:
 class SecClient:
     offline: bool = False
     case_id: str = "global"
+    run_case: str | None = None  # the run's own case id for manifest rows (e.g. P01_FILED); budgets use `case_id`
     rps: float = field(default_factory=lambda: float(os.getenv("SEC_REQUESTS_PER_SECOND", "2")))
     _last: float = 0.0
     _client: httpx.Client | None = None
@@ -115,7 +117,7 @@ class SecClient:
         self._counts["total"] += 1
         self._counts["per_case"][self.case_id] = per + 1
 
-    def _log(self, **rec) -> None:
+    def _log(self, **rec: object) -> None:
         with FETCH_LOG.open("a") as f:
             f.write(json.dumps({"ts": _now(), "case": self.case_id, "offline": self.offline, **rec}) + "\n")
 
@@ -189,8 +191,8 @@ class SecClient:
         self._save_index()
         return FetchResult(url, 200, content, sha, ts, False, path)
 
-    def get_json(self, url: str):
+    def get_json(self, url: str) -> Any:
         return json.loads(self.get(url).content)
 
-    def budget(self) -> dict:
+    def budget(self) -> dict[str, Any]:
         return dict(self._counts)

@@ -19,10 +19,11 @@ index as the locator.
 from __future__ import annotations
 
 import re
+import warnings
+from collections.abc import Iterator
 from decimal import Decimal
 
-from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
-import warnings
+from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
 
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
@@ -37,7 +38,7 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
 
 
-def _row_cells(tr) -> list[str]:
+def _row_cells(tr: Tag) -> list[str]:
     raw = [_norm(td.get_text(" ")) for td in tr.find_all(["td", "th"])]
     raw = [c for c in raw if c and c != "$"]
     out: list[str] = []
@@ -54,7 +55,7 @@ def _row_cells(tr) -> list[str]:
     return [re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", c)) for c in out]
 
 
-def iter_tables(html: bytes | str):
+def iter_tables(html: bytes | str) -> Iterator[tuple[int, Tag, list[list[str]]]]:
     soup = BeautifulSoup(html, "lxml")
     for ti, t in enumerate(soup.find_all("table")):
         rows = [_row_cells(tr) for tr in t.find_all("tr")]
@@ -80,7 +81,7 @@ def find_row(rows: list[list[str]], label: str) -> tuple[int, list[str]] | None:
     return None
 
 
-def _header_text(t) -> str:
+def _header_text(t: Tag) -> str:
     return _norm(" ".join(tr.get_text(" ") for tr in t.find_all("tr")[:4]))
 
 
@@ -114,10 +115,11 @@ def correction_table_rows(html: bytes | str, label: str) -> list[dict]:
             )
             if role not in role_of:
                 role_of.append(role)
-        if len(nums) < 3 or any(n is None for n in nums[:3]) or sorted(role_of[:3]) != ["adj", "corr", "prev"]:
+        first3 = [n for n in nums[:3] if n is not None]  # fewer than 3 means a missing or non-numeric cell
+        if len(first3) < 3 or sorted(role_of[:3]) != ["adj", "corr", "prev"]:
             continue
         scale = 3 if re.search(r"in thousands", head) else 6 if re.search(r"in millions", head) else 0
-        vals = {role_of[i]: nums[i] * (Decimal(10) ** scale) for i in range(3)}
+        vals = {role_of[i]: first3[i] * (Decimal(10) ** scale) for i in range(3)}
         m = PERIOD.search(_header_text(t))
         out.append(
             {

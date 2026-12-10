@@ -20,19 +20,20 @@ an explicit, documented limitation, not a general taxonomy mapper.
 
 from __future__ import annotations
 
-import json
+import os
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
+from typing import Any
 
 from .fetch_filings import company_facts, fetch_xbrl_files, submissions
-from .models import FinancialFact, Period, Source
+from .models import Case, CasePeriod, FilingRow, FinancialFact, Period, Role, Source
 from .sec_client import SecClient
-import os
+from .xbrl_instance import RawFact, registrant_name
+from .xbrl_instance import parse_instance as _own_parse_instance
 
-from .xbrl_instance import parse_instance as _own_parse_instance, registrant_name
 
-
-def parse_instance(path):
+def parse_instance(path: Path) -> list[RawFact]:
     """XBRL fact source; default EdgarTools adapter; XBRL_BACKEND=own uses the lxml parser (same RawFact output)."""
     if os.getenv("XBRL_BACKEND", "edgartools").lower() == "edgartools":
         from .xbrl_edgartools import parse_instance as et
@@ -67,18 +68,23 @@ SCOPE_AXES = (
 PERIODIC = {"10-K", "10-K/A", "10-Q", "10-Q/A"}
 
 
-def _days(p: dict) -> int | None:
+def _days(p: CasePeriod) -> int | None:
     if p["kind"] == "instant":
         return None
+    if p["start"] is None:
+        raise ValueError(f"duration period without a start date: {p}")
     return (date.fromisoformat(p["end"]) - date.fromisoformat(p["start"])).days
 
 
-def discover_filings(rows: list[dict], period: dict, as_of: str, cap: int = 8) -> tuple[list[dict], list[dict]]:
+def discover_filings(
+    rows: list[FilingRow], period: CasePeriod, as_of: str, cap: int = 8
+) -> tuple[list[FilingRow], list[FilingRow]]:
     """Return (selected, excluded_with_reason) using only metadata."""
     end = date.fromisoformat(period["end"])
     annual = (_days(period) or 0) > 300
     forms = {"10-K", "10-K/A"} if annual else PERIODIC
-    selected, excluded = [], []
+    selected: list[FilingRow] = []
+    excluded: list[FilingRow] = []
     for r in rows:
         if r["form"] not in PERIODIC:
             continue
@@ -102,7 +108,7 @@ def discover_filings(rows: list[dict], period: dict, as_of: str, cap: int = 8) -
 
 
 def from_companyfacts(
-    cf: dict, cik: str, concepts: list[str], period: dict, as_of: str, sha: str
+    cf: dict[str, Any], cik: str, concepts: list[str], period: CasePeriod, as_of: str, sha: str
 ) -> list[FinancialFact]:
     out = []
     for qn in concepts:
@@ -141,7 +147,7 @@ def from_companyfacts(
     return out
 
 
-def _role(dims: dict[str, str]) -> str:
+def _role(dims: dict[str, str]) -> Role:
     m = dims.get(RESTATEMENT_AXIS)
     if m is None:
         return "as_reported"
@@ -168,7 +174,7 @@ NCI_CONCEPTS = (
 )
 
 
-def nci_tag_conflict(value, profit_loss, nci) -> str | None:
+def nci_tag_conflict(value: Decimal, profit_loss: Decimal | None, nci: Decimal | None) -> str | None:
     """Simplified check (eval2 E26): with a nonzero noncontrolling interest, net income attributable to the parent
     (NetIncomeLoss) cannot equal consolidated ProfitLoss. If it does, the filer tagged the group total as
     NetIncomeLoss and the 'parent' value is unreliable."""
@@ -182,13 +188,19 @@ def nci_tag_conflict(value, profit_loss, nci) -> str | None:
     return None
 
 
-def base_dims_key(dims: dict) -> tuple:
+def base_dims_key(dims: dict[str, str]) -> tuple[tuple[str, str], ...]:
     """Dimension key without the restatement axis: previously-reported, adjustment and restated facts of one line share
     it, so they are checked against the same NCI and ProfitLoss facts."""
     return tuple(sorted((k, v) for k, v in dims.items() if k != RESTATEMENT_AXIS))
 
 
-def nci_flags(qname: str, value, profit_loss, nci, profit_tagged: bool | None = None) -> list[str]:
+def nci_flags(
+    qname: str,
+    value: Decimal,
+    profit_loss: Decimal | None,
+    nci: Decimal | None,
+    profit_tagged: bool | None = None,
+) -> list[str]:
     """Quality flags for net-income facts of a company with a nonzero noncontrolling interest (NCI). Pure.
 
     `profit_loss` is the ProfitLoss value in the fact's exact context (None if absent there); `profit_tagged` says
@@ -217,7 +229,7 @@ def nci_flags(qname: str, value, profit_loss, nci, profit_tagged: bool | None = 
     return [flag] if flag else []
 
 
-def html_row_nci_flags(label: str, nci) -> list[str]:
+def html_row_nci_flags(label: str, nci: Decimal | None) -> list[str]:
     """Flag for an HTML statement row taken from a filing whose XBRL reports a nonzero NCI for the period: the
     "Net loss" / "Net income (loss)" row may be the group total. `nci` None = filing not XBRL-parsed (unknown). Pure."""
     if nci is None or nci == 0:
@@ -231,11 +243,11 @@ def html_row_nci_flags(label: str, nci) -> list[str]:
 def from_filing_xbrl(
     client: SecClient,
     cik: str,
-    filing: dict,
+    filing: FilingRow,
     concepts: list[str],
-    period: dict,
+    period: CasePeriod,
     case_id: str,
-    nci_out: dict | None = None,
+    nci_out: dict[str, Decimal] | None = None,
 ) -> list[FinancialFact]:
     """`nci_out`, if given, receives {accession: NCI value of the period without dimensions} when the filing tags one."""
     files = fetch_xbrl_files(client, cik, filing, case_id)
@@ -257,7 +269,11 @@ def from_filing_xbrl(
         and "shares" not in f.unit
     ]
     # ProfitLoss and NCI of the period: by exact dimensions, and by base dimensions (without the restatement axis)
-    profit, profit_lines, nci, nci_base = {}, set(), {}, {}
+    DimKey = tuple[tuple[str, str], ...]
+    profit: dict[DimKey, Decimal] = {}
+    profit_lines: set[DimKey] = set()
+    nci: dict[DimKey, Decimal] = {}
+    nci_base: dict[DimKey, Decimal] = {}
     for f in same_period:
         dk, bk = tuple(sorted(f.dims.items())), base_dims_key(f.dims)
         if f.qname == "us-gaap:ProfitLoss":
@@ -317,15 +333,15 @@ def from_filing_xbrl(
     return out
 
 
-def extract_case(case: dict, client: SecClient) -> dict:
+def extract_case(case: Case, client: SecClient) -> dict[str, Any]:
     cik, period, as_of = case["cik"], case["period"], case["as_of"]
     concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
-    meta: dict = {}
+    meta: dict[str, Any] = {}
     rows = submissions(client, cik, case["case_id"], meta=meta)
     periods = [period] + ([case["compare_against_period"]] if case.get("compare_against_period") else [])
     facts: list[FinancialFact] = []
-    nci_by_accession: dict = {}
-    trace = {"concept_candidates": concepts, "methods": {}, "discovery": []}
+    nci_by_accession: dict[str, Decimal] = {}
+    trace: dict[str, Any] = {"concept_candidates": concepts, "methods": {}, "discovery": []}
     cf, cf_sha = company_facts(client, cik, case["case_id"])
     for p in periods:
         cff = from_companyfacts(cf, cik, concepts, p, as_of, cf_sha)

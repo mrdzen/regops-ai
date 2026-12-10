@@ -18,11 +18,12 @@ from __future__ import annotations
 
 import hashlib
 import re
+from typing import Any
 
 from bs4 import BeautifulSoup
 
 from .fetch_filings import fetch_doc, filing_doc_url
-from .models import Evidence
+from .models import Case, Evidence, FilingRow
 from .sec_client import SecClient
 
 MAX_DOCS = 8
@@ -50,7 +51,7 @@ def _blocks(html: bytes) -> list[tuple[str, str, int]]:
         s.decompose()
     for h in soup.find_all(style=re.compile(r"display:\s*none")):
         h.decompose()  # hidden inline-XBRL header
-    tables = []
+    tables: list[str] = []
     for t in soup.find_all("table"):
         rows = []
         for tr in t.find_all("tr"):
@@ -83,9 +84,10 @@ def _blocks(html: bytes) -> list[tuple[str, str, int]]:
 
 
 def candidate_documents(
-    filings: list[dict], fact_accessions: set[str], period_end: str, as_of: str
-) -> tuple[list[dict], list[dict]]:
-    sel, exc = [], []
+    filings: list[FilingRow], fact_accessions: set[str], period_end: str, as_of: str
+) -> tuple[list[FilingRow], list[FilingRow]]:
+    sel: list[FilingRow] = []
+    exc: list[FilingRow] = []
     for f in filings:
         if f["filed"] < period_end:
             continue
@@ -104,10 +106,15 @@ def candidate_documents(
 
 
 def retrieve(
-    client: SecClient, cik: str, case: dict, filings: list[dict], fact_accessions: set[str], withhold: bool = False
-) -> tuple[list[Evidence], dict]:
+    client: SecClient,
+    cik: str,
+    case: Case,
+    filings: list[FilingRow],
+    fact_accessions: set[str],
+    withhold: bool = False,
+) -> tuple[list[Evidence], dict[str, Any]]:
     docs, excluded = candidate_documents(filings, fact_accessions, case["period"]["end"], case["as_of"])
-    trace = {
+    trace: dict[str, Any] = {
         "candidate_docs": [(d["accession"], d["form"], d["filed"], d["why"]) for d in docs],
         "excluded_docs": [(d["accession"], d["form"], d["filed"], d["excluded_reason"]) for d in excluded],
         "withheld": withhold,

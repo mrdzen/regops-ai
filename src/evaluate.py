@@ -24,7 +24,7 @@ def _load(p: Path) -> dict:
     return json.loads(p.read_text())
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results/")
     a = ap.parse_args(argv)

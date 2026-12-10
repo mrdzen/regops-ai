@@ -21,12 +21,14 @@ import hashlib
 import json
 import os
 import time
+from datetime import UTC
 from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
-from .models import Comparison, Evidence, LLMReport
+from .models import Case, Comparison, Evidence, LLMReport
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "results" / "llm_runs.jsonl"
@@ -59,10 +61,12 @@ def _price() -> tuple[float | None, float | None]:
 def spent_so_far() -> float:
     if not RUNS.exists():
         return 0.0
-    return sum((json.loads(l).get("estimated_cost_usd") or 0) for l in RUNS.read_text().splitlines() if l.strip())
+    return sum(
+        (json.loads(line).get("estimated_cost_usd") or 0) for line in RUNS.read_text().splitlines() if line.strip()
+    )
 
 
-def build_input(case: dict, cmp: Comparison, evidence: list[Evidence]) -> str:
+def build_input(case: Case, cmp: Comparison, evidence: list[Evidence]) -> str:
     c = {
         "case_id": case["case_id"],
         "concept_hint": case["concept_hint"],
@@ -136,16 +140,16 @@ class OpenAILLM:
             raise RuntimeError("OPENAI_API_KEY and LLM_MODEL must be set for a live LLM run")
         self.client = OpenAI()
 
-    def explain(self, case: dict, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport | None, dict]:
+    def explain(self, case: Case, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport | None, dict[str, Any]]:
         user = build_input(case, cmp, evidence)
         pin, pout = _price()
         est_in_tokens = (len(SYSTEM) + len(user)) / 3.5
         worst = (est_in_tokens * (pin or CEILING_IN) + MAX_OUTPUT_TOKENS * (pout or CEILING_OUT)) / 1e6
         prompt_hash = hashlib.sha256((PROMPT_VERSION + SYSTEM).encode()).hexdigest()[:12]
-        from datetime import datetime, timezone
+        from datetime import datetime
 
-        meta = {
-            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        meta: dict[str, Any] = {
+            "ts": datetime.now(UTC).isoformat(timespec="seconds"),
             "run_mode": "live",
             "case_id": case["case_id"],
             "model": self.model,
@@ -174,7 +178,11 @@ class OpenAILLM:
                 lat = int((time.monotonic() - t0) * 1000)
                 u = resp.usage
                 it, ot = (u.input_tokens, u.output_tokens) if u else (None, None)
-                cost = (it * pin + ot * pout) / 1e6 if (u and pin is not None and pout is not None) else None
+                cost = (
+                    (it * pin + ot * pout) / 1e6
+                    if (it is not None and ot is not None and pin is not None and pout is not None)
+                    else None
+                )
                 meta["calls"].append(
                     {
                         "attempt": attempt,
@@ -216,7 +224,9 @@ class StubLLM:
     label = "STUB_NOT_A_MODEL_RESULT"
     model = "stub"
 
-    def explain(self, case, cmp, evidence):
+    def explain(self, case: Case, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport, dict[str, Any]]:
         status = cmp.status if cmp.status in ("no_correction_found", "not_comparable") else "insufficient_evidence"
-        r = LLMReport(status=status, claims=[], missing_evidence=["stub: no model call"], limitations=["stub"])
+        r = LLMReport.model_validate(
+            {"status": status, "claims": [], "missing_evidence": ["stub: no model call"], "limitations": ["stub"]}
+        )
         return r, {"case_id": case["case_id"], "model": "stub", "label": self.label, "calls": []}

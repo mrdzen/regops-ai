@@ -11,15 +11,16 @@ from __future__ import annotations
 import warnings
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from typing import Any
 
 from .xbrl_instance import RawFact
 
 
-def _s(x):
+def _s(x: object) -> str | None:
     return x if isinstance(x, str) and x else None
 
 
-def _measure(units: dict, ref):
+def _measure(units: dict[str, Any], ref: object) -> str | None:
     ref = _s(ref)
     if not ref:
         return None
