@@ -482,10 +482,25 @@ def run_agent(
     force_agent: bool = False,
     checkpointer: Checkpointer = None,
 ) -> dict[str, Any]:
-    """Run one investigation to the end and return its report (also written to `rt.out_dir`)."""
+    """Run one investigation to the end and return its report (also written to `rt.out_dir`).
+
+    With a checkpointer, `run_id` is the thread id: a run with no checkpoint starts fresh; an unfinished one resumes
+    from its last completed node (completed nodes, model calls included, are not repeated); a finished one returns
+    its stored report without running anything. A `run_id` is bound to its case and `force_agent`.
+    The time budget counts wall time from the run's start, so a run resumed after a long gap stops with `timeout`
+    at its next budget check and still writes its report."""
     rid = run_id or f"{case['case_id']}-{uuid.uuid4().hex[:12]}"
     app = build_graph(rt).compile(checkpointer=checkpointer)
     cfg: RunnableConfig = {"configurable": {"thread_id": rid}, "recursion_limit": 100}
+    if checkpointer is not None and (snap := app.get_state(cfg)).values:
+        stored: dict[str, Any] = snap.values
+        if stored["case"] != case:
+            raise ValueError(f"run_id {rid} belongs to another case ({stored['case']['case_id']})")
+        if bool(stored.get("force_agent")) != force_agent:
+            raise ValueError(f"run_id {rid} was started with force_agent={bool(stored.get('force_agent'))}")
+        if not snap.next:
+            return dict(stored["report"])
+        return dict(app.invoke(None, cfg)["report"])
     start: InvestigationState = {"run_id": rid, "case": case, "force_agent": force_agent}
     final = app.invoke(start, cfg)
     return dict(final["report"])

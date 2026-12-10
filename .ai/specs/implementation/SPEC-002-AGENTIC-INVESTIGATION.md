@@ -223,10 +223,15 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   `cases.json`, the agent run with a "stop immediately" fake model reproduces the baseline status, delta and pair.
 
 ### Phase 3: Persistence and recovery
-- 3.1 `PostgresSaver`, `run_id` as thread id — tests `tests/test_agent_recovery.py`: a run interrupted after `act`
+- [x] 3.1 `PostgresSaver`, `run_id` as thread id — tests `tests/test_agent_recovery.py`: a run interrupted after `act`
   resumes from the checkpoint, makes no repeated model call for completed nodes and writes one report; a second
   start with a finished `run_id` returns the stored result without model calls (negative: a different `run_id`
   starts fresh).
+- Design details settled in phase 3: `run_agent` reads the thread's checkpoint first. No checkpoint: a fresh run.
+  Unfinished: resume from the last completed node (`invoke(None)`); the interrupted node runs again, and a re-run
+  `act` reads documents from the SEC cache, so no request is charged twice. Finished: the stored report, nothing runs.
+  A `run_id` is bound to its case and `force_agent`; reuse with either changed raises. The time budget counts wall
+  time from the run's start, so a run resumed after a long gap stops with `timeout` and still writes its report.
 
 ### Phase 4: Live model and the seen development batch
 - 4.1 `src/chat_model.py` (LangChain `ChatOpenAI` factory, token and cost accounting from response usage, pre-call
@@ -278,6 +283,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 0. Dependencies and PostgreSQL | Done | 2026-12-10 | 4 direct deps (87 packages locked; imports checked on 3.12 and 3.15); `docker-compose.yml` (postgres:17 on 127.0.0.1:55432); CI service container; `Decimal` and pydantic models round-trip through `PostgresSaver` with no deserialization warnings; 439 passed, 0 skipped locally; without `DATABASE_URL` the round-trip test skips locally and fails in CI |
 | 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
 | 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
+| 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
 
 ## Changelog
 
@@ -285,6 +291,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 3 done: resume and replay by `run_id` with the PostgreSQL checkpointer
 - Phase 2 done: graph, budgets, stop reasons, final gate, shared `investigate.baseline()`; shared `no_network` test fixture
 - Phase 1 done: five read-only tools and keyword search; `get_evidence` takes block references; index pages excluded
 - Phase 0 done: dependencies, PostgreSQL (local and CI), checkpoint round-trip tests
