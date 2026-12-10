@@ -461,6 +461,52 @@ def _dump(o: object) -> Any:
     raise TypeError(type(o))
 
 
+def baseline(case: Case, client: SecClient, withhold: bool = False) -> dict[str, Any]:
+    """Strategy A for one case, without writing anything: extraction, pair selection with the baseline's own
+    fallbacks, retrieval and the deterministic decision. `run()` and the agent's `baseline` node (SPEC-002) both call
+    this, so the two strategies cannot drift apart."""
+    ex = extract_case(case, client)
+    facts, trace, filings = ex["facts"], ex["trace"], ex["filings"]
+    concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
+    main = [f for f in facts if (f.period.start, f.period.end) == (case["period"]["start"], case["period"]["end"])]
+    comps = select_pairs(case["case_id"], main, concepts)
+    cmp = comps[0]
+    if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
+        hf, hc = html_fallback(client, case, filings, facts, trace, ex["nci_by_accession"])
+        if hc is not None:
+            facts += hf
+            comps.insert(0, hc)
+            cmp = hc
+    if case.get("compare_against_period"):
+        other = [
+            f
+            for f in facts
+            if f.source.method == "filing_xbrl"
+            and f.dimensions == {}
+            and f.period.end == case["compare_against_period"]["end"]
+            and f.concept == (cmp.original.concept if cmp.original else None)
+        ]
+        if other and cmp.original:
+            trap = compare(case["case_id"] + ":alt-period", cmp.original, other[0])
+            comps.append(trap)
+            cmp = trap
+    fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
+    evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
+    status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
+    return {
+        "facts": facts,
+        "filings": filings,
+        "former_names": ex["former_names"],
+        "comparisons": comps,
+        "comparison": cmp,
+        "evidence": evidence,
+        "trace": {"extraction": trace, "retrieval": rtrace},
+        "status": status,
+        "limitations": limitations,
+        "confirming_evidence_ids": confirming,
+    }
+
+
 def run(
     case_id: str,
     mode: str,
@@ -482,34 +528,9 @@ def run(
         results_dir=results_dir,
     )
     started = datetime.now(UTC).isoformat(timespec="seconds")
-    ex = extract_case(case, client)
-    facts, trace, filings = ex["facts"], ex["trace"], ex["filings"]
-    concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
-    main = [f for f in facts if (f.period.start, f.period.end) == (case["period"]["start"], case["period"]["end"])]
-    comps = select_pairs(case_id, main, concepts)
-    cmp = comps[0]
-    if cmp.status == "insufficient_evidence" and cmp.reason.startswith("only one filing version"):
-        hf, hc = html_fallback(client, case, filings, facts, trace, ex["nci_by_accession"])
-        if hc is not None:
-            facts += hf
-            comps.insert(0, hc)
-            cmp = hc
-    if case.get("compare_against_period"):
-        other = [
-            f
-            for f in facts
-            if f.source.method == "filing_xbrl"
-            and f.dimensions == {}
-            and f.period.end == case["compare_against_period"]["end"]
-            and f.concept == (cmp.original.concept if cmp.original else None)
-        ]
-        if other and cmp.original:
-            trap = compare(case_id + ":alt-period", cmp.original, other[0])
-            comps.append(trap)
-            cmp = trap
-    fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
-    evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
-    status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
+    base = baseline(case, client, withhold=withhold)
+    cmp, evidence, status = base["comparison"], base["evidence"], base["status"]
+    limitations, confirming = base["limitations"], base["confirming_evidence_ids"]
     report: dict[str, Any] = {
         "case_id": case_id,
         "run_mode": mode,
@@ -552,10 +573,10 @@ def run(
             report["llm_error"] = meta.get("error")
     result = {
         "report": report,
-        "comparisons": comps,
-        "facts": facts,
+        "comparisons": base["comparisons"],
+        "facts": base["facts"],
         "evidence": evidence,
-        "trace": {"extraction": trace, "retrieval": rtrace},
+        "trace": base["trace"],
         "sec_budget": client.budget(),
         "sec_requests_this_run": dict(client.stats),
     }

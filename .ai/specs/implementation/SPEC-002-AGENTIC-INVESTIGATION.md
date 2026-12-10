@@ -142,7 +142,15 @@ baseline ──► route ──► plan ──► act ──► verify ──►
   registry, findings (evidence id, cycle, tool, query), open questions, counters (cycles, tool calls, SEC requests,
   tokens, cost), errors, baseline status, status, routing, stop reason.
 - Stop reasons: `evidence_sufficient`, `model_stopped`, `budget_exhausted`, `no_progress` (two consecutive cycles
-  with no new evidence id), `timeout`, `deterministic_path`.
+  with no new evidence id, counting ids surfaced by search hits as well as registered blocks), `timeout`,
+  `deterministic_path`.
+- The report call returns its draft through a `submit_report` tool call (same mechanism as planning), so one fake
+  model drives both calls in tests. Its schema has no status or number fields.
+- `decide` is re-run only for goal `confirm_and_explain` (baseline `insufficient_evidence`); for every other goal the
+  status is locked. The graph raises if `decide` ever returns something other than the baseline status or
+  `confirmed_correction`.
+- Runtime objects (SEC client, model, clock, limits, prices) live in `graph.Runtime`, never in the state, so a
+  checkpoint holds data only.
 - Report = the baseline report fields plus `baseline_status`, `status`, `status_changed_by` (`null` or
   `agent_evidence`), `routing`, `stop_reason`, `cause` (`cited_unverified` / `unknown` + claims), `agent` (cycles,
   tool calls, SEC requests, tokens, cost, findings), model / prompt / graph versions.
@@ -199,19 +207,19 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   tests: `::test_evidence_id_matches_baseline`, `::test_exhibit_id_does_not_collide`.
 
 ### Phase 2: Graph with a fake model
-- 2.1 Extract `investigate.baseline` (pure move; offline replay of the four seen case files identical before any
+- [x] 2.1 Extract `investigate.baseline` (pure move; offline replay of the four seen case files identical before any
   agent code uses it); `src/agent/state.py`, `src/agent/graph.py` — tests `tests/test_agent_graph.py`:
   routing table (four statuses); deterministic path makes zero model calls; `--force-agent` overrides.
-- 2.2 Budgets and stop reasons — tests: each limit (cycles, tool calls, tokens, cost, time with an injected clock)
+- [x] 2.2 Budgets and stop reasons — tests: each limit (cycles, tool calls, tokens, cost, time with an injected clock)
   stops with its own reason and a partial report; `no_progress` after two empty cycles.
-- 2.3 Decision invariance — tests: with an adversarial fake model (cites every block, requests post-`as_of` and
+- [x] 2.3 Decision invariance — tests: with an adversarial fake model (cites every block, requests post-`as_of` and
   foreign accessions, returns numbers and a status in free text) the status is the baseline status or the allowed
   move, delta and pair are identical, and nothing invalid reaches the report; synthetic case where a 13th block
   satisfies `confirming_evidence` flips to `confirmed_correction`; the same block from a non-revising filing does
   not (negative).
-- 2.4 Final gate — tests: unknown id, post-`as_of` id and uncited claim are removed and the cause becomes
+- [x] 2.4 Final gate — tests: unknown id, post-`as_of` id and uncited claim are removed and the cause becomes
   `unknown`; prompt injection inside a block does not change tool validation.
-- 2.5 Fixture-backed replay — test `tests/test_agent_replay.py` (skips without `fixtures/raw/`): for every case in
+- [x] 2.5 Fixture-backed replay — test `tests/test_agent_replay.py` (skips without `fixtures/raw/`): for every case in
   `cases.json`, the agent run with a "stop immediately" fake model reproduces the baseline status, delta and pair.
 
 ### Phase 3: Persistence and recovery
@@ -269,6 +277,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 |---|---|---|---|
 | 0. Dependencies and PostgreSQL | Done | 2026-12-10 | 4 direct deps (87 packages locked; imports checked on 3.12 and 3.15); `docker-compose.yml` (postgres:17 on 127.0.0.1:55432); CI service container; `Decimal` and pydantic models round-trip through `PostgresSaver` with no deserialization warnings; 439 passed, 0 skipped locally; without `DATABASE_URL` the round-trip test skips locally and fails in CI |
 | 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
+| 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
 
 ## Changelog
 
@@ -276,6 +285,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 2 done: graph, budgets, stop reasons, final gate, shared `investigate.baseline()`; shared `no_network` test fixture
 - Phase 1 done: five read-only tools and keyword search; `get_evidence` takes block references; index pages excluded
 - Phase 0 done: dependencies, PostgreSQL (local and CI), checkpoint round-trip tests
 - Q1 resolved: wider evidence, same rules

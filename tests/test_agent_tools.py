@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import socket
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -83,14 +82,7 @@ class FakeSec(SecClient):
         return FetchResult(url, 200, content, hashlib.sha256(content).hexdigest(), "t", hit, self.raw_dir / "x")
 
 
-@pytest.fixture(autouse=True)
-def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    def guard(*a: object, **k: object) -> None:
-        raise AssertionError("network access attempted")
-
-    monkeypatch.setattr(socket.socket, "connect", guard)
-    monkeypatch.setattr(socket, "create_connection", guard)
-    monkeypatch.setattr(socket, "getaddrinfo", guard)
+pytestmark = pytest.mark.usefixtures("no_network")
 
 
 def make_client(tmp_path: Path, cached: bool = True) -> FakeSec:

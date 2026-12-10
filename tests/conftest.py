@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import socket
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -31,3 +32,15 @@ def pg_checkpointer() -> Iterator[PostgresSaver]:
     with PostgresSaver.from_conn_string(database_url_or_skip()) as saver:
         saver.setup()
         yield saver
+
+
+@pytest.fixture
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Any socket connection or DNS lookup fails the test: offline code must never reach the network."""
+
+    def guard(*a: object, **k: object) -> None:
+        raise AssertionError("network access attempted in offline mode")
+
+    monkeypatch.setattr(socket.socket, "connect", guard)
+    monkeypatch.setattr(socket, "create_connection", guard)
+    monkeypatch.setattr(socket, "getaddrinfo", guard)
