@@ -12,6 +12,7 @@ How it works:
 - Each evidence item has a stable id derived from accession + block index (sha1-based), the document URL,
   filing date, document sha256, block index and character offset: these are the local locators.
 - `withhold=True` returns an empty registry (abstention test).
+- A candidate filed after `as_of` raises `LeakageError` before it is fetched (point-in-time guard).
 """
 
 from __future__ import annotations
@@ -27,6 +28,12 @@ from .models import Case, Evidence, FilingRow
 from .sec_client import SecClient
 
 MAX_DOCS = 8
+
+
+class LeakageError(RuntimeError):
+    """A document filed after the case's as-of date reached evidence retrieval. Never caught inside the pipeline."""
+
+
 MAX_CHUNKS = 12
 CORRECTION_TERMS = [
     r"restat\w*",
@@ -125,7 +132,8 @@ def retrieve(
     concept_terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
     scored = []
     for d in docs:
-        assert d["filed"] <= case["as_of"]  # point-in-time guard
+        if d["filed"] > case["as_of"]:  # point-in-time guard; an exception, so `python -O` cannot strip it
+            raise LeakageError(f"{d['accession']} filed {d['filed']} is after as_of {case['as_of']}")
         res = fetch_doc(client, cik, d, d["primary_doc"], case.get("base_case", case["case_id"]), kind="evidence_doc")
         for bi, (kind, text, off) in enumerate(_blocks(res.content)):
             low = text.lower()

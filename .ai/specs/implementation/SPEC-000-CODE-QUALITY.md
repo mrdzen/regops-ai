@@ -171,18 +171,18 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 - [x] 2.6 `per-file-ignores` removed from `pyproject.toml`; replay diff empty; full suite green.
 
 ### Phase 3: Audit fixes (own PR)
-- 3.1 `LeakageError` — tests: a document filed after `as_of` reaching `retrieve` raises (negative case).
-- 3.2 Narrow `except` in `xbrl_instance` and `llm` — tests: non-numeric fact text is skipped; with a fake client, an
+- [x] 3.1 `LeakageError` — tests: a document filed after `as_of` reaching `retrieve` raises (negative case).
+- [x] 3.2 Narrow `except` in `xbrl_instance` and `llm` — tests: non-numeric fact text is skipped; with a fake client, an
   `openai.APIError` is retried once and a `TypeError` propagates without a second call.
-- 3.3 `IsoDate` — tests: `2025-04-07` accepted; `2025-4-7` and `2025-04-07T00:00` refused for `Source.filed`,
+- [x] 3.3 `IsoDate` — tests: `2025-04-07` accepted; `2025-4-7` and `2025-04-07T00:00` refused for `Source.filed`,
   `Period.end` and `as_of` in `load_case`.
-- 3.4 Explicit paths and no import-time environment reads — tests: a test run leaves `results/` byte-identical
+- [x] 3.4 Explicit paths and no import-time environment reads — tests: a test run leaves `results/` byte-identical
   (`git status` check in the test via file hashes before/after); `--cases-file`/`--out` still work.
-- 3.5 Atomic writes — tests: the helper leaves the old file intact when the write raises.
-- 3.6 LLM cost `Decimal` — tests: `spent_so_far` sums mixed old float and new string entries exactly.
-- 3.7 Dead code, docstrings, encodings, `default_factory`, `evaluate` split — tests: `tests/test_evaluate.py`
+- [x] 3.5 Atomic writes — tests: the helper leaves the old file intact when the write raises.
+- [x] 3.6 LLM cost `Decimal` — tests: `spent_so_far` sums mixed old float and new string entries exactly.
+- [x] 3.7 Dead code, docstrings, encodings, `default_factory`, `evaluate` split — tests: `tests/test_audit_fixes.py` (with the other phase 3 tests)
   (status match, `status_any_of`, exact Decimal delta, forbidden accession; negative: a wrong delta fails).
-- 3.8 Narrow the `.ai/lessons.md` fetch-log rule; replay diff empty; full suite green.
+- [x] 3.8 Narrow the `.ai/lessons.md` fetch-log rule; replay diff empty; full suite green.
 
 ### Phase 4: Tag
 - 4.1 After the Phase 3 PR is merged: final replay diff against the Phase 0 reference on `main`; record the result in
@@ -218,6 +218,7 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 | 0. Reference snapshot | Done | 2026-12-10 | No code added: the planned snapshot script was dropped for a `jq` normalization (user decision). Reference replay at `2d45087` (`src/` identical): 69 of 69 cases produced output, 0 errors, 0 offline misses; two runs identical after normalization (raw files differ in all 69). Statuses (seen): 25 `confirmed_correction`, 25 `insufficient_evidence`, 13 `no_correction_found`, 6 `not_comparable`. sha256 prefix of the normalized tree: `be5045fe0742`. |
 | 1. Formatting | Done | 2026-12-10 | `ruff format` on 22 files (1210+/334-); `ruff format --check .` in CI, `AGENTS.md` and `check-and-commit`. 411 passed, 0 skipped; ruff and mypy clean; offline replay of 69 seen cases identical to the reference (`diff -r` empty). |
 | 2. Lint and type baseline | Done | 2026-12-10 | `per-file-ignores` and all mypy overrides removed; `disallow_untyped_defs` on. 414 passed (3 new: `run_case` and its fallback, malformed XBRL context), 0 skipped. Offline replay of 69 seen cases identical to the reference with the default EdgarTools backend, and identical old vs new with `XBRL_BACKEND=own` (that run differs from the default in 45 outputs, so the lxml parser was exercised). Deviations below. |
+| 3. Audit fixes | Done | 2026-12-10 | 436 passed (21 in `tests/test_audit_fixes.py`, 1 in `tests/test_offline_replay.py`; 18 failed before the fixes, 3 pin existing behaviour), 0 skipped; the full test run leaves `results/` byte-identical. Offline replay of 69 seen cases identical to the reference on the default backend and old vs new with `XBRL_BACKEND=own`; a CLI replay of `cases.json` writes a manifest identical to the committed one; `src.evaluate` outputs and stdout identical before and after the split (run on a copy of `results/`). Deviations below. |
 
 ## Changelog
 
@@ -233,3 +234,9 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
   its B007 finding; `RawFact.end` is `str | None` (the EdgarTools adapter already passed `None` for a missing end); a
   duration period without a start raises `ValueError` in `_days` and `find_original` (was a `TypeError`); the fake
   client in `tests/test_merger_guard.py` gained the declared `run_case` attribute.
+- Phase 3 done: as-of `LeakageError`, narrowed `except`, `IsoDate`, explicit paths (`SecClient(raw_dir, results_dir)`,
+  `investigate.run(..., cases_file, out, results_dir)`, `load_case(case_id, cases_file)`), atomic writes, `Decimal` LLM
+  cost, `evaluate.golden_entry`/`score_case`; replay, manifest and evaluate output identical. Deviations: tests live in
+  `tests/test_audit_fixes.py` instead of a separate `tests/test_evaluate.py`; `write_atomic` also covers raw cache
+  files and `.error.json` files; the CLI has no `--results-dir`, so a CLI replay still writes to `results/` (the
+  narrowed `.ai/lessons.md` rule covers it); the no-op loop was already removed in phase 2.

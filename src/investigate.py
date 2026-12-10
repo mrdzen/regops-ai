@@ -34,9 +34,21 @@ from .compare_facts import compare, select_pairs
 from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
 from .html_tables import correction_table_rows, period_from_phrase, statement_row
-from .models import Case, CasePeriod, Comparison, Evidence, FilingRow, FinancialFact, Period, Role, Source, Status
+from .models import (
+    Case,
+    CasePeriod,
+    Comparison,
+    Evidence,
+    FilingRow,
+    FinancialFact,
+    Period,
+    Role,
+    Source,
+    Status,
+    require_iso_date,
+)
 from .retrieve_evidence import retrieve
-from .sec_client import OfflineMiss, SecClient
+from .sec_client import RESULTS, OfflineMiss, SecClient, write_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "cases"
@@ -53,9 +65,17 @@ CASES_FILE = ROOT / "cases.json"
 AS_OF_CONVENTION = "sec_filing_date_inclusive"
 
 
-def load_case(case_id: str) -> Case:
-    for c in json.loads(CASES_FILE.read_text())["cases"]:
+def load_case(case_id: str, cases_file: Path = CASES_FILE) -> Case:
+    """The public case `case_id` from `cases_file`. Its dates must be ISO (YYYY-MM-DD): the as-of cutoff compares
+    them as strings, so any other format would compare wrongly."""
+    for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"]:
         if c["case_id"] == case_id:
+            require_iso_date(c["as_of"], f"{case_id}: as_of")
+            for key in ("period", "compare_against_period"):
+                if key in c:
+                    if c[key]["start"] is not None:
+                        require_iso_date(c[key]["start"], f"{case_id}: {key}.start")
+                    require_iso_date(c[key]["end"], f"{case_id}: {key}.end")
             return c
     raise SystemExit(f"unknown case {case_id}")
 
@@ -440,9 +460,26 @@ def _dump(o: object) -> Any:
     raise TypeError(type(o))
 
 
-def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool = False) -> dict[str, Any]:
-    case = load_case(case_id)
-    client = SecClient(offline=(mode == "offline"), case_id=case.get("base_case", case_id), run_case=case_id)
+def run(
+    case_id: str,
+    mode: str,
+    llm: bool,
+    withhold: bool = False,
+    stub: bool = False,
+    *,
+    cases_file: Path = CASES_FILE,
+    out: Path = OUT,
+    results_dir: Path = RESULTS,
+) -> dict[str, Any]:
+    """Investigate one case and write `out`/<case_id>.<mode>[.<variant>].json. `results_dir` receives the SEC fetch log
+    and manifest (tests point it at a temporary directory)."""
+    case = load_case(case_id, cases_file)
+    client = SecClient(
+        offline=(mode == "offline"),
+        case_id=case.get("base_case", case_id),
+        run_case=case_id,
+        results_dir=results_dir,
+    )
     started = datetime.now(UTC).isoformat(timespec="seconds")
     ex = extract_case(case, client)
     facts, trace, filings = ex["facts"], ex["trace"], ex["filings"]
@@ -512,7 +549,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
                 )
         else:
             report["llm_error"] = meta.get("error")
-    out = {
+    result = {
         "report": report,
         "comparisons": comps,
         "facts": facts,
@@ -521,11 +558,10 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
         "sec_budget": client.budget(),
         "sec_requests_this_run": dict(client.stats),
     }
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     variant = ("" if not llm else ".llm") + (".withheld" if withhold else "") + (".stub" if stub else "")
-    path = OUT / f"{case_id}.{mode}{variant}.json"
-    path.write_text(json.dumps(out, default=_dump, indent=1))
-    return out
+    write_atomic(out / f"{case_id}.{mode}{variant}.json", json.dumps(result, default=_dump, indent=1))
+    return result
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -541,22 +577,21 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--cases-file", default="cases.json")
     ap.add_argument("--out", default="results/cases")
     a = ap.parse_args(argv)
-    global CASES_FILE, OUT
-    CASES_FILE, OUT = ROOT / a.cases_file, ROOT / a.out
+    cases_file, out = ROOT / a.cases_file, ROOT / a.out
     if a.mode == "offline" and a.llm:
         ap.error("--mode offline never calls the model provider; use --stub-llm (labeled stub) or --mode live --llm")
-    ids = [c["case_id"] for c in json.loads(CASES_FILE.read_text())["cases"]] if a.all else [a.case]
+    ids = [c["case_id"] for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"]] if a.all else [a.case]
     for cid in ids:
         try:
-            o = run(cid, a.mode, a.llm or a.stub_llm, a.withhold_evidence, a.stub_llm)
+            o = run(cid, a.mode, a.llm or a.stub_llm, a.withhold_evidence, a.stub_llm, cases_file=cases_file, out=out)
         except OfflineMiss as e:
             print(f"{cid}: OFFLINE MISS (fixture not cached): {e}", file=sys.stderr)
             continue
         except Exception as e:  # noqa: BLE001 - one broken case must not stop the batch; recorded as error
             print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
-            OUT.mkdir(parents=True, exist_ok=True)
-            (OUT / f"{cid}.{a.mode}.error.json").write_text(
-                json.dumps({"case_id": cid, "error": f"{type(e).__name__}: {e}"})
+            out.mkdir(parents=True, exist_ok=True)
+            write_atomic(
+                out / f"{cid}.{a.mode}.error.json", json.dumps({"case_id": cid, "error": f"{type(e).__name__}: {e}"})
             )
             continue
         r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None

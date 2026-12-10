@@ -6,10 +6,24 @@
 
 from __future__ import annotations
 
+import re
 from decimal import Decimal
-from typing import Any, Literal, NotRequired, TypedDict
+from typing import Annotated, Any, Literal, NotRequired, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+# Dates are kept as ISO strings (YYYY-MM-DD) and compared lexicographically, which is only correct for this exact
+# format; the type refuses anything else (e.g. "2025-4-7" or a timestamp).
+ISO_DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
+IsoDate = Annotated[str, StringConstraints(pattern=ISO_DATE_PATTERN)]
+
+
+def require_iso_date(value: object, name: str) -> str:
+    """Return `value` if it is an ISO date string (YYYY-MM-DD), else raise ValueError naming the field."""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(f"{name} is not an ISO date (YYYY-MM-DD): {value!r}")
+    return value
+
 
 Method = Literal["companyfacts", "filing_xbrl", "html_table"]
 Role = Literal["as_reported", "as_previously_reported", "as_restated", "adjustment"]
@@ -54,14 +68,14 @@ FilingRow = dict[str, Any]
 
 class Period(BaseModel):
     kind: Literal["instant", "duration"]
-    start: str | None = None
-    end: str
+    start: IsoDate | None = None
+    end: IsoDate
 
 
 class Source(BaseModel):
     accession: str
     form: str | None = None
-    filed: str
+    filed: IsoDate
     url: str
     locator: str
     sha256: str
@@ -83,7 +97,9 @@ class FinancialFact(BaseModel):
     decimals: int | None = None
     role: Role = "as_reported"
     source: Source
-    quality_flags: list[str] = []  # tagging inconsistencies detected in the source filing (see extract_facts)
+    quality_flags: list[str] = Field(
+        default_factory=list
+    )  # tagging inconsistencies detected in the source filing (see extract_facts)
 
 
 class Comparison(BaseModel):
@@ -96,7 +112,7 @@ class Comparison(BaseModel):
     delta: Decimal | None = None
     independent_sources: bool = False
     pair_label: PairLabel = "n/a"
-    notes: list[str] = []
+    notes: list[str] = Field(default_factory=list)
     correction_source: str | None = None  # accession of the filing that tags/presents the correction table
 
 
@@ -104,7 +120,7 @@ class Evidence(BaseModel):
     evidence_id: str
     accession: str
     url: str
-    filed: str
+    filed: IsoDate
     section: str
     locator: str
     text: str

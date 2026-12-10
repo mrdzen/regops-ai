@@ -28,4 +28,4 @@ def aggregates(cases: dict) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(aggregates(json.loads(SCORE.read_text())["cases"]), indent=1))
+    print(json.dumps(aggregates(json.loads(SCORE.read_text(encoding="utf-8"))["cases"]), indent=1))
