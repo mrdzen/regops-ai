@@ -220,7 +220,7 @@ Any other moved status or any changed delta in the replay stops the work and is 
   the new rule, not the old one.
 
 ### Phase 2: Quote check
-- [ ] 2.1 `ReportClaim.quote`, prompt `agent-v3`, `gate_claims` support field, cause label, `GRAPH_VERSION` — tests
+- [x] 2.1 `ReportClaim.quote`, prompt `agent-v3`, `gate_claims` support field, cause label, `GRAPH_VERSION` — tests
   in `tests/test_agent_graph.py` with the fake model: a verbatim quote gives `quoted`; a quote with different
   whitespace gives `quoted`; a quote with typographic apostrophes or dashes against a passage with plain ones gives
   `quoted`; an invented quote, a quote shorter than 20 characters, a quote taken from a passage the claim does not
@@ -229,11 +229,11 @@ Any other moved status or any changed delta in the replay stops the work and is 
   kept (the report is not rejected by schema); one unquoted claim among quoted ones makes the cause label
   `cited_unverified`; no kept claim gives `unknown`; an invalid citation still removes the claim.
   `tests/test_agent_prompts.py`: the prompt states the quote rule and the 300-character limit.
-- [ ] 2.2 Old checkpoints (`run_agent` does not compare `GRAPH_VERSION` on resume, and this spec does not add such a
+- [x] 2.2 Old checkpoints (`run_agent` does not compare `GRAPH_VERSION` on resume, and this spec does not add such a
   check). Tests in `tests/test_agent_recovery.py` (PostgreSQL): an unfinished run whose stored draft has claims
   without `quote` resumes and labels them `cited_unverified`, never `quoted`; a finished run returns its stored
   report unchanged, still with `graph: spec-002-v1` and its old label.
-- [ ] 2.3 Rule wording, asked for first: `AGENTS.md` Always 9 (cause labels), review-checklist section 5a ("a kept
+- [x] 2.3 Rule wording, asked for first: `AGENTS.md` Always 9 (cause labels), review-checklist section 5a ("a kept
   cause is `cited_unverified`, never `supported`" -> "`quoted` only when code found the quote in a cited passage;
   never `supported`"), the module docstring of `src/agent/graph.py`.
 
@@ -255,6 +255,7 @@ Any other moved status or any changed delta in the replay stops the work and is 
 | Phase | State | Notes |
 |---|---|---|
 | 1 | done (1.5 approved by the user) | 547 passed, 0 skipped (`fixtures/raw/` present); ruff, format, mypy clean |
+| 2 | done (2.3 approved by the user) | 565 passed, 0 skipped; ruff, format, mypy clean. Added: a kept claim that is not `quoted` carries `quote_check` (`missing`, `too_short`, `too_long`, `not_found`), the reason without the dropped quote text, to read the Phase 3 quotes. Agent replay with the fake model on the 69 seen cases: only `versions` differs (the CLI fake model returns no claims, so every label stays `unknown`). |
 
 ### Phase 1.3 replay diff (offline, `--no-llm`, 69 seen cases; `baseline-a-v1.2` worktree vs this branch)
 
@@ -311,6 +312,9 @@ consequence; no other field moves.
 ## Changelog
 
 ### 2026-12-10
+- Phase 2.3: rule wording in `AGENTS.md` Always 9, review-checklist section 5a, `graph.py` docstring (approved)
+- Phase 2.1-2.2 implemented: `quote` on `ReportClaim`, prompt `agent-v3`, `gate_claims` `support` and
+  `quote_check`, `cause_label`, `GRAPH_VERSION` `spec-003-v1`; old-checkpoint tests
 - Phase 1.5: rule wording in `AGENTS.md` Always 8 and review-checklist section 4 (approved)
 - Phase 1.1-1.4 implemented: `value_confirms` in `confirming_evidence`; unit and fixture-backed tests; replay diff
   recorded (E13, E45 move; E05, E35 gain ids; no delta changed); Status: In progress

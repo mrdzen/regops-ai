@@ -43,8 +43,8 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
       and fetch only through `SecClient` within the agent's 15-request limit; no URL argument.
 - [ ] Every budget (cycles, tool calls, tokens, cost, time) is checked before the call; a limit ends the run with a
       stop reason and a written report.
-- [ ] Report claims keep only registered, dated, located citations; a kept cause is `cited_unverified`, never
-      `supported`.
+- [ ] Report claims keep only registered, dated, located citations; a kept claim is `quoted` only when code found
+      its quote in a cited passage, otherwise `cited_unverified`; never `supported`.
 - [ ] Graph state holds data only (no client, model or clock), so a checkpoint resumes without repeating finished nodes.
 - [ ] A live model run (`--model live`) was asked for, with its cases and `--batch-usd` ceiling.
 

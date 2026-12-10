@@ -10,8 +10,10 @@
 - `verify` re-runs the unchanged `investigate.decide` on baseline + agent evidence for confirm_and_explain; the
   result must be the baseline status or `confirmed_correction`, anything else is a bug and raises.
 - `report` asks the model for cited claims through the `submit_report` tool; `final_gate` keeps only claims whose
-  every citation is a registered block filed <= as_of with a local locator. A kept cause is `cited_unverified`
-  (semantic support is SPEC-003), otherwise `unknown`.
+  every citation is a registered block filed <= as_of with a local locator. A kept claim is `quoted` when code
+  finds its verbatim quote (20 to 300 characters, normalised) in one cited passage, else `cited_unverified`; the
+  cause label is `quoted` when every kept claim is, `cited_unverified` when any is not, `unknown` with none kept
+  (SPEC-003). The quote shows the words are in the source, not that they support the claim; never `supported`.
 - Budgets are checked before every model and tool call; on a limit the loop stops with the reason and the report
   keeps the status `decide` gave.
 """
@@ -50,6 +52,8 @@ from .budget import (
 from .prompts import (
     PLAN_SYSTEM,
     PROMPT_VERSION,
+    QUOTE_MAX_CHARS,
+    QUOTE_MIN_CHARS,
     REPORT_SYSTEM,
     SUBMIT_REPORT_SPEC,
     TOOL_SPECS,
@@ -59,7 +63,7 @@ from .prompts import (
 from .state import InvestigationState
 from .tools import AGENT_SEC_REQUEST_LIMIT, DocCache, ToolContext, ToolResult, call_tool, filing_row, visible_filings
 
-GRAPH_VERSION = "spec-002-v1"
+GRAPH_VERSION = "spec-003-v1"
 TOOL_MESSAGE_CHARS = 6_000
 CONTEXT_EXCERPT_CHARS = 200
 NO_PROGRESS_CYCLES = 2
@@ -194,11 +198,48 @@ def report_context(state: InvestigationState) -> str:
     return text
 
 
+QUOTE_CHARS = str.maketrans(
+    {
+        "\u2018": "'",
+        "\u2019": "'",
+        "\u201a": "'",
+        "\u201b": "'",
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u201e": '"',
+        "\u201f": '"',
+        "\u2013": "-",
+        "\u2014": "-",
+    }
+)
+
+
+def normalise_text(text: str) -> str:
+    """Quote-check normalisation, applied to quote and passage alike: typographic quotes and apostrophes to plain
+    ones, en and em dashes to '-', whitespace runs to one space."""
+    return " ".join(text.translate(QUOTE_CHARS).split())
+
+
+def quote_check(quote: object, cited: list[Evidence]) -> str:
+    """-> 'quoted', or why not: 'missing', 'too_short', 'too_long', 'not_found' (not a substring of one cited
+    passage after `normalise_text`)."""
+    if not isinstance(quote, str) or not quote.strip():
+        return "missing"
+    q = normalise_text(quote)
+    if len(q) < QUOTE_MIN_CHARS:
+        return "too_short"
+    if len(q) > QUOTE_MAX_CHARS:
+        return "too_long"
+    return "quoted" if any(q in normalise_text(e.text) for e in cited) else "not_found"
+
+
 def gate_claims(
     claims: list[dict[str, Any]], registry: list[Evidence], as_of: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """-> (kept, removed). A claim is kept only if it cites at least one id and every cited id is a registered block
-    filed <= as_of with a local block locator (`llm.invalid_citations`, the E5 rule)."""
+    filed <= as_of with a local block locator (`llm.invalid_citations`, the E5 rule). Each kept claim gets `support`:
+    `quoted` when its quote is found in one cited passage (`quote_check`), else `cited_unverified` with the quote
+    dropped and the reason in `quote_check`."""
     reg = {e.evidence_id: e for e in registry}
     kept, removed = [], []
     for c in claims:
@@ -209,8 +250,19 @@ def gate_claims(
         elif bad:
             removed.append({**c, "removed_because": f"invalid citations {bad}"})
         else:
-            kept.append(c)
+            check = quote_check(c.get("quote"), [reg[i] for i in ids])
+            if check == "quoted":
+                kept.append({**c, "support": "quoted"})
+            else:
+                kept.append({**c, "quote": None, "support": "cited_unverified", "quote_check": check})
     return kept, removed
+
+
+def cause_label(kept: list[dict[str, Any]]) -> str:
+    """`quoted` when every kept claim is quoted, `cited_unverified` when any is not, `unknown` with no kept claim."""
+    if not kept:
+        return "unknown"
+    return "quoted" if all(c.get("support") == "quoted" for c in kept) else "cited_unverified"
 
 
 # --- graph ----------------------------------------------------------------------------------------------------------
@@ -378,7 +430,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
         kept, removed = gate_claims(draft.get("claims") or [], _registry(state), state["case"]["as_of"])
         return {
             "cause": {
-                "label": "cited_unverified" if kept else "unknown",
+                "label": cause_label(kept),
                 "summary": draft.get("cause_summary") if kept else None,
                 "claims": kept,
                 "removed_claims": removed,

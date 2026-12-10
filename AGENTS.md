@@ -40,7 +40,8 @@ valid answer, a wrong number is not.
    numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
    evidence, and may only move from `insufficient_evidence` to `confirmed_correction`. Citations are validated against
    the evidence registry (the agent drops a claim with an invalid citation); on disagreement the deterministic status
-   wins and the disagreement is logged in the limitations.
+   wins and the disagreement is logged in the limitations. A kept cause claim is `quoted` only when code finds its
+   verbatim quote in a cited passage, otherwise `cited_unverified`; never `supported`.
 10. **MUST apply `filter_as_of` inclusively** (filed date ≤ `as_of`). No future-data leakage anywhere.
 11. **MUST use only these statuses:** `confirmed_correction`, `candidate_discrepancy`, `no_correction_found`,
     `not_comparable`, `insufficient_evidence`, `error`.

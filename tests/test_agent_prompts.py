@@ -13,7 +13,7 @@ import pytest
 
 from src.agent.fake import ScriptedChatModel
 from src.agent.graph import CONTEXT_FILINGS, run_agent
-from src.agent.prompts import PLAN_SYSTEM, TOOL_SPECS
+from src.agent.prompts import PLAN_SYSTEM, QUOTE_MAX_CHARS, QUOTE_MIN_CHARS, REPORT_SYSTEM, TOOL_SPECS
 from src.agent.tools import MAX_TERM_CHARS, MAX_TERMS
 from src.models import Case
 from tests.test_agent_graph import GRAPH_FILINGS, discrepancy, fake_baseline, runtime
@@ -71,3 +71,10 @@ def test_plan_context_caps_the_filing_list_and_says_so(tmp_path: Path) -> None:
     ctx = plan_input(tmp_path, many)
     assert len(ctx["visible_filings"]) == CONTEXT_FILINGS and ctx["visible_filings_truncated"] is True
     assert ctx["visible_filings"][0]["accession"] == "0000012345-24-000000"  # earliest first
+
+
+def test_the_report_prompt_states_the_quote_rule() -> None:
+    """SPEC-003 2.1: one verbatim quote per claim, copied from a cited passage, within the checked length."""
+    assert (QUOTE_MIN_CHARS, QUOTE_MAX_CHARS) == (20, 300)
+    assert "quote" in REPORT_SYSTEM and "verbatim" in REPORT_SYSTEM
+    assert f"{QUOTE_MIN_CHARS} to {QUOTE_MAX_CHARS} characters" in REPORT_SYSTEM
