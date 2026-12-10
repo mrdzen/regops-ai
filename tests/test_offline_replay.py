@@ -4,7 +4,6 @@ from checksummed fixtures. Requires fixtures/raw (created by a prior live run); 
 import ast
 import hashlib
 import json
-import socket
 from pathlib import Path
 
 import pytest
@@ -16,16 +15,6 @@ CASES = [c["case_id"] for c in json.loads((ROOT / "cases.json").read_text())["ca
 needs_fixtures = pytest.mark.skipif(
     not (RAW / "index.json").exists(), reason="no cached fixtures; run a live pass first"
 )
-
-
-@pytest.fixture
-def no_network(monkeypatch):
-    def guard(*a, **k):
-        raise AssertionError("network access attempted in offline mode")
-
-    monkeypatch.setattr(socket.socket, "connect", guard)
-    monkeypatch.setattr(socket, "create_connection", guard)
-    monkeypatch.setattr(socket, "getaddrinfo", guard)
 
 
 @needs_fixtures

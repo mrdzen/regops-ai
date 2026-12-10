@@ -16,11 +16,27 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: regops
+          POSTGRES_PASSWORD: regops
+          POSTGRES_DB: regops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U regops -d regops"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
     env:
       # No credentials on purpose: a test that reaches SEC or OpenAI must fail here, not pass silently.
       EDGAR_IDENTITY: ""
       OPENAI_API_KEY: ""
       UV_PYTHON: "3.12"
+      # PostgreSQL-backed tests fail (not skip) in CI when this is missing; see tests/conftest.py.
+      DATABASE_URL: postgresql://regops:regops@localhost:5432/regops
     steps:
       - uses: actions/checkout@v4
 

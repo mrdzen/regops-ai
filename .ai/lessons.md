@@ -54,3 +54,13 @@ redundant noise when CI was added.
 out contradictions or weak requirements, and propose alternatives (including "drop it" or "do it later"). Changing
 PRODUCT.md itself still needs product-owner approval.
 **Applies to**: `spec-writing`, `pre-implement-spec`, every SPEC-NNN.
+
+## Name a spec branch by what it will hold, and do not rename a branch with an open PR
+
+**Context**: The SPEC-002 branch started as `docs/spec-002-...` for the spec alone, then carried every implementation
+phase; the user asked to rename it. Renaming the branch on GitHub closed its open PR (#13) instead of retargeting it,
+so a replacement PR (#14) had to be opened.
+**Rule**: A spec that will be implemented on the same branch gets a `feat/` (or `fix/`, `refactor/`) branch from the
+start, not `docs/`. If a rename is still needed, expect the open PR to close: open a replacement PR with the same
+body and link the two.
+**Applies to**: `implement-spec`, `check-and-commit`, branch naming for every SPEC-NNN.
