@@ -1,6 +1,6 @@
 # SPEC-000: Code Quality — Formatting, Lint/Type Baseline and Audit Fixes
 
-Status: In progress
+Status: Done
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1 (frozen pipeline kept in place in `src/`), §9
@@ -185,11 +185,11 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 - [x] 3.8 Narrow the `.ai/lessons.md` fetch-log rule; replay diff empty; full suite green.
 
 ### Phase 4: Tag
-- 4.1 After the Phase 3 PR is merged: final replay diff against the Phase 0 reference on `main`; record the result in
+- [x] 4.1 After the Phase 3 PR is merged: final replay diff against the Phase 0 reference on `main`; record the result in
   the Changelog.
-- 4.2 On user approval, create and push the annotated tag `baseline-a-v1.1` on that commit; update the references in
+- [x] 4.2 On user approval, create and push the annotated tag `baseline-a-v1.1` on that commit; update the references in
   `SPEC-002-AGENTIC-INVESTIGATION.md` from `baseline-a-v1` to `baseline-a-v1.1`.
-- 4.3 Status `Done`, `git mv` to `implemented/`, update links.
+- [x] 4.3 Status `Done`, `git mv` to `implemented/`, update links.
 
 ## Risks
 
@@ -219,6 +219,7 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 | 1. Formatting | Done | 2026-12-10 | `ruff format` on 22 files (1210+/334-); `ruff format --check .` in CI, `AGENTS.md` and `check-and-commit`. 411 passed, 0 skipped; ruff and mypy clean; offline replay of 69 seen cases identical to the reference (`diff -r` empty). |
 | 2. Lint and type baseline | Done | 2026-12-10 | `per-file-ignores` and all mypy overrides removed; `disallow_untyped_defs` on. 414 passed (3 new: `run_case` and its fallback, malformed XBRL context), 0 skipped. Offline replay of 69 seen cases identical to the reference with the default EdgarTools backend, and identical old vs new with `XBRL_BACKEND=own` (that run differs from the default in 45 outputs, so the lxml parser was exercised). Deviations below. |
 | 3. Audit fixes | Done | 2026-12-10 | 436 passed (21 in `tests/test_audit_fixes.py`, 1 in `tests/test_offline_replay.py`; 18 failed before the fixes, 3 pin existing behaviour), 0 skipped; the full test run leaves `results/` byte-identical. Offline replay of 69 seen cases identical to the reference on the default backend and old vs new with `XBRL_BACKEND=own`; a CLI replay of `cases.json` writes a manifest identical to the committed one; `src.evaluate` outputs and stdout identical before and after the split (run on a copy of `results/`). Deviations below. |
+| 4. Tag | Done | 2026-12-10 | Final replay from `main` at `973e981` (PR #10 merge): 436 passed, 0 skipped; ruff, format and mypy clean; the 69 seen cases identical to the phase 0 reference on the default backend and with `XBRL_BACKEND=own`. Annotated tag `baseline-a-v1.1` on `973e981`, pushed. SPEC-002 references moved to `baseline-a-v1.1`; that draft is not tracked yet, so the change is local until it is committed. |
 
 ## Changelog
 
@@ -240,3 +241,5 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
   `tests/test_audit_fixes.py` instead of a separate `tests/test_evaluate.py`; `write_atomic` also covers raw cache
   files and `.error.json` files; the CLI has no `--results-dir`, so a CLI replay still writes to `results/` (the
   narrowed `.ai/lessons.md` rule covers it); the no-op loop was already removed in phase 2.
+- Phase 4 done: final replay identical on both backends; tag `baseline-a-v1.1` on `973e981`; status Done, moved to
+  `implemented/`. PRs: #6 (tools and baseline), #7 (spec), #8 (phases 0-1), #9 (phase 2), #10 (phase 3).
