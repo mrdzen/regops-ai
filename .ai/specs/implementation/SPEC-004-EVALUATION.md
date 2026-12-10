@@ -50,8 +50,9 @@ field in the agent report.
 - **Spend ceilings.** Model `gpt-5.4-mini-2026-03-17` (the model of the SPEC-002/003 live batches; recorded in
   `freeze.json`), per-run limit $0.20, `--batch-usd 8` for each of the six runs of B and C (worst case $7.60 per
   run and $45.60 in total; expected about $5 in total at about $0.02 per case). `SEC_TOTAL_BUDGET=3000` for this
-  eval (the cumulative counter is at 1,066; about 1,600 requests are expected, from eval3's 1,050 for 25 cases);
-  the rate stays 2 requests per second. The cases and ceilings are named again before each live run — user
+  eval (the cumulative counter is at 1,066, above the default 2,000 after this eval; eval3's system run cost 310
+  uncached requests for 25 cases, about 12 per case, so about 470 are expected for A plus at most 15 per
+  agent-routed case for B and C, about 800–1,000 in total; 3,000 leaves a margin); the rate stays 2 requests per second. The cases and ceilings are named again before each live run — user
   (2026-12-10), `AGENTS.md` Ask First.
 - **Protocol: `fresh-eval`** (`.ai/skills/fresh-eval/SKILL.md`): freeze, selection by rule, blind golden, blind system
   run, score, human spot-check. This spec only states the differences from eval3 — PRODUCT.md §3.1, `AGENTS.md`.
@@ -115,12 +116,35 @@ repo, and the eval3 aggregates needed an erratum (`docs/errata/ERRATUM-001-EVAL3
 
 ### Strategies and runs
 
-| Label | What runs | Command | Runs |
-|---|---|---|---|
-| A | deterministic pipeline at `eval4-freeze` | `src.investigate --all --mode live --no-llm` | 1 |
-| A-1.2 | the same pipeline at `baseline-a-v1.2` (no value rule) | the same command with `--mode offline`, from a worktree of the tag | 1 |
-| B | agent, one research cycle | `src.agent.run --all --mode live --model live --max-cycles 1 --batch-usd 8` | 3 |
-| C | agent, default limits (6 cycles) | `src.agent.run --all --mode live --model live --batch-usd 8` | 3 |
+| Label | What runs | Runs |
+|---|---|---|
+| A | deterministic pipeline at `eval4-freeze` | 1 |
+| A-1.2 | the same pipeline at `baseline-a-v1.2` (no value rule), from a worktree of the tag | 1 |
+| B | agent, one research cycle | 3 (`b-run1`..`b-run3`) |
+| C | agent, default limits (6 cycles) | 3 (`c-run1`..`c-run3`) |
+
+The exact commands, frozen with the spec (`E=benchmarks/eval4`, `CF=$E/cases_eval4.json`; stdout and stderr go to
+`$E/logs/<label>.log`). Every run names its case file, output directory and fetch-log directory, so no run writes
+to `results/` or mixes with another run:
+
+```bash
+# A
+uv run python -m src.investigate --all --cases-file $CF --mode live --no-llm \
+  --out $E/results/a --results-dir $E/logs/a
+# A-1.2, from the worktree ../eval4-a12 of baseline-a-v1.2 (its fixtures/raw is a link to the main cache);
+# absolute paths point back into the main checkout
+uv run python -m src.investigate --all --cases-file $MAIN/$CF --mode offline --no-llm \
+  --out $MAIN/$E/results/a-1.2 --results-dir $MAIN/$E/logs/a-1.2
+# B, run N (N = 1, 2, 3)
+uv run python -m src.agent.run --all --cases-file $CF --mode live --model live --max-cycles 1 --batch-usd 8 \
+  --out $E/results/b-runN --results-dir $E/logs/b-runN
+# C, run N
+uv run python -m src.agent.run --all --cases-file $CF --mode live --model live --batch-usd 8 \
+  --out $E/results/c-runN --results-dir $E/logs/c-runN
+```
+
+Both CLIs join these paths onto their repo root with `ROOT / path`, so an absolute `$MAIN/...` path is used as it
+is and A-1.2's files land in the main checkout.
 
 Order: A, A-1.2, then B and C alternating by run (B1, C1, B2, C2, B3, C3) on one day, so a provider-side change
 would touch both. A runs first and fills the `SecClient` cache; every later run is cache-first. A-1.2 runs in
@@ -252,18 +276,22 @@ today's code is a seen figure, used only as a prior):
   $2 is `wrong`; an error file is `error`; an unknown status raises).
 - 1.2 Regression: scoring `spikes/001-sec-edgar/eval3/results/` against its golden reproduces `expected`, `system`,
   `golden_delta`, `system_delta` and `outcome` of all 25 cases in `eval3/score.json` (read-only; nothing is written
-  under `spikes/`).
+  under `spikes/`). The test reads `eval3/golden.json` only through the `src/evaluate.py` loader, never with its
+  own `open`.
 - 1.3 `summary`: strategy comparison, spread, hypothesis criterion, ADR threshold, metrics, denominators check —
   tests on synthetic runs: held; one-of-three confirmation is "not shown"; a wrong answer in run 3 is "failed"; 16 of
   38 `insufficient_evidence` triggers the threshold and 15 does not; a missing case fails the denominators check.
 - 1.4 `RESULTS.md` generation from `summary.json` and cause-score aggregation — tests: table denominators equal the
   summary; a claim id in `cause_scores.json` that is not in the run fails.
-- 1.5 `duration_s` in the agent report — test in `tests/test_agent_graph.py` (present, non-negative; fake model).
+- 1.5 `duration_s` in the agent report, measured with the runtime's existing `clock` outside the graph state (state
+  holds data only, SPEC-002); for a resumed run it is the time of the last invocation — test in
+  `tests/test_agent_graph.py` (present, non-negative, taken from an injected fake clock; fake model).
 - 1.6 Harness: `fresh-eval` skill updated for the A/B/C runs (freeze covers `src/**/*.py` and `uv.lock`, results
   per strategy, cause field, error re-run rule); `AGENTS.md` (commands, Data and Leakage: `benchmarks/eval4/`,
   reserve); `README.md` benchmark command. PRODUCT.md §7 and §9 status notes are asked for first.
 - 1.7 Validation Commands green; offline replay of the seen sets unchanged; tag `eval4-freeze` on this phase's
-  commit of the spec branch (all runs use that commit; `main` receives it with the spec's PR).
+  commit of the spec branch (all runs use that commit; `main` receives it with the spec's PR, which is merged with
+  a merge commit, never squashed or rebased, so the tagged commit stays in `main`'s history).
 
 ### Phase 2: Freeze and select
 - 2.1 `freeze.json`; hashes re-checked before every system run.
@@ -271,8 +299,8 @@ today's code is a seen figure, used only as a prior):
   listed as the reserve. Period rule as in eval2/eval3.
 - 2.3 Controls: seed = the selection date as `YYYYMMDD`, eval3 rule, 8 picks, every rejection logged.
 - 2.4 `cases_eval4.json` committed before any system run — test: `tests/test_harness.py` checks that the case file
-  holds public inputs only (no `expected`, `golden`, `status`, `delta` keys) and 38 unique CIKs unused in earlier
-  case files.
+  holds public inputs only (no `expected`, `golden`, `status`, `delta` keys), 38 unique CIKs unused in earlier
+  case files, and `as_of` 2026-06-30 on every case.
 
 ### Phase 3: Blind golden
 - 3.1 `GOLDEN_BRIEF.md`; three annotator agents in parallel; `golden_parts/`; merge into `golden.json`.
@@ -319,6 +347,10 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Readiness review fixes: exact commands for all eight runs (case file, output and fetch-log directories); SEC
+  request estimate corrected (eval3 system run cost 310, not 1,050); merge-commit rule for the `eval4-freeze` tag;
+  `duration_s` measured outside graph state; golden read only through `src/evaluate.py` in the regression test;
+  `as_of` check on the case file
 - Open questions resolved with the product owner (strategy B, dataset size, causes, A-1.2, routing, repeats and
   ceilings, hypothesis criterion); full design written; Status: Ready
 - Skeleton with open questions
