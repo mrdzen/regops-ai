@@ -24,7 +24,8 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 ## 4. Evidence and decision
 - [ ] `filter_as_of` is inclusive (filed ≤ `as_of`); no document filed after `as_of` reaches evidence or facts.
 - [ ] Every accepted number has two sources: a correction table that adds up, or a later filing.
-- [ ] `confirmed_correction` requires correction language from the revising filing or an Item 4.02 8-K.
+- [ ] `confirmed_correction` requires correction language, or a footing correction-table row under a before/after
+  header (exact `Decimal` match, no tolerance), from the revising filing or an Item 4.02 8-K.
 - [ ] An Item 4.02 notice after the period still blocks `no_correction_found`.
 - [ ] Only the six allowed statuses are produced.
 - [ ] Decision logic stays deterministic (no randomness, no LLM input, stable ordering).

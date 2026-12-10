@@ -358,29 +358,81 @@ def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) ->
     return out
 
 
+VALUE_BEFORE = re.compile(r"previously|as reported|as originally|as filed")
+VALUE_AFTER = re.compile(r"restat|revis|correct|adjust")
+TABLE_SECTION = re.compile(r"\btable block \d+$")
+NUMBER = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|,\d)")
+VALUE_MIN_SIG_DIGITS = 4
+
+
+def _sig_digits(printed: str) -> int:
+    """Significant digits of a printed number: separators, leading zeros and trailing zeros removed."""
+    return len(re.sub(r"\D", "", printed).strip("0"))
+
+
+def _table_scale(low: str) -> Decimal | None:
+    """The block's stated scale; None when it states both thousands and millions (ambiguous)."""
+    found = [s for word, s in (("in thousands", Decimal(1000)), ("in millions", Decimal(1_000_000))) if word in low]
+    return found[0] if len(found) == 1 else (Decimal(1) if not found else None)
+
+
+def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
+    """SPEC-003 value rule; pure, exact `Decimal` arithmetic, no tolerance. A table block confirms when it names the
+    case period end date, has a correction-table header (a "before" word and an "after" word), and one row (a ` | `
+    segment) holds number tokens at three different positions equal, after the block's stated scale, to the
+    absolute original value, the absolute revised value and the absolute difference; the printed original and
+    revised each have at least 4 significant digits. The source and `as_of` bounds are checked by the caller."""
+    if not (cmp.original and cmp.revised) or cmp.original.value == cmp.revised.value:
+        return False
+    if not TABLE_SECTION.search(e.section):
+        return False
+    low = " ".join(e.text.lower().split())
+    if not (VALUE_BEFORE.search(low) and VALUE_AFTER.search(low)):
+        return False
+    if not any(pt.lower() in low for pt in _period_terms(case["period"])):
+        return False
+    scale = _table_scale(low)
+    if scale is None:
+        return False
+    want_o, want_r = abs(cmp.original.value), abs(cmp.revised.value)
+    want_d = abs(cmp.revised.value - cmp.original.value)
+    for row in e.text.split(" | "):
+        nums = [(abs(Decimal(m.replace(",", ""))) * scale, m) for m in NUMBER.findall(row)]
+        o_at = [i for i, (v, m) in enumerate(nums) if v == want_o and _sig_digits(m) >= VALUE_MIN_SIG_DIGITS]
+        r_at = [i for i, (v, m) in enumerate(nums) if v == want_r and _sig_digits(m) >= VALUE_MIN_SIG_DIGITS]
+        d_at = [i for i, (v, _) in enumerate(nums) if v == want_d]
+        if any(len({i, j, k}) == 3 for i in o_at for j in r_at for k in d_at):
+            return True
+    return False
+
+
+def _word_confirms(e: Evidence, terms: list[str], period: CasePeriod) -> bool:
+    """The word rule: correction language (not corporate-law or clawback boilerplate), the period end date, and the
+    concept hint or a correction-table row with 'previously reported'."""
+    t = LEGAL_RESTATE.sub(" ", e.text)
+    if BOILERPLATE.search(t) or not STRONG.search(t):
+        return False
+    low = " ".join(t.lower().split())
+    if not any(pt.lower() in low for pt in _period_terms(period)):
+        return False
+    return all(w in low for w in terms) or ("previously reported" in low and "|" in t)
+
+
 def confirming_evidence(
     cmp: Comparison, evidence: list[Evidence], filings: list[FilingRow], case: Case
 ) -> list[Evidence]:
-    """Evidence that confirms a correction for THIS line and period: correction language (not corporate-law or
-    clawback boilerplate), the case period end date, and the concept hint or a correction-table row with
-    'previously reported', from one of the `confirming_sources`."""
-    p = case["period"]
+    """Evidence that confirms a correction for THIS line and period, from one of the `confirming_sources` filed
+    <= `as_of`: correction language naming the period and the line (the word rule), or a footing correction-table
+    row under a before/after header (the value rule, `value_confirms`)."""
     src = confirming_sources(cmp, filings, case)
     terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
-    out = []
-    for e in evidence:
-        if e.accession not in src or e.filed > case["as_of"]:
-            continue
-        t = LEGAL_RESTATE.sub(" ", e.text)
-        if BOILERPLATE.search(t) or not STRONG.search(t):
-            continue
-        low = " ".join(t.lower().split())
-        if not any(pt.lower() in low for pt in _period_terms(p)):
-            continue
-        if not (all(w in low for w in terms) or ("previously reported" in low and "|" in t)):
-            continue
-        out.append(e)
-    return out
+    return [
+        e
+        for e in evidence
+        if e.accession in src
+        and e.filed <= case["as_of"]
+        and (_word_confirms(e, terms, case["period"]) or value_confirms(cmp, e, case))
+    ]
 
 
 SPAC_NAME_RE = re.compile(r"(?i)\bacquisition\b")

@@ -1,6 +1,6 @@
 # SPEC-003: RAG Verification — Value-Based Confirmation and Checked Causes
 
-Status: Ready
+Status: In progress
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §4 (completion condition, initial RAG), §5 (cause status), §9
@@ -185,7 +185,7 @@ Any other moved status or any changed delta in the replay stops the work and is 
 ## Phases
 
 ### Phase 1: Value rule
-- [ ] 1.1 `value_confirms` and its branch in `confirming_evidence` — tests in `tests/test_decide_retrieval.py` on
+- [x] 1.1 `value_confirms` and its branch in `confirming_evidence` — tests in `tests/test_decide_retrieval.py` on
   built evidence: a footing row confirms (unscaled; "in thousands"; values printed in parentheses). Negative cases,
   one test each: two values with no third number; a third number that does not foot; values in two different rows;
   fewer than 4 significant digits; a text block; no period date; no correction-table header at all (a "Parent |
@@ -193,8 +193,10 @@ Any other moved status or any changed delta in the replay stops the work and is 
   adjustments | Consolidated" table, and a "GAAP | Adjustments | Adjusted" non-GAAP reconciliation); an accession
   outside `confirming_sources`; filed after `as_of`; a rounded "previously reported" value; the tagging flag and the
   business-combination guard still return first; a word-rule confirmation is unchanged. Positive edge: a row whose
-  difference equals the revised value (2,000 -> 1,000) confirms.
-- [ ] 1.2 Fixture-backed tests in a new `tests/test_value_rule_replay.py` (marked with
+  difference equals the revised value confirms (tested with 2,468 -> 1,234: "2,000 -> 1,000" has one significant
+  digit and is refused by the 4-digit bound). Added: a block that states both "in thousands" and "in millions"
+  does not confirm (ambiguous scale).
+- [x] 1.2 Fixture-backed tests in a new `tests/test_value_rule_replay.py` (marked with
   `tests.test_offline_replay.needs_fixtures`, sockets blocked, `results_dir=tmp_path`):
   `investigate.run(case_id, "offline", llm=False, cases_file=...)` with `spikes/001-sec-edgar/eval2/cases_eval2.json`
   for E13 and E10 and `spikes/001-sec-edgar/eval3/cases_eval3.json` for E45. E13 and E45 give
@@ -202,16 +204,16 @@ Any other moved status or any changed delta in the replay stops the work and is 
   `insufficient_evidence`. Expected values come from the filing text recorded in Decisions, never from golden files.
   `tests/test_offline_replay.py` covers only `cases.json` and is not the place. Skipped without `fixtures/raw/`;
   report skips.
-- [ ] 1.3 Offline replay of the four seen case files (`cases.json`, `cases_eval.json`, `cases_eval2.json`,
+- [x] 1.3 Offline replay of the four seen case files (`cases.json`, `cases_eval.json`, `cases_eval2.json`,
   `cases_eval3.json`) before and after, `--mode offline --no-llm`, `--out` and `--results-dir` in a scratch
   directory. "Before" runs from a `git worktree` at tag `baseline-a-v1.2` (with `fixtures/raw/` reachable, e.g. a
   symlink in the worktree, never committed); "after" runs from the branch. Record in this spec: every moved status,
   every changed delta, every gained confirming id with its row text. Expected: two moved statuses (E13, E45), no
   changed delta. Each accepted row is read against its passage, never against golden files.
-- [ ] 1.4 Agent replay with the fake model on the same files: `uv run python -m src.agent.run --all
+- [x] 1.4 Agent replay with the fake model on the same files: `uv run python -m src.agent.run --all
   --cases-file <file> --mode offline --model fake --no-checkpoint --out <scratch> --results-dir <scratch>`.
   Statuses follow 1.3; no other field moves.
-- [ ] 1.5 Rule wording, asked for first: `AGENTS.md` Always 7 and 8 and
+- [x] 1.5 Rule wording, asked for first: `AGENTS.md` Always 7 and 8 and
   `.ai/skills/review-gate/references/review-checklist.md` section 4 ("`confirmed_correction` requires correction
   language ...") reworded to "correction language, or a footing correction-table row under a before/after header";
   the `confirming_evidence` docstring. Done in this phase so the review-gate after Phase 1 checks the code against
@@ -248,6 +250,36 @@ Any other moved status or any changed delta in the replay stops the work and is 
   §5 cause labels; §9 row for SPEC-008; §10.
 - [ ] 4.3 After the merge: tag `main` as `baseline-a-v1.3` (asked for first).
 
+## Implementation Status
+
+| Phase | State | Notes |
+|---|---|---|
+| 1 | done (1.5 approved by the user) | 547 passed, 0 skipped (`fixtures/raw/` present); ruff, format, mypy clean |
+
+### Phase 1.3 replay diff (offline, `--no-llm`, 69 seen cases; `baseline-a-v1.2` worktree vs this branch)
+
+Seen cases, regression only. Every comparison (id, status, delta) is identical in all 69 cases; the only other
+report field that differs is the `started` timestamp.
+
+| Case | Status before -> after | Delta | Gained confirming id | Accepted row (read against the passage) |
+|---|---|---|---|---|
+| E13 | `insufficient_evidence` -> `confirmed_correction` | 5,675,971 (unchanged) | `ev-6e330c7071`, 10-Q table block 41 | "Net loss (a)(b) ( 38,001,987 ( 5,675,971 ( 32,326,016" and the cash-flow "Net Loss" row, under "Previously Report Restatement Adjustments Restated" |
+| E45 | `insufficient_evidence` -> `confirmed_correction` | -1,392,298 (unchanged) | `ev-d8ae7d7681`, 10-K/A table block 554 | "Net income and comprehensive income 3,154,207 ( 1,392,298 1,761,909" under "As Previously Stated Restatement Adjustments As Restated" |
+| E05 | `confirmed_correction` (unchanged) | -513,572 (unchanged) | `ev-24efa4c868`, 10-Q/A table block 85 | "Net loss after tax ( 313,627 ( 513,572 ( 827,199" under "As previously stated Adjustments (1) ... As Restated" |
+| E35 | `confirmed_correction` (unchanged) | 11,188 (unchanged) | `ev-d8180d9e98`, 10-Q/A table block 36 | "Net loss ( 1,721,293 11,188 ( 1,710,105" under "As reported Adjustments As restated" |
+
+Each accepted row is the requested net income (loss) line, in the revising filing (the accession of the revised
+fact), with the period end date in the block. E10, E16, the rounding, tagging-flag, Item 4.02, single-version and
+rename refusals, N01_TRAP and every `no_correction_found` / `not_comparable` case did not move. No confirming id was
+lost.
+
+### Phase 1.4 agent replay (fake model, `--no-checkpoint`, same 69 cases)
+
+Statuses follow 1.3: E13 and E45 move to `confirmed_correction`; E05 and E35 gain the same ids; no other case
+differs. For E13 and E45 the baseline status change also changes the route ("baseline refused" -> "find the
+cause"), so `goal`, `routing_reason`, `limitations` and the fake model's token count differ there as a direct
+consequence; no other field moves.
+
 ## Notes for SPEC-004
 
 - Score confirmations that only the value rule accepts separately (re-run the pure `value_confirms` on the stored
@@ -279,6 +311,9 @@ Any other moved status or any changed delta in the replay stops the work and is 
 ## Changelog
 
 ### 2026-12-10
+- Phase 1.5: rule wording in `AGENTS.md` Always 8 and review-checklist section 4 (approved)
+- Phase 1.1-1.4 implemented: `value_confirms` in `confirming_evidence`; unit and fixture-backed tests; replay diff
+  recorded (E13, E45 move; E05, E35 gain ids; no delta changed); Status: In progress
 - Readiness audit (`pre-implement-spec`) fixes applied: before/after header words instead of one word; rule wording
   moved into Phases 1.5 and 2.3; Phase 2.2 states the real resume behaviour; Phase 1.2 in a new test file with
   `cases_file`; Phase 1.3 "before" from a worktree at `baseline-a-v1.2`; quote limit checked in code, not by schema;

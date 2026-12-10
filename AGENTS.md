@@ -31,8 +31,9 @@ valid answer, a wrong number is not.
 7. **MUST NOT accept a number from a single source.** An XBRL value needs a correction table whose arithmetic adds up
    (previous + adjustment = restated) or a later filing.
 8. **MUST keep the decision deterministic** (`investigate.decide`). `candidate_discrepancy` becomes
-   `confirmed_correction` only with correction language in evidence from the revising filing or an Item 4.02 8-K. An
-   Item 4.02 notice after the period blocks `no_correction_found` (deliberately kept).
+   `confirmed_correction` only with correction language, or a footing correction-table row under a before/after
+   header (SPEC-003 value rule), in evidence from the revising filing or an Item 4.02 8-K. An Item 4.02 notice after
+   the period blocks `no_correction_found` (deliberately kept).
 9. **MUST let a model only explain and choose what to read** (`llm.py`, `src/agent/`). The E5 step gets the computed
    comparison and evidence. The agent's model may only call the read-only tools in `src/agent/tools.py`, which check
    every argument against the visible filings (`as_of` inclusive) and fetch through `SecClient`. Neither may change
