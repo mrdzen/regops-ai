@@ -31,9 +31,11 @@ confirmed, negative or `not_comparable` case moves.
 - **Shape of the value rule** — user (2026-12-10). It is an added path next to the word rule; the word rule is
   unchanged, so nothing confirmed today can be lost. An evidence block confirms when all of these hold:
   - it comes from a `confirming_sources` accession filed <= `as_of`;
-  - it is a table block, and one row (a ` | ` segment, as `retrieve_evidence._blocks` builds it) holds three numbers
-    at three different positions: the original value, the revised value and a third equal to their difference (the
-    values may coincide, e.g. 2,000 -> 1,000 with a difference of 1,000);
+  - it is a table block, and one row (a ` | ` segment, as `retrieve_evidence._blocks` builds it) holds three
+    consecutive numbers that read the original value, their difference and the revised value in that order
+    (before | adjustment | after; the values may coincide, e.g. 2,000 -> 1,000 with a difference of 1,000). Code
+    review (2026-12-10): any three positions let a date in the row label or another period's column supply the
+    difference;
   - numbers are compared as absolute `Decimal` values and must be exactly equal after the table's stated scale
     ("in thousands", "in millions") is applied; no rounding tolerance, so the rounding refusals do not move;
   - the original and the revised value each have at least 4 significant digits;
@@ -41,8 +43,12 @@ confirmed, negative or `not_comparable` case moves.
   - the block has a correction-table header: at least one "before" word ("previously", "as reported", "as
     originally", "as filed") **and** at least one "after" word (restat-, revis-, correct-, adjust-). One word alone
     is not enough: "Eliminations and adjustments" in a consolidating schedule and "Adjusted EBITDA" in a non-GAAP
-    reconciliation have an "after" word but no "before" word (audit finding, 2026-12-10). E13 ("Previously Report
-    ... Restated"), E45 ("As Previously Stated ... As Restated") and E16 ("As Reported ... As Restated") pass.
+    reconciliation have an "after" word but no "before" word (audit finding, 2026-12-10). Words match on word
+    boundaries; "adjusted" and "correctly" are not "after" words; the word rule's `LEGAL_RESTATE` and `BOILERPLATE`
+    filters apply first, and a block that mentions non-GAAP or EBITDA never confirms (code review, 2026-12-10: "GAAP
+    as reported | Adjustments | Non-GAAP adjusted" and "Amended and Restated ... as filed" passed the loose header
+    check). E13 ("Previously Report ... Restated"), E45 ("As Previously Stated ... As Restated") and E16 ("As
+    Reported ... As Restated") pass.
   Two-column tables ("as reported / as restated" with no adjustment column) do not confirm; a safe miss, revisited
   only if a fresh eval shows many. Rejected: two values in a row with no third number and no word — a consolidating
   table ("Parent | Subsidiaries | Consolidated") would confirm a wrongly paired comparison.
@@ -112,18 +118,22 @@ not change. `value_confirms` returns true only when all hold:
 
 - `cmp.original` and `cmp.revised` exist and differ;
 - the block is a table block (`Evidence.section` says `table block`, as `retrieve_evidence.block_evidence` writes it);
-- the block text names the period end date (`_period_terms`) and has both a "before" word (`previously`,
-  `as reported`, `as originally`, `as filed`) and an "after" word (`restat`, `revis`, `correct`, `adjust`);
-  case-insensitive, whitespace-normalised;
-- one row (the block text split on ` | `) holds number tokens at three different positions whose absolute
-  `Decimal` values, multiplied by the block's stated scale (`in thousands` -> 10^3, `in millions` -> 10^6, else 1),
-  equal `abs(original)`, `abs(revised)` and `abs(revised - original)` exactly;
+- the block text, after `LEGAL_RESTATE` is removed and with no `BOILERPLATE` match, names the period end date
+  (`_period_terms`), does not mention non-GAAP or EBITDA, and has both a "before" word (`previously`,
+  `as reported`, `as originally`, `as filed`) and an "after" word (`restat...`, `revised`, `revision(s)`,
+  `correction(s)`, `corrected`, `adjustment(s)`); word boundaries, case-insensitive, whitespace-normalised;
+- one row (the block text split on ` | `) holds three consecutive number tokens whose absolute `Decimal` values,
+  multiplied by the block's stated scale (`in thousands` -> 10^3, `in millions` -> 10^6, else 1), equal
+  `abs(original)`, `abs(revised - original)` and `abs(revised)` exactly, in that order;
 - the printed original and revised numbers each have at least 4 significant digits (digits left after removing
   separators, leading zeros and trailing zeros).
 
 Numbers are parsed from the printed text to `Decimal` (never float). A scale stated outside the block, a rounded
-"previously reported" value, a two-column table and a table laid out without `<table>` (E10) do not match: safe
-misses. Evidence text is capped at 1,500 characters per block (`BLOCK_CHARS`), so a row past the cap is not seen:
+"previously reported" value, a two-column table, a row read after / adjustment / before, a numeric footnote marker
+between the cells and a table laid out without `<table>` (E10) do not match: safe misses. Known limitation (code
+review, 2026-12-10): the scale is read from the whole block, so a caption above the `<table>` is not seen and a row
+label such as "(shares in thousands)" counts; markers like "$000s" are not recognised. Each gives a scale that does
+not match the XBRL value, so the row is a safe miss, never a false confirmation. Evidence text is capped at 1,500 characters per block (`BLOCK_CHARS`), so a row past the cap is not seen:
 also a safe miss.
 
 **2. Quote check (agent `report` and `final_gate`).** `ReportClaim` gains `quote: str | None`. The report prompt
@@ -134,7 +144,9 @@ is dropped and its claim is `cited_unverified`. `gate_claims` keeps its citation
 `support`: `quoted` when the quote is 20 to 300 characters long after normalisation and is a substring of the
 normalised text of one cited evidence item; else `cited_unverified`, with the quote dropped from the report when it
 is not found. Normalisation, applied to both sides: whitespace runs to one space; typographic quotes and
-apostrophes to `'` and `"`; en and em dashes to `-`. A quote of a table row that leaves out the ` | ` separators
+apostrophes to `'` and `"`; non-breaking hyphens, en and em dashes and the minus sign to `-`; the ellipsis
+character to `...`; no space just inside a bracket (the splitter stores "(38,001,987" as "( 38,001,987"; code
+review, 2026-12-10). A rejected quote is kept in `rejected_quote` for review. A quote of a table row that leaves out the ` | ` separators
 does not match: a safe miss (the label only stays `cited_unverified`). The cause label is `quoted`
 when every kept claim is `quoted`, `cited_unverified` when any kept claim is not, `unknown` when no claim is kept.
 No model call is added. `GRAPH_VERSION` becomes `spec-003-v1`. `src/llm.py` (the E5 step of strategy A) is not
@@ -258,6 +270,24 @@ Any other moved status or any changed delta in the replay stops the work and is 
 | 2 | done (2.3 approved by the user) | 565 passed, 0 skipped; ruff, format, mypy clean. Added: a kept claim that is not `quoted` carries `quote_check` (`missing`, `too_short`, `too_long`, `not_found`), the reason without the dropped quote text, to read the Phase 3 quotes. Agent replay with the fake model on the 69 seen cases: only `versions` differs (the CLI fake model returns no claims, so every label stays `unknown`). |
 | 3 | done (approved by the user) | Live batch on seen cases: $0.086 of the $0.80 ceiling, 3 new SEC requests of 60; details below |
 | 4 | 4.1-4.2 done (approved); 4.3 tag after the merge (asked for first) | `PRODUCT.md` v1.5 status notes; `AGENTS.md` tag line |
+| Review | done (fixes approved by the user) | `/code-review` of the branch; 571 passed, 0 skipped; ruff, format, mypy clean; details below |
+
+### Code-review fixes (2026-12-10)
+
+`/code-review` found three ways the value rule could accept a row that is not this period's correction, and four
+smaller issues. Fixed, each with a test that fails on the old rule:
+- the row must read before | adjustment | after as three consecutive numbers (a label date such as "September
+  28, 2024" or another period's adjustment column could supply the difference; a reversed row matched too);
+- the header words match on word boundaries, after the `LEGAL_RESTATE` and `BOILERPLATE` filters; "adjusted" and
+  "correctly" no longer count, and a non-GAAP or EBITDA block never confirms;
+- quote normalisation also maps non-breaking hyphens, the minus sign and the ellipsis character, and removes the
+  space inside brackets; a rejected quote is kept as `rejected_quote`;
+- the plan task tells the model that a footing before / adjustment / after row also counts (prompt `agent-v4`).
+The scale reading is left as a known limitation (Approach 1): it can only cause a miss.
+
+Offline replay of the 69 seen cases, `b3fdf2a` worktree vs the fixed rule: every output identical except the
+`started` timestamp. E13 and E45 stay `confirmed_correction` with the same ids; E05 and E35 keep their gained ids.
+The Phase 3 live batch ran with `agent-v3`; it was not re-run.
 
 ### Phase 1.3 replay diff (offline, `--no-llm`, 69 seen cases; `baseline-a-v1.2` worktree vs this branch)
 
@@ -339,6 +369,9 @@ The plan loop worked with `agent-v3` in all four runs (no schema rejection, no b
 ## Changelog
 
 ### 2026-12-10
+- Code-review fixes: value rule reads before | adjustment | after consecutively, header words on word boundaries
+  after the word rule's filters, no non-GAAP or EBITDA blocks; quote normalisation widened, `rejected_quote` kept;
+  plan task names the value rule (prompt `agent-v4`); replay identical on the 69 seen cases (approved)
 - Phase 4.1-4.2: `PRODUCT.md` v1.5 status notes and `AGENTS.md` tag line (approved)
 - Phase 3.1: live batch on E13, E45, E16, E11 ($0.086, 3 SEC requests); quotes read; results recorded
 - Phase 2.3: rule wording in `AGENTS.md` Always 9, review-checklist section 5a, `graph.py` docstring (approved)

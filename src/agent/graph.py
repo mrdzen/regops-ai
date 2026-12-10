@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -140,7 +141,9 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
     task = (
         "Find a passage that discloses a correction of THIS line for THIS period. Only passages from these "
         f"filings can change the outcome: {_confirming_sources(state)}. A passage counts when it names the line "
-        f"({case['concept_hint']}), the period end date and the correction."
+        f"({case['concept_hint']}), the period end date and the correction, or when it is a correction table for "
+        "the period end date whose row reads the previous value, the adjustment and the restated value in that "
+        "order under a before/after header (the row label may name the line differently)."
         if goal == "confirm_and_explain"
         else "The status is final. Find passages that explain the cause of the change for this line and period."
     )
@@ -208,16 +211,23 @@ QUOTE_CHARS = str.maketrans(
         "\u201d": '"',
         "\u201e": '"',
         "\u201f": '"',
+        "\u2011": "-",
         "\u2013": "-",
         "\u2014": "-",
+        "\u2212": "-",
+        "\u2026": "...",
     }
 )
+# the block splitter joins cells with spaces, so "(38,001,987" is stored as "( 38,001,987"
+BRACKET_SPACE = re.compile(r"\(\s+|\s+\)")
 
 
 def normalise_text(text: str) -> str:
     """Quote-check normalisation, applied to quote and passage alike: typographic quotes and apostrophes to plain
-    ones, en and em dashes to '-', whitespace runs to one space."""
-    return " ".join(text.translate(QUOTE_CHARS).split())
+    ones, non-breaking hyphens, en and em dashes and the minus sign to '-', the ellipsis character to '...',
+    whitespace runs to one space and no space inside brackets."""
+    flat = " ".join(text.translate(QUOTE_CHARS).split())
+    return BRACKET_SPACE.sub(lambda m: m.group().strip(), flat)
 
 
 def quote_check(quote: object, cited: list[Evidence]) -> str:
@@ -238,8 +248,8 @@ def gate_claims(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """-> (kept, removed). A claim is kept only if it cites at least one id and every cited id is a registered block
     filed <= as_of with a local block locator (`llm.invalid_citations`, the E5 rule). Each kept claim gets `support`:
-    `quoted` when its quote is found in one cited passage (`quote_check`), else `cited_unverified` with the quote
-    dropped and the reason in `quote_check`."""
+    `quoted` when its quote is found in one cited passage (`quote_check`), else `cited_unverified` with `quote` set
+    to None, the reason in `quote_check` and the model's text kept in `rejected_quote` for review."""
     reg = {e.evidence_id: e for e in registry}
     kept, removed = [], []
     for c in claims:
@@ -254,7 +264,8 @@ def gate_claims(
             if check == "quoted":
                 kept.append({**c, "support": "quoted"})
             else:
-                kept.append({**c, "quote": None, "support": "cited_unverified", "quote_check": check})
+                rejected = {"rejected_quote": c["quote"]} if c.get("quote") is not None else {}
+                kept.append({**c, "quote": None, **rejected, "support": "cited_unverified", "quote_check": check})
     return kept, removed
 
 

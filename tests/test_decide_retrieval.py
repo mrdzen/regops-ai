@@ -381,3 +381,42 @@ def test_value_rule_refuses_a_block_with_two_stated_scales():
     c = _pair("3154207000", "1761909000")
     e = tev("(in thousands) (in millions) | " + HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909")
     assert _status(c, e)[0] == "insufficient_evidence"
+
+
+# --- SPEC-003 review fixes: the row must read before | adjustment | after, the header must be a correction header ---
+
+
+def test_value_rule_refuses_a_two_column_table_whose_label_holds_the_difference():
+    """A date in the row label (28) equals the difference; a two-column table never confirms."""
+    c = _pair("12345", "12373")
+    e = tev(
+        "Year Ended September 28, 2024 | As Previously Stated As Restated | Net income at September 28, 2024 "
+        "12,345 12,373"
+    )
+    assert _status(c, e)[0] == "insufficient_evidence"
+
+
+def test_value_rule_refuses_a_difference_from_another_period_column():
+    """Comparative columns: the matching 300 belongs to the other year's adjustment, not to this period's row."""
+    c = _pair("4123", "4423")
+    e = tev(HEAD + " | Net loss 5,123 300 5,423 4,123 1,200 4,423")
+    assert _status(c, e)[0] == "insufficient_evidence"
+
+
+def test_value_rule_refuses_values_out_of_before_adjustment_after_order():
+    c = _pair("3154207", "1761909")
+    e = tev(HEAD + " | Net income 1,761,909 ( 1,392,298 3,154,207")
+    assert _status(c, e)[0] == "insufficient_evidence"
+
+
+def test_value_rule_refuses_non_gaap_and_legal_restatement_headers():
+    c = _pair("3154207", "1761909")
+    row = " | Net income 3,154,207 ( 1,392,298 1,761,909"
+    for header in (
+        "September 28, 2024 | GAAP as reported Adjustments Non-GAAP adjusted",
+        "September 28, 2024 | Adjusted EBITDA as reported Adjustments",
+        "September 28, 2024 | Amended and Restated Credit Agreement as filed",
+        "September 28, 2024 | As reported Corrections to the Certificate of Incorporation",
+        "September 28, 2024 | As reported correctly stated",
+    ):
+        assert _status(c, tev(header + row))[0] == "insufficient_evidence", header

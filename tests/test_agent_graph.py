@@ -473,6 +473,15 @@ def test_plain_and_typographic_apostrophes_and_dashes_match_each_other() -> None
 def test_an_unchecked_quote_leaves_the_claim_cited_unverified_and_is_dropped(quote: str | None, check: str) -> None:
     c = gated(quote)
     assert (c["support"], c.get("quote"), c["quote_check"]) == ("cited_unverified", None, check)
+    assert c.get("rejected_quote") == quote  # the model's text stays reviewable; absent when it gave none
+
+
+def test_cell_spacing_minus_signs_hyphens_and_ellipses_match_their_plain_forms() -> None:
+    table = "Net loss ( 38,001,987 ( 5,675,971 ( 32,326,016 ) | non\u2011cash loss of \u221212 \u2026 restated"
+    reg = [ev("ev-t", text=table)]
+    for quote in ("Net loss (38,001,987 (5,675,971 (32,326,016)", "non-cash loss of -12 ... restated"):
+        kept, _ = gate_claims([{"statement": "s", "evidence_ids": ["ev-t"], "quote": quote}], reg, CASE["as_of"])
+        assert kept[0]["support"] == "quoted", quote
 
 
 def test_a_quote_may_come_from_any_one_cited_passage() -> None:

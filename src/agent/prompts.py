@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .tools import MAX_TERM_CHARS, MAX_TERMS, TOOL_ARGS
 
-PROMPT_VERSION = "agent-v3"
+PROMPT_VERSION = "agent-v4"
 
 # SPEC-003 quote check: a claim's quote is checked by code (`graph.gate_claims`), not by the schema, so one long quote
 # cannot get the whole report rejected.

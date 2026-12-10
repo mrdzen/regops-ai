@@ -78,3 +78,10 @@ def test_the_report_prompt_states_the_quote_rule() -> None:
     assert (QUOTE_MIN_CHARS, QUOTE_MAX_CHARS) == (20, 300)
     assert "quote" in REPORT_SYSTEM and "verbatim" in REPORT_SYSTEM
     assert f"{QUOTE_MIN_CHARS} to {QUOTE_MAX_CHARS} characters" in REPORT_SYSTEM
+
+
+def test_the_confirm_task_describes_both_confirmation_rules(tmp_path: Path) -> None:
+    """SPEC-003 review fix: the model is told that a footing before/adjustment/after table row also counts."""
+    task = str(plan_input(tmp_path, GRAPH_FILINGS)["task"])
+    assert "the period end date and the correction" in task
+    assert "previous value, the adjustment and the restated value in that order" in task

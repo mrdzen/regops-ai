@@ -358,8 +358,10 @@ def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) ->
     return out
 
 
-VALUE_BEFORE = re.compile(r"previously|as reported|as originally|as filed")
-VALUE_AFTER = re.compile(r"restat|revis|correct|adjust")
+VALUE_BEFORE = re.compile(r"\b(?:previously|as reported|as originally|as filed)\b")
+# "adjusted" and "correctly" are left out on purpose: they head non-GAAP and narrative tables, not corrections
+VALUE_AFTER = re.compile(r"\b(?:restat\w*|revis(?:ed|ion|ions)\b|correction|corrections|corrected|adjustments?\b)")
+NON_GAAP = re.compile(r"non-gaap|\bebitda\b")
 TABLE_SECTION = re.compile(r"\btable block \d+$")
 NUMBER = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|,\d)")
 VALUE_MIN_SIG_DIGITS = 4
@@ -378,16 +380,21 @@ def _table_scale(low: str) -> Decimal | None:
 
 def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
     """SPEC-003 value rule; pure, exact `Decimal` arithmetic, no tolerance. A table block confirms when it names the
-    case period end date, has a correction-table header (a "before" word and an "after" word), and one row (a ` | `
-    segment) holds number tokens at three different positions equal, after the block's stated scale, to the
-    absolute original value, the absolute revised value and the absolute difference; the printed original and
-    revised each have at least 4 significant digits. The source and `as_of` bounds are checked by the caller."""
+    case period end date, has a correction-table header (a "before" word and an "after" word, after the word rule's
+    corporate-law and boilerplate filters, never a non-GAAP or EBITDA table), and one row (a ` | ` segment) holds
+    three consecutive number tokens that read, after the block's stated scale, the absolute original value, the
+    absolute difference and the absolute revised value in that order (before | adjustment | after); the printed
+    original and revised each have at least 4 significant digits. The source and `as_of` bounds are checked by the
+    caller."""
     if not (cmp.original and cmp.revised) or cmp.original.value == cmp.revised.value:
         return False
     if not TABLE_SECTION.search(e.section):
         return False
-    low = " ".join(e.text.lower().split())
-    if not (VALUE_BEFORE.search(low) and VALUE_AFTER.search(low)):
+    t = LEGAL_RESTATE.sub(" ", e.text)
+    if BOILERPLATE.search(t):
+        return False
+    low = " ".join(t.lower().split())
+    if NON_GAAP.search(low) or not (VALUE_BEFORE.search(low) and VALUE_AFTER.search(low)):
         return False
     if not any(pt.lower() in low for pt in _period_terms(case["period"])):
         return False
@@ -398,11 +405,9 @@ def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
     want_d = abs(cmp.revised.value - cmp.original.value)
     for row in e.text.split(" | "):
         nums = [(abs(Decimal(m.replace(",", ""))) * scale, m) for m in NUMBER.findall(row)]
-        o_at = [i for i, (v, m) in enumerate(nums) if v == want_o and _sig_digits(m) >= VALUE_MIN_SIG_DIGITS]
-        r_at = [i for i, (v, m) in enumerate(nums) if v == want_r and _sig_digits(m) >= VALUE_MIN_SIG_DIGITS]
-        d_at = [i for i, (v, _) in enumerate(nums) if v == want_d]
-        if any(len({i, j, k}) == 3 for i in o_at for j in r_at for k in d_at):
-            return True
+        for (o, om), (d, _), (r, rm) in zip(nums, nums[1:], nums[2:], strict=False):
+            if (o, d, r) == (want_o, want_d, want_r) and min(_sig_digits(om), _sig_digits(rm)) >= VALUE_MIN_SIG_DIGITS:
+                return True
     return False
 
 
