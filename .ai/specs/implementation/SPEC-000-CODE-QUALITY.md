@@ -86,8 +86,9 @@ No pipeline stage changes behaviour. Each phase is a behaviour-neutral refactor 
      fails the case and never yields a fact.
    - The `mk` lambda in `investigate.html_fallback` becomes a local function that takes the filing, locator, sha,
      scope and entity as arguments (B023).
-   - `TypedDict`s `Case` and `FilingRow` in `models.py` (annotations only) for the dicts passed between stages; then
-     mypy `disallow_untyped_defs = true` for `src/`.
+   - `TypedDict`s `Case` and `CasePeriod` in `models.py` (annotations only) for the public case input. Filing rows
+     stay `FilingRow = dict[str, Any]`: stages spread extra keys into them (`why`, `excluded_reason`), which a
+     `TypedDict` rejects. Then mypy `disallow_untyped_defs = true` for `src/`.
 4. **Audit fixes** (tools do not report these):
    - as-of guard: `assert` → `raise LeakageError` (new `RuntimeError` subclass) in `retrieve_evidence.retrieve`.
    - `xbrl_instance`: `except Exception` → `except InvalidOperation` (the only error `Decimal(str)` raises for bad
@@ -158,16 +159,16 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 - [x] 1.3 Replay diff empty; full suite green.
 
 ### Phase 2: Lint and type baseline (own PR)
-- 2.1 Mechanical ruff fixes (imports, `datetime.UTC`, `collections.abc`, PEP 695 generic, `l` → `line`, mid-file
+- [x] 2.1 Mechanical ruff fixes (imports, `datetime.UTC`, `collections.abc`, PEP 695 generic, `l` → `line`, mid-file
   import) — tests: existing suite.
-- 2.2 B023: `html_fallback` local function with explicit arguments — tests: existing `tests/test_nci_guards.py` and
+- [x] 2.2 B023: `html_fallback` local function with explicit arguments — tests: existing `tests/test_nci_guards.py` and
   `tests/test_merger_guard.py` fallback cases.
-- 2.3 `SecClient.run_case` field — tests: new test that the manifest row carries `run_case`, and falls back to
+- [x] 2.3 `SecClient.run_case` field — tests: new test that the manifest row carries `run_case`, and falls back to
   `case_id` when it is `None`.
-- 2.4 `xbrl_instance` `None` guards — tests: new negative test, a context without `period` raises `ValueError`.
-- 2.5 `Case`/`FilingRow` `TypedDict`s and annotations; remove every `[[tool.mypy.overrides]]` entry; set
+- [x] 2.4 `xbrl_instance` `None` guards — tests: new negative test, a context without `period` raises `ValueError`.
+- [x] 2.5 `Case`/`FilingRow` `TypedDict`s and annotations; remove every `[[tool.mypy.overrides]]` entry; set
   `disallow_untyped_defs = true` — `uv run mypy` clean with no overrides.
-- 2.6 `per-file-ignores` removed from `pyproject.toml`; replay diff empty; full suite green.
+- [x] 2.6 `per-file-ignores` removed from `pyproject.toml`; replay diff empty; full suite green.
 
 ### Phase 3: Audit fixes (own PR)
 - 3.1 `LeakageError` — tests: a document filed after `as_of` reaching `retrieve` raises (negative case).
@@ -216,6 +217,7 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 |---|---|---|---|
 | 0. Reference snapshot | Done | 2026-12-10 | No code added: the planned snapshot script was dropped for a `jq` normalization (user decision). Reference replay at `2d45087` (`src/` identical): 69 of 69 cases produced output, 0 errors, 0 offline misses; two runs identical after normalization (raw files differ in all 69). Statuses (seen): 25 `confirmed_correction`, 25 `insufficient_evidence`, 13 `no_correction_found`, 6 `not_comparable`. sha256 prefix of the normalized tree: `be5045fe0742`. |
 | 1. Formatting | Done | 2026-12-10 | `ruff format` on 22 files (1210+/334-); `ruff format --check .` in CI, `AGENTS.md` and `check-and-commit`. 411 passed, 0 skipped; ruff and mypy clean; offline replay of 69 seen cases identical to the reference (`diff -r` empty). |
+| 2. Lint and type baseline | Done | 2026-12-10 | `per-file-ignores` and all mypy overrides removed; `disallow_untyped_defs` on. 414 passed (3 new: `run_case` and its fallback, malformed XBRL context), 0 skipped. Offline replay of 69 seen cases identical to the reference with the default EdgarTools backend, and identical old vs new with `XBRL_BACKEND=own` (that run differs from the default in 45 outputs, so the lxml parser was exercised). Deviations below. |
 
 ## Changelog
 
@@ -226,3 +228,8 @@ SEC cost: none. Every phase uses offline replay only; no live run, no `--llm` ru
 - Phase 0 done: reference replay of the 69 seen cases; replay check by `jq` normalization and `diff -r` instead of a
   snapshot script (user decision: less code); status In progress.
 - Phase 1 done: `ruff format` applied, format check added to CI; replay identical.
+- Phase 2 done: baseline removed, `disallow_untyped_defs` on; replay identical on both XBRL backends. Deviations from
+  the plan: `FilingRow` is a `dict` alias, not a `TypedDict`; the no-op `submissions` loop (planned for 3.7) went with
+  its B007 finding; `RawFact.end` is `str | None` (the EdgarTools adapter already passed `None` for a missing end); a
+  duration period without a start raises `ValueError` in `_days` and `find_original` (was a `TypeError`); the fake
+  client in `tests/test_merger_guard.py` gained the declared `run_case` attribute.

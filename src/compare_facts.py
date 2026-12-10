@@ -13,12 +13,11 @@ as corrections.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable
 from decimal import Decimal
-from typing import Iterable, TypeVar
+from typing import Any
 
-from .models import Comparison, FinancialFact
-
-T = TypeVar("T")
+from .models import Comparison, FinancialFact, PairLabel, Status
 
 
 def _ent(name: str) -> str:
@@ -89,7 +88,8 @@ def compare(
         )
     delta = revised.value - original.value
     independent = original.source.accession != revised.source.accession
-    label = "independent" if independent else "correction_table_only"
+    label: PairLabel = "independent" if independent else "correction_table_only"
+    status: Status
     if delta == 0:
         status, why = "no_correction_found", "values identical for comparable context"
     elif _rounding_only(original, revised, delta):
@@ -111,11 +111,15 @@ def compare(
     )
 
 
-def filter_as_of(items: Iterable[T], as_of: str, key=lambda x: x["filed"]) -> list[T]:
+def _filed(x: Any) -> str:
+    return x["filed"]
+
+
+def filter_as_of[T](items: Iterable[T], as_of: str, key: Callable[[T], str] = _filed) -> list[T]:
     return [x for x in items if key(x) <= as_of]
 
 
-def _dkey(d):
+def _dkey(d: dict[str, str] | None) -> tuple[tuple[str, str], ...]:
     return tuple(sorted((d or {}).items()))
 
 
@@ -226,7 +230,7 @@ def select_pairs(case_id: str, facts: list[FinancialFact], concept_order: list[s
         for c in out:
             c.correction_source = pr.source.accession
         return out
-    by_key: dict = {}
+    by_key: dict[tuple[str, tuple[tuple[str, str], ...]], list[FinancialFact]] = {}
     for f in xf:
         if f.role == "as_reported" and f.dimensions == {}:  # never drift to segment/member facts
             by_key.setdefault((f.concept, _dkey(f.dimensions)), []).append(f)

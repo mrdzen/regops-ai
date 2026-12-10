@@ -7,11 +7,13 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Literal
+from typing import Any, Literal, NotRequired, TypedDict
 
 from pydantic import BaseModel, Field
 
 Method = Literal["companyfacts", "filing_xbrl", "html_table"]
+Role = Literal["as_reported", "as_previously_reported", "as_restated", "adjustment"]
+PairLabel = Literal["independent", "correction_table_only", "n/a"]
 Status = Literal[
     "confirmed_correction",
     "candidate_discrepancy",
@@ -20,6 +22,34 @@ Status = Literal[
     "insufficient_evidence",
     "error",
 ]
+
+
+class CasePeriod(TypedDict):
+    """Period of a public case input (`cases*.json`); `start` is None for an instant."""
+
+    kind: Literal["instant", "duration"]
+    start: str | None
+    end: str
+
+
+class Case(TypedDict):
+    """One public case input (`cases*.json`). Never holds golden answers."""
+
+    case_id: str
+    cik: str
+    concept_hint: str
+    period: CasePeriod
+    unit: str
+    as_of: str
+    base_case: NotRequired[str]
+    compare_against_period: NotRequired[CasePeriod]
+    selection: NotRequired[dict[str, Any]]
+    deviation: NotRequired[str]
+
+
+# A row of SEC submissions metadata (`fetch_filings._flatten`). Stages add keys such as `why` or
+# `excluded_reason`, so it stays a plain dict rather than a TypedDict.
+FilingRow = dict[str, Any]
 
 
 class Period(BaseModel):
@@ -51,7 +81,7 @@ class FinancialFact(BaseModel):
     raw_value: str
     scale: int = 0
     decimals: int | None = None
-    role: Literal["as_reported", "as_previously_reported", "as_restated", "adjustment"] = "as_reported"
+    role: Role = "as_reported"
     source: Source
     quality_flags: list[str] = []  # tagging inconsistencies detected in the source filing (see extract_facts)
 
@@ -65,7 +95,7 @@ class Comparison(BaseModel):
     revised: FinancialFact | None = None
     delta: Decimal | None = None
     independent_sources: bool = False
-    pair_label: Literal["independent", "correction_table_only", "n/a"] = "n/a"
+    pair_label: PairLabel = "n/a"
     notes: list[str] = []
     correction_source: str | None = None  # accession of the filing that tags/presents the correction table
 

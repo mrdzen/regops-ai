@@ -24,7 +24,7 @@ class RawFact:
     context: str
     kind: str
     start: str | None
-    end: str
+    end: str | None  # None when the EdgarTools backend reports no period end; never matches a case
     dims: dict[str, str]
     unit: str | None
     decimals: int | None
@@ -45,6 +45,21 @@ def registrant_name(path: Path) -> str | None:
     return None
 
 
+def _child_text(parent: etree._Element, local: str, ctx_id: str) -> str:
+    """Stripped text of the required XBRLI child `local`; a malformed context raises ValueError naming it."""
+    el = parent.find(f"{{{XBRLI}}}{local}")
+    if el is None or el.text is None:
+        raise ValueError(f"XBRL context {ctx_id!r}: missing {local}")
+    return el.text.strip()
+
+
+def _attr(el: etree._Element, name: str, ctx_id: str) -> str:
+    value = el.get(name)
+    if value is None:
+        raise ValueError(f"XBRL context {ctx_id!r}: missing attribute {name}")
+    return value
+
+
 def parse_instance(path: Path) -> list[RawFact]:
     tree = etree.parse(str(path), etree.XMLParser(huge_tree=True, resolve_entities=False, no_network=True))
     root = tree.getroot()
@@ -56,24 +71,33 @@ def parse_instance(path: Path) -> list[RawFact]:
 
     contexts: dict[str, tuple[str, str | None, str, dict[str, str]]] = {}
     for ctx in root.iter(f"{{{XBRLI}}}context"):
+        ctx_id = ctx.get("id")
+        if ctx_id is None:
+            raise ValueError("XBRL context without id")
         per = ctx.find(f"{{{XBRLI}}}period")
-        inst = per.find(f"{{{XBRLI}}}instant")
-        if inst is not None:
-            kind, start, end = "instant", None, inst.text.strip()
+        if per is None:
+            raise ValueError(f"XBRL context {ctx_id!r}: missing period")
+        start: str | None
+        if per.find(f"{{{XBRLI}}}instant") is not None:
+            kind, start, end = "instant", None, _child_text(per, "instant", ctx_id)
         else:
             kind = "duration"
-            start = per.find(f"{{{XBRLI}}}startDate").text.strip()
-            end = per.find(f"{{{XBRLI}}}endDate").text.strip()
+            start = _child_text(per, "startDate", ctx_id)
+            end = _child_text(per, "endDate", ctx_id)
         dims: dict[str, str] = {}
         for m in ctx.iter(f"{{{XBRLDI}}}explicitMember"):
-            dims[m.get("dimension")] = m.text.strip()
+            if m.text is None:
+                raise ValueError(f"XBRL context {ctx_id!r}: empty explicitMember")
+            dims[_attr(m, "dimension", ctx_id)] = m.text.strip()
         for m in ctx.iter(f"{{{XBRLDI}}}typedMember"):
-            dims[m.get("dimension")] = "typed:" + "".join(m.itertext()).strip()
-        contexts[ctx.get("id")] = (kind, start, end, dims)
+            dims[_attr(m, "dimension", ctx_id)] = "typed:" + "".join(str(t) for t in m.itertext()).strip()
+        contexts[ctx_id] = (kind, start, end, dims)
 
     units: dict[str, str] = {}
     for u in root.iter(f"{{{XBRLI}}}unit"):
-        units[u.get("id")] = " ".join(x.strip() for x in u.itertext() if x.strip())
+        unit_id = u.get("id")
+        if unit_id is not None:  # an id-less unit can never be referenced by a fact
+            units[unit_id] = " ".join(str(x).strip() for x in u.itertext() if str(x).strip())
 
     out: list[RawFact] = []
     for el in root:

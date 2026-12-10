@@ -90,9 +90,9 @@ uv run python -m src.evaluate --results results/                         # score
 - CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `ruff format --check .`,
   `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials. It has no
   `fixtures/raw/`, so the fixture-backed tests skip there: a green CI does not cover offline replay.
-- `ruff` and `mypy` are configured in `pyproject.toml`. Findings that predate them are listed there as a baseline
-  (`per-file-ignores`, `[[tool.mypy.overrides]]`): remove an entry in the change that fixes it, never add one for
-  new code.
+- `ruff` and `mypy` are configured in `pyproject.toml` with no exceptions (SPEC-000 removed the baseline); mypy runs
+  with `disallow_untyped_defs` on `src/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
+  or a bare `# type: ignore`.
 - `main` is protected by the GitHub ruleset `protect-main` (no admin bypass): changes land only through a PR, the CI
   check `test` must pass on a branch that is up to date with `main`, and force-push and branch deletion are blocked.
   Always work on a branch (`<type>/<slug>`) and open a PR; never try to push to `main` directly.

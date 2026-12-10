@@ -138,6 +138,8 @@ def test_submissions_returns_former_names_without_extra_request(monkeypatch):
     calls = []
 
     class Client:
+        run_case = None  # SecClient field read by fetch_filings._rc
+
         def get(self, url):
             calls.append(url)
             return SimpleNamespace(content=json.dumps(data).encode())

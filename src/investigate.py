@@ -24,15 +24,17 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 from .compare_facts import compare, select_pairs
 from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
 from .html_tables import correction_table_rows, period_from_phrase, statement_row
-from .models import Comparison, FinancialFact, Period, Source
+from .models import Case, CasePeriod, Comparison, Evidence, FilingRow, FinancialFact, Period, Role, Source, Status
 from .retrieve_evidence import retrieve
 from .sec_client import OfflineMiss, SecClient
 
@@ -51,14 +53,25 @@ CASES_FILE = ROOT / "cases.json"
 AS_OF_CONVENTION = "sec_filing_date_inclusive"
 
 
-def load_case(case_id: str) -> dict:
+def load_case(case_id: str) -> Case:
     for c in json.loads(CASES_FILE.read_text())["cases"]:
         if c["case_id"] == case_id:
             return c
     raise SystemExit(f"unknown case {case_id}")
 
 
-def _html_fact(case, filing, doc, value, role, locator, sha, scope, period, entity) -> FinancialFact:
+def _html_fact(
+    case: Case,
+    filing: FilingRow,
+    doc: str,
+    value: Decimal,
+    role: Role,
+    locator: str,
+    sha: str,
+    scope: str | None,
+    period: CasePeriod,
+    entity: str | None,
+) -> FinancialFact:
     # accounting_basis is not stated by an HTML table; leave it unknown (None) rather than defaulting
     return FinancialFact(
         cik=case["cik"],
@@ -105,14 +118,22 @@ def _end_phrase(end: str) -> str:
     return f"{MONTH[int(m) - 1]} {int(d)}"
 
 
+# Correction-table cell -> fact role and column role, in the order previously reported, adjustment, as corrected.
+CORRECTION_TABLE_COLUMNS: tuple[tuple[str, Role, str], ...] = (
+    ("previously_reported", "as_previously_reported", "prev"),
+    ("adjustment", "adjustment", "adj"),
+    ("as_corrected", "as_reported", "corr"),
+)
+
+
 def html_fallback(
     client: SecClient,
-    case: dict,
-    filings: list[dict],
+    case: Case,
+    filings: list[FilingRow],
     facts: list[FinancialFact],
-    trace: dict,
-    nci_by_accession: dict | None = None,
-):
+    trace: dict[str, Any],
+    nci_by_accession: dict[str, Decimal] | None = None,
+) -> tuple[list[FinancialFact], Comparison | None]:
     """Correction-table fallback. The table alone yields a `correction_table_only` pair. An earlier filing whose
     statement row equals the 'previously reported' cell is recorded as corroboration; it becomes the original
     of an independent pair only if its reporting entity matches the revised filing's registrant.
@@ -155,12 +176,23 @@ def html_fallback(
                 scope = "consolidated" if "consolidated" in row["header"].lower() else None
                 ent = reg.get(f["accession"])  # registrant of the revising filing (dei:EntityRegistrantName)
                 loc = f"{f['primary_doc']}#table={row['table_index']};row={row['row_index']}"
-                mk = lambda v, role, col: _html_fact(
-                    case, f, f["primary_doc"], v, role, f"{loc};col={col}", res.sha256, scope, period, ent
+                roles = row["column_roles"]
+                # One fact per correction-table column; every argument is passed explicitly (no closure over the loop).
+                pr, adj, rv = (
+                    _html_fact(
+                        case,
+                        f,
+                        f["primary_doc"],
+                        row[cell],
+                        role,
+                        f"{loc};col={roles.index(column) + 1}",
+                        res.sha256,
+                        scope,
+                        period,
+                        ent,
+                    )
+                    for cell, role, column in CORRECTION_TABLE_COLUMNS
                 )
-                pr = mk(row["previously_reported"], "as_previously_reported", row["column_roles"].index("prev") + 1)
-                adj = mk(row["adjustment"], "adjustment", row["column_roles"].index("adj") + 1)
-                rv = mk(row["as_corrected"], "as_reported", row["column_roles"].index("corr") + 1)
                 row_flags = html_row_nci_flags(lab, nci_by_accession.get(f["accession"]))
                 for hf in (pr, adj, rv):
                     hf.quality_flags = list(row_flags)
@@ -189,14 +221,27 @@ def html_fallback(
     return [], None
 
 
-def find_original(client, case, filings, corr_filing, label, prev_value, period, trace):
+def find_original(
+    client: SecClient,
+    case: Case,
+    filings: list[FilingRow],
+    corr_filing: FilingRow,
+    label: str,
+    prev_value: Decimal,
+    period: CasePeriod,
+    trace: dict[str, Any],
+) -> FinancialFact | None:
     """Search earlier filings (periodic primary docs; EX-99 exhibits of 8-Ks reporting Item 2.01 completion of an
     acquisition) for a statement row with the same label whose column header names the same period end date
     and length. Returns the matching fact (entity parsed from the document title, None if not parsed)."""
     cid = case.get("base_case", case["case_id"])
     year = period["end"][:4]
     phrase = {9: "nine months ended", 6: "six months ended", 3: "three months ended"}
-    months = (int(period["end"][5:7]) - int(period["start"][5:7]) + 1) if period["kind"] == "duration" else None
+    months = None
+    if period["kind"] == "duration":
+        if period["start"] is None:
+            raise ValueError(f"duration period without a start date: {period}")
+        months = int(period["end"][5:7]) - int(period["start"][5:7]) + 1
     must = ([phrase[months]] if months in phrase else []) + [_end_phrase(period["end"])]
     cands = []
     for f in filings:
@@ -208,7 +253,7 @@ def find_original(client, case, filings, corr_filing, label, prev_value, period,
             for it in filing_index(client, case["cik"], f, cid):
                 if re.search(r"ex-?99", it["name"], re.I) and it["name"].endswith(".htm"):
                     cands.append((f, it["name"]))
-    tried = []
+    tried: list[dict[str, Any]] = []
     trace["original_search"] = tried
     for f, doc in cands[:8]:
         res = fetch_doc(client, case["cik"], f, doc, cid, kind="original_candidate")
@@ -268,13 +313,15 @@ BOILERPLATE = re.compile(
 SCALE_WORDS = {3: "thousand", 6: "million"}
 
 
-def _period_terms(period: dict) -> list[str]:
+def _period_terms(period: CasePeriod) -> list[str]:
     y, m, d = period["end"].split("-")
     month = MONTH[int(m) - 1]
     return [f"{month} {int(d)}, {y}", f"{month} {int(d)} {y}", f"{month[:3]}. {int(d)}, {y}"]
 
 
-def confirming_evidence(cmp: Comparison, evidence, filings, case) -> list:
+def confirming_evidence(
+    cmp: Comparison, evidence: list[Evidence], filings: list[FilingRow], case: Case
+) -> list[Evidence]:
     """Evidence that confirms a correction for THIS line and period: correction language (not corporate-law or
     clawback boilerplate), the case period end date, and the concept hint or a correction-table row with
     'previously reported', from the revising filing or a post-period Item 4.02 8-K."""
@@ -309,7 +356,9 @@ def confirming_evidence(cmp: Comparison, evidence, filings, case) -> list:
 SPAC_NAME_RE = re.compile(r"(?i)\bacquisition\b")
 
 
-def business_combination_signal(period_end: str, as_of: str, filings, former_names) -> str | None:
+def business_combination_signal(
+    period_end: str, as_of: str, filings: list[FilingRow], former_names: Iterable[dict[str, Any]] | None
+) -> str | None:
     """Evidence that the reporting entity behind this CIK changed after the period (SPEC-001): an Item 5.06 8-K
     (change in shell company status) or the end of a SPAC-like former name, dated after `period_end` and on or before
     `as_of`. Facts for the period may then come from the SPAC in one filing and from the operating company in another.
@@ -331,7 +380,13 @@ def business_combination_signal(period_end: str, as_of: str, filings, former_nam
     return None
 
 
-def decide(cmp: Comparison, evidence, filings, case, former_names=()) -> tuple[str, list[str], list[str]]:
+def decide(
+    cmp: Comparison,
+    evidence: list[Evidence],
+    filings: list[FilingRow],
+    case: Case,
+    former_names: Iterable[dict[str, Any]] = (),
+) -> tuple[Status, list[str], list[str]]:
     """-> (status, limitations, confirming evidence ids). Deterministic; no LLM."""
     lim: list[str] = []
     if cmp.independent_sources and cmp.status != "not_comparable":
@@ -377,7 +432,7 @@ def decide(cmp: Comparison, evidence, filings, case, former_names=()) -> tuple[s
     return cmp.status, lim, []
 
 
-def _dump(o):
+def _dump(o: object) -> Any:
     if isinstance(o, Decimal):
         return str(o)
     if hasattr(o, "model_dump"):
@@ -385,11 +440,10 @@ def _dump(o):
     raise TypeError(type(o))
 
 
-def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool = False) -> dict:
+def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool = False) -> dict[str, Any]:
     case = load_case(case_id)
-    client = SecClient(offline=(mode == "offline"), case_id=case.get("base_case", case_id))
-    client.run_case = case_id
-    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    client = SecClient(offline=(mode == "offline"), case_id=case.get("base_case", case_id), run_case=case_id)
+    started = datetime.now(UTC).isoformat(timespec="seconds")
     ex = extract_case(case, client)
     facts, trace, filings = ex["facts"], ex["trace"], ex["filings"]
     concepts = CONCEPT_CANDIDATES[case["concept_hint"]]
@@ -418,7 +472,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
     evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
     status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
-    report = {
+    report: dict[str, Any] = {
         "case_id": case_id,
         "run_mode": mode,
         "seeded": False,
@@ -474,7 +528,7 @@ def run(case_id: str, mode: str, llm: bool, withhold: bool = False, stub: bool =
     return out
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--case")
     ap.add_argument("--all", action="store_true")
