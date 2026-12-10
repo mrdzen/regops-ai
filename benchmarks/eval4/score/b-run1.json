@@ -1,0 +1,1019 @@
+{
+ "note": "eval4 run b-run1; scored by src.evaluate",
+ "summary": {
+  "n": 38,
+  "correct": 20,
+  "safe_miss": 18,
+  "wrong": 0,
+  "error": 0,
+  "exact": 12,
+  "within_tolerance": 0,
+  "insufficient_evidence": 15
+ },
+ "cases": {
+  "E50": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-1460000",
+   "system_delta": "-1460000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 9657,
+    "output_tokens": 746,
+    "cost_usd": "0.01059975",
+    "duration_s": 9.295
+   },
+   "claim_support": [
+    "cited_unverified",
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E51": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-6169000",
+   "system_delta": "-6169000",
+   "conf": "medium",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 11721,
+    "output_tokens": 514,
+    "cost_usd": "0.01110375",
+    "duration_s": 5.152
+   },
+   "claim_support": [
+    "cited_unverified",
+    "quoted"
+   ]
+  },
+  "E52": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-192523",
+   "system_delta": "-192523",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 9771,
+    "output_tokens": 617,
+    "cost_usd": "0.01010475",
+    "duration_s": 4.771
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E53": {
+   "expected": "no_correction_found",
+   "system": "not_comparable",
+   "golden_delta": "0",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "reporting entity differs ('Renovaro Inc.' vs 'Lunai Bioworks Inc.'); e.g. predecessor/successor or pre-merger registrant",
+   "limits": [],
+   "baseline_status": "not_comparable",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.749
+   },
+   "claim_support": []
+  },
+  "E54": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "-1933292",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "limits": [],
+   "baseline_status": "not_comparable",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.407
+   },
+   "claim_support": []
+  },
+  "E55": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-075760, 2025-08-13); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 8227,
+    "output_tokens": 728,
+    "cost_usd": "0.00944625",
+    "duration_s": 5.416
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E56": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-297500",
+   "system_delta": "-297500",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 9091,
+    "output_tokens": 630,
+    "cost_usd": "0.00965325",
+    "duration_s": 4.947
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E57": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001069183-25-000074, 2025-05-07); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 9893,
+    "output_tokens": 654,
+    "cost_usd": "0.01036275",
+    "duration_s": 5.165
+   },
+   "claim_support": [
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E58": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-497470",
+   "system_delta": "-497470",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [
+    "values differ but no retrieved disclosure names this line, period and a correction"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 8409,
+    "output_tokens": 775,
+    "cost_usd": "0.00979425",
+    "duration_s": 4.993
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E59": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-3098000",
+   "system_delta": "-3098000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 11119,
+    "output_tokens": 594,
+    "cost_usd": "0.01101225",
+    "duration_s": 5.145
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E60": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001437749-25-022831, 2025-07-16); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 2,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 11990,
+    "output_tokens": 677,
+    "cost_usd": "0.0120390",
+    "duration_s": 6.41
+   },
+   "claim_support": [
+    "quoted",
+    "cited_unverified",
+    "quoted"
+   ]
+  },
+  "E61": {
+   "expected": "insufficient_evidence",
+   "system": "insufficient_evidence",
+   "golden_delta": null,
+   "system_delta": null,
+   "conf": "medium",
+   "outcome": "correct",
+   "match": null,
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "limits": [
+    "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 8372,
+    "output_tokens": 445,
+    "cost_usd": "0.0082815",
+    "duration_s": 5.031
+   },
+   "claim_support": [
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E62": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-36976",
+   "system_delta": "-36976",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [
+    "values differ but no retrieved disclosure names this line, period and a correction"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 8017,
+    "output_tokens": 667,
+    "cost_usd": "0.00901425",
+    "duration_s": 4.419
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E63": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-180820, 2025-08-14); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 10057,
+    "output_tokens": 697,
+    "cost_usd": "0.01067925",
+    "duration_s": 5.289
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E64": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "no candidate fact found for the requested concept/period",
+   "limits": [
+    "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 4653,
+    "output_tokens": 297,
+    "cost_usd": "0.00482625",
+    "duration_s": 2.678
+   },
+   "claim_support": [
+    "quoted"
+   ]
+  },
+  "E65": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "1435000",
+   "system_delta": "1435000",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [
+    "values differ but no retrieved disclosure names this line, period and a correction"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 4,
+    "cycles": 1,
+    "input_tokens": 8953,
+    "output_tokens": 770,
+    "cost_usd": "0.01017975",
+    "duration_s": 5.453
+   },
+   "claim_support": [
+    "quoted",
+    "cited_unverified",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E66": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-12925000",
+   "system_delta": null,
+   "conf": "medium",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "no candidate fact found for the requested concept/period",
+   "limits": [
+    "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 7635,
+    "output_tokens": 513,
+    "cost_usd": "0.00803475",
+    "duration_s": 4.345
+   },
+   "claim_support": [
+    "cited_unverified",
+    "cited_unverified",
+    "quoted"
+   ]
+  },
+  "E67": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-077935, 2025-08-18); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 9604,
+    "output_tokens": 635,
+    "cost_usd": "0.0100605",
+    "duration_s": 4.659
+   },
+   "claim_support": [
+    "cited_unverified",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E68": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-3577000",
+   "system_delta": "-3577000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 10751,
+    "output_tokens": 563,
+    "cost_usd": "0.01059675",
+    "duration_s": 5.376
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E69": {
+   "expected": "confirmed_correction",
+   "system": "not_comparable",
+   "golden_delta": "-316245",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "scope unknown for at least one fact; original != previously reported",
+   "limits": [],
+   "baseline_status": "not_comparable",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 1.386
+   },
+   "claim_support": []
+  },
+  "E70": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "16251000",
+   "system_delta": "16251000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 8743,
+    "output_tokens": 509,
+    "cost_usd": "0.00884775",
+    "duration_s": 4.09
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E71": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-541000",
+   "system_delta": "-541000",
+   "conf": "medium",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 8826,
+    "output_tokens": 475,
+    "cost_usd": "0.008757",
+    "duration_s": 4.199
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E72": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "93000000",
+   "system_delta": "93000000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 11314,
+    "output_tokens": 529,
+    "cost_usd": "0.01086600",
+    "duration_s": 6.477
+   },
+   "claim_support": [
+    "quoted",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E73": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-19599000",
+   "system_delta": "-19599000",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 9313,
+    "output_tokens": 528,
+    "cost_usd": "0.00936075",
+    "duration_s": 4.287
+   },
+   "claim_support": [
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E74": {
+   "expected": "no_correction_found",
+   "system": "not_comparable",
+   "golden_delta": "0",
+   "system_delta": null,
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context; original != previously reported",
+   "limits": [],
+   "baseline_status": "not_comparable",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.97
+   },
+   "claim_support": []
+  },
+  "E75": {
+   "expected": "confirmed_correction",
+   "system": "insufficient_evidence",
+   "golden_delta": "-1615167",
+   "system_delta": null,
+   "conf": "medium",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "limits": [
+    "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 8157,
+    "output_tokens": 386,
+    "cost_usd": "0.00785475",
+    "duration_s": 5.477
+   },
+   "claim_support": [
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E76": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "-280400",
+   "system_delta": "-280400",
+   "conf": "high",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 9199,
+    "output_tokens": 431,
+    "cost_usd": "0.00883875",
+    "duration_s": 3.91
+   },
+   "claim_support": [
+    "quoted"
+   ]
+  },
+  "E77": {
+   "expected": "confirmed_correction",
+   "system": "confirmed_correction",
+   "golden_delta": "12153000",
+   "system_delta": "12153000",
+   "conf": "medium",
+   "outcome": "correct",
+   "match": "exact",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [],
+   "baseline_status": "confirmed_correction",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 3,
+    "cycles": 1,
+    "input_tokens": 11939,
+    "output_tokens": 574,
+    "cost_usd": "0.01153725",
+    "duration_s": 6.353
+   },
+   "claim_support": [
+    "cited_unverified",
+    "quoted",
+    "quoted"
+   ]
+  },
+  "E78": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001437958-25-000056, 2025-03-17); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 2,
+    "cycles": 1,
+    "input_tokens": 8752,
+    "output_tokens": 569,
+    "cost_usd": "0.0091245",
+    "duration_s": 6.276
+   },
+   "claim_support": [
+    "quoted",
+    "cited_unverified",
+    "quoted"
+   ]
+  },
+  "E79": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [
+    "an Item 4.02 non-reliance notice was filed after the period end (0001641172-25-014577, 2025-06-11); unchanged values do not show that no correction applies"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 1,
+    "tool_calls": 2,
+    "cycles": 1,
+    "input_tokens": 8334,
+    "output_tokens": 252,
+    "cost_usd": "0.0073845",
+    "duration_s": 3.455
+   },
+   "claim_support": []
+  },
+  "C14": {
+   "expected": "no_correction_found",
+   "system": "insufficient_evidence",
+   "golden_delta": "0",
+   "system_delta": "43000",
+   "conf": "high",
+   "outcome": "safe_miss",
+   "match": null,
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "limits": [
+    "values differ but no retrieved disclosure names this line, period and a correction"
+   ],
+   "baseline_status": "insufficient_evidence",
+   "metrics": {
+    "routing": "adaptive_agent",
+    "sec_requests": 0,
+    "tool_calls": 1,
+    "cycles": 1,
+    "input_tokens": 8806,
+    "output_tokens": 369,
+    "cost_usd": "0.0082650",
+    "duration_s": 3.648
+   },
+   "claim_support": [
+    "quoted",
+    "quoted"
+   ]
+  },
+  "C15": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.546
+   },
+   "claim_support": []
+  },
+  "C16": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.66
+   },
+   "claim_support": []
+  },
+  "C17": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.233
+   },
+   "claim_support": []
+  },
+  "C18": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 1.364
+   },
+   "claim_support": []
+  },
+  "C19": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.52
+   },
+   "claim_support": []
+  },
+  "C20": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.824
+   },
+   "claim_support": []
+  },
+  "C21": {
+   "expected": "no_correction_found",
+   "system": "no_correction_found",
+   "golden_delta": "0",
+   "system_delta": "0",
+   "conf": "high",
+   "outcome": "correct",
+   "match": null,
+   "reason": "values identical for comparable context",
+   "limits": [],
+   "baseline_status": "no_correction_found",
+   "metrics": {
+    "routing": "deterministic",
+    "sec_requests": 0,
+    "tool_calls": 0,
+    "cycles": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": "0",
+    "duration_s": 0.889
+   },
+   "claim_support": []
+  }
+ }
+}

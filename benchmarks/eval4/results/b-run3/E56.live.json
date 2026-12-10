@@ -1,0 +1,158 @@
+{
+ "case_id": "E56",
+ "run_id": "E56-1200db9f2aa5",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E56:0001410578-24-002039->0001213900-25-100839",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-1061871",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001410578-24-002039",
+   "form": "10-Q",
+   "filed": "2024-11-19"
+  },
+  "revised": {
+   "value": "-1359371",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-100839",
+   "form": "10-Q/A",
+   "filed": "2025-10-21"
+  },
+  "delta": "-297500",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-cfd2ea8877",
+  "ev-1f74ab704a",
+  "ev-d0519a1a58"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": "The amended filing states the prior net income was overstated because general and administrative expenses were understated; the correction amount is tied to that expense adjustment and materially affects net income for the period.",
+  "claims": [
+   {
+    "statement": "The amendment says total general and administrative expenses were understated, which caused net income to be overstated for the three and nine months ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-1f74ab704a"
+    ],
+    "quote": "Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated nine-month statement shows net loss revised from the as-reported amount to the as-restated amount, with a 297,500 adjustment tied to the correction.",
+    "evidence_ids": [
+     "ev-d0519a1a58"
+    ],
+    "quote": "Net loss ( 1,061,871 ( 297,500 ( 1,359,371",
+    "support": "quoted"
+   },
+   {
+    "statement": "The original filing reported nine-month net loss for 2024 at 1,061,871, which is the amount later corrected.",
+    "evidence_ids": [
+     "ev-d0babc430b"
+    ],
+    "quote": "Net (loss) income \u200b ( 1,061,871 ) \u200b 4,141,812",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The filing excerpt explains the cause at a high level but does not provide a more granular root-cause narrative beyond understated general and administrative expenses.",
+   "The evidence provided does not separately identify the specific expense items within general and administrative expenses that were misclassified or omitted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-cfd2ea8877",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 83",
+   "locator": "ea0248943-10qa1_chain1.htm#block=83;char=47409",
+   "text": "Unaudited Condensed Statement of Operations for the Three Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 421,658 297,500 719,158 | Loss from operations ( 451,658 ( 297,500 ( 749,158 | Net income 623,976 ( 297,500 326,476 | Basic and diluted net income (loss) per share, redeemable shares 0.09 ( 0.04 0.05 | Basic and diluted net income (loss) per share, nonredeemable shares 0.09 ( 0.04 0.05",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-d0babc430b",
+   "accession": "0001410578-24-002039",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 26",
+   "locator": "cbrgu-20240930x10q.htm#block=26;char=3320",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b For the Nine Months Ended | \u200b \u200b September 30, | \u200b \u200b 2024 2023 | Cash Flows from Operating Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Net (loss) income \u200b ( 1,061,871 ) \u200b 4,141,812 | Adjustments to reconcile net (loss) income to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b | Change in fair value of derivative liabilities \u200b \u200b 108,040 \u200b \u200b ( 451,707 ) | Change in fair value of convertible note - related party \u200b \u200b \u2014 \u200b \u200b ( 66,794 ) | Change in fair value of contingently issuable private placement warrants \u200b \u200b 5,635 \u200b \u200b \u2014 | Income from investments held in Trust Account \u200b \u200b ( 636,883 ) \u200b \u200b ( 4,826,979 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b | Prepaid expenses \u200b \u200b ( 151,098 ) \u200b \u200b 245,825 | Accounts payable \u200b \u200b 448,886 \u200b \u200b 103,854 | Accrued expenses \u200b \u200b 551,841 \u200b 26,294 | Net cash used in operating activities \u200b \u200b ( 735,450 ) \u200b ( 827,695 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Investing Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Cash withdrawn from Trust Account in connection with redemption \u200b \u200b 34,530,235 \u200b \u200b 197,854,025 | Cash deposited in Trust Account \u200b \u200b ( 47,500 ) \u200b \u200b \u2014 | Net cash provided by investing activities \u200b \u200b 34,482,735 \u200b \u200b 197,854,025 | \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Financing Activities: \u200b \u200b \u200b \u200b \u200b | Proceeds received from Sponsor for Trust Account contribution \u200b \u200b 47,500 \u200b \u200b \u2014 | Proceeds from convertible note \u2013 related party \u200b \u200b \u2014 \u200b 744,600 | Proceeds from Exchange Note \u200b \u200b 296,942 \u200b \u2014 | Proceeds from bridge financing note \u200b \u200b 863,235 \u200b \u200b \u2014 | Redemption of Class A ordin",
+   "sha256": "eeee40d380e5ed09b15b63fedd9db0b6a25ac73c593def4c199f1dd8079ce6bc"
+  },
+  {
+   "evidence_id": "ev-1f74ab704a",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A text block 80",
+   "locator": "ea0248943-10qa1_chain1.htm#block=80;char=46487",
+   "text": "Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024. As a result, the Company did not adhere to ASC 340-10 guidance. The impact of the misstatements discussed above affects the unaudited condensed interim financial statements as of September 30, 2024 and for the three and nine month period then ended. The restatement had no impact on the Company\u2019s cash position or investments held in the Trust Account. The Company concluded that the impact of correcting for this misstatement, specifically the impact to total expenses, net income and earnings (loss) per share, on the aforementioned unaudited condensed interim financial statements is material.",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-d0519a1a58",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 84",
+   "locator": "ea0248943-10qa1_chain1.htm#block=84;char=47421",
+   "text": "Unaudited Condensed Statement of Operations for the Nine Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 1,495,079 297,500 1,792,579 | Loss from operations ( 1,585,079 ( 297,500 ( 1,882,579 | Net loss ( 1,061,871 ( 297,500 ( 1,359,371 | Basic and diluted net loss per share, redeemable shares ( 0.15 ( 0.04 ( 0.19 | Basic and diluted net loss per share, nonredeemable shares ( 0.15 ( 0.04 ( 0.19",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 9091,
+  "output_tokens": 412,
+  "cost_usd": "0.00867225",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-100839",
+     "document": "ea0248943-10qa1_chain1.htm",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.751
+}

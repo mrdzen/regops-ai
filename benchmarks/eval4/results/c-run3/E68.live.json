@@ -1,0 +1,301 @@
+{
+ "case_id": "E68",
+ "run_id": "E68-8017d8896667",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E68:0000716634-24-000035->0000716634-25-000006",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-29485000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000716634-24-000035",
+   "form": "10-Q",
+   "filed": "2024-11-14"
+  },
+  "revised": {
+   "value": "-33062000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000716634-25-000006",
+   "form": "10-Q/A",
+   "filed": "2025-03-31"
+  },
+  "delta": "-3577000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-1bf4ff6f2c",
+  "ev-22e13c57af",
+  "ev-948088e010",
+  "ev-b2dbf45b05"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence explaining the change: the 10-Q/A states the company restated its September 30, 2024 interim financials due to errors from the erroneous reversal/treatment of a liability, and the restated table shows net income (loss) changed from -29,966 to -33,543 for the nine months ended Sep",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The amended filing states that the company restated its unaudited consolidated financial statements because it identified errors from an erroneous reversal and treatment of a liability. The restated nine-month net income loss reflects that correction, but the filing does not isolate a separate narrative cause for the specific line item beyond the restatement notice.",
+  "claims": [
+   {
+    "statement": "The amended filing says the company restated the September 30, 2024 interim financial statements after identifying errors tied to a liability reversal and treatment issue.",
+    "evidence_ids": [
+     "ev-8ca0c406e4"
+    ],
+    "quote": "In connection with the preparation of the consolidated financial statements for year ended December 31, 2024, the Company identified errors that stemmed from the erroneous reversal and treatment of a liability.",
+    "support": "quoted"
+   },
+   {
+    "statement": "Management states the previously reported September 30, 2024 interim information was updated to reflect the restatement.",
+    "evidence_ids": [
+     "ev-2a7c8158d8"
+    ],
+    "quote": "As a result, the previously reported financial information for the three and nine months ended September 30, 2024 in this Item 2 \u2013 Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations , has been updated to reflect the relevant restatements.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated nine-month net income (loss) is presented in the amended filing as part of the restated consolidated financial statements.",
+    "evidence_ids": [
+     "ev-a302ca8737"
+    ],
+    "quote": "Net income (loss) ( 7,139 ) ( 4,465 ) ( 33,543 ) ( 18,650 )",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing shows the nine-month net income (loss) attributable to Reading International, Inc. as restated in the reconciliation table.",
+    "evidence_ids": [
+     "ev-22e13c57af"
+    ],
+    "quote": null,
+    "rejected_quote": "Net income (loss) attributable to Reading International, Inc. ( 29,485 ) ( 3,577 ) ( 33,062 ) ( 18,289 )",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A footnote or MD&A discussion that isolates which specific liability or account caused the change in nine-month net income (loss) attributable to Reading International, Inc.",
+   "A narrative explaining whether any tax, interest, or expense reclassification components drove the specific net income (loss) line change."
+  ],
+  "model_limitations": [
+   "The evidence supports a restatement cause at a high level, but not a line-item-specific causal explanation for the net income (loss) difference."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-a302ca8737",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 18",
+   "locator": "rdi-20240930x10qa.htm#block=18;char=5790",
+   "text": "Quarter Ended Nine Months Ended | September 30, September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Revenue | Cinema 56,357 62,688 140,570 165,731 | Real estate 3,733 3,875 11,381 11,694 | Total revenue 60,090 66,563 151,951 177,425 | Costs and expenses | Cinema ( 49,468 ) ( 53,278 ) ( 132,944 ) ( 146,297 ) | Real estate ( 2,106 ) ( 2,281 ) ( 6,801 ) ( 6,600 ) | Depreciation and amortization ( 3,926 ) ( 4,580 ) ( 12,142 ) ( 13,908 ) | General and administrative ( 4,933 ) ( 5,405 ) ( 15,626 ) ( 15,693 ) | Total costs and expenses ( 60,433 ) ( 65,544 ) ( 167,513 ) ( 182,498 ) | Operating income (loss) ( 343 ) 1,019 ( 15,562 ) ( 5,073 ) | Interest expense, net ( 5,245 ) ( 5,072 ) ( 15,907 ) ( 14,063 ) | Gain (loss) on sale of assets ( 208 ) \u2014 ( 1,324 ) \u2014 | Other income (expense) ( 714 ) 267 ( 593 ) 356 | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 6,510 ) ( 3,786 ) ( 33,386 ) ( 18,780 ) | Equity earnings of unconsolidated joint ventures 71 217 164 443 | Income (loss) before income taxes ( 6,439 ) ( 3,569 ) ( 33,222 ) ( 18,337 ) | Income tax benefit (expense) ( 700 ) ( 896 ) ( 321 ) ( 313 ) | Net income (loss) ( 7,139 ) ( 4,465 ) ( 33,543 ) ( 18,650 ) | Less: net income (loss) attributable to noncontrolling interests ( 111 ) ( 65 ) ( 481 ) ( 361 ) | Net income (loss) attributable to Reading International, Inc. ( 7,028 ) ( 4,400 ) ( 33,062 ) ( 18,289 ) | Basic earnings (loss) per share ( 0.31 ) ( 0.20 ) ( 1.48 ) ( ",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-1bf4ff6f2c",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 27",
+   "locator": "rdi-20240930x10qa.htm#block=27;char=7337",
+   "text": "For the three months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Cinema expenses ( 49,371 ) ( 97 ) ( 49,468 ) | Total costs and expenses ( 60,336 ) ( 97 ) ( 60,433 ) | Operating income (loss) ( 246 ) ( 97 ) ( 343 ) | Interest expense, net ( 5,229 ) ( 16 ) ( 5,245 ) | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 6,398 ) ( 112 ) ( 6,510 ) | Income (loss) before income taxes ( 6,327 ) ( 112 ) ( 6,439 ) | Net income (loss) ( 7,027 ) ( 112 ) ( 7,139 ) | Net income (loss) attributable to Reading International, Inc. ( 6,916 ) ( 112 ) ( 7,028 ) | Basic earnings (loss) per share ( 0.31 ) ( 0.00 ) ( 0.31 ) | Diluted earnings (loss) per share ( 0.31 ) ( 0.00 ) ( 0.31 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-22e13c57af",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 35",
+   "locator": "rdi-20240930x10qa.htm#block=35;char=7946",
+   "text": "For the nine months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Cinema expenses ( 129,509 ) ( 3,435 ) ( 132,944 ) | Total costs and expenses ( 164,078 ) ( 3,435 ) ( 167,513 ) | Operating income (loss) ( 12,127 ) ( 3,435 ) ( 15,562 ) | Interest expense, net ( 15,766 ) ( 141 ) ( 15,907 ) | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 29,809 ) ( 3,577 ) ( 33,386 ) | Income (loss) before income taxes ( 29,645 ) ( 3,577 ) ( 33,222 ) | Net income (loss) ( 29,966 ) ( 3,577 ) ( 33,543 ) | Net income (loss) attributable to Reading International, Inc. ( 29,485 ) ( 3,577 ) ( 33,062 ) | Basic earnings (loss) per share ( 1.32 ) ( 0.16 ) ( 1.48 ) | Diluted earnings (loss) per share ( 1.32 ) ( 0.16 ) ( 1.48 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-948088e010",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 33",
+   "locator": "rdi-20240930x10qa.htm#block=33;char=7733",
+   "text": "For the three months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Net income (loss) ( 7,027 ) ( 112 ) ( 7,139 ) | Comprehensive income (loss) ( 5,528 ) ( 112 ) ( 5,640 ) | Comprehensive income (loss) ( 5,422 ) ( 112 ) ( 5,534 ) | For the nine months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Net income (loss) ( 29,966 ) ( 3,577 ) ( 33,543 ) | Comprehensive income (loss) ( 30,121 ) ( 3,577 ) ( 33,698 ) | Comprehensive income (loss) ( 29,643 ) ( 3,577 ) ( 33,220 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-b2dbf45b05",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 131",
+   "locator": "rdi-20240930x10qa.htm#block=131;char=43396",
+   "text": "Common Stock Retained Accumulated Reading | Class A Class A Class B Class B Additional Earnings Other International Inc. Total | Non-Voting Par Voting Par Paid-In (Accumulated Treasury Comprehensive Stockholders\u2019 Noncontrolling Stockholders\u2019 | (Dollars in thousands, except shares) Shares Value Shares Value Capital Deficit) Shares Income (Loss) Equity Interests Equity | At January 1, 2024 20,664 237 1,681 17 155,402 ( 79,489 ) ( 40,407 ) ( 2,673 ) 33,087 ( 91 ) 32,996 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 ( 13,228 ) \u2014 \u2014 ( 13,228 ) ( 175 ) ( 13,403 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 2,538 ) ( 2,538 ) ( 3 ) ( 2,541 ) | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 678 \u2014 \u2014 \u2014 678 -- 678 | Restricted Stock Units 9 \u2014 \u2014 \u2014 ( 2 ) \u2014 \u2014 \u2014 ( 2 ) -- ( 2 ) | At March 31, 2024 20,673 237 1,681 17 156,078 ( 92,717 ) ( 40,407 ) ( 5,211 ) 17,997 ( 269 ) 17,728 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 12,806 ) \u2014 \u2014 ( 12,806 ) ( 195 ) ( 13,001 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 886 886 1 887 | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 456 \u2014 \u2014 \u2014 456 -- 456 | Restricted Stock Units 70 1 \u2014 \u2014 ( 5 ) \u2014 \u2014 \u2014 ( 4 ) -- ( 4 ) | At June 30, 2024 20,743 238 1,681 17 156,529 ( 105,523 ) ( 40,407 ) ( 4,325 ) 6,529 ( 463 ) 6,066 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 7,028 ) \u2014 \u2014 ( 7,028 ) ( 111 ) ( 7,139 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1,494 1,494 5 1,499 | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 603 \u2014 \u2014 \u2014 603 \u2014 603 | At September 30, 2024( As Restated) 20,743 238 1,681 17 157,132 ( 112,551 ) ( 40,407 ) ( 2",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-8ca0c406e4",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A text block 23",
+   "locator": "rdi-20240930x10qa.htm#block=23;char=6204",
+   "text": "See accompanying Notes to the Unaudited Consolidated Financial Statements . 7 READING INTERNATIONAL, INC. NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Unaudited) Note 1 \u2013 Restatement of Previously Issued Consolidated Financial Statements In connection with the preparation of the consolidated financial statements for year ended December 31, 2024, the Company identified errors that stemmed from the erroneous reversal and treatment of a liability. As a result of correcting the accounting for this liability, the Company restated its unaudited consolidated financial statements for the three and nine months ended September 30, 2024. The tables below represent our restated consolidated financial statements as of September 30, 2024.",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-2a7c8158d8",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A text block 159",
+   "locator": "rdi-20240930x10qa.htm#block=159;char=55210",
+   "text": "Item 2 \u2013 Management\u2019s Discussion and Analysis (\u201cMD&A\u201d) of Financial Condition and Results of Operations The MD&A should be read in conjunction with our consolidated financial statements and related notes in this Report. Restatement of Previously Issued Consolidated Financial Statements We have restated our unaudited consolidated financial statements as of September 30, 2024 and for the three and nine months ended September 30, 2024 contained within this Amendment. Refer to the Explanatory Note for background on the restatement, the interim periods impacted, internal control considerations, and other information. As a result, the previously reported financial information for the three and nine months ended September 30, 2024 in this Item 2 \u2013 Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations , has been updated to reflect the relevant restatements.",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 6,
+  "sec_requests": 0,
+  "input_tokens": 35738,
+  "output_tokens": 1007,
+  "cost_usd": "0.03133500",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-8ca0c406e4",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-2a7c8158d8",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000716634-25-000006",
+     "terms": [
+      "net income (loss)",
+      "As Previously Reported",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000716634-25-000006",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000716634-25-000006",
+     "terms": [
+      "nine months ended",
+      "net income (loss)",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000716634-25-000006",
+     "terms": [
+      "correction",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000716634-25-000006",
+       "document": "rdi-20240930x10qa.htm",
+       "block": 23
+      },
+      {
+       "accession": "0000716634-25-000006",
+       "document": "rdi-20240930x10qa.htm",
+       "block": 159
+      },
+      {
+       "accession": "0000716634-25-000006",
+       "document": "rdi-20240930x10qa.htm",
+       "block": 33
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000716634-25-000006",
+       "document": "rdi-20240930x10qa.htm",
+       "block": 27
+      },
+      {
+       "accession": "0000716634-25-000006",
+       "document": "rdi-20240930x10qa.htm",
+       "block": 35
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.09
+}

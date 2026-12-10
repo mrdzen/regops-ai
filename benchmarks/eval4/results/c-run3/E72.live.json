@@ -1,0 +1,266 @@
+{
+ "case_id": "E72",
+ "run_id": "E72-50d676452b20",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E72:0000874761-24-000070->0000874761-25-000013",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "1119000000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000874761-24-000070",
+   "form": "10-Q",
+   "filed": "2024-10-31"
+  },
+  "revised": {
+   "value": "1212000000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000874761-25-000013",
+   "form": "10-K",
+   "filed": "2025-03-11"
+  },
+  "delta": "93000000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-81ca73d63c",
+  "ev-2c6f98f586",
+  "ev-ff514f3bfb"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the cause in the 2025 10-K restatement note: AES says it is \u201crestating \u2026 the Condensed Consolidated Statements of Operations \u2026 as of and for the three and nine months ended September 30, 2024,\u201d and the restated table shows the nine-month 2024 net income changing from 449 to 646 because of a 19",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The filing discloses a restatement affecting the previously issued 2024 quarterly and nine-month statements, and the nine-month net income line is shown as restated in the corrected filing. However, the specific reason for the net income change is not separately disclosed in the evidence provided.",
+  "claims": [
+   {
+    "statement": "The 2024 Form 10-K says AES is restating its previously issued statements for the three and nine months ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-6f2e3b6c1c"
+    ],
+    "quote": null,
+    "rejected_quote": "The AES Corporation is restating its previously issued (i) Condensed Consolidated Balance Sheets, (ii) Condensed Consolidated Statements of Operations, (iii) Condensed Consolidated Statements of Comprehensive Income, and (iv) Condensed Consolidated Statements of Changes in Equity as of and for the three and six months ended June 30, 2024, and as of and for the three and nine months ended September 30, 2024.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The corrected 2024 Form 10-K presents restated nine-month net income for September 30, 2024 in its comparative statements of operations.",
+    "evidence_ids": [
+     "ev-81ca73d63c"
+    ],
+    "quote": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | (in millions, except share and per share amounts) Previously Reported Adjustments Restated",
+    "support": "quoted"
+   },
+   {
+    "statement": "In the restated nine-month statement of operations, the only line item adjustment shown directly before net income is asset impairment expense.",
+    "evidence_ids": [
+     "ev-81ca73d63c"
+    ],
+    "quote": "Asset impairment expense ( 79 ) 5 ( 74 ) ( 355 ) 197 ( 158 ) | Foreign currency transaction gains (losses) ( 28 ) \u2014 ( 28 ) 2 \u2014 2 | INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES 329 5 334 529 197 726",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing note or explanation that explicitly states why net income for the nine months ended September 30, 2024 was revised.",
+   "A reconciliation or footnote that links the net income restatement to a specific accounting correction beyond the displayed line-item adjustments."
+  ],
+  "model_limitations": [
+   "The evidence shows restated figures, but it does not explicitly disclose the cause of the net income correction.",
+   "Only the provided evidence was used; no external filings or calculations were consulted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-81ca73d63c",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1350",
+   "locator": "aes-20241231.htm#block=1350;char=698939",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | (in millions, except share and per share amounts) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | Revenue: | Non-Regulated 2,352 \u2014 2,352 6,654 \u2014 6,654 | Regulated 937 \u2014 937 2,662 \u2014 2,662 | Total revenue 3,289 \u2014 3,289 9,316 \u2014 9,316 | Cost of Sales: | Non-Regulated ( 1,794 ) \u2014 ( 1,794 ) ( 5,198 ) \u2014 ( 5,198 ) | Regulated ( 773 ) \u2014 ( 773 ) ( 2,224 ) \u2014 ( 2,224 ) | Total cost of sales ( 2,567 ) \u2014 ( 2,567 ) ( 7,422 ) \u2014 ( 7,422 ) | Operating margin 722 \u2014 722 1,894 \u2014 1,894 | General and administrative expenses ( 57 ) \u2014 ( 57 ) ( 198 ) \u2014 ( 198 ) | Interest expense ( 379 ) \u2014 ( 379 ) ( 1,125 ) \u2014 ( 1,125 ) | Interest income 119 \u2014 119 312 \u2014 312 | Loss on extinguishment of debt ( 1 ) \u2014 ( 1 ) ( 11 ) \u2014 ( 11 ) | Other expense ( 31 ) \u2014 ( 31 ) ( 153 ) \u2014 ( 153 ) | Other income 64 \u2014 64 120 \u2014 120 | Gain (loss) on disposal and sale of business interests ( 1 ) \u2014 ( 1 ) 43 \u2014 43 | Asset impairment expense ( 79 ) 5 ( 74 ) ( 355 ) 197 ( 158 ) | Foreign currency transaction gains (losses) ( 28 ) \u2014 ( 28 ) 2 \u2014 2 | INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES 329 5 334 529 197 726 | Income tax expense ( 103 ) \u2014 ( 103 ) ( 52 ) \u2014 ( 52 ) | Net equity in losses of affiliates ( 9 ) \u2014 ( 9 ) ( 21 ) \u2014 ( 21 ) | INCOME FROM CONTINUING OPERATIONS 217 5 222 456 197 653 | Loss from disposal of discontinued businesses ( 7 ) \u2014 ( 7 ) ( 7 ) \u2014 ( 7 ) | NET INCOME 210 5 215 449 19",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-2c6f98f586",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1359",
+   "locator": "aes-20241231.htm#block=1359;char=699174",
+   "text": "Nine Months Ended September 30, 2024 | Common Stock Treasury Stock Additional Paid-In Capital Accumulated Deficit Accumulated Other Comprehensive Loss Noncontrolling Interests | (in millions) Shares Amount Shares Amount | Previously Reported | Balance at June 30, 2024 859.6 9 148.8 ( 1,807 ) 7,067 ( 769 ) ( 1,409 ) 3,938 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 502 \u2014 ( 308 ) | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 23 13 | Change in fair value of derivatives and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 209 ) ( 56 ) | Total other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 186 ) ( 43 ) | Reclassification of redeemable stock of subsidiaries to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 62 | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 20 ) | Acquisitions of noncontrolling interests \u2014 \u2014 \u2014 \u2014 2 \u2014 \u2014 ( 2 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 233 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 ( 7 ) \u2014 \u2014 489 | Dividends declared on AES common stock \u2014 \u2014 \u2014 \u2014 ( 123 ) \u2014 \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax 0.1 \u2014 ( 0.1 ) 1 10 \u2014 \u2014 \u2014 | Balance at September 30, 2024 859.7 9 148.7 ( 1,806 ) 6,949 ( 267 ) ( 1,595 ) 4,349 | Adjustments | Balance at June 30, 2024 \u2014 \u2014 \u2014 \u2014 \u2014 91 ( 7 ) 93 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 2 \u2014 3 | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 2 2 | Total adjustments \u2014 \u2014 \u2014 \u2014 \u2014 9",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-ff514f3bfb",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1354",
+   "locator": "aes-20241231.htm#block=1354;char=699055",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | (in millions) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | NET INCOME 210 5 215 449 197 646 | Foreign currency translation activity: | Foreign currency translation adjustments, net of $ 9 income tax benefit for all periods 36 4 40 ( 128 ) ( 11 ) ( 139 ) | Total foreign currency translation adjustments 36 4 40 ( 128 ) ( 11 ) ( 139 ) | Derivative activity: | Change in fair value of derivatives, net of income tax benefit (expense) of $ 65 and $( 1 ), respectively ( 262 ) \u2014 ( 262 ) 30 \u2014 30 | Reclassification to earnings, net of income tax expense of $ 0 and $ 7 , respectively ( 3 ) \u2014 ( 3 ) 18 \u2014 18 | Total change in fair value of derivatives ( 265 ) \u2014 ( 265 ) 48 \u2014 48 | Pension activity: | Change in pension adjustments due to net actuarial gain for the period, net of $ 0 income tax for all periods \u2014 \u2014 \u2014 1 \u2014 1 | Total pension adjustments \u2014 \u2014 \u2014 1 \u2014 1 | Fair value option liabilities activity: | Change in fair value option liabilities due to instrument-specific credit risk, net of $ 0 income tax for all periods \u2014 \u2014 \u2014 3 \u2014 3 | Total change in fair value option liabilities \u2014 \u2014 \u2014 3 \u2014 3 | OTHER COMPREHENSIVE INCOME (LOSS) ( 229 ) 4 ( 225 ) ( 76 ) ( 11 ) ( 87 ) | COMPREHENSIVE INCOME (LOSS) ( 19 ) 9 ( 10 ) 373 186 559 | Less: Comprehensive loss (income) attributable to noncontrolling interests and redeemable stock of subsidiaries 335 ( 5 ) 330 665 ( 98 ) 567 | COMPREHENSIVE INC",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-6f2e3b6c1c",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K text block 28",
+   "locator": "aes-20241231.htm#block=28;char=3947",
+   "text": "EXPLANATORY NOTE Restatement Background In this Annual Report on Form 10-K for the year ended December 31, 2024 (the \"2024 Form 10-K\"), The AES Corporation is restating its previously issued (i) Condensed Consolidated Balance Sheets, (ii) Condensed Consolidated Statements of Operations, (iii) Condensed Consolidated Statements of Comprehensive Income, and (iv) Condensed Consolidated Statements of Changes in Equity as of and for the three and six months ended June 30, 2024, and as of and for the three and nine months ended September 30, 2024.",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 39395,
+  "output_tokens": 1074,
+  "cost_usd": "0.03437925",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-6f2e3b6c1c",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-25-000013",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-25-000013",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "previously reported"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-24-000070",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-25-000013",
+     "terms": [
+      "previously reported",
+      "adjustments",
+      "net income (loss)",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-25-000013",
+     "terms": [
+      "restated",
+      "nine months ended september 30, 2024",
+      "net income (loss) attributable"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000874761-25-000013",
+     "terms": [
+      "income tax benefit",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000874761-25-000013",
+       "document": "aes-20241231.htm",
+       "block": 28
+      },
+      {
+       "accession": "0000874761-25-000013",
+       "document": "aes-20241231.htm",
+       "block": 1354
+      },
+      {
+       "accession": "0000874761-25-000013",
+       "document": "aes-20241231.htm",
+       "block": 1350
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.584
+}

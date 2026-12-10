@@ -1,0 +1,312 @@
+{
+ "case_id": "E78",
+ "run_id": "E78-6050c63502c0",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E78:0001437958-24-000161->0001437958-25-000168",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-24-000161",
+   "form": "10-Q",
+   "filed": "2024-11-08"
+  },
+  "revised": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-25-000168",
+   "form": "10-Q",
+   "filed": "2025-11-07"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001437958-25-000056, 2025-03-17); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a restatement notice, and it explicitly says the affected interim periods included September 30, 2024, but it also says the errors did not impact net income or EPS for any affected periods. I did not find a passage showing a correction to net income (loss) for that period, so the evidence re",
+ "cause": {
+  "label": "quoted",
+  "summary": "The filing states that previously issued interim financial statements included errors from fintech partner loans and related BaaS accounting, but it also says those misstatements did not impact net income for the affected periods. The comparable 2024 and 2025 nine-month net income amounts are therefore not supported as changed by the disclosed restatement.",
+  "claims": [
+   {
+    "statement": "The company disclosed a restatement of the affected interim periods because of accounting errors related to fintech partner loans.",
+    "evidence_ids": [
+     "ev-8d6c4feba9",
+     "ev-b62c10f334"
+    ],
+    "quote": "included in the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2023 and the Company\u2019s Quarterly Reports on Form 10-Q for each of the applicable interim periods",
+    "support": "quoted"
+   },
+   {
+    "statement": "The disclosed corrections involved certain interest income and BaaS loan expense amounts, and also BaaS partner interchange fees on point of sale transactions.",
+    "evidence_ids": [
+     "ev-2bce112a1a",
+     "ev-fc21e4ff1c",
+     "ev-b62c10f334"
+    ],
+    "quote": "Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company explicitly said the misstatements did not affect consolidated net income for the affected periods.",
+    "evidence_ids": [
+     "ev-2bce112a1a",
+     "ev-fc21e4ff1c"
+    ],
+    "quote": "Neither of these misstatements had any impact on consolidated pre-tax or net income.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing excerpt that directly identifies any change to net income for the nine months ended September 30, 2024 or explains why that line would need correction despite the no-impact statement."
+  ],
+  "model_limitations": [
+   "Only the disclosed restatement explanations were available; no evidence directly ties the comparable net income line to a correction in the later filing."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2bce112a1a",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 12",
+   "locator": "ck1437958-20250314.htm#block=12;char=2657",
+   "text": "Similarly, related earnings releases, press releases, shareholder communications, investor presentations or other communications describing relevant portions of the Affected Financials should no longer be relied upon. The adjustments required to be made in the Affected Financials were as a result of errors identified during the Company\u2019s annual review process related to the preparation of its consolidated financial statements for the year ended December 31, 2024. The errors resulted in impacts to certain line items of the Company\u2019s income statement but did not impact the Company\u2019s net income or earnings per share for any of the Affected Periods. Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-fc21e4ff1c",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 13",
+   "locator": "ck1437958-20250314.htm#block=13;char=3512",
+   "text": "The Company made an adjustment to decrease interest and fees on loans with a corresponding decrease to BaaS loan expense as well as the related balance sheet accounts impacted. Reimbursement of expenses related to interchange fees associated with certain BaaS partners had not been appropriately accounted for under ASU 2014-09, Revenue from Contracts with Customers, where the Company acts as an agent. The Company should have been recording these transactions on a net basis as non-interest expense but reported the transaction gross as both non-interest income and non-interest expense. As a result, the Company made an adjustment to reduce reimbursement of expenses included under non-interest income with a corresponding decrease to point of sale expense under non-interest expense. Neither of these misstatements had any impact on consolidated pre-tax or net income.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-b62c10f334",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 500",
+   "locator": "ck1437958-20250930.htm#block=500;char=240926",
+   "text": "and (iii) a deficiency in the design of controls related to the proper presentation of BaaS partner interchange fees on point of sale transactions that conforms with the Company\u2019s adopted accounting policies. As a result, certain amounts included in interest income, non-interest income, BaaS loan expense, non-interest expense, and the related balance sheet accounts were not recognized in accordance with U.S. generally accepted accounting principles, which required a restatement of the financial statements for the year ended December 31, 2023, and the interim quarterly periods in 2024 and 2023. Remediation Plan Since identifying the material weaknesses, management, under the oversight of the Audit Committee has committed to remediate these deficiencies. The Company continues to execute on its remediation plan, which includes implementing controls to:",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-8d6c4feba9",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 11",
+   "locator": "ck1437958-20250314.htm#block=11;char=1512",
+   "text": "Restatement of Historical Financial Results On March 14, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of Coastal Financial Corporation (the \u201cCompany\u201d), based on the recommendation of, and after consultation with, the Company\u2019s management and independent registered public accounting firm, concluded that the Company\u2019s previously issued audited consolidated financial statements as of and for the year ended December 31, 2023 and the unaudited financial statements as of and for the interim periods ended March 31, 2024, June 30, 2024, and September 30, 2024 (the \u201cAffected Periods\u201d) included in the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2023 and the Company\u2019s Quarterly Reports on Form 10-Q for each of the applicable interim periods (the financial statements contained in such reports, the \u201cAffected Financials\u201d), should no longer be relied upon due to certain errors made in the Company\u2019s accounting related to certain fintech partner loans that were determined to be material to the Company\u2019s results of operations and financial condition as reflected in the Affected Financials.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-1e8294eb93",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 235",
+   "locator": "ck1437958-20250930.htm#block=235;char=94639",
+   "text": "Comparison of the nine months ended September 30, 2025 to the comparable period in the prior year Net interest income for the nine months ended September 30, 2025, was $230.7 million, compared to $200.7 million for the nine months ended September 30, 2024, an increase of $30.0 million, or 15.0%. The increase in net interest income compared to the nine months ended September 30, 2024 was largely related to growth in CCBX loans and a decrease in interest expense as a result of lower interest rates. Interest and fees on loans totaled $297.4 million for the nine months ended September 30, 2025 compared to $276.4 million for the nine months ended September 30, 2024. The $20.9 million increase in interest and fees on loans for the nine months ended September 30, 2025, compared to the nine months ended September 30, 2024, was largely due to growth in CCBX loans.",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-3ef27cabf7",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q table block 196",
+   "locator": "ck1437958-20250930.htm#block=196;char=71601",
+   "text": "Nine Months Ended September 30, 2025 Nine Months Ended September 30, 2024 | Community Bank CCBX Treasury & Administration Consolidated Community Bank CCBX Treasury & Administration Consolidated | (dollars in thousands; unaudited) | INTEREST INCOME AND EXPENSE | Interest income 91,619 205,762 24,350 321,731 92,692 183,754 17,883 294,329 | Interest income (expense) intrabank transfer ( 10,729 ) 20,678 ( 9,949 ) \u2014 ( 16,975 ) 23,214 ( 6,239 ) \u2014 | Interest expense 20,523 68,528 1,980 91,031 19,736 71,792 2,150 93,678 | Net interest income 60,367 157,912 12,421 230,700 55,981 135,176 9,494 200,651 | Provision/(Recapture) for credit losses 184 144,406 \u2014 144,590 165 215,575 \u2014 215,740 | Net interest income/(expense) after provision for credit losses - loans and unfunded commitments 60,183 13,506 12,421 86,110 55,816 ( 80,399 ) 9,494 ( 15,089 ) | NONINTEREST INCOME | Service charges and fees 2,644 32 \u2014 2,676 2,770 36 \u2014 2,806 | Other income 464 673 756 1,893 570 72 603 1,245 | BaaS program income \u2014 21,126 \u2014 21,126 \u2014 14,521 \u2014 14,521 | BaaS indemnification income \u2014 147,252 \u2014 147,252 \u2014 215,533 \u2014 215,533 | Noninterest income 3,108 169,083 756 172,947 3,340 230,162 603 234,105 | NONINTEREST EXPENSE | Salaries and employee benefits 21,189 26,075 15,765 63,029 18,171 21,388 12,414 51,973 | Occupancy 2,449 243 209 2,901 2,564 255 159 2,978 | Data processing and software licenses 4,587 9,629 2,321 16,537 3,554 3,474 5,085 12,113 | Legal and professional expenses 1,143 6,800 7,864 15,807 55 5,992",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 8,
+  "sec_requests": 0,
+  "input_tokens": 47559,
+  "output_tokens": 965,
+  "cost_usd": "0.04001175",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-8d6c4feba9",
+    "cycle": 5,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-1e8294eb93",
+    "cycle": 5,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-3ef27cabf7",
+    "cycle": 5,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "net income loss",
+      "September 30 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "net income loss",
+      "September 30 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "4.02",
+      "non-reliance",
+      "affected financials"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "4.02",
+      "non-reliance",
+      "affected financials"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "September 30, 2024",
+      "net income",
+      "restatement"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "September 30, 2024",
+      "net income",
+      "restatement"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "net income",
+      "nine months ended september 30, 2024",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001437958-25-000056",
+       "block": 11
+      },
+      {
+       "accession": "0001437958-25-000056",
+       "block": 12
+      },
+      {
+       "accession": "0001437958-25-000168",
+       "block": 235
+      },
+      {
+       "accession": "0001437958-25-000168",
+       "block": 196
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.786
+}

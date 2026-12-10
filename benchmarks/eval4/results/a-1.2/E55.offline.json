@@ -1,0 +1,826 @@
+{
+ "report": {
+  "case_id": "E55",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:16:49+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E55:0001213900-25-024574->0001213900-26-029204",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-075760, 2025-08-13); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E55:0001213900-25-024574->0001213900-26-029204",
+   "case_id": "E55",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001892292",
+    "entity": "MAISON SOLUTIONS INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-05-01",
+     "end": "2025-01-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1456662",
+    "raw_value": "1456662",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-024574",
+     "form": "10-Q",
+     "filed": "2025-03-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison_htm.xml",
+     "locator": "xbrl:ea0234238-10q_maison_htm.xml#ixv-12864",
+     "sha256": "d75850bc3cba1bdc98cc78df9487a01981c970ea385c17f091254d220bc077b7",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001892292",
+    "entity": "MAISON SOLUTIONS INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-05-01",
+     "end": "2025-01-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1456662",
+    "raw_value": "1456662",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-26-029204",
+     "form": "10-Q",
+     "filed": "2026-03-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison_htm.xml",
+     "locator": "xbrl:ea0281006-10q_maison_htm.xml#ixv-12748",
+     "sha256": "0a4428f375edc5267df2a82e63b9dc07627ed239259f07c2a4423dd828b82984",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001892292",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1456662",
+   "raw_value": "1456662",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-024574",
+    "form": "10-Q",
+    "filed": "2025-03-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001892292.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-024574:None",
+    "sha256": "d74cc6b44e42e6b2c458c0bd307f6ef037972f0ae4e12db4d6056a2200161c78",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1456662",
+   "raw_value": "1456662",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-029204",
+    "form": "10-Q",
+    "filed": "2026-03-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001892292.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-26-029204:None",
+    "sha256": "d74cc6b44e42e6b2c458c0bd307f6ef037972f0ae4e12db4d6056a2200161c78",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1296896",
+   "raw_value": "1296896",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-024574",
+    "form": "10-Q",
+    "filed": "2025-03-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001892292.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-024574:None",
+    "sha256": "d74cc6b44e42e6b2c458c0bd307f6ef037972f0ae4e12db4d6056a2200161c78",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1296896",
+   "raw_value": "1296896",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-029204",
+    "form": "10-Q",
+    "filed": "2026-03-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001892292.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-26-029204:None",
+    "sha256": "d74cc6b44e42e6b2c458c0bd307f6ef037972f0ae4e12db4d6056a2200161c78",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1296896",
+   "raw_value": "1296896",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-024574",
+    "form": "10-Q",
+    "filed": "2025-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison_htm.xml",
+    "locator": "xbrl:ea0234238-10q_maison_htm.xml#ixv-12856",
+    "sha256": "d75850bc3cba1bdc98cc78df9487a01981c970ea385c17f091254d220bc077b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 1296896 includes noncontrolling interest -159766; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1456662",
+   "raw_value": "1456662",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-024574",
+    "form": "10-Q",
+    "filed": "2025-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison_htm.xml",
+    "locator": "xbrl:ea0234238-10q_maison_htm.xml#ixv-12864",
+    "sha256": "d75850bc3cba1bdc98cc78df9487a01981c970ea385c17f091254d220bc077b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "mss:HKGFMarketOfArcadiaLLCMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-945561",
+   "raw_value": "-945561",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-024574",
+    "form": "10-Q",
+    "filed": "2025-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison_htm.xml",
+    "locator": "xbrl:ea0234238-10q_maison_htm.xml#ixv-13289",
+    "sha256": "d75850bc3cba1bdc98cc78df9487a01981c970ea385c17f091254d220bc077b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1456662",
+   "raw_value": "1456662",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-029204",
+    "form": "10-Q",
+    "filed": "2026-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison_htm.xml",
+    "locator": "xbrl:ea0281006-10q_maison_htm.xml#ixv-12748",
+    "sha256": "0a4428f375edc5267df2a82e63b9dc07627ed239259f07c2a4423dd828b82984",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1296896",
+   "raw_value": "1296896",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-029204",
+    "form": "10-Q",
+    "filed": "2026-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison_htm.xml",
+    "locator": "xbrl:ea0281006-10q_maison_htm.xml#ixv-12724",
+    "sha256": "0a4428f375edc5267df2a82e63b9dc07627ed239259f07c2a4423dd828b82984",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 1296896 includes noncontrolling interest -159766; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001892292",
+   "entity": "MAISON SOLUTIONS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "mss:HKGFMarketOfArcadiaLLCMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-945561",
+   "raw_value": "-945561",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-029204",
+    "form": "10-Q",
+    "filed": "2026-03-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison_htm.xml",
+    "locator": "xbrl:ea0281006-10q_maison_htm.xml#ixv-13234",
+    "sha256": "0a4428f375edc5267df2a82e63b9dc07627ed239259f07c2a4423dd828b82984",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-80350ae2b8",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q table block 22",
+   "locator": "ea0281006-10q_maison.htm#block=22;char=3047",
+   "text": "Nine Months Ended January 31, | 2026 2025 | Cash flows from operating activities | Net income (loss) ( 11,840,581 1,296,896 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 661,001 779,593 | Inventory impairment 190,564 342,472 | Investment loss 923,493 504,100 | Unrealized loss on digital assets investment 1,864,741 - | Bad debt expense 1,900,000 29,493 | Finance charge for note conversion into shares 25,266 - | Gain on disposal of fixed assets ( 11,543 - | Loss from disposal of assets due to store closure 489,380 - | Stock compensation expense 1,922,055 - | Amortization of debt discount and debt issuance cost of convertible note 1,292,949 - | Change in fair value of derivative liability 3,413,055 - | Changes in deferred taxes ( 24,175 ( 58,288 | Changes in operating assets and liabilities: | Accounts receivable 423,942 24,918 | Accounts receivable - related parties 148,520 5,971 | Inventories ( 103,846 ( 4,197,132 | Prepayments ( 1,085,637 268,713 | Other receivables and other current assets ( 456,078 642,097 | Security deposits - ( 12,000 | Accounts payable ( 699,901 5,107,110 | Accounts payable - related parties 1,737 136,494 | Accrued expenses and other payables 1,400,454 88,366 | Income tax payable 269,645 1,220,635 | Contract liabilities ( 110,475 ( 195,957 | Operating lease liabilities 321,940 396,548 | Other long-term payables ( 4,716 6,114 | Net cash provided by operating activities 911,790 6,",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  },
+  {
+   "evidence_id": "ev-b965313174",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q table block 20",
+   "locator": "ea0234238-10q_maison.htm#block=20;char=3053",
+   "text": "Nine Months Ended January 31, | 2025 2024 | Cash flows from operating activities | Net income (loss) before noncontrolling interest 1,296,896 ( 470,802 | Adjustments to reconcile net income (loss) to net cash provided by (used in) operating activities: | Depreciation and amortization expense 779,593 274,476 | Inventory impairment (reversal) 342,472 ( 1,088 | Bad debt expense (reversal) 29,493 ( 105,322 | Investment loss 504,100 63,982 | Changes in deferred taxes ( 58,288 ( 6,135 | Changes in operating assets and liabilities: | Accounts receivable 24,918 ( 440,985 | Accounts receivable - related parties 5,971 ( 219,260 | Inventories ( 4,197,132 ( 40,147 | Prepayments 268,713 1,065,243 | Other receivables and other current assets 642,097 124,182 | Security deposits ( 12,000 \u2014 | Accounts payable 5,107,110 ( 1,451,371 | Accounts payable - related parties 136,494 128,599 | Accrued expenses and other payables 88,366 ( 9,454 | Income tax payable 1,220,635 108,247 | Contract liabilities ( 195,957 ( 141,009 | Operating lease liabilities 396,548 227,728 | Other long-term payables 6,114 5,677 | Net cash provided by (used in) operating activities 6,386,143 ( 887,439 | Cash flows from investing activities | Payments for equipment purchase ( 154,427 ( 9,656 | Payment for leasehold improvement of the supermarket \u2014 ( 307,427 | Payments of intangible assets purchase \u2014 ( 2,950,000 | Investment into TMA Liquor Inc \u2014 ( 75,000 | Investment into HKGF Market of Arcadia, LLC ( 62,000 ( 1,800,000 | N",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-698b3d61c7",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 266",
+   "locator": "ea0234238-10q_maison.htm#block=266;char=125035",
+   "text": "45 Operating Activities Net cash provided by operating activities was approximately $6.4 million for the nine months ended January 31, 2025, which mainly comprised of net income of $1,296,896, add-back of non-cash adjustments to net income including depreciation and amortization expense of $779,593, inventory impairment of $342,472, bad debt expense of $29,493 and investment loss from 49% equity investee HKGF Arcadia store of $463,325 and investment loss from 10% cost investee HKGF Alhambra store of $40,775.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-8e4fc8c750",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q text block 343",
+   "locator": "ea0281006-10q_maison.htm#block=343;char=168176",
+   "text": "57 Operating Activities Net cash provided by operating activities was approximately $911,790 for the nine months ended January 31, 2026, which mainly consisted of add-back of non-cash adjustments to net loss including depreciation and amortization expense of $661,001, unrealized loss on digital assets investment of $1,864,741, inventory impairment of $190,564, change in fair value of derivative liability of $3,413,055, bad debt expense of $1,900,000 stock compensation expense of $1,922,055, amortization of OID and debt issuance cost of $1,292,949, investment loss of $923,493, and $489,380 loss from disposal of assets due to Maison El Monte store closure.",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  },
+  {
+   "evidence_id": "ev-2a8e88a235",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q text block 346",
+   "locator": "ea0281006-10q_maison.htm#block=346;char=170025",
+   "text": "Net cash provided by operating activities was approximately $6.4 million for the nine months ended January 31, 2025, which mainly comprised of net income of $1,296,896, add-back of non-cash adjustments to net income including depreciation and amortization expense of $779,593, inventory impairment of $342,472, bad debt expense of $29,493 and investment loss from 49% equity investee HKGF Arcadia store of $463,325 and investment loss from 10% cost investee HKGF Alhambra store of $40,775.",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  },
+  {
+   "evidence_id": "ev-91621e1496",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K text block 12",
+   "locator": "ea0253125-8k_maison.htm#block=12;char=2789",
+   "text": "In accordance with Staff Accounting Bulletin (\u201cSAB\u201d) 99, Materiality, and SAB 108, Considering the Effects of Prior Period Misstatements when Quantifying Misstatements in Current Period Financial Statements, the Company evaluated the materiality of the errors from qualitative and quantitative perspectives, individually and in aggregate, and concluded that the errors were material to the Consolidated Balance Sheet as of April 30, 2024. The Company has restated the impacted financial statements for the period (the \u201cRestatement\u201d), and presented the effects of the restatement adjustments in the 2025 Form 10-K. The Restatement included an increase of cash balance of $2,074,298 that the Company acquired from the acquisition of 100% of the equity interests in Lee Lee Oriental Supermart, Inc.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-e2cb774246",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 268",
+   "locator": "ea0234238-10q_maison.htm#block=268;char=126344",
+   "text": "Net cash used by operating activities was approximately $0.9 million for the nine months ended January 31, 2024, which mainly comprised of net loss of $470,802 with non-cash adjustment to net income including depreciation expense of $274,476, bad debt reversal of $105,322, provision for inventory shrinkage reversal of $1,088, investment loss from 50% equity investee HKGF Arcadia store of $63,982, and changes in deferred taxes of $6,135. In addition, for the nine months ended January 31, 2024, we had cash outflow from 1) increased outstanding accounts receivable from related parties of $219,260, 2) increased inventories on hand of $40,147, 3) increased outstanding accounts receivables of $440,985, 4) payment for accounts payable of $1,451,371, and 5) a decrease to contract liabilities of $141,009.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-fc35f64205",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K table block 15",
+   "locator": "ea0253125-8k_maison.htm#block=15;char=3907",
+   "text": "\u25cf The Restatement does not affect reported loss from operations from operating, investing, or financing activities as presented on the consolidated statements of operations and consolidated statements of cash flows for the Affected Periods.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-32c833c055",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K table block 16",
+   "locator": "ea0253125-8k_maison.htm#block=16;char=3918",
+   "text": "\u25cf The Restatement does not affect key business metrics, including bookings, average deal size, or the non-GAAP financial measures presented in the Form 10-K or Form 10-Qs or in the Company\u2019s earnings releases for any Affected Periods. Specifically, non-GAAP gross margin and gross profit, non-GAAP adjusted operating expenses, and non-GAAP adjusted EBITDA loss for any Affected Period are not affected by the adjustments.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-86b264cc27",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K text block 9",
+   "locator": "ea0253125-8k_maison.htm#block=9;char=782",
+   "text": "Indicate by check mark whether the registrant is an emerging growth company as defined in in Rule 405 of the Securities Act of 1933 (\u00a7230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (\u00a7240.12b -2 of this chapter). Emerging growth company \u2612 If an emerging growth company, indicate by checkmark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On August 13, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of Maison Solutions Inc.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-0312e92fd4",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 298",
+   "locator": "ea0234238-10q_maison.htm#block=298;char=148184",
+   "text": "As set forth below, management will continue to take steps to remediate the control deficiencies identified below. Notwithstanding the control deficiencies described below, we have performed additional analyses and other procedures to enable management to conclude that our consolidated financial statements included in this Form 10-Q fairly present, in all material respects, our financial condition and results of operations as of and for the quarter ended January 31, 2025. Material Weaknesses in Internal Control over Financial Reporting A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting, such that there is a reasonable possibility that a material misstatement of the Company\u2019s annual or interim financial statements will not be prevented or detected on a timely basis.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-494300f8f6",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 299",
+   "locator": "ea0234238-10q_maison.htm#block=299;char=149025",
+   "text": "As previously reported, management has determined that the Company has the following material weaknesses in its internal control over financial reporting, which continue to exist as of January 31, 2025, as related to: (i) insufficient full-time employees with the necessary levels of accounting expertise and knowledge to compile and analyze consolidated financial statements and related disclosures in accordance with U.S. GAAP and address complex accounting issues under U.S. GAAP; (ii) the lack of timely related party transaction monitoring and the failure to keep a related party list and keep records of related party transactions on a regular basis; (iii) the failure to keep an up-to-date perpetual inventory control system or timely perform company-wide inventory count at or near its fiscal year-end date.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 6
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-05-01",
+      "end": "2025-01-31"
+     },
+     "selected": [
+      "0001213900-25-024574 10-Q 2025-03-17",
+      "0001213900-25-075991 10-K 2025-08-14",
+      "0001213900-25-081819 10-K/A 2025-08-28",
+      "0001213900-25-090145 10-Q 2025-09-22",
+      "0001213900-25-124433 10-Q 2025-12-22",
+      "0001213900-26-029204 10-Q 2026-03-17"
+     ],
+     "excluded_count": 8,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-25-024574",
+     "10-Q",
+     "2025-03-17",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-075760",
+     "8-K",
+     "2025-08-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-26-029204",
+     "10-Q",
+     "2026-03-17",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-80350ae2b8",
+     "score": 19,
+     "accession": "0001213900-26-029204",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b965313174",
+     "score": 15,
+     "accession": "0001213900-25-024574",
+     "block": 20,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-698b3d61c7",
+     "score": 9,
+     "accession": "0001213900-25-024574",
+     "block": 266,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8e4fc8c750",
+     "score": 9,
+     "accession": "0001213900-26-029204",
+     "block": 343,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2a8e88a235",
+     "score": 9,
+     "accession": "0001213900-26-029204",
+     "block": 346,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-91621e1496",
+     "score": 8,
+     "accession": "0001213900-25-075760",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e2cb774246",
+     "score": 7,
+     "accession": "0001213900-25-024574",
+     "block": 268,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fc35f64205",
+     "score": 3,
+     "accession": "0001213900-25-075760",
+     "block": 15,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-32c833c055",
+     "score": 3,
+     "accession": "0001213900-25-075760",
+     "block": 16,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-86b264cc27",
+     "score": 2,
+     "accession": "0001213900-25-075760",
+     "block": 9,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0312e92fd4",
+     "score": 1,
+     "accession": "0001213900-25-024574",
+     "block": 298,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-494300f8f6",
+     "score": 1,
+     "accession": "0001213900-25-024574",
+     "block": 299,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 17
+ }
+}

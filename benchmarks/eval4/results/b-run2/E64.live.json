@@ -1,0 +1,128 @@
+{
+ "case_id": "E64",
+ "run_id": "E64-ea8cf84de966",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E64:none",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "no candidate fact found for the requested concept/period",
+  "original": null,
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The filing says the correction affects the accounting for the merger equity pre-payment and that it does not affect the Consolidated Statement of Operations.",
+    "evidence_ids": [
+     "ev-8387388ae2",
+     "ev-e2fcf7411f"
+    ],
+    "quote": "The correction, which will reduce total assets and equity by approximately $27 million (with no impact to the Consolidated Statement of Operations), will be made by restating the financial statements",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company states the misstatement relates solely to the accounting for the approximate $27 million equity pre-payment made to Rivulet Media in anticipation of the pending merger.",
+    "evidence_ids": [
+     "ev-8387388ae2"
+    ],
+    "quote": "The Misstatement relates solely to the accounting for the approximate $27 million equity pre-payment made to Rivulet Media in anticipation of the pending merger",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company explains that it recognized the equity transfer as an asset purchase deposit on its Consolidated Balance Sheet instead of as an offset to equity.",
+    "evidence_ids": [
+     "ev-8387388ae2"
+    ],
+    "quote": "Specifically, the Company recognized the equity transfer as an \u201casset purchase deposit\u201d on its Consolidated Balance Sheet instead as an offset to equity.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence identifies a net income (loss) amount for the requested 2024-01-01 to 2024-06-30 period.",
+   "No evidence provides a candidate fact for net income (loss) for that period."
+  ],
+  "model_limitations": [
+   "The requested concept/period could not be matched to any disclosed financial line item in the provided evidence.",
+   "The available evidence indicates no impact to operations, so it does not support a net income (loss) correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-8387388ae2",
+   "accession": "0001376474-25-000509",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342936/000137647425000509/avoi-20250603.htm",
+   "filed": "2025-06-03",
+   "section": "8-K text block 8",
+   "locator": "avoi-20250603.htm#block=8;char=1327",
+   "text": "(the \u201cCompany\u201d), following consultation with the Company\u2019s management and independent registered public accounting firm, Astra Audit & Advisory, LLC, concluded that certain of the Company\u2019s previously issued financial statements should no longer be relied upon due to a non-cash error identified in the accounting for the merger equity pre-payment. The Misstatement relates solely to the accounting for the approximate $27 million equity pre-payment made to Rivulet Media in anticipation of the pending merger (as of June 30, 2024). Specifically, the Company recognized the equity transfer as an \u201casset purchase deposit\u201d on its Consolidated Balance Sheet instead as an offset to equity.",
+   "sha256": "abcf5a63ac7ba81cdd1d0690054ffdf464f855390699b8d25b7f504844e4feec"
+  },
+  {
+   "evidence_id": "ev-e2fcf7411f",
+   "accession": "0001376474-25-000509",
+   "url": "https://www.sec.gov/Archives/edgar/data/1342936/000137647425000509/avoi-20250603.htm",
+   "filed": "2025-06-03",
+   "section": "8-K text block 9",
+   "locator": "avoi-20250603.htm#block=9;char=2014",
+   "text": "The correction, which will reduce total assets and equity by approximately $27 million (with no impact to the Consolidated Statement of Operations), will be made by restating the financial statements included in the Company\u2019s Form 10-KT that was filed with the Securities and Exchange Commission (the \u201cSEC\u201d) on November 11, 2024. To facilitate the restatement, the Company plans to amend the relevant filing.",
+   "sha256": "abcf5a63ac7ba81cdd1d0690054ffdf464f855390699b8d25b7f504844e4feec"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 4653,
+  "output_tokens": 427,
+  "cost_usd": "0.00541125",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001376474-25-000509",
+     "document": "avoi-20250603.htm",
+     "terms": [
+      "net income (loss)",
+      "June 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.114
+}

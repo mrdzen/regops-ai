@@ -1,0 +1,898 @@
+{
+ "report": {
+  "case_id": "E51",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:16:46+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E51:0001193125-25-274316->0001193125-25-274316",
+  "confirming_evidence_ids": [
+   "ev-9c78e54346",
+   "ev-3a8d553be9",
+   "ev-e9baec5e8f",
+   "ev-2233770cc5"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E51:0001193125-25-274316->0001193125-25-274316",
+   "case_id": "E51",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0002018064",
+    "entity": "TECHTARGET, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-70973000",
+    "raw_value": "-70973000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_previously_reported",
+    "source": {
+     "accession": "0001193125-25-274316",
+     "form": "10-Q",
+     "filed": "2025-11-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+     "locator": "xbrl:ttgt-20250930_htm.xml#F_16df9a29-3425-4bd8-b77b-c9953ef2e88b[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+     "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0002018064",
+    "entity": "TECHTARGET, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-77142000",
+    "raw_value": "-77142000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-25-274316",
+     "form": "10-Q",
+     "filed": "2025-11-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+     "locator": "xbrl:ttgt-20250930_htm.xml#F_e76d52b3-728f-4d67-aa09-4081e82459d9",
+     "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-6169000",
+   "independent_sources": false,
+   "pair_label": "correction_table_only",
+   "notes": [],
+   "correction_source": "0001193125-25-274316"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0002018064",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002018064.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-25-274316:None",
+    "sha256": "364f230fd48b965eded4e2d5bb308a8933242f9076c92b02dc3fe41ec185ce10",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-078416",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002018064.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-078416:None",
+    "sha256": "364f230fd48b965eded4e2d5bb308a8933242f9076c92b02dc3fe41ec185ce10",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002018064.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-25-274316:None",
+    "sha256": "364f230fd48b965eded4e2d5bb308a8933242f9076c92b02dc3fe41ec185ce10",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-70973000",
+   "raw_value": "-70973000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-078416",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231_htm.xml",
+    "locator": "xbrl:ttgt-20241231_htm.xml#F_4ebcf66d-e772-4afc-9c2b-1212bb0b6675[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "156fa9c958607d67a60a6681b75415f4a5c17534a31530fa871b5053642b5ef9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6169000",
+   "raw_value": "-6169000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-078416",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231_htm.xml",
+    "locator": "xbrl:ttgt-20241231_htm.xml#F_72e17ca6-493b-4239-a1c3-b4d81daec8ec[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "156fa9c958607d67a60a6681b75415f4a5c17534a31530fa871b5053642b5ef9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-078416",
+    "form": "10-K",
+    "filed": "2025-05-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231_htm.xml",
+    "locator": "xbrl:ttgt-20241231_htm.xml#F_7c4d0062-706d-48b2-b83e-056167060ac2",
+    "sha256": "156fa9c958607d67a60a6681b75415f4a5c17534a31530fa871b5053642b5ef9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-70973000",
+   "raw_value": "-70973000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_16df9a29-3425-4bd8-b77b-c9953ef2e88b[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6169000",
+   "raw_value": "-6169000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_7a624d39-7fb7-4e14-8bfc-779654ad5ce1[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_e76d52b3-728f-4d67-aa09-4081e82459d9",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-70973000",
+   "raw_value": "-70973000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_a8f6b2e8-8734-4cca-9dc4-3d8b149ecaac[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6169000",
+   "raw_value": "-6169000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_5d260742-ad0c-41da-b701-0a85e56a8c39[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002018064",
+   "entity": "TECHTARGET, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-77142000",
+   "raw_value": "-77142000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-274316",
+    "form": "10-Q",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930_htm.xml",
+    "locator": "xbrl:ttgt-20250930_htm.xml#F_2c085aa8-35bb-45e2-b32c-2f4dd7c4a4ca",
+    "sha256": "aebc58fcf1bdbd106ac13d6af48a94fa565ffe2f82396b98bd3ebb899e9e0822",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-07a24fd4ef",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 400",
+   "locator": "ttgt-20241231.htm#block=400;char=287649",
+   "text": "For the Years Ended December 31, | 2024 2023 2022 | As Restated As Restated | Revenues 1 284,897 252,101 197,094 | Cost of revenues 1,2 ( 107,256 ( 98,826 ( 72,308 | Gross profit 177,641 153,275 124,786 | Operating expenses: | Selling and marketing 2 62,593 55,300 38,828 | General and administrative 1,2 79,029 66,888 48,982 | Product development 2 11,420 11,060 7,944 | Depreciation 1,614 895 620 | Amortization, excluding amortization of $ 592 , $ 51 , $ 0 included in cost of revenues 48,018 42,152 21,545 | Impairment of goodwill 66,235 139,645 \u2014 | Impairment of long-lived assets 2,019 577 178 | Acquisition and integration costs 1 48,258 6,069 9,789 | Remeasurement of contingent consideration ( 22,436 ( 123,944 8,000 | Total operating expenses 296,750 198,642 135,886 | Operating loss ( 119,109 ( 45,367 ( 11,100 | Related party interest expense ( 17,740 ( 24,649 ( 10,760 | Interest income 1 4,138 3,487 521 | Other income (expense), net 3,313 ( 875 197 | Loss before income tax benefit ( 129,398 ( 67,404 ( 21,142 | Income tax benefit 12,535 9,627 16,857 | Net loss ( 116,863 ( 57,777 ( 4,285 | Other comprehensive income (loss), net of tax: | Foreign currency translation gain (loss) ( 1,192 ( 20,497 42,775 | Unrealized loss on short-term investments ( 118 \u2014 \u2014 | Total comprehensive income (loss) ( 118,173 ( 78,274 38,490 | Net loss per common share: | Basic ( 2.65 ( 1.39 ( 0.10 | Diluted ( 2.65 ( 1.39 ( 0.10 | Weighted average common shares outstanding: | Basic 44,054,830 41,651,366",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-02047d24d2",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 636",
+   "locator": "ttgt-20241231.htm#block=636;char=415439",
+   "text": "Three months ended | December 31, 2023 September 30, 2023 June 30, 2023 | As Reported Adjustment As Restated As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 75,731 736 76,467 59,404 ( 332 59,072 60,832 ( 120 60,712 | Cost of revenue ( 29,144 99 ( 29,045 ( 22,474 ( 794 ( 23,268 ( 24,573 960 ( 23,613 | Gross profit 46,587 835 47,422 36,930 ( 1,126 35,804 36,259 840 37,099 | Selling and marketing 14,574 ( 48 14,526 13,274 398 13,672 13,962 ( 481 13,481 | General and administrative 15,760 260 16,020 18,683 ( 1,348 17,335 14,788 1,713 16,501 | Product development 2,744 ( 23 2,721 2,305 195 2,500 3,188 ( 236 2,952 | Amortization 7,917 2,771 10,688 7,687 2,857 10,544 7,576 2,901 10,477 | Impairment of goodwill 130,132 9,513 139,645 | Acquisition and integration costs 545 135 680 3,195 104 3,299 | Remeasurement of contingent consideration ( 11,743 ( 15,501 ( 27,244 ( 2,400 8,200 5,800 ( 12,100 ( 41,200 ( 53,300 | Total operating expenses 30,656 ( 12,406 18,250 42,900 10,406 53,306 158,565 ( 27,790 130,775 | Operating income (loss) 15,931 13,241 29,172 ( 5,970 ( 11,532 ( 17,502 ( 122,306 28,630 ( 93,676 | Related party interest expense ( 6,080 ( 188 ( 6,268 ( 6,109 ( 124 ( 6,233 ( 6,072 ( 78 ( 6,150 | Interest income 383 468 851 745 383 1,128 567 234 801 | Income (loss) before provision of income taxes 9,883 13,521 23,404 ( 10,867 ( 11,273 ( 22,140 ( 128,433 28,786 ( 99,647 | Benefit (provision) for income taxes ( 1,302 ( 2,692 ( 3,994 860 2,222 3,082 1",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-71c75c54b4",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 429",
+   "locator": "ttgt-20241231.htm#block=429;char=304676",
+   "text": "For the Years Ended | December 31, 2023 December 31, 2022 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenues from external customers 252,049 52 252,101 196,773 321 197,094 | Cost of revenues ( 99,170 344 ( 98,826 ( 72,608 300 ( 72,308 | Gross profit 152,879 396 153,275 124,165 621 124,786 | Operating expenses - | Selling and marketing 55,470 ( 170 55,300 38,963 ( 135 38,828 | General and administrative 66,087 801 66,888 47,879 1,103 48,982 | Product development 11,143 ( 83 11,060 8,004 ( 60 7,944 | Amortization 30,723 11,429 42,152 15,838 5,707 21,545 | Impairment of goodwill 130,132 9,513 139,645 | Acquisition and integration costs 5,830 239 6,069 9,924 ( 135 9,789 | Remeasurement of contingent consideration ( 112,653 ( 11,291 ( 123,944 4,537 3,463 8,000 | Total operating expenses 188,204 10,438 198,642 125,943 9,943 135,886 | Operating income (loss) ( 35,325 ( 10,042 ( 45,367 ( 1,778 ( 9,322 ( 11,100 | Interest expense on related party loans ( 24,259 ( 390 ( 24,649 | Interest income 2,402 1,085 3,487 | Income (loss) before provision of income taxes ( 58,057 ( 9,347 ( 67,404 ( 11,820 ( 9,322 ( 21,142 | Income tax benefit 5,777 3,850 9,627 15,138 1,719 16,857 | Net income (loss) ( 52,280 ( 5,497 ( 57,777 3,318 ( 7,603 ( 4,285 | Total comprehensive income (loss) ( 72,777 ( 5,497 ( 78,274 46,093 ( 7,603 38,490 | Net income (loss) per common share: | Basic ( 1.26 ( 0.13 ( 1.39 0.08 ( 0.18 ( 0.10 | Diluted ( 1.26 ( 0.13 ( 1.39 0.08 ( 0.18 ( 0.10",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-9c78e54346",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 14",
+   "locator": "ttgt-20250930.htm#block=14;char=2803",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, 2025 September 30, 2024 September 30, 2025 September 30, 2024 | As Restated As Restated | Revenues 1 122,286 62,872 346,116 184,499 | Cost of revenues 1,2 ( 47,350 ( 23,814 ( 142,674 ( 74,484 | Gross profit 74,936 39,058 203,442 110,015 | Operating expenses: | Selling and marketing 2 35,829 14,217 106,202 42,096 | General and administrative 1,2 21,039 18,365 64,244 53,937 | Product development 2 2,894 2,571 8,279 8,499 | Depreciation 529 386 1,592 1,173 | Amortization, excluding amortization of $ 4,131 , $ 158 , $ 9,554 and $ 403 included in cost of revenues 21,631 11,008 67,817 33,038 | Impairment of goodwill 80,252 \u2014 921,600 \u2014 | Impairment of long-lived assets \u2014 \u2014 \u2014 2,019 | Restructuring costs 2 12,412 \u2014 12,412 \u2014 | Acquisition and integration costs 1 8,204 8,788 32,343 38,242 | Remeasurement of contingent consideration \u2014 ( 1,900 \u2014 2,264 | Total operating expenses 182,790 53,435 1,214,489 181,268 | Operating loss ( 107,854 ( 14,377 ( 1,011,047 ( 71,253 | Related party interest expense ( 2,439 ( 5,761 ( 7,067 ( 18,164 | Interest income 1 26 874 914 3,338 | Other income (expense), net 525 ( 1,732 ( 7,791 ( 1,361 | Loss before provision for income taxes ( 109,742 ( 20,996 ( 1,024,991 ( 87,440 | Income tax benefit 32,964 3,566 26,163 10,298 | Net loss ( 76,778 ( 17,430 ( 998,828 ( 77,142 | Other comprehensive income (loss), net of tax: | Foreign currency translation gain (loss) ( 941 ( 13,535 9,817 ( 11,653 | T",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-db2a52b1b5",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 634",
+   "locator": "ttgt-20241231.htm#block=634;char=415405",
+   "text": "Three months ended | September 30, 2024 June 30, 2024 March 31, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 62,742 130 62,872 62,985 ( 17 62,968 59,293 ( 634 58,659 | Gross profit 38,928 130 39,058 36,284 ( 17 36,267 35,324 ( 634 34,690 | General and administrative 18,205 160 18,365 17,069 325 17,394 18,635 ( 457 18,178 | Amortization 8,131 2,877 11,008 8,321 2,873 11,194 7,962 2,874 10,836 | Acquisition and integration costs 8,438 350 8,788 21,895 582 22,477 7,753 ( 776 6,977 | Remeasurement of contingent consideration ( 300 ( 1,600 ( 1,900 1,400 700 2,100 1,263 801 2,064 | Total operating expenses 51,648 1,787 53,435 66,205 4,480 70,685 54,706 2,442 57,148 | Operating income (loss) ( 12,720 ( 1,657 ( 14,377 ( 29,921 ( 4,497 ( 34,418 ( 19,382 ( 3,076 ( 22,458 | Related party interest expense ( 6,591 390 ( 6,201 | Interest income 2,319 ( 1,085 1,234 | Income (loss) before provision of income taxes ( 19,339 ( 1,657 ( 20,996 ( 34,740 ( 4,497 ( 39,237 ( 23,436 ( 3,771 ( 27,207 | Benefit (provision) for income taxes 3,682 ( 116 3,566 ( 95 ( 871 ( 966 2,955 4,743 7,698 | Net income (loss) ( 15,657 ( 1,773 ( 17,430 ( 34,835 ( 5,368 ( 40,203 ( 20,481 972 ( 19,509 | Total comprehensive income (loss) ( 29,192 ( 1,773 ( 30,965 ( 35,504 ( 5,368 ( 40,872 ( 17,930 972 ( 16,958 | Net loss per common share: | Basic ( 0.38 ( 0.04 ( 0.42 ( 0.84 ( 0.13 ( 0.97 ( 0.49 0.02 ( 0.47 | Diluted ( 0.38 ( 0.04 ( 0.42 ( 0.84 (",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-2fbdb3edd2",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 638",
+   "locator": "ttgt-20241231.htm#block=638;char=415473",
+   "text": "Three Months Ended March 31, 2023 | As Reported Adjustment As Restated | Revenue 56,082 ( 232 55,850 | Cost of revenue ( 22,979 79 ( 22,900 | Gross profit 33,103 ( 153 32,950 | Selling and marketing 13,660 ( 39 13,621 | General and administrative 16,856 176 17,032 | Product development 2,906 ( 19 2,887 | Amortization 7,543 2,900 10,443 | Remeasurement of contingent consideration ( 86,410 37,210 ( 49,200 | Total operating expenses ( 43,917 40,228 ( 3,689 | Operating income (loss) 77,020 ( 40,381 36,639 | Income (loss) before provision of income taxes 71,360 ( 40,381 30,979 | Benefit (provision) for income taxes 5,122 ( 1,102 4,020 | Net income (loss) 76,482 ( 41,483 34,999 | Total comprehensive income (loss) 66,389 ( 41,483 24,906 | Net income (loss) per common share: | Basic 1.84 ( 1.00 0.84 | Diluted 1.84 ( 1.00 0.84",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-2ed420ecab",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 333",
+   "locator": "ttgt-20241231.htm#block=333;char=247292",
+   "text": "For the Years Ended December 31, Percent Change | 2024 2023 2022 2024 vs 2023 2023 vs 2022 | As Restated As Restated | Revenues: 284,897 252,101 197,094 13 % 28 % | Total cost of revenues (107,256 (98,826 (72,308 9 % 37 % | Gross profit 177,641 153,275 124,786 16 % 23 % | Operating expenses: | Selling and marketing 62,593 55,300 38,828 13 % 42 % | General and administrative 79,029 66,888 48,982 18 % 37 % | Product development 11,420 11,060 7,944 3 % 39 % | Depreciation 1,614 895 620 80 % 44 % | Amortization, excluding amortization included in cost of revenues 48,018 42,152 21,545 14 % 96 % | Impairment of goodwill 66,235 139,645 \u2014 -53 % n.m. | Impairment of long-lived assets 2,019 577 178 250 % 224 % | Acquisition and integration costs 48,258 6,069 9,789 695 % -38 % | Remeasurement of contingent consideration (22,436 (123,944 8,000 -82 % -1649 % | Total operating expenses 296,750 198,642 135,886 49 % 46 % | Operating income (loss) (119,109 (45,367 (11,100 163 % 309 % | Interest expense on related party loans (17,740 (24,649 (10,760 -28 % 129 % | Interest income 4,138 3,487 521 19 % 569 % | Other income (expense), net 3,313 (875 197 -479 % -544 % | Income (loss) before provision for income taxes (129,398 (67,404 (21,142 92 % 219 % | Income tax benefit (expense) 12,535 9,627 16,857 30 % -43 % | Net income (loss) (116,863 (57,777 (4,285 102 % 1248 %",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-3a8d553be9",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q text block 35",
+   "locator": "ttgt-20250930.htm#block=35;char=14629",
+   "text": "The Company recorded the income tax impact of correcting the above errors and other adjustments (described below) for the three and nine months ended September 30, 2024, resulting in a decrease in the income tax benefit of $ 0.1 million and an increase in the income tax benefit of $ 3.8 million, respectively. Other adjustments In addition to the errors identified above, the Company has corrected other immaterial errors primarily related to revenue adjustments, acquisition-related adjustments, related party related adjustments and general and administrative expenses for credit losses. These other errors are quantitatively and qualitatively immaterial, individually and in the aggregate. However, the Company has corrected these other errors as part of the correction for the material errors described above.",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-27ca0eba4b",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 402",
+   "locator": "ttgt-20241231.htm#block=402;char=287857",
+   "text": "Common Stock | Net Parent Investment (deficit) Number of Shares Par Value Additional Paid-In Capital Retained Earnings (Accumulated Deficit) Accumulated Other Comprehensive Income (Loss) Total Stockholders\u2019 Equity (Deficit) | Balance, December 31, 2021 (as restated) ( 194,506 \u2014 \u2014 \u2014 \u2014 ( 33 ( 194,539 | Net loss ( 4,285 \u2014 \u2014 \u2014 \u2014 \u2014 ( 4,285 | Net transfers to Parent 141,743 \u2014 \u2014 \u2014 \u2014 \u2014 141,743 | Other comprehensive income \u2014 \u2014 \u2014 \u2014 42,775 42,775 | Balance, December 31, 2022 (as restated) ( 57,048 \u2014 \u2014 \u2014 \u2014 42,742 ( 14,306 | Net loss ( 57,777 \u2014 \u2014 \u2014 \u2014 \u2014 ( 57,777 | Net transfers to Parent 38,245 \u2014 \u2014 \u2014 \u2014 \u2014 38,245 | Other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 20,497 ( 20,497 | Balance, December 31, 2023 (as restated) ( 76,580 \u2014 \u2014 \u2014 \u2014 22,245 ( 54,335 | Net loss prior to the Transaction ( 40,926 \u2014 \u2014 \u2014 \u2014 \u2014 ( 40,926 | Transfers (to) from Parent, including Transaction-related adjustments 790,038 \u2014 \u2014 \u2014 \u2014 \u2014 790,038 | Recapitalization as a result of the Transaction ( 672,532 41,651,366 41 672,490 \u2014 \u2014 ( 1 | Issuance of shares of common stock on Merger to shareholders of Former TechTarget \u2014 29,802,746 30 951,419 \u2014 \u2014 951,449 | Net loss subsequent to the Transaction \u2014 \u2014 \u2014 ( 75,937 \u2014 ( 75,937 | Capital contribution from Parent \u2014 \u2014 \u2014 1,574 \u2014 1,574 | Other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,310 ( 1,310 | Issuance of common stock from restricted stock awards \u2014 6,057 \u2014 \u2014 \u2014 \u2014 \u2014 | Stock-based compensation \u2014 \u2014 \u2014 1,302 \u2014 \u2014 1,302 | Balance, December 31, 2024 \u2014 71,460,169 71 1,626,785 ( 75,937 20,935 1,571,854",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-e9baec5e8f",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 16",
+   "locator": "ttgt-20250930.htm#block=16;char=3058",
+   "text": "Net Parent Deficit Accumulated Other Comprehensive Income (Loss) Total Stockholders\u2019 Equity (Deficit) | As Restated As Restated As Restated | Balance, December 31, 2023 ( 76,580 22,245 ( 54,335 | Net loss ( 19,509 \u2014 ( 19,509 | Net transfers to Parent ( 3,098 \u2014 ( 3,098 | Other comprehensive income \u2014 2,551 2,551 | Balance, March 31, 2024 ( 99,187 24,796 ( 74,391 | Net loss ( 40,203 \u2014 ( 40,203 | Net transfers from Parent 22,789 \u2014 22,789 | Other comprehensive loss \u2014 ( 669 ( 669 | Balance, June 30, 2024 ( 116,601 24,127 ( 92,474 | Net loss ( 17,430 \u2014 ( 17,430 | Net transfers from Parent 257,612 \u2014 257,612 | Other comprehensive loss \u2014 ( 13,535 ( 13,535 | Balance, September 30, 2024 123,581 10,592 134,173",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-434a55722f",
+   "accession": "0000950170-25-078416",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000095017025078416/ttgt-20241231.htm",
+   "filed": "2025-05-28",
+   "section": "10-K table block 404",
+   "locator": "ttgt-20241231.htm#block=404;char=288021",
+   "text": "For the Years Ended December 31, | 2024 2023 2022 | As Restated As Restated | Operating activities: | Net loss ( 116,863 ( 57,777 ( 4,285 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation 1,614 895 620 | Amortization 48,610 42,203 21,545 | Provision for bad debt 996 ( 893 ( 656 | Operating lease expense 2,165 2,732 1,567 | Stock-based compensation 2,395 1,198 914 | Fair value adjustment to debt 2,120 \u2014 \u2014 | Other ( 90 \u2014 \u2014 | Deferred tax provision ( 16,306 ( 13,500 ( 21,115 | Impairment of long-lived assets 2,019 577 178 | Impairment of goodwill 66,235 139,645 \u2014 | Gain (loss) on disposal of long-lived assets \u2014 2 ( 51 | Gain (loss) on disposal of intangibles ( 135 \u2014 \u2014 | Gain (loss) on disposal of property, plant and equipment 28 \u2014 40 | Contingent consideration settlement ( 1,020 \u2014 \u2014 | Remeasurement of contingent consideration ( 22,436 ( 123,944 8,000 | Net foreign exchange (gain)/loss ( 5,235 1,059 28 | Changes in operating assets and liabilities (net of the impact of acquisitions): | Accounts receivable ( 2,817 7,533 209 | Prepaid expenses and other current and non-current assets ( 6,576 2,296 ( 3,560 | Related party receivables 336 ( 2,248 ( 148 | Accounts payable ( 2,648 ( 3,334 2,652 | Income taxes payable 7,949 3,122 1,767 | Accrued expenses and other current liabilities 4,760 ( 1,215 ( 6,728 | Accrued compensation expenses 2,100 \u2014 \u2014 | Operating lease liabilities with right of use ( 3,183 ( 2,709 ( 1,699 | Contract liabilitie",
+   "sha256": "cebce51433d9836e91418c8fab4541d9ed26dfb1b6ac7adb62bc2277d9df7cd0"
+  },
+  {
+   "evidence_id": "ev-2233770cc5",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 38",
+   "locator": "ttgt-20250930.htm#block=38;char=16360",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 62,742 130 62,872 185,020 ( 521 184,499 | Gross profit 38,928 130 39,058 110,536 ( 521 110,015 | General and administrative 18,205 160 18,365 53,909 28 53,937 | Amortization 8,131 2,877 11,008 24,414 8,624 33,038 | Acquisition and integration costs 8,438 350 8,788 38,086 156 38,242 | Remeasurement of contingent consideration ( 300 ( 1,600 ( 1,900 2,363 ( 99 2,264 | Total operating expenses 51,648 1,787 53,435 172,559 8,709 181,268 | Operating loss ( 12,720 ( 1,657 ( 14,377 ( 62,023 ( 9,230 ( 71,253 | Interest expense on related party loans ( 18,554 390 ( 18,164 | Interest income 4,423 ( 1,085 3,338 | Loss before provision of income taxes ( 19,339 ( 1,657 ( 20,996 ( 77,515 ( 9,925 ( 87,440 | Benefit for income taxes 3,682 ( 116 3,566 6,542 3,756 10,298 | Net loss ( 15,657 ( 1,773 ( 17,430 ( 70,973 ( 6,169 ( 77,142 | Total comprehensive loss ( 29,192 ( 1,773 ( 30,965 ( 82,626 ( 6,169 ( 88,795 | Net loss per common share: | Basic ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85 | Diluted ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 9
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001193125-24-255930 10-Q 2024-11-12",
+      "0000950170-25-078416 10-K 2025-05-28",
+      "0000950170-25-095465 10-Q 2025-07-14",
+      "0000950170-25-106923 10-Q 2025-08-12",
+      "0001193125-25-274316 10-Q 2025-11-10",
+      "0001193125-26-102183 10-K 2026-03-11"
+     ],
+     "excluded_count": 3,
+     "excluded_sample": [
+      [
+       "0001193125-26-450764",
+       "10-Q",
+       "2026-11-06",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-338065",
+       "10-Q",
+       "2026-08-06",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001193125-24-272457",
+     "8-K",
+     "2024-12-06",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-25-085811",
+     "8-K",
+     "2025-04-18",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-078416",
+     "10-K",
+     "2025-05-28",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-274316",
+     "10-Q",
+     "2025-11-10",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-07a24fd4ef",
+     "score": 32,
+     "accession": "0000950170-25-078416",
+     "block": 400,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-02047d24d2",
+     "score": 29,
+     "accession": "0000950170-25-078416",
+     "block": 636,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-71c75c54b4",
+     "score": 28,
+     "accession": "0000950170-25-078416",
+     "block": 429,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9c78e54346",
+     "score": 28,
+     "accession": "0001193125-25-274316",
+     "block": 14,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-db2a52b1b5",
+     "score": 27,
+     "accession": "0000950170-25-078416",
+     "block": 634,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2fbdb3edd2",
+     "score": 25,
+     "accession": "0000950170-25-078416",
+     "block": 638,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2ed420ecab",
+     "score": 22,
+     "accession": "0000950170-25-078416",
+     "block": 333,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3a8d553be9",
+     "score": 22,
+     "accession": "0001193125-25-274316",
+     "block": 35,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-27ca0eba4b",
+     "score": 21,
+     "accession": "0000950170-25-078416",
+     "block": 402,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e9baec5e8f",
+     "score": 19,
+     "accession": "0001193125-25-274316",
+     "block": 16,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-434a55722f",
+     "score": 18,
+     "accession": "0000950170-25-078416",
+     "block": 404,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2233770cc5",
+     "score": 18,
+     "accession": "0001193125-25-274316",
+     "block": 38,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

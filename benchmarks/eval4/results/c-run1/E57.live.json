@@ -1,0 +1,346 @@
+{
+ "case_id": "E57",
+ "run_id": "E57-ca733606542d",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E57:0001069183-25-000019->0001628280-26-011360",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001069183-25-000019",
+   "form": "10-K",
+   "filed": "2025-02-28"
+  },
+  "revised": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-011360",
+   "form": "10-K",
+   "filed": "2026-02-25"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001069183-25-000074, 2025-05-07); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a non-reliance/restatement notice for the 2024 financial statements, but not a passage in the permitted filings that specifically restates or corrects the 2024 net income line for this period. The 2026 10-K shows the same 2024 net income amount, but no correction table for net income was loc",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The 2025 filing states that the company concluded certain previously issued financial statements should no longer be relied upon and must be restated because of an error in balance sheet presentation of the 2027 Notes between current and long-term liabilities.",
+    "evidence_ids": [
+     "ev-70cacf4da3"
+    ],
+    "quote": null,
+    "rejected_quote": "On May 1, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors (the \u201cBoard\u201d) of the Company, in consultation with management, concluded that the following previously issued consolidated financial statements of the Company... should no longer be relied upon and need to be restated because of an error in the balance sheet presentation of the Company's $690.0 million aggregate principal amount of 0.50% convertible senior notes due 2027",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure specifically explaining any change to 2024 net income, if any, between the 2025 10-K and 2026 10-K comparable contexts."
+  ],
+  "model_limitations": [
+   "The comparable net income values appear identical in the available evidence, so no specific correction cause for the line item is disclosed.",
+   "Evidence supports a restatement generally, but not a disclosed restatement cause tied directly to net income for the relevant period."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-70cacf4da3",
+   "accession": "0001069183-25-000074",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000074/axon-20250501.htm",
+   "filed": "2025-05-07",
+   "section": "8-K text block 12",
+   "locator": "axon-20250501.htm#block=12;char=2597",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On May 1, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors (the \u201cBoard\u201d) of the Company, in consultation with management, concluded that the following previously issued consolidated financial statements of the Company (and related earnings releases, press releases, shareholder communications, investor presentations or other materials describing relevant portions of such financial statements) should no longer be relied upon and need to be restated because of an error in the balance sheet presentation of the Company's $690.0 million aggregate principal amount of 0.50% convertible senior notes due 2027 (the \u201c2027 Notes\u201d) issued pursuant to an indenture dated December 9, 2022 (the \u201cIndenture\u201d) between current liabilities and long-term liabilities:",
+   "sha256": "5800e64383f12c478f886fb8d4be8e952c7a9a8430022abf46590bde78726495"
+  },
+  {
+   "evidence_id": "ev-f1be330871",
+   "accession": "0001069183-25-000074",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000074/axon-20250501.htm",
+   "filed": "2025-05-07",
+   "section": "8-K text block 13",
+   "locator": "axon-20250501.htm#block=13;char=3497",
+   "text": "\u2022 the audited consolidated financial statements as of and for the fiscal year ended December 31, 2024, contained within the Annual Report on Form 10-K for such year (and the associated audit report of the Company\u2019s independent registered public accounting firm); and \u2022 the unaudited condensed consolidated financial statements contained within the Quarterly Reports on Form 10-Q for the quarterly periods ended March 31, 2024 and September 30, 2024 (the \u201cRestatement\u201d): Accordingly, the Company intends to restate the December 31, 2024 financial statements by amending its Annual Report on Form 10-K for the year ended December 31, 2024 (the \u201cAmended 2024 Annual Report\u201d). The Company also intends to include restated financial information of the first and third quarters of 2024 within the Amended 2024 Annual Report.",
+   "sha256": "5800e64383f12c478f886fb8d4be8e952c7a9a8430022abf46590bde78726495"
+  },
+  {
+   "evidence_id": "ev-35f9bd6120",
+   "accession": "0001628280-26-011360",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm",
+   "filed": "2026-02-25",
+   "section": "10-K text block 257",
+   "locator": "axon-20251231.htm#block=257;char=182447",
+   "text": "Net Income We recorded net income of $124.7 million for the year ended December 31, 2025 compared to net income of $377.0 million for the year ended December 31, 2024. Net income per basic share was $1.60 and diluted net income per share was $1.51 for the year ended December 31, 2025, compared to net income per basic share of $4.98 and diluted net income per share of $4.80 for the year ended December 31, 2024. The reduction in net income when compared to the prior period is partially driven by a loss from operations of $62.1 million for the year ended December 31, 2025 compared to income from operations of $58.5 million for the year ended December 31, 2024. This loss from operations was primarily driven by stock-based compensation expense and increased headcount to support business growth.",
+   "sha256": "0f1e2e7d3c9fb929f238d1cf5ddccd6d1bc6e4241fca9f3b9e53ea3e22ec4d32"
+  },
+  {
+   "evidence_id": "ev-cf7120a148",
+   "accession": "0001628280-26-011360",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm",
+   "filed": "2026-02-25",
+   "section": "10-K table block 317",
+   "locator": "axon-20251231.htm#block=317;char=218466",
+   "text": "For the Years Ended December 31, | 2025 2024 2023 | Cash flows from operating activities: | Net income 124,656 377,034 175,783 | Adjustments to reconcile net income to net cash provided by (used in) operating activities: | Stock-based compensation 634,231 382,604 131,358 | (Gain) loss on strategic investments and marketable securities, net ( 139,969 ) ( 283,217 ) 41,785 | Debt inducement expense 38,868 \u2014 \u2014 | Depreciation and amortization 83,161 48,425 19,315 | Provision for bad debts and inventory 11,348 20,073 5,484 | Deferred income taxes ( 82,679 ) ( 85,096 ) ( 72,497 ) | Other noncash items 23,467 21,177 12,853 | Change in assets and liabilities: | Receivables and contract assets ( 505,560 ) ( 245,842 ) ( 178,989 ) | Inventory ( 81,951 ) 607 ( 77,626 ) | Deferred revenue 83,476 155,641 146,819 | Accounts payable, accrued and other liabilities 286,885 54,519 65,329 | Prepaid expenses and other assets ( 264,594 ) ( 37,613 ) ( 80,351 ) | Net cash provided by operating activities 211,339 408,312 189,263 | Cash flows from investing activities: | Purchases of investments ( 2,076,304 ) ( 793,419 ) ( 563,680 ) | Business combinations, net of cash acquired ( 646,875 ) ( 621,817 ) ( 21,090 ) | Proceeds from call, maturity, and sale of investments 2,134,556 1,003,394 657,418 | Purchases of property and equipment ( 136,258 ) ( 78,785 ) ( 59,635 ) | Other, net ( 49 ) 54 ( 537 ) | Net cash provided by (used in) investing activities ( 724,930 ) ( 490,573 ) 12,476 | Cash flows from finan",
+   "sha256": "0f1e2e7d3c9fb929f238d1cf5ddccd6d1bc6e4241fca9f3b9e53ea3e22ec4d32"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 12,
+  "sec_requests": 1,
+  "input_tokens": 54353,
+  "output_tokens": 1039,
+  "cost_usd": "0.04544025",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-70cacf4da3",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-f1be330871",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-35f9bd6120",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-cf7120a148",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "previously reported",
+      "as reported",
+      "as revised"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "previously reported",
+      "as reported",
+      "as revised"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "net income",
+      "restated",
+      "as revised"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "2024-12-31",
+      "net income",
+      "adjustment"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "net income",
+      "restated",
+      "as revised"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "2024-12-31",
+      "net income",
+      "adjustment"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "document": "axon-20250507xex991.htm",
+     "terms": [
+      "net income",
+      "restated",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "document": "axon-20250507xex991.htm",
+     "terms": [
+      "377,034",
+      "restated",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "restated",
+      "net income",
+      "377,034"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001069183-25-000074",
+       "document": "axon-20250501.htm",
+       "block": 12
+      },
+      {
+       "accession": "0001069183-25-000074",
+       "document": "axon-20250501.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001628280-26-011360",
+       "document": "axon-20251231.htm",
+       "block": 257
+      },
+      {
+       "accession": "0001628280-26-011360",
+       "document": "axon-20251231.htm",
+       "block": 317
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.001
+}

@@ -1,0 +1,203 @@
+{
+ "case_id": "E60",
+ "run_id": "E60-9cdeb582dccd",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E60:0001437749-25-017409->0001437749-25-022876",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-3150000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437749-25-017409",
+   "form": "10-K",
+   "filed": "2025-05-16"
+  },
+  "revised": {
+   "value": "-3150000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437749-25-022876",
+   "form": "10-K/A",
+   "filed": "2025-07-17"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001437749-25-022831, 2025-07-16); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The amended filing restates the annual net income line by presenting revised year-end results in a table that includes a separate restated net income row, but the filing does not disclose a narrative cause for changing the net income figure itself.",
+    "evidence_ids": [
+     "ev-9f201b0af4",
+     "ev-354c5cd421"
+    ],
+    "quote": "Net income (loss) ( 2,687 - ( 2,687 4,776 - 4,776 | Net income attributable to non-controlling interest ( 463 - ( 463 ( 874 - ( 874 | Net income (loss) attributable to SPAR Group, Inc. ( 3,150 - ( 3,",
+    "support": "quoted"
+   },
+   {
+    "statement": "The prior 10-K already reported the same 2024 annual net income amount in the comparable table, showing no change in the reported annual net income line between the original and amended filings for the matching context.",
+    "evidence_ids": [
+     "ev-9f201b0af4",
+     "ev-354c5cd421"
+    ],
+    "quote": null,
+    "rejected_quote": "Year Ended December 31 | 2024 2023 | As Previously Reported Adjustment Restated | Net revenues 196,814 ( 33,185 163,629 262,747 ( 74,873 187,874",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The amended filing\u2019s restated quarterly and interim tables reflect adjustment activity elsewhere in the financial statements, including the sale of business line item, but they do not identify a specific disclosed cause for any change to annual net income.",
+    "evidence_ids": [
+     "ev-027803c0e9",
+     "ev-2707e5244a",
+     "ev-88aff0183d"
+    ],
+    "quote": "(Gain) / Loss on sale of business ( 4,919 7,518 2,599 | Depreciation and amortization 478 - 478 | Operating income (loss) 5,893 ( 7,518 ( 1,625",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "Narrative disclosure explaining why the annual net income line would need correction, if any.",
+   "A direct amended-table excerpt showing the specific annual net income line fully and clearly for the comparable 2024 period."
+  ],
+  "model_limitations": [
+   "The evidence supports that restated tables exist and that the comparable reported annual net income amount is unchanged, but it does not disclose a cause for a correction to net income itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-88aff0183d",
+   "accession": "0001437749-25-022876",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774925022876/sgrp20241231d_10ka.htm",
+   "filed": "2025-07-17",
+   "section": "10-K/A table block 439",
+   "locator": "sgrp20241231d_10ka.htm#block=439;char=214404",
+   "text": "Nine Months Ended Nine Months Ended | September 30, 2024 September 30, 2023 | As Previously Reported Original Adjustment Original As Restated Adjustment Restated As Previously Reported Adjustment Restated | Net revenues 163,771 - 163,771 ( 33,185 130,586 197,649 ( 56,717 140,932 | Related party - cost of revenues - - - - - 4,807 - 4,807 | Cost of revenues 131,801 - 131,801 ( 28,325 103,476 152,235 ( 48,584 103,652 | Gross profit 31,970 - 31,970 ( 4,860 27,110 40,607 ( 8,134 32,473 | Selling, general and administrative expense 27,707 - 27,707 ( 3,385 24,322 32,345 ( 5,394 26,951 | (Gain) / loss on sale of business ( 11,154 7,556 ( 3,598 ( 1,188 ( 4,786 - - - | Depreciation and amortization 1,443 - 1,443 ( 63 1,380 1,574 ( 136 1,438 | Operating income (loss) 13,974 ( 7,556 6,418 ( 224 6,194 6,688 ( 2,604 4,084 | Interest expense (income) 1,678 - 1,678 ( 31 1,647 1,248 265 1,513 | Other expense (income), net 184 - 184 - 184 ( 347 - ( 347 | Income (loss) before income tax expense 12,112 ( 7,556 4,556 ( 193 4,363 5,787 ( 2,869 2,918 | Income tax expense (benefit) 1,088 - 1,088 ( 1,074 14 1,806 ( 380 1,426 | Income (loss) from continuing operations 11,024 ( 7,556 3,468 881 4,349 3,981 ( 2,489 1,492 | Discontinued Operations | Income from discontinued operations - - - 1,381 1,381 - 2,869 2,869 | Loss on disposal of business - - - ( 1,188 ( 1,188 - - - | Income tax benefit (expense) - - - ( 1,074 ( 1,074 - ( 380 ( 380 | Net income (loss) from discontinued operations - - - ( 881 ( 881",
+   "sha256": "4413e6a80898e3898b5e81ae4a788ebe252f4221c5a885b83a0066fc6664ce53"
+  },
+  {
+   "evidence_id": "ev-9f201b0af4",
+   "accession": "0001437749-25-022876",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774925022876/sgrp20241231d_10ka.htm",
+   "filed": "2025-07-17",
+   "section": "10-K/A table block 304",
+   "locator": "sgrp20241231d_10ka.htm#block=304;char=161377",
+   "text": "Year Ended December 31 Year Ended December 31 | 2024 2023 | As Previously Reported Adjustment Restated As Previously Reported Adjustment Restated | Net revenues 196,814 ( 33,185 163,629 262,747 ( 74,873 187,874 | Related party - cost of revenues - - - 5,197 - 5,197 | Cost of revenues 158,357 ( 28,325 130,032 202,070 ( 63,830 138,240 | Gross profit 38,457 ( 4,860 33,597 55,480 ( 11,043 44,437 | Selling, general and administrative expense 37,265 ( 3,385 33,880 43,673 ( 7,047 36,626 | (Gain) / Loss on sale of business ( 1,348 ( 1,188 ( 2,536 408 - 408 | Depreciation and amortization 1,616 ( 63 1,553 2,001 ( 174 1,827 | Operating income (loss) 924 ( 224 700 9,398 ( 3,822 5,576 | Interest expense (income) 2,222 ( 31 2,191 1,919 312 2,231 | Other expense, net 171 - 171 346 - 346 | Income (loss) before income tax expense ( 1,469 ( 193 ( 1,662 7,133 ( 4,134 2,999 | Income tax expense (benefit) 1,218 ( 1,074 144 2,357 ( 1,709 648 | Income (loss) from continuing operations ( 2,687 881 ( 1,806 4,776 ( 2,425 2,351 | Discontinued Operations | Income from discontinued operations - 1,381 1,381 - 4,134 4,134 | Loss on disposal of business - ( 1,188 ( 1,188 - - - | Income tax expense - ( 1,074 ( 1,074 - ( 1,709 ( 1,709 | Net (loss) income from discontinued operations - ( 881 ( 881 - 2,425 2,425 | Net income (loss) ( 2,687 - ( 2,687 4,776 - 4,776 | Net income attributable to non-controlling interest ( 463 - ( 463 ( 874 - ( 874 | Net income (loss) attributable to SPAR Group, Inc. ( 3,150 - ( 3,",
+   "sha256": "4413e6a80898e3898b5e81ae4a788ebe252f4221c5a885b83a0066fc6664ce53"
+  },
+  {
+   "evidence_id": "ev-354c5cd421",
+   "accession": "0001437749-25-022876",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774925022876/sgrp20241231d_10ka.htm",
+   "filed": "2025-07-17",
+   "section": "10-K/A table block 260",
+   "locator": "sgrp20241231d_10ka.htm#block=260;char=133806",
+   "text": "Year Ended December 31, | 2024 2023 | (As Restated) (As Restated) | Net revenues 163,629 187,874 | Related Party - Cost of revenues - 5,197 | Cost of revenues 130,032 138,240 | Gross profit 33,597 44,437 | Selling, general and administrative expense 33,880 36,626 | (Gain) / loss on sale of business ( 2,536 408 | Depreciation and amortization 1,553 1,827 | Operating income 700 5,576 | Interest expense 2,191 2,231 | Other expenses, net 171 346 | Income (loss) from continuing operations before taxes ( 1,662 2,999 | Income tax expense 144 648 | Income (loss) from continuing operations ( 1,806 2,351 | Discontinued Operations | Income from discontinued operations 1,381 4,134 | Loss on disposal of business ( 1,188 - | Income tax expense ( 1,074 ( 1,709 | Net (loss) income from discontinued operations ( 881 2,425 | Net income (loss) ( 2,687 4,776 | Net income attributable to non-controlling interest ( 463 ( 874 | Net income (loss) attributable to SPAR Group, Inc. ( 3,150 3,902 | Basic earnings (loss) per common share attributable to SPAR Group, Inc. from continuing operations ( 0.09 0.07 | Diluted earnings (loss) per common share attributable to SPAR Group, Inc. from continuing operations ( 0.09 0.06 | Basic earnings (loss) per common share attributable to SPAR Group, Inc. from discontinued operations ( 0.04 0.10 | Diluted earnings (loss) per common share attributable to SPAR Group, Inc. from discontinued operations ( 0.04 0.10 | Basic earnings (loss) per common share attributable to",
+   "sha256": "4413e6a80898e3898b5e81ae4a788ebe252f4221c5a885b83a0066fc6664ce53"
+  },
+  {
+   "evidence_id": "ev-027803c0e9",
+   "accession": "0001437749-25-017409",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774925017409/sgrp20241231_10k.htm",
+   "filed": "2025-05-16",
+   "section": "10-K table block 413",
+   "locator": "sgrp20241231_10k.htm#block=413;char=203473",
+   "text": "Three Months Ended | June 30, 2024 | As Previously Reported Adjustment Restated | Net revenues 57,290 - 57,290 | Related party - cost of revenues - - - | Cost of revenues 46,297 - 46,297 | Gross profit 10,993 - 10,993 | Selling, general and administrative expense 9,541 - 9,541 | (Gain) / Loss on sale of business ( 4,919 7,518 2,599 | Depreciation and amortization 478 - 478 | Operating income (loss) 5,893 ( 7,518 ( 1,625 | Interest expense 567 - 567 | Other (income), net ( 296 - ( 296 | Income (loss) before income tax expense 5,622 ( 7,518 ( 1,896 | Income tax expense 1,547 - 1,547 | Net income (loss) 4,075 ( 7,518 ( 3,443 | Net (income) attributable to non-controlling interest ( 448 - ( 448 | Net income (loss) attributable to SPAR Group, Inc. 3,627 ( 7,518 ( 3,891 | Basic income (loss) per common share attributable to SPAR Group, Inc. 0.15 ( 0.32 ( 0.16 | Diluted income (loss) per common share attributable to SPAR Group, Inc. 0.15 ( 0.31 ( 0.16 | Weighted-average common shares outstanding \u2013 basic 23,786 23,786 23,786 | Weighted-average common shares outstanding \u2013 diluted 24,010 24,010 24,010 | Net income (loss) 4,075 ( 7,518 ( 3,443 | Other comprehensive income | Foreign currency translation adjustments 1,372 \u2013 1,372 | Comprehensive income (loss) 5,447 ( 7,518 ( 2,071 | Comprehensive (income) attributable to non-controlling interest ( 393 - ( 393 | Comprehensive income (loss) attributable to SPAR Group, Inc. 5,054 ( 7,518 ( 2,464",
+   "sha256": "6913b3c21e9165b55556e68a379fc192286b667f84043ce06284bae450386242"
+  },
+  {
+   "evidence_id": "ev-2707e5244a",
+   "accession": "0001437749-25-017409",
+   "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774925017409/sgrp20241231_10k.htm",
+   "filed": "2025-05-16",
+   "section": "10-K table block 417",
+   "locator": "sgrp20241231_10k.htm#block=417;char=203809",
+   "text": "Six Months Ended | June 30, 2024 | As Previously Reported Adjustment Restated | Net revenues 125,984 - 125,984 | Related party - cost of revenues - - - | Cost of revenues 102,448 - 102,448 | Gross profit 23,536 - 23,536 | Selling, general and administrative expense 19,158 - 19,158 | (Gain) / Loss on sale of business ( 12,076 7,518 ( 4,558 | Depreciation and amortization 989 - 989 | Operating income (loss) 15,465 ( 7,518 7,947 | Interest expense 1,097 - 1,097 | Other (income), net ( 288 - ( 288 | Income (loss) before income tax expense 14,656 ( 7,518 7,138 | Income tax expense 3,401 - 3,401 | Net income (loss) 11,255 ( 7,518 3,737 | Net (income) attributable to non-controlling interest ( 1,002 - ( 1,002 | Net income (loss) attributable to SPAR Group, Inc. 10,253 ( 7,518 2,735 | Basic income (loss) per common share attributable to SPAR Group, Inc. 0.43 ( 0.32 0.12 | Diluted income (loss) per common share attributable to SPAR Group, Inc. 0.43 ( 0.31 0.11 | Weighted-average common shares outstanding \u2013 basic 23,670 23,670 23,670 | Weighted-average common shares outstanding \u2013 diluted 23,873 23,873 23,873 | Net income (loss) 11,255 ( 7,518 3,737 | Other comprehensive loss | Foreign currency translation adjustments ( 1,148 \u2013 ( 1,148 | Comprehensive income (loss) 10,107 ( 7,518 2,589 | Comprehensive loss attributable to non-controlling interest 97 - 97 | Comprehensive income (loss) attributable to SPAR Group, Inc. 10,204 ( 7,518 2,686",
+   "sha256": "6913b3c21e9165b55556e68a379fc192286b667f84043ce06284bae450386242"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 2,
+  "input_tokens": 11990,
+  "output_tokens": 677,
+  "cost_usd": "0.0120390",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-017177",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-022831",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2024",
+      "non-reliance"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-022876",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2024",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.41
+}

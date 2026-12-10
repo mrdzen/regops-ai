@@ -1,0 +1,866 @@
+{
+ "report": {
+  "case_id": "E70",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:14:44+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E70:0001628280-25-015640->0001628280-25-021100",
+  "confirming_evidence_ids": [
+   "ev-6ff3832ab2",
+   "ev-414a60d9fb",
+   "ev-a56fe6e615",
+   "ev-c51e40f6a5"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E70:0001628280-25-015640->0001628280-25-021100",
+   "case_id": "E70",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001721741",
+    "entity": "Lazydays Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-179963000",
+    "raw_value": "-179963000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-015640",
+     "form": "10-K",
+     "filed": "2025-03-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025015640/gorv-20241231_htm.xml",
+     "locator": "xbrl:gorv-20241231_htm.xml#f-211",
+     "sha256": "ee6f77c567b0fc930ecb792d79b25f61275efd2f3d6c8be9c5367012e6a00c65",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001721741",
+    "entity": "Lazydays Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-163712000",
+    "raw_value": "-163712000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-021100",
+     "form": "10-K/A",
+     "filed": "2025-04-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+     "locator": "xbrl:gorv-20241231_htm.xml#f-213",
+     "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "16251000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001628280-25-021100"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001721741",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-179963000",
+   "raw_value": "-179963000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-015640",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001721741.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-015640:None",
+    "sha256": "d8a7abb203f8f86ef3f1a8d56f012da9828c176c02d63459a7133a29ea0fe3ea",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-163712000",
+   "raw_value": "-163712000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001721741.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-021100:CY2024",
+    "sha256": "d8a7abb203f8f86ef3f1a8d56f012da9828c176c02d63459a7133a29ea0fe3ea",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-179963000",
+   "raw_value": "-179963000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-015640",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025015640/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-276",
+    "sha256": "ee6f77c567b0fc930ecb792d79b25f61275efd2f3d6c8be9c5367012e6a00c65",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-179963000",
+   "raw_value": "-179963000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-015640",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025015640/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-211",
+    "sha256": "ee6f77c567b0fc930ecb792d79b25f61275efd2f3d6c8be9c5367012e6a00c65",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-180000000.0",
+   "raw_value": "-180000000.0",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-015640",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025015640/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-398",
+    "sha256": "ee6f77c567b0fc930ecb792d79b25f61275efd2f3d6c8be9c5367012e6a00c65",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-163712000",
+   "raw_value": "-163712000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-213",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-179963000",
+   "raw_value": "-179963000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-435[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "16251000",
+   "raw_value": "16251000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-436[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-163712000",
+   "raw_value": "-163712000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-278",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-179963000",
+   "raw_value": "-179963000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-423[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "16251000",
+   "raw_value": "16251000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-424[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001721741",
+   "entity": "Lazydays Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-163700000",
+   "raw_value": "-163700000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-021100",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231_htm.xml",
+    "locator": "xbrl:gorv-20241231_htm.xml#f-460",
+    "sha256": "c50ff0d9efb1c86aa432de65655df34a539ab73fc85e4cd4dd9b9b49548486fb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-9659228e01",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 232",
+   "locator": "gorv-20241231.htm#block=232;char=154266",
+   "text": "Year Ended December 31, | 2024 2023 | (As Restated) | Revenue | New vehicle retail 513,014 631,748 | Pre-owned vehicle retail 224,855 323,258 | Vehicle wholesale 13,127 8,006 | Consignment vehicle 3,293 \u2014 | Finance and insurance 63,394 62,139 | Service, body and parts and other 53,879 57,596 | Total revenue 871,562 1,082,747 | Cost applicable to revenue | New vehicle retail 472,315 552,311 | Pre-owned vehicle retail 191,070 259,494 | Vehicle wholesale 15,803 8,178 | Finance and insurance 2,252 2,547 | Service, body and parts, other 25,411 27,723 | LIFO 3,856 3,752 | Total cost applicable to revenue 710,707 854,005 | Gross profit 160,855 228,742 | Depreciation and amortization 20,625 18,512 | Selling, general, and administrative expenses 200,087 198,305 | Impairment charges 39,093 118,599 | Net loss from operations ( 98,950 ) ( 106,674 ) | Other income (expense): | Floor plan interest expense ( 25,036 ) ( 24,820 ) | Other interest expense ( 21,878 ) ( 10,062 ) | Change in fair value of warrant liabilities ( 802 ) 856 | Loss on sale of property and equipment ( 394 ) ( 28 ) | Total other expense, net ( 48,110 ) ( 34,054 ) | Loss before income taxes ( 147,060 ) ( 140,728 ) | Income tax (expense) benefit ( 16,652 ) 30,462 | Net loss ( 163,712 ) ( 110,266 ) | Dividends on Series A convertible preferred stock ( 7,254 ) ( 4,800 ) | Net loss and comprehensive loss attributable to common stock and participating securities ( 170,966 ) ( 115,066 ) | Loss per share: | Basic ( 8.12 ) ( 8.4",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-6ff3832ab2",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 245",
+   "locator": "gorv-20241231.htm#block=245;char=157323",
+   "text": "Year Ended December 31, 2024 | Consolidated Statement of Operations and Comprehensive Loss As Previously Reported Restatement Adjustments As Restated | Change in fair value of warrant liabilities ( 17,053 ) 16,251 ( 802 ) | Total other expense, net ( 64,361 ) 16,251 ( 48,110 ) | Loss before income taxes ( 163,311 ) 16,251 ( 147,060 ) | Net loss ( 179,963 ) 16,251 ( 163,712 ) | Net loss and comprehensive loss attributable to common stock and participating securities ( 187,217 ) 16,251 ( 170,966 ) | Loss per share: | Basic ( 8.90 ) 0.78 ( 8.12 ) | Diluted ( 8.90 ) 0.78 ( 8.12 )",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-3d1db00f89",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 236",
+   "locator": "gorv-20241231.htm#block=236;char=154689",
+   "text": "Year Ended December 31, | 2024 2023 | (As Restated) | Operating Activities | Net loss ( 163,712 ) ( 110,266 ) | Adjustments to reconcile net loss to net cash provided by (used in) operating activities: | Stock-based compensation 1,751 2,249 | Bad debt expense 407 12 | Depreciation of property and equipment 12,716 10,954 | Amortization of intangible assets 7,909 7,558 | Amortization of debt discount 3,808 312 | Non-cash operating lease expense ( 515 ) 296 | Loss on sale of property and equipment 394 28 | Deferred income taxes 16,792 ( 30,980 ) | Change in fair value of warrant liabilities 802 ( 856 ) | Impairment charges 39,093 118,599 | Changes in operating assets and liabilities, net of acquisitions: | Receivables ( 31 ) 2,347 | Inventories 157,359 ( 42,901 ) | Prepaid expenses and other 703 450 | Income tax receivable/payable 1,300 492 | Other assets ( 476 ) ( 199 ) | Accounts payable, accrued expenses and other current liabilities 16,054 5,425 | Net cash provided by (used in) operating activities 94,354 ( 36,480 ) | Investing Activities | Cash paid for acquisitions, net of cash received \u2014 ( 97,727 ) | Net proceeds from sales of property and equipment 10,893 \u2014 | Purchases of property and equipment ( 19,021 ) ( 95,237 ) | Net cash used in investing activities ( 8,128 ) ( 192,964 ) | Financing Activities | Net (repayments) borrowings under M&T bank floor plan ( 141,110 ) 98,530 | Principal (repayments) borrowings on revolving line of credit ( 19,156 ) 49,500 | Principal repay",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-954896abf2",
+   "accession": "0001628280-25-015640",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025015640/gorv-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 271",
+   "locator": "gorv-20241231.htm#block=271;char=180701",
+   "text": "Year Ended December 31, | 2024 2023 | Operating Activities | Net loss ( 179,963 ) ( 110,266 ) | Adjustments to reconcile net loss to net cash provided by (used in) operating activities: | Stock-based compensation 1,751 2,249 | Bad debt expense 407 12 | Depreciation of property and equipment 12,716 10,954 | Amortization of intangible assets 7,909 7,558 | Amortization of debt discount 3,808 312 | Non-cash operating lease expense ( 515 ) 296 | Loss on sale of property and equipment 394 28 | Deferred income taxes 16,792 ( 30,980 ) | Change in fair value of warrant liabilities 17,053 ( 856 ) | Impairment charges 39,093 118,599 | Changes in operating assets and liabilities, net of acquisitions: | Receivables ( 31 ) 2,347 | Inventories 157,359 ( 42,901 ) | Prepaid expenses and other 703 450 | Income tax receivable/payable 1,300 492 | Other assets ( 476 ) ( 199 ) | Accounts payable, accrued expenses and other current liabilities 16,054 5,425 | Net cash provided by (used in) operating activities 94,354 ( 36,480 ) | Investing Activities | Cash paid for acquisitions, net of cash received \u2014 ( 97,727 ) | Net proceeds from sales of property and equipment 10,893 \u2014 | Purchases of property and equipment ( 19,021 ) ( 95,237 ) | Net cash used in investing activities ( 8,128 ) ( 192,964 ) | Financing Activities | Net (repayments) borrowings under M&T bank floor plan ( 141,110 ) 98,530 | Principal (repayments) borrowings on revolving line of credit ( 19,156 ) 49,500 | Principal repayments on long",
+   "sha256": "83eeffdecb7e4e38e561aa685338be5ba8d2aa66deccb6e1ec81524b057f0111"
+  },
+  {
+   "evidence_id": "ev-90e6a19378",
+   "accession": "0001628280-25-021079",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021079/gorv-20250429.htm",
+   "filed": "2025-04-30",
+   "section": "8-K text block 15",
+   "locator": "gorv-20250429.htm#block=15;char=1898",
+   "text": "The Company\u2019s warrant liabilities are recorded at fair value at the end of each reporting period and transaction date with changes in fair value recorded in the Company\u2019s consolidated statements of operations and comprehensive loss. Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $16.3 million. On April 30, 2025, with the recommendation of the Audit Committee, the Board of Directors of the Company approved a restatement of the Prior Financial Statements to correct this error and an amendment to the Annual Report on Form 10-K for the year ended December 31, 2024 in order to restate the Prior Financial Statements and related disclosures.",
+   "sha256": "60b8e169ca72b97daf2d418a43005e18ffde1c760d2cc21285717d0f855c662e"
+  },
+  {
+   "evidence_id": "ev-414a60d9fb",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 246",
+   "locator": "gorv-20241231.htm#block=246;char=157335",
+   "text": "Year Ended December 31, 2024 | Retained Deficit Total Stockholders\u2019 Equity | Consolidated Statement of Stockholders\u2019 Equity As Previously Reported Restatement Adjustments As Restated As Previously Reported Restatement Adjustments As Restated | Net loss ( 179,963 ) 16,251 ( 163,712 ) ( 179,963 ) 16,251 ( 163,712 ) | Balance as of December 31, 2024 ( 130,998 ) 16,251 ( 114,747 ) 73,349 16,251 89,600",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-1c237ffb35",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 21",
+   "locator": "gorv-20241231.htm#block=21;char=6710",
+   "text": "Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $16.3 million. For additional information regarding the corrections to the financial statements, refer to Note 2 - Restatement of Previously Issued Financial Statements to the consolidated financial statements of the Company included herein. Internal Control Considerations In connection with the restatement of the Prior Financial Statements, the Company concluded its disclosure controls and procedures as of December 31, 2024 remained ineffective due to the unremediated material weaknesses previously disclosed in Part II, Item 9A \u201cControls and Procedures\u201d of the Original Filing.",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-a56fe6e615",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 242",
+   "locator": "gorv-20241231.htm#block=242;char=156376",
+   "text": "Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $ 16.3 million. The tables below show the effects of the Restatement on the Company\u2019s consolidated balance sheet, consolidated statement of operations and comprehensive income, consolidated statement of changes in stockholders\u2019 equity, and consolidated statement of cash flows for the year ended December 31, 2024 (in thousands, except for per share data).",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-c51e40f6a5",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 247",
+   "locator": "gorv-20241231.htm#block=247;char=157347",
+   "text": "Year Ended December 31, 2024 | Consolidated Statement of Cash Flows As Previously Reported Restatement Adjustments As Restated | Operating Activities: | Net loss ( 179,963 ) 16,251 ( 163,712 ) | Change in fair value of warrant liabilities 17,053 ( 16,251 ) 802 | Net cash provided by (used in) operating activities 94,354 \u2014 94,354",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-16a19e5c0f",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 230",
+   "locator": "gorv-20241231.htm#block=230;char=154014",
+   "text": "December 31, | 2024 2023 | (As Restated) | ASSETS | Current assets: | Cash 24,702 58,085 | Receivables, net of allowance for doubtful accounts of $ 763 and $ 479 22,318 22,694 | Inventories, net 211,946 456,087 | Income tax receivable 6,116 7,416 | Prepaid expenses and other 1,823 2,614 | Assets held for sale, current portion 86,869 \u2014 | Total current assets 353,774 546,896 | Property and equipment, net 174,324 265,726 | Operating lease right-of-use assets 13,812 26,377 | Intangible assets, net 54,957 80,546 | Deferred income tax asset \u2014 15,444 | Other assets 3,216 2,750 | Assets held for sale, non-current portion 75,747 \u2014 | Total assets 675,830 937,739 | LIABILITIES AND STOCKHOLDERS\u2019 EQUITY | Current liabilities: | Accounts payable 22,426 15,144 | Accrued expenses and other current liabilities 31,211 29,160 | Floor plan notes payable, net of debt discount 306,036 446,783 | Financing liability, current portion 2,792 2,473 | Revolving line of credit, current portion 10,000 \u2014 | Long-term debt, current portion, net of debt discount 1,168 1,141 | Operating lease liability, current portion 3,711 5,276 | Liabilities related to assets held for sale, current portion 1,530 \u2014 | Total current liabilities 378,874 499,977 | Long-term liabilities: | Financing liability, non-current portion, net of debt discount 76,007 91,401 | Revolving line of credit, non-current portion 20,344 49,500 | Long term debt, non-current portion, net of debt discount 27,417 28,075 | Related party debt, non-curren",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-391f620d3c",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 322",
+   "locator": "gorv-20241231.htm#block=322;char=198278",
+   "text": "As discussed in Note 9 - Goodwill and Intangible Assets , we recognized a goodwill impairment charge of $ 118.0 million in 2023. Additionally, in the first quarter of 2023, we recorded an impairment charge of $ 0.6 million related to the write-off of capitalized software that we determined we would not utilize. F-21 Table of Contents NOTE 12 \u2013 EARNINGS (LOSS) PER SHARE (AS RESTATED) The following table summarizes net loss attributable to common stockholders used in the calculation of basic and diluted loss per common share:",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-5037f10511",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 20",
+   "locator": "gorv-20241231.htm#block=20;char=5951",
+   "text": "On April 29, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of the Company, after discussion with management and RSM, concluded that the Prior Financial Statements should no longer be relied upon because of an error related to the fair value of warrant liabilities and that the Company needed to restate the Prior Financial Statements and on April 30, 2025, with the Audit Committee\u2019s recommendation, the Board of the Directors approved the restatement of the Prior Financial Statements as filed with this Amendment. Our warrant liabilities are recorded at fair value at the end of each reporting period and transaction date with changes in fair value recorded in our consolidated statements of operations and comprehensive loss.",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001628280-25-015640 10-K 2025-03-31",
+      "0001628280-25-021100 10-K/A 2025-04-30"
+     ],
+     "excluded_count": 33,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001628280-25-015640",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-021100",
+     "10-K/A",
+     "2025-04-30",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-021079",
+     "8-K",
+     "2025-04-30",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-9659228e01",
+     "score": 21,
+     "accession": "0001628280-25-021100",
+     "block": 232,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6ff3832ab2",
+     "score": 20,
+     "accession": "0001628280-25-021100",
+     "block": 245,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3d1db00f89",
+     "score": 12,
+     "accession": "0001628280-25-021100",
+     "block": 236,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-954896abf2",
+     "score": 11,
+     "accession": "0001628280-25-015640",
+     "block": 271,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-90e6a19378",
+     "score": 11,
+     "accession": "0001628280-25-021079",
+     "block": 15,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-414a60d9fb",
+     "score": 11,
+     "accession": "0001628280-25-021100",
+     "block": 246,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1c237ffb35",
+     "score": 8,
+     "accession": "0001628280-25-021100",
+     "block": 21,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a56fe6e615",
+     "score": 8,
+     "accession": "0001628280-25-021100",
+     "block": 242,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c51e40f6a5",
+     "score": 8,
+     "accession": "0001628280-25-021100",
+     "block": 247,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-16a19e5c0f",
+     "score": 7,
+     "accession": "0001628280-25-021100",
+     "block": 230,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-391f620d3c",
+     "score": 7,
+     "accession": "0001628280-25-021100",
+     "block": 322,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5037f10511",
+     "score": 6,
+     "accession": "0001628280-25-021100",
+     "block": 20,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E70": 5
+  },
+  "total": 1506
+ },
+ "sec_requests_this_run": {
+  "network": 5,
+  "cache_hit": 4
+ }
+}

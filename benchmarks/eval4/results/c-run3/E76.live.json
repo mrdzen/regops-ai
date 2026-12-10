@@ -1,0 +1,344 @@
+{
+ "case_id": "E76",
+ "run_id": "E76-0c2a2ffa3d75",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-5805310",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-096778",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-6085710",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001013762-25-004108",
+   "form": "10-K",
+   "filed": "2025-03-28"
+  },
+  "delta": "-280400",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-66a19d1523"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the explanation in the 2025 10-K restatement note. The change in net income (loss) for the nine months ended 2024 is explained by a restatement that moved $280,400 from prepaid expenses into net loss, and the note says the errors came from previously unrecorded prepaid expenses and timing of R",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The 2024 nine-month net loss was restated because previously reported prepaid expenses were corrected, and the related timing of research and development expense recognition was adjusted. The filing says the prior errors caused an understatement of prepaid assets and related expense timing differences, which flowed into the net loss restatement.",
+  "claims": [
+   {
+    "statement": "The restatement for the nine months ended September 30, 2024 changes net loss because the filing ties the adjustment to prepaid expenses and the timing of research and development expense recognition.",
+    "evidence_ids": [
+     "ev-a773080ff0",
+     "ev-66a19d1523"
+    ],
+    "quote": null,
+    "rejected_quote": "there were material research and development expenses and related balance sheet errors in its previously issued unaudited condensed consolidated financial statements as of and for each of the quarterly and year to date periods ended March 31, 2024 and 2023, June 30, 2024 and 2023, and September 30, 2024 and 2023, relating to the recording of prepaid expenses, and the timing of recognition of research and development expenses.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The company says the affected errors included an understatement of prepaid assets and a corresponding understatement or overstatement of net loss in prior periods, indicating the correction affects reported earnings.",
+    "evidence_ids": [
+     "ev-ccb47d03f8"
+    ],
+    "quote": null,
+    "rejected_quote": "These errors in the accounting for prepaid expenses and other current assets and research and development expenses resulted in an understatement of prepaid assets and other current assets of $ 722,765 , $ 983,497 , and $ 972,567 as of December 31, 2023, 2022 and 2021, respectively, an understatement of research and development expenses, operating expenses and net loss of $ 260,732 for the year ended December 31, 2023",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A specific note stating the exact cause of the September 30, 2024 nine-month net loss restatement beyond the general prepaid-expense/R&D timing issue."
+  ],
+  "model_limitations": [
+   "The filing excerpt explains the restatement driver at a high level, but does not isolate a separate narrative for net loss alone for the nine-month 2024 period.",
+   "No evidence explicitly says the net loss change is solely due to prepaid expenses; the link is inferred from the restated table and restatement note."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-66a19d1523",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 622",
+   "locator": "ea0233805-10k_hoth.htm#block=622;char=283569",
+   "text": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS ( 2,132,253 ( 96,964 ( 2,229,217 ( 5,832,250 ( 280,400 ( 6,112,650 | NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.31 ( 0.01 ( 0.32 ( 0.96 ( 0.05 ( 1.00 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,129,563 ( 96,964 ( 2,226,527 ( 5,806,954 ( 280,400 ( 6,087,354",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-013e209a56",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 624",
+   "locator": "ea0233805-10k_hoth.htm#block=624;char=283664",
+   "text": "For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 5,805,310 ( 280,400 ( 6,085,710 | Changes in operating assets and liabilities: - | Prepaid expenses ( 78,660 280,400 201,740 | NET CASH USED IN OPERATING ACTIVITIES ( 4,950,245 - ( 4,950,245",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-ccb47d03f8",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K text block 578",
+   "locator": "ea0233805-10k_hoth.htm#block=578;char=278584",
+   "text": "As of December 31, 2023, 2022 and 2021, the Company\u2019s consolidated balance sheets did not reflect prepa id expenses and other current assets related to advance payments made in 2022 and 2021 for clinical studies. These errors in the accounting for prepaid expenses and other current assets and research and development expenses resulted in an understatement of prepaid assets and other current assets of $ 722,765 , $ 983,497 , and $ 972,567 as of December 31, 2023, 2022 and 2021, respectively, an understatement of research and development expenses, operating expenses and net loss of $ 260,732 for the year ended December 31, 2023, and an overstatement of research and development expenses, operating expenses and net loss of $ 10,929 and $ 972,567 for the years ended December 31, 2022 and 2021, respectively.",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-a773080ff0",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K text block 576",
+   "locator": "ea0233805-10k_hoth.htm#block=576;char=277616",
+   "text": "AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS December 31, 2024 and 2023 NOTE 8 \u2013 Restatement of Previously Issued Audited and Unaudited Financial Statements During the preparation of the Company\u2019s 2024 audited consolidated financial statements and notes thereto, the Company concluded that there were material research and development expenses and related balance sheet errors in its previously issued audited consolidated financial statements as of and for the year ended December 31, 2023, 2022 and 2021, and there were material research and development expenses and related balance sheet errors in its previously issued unaudited condensed consolidated financial statements as of and for each of the quarterly and year to date periods ended March 31, 2024 and 2023, June 30, 2024 and 2023, and September 30, 2024 and 2023, relating to the recording of prepaid expenses, and the timing of recognition of research and development expenses.",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-36b296c21e",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K text block 435",
+   "locator": "ea0233805-10k_hoth.htm#block=435;char=210027",
+   "text": "The errors led to a material overstatement of research and development (R&D) expenses and an understatement of prepaid expenses in the affected periods. This required extensive audit effort related to the estimation of research and development expenses, accrued clinical trial liabilities and prepaid clinical expenses and the complexity involved in determining the completeness and accuracy of the restated annual and interim financial data. How We Addressed the Matter in Our Audit Our audit procedures related to research and development expenses, accrued clinical trial liabilities, and prepaid clinical expenses included selecting a sample of amounts recognized as research and development expense, accrued clinical trial liabilities and prepaid research and development expenses and performing the following procedures for each item selected:",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 10,
+  "sec_requests": 0,
+  "input_tokens": 44452,
+  "output_tokens": 1331,
+  "cost_usd": "0.03932850",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-013e209a56",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-ccb47d03f8",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-a773080ff0",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-36b296c21e",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30, 2024",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_accession"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "restatement impacts",
+      "nine months ended september 30, 2024",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_accession"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "as previously reported",
+      "as restated",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_accession"
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30, 2024",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "restatement impacts",
+      "nine months ended september 30, 2024",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "as previously reported",
+      "as restated",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "restatement impacts",
+      "prepaid expenses",
+      "280,400"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "prepaid expenses",
+      "280,400",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "document": "ea0233805-10k_hoth.htm",
+     "terms": [
+      "research and development expense",
+      "nine months ended september 30, 2024",
+      "restatement impacts"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 624
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 578
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 576
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 435
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.462
+}

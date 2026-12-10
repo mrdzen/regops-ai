@@ -1,0 +1,779 @@
+{
+ "report": {
+  "case_id": "E76",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:17:10+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+  "confirming_evidence_ids": [
+   "ev-66a19d1523"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+   "case_id": "E76",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001711786",
+    "entity": "Hoth Therapeutics, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-5805310",
+    "raw_value": "-5805310",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-24-096778",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1711786/000121390024096778/ea0219583-10q_hoththera_htm.xml",
+     "locator": "xbrl:ea0219583-10q_hoththera_htm.xml#ixv-7335",
+     "sha256": "cca14bc8d330c568ee977adb21b420379f083d15886e97154282c4df12e0cd76",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001711786",
+    "entity": "HOTH THERAPEUTICS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-6085710",
+    "raw_value": "-6085710",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001013762-25-004108",
+     "form": "10-K",
+     "filed": "2025-03-28",
+     "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth_htm.xml",
+     "locator": "xbrl:ea0233805-10k_hoth_htm.xml#ixv-24473",
+     "sha256": "d66b475ed237d9fb2f13860bcf03591b3c56967dd9ca4451b92873730c8baf32",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-280400",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001013762-25-004108"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001711786",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-5805310",
+   "raw_value": "-5805310",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-096778",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001711786.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-096778:None",
+    "sha256": "2d08f610ffb5dff6c131bd5ae4dbd884ed7946c3a047293bf4c599da0a97dc49",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-6085710",
+   "raw_value": "-6085710",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-004108",
+    "form": "10-K",
+    "filed": "2025-03-28",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001711786.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001013762-25-004108:None",
+    "sha256": "2d08f610ffb5dff6c131bd5ae4dbd884ed7946c3a047293bf4c599da0a97dc49",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-6085710",
+   "raw_value": "-6085710",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109220",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001711786.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-109220:None",
+    "sha256": "2d08f610ffb5dff6c131bd5ae4dbd884ed7946c3a047293bf4c599da0a97dc49",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": "Hoth Therapeutics, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5805310",
+   "raw_value": "-5805310",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-096778",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000121390024096778/ea0219583-10q_hoththera_htm.xml",
+    "locator": "xbrl:ea0219583-10q_hoththera_htm.xml#ixv-7335",
+    "sha256": "cca14bc8d330c568ee977adb21b420379f083d15886e97154282c4df12e0cd76",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": "HOTH THERAPEUTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-5805310",
+   "raw_value": "-5805310",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001013762-25-004108",
+    "form": "10-K",
+    "filed": "2025-03-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth_htm.xml",
+    "locator": "xbrl:ea0233805-10k_hoth_htm.xml#ixv-24471[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "d66b475ed237d9fb2f13860bcf03591b3c56967dd9ca4451b92873730c8baf32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": "HOTH THERAPEUTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-280400",
+   "raw_value": "-280400",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001013762-25-004108",
+    "form": "10-K",
+    "filed": "2025-03-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth_htm.xml",
+    "locator": "xbrl:ea0233805-10k_hoth_htm.xml#ixv-24472[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "d66b475ed237d9fb2f13860bcf03591b3c56967dd9ca4451b92873730c8baf32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": "HOTH THERAPEUTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6085710",
+   "raw_value": "-6085710",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-004108",
+    "form": "10-K",
+    "filed": "2025-03-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth_htm.xml",
+    "locator": "xbrl:ea0233805-10k_hoth_htm.xml#ixv-24473",
+    "sha256": "d66b475ed237d9fb2f13860bcf03591b3c56967dd9ca4451b92873730c8baf32",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001711786",
+   "entity": "Hoth Therapeutics, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6085710",
+   "raw_value": "-6085710",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-109220",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000121390025109220/ea0262611-10q_hoth_htm.xml",
+    "locator": "xbrl:ea0262611-10q_hoth_htm.xml#ixv-7882",
+    "sha256": "09caa06e0d07f1df476f9e0562703ef62288724d130ea49c0112f1b094e3d559",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-0340e5ed98",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 447",
+   "locator": "ea0233805-10k_hoth.htm#block=447;char=211392",
+   "text": "For the Year Ended | December 31, | 2024 2023 | (As Restated) | NET REVENUES - - | OPERATING COSTS AND EXPENSES: | Research and development expense 3,249,096 3,740,785 | General and administrative expenses 4,966,336 4,212,189 | Total operating expenses 8,215,432 7,952,974 | LOSS FROM OPERATIONS ( 8,215,432 ( 7,952,974 | OTHER INCOME (EXPENSES), NET: | Unrealized loss on marketable securities - ( 209,320 | Change in fair value of investment in joint venture ( 581 4,400 | Dividend and interest income 27,713 51,772 | Total other income (expenses), net 27,132 ( 153,148 | NET LOSS ( 8,188,300 ( 8,106,122 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 1.28 ( 2.38 | WEIGHTED AVERAGE NUMBER OF COMMON SHARES OUTSTANDING: | Basic and diluted 6,375,161 3,409,190 | COMPREHENSIVE LOSS: | Net loss ( 8,188,300 ( 8,106,122 | Other comprehensive (loss) income: | Foreign currency translation adjustment ( 18,197 5,254 | Total comprehensive loss ( 8,206,497 ( 8,100,868",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-4a52c3e1da",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 634",
+   "locator": "ea0233805-10k_hoth.htm#block=634;char=284512",
+   "text": "For the Three Months Ended June 30, 2023 For the Six Months Ended June 30, 2023 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 640,959 23,040 663,999 1,531,804 75,081 1,606,885 | Total operating expenses 1,708,629 23,040 1,731,669 3,901,446 75,081 3,976,527 | LOSS FROM OPERATIONS ( 1,708,629 ( 23,040 ( 1,731,669 ( 3,901,446 ( 75,081 ( 3,976,527 | NET LOSS ( 1,873,031 ( 23,040 ( 1,896,071 ( 4,056,538 ( 75,081 ( 4,131,619 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.57 ( 0.00 ( 0.57 ( 1.40 ( 0.03 ( 1.43 | COMPREHENSIVE LOSS: | Net loss ( 1,873,031 ( 23,040 ( 1,896,071 ( 4,056,538 ( 75,081 ( 4,131,619 | Total comprehensive loss ( 1,924,119 ( 23,040 ( 1,947,159 ( 4,102,256 ( 75,081 ( 4,177,337",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-231aa8783e",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 616",
+   "locator": "ea0233805-10k_hoth.htm#block=616;char=283040",
+   "text": "For the Three Months Ended June 30, 2024 For the Six Months Ended June 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 566,335 77,690 644,025 1,032,231 183,436 1,215,667 | Total operating expenses 1,645,839 77,690 1,723,529 3,699,997 183,436 3,883,433 | LOSS FROM OPERATIONS ( 1,645,839 ( 77,690 ( 1,723,529 ( 3,699,997 ( 183,436 ( 3,883,433 | NET LOSS ( 1,632,474 ( 77,690 ( 1,710,164 ( 3,673,257 ( 183,436 ( 3,856,693 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.24 ( 0.01 ( 0.25 ( 0.65 ( 0.03 ( 0.68 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 1,630,840 ( 77,690 ( 1,708,530 ( 3,677,391 ( 183,436 ( 3,860,827",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-66a19d1523",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 622",
+   "locator": "ea0233805-10k_hoth.htm#block=622;char=283569",
+   "text": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS ( 2,132,253 ( 96,964 ( 2,229,217 ( 5,832,250 ( 280,400 ( 6,112,650 | NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.31 ( 0.01 ( 0.32 ( 0.96 ( 0.05 ( 1.00 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,129,563 ( 96,964 ( 2,226,527 ( 5,806,954 ( 280,400 ( 6,087,354",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-4856e631dc",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 640",
+   "locator": "ea0233805-10k_hoth.htm#block=640;char=284925",
+   "text": "For the Three Months Ended September 30, 2023 For the Nine Months Ended September 30, 2023 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 1,246,061 91,076 1,337,137 2,777,865 166,157 2,944,022 | Total operating expenses 2,092,980 91,076 2,184,056 5,994,426 166,157 6,160,583 | LOSS FROM OPERATIONS ( 2,092,980 ( 91,076 ( 2,184,056 ( 5,994,426 ( 166,157 ( 6,160,583 | NET LOSS ( 2,086,583 ( 91,076 ( 2,177,659 ( 6,143,121 ( 166,157 ( 6,309,278 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.60 ( 0.03 ( 0.63 ( 1.99 ( 0.05 ( 2.04 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,040,122 ( 91,076 ( 2,131,198 ( 6,142,378 ( 166,157 ( 6,308,535",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-e14971c17d",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 602",
+   "locator": "ea0233805-10k_hoth.htm#block=602;char=281992",
+   "text": "For the Year Ended December 31, 2023 | As Previously Reported Restatement Impacts As Restated | Research and development expense 3,480,053 260,732 3,740,785 | Total operating expenses 7,692,242 260,732 7,952,974 | LOSS FROM OPERATIONS ( 7,692,242 ( 260,732 ( 7,952,974 | NET LOSS ( 7,845,390 ( 260,732 ( 8,106,122 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 2.30 ( 0.08 ( 2.38 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 7,840,136 ( 260,732 ( 8,100,868",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-1b9974eb0f",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 610",
+   "locator": "ea0233805-10k_hoth.htm#block=610;char=282627",
+   "text": "For the Three Months Ended March 31, 2024 | As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 465,896 105,746 571,642 | General and administrative expenses 1,588,262 - 1,588,262 | Total operating expenses 2,054,158 105,746 2,159,904 | LOSS FROM OPERATIONS ( 2,054,158 ( 105,746 ( 2,159,904 | NET LOSS ( 2,040,783 ( 105,746 ( 2,146,529 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.46 ( 0.02 ( 0.49 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,046,551 ( 105,746 ( 2,152,297",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-9347d8754a",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 628",
+   "locator": "ea0233805-10k_hoth.htm#block=628;char=283982",
+   "text": "For the Three Months Ended March 31, 2023 | As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 890,845 52,041 942,886 | Total operating expenses 2,192,817 52,041 2,244,858 | LOSS FROM OPERATIONS ( 2,192,817 ( 52,041 ( 2,244,858 | NET LOSS ( 2,183,507 ( 52,041 ( 2,235,548 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.88 ( 0.02 ( 0.90 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,178,137 ( 52,041 ( 2,230,178",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-92f6149599",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 449",
+   "locator": "ea0233805-10k_hoth.htm#block=449;char=211645",
+   "text": "Accumulated | Common Stock Additional Paid-in Accumulated Deficit other Comprehensive Total Stockholders\u2019 | Shares Amount Capital (As Restated) Income (Loss) Equity | Balance, December 31, 2022 (As Restated) 1,302,113 130 50,198,630 ( 44,115,619 22,006 6,105,147 | Exercise of warrants 2,355,050 236 2,119 - - 2,355 | Stock-based compensation - - 216,428 - - 216,428 | Common stock and warrants issued in private placement, net of offering costs 689,275 69 11,314,929 - - 11,314,998 | Vesting of restricted shares 1,691 - - - - - | Cumulative translation adjustment - - - - 5,254 5,254 | Net loss - - - ( 8,106,122 - (8,106,122 | Balance, December 31, 2023 (As Restated) 4,348,129 435 61,732,106 ( 52,221,741 27,260 9,538,060 | Exercise of pre-funded warrants 55,675 5 ( 5 - - - | Stock-based compensation - - 804,277 - - 804,277 | Common shares issued for exercise of warrants, net of issuance costs 2,500,000 250 3,682,050 - - 3,682,300 | Common stock issued for cash, net 1,137,250 114 1,060,605 - - 1,060,719 | Vesting of restricted shares 1,693 - - - - - | Cumulative translation adjustment - - - - ( 18,197 (18,197 | Net loss - - - ( 8,188,300 - (8,188,300 | Balance, December 31, 2024 8,042,747 804 67,279,033 ( 60,410,041 9,063 6,878,859",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-de85c3f444",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 451",
+   "locator": "ea0233805-10k_hoth.htm#block=451;char=211830",
+   "text": "For the Year Ended | December 31, | 2024 2023 | (As Restated) | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 8,188,300 ( 8,106,122 | Adjustments to reconcile net loss to net cash used in operating activities: | Gain on termination of license agreement - ( 275,000 | Stock-based compensation 804,277 216,428 | Unrealized loss on marketable securities - 209,320 | Change in fair value of investment in joint ventures 581 ( 4,400 | Changes in operating assets and liabilities: | Prepaid expenses 252,178 213,432 | Accounts payable and accrued expenses 153,013 ( 700,752 | NET CASH USED IN OPERATING ACTIVITIES ( 6,978,251 ( 8,447,094 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from issuance of common stock, common stock warrants and prefunded warrants, net of offering costs 1,060,719 11,314,998 | Proceeds from exercise of warrants, net of issuance costs 3,682,300 2,355 | NET CASH PROVIDED BY FINANCING ACTIVITIES 4,743,019 11,317,353 | NET (DECREASE) INCREASE IN CASH AND CASH EQUIVALENTS ( 2,235,232 2,870,259 | Effect of exchange rate changes on cash and cash equivalents ( 18,197 ( 6,518 | CASH AND CASH EQUIVALENTS - beginning of year 9,292,352 6,428,611 | CASH AND CASH EQUIVALENTS - end of year 7,038,923 9,292,352 | NON-CASH INVESTING AND FINANCING ACTIVITIES: | ROU assets obtained in exchange for lease liability - 59,698",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-14f731fd49",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 604",
+   "locator": "ea0233805-10k_hoth.htm#block=604;char=282214",
+   "text": "For the Year Ended December 31, 2023 | As Previously Reported Restatement Impacts As Restated | Accunulated Deficit ACTIVITIES: | Net loss ( 7,845,390 ( 260,732 ( 8,106,122 | Changes in operating assets and liabilities: | Prepaid expenses ( 47,300 260,732 213,432 | NET CASH USED IN OPERATING ACTIVITIES ( 8,447,094 - ( 8,447,094",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-803d5e2181",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 606",
+   "locator": "ea0233805-10k_hoth.htm#block=606;char=282309",
+   "text": "For the Year Ended December 31, 2023 | As Previously Reported Restatement Impacts As Restated | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 7,845,390 ( 260,732 ( 8,106,122 | Changes in operating assets and liabilities: | Prepaid expenses ( 47,300 260,732 213,432 | NET CASH USED IN OPERATING ACTIVITIES ( 8,447,094 - ( 8,447,094",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 5
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001213900-24-096778 10-Q 2024-11-12",
+      "0001013762-25-004108 10-K 2025-03-28",
+      "0001213900-25-042043 10-Q 2025-05-12",
+      "0001213900-25-074968 10-Q 2025-08-12",
+      "0001213900-25-109220 10-Q 2025-11-12",
+      "0001213900-26-035625 10-K 2026-03-27"
+     ],
+     "excluded_count": 26,
+     "excluded_sample": [
+      [
+       "0001213900-26-119676",
+       "10-Q",
+       "2026-11-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-090048",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-096778",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001013762-25-002271",
+     "8-K",
+     "2025-03-25",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001013762-25-004108",
+     "10-K",
+     "2025-03-28",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-109220",
+     "10-Q",
+     "2025-11-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-0340e5ed98",
+     "score": 25,
+     "accession": "0001013762-25-004108",
+     "block": 447,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4a52c3e1da",
+     "score": 21,
+     "accession": "0001013762-25-004108",
+     "block": 634,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-231aa8783e",
+     "score": 19,
+     "accession": "0001013762-25-004108",
+     "block": 616,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-66a19d1523",
+     "score": 19,
+     "accession": "0001013762-25-004108",
+     "block": 622,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4856e631dc",
+     "score": 19,
+     "accession": "0001013762-25-004108",
+     "block": 640,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e14971c17d",
+     "score": 16,
+     "accession": "0001013762-25-004108",
+     "block": 602,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1b9974eb0f",
+     "score": 16,
+     "accession": "0001013762-25-004108",
+     "block": 610,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9347d8754a",
+     "score": 16,
+     "accession": "0001013762-25-004108",
+     "block": 628,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-92f6149599",
+     "score": 11,
+     "accession": "0001013762-25-004108",
+     "block": 449,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-de85c3f444",
+     "score": 8,
+     "accession": "0001013762-25-004108",
+     "block": 451,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-14f731fd49",
+     "score": 8,
+     "accession": "0001013762-25-004108",
+     "block": 604,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-803d5e2181",
+     "score": 8,
+     "accession": "0001013762-25-004108",
+     "block": 606,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

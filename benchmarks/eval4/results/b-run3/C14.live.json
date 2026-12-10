@@ -1,0 +1,161 @@
+{
+ "case_id": "C14",
+ "run_id": "C14-04f6025e7103",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "C14:0001013762-25-003450->0001213900-26-034835",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-19103000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001013762-25-003450",
+   "form": "10-K",
+   "filed": "2025-03-27"
+  },
+  "revised": {
+   "value": "-19060000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-26-034835",
+   "form": "10-K",
+   "filed": "2026-03-26"
+  },
+  "delta": "43000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The later filing repeats that the Diasome investment had no value change during 2025 and 2024, but it does not explain any reason for the net income difference.",
+    "evidence_ids": [
+     "ev-bd25c49698"
+    ],
+    "quote": "During the years ended December 31, 2025 and 2024, there was no change in the value of the Diasome investment.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The earlier filing says there was no change in the value of the Diasome investment during 2024, which is the only comparable year-end period text available there.",
+    "evidence_ids": [
+     "ev-36b427679a"
+    ],
+    "quote": "During the year ended December 31, 2024, there was no change in the value of the Diasome investment.",
+    "support": "quoted"
+   },
+   {
+    "statement": "Neither filing includes an explicit correction or restatement explanation tied to the reported net income line in the evidence provided.",
+    "evidence_ids": [
+     "ev-e545c7ce1a",
+     "ev-73ccbb4e50"
+    ],
+    "quote": null,
+    "rejected_quote": "Indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explaining the specific cause of the net income difference between the two filings.",
+   "A note or MD&A discussion linking the net income change to a particular transaction, estimate, or restatement adjustment."
+  ],
+  "model_limitations": [
+   "The provided evidence does not include the income statement or notes directly reconciling net income.",
+   "The evidence does not disclose whether the difference is due to an error correction, reclassification, or other reporting change."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-36b427679a",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 646",
+   "locator": "ea0234394-10k_oramed.htm#block=646;char=272509",
+   "text": "The carrying amount is subsequently remeasured to its fair value in accordance with the provisions of ASC 820 when observable price changes occur as of the date the transaction occurred, or it is impaired. Any adjustments to the carrying amount are recorded in the consolidated statements of comprehensive income (loss). During the year ended December 31, 2023, the Company recorded an $ 824 increase in value due to the closing in June 2023 of a Series C preferred investment round in Diasome. The change was recorded using the transaction price of similar securities issued by Diasome, adjusted for contractual rights and obligations of the securities held by the Company. During the year ended December 31, 2024, there was no change in the value of the Diasome investment. NOTE 6 - ACCOUNTS PAYABLE AND ACCRUED EXPENSES: Composition:",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-bd25c49698",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 713",
+   "locator": "ea0282618-10k_oramed.htm#block=713;char=291770",
+   "text": "The Company\u2019s non-marketable equity securities are an investment in a company without a readily determinable fair value. The Company accounts for this investment under the measurement alternative in ASC 321, whereby the equity investment is recorded at cost, less impairment. The carrying amount is subsequently remeasured to its fair value in accordance with the provisions of ASC 820 when observable price changes occur as of the date the transaction occurred, or it is impaired. Any adjustments to the carrying amount are recorded in the consolidated statements of comprehensive income (loss). During the years ended December 31, 2025 and 2024, there was no change in the value of the Diasome investment. NOTE 11 - ACCOUNTS PAYABLE AND ACCRUED EXPENSES:",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-73ccbb4e50",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 8",
+   "locator": "ea0282618-10k_oramed.htm#block=8;char=2791",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates as of the last business day of the registrant\u2019s most recently completed second fiscal quarter was $ 77,659,391 based on a price of $2.25, being the last price at which the shares of the registrant\u2019s common stock were sold on the Nasdaq Capital Market prior to the end of the most recently completed second fiscal quarter. As of March 26, 2026, the registrant had 40,446,179 shares of common stock issued and outstanding.",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-e545c7ce1a",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 7",
+   "locator": "ea0234394-10k_oramed.htm#block=7;char=1958",
+   "text": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 8806,
+  "output_tokens": 394,
+  "cost_usd": "0.0083775",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-26-034835",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.722
+}

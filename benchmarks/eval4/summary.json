@@ -1,0 +1,369 @@
+{
+ "baseline": "a",
+ "strategies": {
+  "a": [
+   "a"
+  ],
+  "a-1.2": [
+   "a-1.2"
+  ],
+  "b": [
+   "b-run1",
+   "b-run2",
+   "b-run3"
+  ],
+  "c": [
+   "c-run1",
+   "c-run2",
+   "c-run3"
+  ]
+ },
+ "runs": {
+  "a": {
+   "n": 38,
+   "correct": 20,
+   "safe_miss": 18,
+   "wrong": 0,
+   "error": 0,
+   "exact": 12,
+   "within_tolerance": 0,
+   "insufficient_evidence": 15,
+   "answered": {
+    "n": 19,
+    "correct": 19
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 0,
+    "cost_usd": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null,
+    "sec_requests": 390,
+    "duration_s": null
+   }
+  },
+  "a-1.2": {
+   "n": 38,
+   "correct": 20,
+   "safe_miss": 18,
+   "wrong": 0,
+   "error": 0,
+   "exact": 12,
+   "within_tolerance": 0,
+   "insufficient_evidence": 15,
+   "answered": {
+    "n": 19,
+    "correct": 19
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 0,
+    "cost_usd": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null,
+    "sec_requests": 0,
+    "duration_s": null
+   }
+  },
+  "b-run1": {
+   "n": 38,
+   "correct": 20,
+   "safe_miss": 18,
+   "wrong": 0,
+   "error": 0,
+   "exact": 12,
+   "within_tolerance": 0,
+   "insufficient_evidence": 15,
+   "answered": {
+    "n": 19,
+    "correct": 19
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.25662525",
+    "input_tokens": 251303,
+    "output_tokens": 15144,
+    "tool_calls": 72,
+    "sec_requests": 13,
+    "duration_s": {
+     "n": 38,
+     "median": 4.382,
+     "p95": 6.477
+    }
+   }
+  },
+  "b-run2": {
+   "n": 38,
+   "correct": 20,
+   "safe_miss": 18,
+   "wrong": 0,
+   "error": 0,
+   "exact": 12,
+   "within_tolerance": 0,
+   "insufficient_evidence": 15,
+   "answered": {
+    "n": 19,
+    "correct": 19
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.25374975",
+    "input_tokens": 251303,
+    "output_tokens": 14505,
+    "tool_calls": 71,
+    "sec_requests": 0,
+    "duration_s": {
+     "n": 38,
+     "median": 4.1735,
+     "p95": 6.569
+    }
+   }
+  },
+  "b-run3": {
+   "n": 38,
+   "correct": 20,
+   "safe_miss": 18,
+   "wrong": 0,
+   "error": 0,
+   "exact": 12,
+   "within_tolerance": 0,
+   "insufficient_evidence": 15,
+   "answered": {
+    "n": 19,
+    "correct": 19
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.25111725",
+    "input_tokens": 251303,
+    "output_tokens": 13920,
+    "tool_calls": 66,
+    "sec_requests": 0,
+    "duration_s": {
+     "n": 38,
+     "median": 3.8955,
+     "p95": 5.718
+    }
+   }
+  },
+  "c-run1": {
+   "n": 38,
+   "correct": 21,
+   "safe_miss": 17,
+   "wrong": 0,
+   "error": 0,
+   "exact": 13,
+   "within_tolerance": 0,
+   "insufficient_evidence": 14,
+   "answered": {
+    "n": 20,
+    "correct": 20
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.72035925",
+    "input_tokens": 827879,
+    "output_tokens": 22100,
+    "tool_calls": 166,
+    "sec_requests": 15,
+    "duration_s": {
+     "n": 38,
+     "median": 7.0305,
+     "p95": 11.001
+    }
+   }
+  },
+  "c-run2": {
+   "n": 38,
+   "correct": 21,
+   "safe_miss": 17,
+   "wrong": 0,
+   "error": 0,
+   "exact": 13,
+   "within_tolerance": 0,
+   "insufficient_evidence": 14,
+   "answered": {
+    "n": 20,
+    "correct": 20
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.73411200",
+    "input_tokens": 834810,
+    "output_tokens": 24001,
+    "tool_calls": 162,
+    "sec_requests": 0,
+    "duration_s": {
+     "n": 38,
+     "median": 6.891500000000001,
+     "p95": 10.88
+    }
+   }
+  },
+  "c-run3": {
+   "n": 38,
+   "correct": 21,
+   "safe_miss": 17,
+   "wrong": 0,
+   "error": 0,
+   "exact": 13,
+   "within_tolerance": 0,
+   "insufficient_evidence": 14,
+   "answered": {
+    "n": 20,
+    "correct": 20
+   },
+   "controls": {
+    "n": 8,
+    "correct": 7
+   },
+   "metrics": {
+    "agent_routed": 27,
+    "cost_usd": "0.75814875",
+    "input_tokens": 867729,
+    "output_tokens": 23856,
+    "tool_calls": 164,
+    "sec_requests": 0,
+    "duration_s": {
+     "n": 38,
+     "median": 7.0075,
+     "p95": 10.584
+    }
+   }
+  }
+ },
+ "against_baseline": {
+  "a-1.2": {
+   "gained": [],
+   "lost": [],
+   "new_wrong": []
+  },
+  "b-run1": {
+   "gained": [],
+   "lost": [],
+   "new_wrong": []
+  },
+  "b-run2": {
+   "gained": [],
+   "lost": [],
+   "new_wrong": []
+  },
+  "b-run3": {
+   "gained": [],
+   "lost": [],
+   "new_wrong": []
+  },
+  "c-run1": {
+   "gained": [
+    "E65"
+   ],
+   "lost": [],
+   "new_wrong": []
+  },
+  "c-run2": {
+   "gained": [
+    "E65"
+   ],
+   "lost": [],
+   "new_wrong": []
+  },
+  "c-run3": {
+   "gained": [
+    "E65"
+   ],
+   "lost": [],
+   "new_wrong": []
+  }
+ },
+ "spread": {
+  "b": {
+   "runs": 3,
+   "cases": []
+  },
+  "c": {
+   "runs": 3,
+   "cases": []
+  }
+ },
+ "adr_threshold": {
+  "n": 38,
+  "insufficient_evidence": 15,
+  "false_confirmations": [],
+  "triggered": false
+ },
+ "value_rule_only": [],
+ "criterion": {
+  "verdict": "held",
+  "cases": [
+   "E65"
+  ],
+  "new_wrong": []
+ },
+ "causes": {
+  "b-run1": {
+   "claims": {
+    "supports": {
+     "quoted": 62,
+     "cited_unverified": 9
+    },
+    "does_not_support": {
+     "quoted": 2
+    },
+    "other_correction": {
+     "quoted": 1
+    }
+   },
+   "cases_supported": {
+    "n": 17,
+    "of": 19
+   }
+  },
+  "c-run1": {
+   "claims": {
+    "supports": {
+     "quoted": 42,
+     "cited_unverified": 20
+    },
+    "does_not_support": {
+     "quoted": 2,
+     "cited_unverified": 1
+    },
+    "other_correction": {
+     "cited_unverified": 1
+    }
+   },
+   "cases_supported": {
+    "n": 16,
+    "of": 19
+   }
+  }
+ }
+}

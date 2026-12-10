@@ -56,3 +56,94 @@ Protocol log, written as the eval runs. Spec: `.ai/specs/implementation/SPEC-004
   the filing that shows the exact full-dollar figure rather than the latest filing.
 - SEC requests for the golden answers: 117 uncached (at most 6 per case, charged to `GOLD_<case>`); the cumulative
   counter is 1,250. The fetch-log noise the tool wrote under `results/` was reverted, not committed.
+
+### 2026-12-10: blind system runs (Phase 4)
+- The freeze hashes were re-checked before A and before B1; they matched (`src/` and `uv.lock` unchanged since
+  `eval4-freeze`). Every run used the frozen command of the spec; stdout and stderr went to `logs/<label>.log`.
+- Only exit codes, file counts, the count of `*.error.json` and, for B and C, the last log line (`batch cost`) were
+  read. No result file or log was opened before scoring.
+
+| Order | Run | Mode | Exit | Files | Error files | Model cost USD | Cumulative SEC counter |
+|---|---|---|---|---|---|---|---|
+| 1 | A | live, no model | 0 | 38 | 0 | 0 | 1,640 (+390) |
+| 2 | A-1.2 | offline, worktree of `baseline-a-v1.2`, `fixtures/raw` linked | 0 | 38 | 0 | 0 | 1,640 (+0) |
+| 3 | B1 | live model, `--max-cycles 1` | 0 | 38 | 0 | 0.257 | 1,653 |
+| 4 | C1 | live model | 0 | 38 | 0 | 0.720 | 1,668 |
+| 5 | B2 | live model, `--max-cycles 1` | 0 | 38 | 0 | 0.254 | |
+| 6 | C2 | live model | 0 | 38 | 0 | 0.734 | |
+| 7 | B3 | live model, `--max-cycles 1` | 0 | 38 | 0 | 0.251 | |
+| 8 | C3 | live model | 0 | 38 | 0 | 0.758 | 1,668 |
+
+- A-1.2 logged no `OfflineMiss`: it read the same document snapshot as A. The worktree was removed afterwards.
+- No case produced an error file, so no blind re-run was needed.
+- Model spend for the six B and C runs: $2.974 (B $0.762, C $2.212), within the $10 cap; the cap rule was applied
+  before every run and never stopped one. All six runs were on one day, alternating B and C.
+- SEC requests for the system runs: 405 (A 390, the agent runs 15); the cumulative counter is 1,668 of 3,000.
+
+### 2026-12-10: scoring (Phase 5.1)
+- `uv run python -m src.evaluate --score benchmarks/eval4` wrote `score/<label>.json` for all eight runs,
+  `summary.json` and `RESULTS.md`; the denominators check passed (38 golden cases, 38 scored, outcomes add up).
+
+## Results (`RESULTS.md`, `summary.json`)
+
+| Run | Correct | Exact delta | Safe miss | Wrong | Error | `insufficient_evidence` | Controls |
+|---|---|---|---|---|---|---|---|
+| A | 20 / 38 | 12 | 18 | **0** | 0 | 15 / 38 | 7 / 8 |
+| A-1.2 | 20 / 38 | 12 | 18 | 0 | 0 | 15 / 38 | 7 / 8 |
+| B, runs 1–3 | 20 / 38 each | 12 | 18 | 0 | 0 | 15 / 38 | 7 / 8 |
+| C, runs 1–3 | **21 / 38 each** | 13 | 17 | 0 | 0 | 14 / 38 | 7 / 8 |
+
+- **Hypothesis criterion: held, on one case.** C confirmed E65 (PEDEVCO, FY2023 net income 264,000 → 1,699,000)
+  with the exact delta in all three runs; A and B leave it `insufficient_evidence`. No run of any strategy gave a
+  wrong answer. With one case in reach this is the narrow result the spec expected, not a statistical claim.
+- **B equals A** in every run: one research cycle never moved a status. **Spread is zero**: the three runs of B, and
+  the three of C, agree on every status and delta.
+- **The value rule added nothing on unseen cases**: A and A-1.2 agree on all 38 (no value-rule-only confirmation).
+- **ADR-001 threshold not triggered**: no false confirmation; `insufficient_evidence` 15 of 38 (39.5%, the limit is
+  more than 40%, i.e. 16), one case below the limit.
+- By golden class (A): confirmed corrections 12 of 19 correct (all exact), 7 safe misses; "no correction" 7 of 18
+  correct, all of them controls: none of the 10 notice cases whose error did not touch net income came out
+  `no_correction_found`; the one `insufficient_evidence` case (E61) correct.
+- Cost and latency (warm cache; 27 of 38 cases routed to the model, 11 took the deterministic path): B $0.25 per run
+  ($0.009 per routed case), median 4.2 s and p95 6.5 s per case; C $0.74 per run ($0.027 per routed case),
+  median 7.0 s and p95 11.0 s. C's stop reasons in run 1: model stopped 15, no progress 9, budget (cycles) 2,
+  evidence sufficient 1; no run stopped on cost.
+
+### Refusal classes of A's 18 safe misses (Phase 5.2)
+
+| Class | Count | Cases |
+|---|---|---|
+| Item 4.02 notice blocks `no_correction_found` (error did not touch net income) | 7 | E55, E57, E60, E63, E67, E78, E79 |
+| Strict confirmation (values differ, no accepted passage) | 4 | E58, E62, E65, C14 |
+| Rounding or unknown scope in the "previously reported" check (`not_comparable`) | 3 | E54, E69, E74 |
+| Single visible version or no candidate fact | 3 | E64, E66, E75 |
+| Rename or merger guard (entity name differs) | 1 | E53 |
+
+The Item 4.02 rule is again the largest class (eval3: 4 of 7). It never produced a wrong answer and costs 7 correct
+answers here.
+
+### Search misses (golden confirms, C run 1 does not, A's comparison is `candidate_discrepancy`)
+- **E58 (Equator): `rule_refused`.** The agent registered the restatement passages of the Item 4.02 8-K and the
+  10-Q/A; none names the net income line, the period and a correction together, and the 10-Q/A has no
+  before/after table, so `decide` did not accept them.
+- **E62 (Cytta): `rule_refused`.** The agent registered the 10-Q/A correction table whose net loss row foots
+  exactly (−687,143 − 36,976 = −724,119, the golden delta), but its header reads "As initially reported", which the
+  value rule's header pattern (`previously`, `as reported`, `as originally`, `as filed`) does not cover. A narrow
+  candidate fix for after this eval (eval4 is then a seen set).
+- No `search_miss` and no `not_reachable` case: in both misses the passage was found and registered.
+
+### Causes (hand-scored draft, run 1 of B and C; `cause_scores.json`)
+- 140 kept claims (B1 74, C1 66), each scored against the golden cause and its cited passages by a scoring agent;
+  the product owner reviews the disputed ones (below).
+- **`quoted` claims that do not support their claim: B1 3 of 65 (4.6%), C1 2 of 44 (4.5%)**, just below the
+  predicted 5–20%; `cited_unverified` claims: B1 0 of 9, C1 2 of 22. On this sample the quote check is not a weak
+  label, so the verifier-model trigger is not met.
+- Cases with a supporting claim that states the disclosed cause (not only numbers): B1 8 of 19, C1 10 of 19; with any
+  supporting claim (numbers included, the figure in `summary.json`): B1 17, C1 16. The scorer counts every kind;
+  the cause-only figure comes from the `kind` tag in `cause_scores.json`.
+- Disputed claims for the product owner: E60 claim 0 (B1 and C1), E63 claim 1 (B1 and C1), E65 B1 claim 3, E75 C1
+  claim 0, E72 C1 claim 3 (the `why` field of each entry gives the reason).
+
+### Scorer defect found while reading `RESULTS.md`
+- The latency median is printed as a raw float (`6.891500000000001` for C2), and the "Cases supported" cell repeats
+  on every cause row. Cosmetic; `src/` stays frozen until this eval is closed, then it is fixed.

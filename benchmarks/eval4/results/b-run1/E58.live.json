@@ -1,0 +1,235 @@
+{
+ "case_id": "E58",
+ "run_id": "E58-6597f335fd40",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E58:0001477932-24-006809->0001477932-25-007863",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-94131",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001477932-24-006809",
+   "form": "10-Q",
+   "filed": "2024-11-01"
+  },
+  "revised": {
+   "value": "-591601",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001477932-25-007863",
+   "form": "10-Q",
+   "filed": "2025-11-03"
+  },
+  "delta": "-497470",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": "The later amended filing states the prior interim financial statements were restated because the company had not expensed stock awards and cash bonuses earned but unpaid during July 1 to September 30, 2024.",
+  "claims": [
+   {
+    "statement": "The company says the September 30, 2024 interim financial statements were restated and should no longer be relied upon.",
+    "evidence_ids": [
+     "ev-4124468395",
+     "ev-6ebd2cb5f1",
+     "ev-759cda9c1b"
+    ],
+    "quote": "the financial statements contained in the Company\u2019s Form 10-Q for the quarter ended September 30, 2024, filed with the Securities and Exchange Commission should no longer be relied upon in its present format.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The stated reason for the restatement was an error involving unpaid stock awards and cash bonuses that should have been expensed during the period July 1 to September 30, 2024.",
+    "evidence_ids": [
+     "ev-6ebd2cb5f1"
+    ],
+    "quote": "The restatement was required to correct an error of not expensing stock awards and cash bonuses that were earned and not paid during the period July 1 to September 30, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing presents a restated net loss for the nine months ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-83572aa046",
+     "ev-af7c0b70bd"
+    ],
+    "quote": "2024 (As Restated) 2023 | Revenue 2,547,620 1,780,059 | Cost of Revenue 1,577,278 988,441 | Gross Profit 970,342 791,618 | Operating Expenses | Selling, general and administrative 1,544,394 812,222",
+    "support": "quoted"
+   },
+   {
+    "statement": "The originally filed interim statement reported a different net loss for the same 2024 period before restatement.",
+    "evidence_ids": [
+     "ev-5375790ca8"
+    ],
+    "quote": "2024 2023 | Cash Flows from Operating Activities: | Net income / (loss) ( 94,131 ( 30,596 | Adjustments to Reconcile Net Income / (Loss) to Net Cash Provided by / (Used In) Operating Activities:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The evidence does not separately quantify which portion of the restatement flowed through net income versus other line items.",
+   "No evidence item directly explains the full mechanics of the change beyond the unexpensed stock awards and cash bonuses."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-83572aa046",
+   "accession": "0001477932-25-001716",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793225001716/mojo_10qa.htm",
+   "filed": "2025-03-14",
+   "section": "10-Q/A table block 29",
+   "locator": "mojo_10qa.htm#block=29;char=4573",
+   "text": "2024 (As Restated) 2023 | Revenue 2,547,620 1,780,059 | Cost of Revenue 1,577,278 988,441 | Gross Profit 970,342 791,618 | Operating Expenses | Selling, general and administrative 1,544,394 812,222 | Total Operating Expenses 1,544,394 812,222 | Income / (Loss) from Operations | Interest Expense ( 14,916 ( 9,992 | Income / (Loss) Before Provision for Income Taxes ( 588,968 ( 30,596 | Provision for Income Taxes ( 2,633 - | Net Income / (Loss) ( 591,601 ( 30,596 | Net Income / (Loss) Per Common Share, Basic and Diluted ( 0.03 0.00 | Weighted Average Number of Common Shares Outstanding, Basic and Diluted 17,948,846 15,732,060",
+   "sha256": "cd0fe3a9e166d0d01ee75d2538f3c234ce9aa7a0e92ed6d9fad0ecfaf7acd09a"
+  },
+  {
+   "evidence_id": "ev-af7c0b70bd",
+   "accession": "0001477932-25-001716",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793225001716/mojo_10qa.htm",
+   "filed": "2025-03-14",
+   "section": "10-Q/A table block 33",
+   "locator": "mojo_10qa.htm#block=33;char=4808",
+   "text": "2024 (As Restated) 2023 | Cash Flows from Operating Activities: | Net income / (loss) ( 591,601 ( 30,596 | Adjustments to Reconcile Net Income / (Loss) to Net Cash Provided by / (Used In) Operating Activities: | Restricted, non-trading common stock issued to directors and employees 680,850 158,567 | Changes in Assets and Liabilities: | (Increase) / decrease in accounts receivable ( 163,375 ( 153,610 | (Increase) / decrease in inventory ( 171,934 34,946 | (Increase) / decrease in supplier deposits 25,899 21,172 | (Increase) / decrease in prepaid expenses ( 3,400 ( 16,576 | (Increase) / decrease in accounts payable and accrued expenses 87,700 ( 1,309 | Net Cash Provided by / (Used in) Operating Activities ( 135,861 12,594 | Net Cash Provided by / (Used in) Financing Activities: | Proceeds from related party loan 344,000 170,000 | Repayments of related party loan ( 264,000 ( 155,000 | Shares purchased for cancellation - ( 38,002 | Net Cash Provided by / (Used in) Financing Activities 80,000 ( 23,002 | Net Increase / (Decrease) in Cash and Cash Equivalents ( 55,861 ( 10,408 | Cash and Cash Equivalents at Beginning of Period 87,339 10,738 | Cash and Cash Equivalents at End of Periods 31,478 330 | Supplemental Disclosure of Cash Flow Information: | Cash Paid for Interest 14,916 9,992",
+   "sha256": "cd0fe3a9e166d0d01ee75d2538f3c234ce9aa7a0e92ed6d9fad0ecfaf7acd09a"
+  },
+  {
+   "evidence_id": "ev-5375790ca8",
+   "accession": "0001477932-24-006809",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793224006809/mojo_10q.htm",
+   "filed": "2024-11-01",
+   "section": "10-Q table block 30",
+   "locator": "mojo_10q.htm#block=30;char=3063",
+   "text": "2024 2023 | Cash Flows from Operating Activities: | Net income / (loss) ( 94,131 ( 30,596 | Adjustments to Reconcile Net Income / (Loss) to Net Cash Provided by / (Used In) Operating Activities: | Restricted, non-trading common stock issued to directors and employees 237,780 158,567 | Changes in Assets and Liabilities: | (Increase) / decrease in accounts receivable ( 163,375 ( 153,610 | (Increase) / decrease in inventory ( 171,934 34,946 | (Increase) / decrease in supplier deposits 25,899 21,172 | (Increase) / decrease in prepaid expenses ( 3,400 ( 16,576 | (Increase) / decrease in accounts payable and accrued expenses 33,300 ( 1,309 | Net Cash Provided by / (Used in) Operating Activities ( 135,861 12,594 | Net Cash Provided by / (Used in) Financing Activities: | Proceeds from related party loan 344,000 170,000 | Repayments of related party loan ( 264,000 ( 155,000 | Shares purchased for cancellation - ( 38,002 | Net Cash Provided by / (Used in) Financing Activities 80,000 ( 23,002 | Net Increase / (Decrease) in Cash and Cash Equivalents ( 55,861 ( 10,408 | Cash and Cash Equivalents at Beginning of Period 87,339 10,738 | Cash and Cash Equivalents at End of Periods 31,478 330 | Supplemental Disclosure of Cash Flow Information: | Cash Paid for Interest 14,916 9,992",
+   "sha256": "9f6cc7ad4f219a4586ed6cbd5ee677ee2f5596f0a3d1290e6e6ba2975df14831"
+  },
+  {
+   "evidence_id": "ev-6ebd2cb5f1",
+   "accession": "0001477932-25-001708",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793225001708/mojo_8k.htm",
+   "filed": "2025-03-14",
+   "section": "8-K text block 12",
+   "locator": "mojo_8k.htm#block=12;char=1840",
+   "text": "As a result, on March 10, 2025, the board of directors of the Company determined, upon the recommendation of the Company\u2019s management, and in consultation with the Company\u2019s independent registered public accounting firm, that the Company should restate its previously issued financial statements for the three and nine months ended September 30, 2024, to correct the accounting for certain transactions contained therein, as discussed below. Accordingly, the financial statements contained in the Company\u2019s Form 10-Q for the three and nine months ended September 30, 2024, filed with the Securities and Exchange Commission should no longer be relied upon in its present format. The restatement was required to correct an error of not expensing stock awards and cash bonuses that were earned and not paid during the period July 1 to September 30, 2024.",
+   "sha256": "1d566b6f8ba7af3f8926ef8c1115b275b92741074cfcfa98cdb5b29bc6184d40"
+  },
+  {
+   "evidence_id": "ev-4124468395",
+   "accession": "0001477932-25-001716",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793225001716/mojo_10qa.htm",
+   "filed": "2025-03-14",
+   "section": "10-Q/A text block 15",
+   "locator": "mojo_10qa.htm#block=15;char=3010",
+   "text": "As a result, on March 5, 2025, the board of directors of the Company determined, upon the recommendation of the Company\u2019s management, and in consultation with the Company\u2019s independent registered public accounting firm, that the Company should restate its previously issued financial statements for the quarter ended September 30, 2024, to correct the accounting for certain transactions contained therein, as discussed below. Accordingly, the financial statements contained in the Company\u2019s Form 10-Q for the quarter ended September 30, 2024, filed with the Securities and Exchange Commission should no longer be relied upon in its present format. As such, the Company is filing this Amendment No. 1 to the Q3 10-Q to restate its unaudited condensed consolidated interim financial statements as of and for the three and nine months ended September 30, 2024.",
+   "sha256": "cd0fe3a9e166d0d01ee75d2538f3c234ce9aa7a0e92ed6d9fad0ecfaf7acd09a"
+  },
+  {
+   "evidence_id": "ev-759cda9c1b",
+   "accession": "0001477932-25-001708",
+   "url": "https://www.sec.gov/Archives/edgar/data/1414953/000147793225001708/mojo_8k.htm",
+   "filed": "2025-03-14",
+   "section": "8-K text block 11",
+   "locator": "mojo_8k.htm#block=11;char=1252",
+   "text": "SECTION 4 - MATTERS RELATED TO ACCOUNTANTS AND FINANCIAL STATEMENTS Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. During the course of drafting EQUATOR Beverage Company\u2019s (the \u201cCompany\u201d) Annual Report Form 10-K for the year ended December 31, 2024, Victor Mokuolu, CPA PLLC, the independent registered public accounting firm identified errors in the Company's Form 10-Q for the period September 30, 2024 filed on November 1, 2024 with the United States Securities and Exchange Commission that require adjustment.",
+   "sha256": "1d566b6f8ba7af3f8926ef8c1115b275b92741074cfcfa98cdb5b29bc6184d40"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 4,
+  "sec_requests": 1,
+  "input_tokens": 8409,
+  "output_tokens": 775,
+  "cost_usd": "0.00979425",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-001708",
+     "document": "mojo_8k.htm",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007863",
+     "document": "mojo_10q.htm",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-001708",
+     "document": "mojo_8k.htm",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007863",
+     "document": "mojo_10q.htm",
+     "terms": [
+      "September 30, 2025",
+      "restatement",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.993
+}

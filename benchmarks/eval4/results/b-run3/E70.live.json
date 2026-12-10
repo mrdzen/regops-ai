@@ -1,0 +1,227 @@
+{
+ "case_id": "E70",
+ "run_id": "E70-38de86c0fcaf",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E70:0001628280-25-015640->0001628280-25-021100",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-179963000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-25-015640",
+   "form": "10-K",
+   "filed": "2025-03-31"
+  },
+  "revised": {
+   "value": "-163712000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-25-021100",
+   "form": "10-K/A",
+   "filed": "2025-04-30"
+  },
+  "delta": "16251000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-6ff3832ab2",
+  "ev-414a60d9fb",
+  "ev-a56fe6e615",
+  "ev-c51e40f6a5"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restatement was caused by an error in the calculation of fourth quarter 2024 fair value of warrant liabilities, which overstated the previously reported loss on change in fair value of warrant liabilities. The company states the correction flowed into the 2024 statement of operations and that net loss was restated accordingly.",
+  "claims": [
+   {
+    "statement": "The amendment says the 2024 net loss was restated from the originally reported amount to the restated amount in the amended 10-K.",
+    "evidence_ids": [
+     "ev-6ff3832ab2"
+    ],
+    "quote": null,
+    "rejected_quote": "Year Ended December 31, 2024 | Consolidated Statement of Operations and Comprehensive Loss As Previously Reported Restatement Adjustments As Restated | ... | Net loss ( 179,963 ) 16,251 ( 163,712 )",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "Management identified an error in the calculation of fourth quarter 2024 fair value of warrant liabilities, and that error overstated the previously reported loss on change in fair value of warrant liabilities.",
+    "evidence_ids": [
+     "ev-90e6a19378",
+     "ev-1c237ffb35",
+     "ev-a56fe6e615"
+    ],
+    "quote": "Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $16.3 million.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing provides the restated 2024 statement of operations and related restatement tables showing the net loss adjustment within the 2024 results.",
+    "evidence_ids": [
+     "ev-9659228e01",
+     "ev-414a60d9fb",
+     "ev-c51e40f6a5"
+    ],
+    "quote": null,
+    "rejected_quote": "The tables below show the effects of the Restatement on the Company\u2019s consolidated balance sheet, consolidated statement of operations and comprehensive income, consolidated statement of changes in stockholders\u2019 equity, and consolidated statement of cash flows for the year ended December 31, 2024 (in thousands, except for per share data).",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "The filing does not expressly isolate a separate narrative explanation for the net loss line item itself beyond the warrant-liability error and the restatement tables."
+  ],
+  "model_limitations": [
+   "Cause attribution for net loss is inferred from the disclosed warrant-liability error and the restatement tables; the filing does not explicitly say 'net loss was corrected because of X' in a single sentence."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-9659228e01",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 232",
+   "locator": "gorv-20241231.htm#block=232;char=154266",
+   "text": "Year Ended December 31, | 2024 2023 | (As Restated) | Revenue | New vehicle retail 513,014 631,748 | Pre-owned vehicle retail 224,855 323,258 | Vehicle wholesale 13,127 8,006 | Consignment vehicle 3,293 \u2014 | Finance and insurance 63,394 62,139 | Service, body and parts and other 53,879 57,596 | Total revenue 871,562 1,082,747 | Cost applicable to revenue | New vehicle retail 472,315 552,311 | Pre-owned vehicle retail 191,070 259,494 | Vehicle wholesale 15,803 8,178 | Finance and insurance 2,252 2,547 | Service, body and parts, other 25,411 27,723 | LIFO 3,856 3,752 | Total cost applicable to revenue 710,707 854,005 | Gross profit 160,855 228,742 | Depreciation and amortization 20,625 18,512 | Selling, general, and administrative expenses 200,087 198,305 | Impairment charges 39,093 118,599 | Net loss from operations ( 98,950 ) ( 106,674 ) | Other income (expense): | Floor plan interest expense ( 25,036 ) ( 24,820 ) | Other interest expense ( 21,878 ) ( 10,062 ) | Change in fair value of warrant liabilities ( 802 ) 856 | Loss on sale of property and equipment ( 394 ) ( 28 ) | Total other expense, net ( 48,110 ) ( 34,054 ) | Loss before income taxes ( 147,060 ) ( 140,728 ) | Income tax (expense) benefit ( 16,652 ) 30,462 | Net loss ( 163,712 ) ( 110,266 ) | Dividends on Series A convertible preferred stock ( 7,254 ) ( 4,800 ) | Net loss and comprehensive loss attributable to common stock and participating securities ( 170,966 ) ( 115,066 ) | Loss per share: | Basic ( 8.12 ) ( 8.4",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-6ff3832ab2",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 245",
+   "locator": "gorv-20241231.htm#block=245;char=157323",
+   "text": "Year Ended December 31, 2024 | Consolidated Statement of Operations and Comprehensive Loss As Previously Reported Restatement Adjustments As Restated | Change in fair value of warrant liabilities ( 17,053 ) 16,251 ( 802 ) | Total other expense, net ( 64,361 ) 16,251 ( 48,110 ) | Loss before income taxes ( 163,311 ) 16,251 ( 147,060 ) | Net loss ( 179,963 ) 16,251 ( 163,712 ) | Net loss and comprehensive loss attributable to common stock and participating securities ( 187,217 ) 16,251 ( 170,966 ) | Loss per share: | Basic ( 8.90 ) 0.78 ( 8.12 ) | Diluted ( 8.90 ) 0.78 ( 8.12 )",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-90e6a19378",
+   "accession": "0001628280-25-021079",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021079/gorv-20250429.htm",
+   "filed": "2025-04-30",
+   "section": "8-K text block 15",
+   "locator": "gorv-20250429.htm#block=15;char=1898",
+   "text": "The Company\u2019s warrant liabilities are recorded at fair value at the end of each reporting period and transaction date with changes in fair value recorded in the Company\u2019s consolidated statements of operations and comprehensive loss. Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $16.3 million. On April 30, 2025, with the recommendation of the Audit Committee, the Board of Directors of the Company approved a restatement of the Prior Financial Statements to correct this error and an amendment to the Annual Report on Form 10-K for the year ended December 31, 2024 in order to restate the Prior Financial Statements and related disclosures.",
+   "sha256": "60b8e169ca72b97daf2d418a43005e18ffde1c760d2cc21285717d0f855c662e"
+  },
+  {
+   "evidence_id": "ev-414a60d9fb",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 246",
+   "locator": "gorv-20241231.htm#block=246;char=157335",
+   "text": "Year Ended December 31, 2024 | Retained Deficit Total Stockholders\u2019 Equity | Consolidated Statement of Stockholders\u2019 Equity As Previously Reported Restatement Adjustments As Restated As Previously Reported Restatement Adjustments As Restated | Net loss ( 179,963 ) 16,251 ( 163,712 ) ( 179,963 ) 16,251 ( 163,712 ) | Balance as of December 31, 2024 ( 130,998 ) 16,251 ( 114,747 ) 73,349 16,251 89,600",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-1c237ffb35",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 21",
+   "locator": "gorv-20241231.htm#block=21;char=6710",
+   "text": "Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $16.3 million. For additional information regarding the corrections to the financial statements, refer to Note 2 - Restatement of Previously Issued Financial Statements to the consolidated financial statements of the Company included herein. Internal Control Considerations In connection with the restatement of the Prior Financial Statements, the Company concluded its disclosure controls and procedures as of December 31, 2024 remained ineffective due to the unremediated material weaknesses previously disclosed in Part II, Item 9A \u201cControls and Procedures\u201d of the Original Filing.",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-a56fe6e615",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A text block 242",
+   "locator": "gorv-20241231.htm#block=242;char=156376",
+   "text": "Management identified an error in the calculation of the Company\u2019s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company\u2019s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $ 16.3 million. The tables below show the effects of the Restatement on the Company\u2019s consolidated balance sheet, consolidated statement of operations and comprehensive income, consolidated statement of changes in stockholders\u2019 equity, and consolidated statement of cash flows for the year ended December 31, 2024 (in thousands, except for per share data).",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  },
+  {
+   "evidence_id": "ev-c51e40f6a5",
+   "accession": "0001628280-25-021100",
+   "url": "https://www.sec.gov/Archives/edgar/data/1721741/000162828025021100/gorv-20241231.htm",
+   "filed": "2025-04-30",
+   "section": "10-K/A table block 247",
+   "locator": "gorv-20241231.htm#block=247;char=157347",
+   "text": "Year Ended December 31, 2024 | Consolidated Statement of Cash Flows As Previously Reported Restatement Adjustments As Restated | Operating Activities: | Net loss ( 179,963 ) 16,251 ( 163,712 ) | Change in fair value of warrant liabilities 17,053 ( 16,251 ) 802 | Net cash provided by (used in) operating activities 94,354 \u2014 94,354",
+   "sha256": "df20dd705a70b73d78387904c11238f9d37da7bee09e43f92378ee4796486390"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 0,
+  "input_tokens": 8743,
+  "output_tokens": 663,
+  "cost_usd": "0.00954075",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-021100",
+     "terms": [
+      "restatement",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-021100",
+     "terms": [
+      "previously reported",
+      "net loss",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-021100",
+     "terms": [
+      "warrant liabilities",
+      "fair value",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.493
+}

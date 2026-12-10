@@ -1,0 +1,844 @@
+{
+ "report": {
+  "case_id": "E73",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:15:00+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E73:0001628280-24-045033->0001628280-25-017767",
+  "confirming_evidence_ids": [
+   "ev-55433b3a2c"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E73:0001628280-24-045033->0001628280-25-017767",
+   "case_id": "E73",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001501756",
+    "entity": "Adverum Biotechnologies, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-70397000",
+    "raw_value": "-70397000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-24-045033",
+     "form": "10-Q",
+     "filed": "2024-11-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828024045033/advm-20240930_htm.xml",
+     "locator": "xbrl:advm-20240930_htm.xml#f-112",
+     "sha256": "8631d5bc3e251a68ed31cc7520edd3bbfa3cec733005cd75cd659160e24353b7",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001501756",
+    "entity": "Adverum Biotechnologies, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-89996000",
+    "raw_value": "-89996000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-017767",
+     "form": "10-K",
+     "filed": "2025-04-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231_htm.xml",
+     "locator": "xbrl:advm-20241231_htm.xml#f-1301",
+     "sha256": "a9674f31f35d74059725fd6c7e729e5e382a607a86ddcdf1c1362510078d5344",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-19599000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001628280-25-017767"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001501756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-70397000",
+   "raw_value": "-70397000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-24-045033",
+    "form": "10-Q",
+    "filed": "2024-11-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001501756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-24-045033:None",
+    "sha256": "3e3f88b341f4a0ffa9ee013477a8ae8ec2c292f96270a497f1b280e9a59501b4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-89996000",
+   "raw_value": "-89996000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-017767",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001501756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-017767:None",
+    "sha256": "3e3f88b341f4a0ffa9ee013477a8ae8ec2c292f96270a497f1b280e9a59501b4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-89996000",
+   "raw_value": "-89996000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051593",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001501756.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-25-051593:None",
+    "sha256": "3e3f88b341f4a0ffa9ee013477a8ae8ec2c292f96270a497f1b280e9a59501b4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-70397000",
+   "raw_value": "-70397000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-24-045033",
+    "form": "10-Q",
+    "filed": "2024-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828024045033/advm-20240930_htm.xml",
+    "locator": "xbrl:advm-20240930_htm.xml#f-112",
+    "sha256": "8631d5bc3e251a68ed31cc7520edd3bbfa3cec733005cd75cd659160e24353b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "us-gaap:ScenarioAdjustmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "7000000",
+   "raw_value": "7000000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-24-045033",
+    "form": "10-Q",
+    "filed": "2024-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828024045033/advm-20240930_htm.xml",
+    "locator": "xbrl:advm-20240930_htm.xml#f-409",
+    "sha256": "8631d5bc3e251a68ed31cc7520edd3bbfa3cec733005cd75cd659160e24353b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:StatementScenarioAxis": "srt:ProFormaMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-77400000",
+   "raw_value": "-77400000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-24-045033",
+    "form": "10-Q",
+    "filed": "2024-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828024045033/advm-20240930_htm.xml",
+    "locator": "xbrl:advm-20240930_htm.xml#f-412",
+    "sha256": "8631d5bc3e251a68ed31cc7520edd3bbfa3cec733005cd75cd659160e24353b7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-70397000",
+   "raw_value": "-70397000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001628280-25-017767",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231_htm.xml",
+    "locator": "xbrl:advm-20241231_htm.xml#f-1299[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a9674f31f35d74059725fd6c7e729e5e382a607a86ddcdf1c1362510078d5344",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-19599000",
+   "raw_value": "-19599000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001628280-25-017767",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231_htm.xml",
+    "locator": "xbrl:advm-20241231_htm.xml#f-1300[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "a9674f31f35d74059725fd6c7e729e5e382a607a86ddcdf1c1362510078d5344",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-89996000",
+   "raw_value": "-89996000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-017767",
+    "form": "10-K",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231_htm.xml",
+    "locator": "xbrl:advm-20241231_htm.xml#f-1301",
+    "sha256": "a9674f31f35d74059725fd6c7e729e5e382a607a86ddcdf1c1362510078d5344",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-89996000",
+   "raw_value": "-89996000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051593",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025051593/advm-20250930_htm.xml",
+    "locator": "xbrl:advm-20250930_htm.xml#f-109",
+    "sha256": "6f92395b0233b951a0be19885fce0705b4ceca145a3edfeb5c8937cb2898503c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001501756",
+   "entity": "Adverum Biotechnologies, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "advm:ReportableSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-89996000",
+   "raw_value": "-89996000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-051593",
+    "form": "10-Q",
+    "filed": "2025-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025051593/advm-20250930_htm.xml",
+    "locator": "xbrl:advm-20250930_htm.xml#f-547",
+    "sha256": "6f92395b0233b951a0be19885fce0705b4ceca145a3edfeb5c8937cb2898503c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-de09ff773d",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 773",
+   "locator": "advm-20241231.htm#block=773;char=545679",
+   "text": "Three Months Ended Nine Months Ended | September 30, 2023 (unaudited) September 30, 2023 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | License revenue \u2014 \u2014 \u2014 3,600 \u2014 3,600 | Operating expenses: | Research and development 20,740 \u2014 20,740 62,398 ( 190 ) (c) 62,208 | General and administrative 13,789 530 (a) 14,319 39,035 4,351 (a) 43,386 | Total operating expenses 34,529 530 35,059 101,433 4,161 105,594 | Operating loss ( 34,529 ) ( 530 ) ( 35,059 ) ( 97,833 ) ( 4,161 ) ( 101,994 ) | Other income, net 1,661 \u2014 1,661 4,437 \u2014 4,437 | Net loss before income taxes ( 32,868 ) ( 530 ) ( 33,398 ) ( 93,396 ) ( 4,161 ) ( 97,557 ) | Income tax provision ( 17 ) ( 17 ) ( 55 ) ( 55 ) | Net loss ( 32,885 ) ( 530 ) ( 33,415 ) ( 93,451 ) ( 4,161 ) ( 97,612 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 66 \u2014 66 1,003 \u2014 1,003 | Foreign currency translation adjustment ( 12 ) \u2014 ( 12 ) ( 24 ) \u2014 ( 24 ) | Comprehensive loss ( 32,831 ) ( 530 ) ( 33,361 ) ( 92,472 ) ( 4,161 ) ( 96,633 ) | Net loss per share \u2014 basic and diluted ( 3.26 ) \u2014 ( 3.31 ) ( 9.28 ) \u2014 ( 9.69 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 10,099 \u2014 10,099 10,069 \u2014 10,069",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-dc2f2aa192",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 775",
+   "locator": "advm-20241231.htm#block=775;char=545713",
+   "text": "Three Months Ended Six Months Ended | June 30, 2023 (unaudited) June 30, 2023 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | License revenue \u2014 \u2014 \u2014 3,600 \u2014 3,600 | Operating expenses: | Research and development 20,599 \u2014 20,599 41,658 ( 190 ) (c) 41,468 | General and administrative 12,466 1,015 (a) 13,481 25,246 3,821 (a) 29,067 | Total operating expenses 33,065 1,015 34,080 66,904 3,631 70,535 | Operating loss ( 33,065 ) ( 1,015 ) ( 34,080 ) ( 63,304 ) ( 3,631 ) ( 66,935 ) | Other income, net 1,576 \u2014 1,576 2,776 \u2014 2,776 | Net loss before income taxes ( 31,489 ) ( 1,015 ) ( 32,504 ) ( 60,528 ) ( 3,631 ) ( 64,159 ) | Income tax provision ( 21 ) ( 21 ) ( 38 ) ( 38 ) | Net loss ( 31,510 ) ( 1,015 ) ( 32,525 ) ( 60,566 ) ( 3,631 ) ( 64,197 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 198 \u2014 198 937 \u2014 937 | Foreign currency translation adjustment ( 5 ) \u2014 ( 5 ) ( 12 ) \u2014 ( 12 ) | Comprehensive loss ( 31,317 ) ( 1,015 ) ( 32,332 ) ( 59,641 ) ( 3,631 ) ( 63,272 ) | Net loss per share \u2014 basic and diluted ( 3.13 ) \u2014 ( 3.23 ) ( 6.02 ) \u2014 ( 6.39 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 10,076 \u2014 10,076 10,053 \u2014 10,053",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-995363c56b",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 776",
+   "locator": "advm-20241231.htm#block=776;char=545725",
+   "text": "Three Months Ended | March 31, 2023 (unaudited) | As Previously Reported Adjustment Reference As Restated | License revenue 3,600 \u2014 3,600 | Operating expenses: | Research and development 21,059 ( 190 ) (c) 20,869 | General and administrative 12,780 2,806 (a) 15,586 | Total operating expenses 33,839 2,616 36,455 | Operating loss ( 30,239 ) ( 2,616 ) ( 32,855 ) | Other income, net 1,200 \u2014 1,200 | Net loss before income taxes ( 29,039 ) ( 2,616 ) ( 31,655 ) | Income tax provision ( 17 ) \u2014 ( 17 ) | Net loss ( 29,056 ) ( 2,616 ) ( 31,672 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 739 \u2014 739 | Foreign currency translation adjustment ( 7 ) \u2014 ( 7 ) | Comprehensive loss ( 28,324 ) ( 2,616 ) ( 30,940 ) | Net loss per share \u2014 basic and diluted ( 2.90 ) \u2014 ( 3.16 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 10,030 \u2014 10,030",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-39e7e6aac8",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 770",
+   "locator": "advm-20241231.htm#block=770;char=545633",
+   "text": "Three Months Ended Six Months Ended | June 30, 2024 (unaudited) June 30, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | Operating expenses: | Research and development 17,097 \u2014 17,097 32,507 \u2014 32,507 | General and administrative 3,785 12,022 (a) (b) 15,807 15,214 14,382 (a) (b) 29,596 | Total operating expenses 20,882 12,022 32,904 47,721 14,382 62,103 | Operating loss ( 20,882 ) ( 12,022 ) ( 32,904 ) ( 47,721 ) ( 14,382 ) ( 62,103 ) | Other income, net 2,406 \u2014 2,406 4,458 \u2014 4,458 | Net loss ( 18,476 ) ( 12,022 ) ( 30,498 ) ( 43,263 ) ( 14,382 ) ( 57,645 ) | Other comprehensive gain (loss): | Net unrealized loss on marketable securities ( 2 ) \u2014 ( 2 ) ( 43 ) \u2014 ( 43 ) | Foreign currency translation adjustment 10 \u2014 10 ( 9 ) \u2014 ( 9 ) | Comprehensive loss ( 18,468 ) ( 12,022 ) ( 30,490 ) ( 43,315 ) ( 14,382 ) ( 57,697 ) | Net loss per share \u2014 basic and diluted ( 0.89 ) \u2014 ( 1.46 ) ( 2.31 ) \u2014 ( 3.08 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 20,852 \u2014 20,852 18,713 \u2014 18,713",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-9219c64baa",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 666",
+   "locator": "advm-20241231.htm#block=666;char=494099",
+   "text": "Year ended December 31, 2023 | As Previously Reported Adjustment Reference As Restated | License revenue 3,600 \u2014 3,600 | Operating expenses: | Research and development 77,676 ( 190 ) (b) 77,486 | General and administrative 49,915 5,141 (a) 55,056 | Total operating expenses 127,591 4,951 132,542 | Operating loss ( 123,991 ) ( 4,951 ) ( 128,942 ) | Other income, net 5,748 \u2014 5,748 | Net loss before income taxes ( 118,243 ) ( 4,951 ) ( 123,194 ) | Income tax benefit 1,078 \u2014 1,078 | Net loss ( 117,165 ) ( 4,951 ) ( 122,116 ) | Other comprehensive gain: | Net unrealized gain on marketable securities 1,057 \u2014 1,057 | Foreign currency translation adjustment 1 \u2014 1 | Comprehensive loss ( 116,107 ) ( 4,951 ) ( 121,058 ) | Net loss per share - basic and diluted ( 11.62 ) \u2014 ( 12.11 ) | Weighted-average common shares outstanding - basic and diluted 10,082 \u2014 10,082",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-55433b3a2c",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 769",
+   "locator": "advm-20241231.htm#block=769;char=545621",
+   "text": "Three Months Ended Nine Months Ended | September 30, 2024 (unaudited) September 30, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | License revenue 1,000 \u2014 1,000 1,000 \u2014 1,000 | Operating expenses: | Research and development 20,439 \u2014 20,439 52,946 \u2014 52,946 | General and administrative 9,782 5,217 (a) 14,999 24,996 19,599 (a) (b) 44,595 | Total operating expenses 30,221 5,217 35,438 77,942 19,599 97,541 | Operating loss ( 29,221 ) ( 5,217 ) ( 34,438 ) ( 76,942 ) ( 19,599 ) ( 96,541 ) | Other income, net 2,087 \u2014 2,087 6,545 \u2014 6,545 | Net loss ( 27,134 ) ( 5,217 ) ( 32,351 ) ( 70,397 ) ( 19,599 ) ( 89,996 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 241 \u2014 241 198 \u2014 198 | Foreign currency translation adjustment 16 \u2014 16 7 \u2014 7 | Comprehensive loss ( 26,877 ) ( 5,217 ) ( 32,094 ) ( 70,192 ) ( 19,599 ) ( 89,791 ) | Net loss per share \u2014 basic and diluted ( 1.30 ) \u2014 ( 1.55 ) ( 3.63 ) \u2014 ( 4.64 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 20,876 \u2014 20,876 19,408 \u2014 19,408",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-9ff3b56018",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 772",
+   "locator": "advm-20241231.htm#block=772;char=545667",
+   "text": "Three Months Ended | March 31, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated | Operating expenses: | Research and development 15,410 \u2014 15,410 | General and administrative 11,429 2,360 (a) 13,789 | Total operating expenses 26,839 2,360 29,199 | Operating loss ( 26,839 ) ( 2,360 ) ( 29,199 ) | Other income, net 2,052 \u2014 2,052 | Net loss ( 24,787 ) ( 2,360 ) ( 27,147 ) | Other comprehensive gain (loss): | Net unrealized loss on marketable securities ( 41 ) \u2014 ( 41 ) | Foreign currency translation adjustment ( 19 ) \u2014 ( 19 ) | Comprehensive loss ( 24,847 ) ( 2,360 ) ( 27,207 ) | Net loss per share \u2014 basic and diluted ( 1.50 ) \u2014 ( 1.65 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 16,479 \u2014 16,479",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-b8dbfd3c68",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 648",
+   "locator": "advm-20241231.htm#block=648;char=485611",
+   "text": "Years ended December 31, | 2024 2023 As Restated | License revenue 1,000 3,600 | Operating expenses: | Research and development 77,041 77,486 | General and administrative 63,118 55,056 | Total operating expenses 140,159 132,542 | Operating loss ( 139,159 ) ( 128,942 ) | Other income, net 8,232 5,748 | Net loss before income taxes ( 130,927 ) ( 123,194 ) | Income tax benefit \u2014 1,078 | Net loss ( 130,927 ) ( 122,116 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 105 1,057 | Foreign currency translation adjustment ( 39 ) 1 | Comprehensive loss ( 130,861 ) ( 121,058 ) | Net loss per share - basic and diluted ( 6.62 ) ( 12.11 ) | Weighted-average common shares outstanding - basic and diluted 19,782 10,082",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-2314b2c9f5",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 659",
+   "locator": "advm-20241231.htm#block=659;char=490828",
+   "text": "The Company has also restated interim period financial statements for the first, second and third quarters of 2024 and 2023 as a result of these errors. See Note 14 Quarterly Financial Information (Unaudited) for additional information on the restated interim financial statements for the first, second, and third quarters of 2024 and 2023. 103 Table of Contents As part of this restatement, the Company has corrected certain other immaterial errors. While these other errors are quantitatively and qualitatively immaterial, individually and in the aggregate, because the Company is restating its consolidated financial statements for material errors, the Company has corrected other immaterial errors as well. These adjustments are described in more detail in references (b) and (c) and elsewhere in the section titled \u201cOther Adjustments\u201d below .",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-4ebcbf610c",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 24",
+   "locator": "advm-20241231.htm#block=24;char=8379",
+   "text": "The previously issued financial statements included in the Affected Reports should no longer be relied upon. The Company does not intend to separately amend the Affected Reports. Accordingly, investors and other readers should rely only on the financial statements for the Restated Periods included in this Annual Report on Form 10-K and in any other future filings with the SEC (as applicable). Restatement of Financial Statements This Annual Report on Form 10-K includes restated financial statements for the Restated Periods. In these restated financial statements, the Company has corrected the Misstatements, and has corrected certain other immaterial errors.",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-44e2773989",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 610",
+   "locator": "advm-20241231.htm#block=610;char=462472",
+   "text": "Years ended December 31, Increase/ (Decrease) | 2024 2023 As Restated | (In thousands) | License revenue 1,000 3,600 (2,600) | Operating expenses: | Research and development 77,041 77,486 (445) | General and administrative 63,118 55,056 8,062 | Total operating expenses 140,159 132,542 7,617 | Operating loss (139,159) (128,942) (10,217) | Other income, net 8,232 5,748 2,484 | Net loss before income taxes (130,927) (123,194) (7,733) | Income tax benefit \u2014 1,078 (1,078) | Net loss (130,927) (122,116) (8,811)",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-cabb1add41",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 675",
+   "locator": "advm-20241231.htm#block=675;char=498946",
+   "text": "If it is determined that a credit-related impairment exists, the Company will measure the credit loss based on a discounted cash flow model. Credit-related impairments on available-for-sale debt securities are recognized as an allowance for credit losses with a corresponding adjustment to other income, net in the Company\u2019s consolidated statement of operations. The unrealized loss position that is not credit-related is recorded, net of any related tax effects, in other comprehensive income until realized. There were no credit-related losses recognized for the periods presented. Accrued Interest Receivable \u2014Accrued interest receivable related to the Company\u2019s available-for-sale debt securities is presented within prepaid expenses and other current assets on the Company\u2019s consolidated balance sheets.",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001628280-24-045033 10-Q 2024-11-04",
+      "0001628280-25-017767 10-K 2025-04-15",
+      "0001628280-25-025492 10-Q 2025-05-14",
+      "0001628280-25-039761 10-Q 2025-08-12",
+      "0001628280-25-051593 10-Q 2025-11-12"
+     ],
+     "excluded_count": 43,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001628280-24-045033",
+     "10-Q",
+     "2024-11-04",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-068759",
+     "8-K",
+     "2025-03-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001628280-25-017767",
+     "10-K",
+     "2025-04-15",
+     "source of compared fact"
+    ],
+    [
+     "0001628280-25-051593",
+     "10-Q",
+     "2025-11-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-de09ff773d",
+     "score": 27,
+     "accession": "0001628280-25-017767",
+     "block": 773,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-dc2f2aa192",
+     "score": 27,
+     "accession": "0001628280-25-017767",
+     "block": 775,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-995363c56b",
+     "score": 25,
+     "accession": "0001628280-25-017767",
+     "block": 776,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-39e7e6aac8",
+     "score": 23,
+     "accession": "0001628280-25-017767",
+     "block": 770,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9219c64baa",
+     "score": 21,
+     "accession": "0001628280-25-017767",
+     "block": 666,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-55433b3a2c",
+     "score": 21,
+     "accession": "0001628280-25-017767",
+     "block": 769,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9ff3b56018",
+     "score": 21,
+     "accession": "0001628280-25-017767",
+     "block": 772,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b8dbfd3c68",
+     "score": 19,
+     "accession": "0001628280-25-017767",
+     "block": 648,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2314b2c9f5",
+     "score": 16,
+     "accession": "0001628280-25-017767",
+     "block": 659,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4ebcbf610c",
+     "score": 13,
+     "accession": "0001628280-25-017767",
+     "block": 24,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-44e2773989",
+     "score": 13,
+     "accession": "0001628280-25-017767",
+     "block": 610,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cabb1add41",
+     "score": 13,
+     "accession": "0001628280-25-017767",
+     "block": 675,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E73": 11
+  },
+  "total": 1539
+ },
+ "sec_requests_this_run": {
+  "network": 11,
+  "cache_hit": 5
+ }
+}

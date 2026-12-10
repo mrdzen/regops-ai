@@ -1,0 +1,153 @@
+{
+ "case_id": "E76",
+ "run_id": "E76-a054c7e754b9",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-5805310",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-096778",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-6085710",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001013762-25-004108",
+   "form": "10-K",
+   "filed": "2025-03-28"
+  },
+  "delta": "-280400",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-66a19d1523"
+ ],
+ "limitations": [],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The 2024 nine-month net loss is restated in the 2025 10-K, but the filing does not explicitly explain the underlying cause for the net income (loss) line itself beyond restatement impacts to operating expenses.",
+  "claims": [
+   {
+    "statement": "The 2025 10-K presents the nine-month 2024 net loss as restated at the comparable period, matching the revised figure in the comparison.",
+    "evidence_ids": [
+     "ev-66a19d1523"
+    ],
+    "quote": null,
+    "rejected_quote": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES:",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The restatement impact for the nine months ended September 30, 2024 includes a 280,400 adjustment to research and development expense, which also flows into total operating expenses and net loss.",
+    "evidence_ids": [
+     "ev-66a19d1523"
+    ],
+    "quote": "Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 10-K also shows the 2024 year-end restated net loss and describes the statements as restated, confirming the filing is the corrected source for 2024 results.",
+    "evidence_ids": [
+     "ev-0340e5ed98",
+     "ev-92f6149599"
+    ],
+    "quote": "For the Year Ended | December 31, | 2024 2023 | (As Restated) | NET REVENUES - - | OPERATING COSTS AND EXPENSES:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing footnote or narrative explicitly stating why the net income (loss) line changed for the nine months ended September 30, 2024.",
+   "A direct restatement note tying the 280,400 adjustment specifically to the net loss line rather than only to operating expenses."
+  ],
+  "model_limitations": [
+   "The evidence supports the corrected restated figure and the existence of a restatement, but it does not explicitly disclose the cause of the net loss change itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-0340e5ed98",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 447",
+   "locator": "ea0233805-10k_hoth.htm#block=447;char=211392",
+   "text": "For the Year Ended | December 31, | 2024 2023 | (As Restated) | NET REVENUES - - | OPERATING COSTS AND EXPENSES: | Research and development expense 3,249,096 3,740,785 | General and administrative expenses 4,966,336 4,212,189 | Total operating expenses 8,215,432 7,952,974 | LOSS FROM OPERATIONS ( 8,215,432 ( 7,952,974 | OTHER INCOME (EXPENSES), NET: | Unrealized loss on marketable securities - ( 209,320 | Change in fair value of investment in joint venture ( 581 4,400 | Dividend and interest income 27,713 51,772 | Total other income (expenses), net 27,132 ( 153,148 | NET LOSS ( 8,188,300 ( 8,106,122 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 1.28 ( 2.38 | WEIGHTED AVERAGE NUMBER OF COMMON SHARES OUTSTANDING: | Basic and diluted 6,375,161 3,409,190 | COMPREHENSIVE LOSS: | Net loss ( 8,188,300 ( 8,106,122 | Other comprehensive (loss) income: | Foreign currency translation adjustment ( 18,197 5,254 | Total comprehensive loss ( 8,206,497 ( 8,100,868",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-66a19d1523",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 622",
+   "locator": "ea0233805-10k_hoth.htm#block=622;char=283569",
+   "text": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS ( 2,132,253 ( 96,964 ( 2,229,217 ( 5,832,250 ( 280,400 ( 6,112,650 | NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.31 ( 0.01 ( 0.32 ( 0.96 ( 0.05 ( 1.00 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,129,563 ( 96,964 ( 2,226,527 ( 5,806,954 ( 280,400 ( 6,087,354",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-92f6149599",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 449",
+   "locator": "ea0233805-10k_hoth.htm#block=449;char=211645",
+   "text": "Accumulated | Common Stock Additional Paid-in Accumulated Deficit other Comprehensive Total Stockholders\u2019 | Shares Amount Capital (As Restated) Income (Loss) Equity | Balance, December 31, 2022 (As Restated) 1,302,113 130 50,198,630 ( 44,115,619 22,006 6,105,147 | Exercise of warrants 2,355,050 236 2,119 - - 2,355 | Stock-based compensation - - 216,428 - - 216,428 | Common stock and warrants issued in private placement, net of offering costs 689,275 69 11,314,929 - - 11,314,998 | Vesting of restricted shares 1,691 - - - - - | Cumulative translation adjustment - - - - 5,254 5,254 | Net loss - - - ( 8,106,122 - (8,106,122 | Balance, December 31, 2023 (As Restated) 4,348,129 435 61,732,106 ( 52,221,741 27,260 9,538,060 | Exercise of pre-funded warrants 55,675 5 ( 5 - - - | Stock-based compensation - - 804,277 - - 804,277 | Common shares issued for exercise of warrants, net of issuance costs 2,500,000 250 3,682,050 - - 3,682,300 | Common stock issued for cash, net 1,137,250 114 1,060,605 - - 1,060,719 | Vesting of restricted shares 1,693 - - - - - | Cumulative translation adjustment - - - - ( 18,197 (18,197 | Net loss - - - ( 8,188,300 - (8,188,300 | Balance, December 31, 2024 8,042,747 804 67,279,033 ( 60,410,041 9,063 6,878,859",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  }
+ ],
+ "agent": {
+  "cycles": 2,
+  "tool_calls": 2,
+  "sec_requests": 0,
+  "input_tokens": 14212,
+  "output_tokens": 553,
+  "cost_usd": "0.01314750",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001213900-24-096778"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001013762-25-004108"
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 5.254
+}

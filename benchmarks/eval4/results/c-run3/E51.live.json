@@ -1,0 +1,298 @@
+{
+ "case_id": "E51",
+ "run_id": "E51-4957b2d5c7c2",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E51:0001193125-25-274316->0001193125-25-274316",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-70973000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-25-274316",
+   "form": "10-Q",
+   "filed": "2025-11-10"
+  },
+  "revised": {
+   "value": "-77142000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-25-274316",
+   "form": "10-Q",
+   "filed": "2025-11-10"
+  },
+  "delta": "-6169000",
+  "pair_label": "correction_table_only"
+ },
+ "confirming_evidence_ids": [
+  "ev-9c78e54346",
+  "ev-3a8d553be9",
+  "ev-e9baec5e8f",
+  "ev-2233770cc5"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found the 10-Q for the comparable period, but I did not locate a passage that specifically explains a net income/loss difference for the nine months ended September 30, 2024. The filing appears to be a newly formed/transaction-related interim report, and the retrieved blocks did not include a corr",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The filing shows a restated nine-month net loss for the comparable period ended September 30, 2024, and the restated amount is presented in the 2025 quarterly filing.",
+    "evidence_ids": [
+     "ev-2233770cc5"
+    ],
+    "quote": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 62,742 130 62,872 185,020 ( 521 184,499",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 quarterly filing attributes the correction to prior errors and additional immaterial errors, including revenue adjustments, acquisition-related adjustments, related party related adjustments and general and administrative expenses for credit losses.",
+    "evidence_ids": [
+     "ev-3a8d553be9"
+    ],
+    "quote": "In addition to the errors identified above, the Company has corrected other immaterial errors primarily related to revenue adjustments, acquisition-related adjustments, related party related adjustments and general and administrative expenses for credit losses.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct narrative explanation linking the nine-month net loss correction specifically to the revised net loss amount is not disclosed.",
+   "A disclosure isolating which of the identified error categories drove the net income (loss) correction is not provided."
+  ],
+  "model_limitations": [
+   "The evidence supports that restatements and error corrections occurred, but it does not explicitly tie a single cause to the specific net income (loss) line."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-9c78e54346",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 14",
+   "locator": "ttgt-20250930.htm#block=14;char=2803",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, 2025 September 30, 2024 September 30, 2025 September 30, 2024 | As Restated As Restated | Revenues 1 122,286 62,872 346,116 184,499 | Cost of revenues 1,2 ( 47,350 ( 23,814 ( 142,674 ( 74,484 | Gross profit 74,936 39,058 203,442 110,015 | Operating expenses: | Selling and marketing 2 35,829 14,217 106,202 42,096 | General and administrative 1,2 21,039 18,365 64,244 53,937 | Product development 2 2,894 2,571 8,279 8,499 | Depreciation 529 386 1,592 1,173 | Amortization, excluding amortization of $ 4,131 , $ 158 , $ 9,554 and $ 403 included in cost of revenues 21,631 11,008 67,817 33,038 | Impairment of goodwill 80,252 \u2014 921,600 \u2014 | Impairment of long-lived assets \u2014 \u2014 \u2014 2,019 | Restructuring costs 2 12,412 \u2014 12,412 \u2014 | Acquisition and integration costs 1 8,204 8,788 32,343 38,242 | Remeasurement of contingent consideration \u2014 ( 1,900 \u2014 2,264 | Total operating expenses 182,790 53,435 1,214,489 181,268 | Operating loss ( 107,854 ( 14,377 ( 1,011,047 ( 71,253 | Related party interest expense ( 2,439 ( 5,761 ( 7,067 ( 18,164 | Interest income 1 26 874 914 3,338 | Other income (expense), net 525 ( 1,732 ( 7,791 ( 1,361 | Loss before provision for income taxes ( 109,742 ( 20,996 ( 1,024,991 ( 87,440 | Income tax benefit 32,964 3,566 26,163 10,298 | Net loss ( 76,778 ( 17,430 ( 998,828 ( 77,142 | Other comprehensive income (loss), net of tax: | Foreign currency translation gain (loss) ( 941 ( 13,535 9,817 ( 11,653 | T",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-3a8d553be9",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q text block 35",
+   "locator": "ttgt-20250930.htm#block=35;char=14629",
+   "text": "The Company recorded the income tax impact of correcting the above errors and other adjustments (described below) for the three and nine months ended September 30, 2024, resulting in a decrease in the income tax benefit of $ 0.1 million and an increase in the income tax benefit of $ 3.8 million, respectively. Other adjustments In addition to the errors identified above, the Company has corrected other immaterial errors primarily related to revenue adjustments, acquisition-related adjustments, related party related adjustments and general and administrative expenses for credit losses. These other errors are quantitatively and qualitatively immaterial, individually and in the aggregate. However, the Company has corrected these other errors as part of the correction for the material errors described above.",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-e9baec5e8f",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 16",
+   "locator": "ttgt-20250930.htm#block=16;char=3058",
+   "text": "Net Parent Deficit Accumulated Other Comprehensive Income (Loss) Total Stockholders\u2019 Equity (Deficit) | As Restated As Restated As Restated | Balance, December 31, 2023 ( 76,580 22,245 ( 54,335 | Net loss ( 19,509 \u2014 ( 19,509 | Net transfers to Parent ( 3,098 \u2014 ( 3,098 | Other comprehensive income \u2014 2,551 2,551 | Balance, March 31, 2024 ( 99,187 24,796 ( 74,391 | Net loss ( 40,203 \u2014 ( 40,203 | Net transfers from Parent 22,789 \u2014 22,789 | Other comprehensive loss \u2014 ( 669 ( 669 | Balance, June 30, 2024 ( 116,601 24,127 ( 92,474 | Net loss ( 17,430 \u2014 ( 17,430 | Net transfers from Parent 257,612 \u2014 257,612 | Other comprehensive loss \u2014 ( 13,535 ( 13,535 | Balance, September 30, 2024 123,581 10,592 134,173",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-2233770cc5",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 38",
+   "locator": "ttgt-20250930.htm#block=38;char=16360",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 62,742 130 62,872 185,020 ( 521 184,499 | Gross profit 38,928 130 39,058 110,536 ( 521 110,015 | General and administrative 18,205 160 18,365 53,909 28 53,937 | Amortization 8,131 2,877 11,008 24,414 8,624 33,038 | Acquisition and integration costs 8,438 350 8,788 38,086 156 38,242 | Remeasurement of contingent consideration ( 300 ( 1,600 ( 1,900 2,363 ( 99 2,264 | Total operating expenses 51,648 1,787 53,435 172,559 8,709 181,268 | Operating loss ( 12,720 ( 1,657 ( 14,377 ( 62,023 ( 9,230 ( 71,253 | Interest expense on related party loans ( 18,554 390 ( 18,164 | Interest income 4,423 ( 1,085 3,338 | Loss before provision of income taxes ( 19,339 ( 1,657 ( 20,996 ( 77,515 ( 9,925 ( 87,440 | Benefit for income taxes 3,682 ( 116 3,566 6,542 3,756 10,298 | Net loss ( 15,657 ( 1,773 ( 17,430 ( 70,973 ( 6,169 ( 77,142 | Total comprehensive loss ( 29,192 ( 1,773 ( 30,965 ( 82,626 ( 6,169 ( 88,795 | Net loss per common share: | Basic ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85 | Diluted ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-560ac25be0",
+   "accession": "0001193125-24-255930",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312524255930/d96487d10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 24",
+   "locator": "d96487d10q.htm#block=24;char=6408",
+   "text": "Item Page | PART I. FINANCIAL INFORMATION | Item 1. Financial Statements (unaudited) 1 | Condensed Consolidated Balance Sheets as of September 30, 2024 and January 4, 2024 1 | Condensed Consolidated Statements of Operations and Comprehensive Income (Loss) for the three and nine months ended September 30, 2024 2 | Condensed Consolidated Statements of Equity 3 | Condensed Consolidated Statements of Cash Flows for the three and nine months ended September 30, 2024 4 | Notes to Condensed Consolidated Financial Statements 5 | Item 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations 8 | Item 3. Quantitative and Qualitative Disclosures About Market Risk 10 | Item 4. Controls and Procedures 10 | PART II. OTHER INFORMATION | Item 1. Legal Proceedings 11 | Item 1A. Risk Factors 11 | Item 5. Other Information 11 | Item 6. Exhibits 12 | Signatures 13",
+   "sha256": "0236c7ca5d9c0f9d9b70590c200f549472945ed1caa661f8c241e9cd4c6f34ab"
+  },
+  {
+   "evidence_id": "ev-b747637f0f",
+   "accession": "0001193125-24-255930",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312524255930/d96487d10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q text block 58",
+   "locator": "d96487d10q.htm#block=58;char=20845",
+   "text": "Summary of Significant Accounting Policies The accompanying unaudited condensed consolidated financial statements have been prepared in accordance with accounting principles generally accepted (Generally Accepted Accounting Principles or \u201cU.S. GAAP\u201d) in the United States (\u201cU.S.\u201d) for interim financial information and with the instructions to Form 10-Q and Rule 10-01 of Regulation S-X. Accordingly, they do not include all of the information and footnotes required by U.S. GAAP for complete financial statements. All adjustments, which, in the opinion of management, are considered necessary for a fair presentation of the results of operations for the periods shown, are of a normal, recurring nature and have been reflected in the condensed consolidated financial statements.",
+   "sha256": "0236c7ca5d9c0f9d9b70590c200f549472945ed1caa661f8c241e9cd4c6f34ab"
+  },
+  {
+   "evidence_id": "ev-52aaea8008",
+   "accession": "0001193125-24-255930",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312524255930/d96487d10q.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q text block 62",
+   "locator": "d96487d10q.htm#block=62;char=22902",
+   "text": "We did not conduct any operations, had no significant assets or liabilities and did not conduct any activities other than those incidental to our formation and the matters contemplated by the Transaction Agreement for the three and nine months ended September 30, 2024. 8 Additional information about us is included in the documents incorporated by reference into this report. Cautionary Note Regarding Forward-Looking Statements This Quarterly Report on Form 10-Q contains \u201cforward-looking\u201d statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended (the \u201cExchange Act\u201d) that involve substantial risks and uncertainties. All statements, other than historical facts, are forward-looking statements, including: statements regarding the expected timing and structure of the proposed transaction;",
+   "sha256": "0236c7ca5d9c0f9d9b70590c200f549472945ed1caa661f8c241e9cd4c6f34ab"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 34410,
+  "output_tokens": 818,
+  "cost_usd": "0.02948850",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-560ac25be0",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-b747637f0f",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-52aaea8008",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "net loss",
+      "as reported",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "net income loss",
+      "as restated",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "correction",
+      "net loss",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001193125-24-255930",
+       "document": "d96487d10q.htm",
+       "block": 24
+      },
+      {
+       "accession": "0001193125-24-255930",
+       "document": "d96487d10q.htm",
+       "block": 58
+      },
+      {
+       "accession": "0001193125-24-255930",
+       "document": "d96487d10q.htm",
+       "block": 62
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "three and nine months ended september 30, 2024",
+      "adjustment",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "correction of the above errors",
+      "net loss",
+      "three and nine months"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "restated",
+      "net loss",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.046
+}

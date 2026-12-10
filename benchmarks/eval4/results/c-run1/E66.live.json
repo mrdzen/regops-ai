@@ -1,0 +1,155 @@
+{
+ "case_id": "E66",
+ "run_id": "E66-054346a5d007",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E66:none",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "no candidate fact found for the requested concept/period",
+  "original": null,
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The filing explains the restatement was caused by an income tax error affecting the predecessor period financial statements.",
+    "evidence_ids": [
+     "ev-9efe0dfc42",
+     "ev-d582dc7ecc",
+     "ev-251cb4be36"
+    ],
+    "quote": "due to the error related to income taxes described below as well as other immaterial items and should be restated.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company says the error was expected to change the income tax benefit and increase total comprehensive loss for the predecessor period.",
+    "evidence_ids": [
+     "ev-2ca4f89e84"
+    ],
+    "quote": "the estimated impact of the error related to income taxes on the Company's condensed consolidated statements of operations and other comprehensive income (loss) is expected to result in a decrease to the income tax benefit and an increase in total comprehensive loss of approximately $12.5 million",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure identifying a net income (loss) line item for the requested 2024-01-01 to 2024-07-29 period.",
+   "A direct statement of the revised net income (loss) amount for that period."
+  ],
+  "model_limitations": [
+   "The available evidence discusses income tax errors and total comprehensive loss, not a directly disclosed net income (loss) line for the requested period.",
+   "The cause of the net income (loss) correction is not separately disclosed in the evidence as a standalone line-item explanation."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2ca4f89e84",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 10",
+   "locator": "ea0235446-8k_acuren.htm#block=10;char=2840",
+   "text": "For the Predecessor Period, the estimated impact of the error related to income taxes on the Company's condensed consolidated statements of operations and other comprehensive income (loss) is expected to result in a decrease to the income tax benefit and an increase in total comprehensive loss of approximately $12.5 million, which in turn increases the basic and diluted loss per common share by approximately $2.50 per common share. The error related to income taxes also results in an increase in the deferred tax liabilities of approximately $12.5 million in the Company's condensed consolidated balance sheet as of July 29, 2024 (which will not be presented in the Annual Report). There is no impact to net cash provided by operating activities included in the previously reported condensed consolidated statements of cash flows for the Predecessor Period.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-9efe0dfc42",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 8",
+   "locator": "ea0235446-8k_acuren.htm#block=8;char=1605",
+   "text": "and its subsidiaries (Predecessor) for the period from January 1, 2024 through July 29, 2024 (the \u201cPredecessor Period\u201d) as included in Amendment No. 2 to the Company\u2019s Registration Statement on Form S-4 filed with the Securities and Exchange Commission (\u201cSEC\u201d) on December 12, 2024 and the final prospectus dated December 16, 2024 (together, the \u201cForm S-4\u201d) should no longer be relied upon due to the error related to income taxes described below as well as other immaterial items and should be restated. Additionally, related earnings releases, press releases, shareholder communications, investor presentations or other materials describing relevant portions of such financial statements should no longer be relied upon.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-d582dc7ecc",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 7",
+   "locator": "ea0235446-8k_acuren.htm#block=7;char=717",
+   "text": "Securities registered pursuant to Section 12(b) of the Act: None Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act. Emerging growth company \u2612 If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2612 Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On March, 24, 2025 , the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of Acuren Corporation (the \u201cCompany\u201d), in consultation with senior management, determined that the Company\u2019s previously issued unaudited condensed consolidated financial statements of ASP Acuren Holdings, Inc.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-251cb4be36",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 9",
+   "locator": "ea0235446-8k_acuren.htm#block=9;char=2328",
+   "text": "In connection with the preparation of the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2024 (the \u201cAnnual Report\u201d), the Company determined that a valuation allowance was necessary on a portion of its deferred tax assets as it was more likely than not that the deferred tax assets would not be realized as of July 29, 2024. The Company concluded that the error is material to the Company's previously issued unaudited condensed consolidated financial statements for the Predecessor Period.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  }
+ ],
+ "agent": {
+  "cycles": 2,
+  "tool_calls": 2,
+  "sec_requests": 0,
+  "input_tokens": 12491,
+  "output_tokens": 402,
+  "cost_usd": "0.01117725",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "net income (loss)",
+      "July 29, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "condensed consolidated statements of operations",
+      "income taxes",
+      "Predecessor Period"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.612
+}

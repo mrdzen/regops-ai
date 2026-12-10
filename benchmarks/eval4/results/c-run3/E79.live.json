@@ -1,0 +1,262 @@
+{
+ "case_id": "E79",
+ "run_id": "E79-7e09070e0b53",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E79:0001493152-24-012498->0001641172-25-014587",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "2494909",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-24-012498",
+   "form": "10-K",
+   "filed": "2024-04-01"
+  },
+  "revised": {
+   "value": "2494909",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-014587",
+   "form": "10-K/A",
+   "filed": "2025-06-11"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001641172-25-014577, 2025-06-11); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a relevant correction passage in the 10-K/A and the related non-reliance notice, but not a specific correction table for the 2023 net income line that changes 2,494,909.\n\nEvidence registered:\n- 0001641172-25-014587, 10-K/A text block 431: says the 2023 financial statements are presented \u201cbef",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The amended filing shows the 2023 financial statements were reissued with retrospective adjustments tied to adoption of ASU 2023-07, but it does not disclose a specific correction to net income.",
+    "evidence_ids": [
+     "ev-c395636a27"
+    ],
+    "quote": null,
+    "rejected_quote": "the 2023 financial statements before the effects of the retrospective adjustments to the disclosures for the adoption of ASU 2023-07 discussed in Notes 2 and 9 to the financial statements",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The 2025 amended filing presents 2023 net income as 2,494,909 in the comparative statement of operations.",
+    "evidence_ids": [
+     "ev-7704f958f6"
+    ],
+    "quote": "Net (Loss)/Income ( 215,486 2,494,909",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A note or disclosure explaining why the 2023 net income line would change, if it did.",
+   "The original 2024 filing\u2019s comparable 2023 net income line for direct line-item comparison within the filing text."
+  ],
+  "model_limitations": [
+   "The available evidence indicates identical comparable values, so no correction cause can be established from the record provided."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-c395636a27",
+   "accession": "0001641172-25-014587",
+   "url": "https://www.sec.gov/Archives/edgar/data/1857855/000164117225014587/form10-ka.htm",
+   "filed": "2025-06-11",
+   "section": "10-K/A text block 431",
+   "locator": "form10-ka.htm#block=431;char=221633",
+   "text": "(the \u201cCompany\u201d) as of December 31, 2023, the related statements of operations, changes in shareholders\u2019 deficit, and cash flows for the year ended December 31, 2023, and the related notes (collectively referred to as the \u201cfinancial statements\u201d) (the 2023 financial statements before the effects of the adjustments discussed in Notes 2 and 9 to the financial statements are not presented herein). In our opinion, the 2023 financial statements, before the effects of the retrospective adjustments to the disclosures for the adoption of ASU 2023-07 discussed in Notes 2 and 9 to the financial statements, present fairly, in all material respects, the financial position of the Company as of December 31, 2023, and the results of its operations and its cash flows for the year ended December 31, 2023, in conformity with accounting principles generally accepted in the United States of America.",
+   "sha256": "47dd28cc4049a83c589653ae5238f21ff8eed39d847f3b22eab3f0a601bb482a"
+  },
+  {
+   "evidence_id": "ev-7704f958f6",
+   "accession": "0001641172-25-014587",
+   "url": "https://www.sec.gov/Archives/edgar/data/1857855/000164117225014587/form10-ka.htm",
+   "filed": "2025-06-11",
+   "section": "10-K/A table block 444",
+   "locator": "form10-ka.htm#block=444;char=226758",
+   "text": "For the Year ended December 31, 2024 For the Year ended December 31, 2023 | Formation, general and administrative expenses 1,622,093 1,993,129 | Loss from operations ( 1,622,093 ( 1,993,129 | Other income | Interest earned on Investments held in Trust Account 1,406,139 4,486,207 | Interest earned on Bank Account 468 1,831 | Total other income 1,406,607 4,488,038 | Net (Loss)/Income ( 215,486 2,494,909 | Basic and diluted weighted average shares outstanding, redeemable Class A ordinary shares 2,828,475 8,982,127 | Basic and diluted net (loss)/income per redeemable Class A ordinary share ( 0.03 0.19 | Basic and diluted weighted average shares outstanding, non-redeemable ordinary shares 4,462,500 4,462,500 | Basic and diluted net (loss)/income per non-redeemable ordinary share ( 0.03 0.19",
+   "sha256": "47dd28cc4049a83c589653ae5238f21ff8eed39d847f3b22eab3f0a601bb482a"
+  },
+  {
+   "evidence_id": "ev-5a53ccd39f",
+   "accession": "0001641172-25-014577",
+   "url": "https://www.sec.gov/Archives/edgar/data/1857855/000164117225014577/form8-k.htm",
+   "filed": "2025-06-11",
+   "section": "8-K text block 6",
+   "locator": "form8-k.htm#block=6;char=1354",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On June 5, 2025, Finnovate Acquisition Corp. (the \u201cCompany\u201d) filed its Annual Report on Form 10-K for the fiscal year ended December 31, 2024 (the \u201c2024 Annual Report\u201d), which included an audit report of its former independent registered public accounting firm, Marcum LLP (\u201cMarcum\u201d) with respect to the fiscal year ended December 31, 2023. On June 5, 2025 Marcum notified the Company that it had not yet completed the required audit procedures necessary to issue its audit report. Therefore, Marcum had not provided its authorization to include the audit report in the 2024 Annual Report and did not sign the audit report.",
+   "sha256": "31b7e6070f1dd34aab9674c2092df4e84c1186a851e05fe02237df546153babf"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 42058,
+  "output_tokens": 876,
+  "cost_usd": "0.03548550",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-c395636a27",
+    "cycle": 5,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-7704f958f6",
+    "cycle": 5,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-5a53ccd39f",
+    "cycle": 5,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "document": "form10-k.htm",
+     "terms": [
+      "net income loss",
+      "2023-12-31",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "document": "form10-k.htm",
+     "terms": [
+      "net income (loss)",
+      "2023-12-31",
+      "restatement"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014577",
+     "document": "form8-k.htm",
+     "terms": [
+      "non-reliance",
+      "2023-12-31",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "terms": [
+      "restated net income",
+      "2023",
+      "December 31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "document": "form10-ka.htm",
+     "terms": [
+      "before the effects",
+      "financial statements",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "document": "form10-ka.htm",
+     "terms": [
+      "restatement",
+      "December 31, 2023",
+      "income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001641172-25-014587",
+       "document": "form10-ka.htm",
+       "block": 431
+      },
+      {
+       "accession": "0001641172-25-014587",
+       "document": "form10-ka.htm",
+       "block": 444
+      },
+      {
+       "accession": "0001641172-25-014577",
+       "document": "form8-k.htm",
+       "block": 6
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.519
+}

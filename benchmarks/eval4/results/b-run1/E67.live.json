@@ -1,0 +1,193 @@
+{
+ "case_id": "E67",
+ "run_id": "E67-302952a95e98",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E67:0001992243-25-000021->0001992243-25-000029",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-16239000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001992243-25-000021",
+   "form": "10-Q",
+   "filed": "2025-05-15"
+  },
+  "revised": {
+   "value": "-16239000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001992243-25-000029",
+   "form": "10-Q/A",
+   "filed": "2025-08-18"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-077935, 2025-08-18); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The amended filing states that the restatement was caused by misclassifying amortization of intangible assets related to acquired customer contracts, which should have reduced revenue rather than operating expense.",
+    "evidence_ids": [
+     "ev-b7e3f1c637",
+     "ev-8ee8425922",
+     "ev-291e0330e8"
+    ],
+    "quote": null,
+    "rejected_quote": "The Company determined that the amortization of intangible assets related to acquired customer contracts should be presented as an offset to revenue rather than as a component of operating expense.",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The amendment says the error was corrected for the three months ended March 31, 2025 in the statements of operations and comprehensive income (loss).",
+    "evidence_ids": [
+     "ev-b7e3f1c637",
+     "ev-8ee8425922"
+    ],
+    "quote": "The error has been corrected in the condensed consolidated statements of operations and comprehensive income (loss) for the three months ended March 31, 2025.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restatement table shows the impacts were recorded to net sales - related party, gross profit, and selling, general and administrative expense, while net loss remained unchanged.",
+    "evidence_ids": [
+     "ev-3726a0dab7"
+    ],
+    "quote": "As Previously Reported Restatement Impacts As Restated | Net sales - related party 64,647 ( 11,195 ) 53,452 | Gross profit 28,976 ( 11,195 ) 17,781 | Selling, general and administrative 52,587 ( 11,195 ) 41,392 | Loss from continuing operations ( 23,611 ) \u2014 ( 23,611 ) | Net loss ( 16,239 ) \u2014 ( 16,239 )",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence identifies any change to net income (loss) itself for the comparable March 31, 2025 period beyond the restatement table showing no impact to net loss.",
+   "No evidence explains any other cause for the line item correction besides the presentation error in amortization of intangible assets."
+  ],
+  "model_limitations": [
+   "The provided evidence supports a presentation-related restatement, not a substantive change to net loss for the comparable period.",
+   "The causal explanation is limited to the disclosures quoted in the amendment and related filing materials."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-b7e3f1c637",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 41",
+   "locator": "t1-20250331.htm#block=41;char=13292",
+   "text": "However, prior to filing its quarterly report on Form 10-Q for June 30, 2025, the Company determined that the amortization of intangible assets related to acquired customer contracts should be presented as an offset to revenue rather than as a component of operating expense. The Company assessed the impact of the error on its previously issued annual and interim financial statements and determined it to be material to the period ended March 31, 2025 based on its analysis of SAB Topic 1.M, \u201cMateriality\u201d and SAB Topic 1.N, \u201cConsidering the Effects of Prior Year Misstatements when Quantifying Misstatements in Current Year Financial Statements\u201d. The error has been corrected in the condensed consolidated statements of operations and comprehensive income (loss) for the three months ended March 31, 2025. The impact of the correction of the misstatement is summarized below (in thousands):",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-3726a0dab7",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 42",
+   "locator": "t1-20250331.htm#block=42;char=14186",
+   "text": "Three months ended March 31, 2025 | As Previously Reported Restatement Impacts As Restated | Net sales - related party 64,647 ( 11,195 ) 53,452 | Gross profit 28,976 ( 11,195 ) 17,781 | Selling, general and administrative 52,587 ( 11,195 ) 41,392 | Loss from continuing operations ( 23,611 ) \u2014 ( 23,611 ) | Net loss ( 16,239 ) \u2014 ( 16,239 )",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-8ee8425922",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 140",
+   "locator": "t1-20250331.htm#block=140;char=66951",
+   "text": "Material Weakness in Internal Control over Financial Reporting A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting such that there is a reasonable possibility that a material misstatement of the financial statements will not be prevented or detected and corrected on a timely basis. Subsequent to the filing of our Original Form 10-Q, management identified a material misstatement relating to the presentation of intangible asset amortization. Adjustments have been recorded to the previously reported amounts of net sales - related party and selling, general and administrative expense in our condensed consolidated statements of operations and comprehensive income (loss) to correct the identified misstatement noted in this Amendment.",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-291e0330e8",
+   "accession": "0001992243-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000033/t1-20250630.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q text block 135",
+   "locator": "t1-20250630.htm#block=135;char=63101",
+   "text": "1 to our Quarterly Report on Form 10-Q/A to correct the identified misstatement. In conjunction with the restatement, management identified a material weakness in internal control over financial reporting related to its controls over applying technical accounting guidance to nonrecurring events and transactions, including the design and maintenance of effective controls to evaluate the appropriate presentation of the amortization of intangible assets related to certain customer contracts within our statements of operations and comprehensive income (loss). In light of this material weakness, management has performed additional analysis, as deemed necessary, to ensure that our financial statements were prepared in accordance with U.S. GAAP.",
+   "sha256": "aa13b215bf05be5b7208cf113cd6f3aca6a4560bbbb91caca8a26d719b1b36aa"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 1,
+  "input_tokens": 9604,
+  "output_tokens": 635,
+  "cost_usd": "0.0100605",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001992243-25-000029",
+     "terms": [
+      "net income loss",
+      "March 31 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-077935",
+     "terms": [
+      "March 31 2025",
+      "restated",
+      "net income loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001992243-25-000029",
+     "terms": [
+      "As Previously Reported",
+      "As Restated",
+      "March 31 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.659
+}

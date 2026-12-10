@@ -1,0 +1,172 @@
+{
+ "case_id": "E65",
+ "run_id": "E65-77457498e641",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E65:0001654954-24-003240->0001654954-25-012381",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "264000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001654954-24-003240",
+   "form": "10-K",
+   "filed": "2024-03-18"
+  },
+  "revised": {
+   "value": "1699000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001654954-25-012381",
+   "form": "10-K/A",
+   "filed": "2025-10-31"
+  },
+  "delta": "1435000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The restatement changed net income for the comparable 2023 period in the revised filing, and the company says the restatement included net income among the affected items.",
+    "evidence_ids": [
+     "ev-1c867c8c60",
+     "ev-2eb7866954"
+    ],
+    "quote": "Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company discloses that a restatement was made and that net income was one of the financial statement items adjusted.",
+    "evidence_ids": [
+     "ev-2eb7866954",
+     "ev-a1755dd678"
+    ],
+    "quote": "The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A narrative explanation for the specific cause of the net income change versus the prior filing.",
+   "Evidence isolating the exact journal entry or accounting correction that drove the net income adjustment."
+  ],
+  "model_limitations": [
+   "The filings identify that net income was restated, but they do not disclose the precise cause of the difference in the cited passages."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2eb7866954",
+   "accession": "0001654954-25-012328",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka.htm",
+   "filed": "2025-10-29",
+   "section": "10-K/A text block 704",
+   "locator": "ped_10ka.htm#block=704;char=377280",
+   "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 \u2013 Oil and Gas Properties, Note 13 \u2013 Earnings Per Common Share and Note 14 \u2013 Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+   "sha256": "d337d989b669b594e923ba1baf08c82d21ecc208b3ec1db88fb9b0b2c10c8189"
+  },
+  {
+   "evidence_id": "ev-a1755dd678",
+   "accession": "0001654954-25-012381",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+   "filed": "2025-10-31",
+   "section": "10-K/A text block 705",
+   "locator": "ped_10ka.htm#block=705;char=377942",
+   "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 \u2013 Oil and Gas Properties, Note 13 \u2013 Earnings Per Common Share and Note 14 \u2013 Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+   "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197"
+  },
+  {
+   "evidence_id": "ev-1c867c8c60",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 702",
+   "locator": "ped_10k.htm#block=702;char=371909",
+   "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 0,
+  "input_tokens": 8953,
+  "output_tokens": 443,
+  "cost_usd": "0.00870825",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012381",
+     "terms": [
+      "net income",
+      "As previously reported",
+      "As Restated",
+      "December 31, 2023"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012381",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2023",
+      "correction"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012381",
+     "terms": [
+      "Net income",
+      "impact of adjustment",
+      "2023"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.643
+}

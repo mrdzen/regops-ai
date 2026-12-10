@@ -1,0 +1,1105 @@
+{
+ "report": {
+  "case_id": "E72",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:14:51+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E72:0000874761-24-000070->0000874761-25-000013",
+  "confirming_evidence_ids": [
+   "ev-81ca73d63c",
+   "ev-2c6f98f586",
+   "ev-ff514f3bfb"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E72:0000874761-24-000070->0000874761-25-000013",
+   "case_id": "E72",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000874761",
+    "entity": "THE AES CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1119000000",
+    "raw_value": "1119000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000874761-24-000070",
+     "form": "10-Q",
+     "filed": "2024-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930_htm.xml",
+     "locator": "xbrl:aes-20240930_htm.xml#f-243",
+     "sha256": "93c816caa199dbced04c79bbbb1bf69ed0ee07989b119d76765cc1b2ef3f9070",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000874761",
+    "entity": "THE AES CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1212000000",
+    "raw_value": "1212000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000874761-25-000013",
+     "form": "10-K",
+     "filed": "2025-03-11",
+     "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+     "locator": "xbrl:aes-20241231_htm.xml#f-4614",
+     "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "93000000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000874761-25-000013"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1119000000",
+   "raw_value": "1119000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000874761-24-000070:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1212000000",
+   "raw_value": "1212000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000874761-25-000013:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1212000000",
+   "raw_value": "1212000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000084",
+    "form": "10-Q",
+    "filed": "2025-11-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000874761-25-000084:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "449000000",
+   "raw_value": "449000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000874761-24-000070:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "646000000",
+   "raw_value": "646000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000874761-25-000013:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "646000000",
+   "raw_value": "646000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000084",
+    "form": "10-Q",
+    "filed": "2025-11-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000874761-25-000084:None",
+    "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1119000000",
+   "raw_value": "1119000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930_htm.xml",
+    "locator": "xbrl:aes-20240930_htm.xml#f-243",
+    "sha256": "93c816caa199dbced04c79bbbb1bf69ed0ee07989b119d76765cc1b2ef3f9070",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "449000000",
+   "raw_value": "449000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930_htm.xml",
+    "locator": "xbrl:aes-20240930_htm.xml#f-235",
+    "sha256": "93c816caa199dbced04c79bbbb1bf69ed0ee07989b119d76765cc1b2ef3f9070",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 449000000 includes noncontrolling interest -670000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedNetGainLossFromCashFlowHedgesIncludingPortionAttributableToNoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-18000000",
+   "raw_value": "-18000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930_htm.xml",
+    "locator": "xbrl:aes-20240930_htm.xml#f-1889",
+    "sha256": "93c816caa199dbced04c79bbbb1bf69ed0ee07989b119d76765cc1b2ef3f9070",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedNetGainLossFromDesignatedOrQualifyingCashFlowHedgesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14000000",
+   "raw_value": "-14000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-24-000070",
+    "form": "10-Q",
+    "filed": "2024-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930_htm.xml",
+    "locator": "xbrl:aes-20240930_htm.xml#f-1897",
+    "sha256": "93c816caa199dbced04c79bbbb1bf69ed0ee07989b119d76765cc1b2ef3f9070",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "197000000",
+   "raw_value": "197000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-5133[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 197000000 includes noncontrolling interest 104000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "449000000",
+   "raw_value": "449000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-5132[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 449000000 includes noncontrolling interest -670000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "646000000",
+   "raw_value": "646000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-5134",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 646000000 includes noncontrolling interest -566000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1119000000",
+   "raw_value": "1119000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-4612[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "93000000",
+   "raw_value": "93000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-4613[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1212000000",
+   "raw_value": "1212000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000013",
+    "form": "10-K",
+    "filed": "2025-03-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231_htm.xml",
+    "locator": "xbrl:aes-20241231_htm.xml#f-4614",
+    "sha256": "f8c0515423e42864752fa5af1e79b4362fe8d40af05b0fb2c1cbf03d92f65803",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "646000000",
+   "raw_value": "646000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000084",
+    "form": "10-Q",
+    "filed": "2025-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930_htm.xml",
+    "locator": "xbrl:aes-20250930_htm.xml#f-236",
+    "sha256": "26af83b6178057a47625572b3c5b466924258c5f06159b43e6d3363e0991a30d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 646000000 includes noncontrolling interest -566000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1212000000",
+   "raw_value": "1212000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000084",
+    "form": "10-Q",
+    "filed": "2025-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930_htm.xml",
+    "locator": "xbrl:aes-20250930_htm.xml#f-244",
+    "sha256": "26af83b6178057a47625572b3c5b466924258c5f06159b43e6d3363e0991a30d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000874761",
+   "entity": "THE AES CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeAxis": "us-gaap:ReclassificationOutOfAccumulatedOtherComprehensiveIncomeMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedGainLossNetCashFlowHedgeParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14000000",
+   "raw_value": "-14000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000874761-25-000084",
+    "form": "10-Q",
+    "filed": "2025-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930_htm.xml",
+    "locator": "xbrl:aes-20250930_htm.xml#f-1990",
+    "sha256": "26af83b6178057a47625572b3c5b466924258c5f06159b43e6d3363e0991a30d",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-81ca73d63c",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1350",
+   "locator": "aes-20241231.htm#block=1350;char=698939",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | (in millions, except share and per share amounts) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | Revenue: | Non-Regulated 2,352 \u2014 2,352 6,654 \u2014 6,654 | Regulated 937 \u2014 937 2,662 \u2014 2,662 | Total revenue 3,289 \u2014 3,289 9,316 \u2014 9,316 | Cost of Sales: | Non-Regulated ( 1,794 ) \u2014 ( 1,794 ) ( 5,198 ) \u2014 ( 5,198 ) | Regulated ( 773 ) \u2014 ( 773 ) ( 2,224 ) \u2014 ( 2,224 ) | Total cost of sales ( 2,567 ) \u2014 ( 2,567 ) ( 7,422 ) \u2014 ( 7,422 ) | Operating margin 722 \u2014 722 1,894 \u2014 1,894 | General and administrative expenses ( 57 ) \u2014 ( 57 ) ( 198 ) \u2014 ( 198 ) | Interest expense ( 379 ) \u2014 ( 379 ) ( 1,125 ) \u2014 ( 1,125 ) | Interest income 119 \u2014 119 312 \u2014 312 | Loss on extinguishment of debt ( 1 ) \u2014 ( 1 ) ( 11 ) \u2014 ( 11 ) | Other expense ( 31 ) \u2014 ( 31 ) ( 153 ) \u2014 ( 153 ) | Other income 64 \u2014 64 120 \u2014 120 | Gain (loss) on disposal and sale of business interests ( 1 ) \u2014 ( 1 ) 43 \u2014 43 | Asset impairment expense ( 79 ) 5 ( 74 ) ( 355 ) 197 ( 158 ) | Foreign currency transaction gains (losses) ( 28 ) \u2014 ( 28 ) 2 \u2014 2 | INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES 329 5 334 529 197 726 | Income tax expense ( 103 ) \u2014 ( 103 ) ( 52 ) \u2014 ( 52 ) | Net equity in losses of affiliates ( 9 ) \u2014 ( 9 ) ( 21 ) \u2014 ( 21 ) | INCOME FROM CONTINUING OPERATIONS 217 5 222 456 197 653 | Loss from disposal of discontinued businesses ( 7 ) \u2014 ( 7 ) ( 7 ) \u2014 ( 7 ) | NET INCOME 210 5 215 449 19",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-ffadfb77da",
+   "accession": "0000874761-25-000084",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930.htm",
+   "filed": "2025-11-04",
+   "section": "10-Q table block 29",
+   "locator": "aes-20250930.htm#block=29;char=3199",
+   "text": "Nine Months Ended September 30, 2025 | Preferred Stock Common Stock Treasury Stock Additional Paid-In Capital Retained Earnings (Accumulated Deficit) Accumulated Other Comprehensive Loss Noncontrolling Interests (1) | Shares Amount Shares Amount Shares Amount | (in millions) | Balance at January 1, 2025 \u2014 \u2014 859.7 9 148.6 ( 1,805 ) 5,913 293 ( 766 ) 4,060 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 46 \u2014 ( 149 ) | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 30 \u2014 | Change in fair value of derivatives and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 113 ) ( 8 ) | Change in pension adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 \u2014 | Total other comprehensive income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 82 ) ( 8 ) | Reclassification of redeemable stock of subsidiaries to noncontrolling interests (2) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 38 | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 57 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 114 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 15 ) \u2014 \u2014 250 | Issuance of preferred shares in subsidiaries \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 9 | Dividends declared on AES common stock ($ 0.17595 /share) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 125 ) \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax \u2014 \u2014 \u2014 \u2014 ( 0.8 ) 10 ( 10 ) \u2014 \u2014 \u2014 | Balance at March 31, 2025 \u2014 \u2014 859.7 9 147.8 ( 1,795 ) 5,888 214 ( 848 ) 4,257 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( ",
+   "sha256": "a8494f0bdb37de8ff41accf5ce6186fc3a2077418e1484dd711f93e59709c40e"
+  },
+  {
+   "evidence_id": "ev-cc8566a2d8",
+   "accession": "0000874761-25-000084",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930.htm",
+   "filed": "2025-11-04",
+   "section": "10-Q table block 31",
+   "locator": "aes-20250930.htm#block=31;char=3235",
+   "text": "Nine Months Ended September 30, 2024 | Preferred Stock Common Stock Treasury Stock Additional Paid-In Capital Accumulated Deficit Accumulated Other Comprehensive Loss Noncontrolling Interests (1) | Shares Amount Shares Amount Shares Amount | (in millions) | Balance at January 1, 2024 1.0 838 819.1 8 149.4 ( 1,813 ) 6,355 ( 1,386 ) ( 1,514 ) 3,497 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 432 \u2014 ( 65 ) | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 38 ) ( 4 ) | Change in fair value of derivatives and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 135 27 | Change in fair value option liabilities and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 3 \u2014 | Total other comprehensive income \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 100 23 | Adjustments to redemption value of redeemable stock of subsidiaries (3) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 6 ) \u2014 \u2014 \u2014 | Dispositions of business interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 111 ) | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 13 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 \u2014 \u2014 48 | Conversion of Corporate Units to shares of common stock ( 1.0 ) ( 838 ) 40.5 1 \u2014 \u2014 838 \u2014 \u2014 \u2014 | Dividends declared on AES common stock ($ 0.1725 /share) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 116 ) \u2014 \u2014 \u2014 | Purchase of treasury stock \u2014 \u2014 \u2014 \u2014 0.1 ( 3 ) 3 \u2014 \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax \u2014 \u2014 \u2014 \u2014 ( 0.6 ) 7 ( 7 ",
+   "sha256": "a8494f0bdb37de8ff41accf5ce6186fc3a2077418e1484dd711f93e59709c40e"
+  },
+  {
+   "evidence_id": "ev-6f1b5884b7",
+   "accession": "0000874761-24-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930.htm",
+   "filed": "2024-10-31",
+   "section": "10-Q table block 29",
+   "locator": "aes-20240930.htm#block=29;char=3199",
+   "text": "Nine Months Ended September 30, 2024 | Preferred Stock Common Stock Treasury Stock Additional Paid-In Capital Accumulated Deficit Accumulated Other Comprehensive Loss Noncontrolling Interests (1) | Shares Amount Shares Amount Shares Amount | (in millions) | Balance at January 1, 2024 1.0 838 819.1 8 149.4 ( 1,813 ) 6,355 ( 1,386 ) ( 1,514 ) 3,497 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 432 \u2014 ( 65 ) | Total foreign currency translation adjustments, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 38 ) ( 4 ) | Total change in fair value of derivatives, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 135 27 | Total change in fair value option liabilities, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 3 \u2014 | Total other comprehensive income \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 100 23 | Adjustments to redemption value of redeemable stock of subsidiaries (2) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 6 ) \u2014 \u2014 \u2014 | Disposition of business interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 111 ) | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 13 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 \u2014 \u2014 48 | Conversion of Corporate Units to shares of common stock ( 1.0 ) ( 838 ) 40.5 1 \u2014 \u2014 838 \u2014 \u2014 \u2014 | Dividends declared on common stock ($ 0.1725 /share) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 116 ) \u2014 \u2014 \u2014 | Purchase of treasury stock \u2014 \u2014 \u2014 \u2014 0.1 ( 3 ) 3 \u2014 \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax \u2014 \u2014 \u2014 \u2014 ( 0.6 ) 7 ( 7 ) \u2014 \u2014 \u2014 | Balance at March 31, 2024 \u2014 \u2014 859.6 9 148.9 ( 1,809 ) 7,068 ( 954 ) ( 1,414 ",
+   "sha256": "5dbd1ff6daf0624e4815c2294ef018212994b2f3bd94e2b9665352848a88ac33"
+  },
+  {
+   "evidence_id": "ev-69046664bf",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1357",
+   "locator": "aes-20241231.htm#block=1357;char=699148",
+   "text": "Six Months Ended June 30, 2024 | Common Stock Treasury Stock Additional Paid-In Capital Accumulated Deficit Accumulated Other Comprehensive Loss Noncontrolling Interests | (in millions) Shares Amount Shares Amount | Previously Reported | Balance at March 31, 2024 859.6 9 148.9 ( 1,809 ) 7,068 ( 954 ) ( 1,414 ) 3,380 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 185 \u2014 ( 214 ) | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 87 ) ( 33 ) | Change in fair value of derivatives and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 92 ( 15 ) | Change in pension adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 | Total other comprehensive income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 5 ( 47 ) | Adjustments to redemption value of redeemable stock of subsidiaries \u2014 \u2014 \u2014 \u2014 6 \u2014 \u2014 \u2014 | Reclassification of redeemable stock of subsidiaries to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 670 | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 94 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 51 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 ( 9 ) \u2014 \u2014 192 | Dividends declared on AES common stock \u2014 \u2014 \u2014 \u2014 ( 7 ) \u2014 \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax \u2014 \u2014 ( 0.1 ) 2 9 \u2014 \u2014 \u2014 | Balance at June 30, 2024 859.6 9 148.8 ( 1,807 ) 7,067 ( 769 ) ( 1,409 ) 3,938 | Adjustments | Net income \u2014 \u2014 \u2014 \u2014 \u2014 91 \u2014 101 | Foreign currency translation adjustments and reclassification to earning",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-dbcf7f1c1e",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1348",
+   "locator": "aes-20241231.htm#block=1348;char=698913",
+   "text": "Three Months Ended June 30, 2024 Six Months Ended June 30, 2024 | (in millions, except share and per share amounts) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | Revenue: | Non-Regulated 2,070 \u2014 2,070 4,302 \u2014 4,302 | Regulated 872 \u2014 872 1,725 \u2014 1,725 | Total revenue 2,942 \u2014 2,942 6,027 \u2014 6,027 | Cost of Sales: | Non-Regulated ( 1,671 ) \u2014 ( 1,671 ) ( 3,404 ) \u2014 ( 3,404 ) | Regulated ( 718 ) \u2014 ( 718 ) ( 1,451 ) \u2014 ( 1,451 ) | Total cost of sales ( 2,389 ) \u2014 ( 2,389 ) ( 4,855 ) \u2014 ( 4,855 ) | Operating margin 553 \u2014 553 1,172 \u2014 1,172 | General and administrative expenses ( 66 ) \u2014 ( 66 ) ( 141 ) \u2014 ( 141 ) | Interest expense ( 389 ) \u2014 ( 389 ) ( 746 ) \u2014 ( 746 ) | Interest income 88 \u2014 88 193 \u2014 193 | Loss on extinguishment of debt ( 9 ) \u2014 ( 9 ) ( 10 ) \u2014 ( 10 ) | Other expense ( 84 ) \u2014 ( 84 ) ( 122 ) \u2014 ( 122 ) | Other income 21 \u2014 21 56 \u2014 56 | Gain on disposal and sale of business interests 1 \u2014 1 44 \u2014 44 | Asset impairment expense ( 230 ) 192 ( 38 ) ( 276 ) 192 ( 84 ) | Foreign currency transaction gains 38 \u2014 38 30 \u2014 30 | INCOME (LOSS) FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES ( 77 ) 192 115 200 192 392 | Income tax benefit 35 \u2014 35 51 \u2014 51 | Net equity in earnings (losses) of affiliates 3 \u2014 3 ( 12 ) \u2014 ( 12 ) | NET INCOME (LOSS) ( 39 ) 192 153 239 192 431 | Less: Net loss (income) attributable to noncontrolling interests and redeemable stock of subsidiaries 224 ( 101 ) 123 378 ( 101 ) 277 | NET INCOME ATTRIBUTABLE TO T",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-99c3569baa",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1353",
+   "locator": "aes-20241231.htm#block=1353;char=699042",
+   "text": "Three Months Ended June 30, 2024 Six Months Ended June 30, 2024 | (in millions) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | NET INCOME (LOSS) ( 39 ) 192 153 239 192 431 | Foreign currency translation activity: | Foreign currency translation adjustments, net of $ 0 income tax for all periods ( 121 ) ( 15 ) ( 136 ) ( 164 ) ( 15 ) ( 179 ) | Total foreign currency translation adjustments ( 121 ) ( 15 ) ( 136 ) ( 164 ) ( 15 ) ( 179 ) | Derivative activity: | Change in fair value of derivatives, net of income tax expense of $ 22 and $ 66 , respectively 92 \u2014 92 292 \u2014 292 | Reclassification to earnings, net of $ 7 income tax expense for all periods 23 \u2014 23 21 \u2014 21 | Total change in fair value of derivatives 115 \u2014 115 313 \u2014 313 | Pension activity: | Change in pension adjustments due to net actuarial gain for the period, net of $ 0 income tax for all periods 1 \u2014 1 1 \u2014 1 | Total pension adjustments 1 \u2014 1 1 \u2014 1 | Fair value option liabilities activity: | Change in fair value option liabilities due to instrument-specific credit risk, net of $ 0 income tax for all periods \u2014 \u2014 \u2014 3 \u2014 3 | Total change in fair value option liabilities \u2014 \u2014 \u2014 3 \u2014 3 | OTHER COMPREHENSIVE INCOME (LOSS) ( 5 ) ( 15 ) ( 20 ) 153 ( 15 ) 138 | COMPREHENSIVE INCOME (LOSS) ( 44 ) 177 133 392 177 569 | Less: Comprehensive loss (income) attributable to noncontrolling interests and redeemable stock of subsidiaries 234 ( 93 ) 141 330 ( 93 ) 237 | COMPREHENSIVE INCOME ATTRIBUTABLE TO TH",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-2c6f98f586",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1359",
+   "locator": "aes-20241231.htm#block=1359;char=699174",
+   "text": "Nine Months Ended September 30, 2024 | Common Stock Treasury Stock Additional Paid-In Capital Accumulated Deficit Accumulated Other Comprehensive Loss Noncontrolling Interests | (in millions) Shares Amount Shares Amount | Previously Reported | Balance at June 30, 2024 859.6 9 148.8 ( 1,807 ) 7,067 ( 769 ) ( 1,409 ) 3,938 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 502 \u2014 ( 308 ) | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 23 13 | Change in fair value of derivatives and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 209 ) ( 56 ) | Total other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 186 ) ( 43 ) | Reclassification of redeemable stock of subsidiaries to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 62 | Distributions to noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 20 ) | Acquisitions of noncontrolling interests \u2014 \u2014 \u2014 \u2014 2 \u2014 \u2014 ( 2 ) | Contributions from noncontrolling interests \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 233 | Sales to noncontrolling interests \u2014 \u2014 \u2014 \u2014 ( 7 ) \u2014 \u2014 489 | Dividends declared on AES common stock \u2014 \u2014 \u2014 \u2014 ( 123 ) \u2014 \u2014 \u2014 | Issuance and exercise of stock-based compensation benefit plans, net of income tax 0.1 \u2014 ( 0.1 ) 1 10 \u2014 \u2014 \u2014 | Balance at September 30, 2024 859.7 9 148.7 ( 1,806 ) 6,949 ( 267 ) ( 1,595 ) 4,349 | Adjustments | Balance at June 30, 2024 \u2014 \u2014 \u2014 \u2014 \u2014 91 ( 7 ) 93 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 2 \u2014 3 | Foreign currency translation adjustments and reclassification to earnings, net of income tax \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 2 2 | Total adjustments \u2014 \u2014 \u2014 \u2014 \u2014 9",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-ff514f3bfb",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 1354",
+   "locator": "aes-20241231.htm#block=1354;char=699055",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | (in millions) Previously Reported Adjustments Restated Previously Reported Adjustments Restated | NET INCOME 210 5 215 449 197 646 | Foreign currency translation activity: | Foreign currency translation adjustments, net of $ 9 income tax benefit for all periods 36 4 40 ( 128 ) ( 11 ) ( 139 ) | Total foreign currency translation adjustments 36 4 40 ( 128 ) ( 11 ) ( 139 ) | Derivative activity: | Change in fair value of derivatives, net of income tax benefit (expense) of $ 65 and $( 1 ), respectively ( 262 ) \u2014 ( 262 ) 30 \u2014 30 | Reclassification to earnings, net of income tax expense of $ 0 and $ 7 , respectively ( 3 ) \u2014 ( 3 ) 18 \u2014 18 | Total change in fair value of derivatives ( 265 ) \u2014 ( 265 ) 48 \u2014 48 | Pension activity: | Change in pension adjustments due to net actuarial gain for the period, net of $ 0 income tax for all periods \u2014 \u2014 \u2014 1 \u2014 1 | Total pension adjustments \u2014 \u2014 \u2014 1 \u2014 1 | Fair value option liabilities activity: | Change in fair value option liabilities due to instrument-specific credit risk, net of $ 0 income tax for all periods \u2014 \u2014 \u2014 3 \u2014 3 | Total change in fair value option liabilities \u2014 \u2014 \u2014 3 \u2014 3 | OTHER COMPREHENSIVE INCOME (LOSS) ( 229 ) 4 ( 225 ) ( 76 ) ( 11 ) ( 87 ) | COMPREHENSIVE INCOME (LOSS) ( 19 ) 9 ( 10 ) 373 186 559 | Less: Comprehensive loss (income) attributable to noncontrolling interests and redeemable stock of subsidiaries 335 ( 5 ) 330 665 ( 98 ) 567 | COMPREHENSIVE INC",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-c90fd7cbc9",
+   "accession": "0000874761-25-000013",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000013/aes-20241231.htm",
+   "filed": "2025-03-11",
+   "section": "10-K table block 802",
+   "locator": "aes-20241231.htm#block=802;char=456598",
+   "text": "2024 2023 2022 | OPERATING ACTIVITIES: (in millions) | Net income (loss) 802 ( 182 ) ( 505 ) | Adjustments to net income (loss): | Depreciation, amortization, and accretion of AROs 1,264 1,147 1,072 | Emissions allowance expense 238 264 425 | Loss (gain) on realized/unrealized derivatives ( 143 ) 143 127 | Loss (gain) on disposal and sale of business interests ( 351 ) ( 134 ) 9 | Impairment expense 374 1,079 1,715 | Loss on realized/unrealized foreign currency 108 331 58 | Deferred income tax expense (benefit), net of tax credit transfer proceeds allocated to AES 111 ( 54 ) 4 | Tax credit transfer proceeds allocated to noncontrolling interests 220 \u2014 \u2014 | Other 221 130 99 | Changes in operating assets and liabilities: | (Increase) decrease in accounts receivable ( 361 ) 161 ( 532 ) | (Increase) decrease in inventory 86 306 ( 417 ) | (Increase) decrease in prepaid expenses and other current assets 269 38 ( 40 ) | (Increase) decrease in other assets ( 73 ) 5 433 | Increase (decrease) in accounts payable and other current liabilities ( 40 ) ( 132 ) 470 | Increase (decrease) in income tax payables, net and other tax payables ( 134 ) ( 109 ) ( 51 ) | Increase (decrease) in other liabilities 161 41 ( 152 ) | Net cash provided by operating activities 2,752 3,034 2,715 | INVESTING ACTIVITIES: | Capital expenditures ( 7,392 ) ( 7,724 ) ( 4,551 ) | Acquisitions of business interests, net of cash and restricted cash acquired ( 246 ) ( 542 ) ( 243 ) | Proceeds from the sale of business int",
+   "sha256": "b53264b812027a7aae7d0e75e01a02407515e0b5266bca6864b4f0a5def0af4e"
+  },
+  {
+   "evidence_id": "ev-bfcbf56873",
+   "accession": "0000874761-24-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476124000070/aes-20240930.htm",
+   "filed": "2024-10-31",
+   "section": "10-Q table block 33",
+   "locator": "aes-20240930.htm#block=33;char=3892",
+   "text": "Nine Months Ended September 30, | 2024 2023 | (in millions) | OPERATING ACTIVITIES: | Net income 449 461 | Adjustments to net income: | Depreciation and amortization 926 836 | Emissions allowance expense 144 211 | Loss (gain) on realized/unrealized derivatives ( 194 ) 79 | Loss (gain) on disposal and sale of business interests ( 43 ) 4 | Impairment expense 355 358 | Loss on realized/unrealized foreign currency 92 184 | Deferred income tax expense (benefit), net of tax credit transfers 423 ( 102 ) | Other 81 118 | Changes in operating assets and liabilities: | (Increase) decrease in accounts receivable ( 576 ) 16 | (Increase) decrease in inventory 58 253 | (Increase) decrease in prepaid expenses and other current assets 120 76 | (Increase) decrease in other assets 177 ( 4 ) | Increase (decrease) in accounts payable and other current liabilities 34 ( 187 ) | Increase (decrease) in income tax payables, net and other tax payables ( 514 ) ( 67 ) | Increase (decrease) in other liabilities 132 73 | Net cash provided by operating activities 1,664 2,309 | INVESTING ACTIVITIES: | Capital expenditures ( 5,665 ) ( 5,295 ) | Acquisitions of business interests, net of cash and restricted cash acquired ( 79 ) ( 311 ) | Proceeds from the sale of business interests, net of cash and restricted cash sold 11 98 | Sale of short-term investments 731 1,002 | Purchase of short-term investments ( 725 ) ( 764 ) | Contributions and loans to equity affiliates ( 71 ) ( 147 ) | Purchase of emissions allow",
+   "sha256": "5dbd1ff6daf0624e4815c2294ef018212994b2f3bd94e2b9665352848a88ac33"
+  },
+  {
+   "evidence_id": "ev-672dda2ac3",
+   "accession": "0000874761-25-000084",
+   "url": "https://www.sec.gov/Archives/edgar/data/874761/000087476125000084/aes-20250930.htm",
+   "filed": "2025-11-04",
+   "section": "10-Q table block 33",
+   "locator": "aes-20250930.htm#block=33;char=3934",
+   "text": "Nine Months Ended September 30, | 2025 2024 | (in millions) | OPERATING ACTIVITIES: | Net income 294 646 | Adjustments to net income: | Depreciation, amortization, and accretion of AROs 1,056 945 | Emissions allowance expense 241 144 | Loss (gain) on realized/unrealized derivatives 49 ( 194 ) | Loss on commencement of sales-type leases 221 67 | Gain on disposal and sale of business interests ( 70 ) ( 43 ) | Impairment expense (reversals) ( 32 ) 158 | Loss on realized/unrealized foreign currency 35 92 | Deferred income tax expense (benefit), net of tax credit transfers allocated to AES 402 423 | Tax credit transfers allocated to noncontrolling interests 568 178 | Other 268 ( 183 ) | Changes in operating assets and liabilities: | (Increase) decrease in accounts receivable ( 16 ) ( 576 ) | (Increase) decrease in inventory 10 58 | (Increase) decrease in prepaid expenses and other current assets ( 24 ) 120 | (Increase) decrease in other assets 63 177 | Increase (decrease) in accounts payable and other current liabilities 147 34 | Increase (decrease) in income tax payables, net and other tax payables ( 484 ) ( 514 ) | Increase (decrease) in other liabilities 90 132 | Net cash provided by operating activities 2,818 1,664 | INVESTING ACTIVITIES: | Capital expenditures ( 4,394 ) ( 5,665 ) | Acquisitions of business interests, net of cash and restricted cash acquired ( 104 ) ( 79 ) | Proceeds from the sale of business interests, net of cash and restricted cash sold 105 11 | Sale of sho",
+   "sha256": "a8494f0bdb37de8ff41accf5ce6186fc3a2077418e1484dd711f93e59709c40e"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 13
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0000874761-24-000070 10-Q 2024-10-31",
+      "0000874761-25-000013 10-K 2025-03-11",
+      "0000874761-25-000029 10-K/A 2025-04-11",
+      "0000874761-25-000035 10-Q 2025-05-01",
+      "0000874761-25-000075 10-Q 2025-08-01",
+      "0000874761-25-000084 10-Q 2025-11-04",
+      "0000874761-26-000063 10-K 2026-03-02"
+     ],
+     "excluded_count": 48,
+     "excluded_sample": [
+      [
+       "0000874761-26-000156",
+       "10-Q",
+       "2026-11-03",
+       "filed after as_of"
+      ],
+      [
+       "0000874761-26-000144",
+       "10-Q",
+       "2026-08-04",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000874761-24-000070",
+     "10-Q",
+     "2024-10-31",
+     "source of compared fact"
+    ],
+    [
+     "0000950103-25-003226",
+     "8-K",
+     "2025-03-11",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000874761-25-000013",
+     "10-K",
+     "2025-03-11",
+     "source of compared fact"
+    ],
+    [
+     "0000874761-25-000084",
+     "10-Q",
+     "2025-11-04",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-81ca73d63c",
+     "score": 53,
+     "accession": "0000874761-25-000013",
+     "block": 1350,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ffadfb77da",
+     "score": 48,
+     "accession": "0000874761-25-000084",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cc8566a2d8",
+     "score": 48,
+     "accession": "0000874761-25-000084",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6f1b5884b7",
+     "score": 46,
+     "accession": "0000874761-24-000070",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-69046664bf",
+     "score": 43,
+     "accession": "0000874761-25-000013",
+     "block": 1357,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-dbcf7f1c1e",
+     "score": 35,
+     "accession": "0000874761-25-000013",
+     "block": 1348,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-99c3569baa",
+     "score": 35,
+     "accession": "0000874761-25-000013",
+     "block": 1353,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2c6f98f586",
+     "score": 35,
+     "accession": "0000874761-25-000013",
+     "block": 1359,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ff514f3bfb",
+     "score": 33,
+     "accession": "0000874761-25-000013",
+     "block": 1354,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c90fd7cbc9",
+     "score": 19,
+     "accession": "0000874761-25-000013",
+     "block": 802,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-bfcbf56873",
+     "score": 17,
+     "accession": "0000874761-24-000070",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-672dda2ac3",
+     "score": 15,
+     "accession": "0000874761-25-000084",
+     "block": 33,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E72": 15
+  },
+  "total": 1528
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 5
+ }
+}

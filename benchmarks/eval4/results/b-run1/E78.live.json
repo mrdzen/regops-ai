@@ -1,0 +1,166 @@
+{
+ "case_id": "E78",
+ "run_id": "E78-1a6b14e4d348",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E78:0001437958-24-000161->0001437958-25-000168",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-24-000161",
+   "form": "10-Q",
+   "filed": "2024-11-08"
+  },
+  "revised": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-25-000168",
+   "form": "10-Q",
+   "filed": "2025-11-07"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001437958-25-000056, 2025-03-17); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The filings indicate the restated period had a correction process affecting certain income-statement line items, but the available evidence does not disclose a specific cause for net income having the same comparable value.",
+    "evidence_ids": [
+     "ev-2bce112a1a",
+     "ev-b62c10f334"
+    ],
+    "quote": "The adjustments required to be made in the Affected Financials were as a result of errors identified during the Company\u2019s annual review process related to the preparation of its consolidated financial statements for the year ended December 31, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 filing states that certain amounts in interest income, non-interest income, BaaS loan expense, and non-interest expense were not recognized in accordance with U.S. GAAP, requiring restatement of interim quarterly periods in 2024 and 2023.",
+    "evidence_ids": [
+     "ev-b62c10f334"
+    ],
+    "quote": null,
+    "rejected_quote": "certain amounts included in interest income, non-interest income, BaaS loan expense, non-interest expense, and the related balance sheet accounts were not recognized in accordance with U.S. generally accepted accounting principles, which required a restatement of the financial statements for the year ended December 31, 2023, and the interim quarterly periods in 2024 and 2023.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The company also said the corrections did not change consolidated net income for the affected periods, which is consistent with no disclosed cause for a net-income line change here.",
+    "evidence_ids": [
+     "ev-fc21e4ff1c",
+     "ev-2bce112a1a"
+    ],
+    "quote": "Neither of these misstatements had any impact on consolidated pre-tax or net income.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing excerpt specifically explaining any net income line-item correction, if one exists, for the 2024-09-30 period compared with the 2025-11-07 filing."
+  ],
+  "model_limitations": [
+   "The evidence supports a restatement context and says net income was unaffected, but it does not disclose a distinct explanation for a net income line correction.",
+   "Only the provided evidence was used; no external filings were consulted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2bce112a1a",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 12",
+   "locator": "ck1437958-20250314.htm#block=12;char=2657",
+   "text": "Similarly, related earnings releases, press releases, shareholder communications, investor presentations or other communications describing relevant portions of the Affected Financials should no longer be relied upon. The adjustments required to be made in the Affected Financials were as a result of errors identified during the Company\u2019s annual review process related to the preparation of its consolidated financial statements for the year ended December 31, 2024. The errors resulted in impacts to certain line items of the Company\u2019s income statement but did not impact the Company\u2019s net income or earnings per share for any of the Affected Periods. Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-fc21e4ff1c",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 13",
+   "locator": "ck1437958-20250314.htm#block=13;char=3512",
+   "text": "The Company made an adjustment to decrease interest and fees on loans with a corresponding decrease to BaaS loan expense as well as the related balance sheet accounts impacted. Reimbursement of expenses related to interchange fees associated with certain BaaS partners had not been appropriately accounted for under ASU 2014-09, Revenue from Contracts with Customers, where the Company acts as an agent. The Company should have been recording these transactions on a net basis as non-interest expense but reported the transaction gross as both non-interest income and non-interest expense. As a result, the Company made an adjustment to reduce reimbursement of expenses included under non-interest income with a corresponding decrease to point of sale expense under non-interest expense. Neither of these misstatements had any impact on consolidated pre-tax or net income.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-b62c10f334",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 500",
+   "locator": "ck1437958-20250930.htm#block=500;char=240926",
+   "text": "and (iii) a deficiency in the design of controls related to the proper presentation of BaaS partner interchange fees on point of sale transactions that conforms with the Company\u2019s adopted accounting policies. As a result, certain amounts included in interest income, non-interest income, BaaS loan expense, non-interest expense, and the related balance sheet accounts were not recognized in accordance with U.S. generally accepted accounting principles, which required a restatement of the financial statements for the year ended December 31, 2023, and the interim quarterly periods in 2024 and 2023. Remediation Plan Since identifying the material weaknesses, management, under the oversight of the Audit Committee has committed to remediate these deficiencies. The Company continues to execute on its remediation plan, which includes implementing controls to:",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 2,
+  "sec_requests": 1,
+  "input_tokens": 8752,
+  "output_tokens": 569,
+  "cost_usd": "0.0091245",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.276
+}

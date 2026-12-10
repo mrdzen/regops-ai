@@ -1,0 +1,145 @@
+{
+ "case_id": "E73",
+ "run_id": "E73-1b8f4a0994cb",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E73:0001628280-24-045033->0001628280-25-017767",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-70397000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-24-045033",
+   "form": "10-Q",
+   "filed": "2024-11-04"
+  },
+  "revised": {
+   "value": "-89996000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-25-017767",
+   "form": "10-K",
+   "filed": "2025-04-15"
+  },
+  "delta": "-19599000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-55433b3a2c"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 Form 10-K states that prior-period financial statements were restated because the Company identified errors and corrected them in the restated periods.",
+    "evidence_ids": [
+     "ev-4ebcbf610c",
+     "ev-2314b2c9f5"
+    ],
+    "quote": null,
+    "rejected_quote": "The Company has corrected the Misstatements, and has corrected certain other immaterial errors.",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The 2025 Form 10-K says the first, second, and third quarters of 2024 and 2023 were restated as part of the correction process.",
+    "evidence_ids": [
+     "ev-2314b2c9f5"
+    ],
+    "quote": "The Company has also restated interim period financial statements for the first, second and third quarters of 2024 and 2023 as a result of these errors.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 nine-month net loss presented in the restated 2025 Form 10-K is shown in the quarterly financial information table for the nine months ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-55433b3a2c"
+    ],
+    "quote": "Three Months Ended Nine Months Ended | September 30, 2024 (unaudited) September 30, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing note or footnote specifically explaining the cause of the net income (loss) change for the comparable nine-month period.",
+   "A direct narrative linking the net loss restatement to the specific line item change rather than the broader restatement language."
+  ],
+  "model_limitations": [
+   "The evidence shows restatement context, but it does not separately disclose the precise cause of the net income (loss) difference for the comparable period.",
+   "The explanation is limited to what is expressly stated in the cited filing excerpts."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-55433b3a2c",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 769",
+   "locator": "advm-20241231.htm#block=769;char=545621",
+   "text": "Three Months Ended Nine Months Ended | September 30, 2024 (unaudited) September 30, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | License revenue 1,000 \u2014 1,000 1,000 \u2014 1,000 | Operating expenses: | Research and development 20,439 \u2014 20,439 52,946 \u2014 52,946 | General and administrative 9,782 5,217 (a) 14,999 24,996 19,599 (a) (b) 44,595 | Total operating expenses 30,221 5,217 35,438 77,942 19,599 97,541 | Operating loss ( 29,221 ) ( 5,217 ) ( 34,438 ) ( 76,942 ) ( 19,599 ) ( 96,541 ) | Other income, net 2,087 \u2014 2,087 6,545 \u2014 6,545 | Net loss ( 27,134 ) ( 5,217 ) ( 32,351 ) ( 70,397 ) ( 19,599 ) ( 89,996 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 241 \u2014 241 198 \u2014 198 | Foreign currency translation adjustment 16 \u2014 16 7 \u2014 7 | Comprehensive loss ( 26,877 ) ( 5,217 ) ( 32,094 ) ( 70,192 ) ( 19,599 ) ( 89,791 ) | Net loss per share \u2014 basic and diluted ( 1.30 ) \u2014 ( 1.55 ) ( 3.63 ) \u2014 ( 4.64 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 20,876 \u2014 20,876 19,408 \u2014 19,408",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-2314b2c9f5",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 659",
+   "locator": "advm-20241231.htm#block=659;char=490828",
+   "text": "The Company has also restated interim period financial statements for the first, second and third quarters of 2024 and 2023 as a result of these errors. See Note 14 Quarterly Financial Information (Unaudited) for additional information on the restated interim financial statements for the first, second, and third quarters of 2024 and 2023. 103 Table of Contents As part of this restatement, the Company has corrected certain other immaterial errors. While these other errors are quantitatively and qualitatively immaterial, individually and in the aggregate, because the Company is restating its consolidated financial statements for material errors, the Company has corrected other immaterial errors as well. These adjustments are described in more detail in references (b) and (c) and elsewhere in the section titled \u201cOther Adjustments\u201d below .",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-4ebcbf610c",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 24",
+   "locator": "advm-20241231.htm#block=24;char=8379",
+   "text": "The previously issued financial statements included in the Affected Reports should no longer be relied upon. The Company does not intend to separately amend the Affected Reports. Accordingly, investors and other readers should rely only on the financial statements for the Restated Periods included in this Annual Report on Form 10-K and in any other future filings with the SEC (as applicable). Restatement of Financial Statements This Annual Report on Form 10-K includes restated financial statements for the Restated Periods. In these restated financial statements, the Company has corrected the Misstatements, and has corrected certain other immaterial errors.",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 9313,
+  "output_tokens": 422,
+  "cost_usd": "0.00888375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001628280-24-045033"
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.377
+}

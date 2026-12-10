@@ -1,0 +1,269 @@
+{
+ "case_id": "E56",
+ "run_id": "E56-f93b03a67acb",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E56:0001410578-24-002039->0001213900-25-100839",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-1061871",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001410578-24-002039",
+   "form": "10-Q",
+   "filed": "2024-11-19"
+  },
+  "revised": {
+   "value": "-1359371",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-100839",
+   "form": "10-Q/A",
+   "filed": "2025-10-21"
+  },
+  "delta": "-297500",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-cfd2ea8877",
+  "ev-1f74ab704a",
+  "ev-d0519a1a58"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the cause of the change: the amended filing says a liability for the Bridge Financing Note was understated by $200,000 because the lender made direct payments of expenses, which caused general and administrative expenses to be understated and net income to be overstated for the three and nine ",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The amendment states the net income overstatement was caused by understated general and administrative expenses from a bridge financing note lender making direct expense payments on the company\u2019s behalf; the correction amount matches the stated understatement and related restatement.",
+  "claims": [
+   {
+    "statement": "The restatement says the company found its Bridge Financing Note liability was understated because the lender directly paid company expenses, which caused general and administrative expenses to be understated and net income to be overstated for the nine months ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-a8ca5e3996",
+     "ev-1f74ab704a"
+    ],
+    "quote": "The Company identified that the liability for its Bridge Financing Note was understated by $ 200,000 as of September 30, 2024. The understatement resulted from the lender of the Bridge Financing Note making a direct payment of expenses on the Company\u2019s behalf.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing shows the nine-month 2024 net loss was restated from the originally reported amount to the revised amount because of a $297,500 adjustment to general and administrative expenses.",
+    "evidence_ids": [
+     "ev-d0519a1a58",
+     "ev-d0babc430b",
+     "ev-28380e3e1c"
+    ],
+    "quote": null,
+    "rejected_quote": "Unaudited Condensed Statement of Operations for the Nine Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 1,495,079 297,500 1,792,579 | Net loss ( 1,061,871 ( 297,500 ( 1,359,371",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The filing explains the mechanism of the misstatement, but does not separately quantify how much of the nine-month net income difference is attributable to each specific expense item beyond the disclosed adjustment.",
+   "No evidence in the provided record identifies any additional cause for the revised net income beyond the understated expenses tied to the bridge financing note payment."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-cfd2ea8877",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 83",
+   "locator": "ea0248943-10qa1_chain1.htm#block=83;char=47409",
+   "text": "Unaudited Condensed Statement of Operations for the Three Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 421,658 297,500 719,158 | Loss from operations ( 451,658 ( 297,500 ( 749,158 | Net income 623,976 ( 297,500 326,476 | Basic and diluted net income (loss) per share, redeemable shares 0.09 ( 0.04 0.05 | Basic and diluted net income (loss) per share, nonredeemable shares 0.09 ( 0.04 0.05",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-28380e3e1c",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 27",
+   "locator": "ea0248943-10qa1_chain1.htm#block=27;char=6662",
+   "text": "For the Nine Months Ended | September 30, | 2024 2023 | (As Restated) | Cash Flows from Operating Activities: | Net (loss) income ( 1,359,371 4,141,812 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Change in fair value of derivative liabilities 108,040 ( 451,707 | Change in fair value of convertible note - related party \u2014 ( 66,794 | Change in fair value of contingently issuable private placement warrants 5,635 \u2014 | Income from investments held in Trust Account ( 636,883 ( 4,826,979 | Changes in operating assets and liabilities: | Prepaid expenses ( 53,598 245,825 | Accounts payable 757,828 103,854 | Accrued expenses 551,841 26,294 | Net cash used in operating activities ( 626,508 ( 827,695 | Cash Flows from Investing Activities: | Cash withdrawn from Trust Account in connection with redemption 34,530,235 197,854,025 | Cash deposited in Trust Account ( 47,500 \u2014 | Net cash provided by investing activities 34,482,735 197,854,025 | Cash Flows from Financing Activities: | Proceeds received from Sponsor for Trust Account contribution 47,500 \u2014 | Proceeds from convertible note \u2013 related party \u2014 744,600 | Proceeds from Exchange Note 188,000 \u2014 | Proceeds from bridge financing note 863,235 \u2014 | Redemption of Class A ordinary shares ( 34,530,235 ( 197,854,025 | Net cash used in financing activities ( 33,431,500 ( 197,109,425 | Net change in cash 424,727 ( 83,095 | Cash \u2014 beginning of the period 3,898 116,320 | Cash \u2014 end of the period 428,625 33,2",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-d0babc430b",
+   "accession": "0001410578-24-002039",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 26",
+   "locator": "cbrgu-20240930x10q.htm#block=26;char=3320",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b For the Nine Months Ended | \u200b \u200b September 30, | \u200b \u200b 2024 2023 | Cash Flows from Operating Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Net (loss) income \u200b ( 1,061,871 ) \u200b 4,141,812 | Adjustments to reconcile net (loss) income to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b | Change in fair value of derivative liabilities \u200b \u200b 108,040 \u200b \u200b ( 451,707 ) | Change in fair value of convertible note - related party \u200b \u200b \u2014 \u200b \u200b ( 66,794 ) | Change in fair value of contingently issuable private placement warrants \u200b \u200b 5,635 \u200b \u200b \u2014 | Income from investments held in Trust Account \u200b \u200b ( 636,883 ) \u200b \u200b ( 4,826,979 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b | Prepaid expenses \u200b \u200b ( 151,098 ) \u200b \u200b 245,825 | Accounts payable \u200b \u200b 448,886 \u200b \u200b 103,854 | Accrued expenses \u200b \u200b 551,841 \u200b 26,294 | Net cash used in operating activities \u200b \u200b ( 735,450 ) \u200b ( 827,695 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Investing Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Cash withdrawn from Trust Account in connection with redemption \u200b \u200b 34,530,235 \u200b \u200b 197,854,025 | Cash deposited in Trust Account \u200b \u200b ( 47,500 ) \u200b \u200b \u2014 | Net cash provided by investing activities \u200b \u200b 34,482,735 \u200b \u200b 197,854,025 | \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Financing Activities: \u200b \u200b \u200b \u200b \u200b | Proceeds received from Sponsor for Trust Account contribution \u200b \u200b 47,500 \u200b \u200b \u2014 | Proceeds from convertible note \u2013 related party \u200b \u200b \u2014 \u200b 744,600 | Proceeds from Exchange Note \u200b \u200b 296,942 \u200b \u2014 | Proceeds from bridge financing note \u200b \u200b 863,235 \u200b \u200b \u2014 | Redemption of Class A ordin",
+   "sha256": "eeee40d380e5ed09b15b63fedd9db0b6a25ac73c593def4c199f1dd8079ce6bc"
+  },
+  {
+   "evidence_id": "ev-1f74ab704a",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A text block 80",
+   "locator": "ea0248943-10qa1_chain1.htm#block=80;char=46487",
+   "text": "Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024. As a result, the Company did not adhere to ASC 340-10 guidance. The impact of the misstatements discussed above affects the unaudited condensed interim financial statements as of September 30, 2024 and for the three and nine month period then ended. The restatement had no impact on the Company\u2019s cash position or investments held in the Trust Account. The Company concluded that the impact of correcting for this misstatement, specifically the impact to total expenses, net income and earnings (loss) per share, on the aforementioned unaudited condensed interim financial statements is material.",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-d0519a1a58",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 84",
+   "locator": "ea0248943-10qa1_chain1.htm#block=84;char=47421",
+   "text": "Unaudited Condensed Statement of Operations for the Nine Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 1,495,079 297,500 1,792,579 | Loss from operations ( 1,585,079 ( 297,500 ( 1,882,579 | Net loss ( 1,061,871 ( 297,500 ( 1,359,371 | Basic and diluted net loss per share, redeemable shares ( 0.15 ( 0.04 ( 0.19 | Basic and diluted net loss per share, nonredeemable shares ( 0.15 ( 0.04 ( 0.19",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-a8ca5e3996",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A text block 79",
+   "locator": "ea0248943-10qa1_chain1.htm#block=79;char=45622",
+   "text": "Note 2 \u2014 Restatement of Previously Issued Financial Statements Management determined it should restate its previously reported unaudited condensed interim financial statements for the as of and the three and nine months ended September 30, 2024. The Company identified that the liability for its Bridge Financing Note was understated by $ 200,000 as of September 30, 2024. The understatement resulted from the lender of the Bridge Financing Note making a direct payment of expenses on the Company\u2019s behalf. Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024. As a result, the Company did not adhere to ASC 405-10 guidance. 12 Additionally, the Company identified that prepaid expenses was overstated by $ 97,500 as of September 30, 2024.",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-41b5bdf58f",
+   "accession": "0001410578-24-002039",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 20",
+   "locator": "cbrgu-20240930x10q.htm#block=20;char=2765",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b For the Three Months Ended \u200b For the Nine Months Ended | \u200b \u200b September 30, \u200b September 30, | \u200b 2024 2023 2024 2023 | General and administrative expenses \u200b 421,658 \u200b 170,242 \u200b 1,495,079 \u200b 933,668 | General and administrative expenses - related party \u200b \u200b 30,000 \u200b \u200b 90,000 \u200b \u200b 90,000 \u200b \u200b 270,000 | Loss from operations \u200b \u200b ( 451,658 ) \u200b \u200b ( 260,242 ) \u200b \u200b ( 1,585,079 ) \u200b \u200b ( 1,203,668 ) | Other income (expense): \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Change in fair value of derivative liabilities \u200b \u200b 882,000 \u200b \u200b ( 790,817 ) \u200b \u200b ( 108,040 ) \u200b \u200b 451,707 | Change in fair value of convertible note - related party \u200b \u200b \u2014 \u200b \u200b 3,640 \u200b \u200b \u2014 \u200b \u200b 66,794 | Change in fair value of contingently issuable private placement warrants \u200b \u200b 46,000 \u200b \u200b \u2014 \u200b \u200b ( 5,635 ) \u200b \u200b \u2014 | Income from investments held in Trust Account \u200b \u200b 147,634 \u200b \u200b 575,592 \u200b \u200b 636,883 \u200b \u200b 4,826,979 | Total other income (expense), net \u200b \u200b 1,075,634 \u200b \u200b ( 211,585 ) \u200b \u200b 523,208 \u200b \u200b 5,345,480 | Net income (loss) \u200b 623,976 \u200b ( 471,827 ) \u200b ( 1,061,871 ) \u200b 4,141,812 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Weighted average shares outstanding of redeemable shares, basic and diluted \u200b 1,006,683 \u200b 4,151,134 \u200b 1,454,251 \u200b 13,610,089 | Basic and diluted net income (loss) per share, redeemable shares \u200b 0.09 \u200b ( 0.05 ) \u200b ( 0.15 ) \u200b 0.21 | Weighted average shares outstanding of nonredeemable shares, basic and diluted \u200b \u200b 5,750,000 \u200b \u200b 5,750,000 \u200b \u200b 5,750,000 \u200b \u200b 5,750,000 | Basic and diluted net income (loss) per share, nonredeemable shares \u200b 0.0",
+   "sha256": "eeee40d380e5ed09b15b63fedd9db0b6a25ac73c593def4c199f1dd8079ce6bc"
+  },
+  {
+   "evidence_id": "ev-1bf2cc6952",
+   "accession": "0001410578-24-002039",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 219",
+   "locator": "cbrgu-20240930x10q.htm#block=219;char=129790",
+   "text": "Income and losses are shared pro rata between the two classes of shares. Net income per ordinary share is calculated by dividing the net income by the weighted average shares of ordinary shares outstanding for the respective period. The calculation of diluted net income does not consider the effect of the warrants underlying the Units sold in the Initial Public Offering (including the consummation of the over-allotment) and the Private Placement Warrants to purchase an aggregate of 22,050,000 Class A ordinary shares in the calculation of diluted income per share, because their inclusion would be anti-dilutive under the treasury stock method. As a result, diluted net income per share is the same as basic net income per share for the three and nine months ended September 30, 2024 and 2023.",
+   "sha256": "eeee40d380e5ed09b15b63fedd9db0b6a25ac73c593def4c199f1dd8079ce6bc"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 25468,
+  "output_tokens": 802,
+  "cost_usd": "0.02271000",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-a8ca5e3996",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-41b5bdf58f",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-1bf2cc6952",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-100839",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-100839",
+     "terms": [
+      "restated",
+      "net income",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001410578-24-002039",
+     "terms": [
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-100839",
+       "document": "ea0248943-10qa1_chain1.htm",
+       "block": 79
+      },
+      {
+       "accession": "0001213900-25-100839",
+       "document": "ea0248943-10qa1_chain1.htm",
+       "block": 83
+      },
+      {
+       "accession": "0001410578-24-002039",
+       "document": "cbrgu-20240930x10q.htm",
+       "block": 20
+      },
+      {
+       "accession": "0001410578-24-002039",
+       "document": "cbrgu-20240930x10q.htm",
+       "block": 219
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.195
+}

@@ -1,0 +1,162 @@
+{
+ "case_id": "E71",
+ "run_id": "E71-dfe4be5dcb30",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E71:0000950170-25-047695->0001193125-26-116169",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-102818000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-047695",
+   "form": "10-K",
+   "filed": "2025-03-31"
+  },
+  "revised": {
+   "value": "-103359000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-26-116169",
+   "form": "10-K",
+   "filed": "2026-03-19"
+  },
+  "delta": "-541000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-f56c55d2d2"
+ ],
+ "limitations": [],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "quoted",
+  "summary": "The 2024 net loss was corrected in the later filing, but the filing does not disclose the specific underlying cause for the net income (loss) line itself in the provided evidence.",
+  "claims": [
+   {
+    "statement": "The later 10-K revises 2024 net income (loss) to (103,359) from the previously reported (102,818).",
+    "evidence_ids": [
+     "ev-f56c55d2d2"
+    ],
+    "quote": "Net loss ( 102,818 ( 541 ( 103,359 | Basic and diluted net loss per share ( 4.26 ( 0.02 ( 4.28",
+    "support": "quoted"
+   },
+   {
+    "statement": "The revised 2024 net income (loss) appears in the 2026 10-K presentation of the year ended December 31, 2024.",
+    "evidence_ids": [
+     "ev-01a3866232",
+     "ev-0b93cf0604"
+    ],
+    "quote": "Year Ended December 31, | 2025 2024 | Numerator: | Net income (loss) 51,305 ( 103,359",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company states it corrected a prior-period error in the annual financial statements for 2024, but the provided evidence does not specify that this error was the direct cause of the net income (loss) line change.",
+    "evidence_ids": [
+     "ev-b30f73c637"
+    ],
+    "quote": "The Company evaluated the error and concluded that it was not material to the previously issued financial statements. However, the Company has elected to correct the error by revising the annual financial statements",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explaining the specific reason for the 2024 net income (loss) revision.",
+   "A direct note tying the 2024 net loss change to the restatement adjustment on the income statement line."
+  ],
+  "model_limitations": [
+   "Only the provided evidence was used; the exact cause of the revised net income (loss) line is not disclosed in the excerpts.",
+   "The report reflects a correction in comparable context, not an independently verified causal explanation."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-01a3866232",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 506",
+   "locator": "spir-20251231.htm#block=506;char=315011",
+   "text": "Year Ended December 31, | 2025 2024 | Numerator: | Net income (loss) 51,305 ( 103,359 | Income allocated to participating Securities Purchase Agreement Warrants ( 111 \u2014 | Basic net income (loss) attributable to common stockholders 51,194 ( 103,359 | Removal of mark-to-market adjustment for 2022 Blue Torch Warrants ( 1,472 \u2014 | Removal of mark-to-market adjustment for 2023 Blue Torch Warrants ( 2,135 \u2014 | Adjustment to income allocated to participating Securities Purchase Agreement Warrants ( 6 \u2014 | Dilutive net income (loss) attributable to common stockholders 47,581 ( 103,359 | Denominator: | Weighted-average Class A common stock outstanding - basic 30,910,259 24,159,770 | Effect of dilutive securities: | Stock Options 91,944 \u2014 | RSUs 715,953 \u2014 | 2022 Blue Torch Warrants 98,339 \u2014 | 2023 Blue Torch Warrants 134,355 \u2014 | Weighted-average Class A common stock outstanding - diluted 31,950,850 24,159,770 | Class A common stock: | Net income (loss) per share - basic 1.66 ( 4.28 | Net income (loss) per share - diluted 1.49 ( 4.28",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-0b93cf0604",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 312",
+   "locator": "spir-20251231.htm#block=312;char=209742",
+   "text": "Year Ended December 31, | 2025 2024 | Cash flows from operating activities | Net income (loss) 51,305 ( 103,359 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Depreciation and amortization 12,405 21,729 | Stock-based compensation 18,702 19,990 | Amortization of operating lease right-of-use assets 3,084 4,843 | Change in fair value of warrant liabilities ( 3,193 5,254 | Change in fair value of contingent earnout liability ( 1,455 1,235 | Issuance of stock warrants \u2014 2,399 | Loss on decommissioned satellites and disposal of assets 9,281 4,023 | Loss on extinguishment of debt 12,008 \u2014 | Gain on sale of a business ( 154,305 \u2014 | Transaction costs on sale of a business ( 23,744 \u2014 | Other, net 2,349 4,199 | Changes in operating assets and liabilities: | Accounts receivable, net 8,915 ( 5,034 | Contract assets ( 846 3,119 | Other current assets ( 2,936 12,445 | Other long-term assets 1,361 1,954 | Accounts payable 1,607 2,649 | Contract liabilities 2,899 2,748 | Other accrued expenses 5,117 8,073 | Operating lease liabilities ( 2,375 ( 4,720 | Other long-term liabilities ( 8 \u2014 | Net cash used in operating activities ( 59,829 ( 18,453 | Cash flows from investing activities | Purchases of short-term investments ( 120,479 ( 30,147 | Maturities of short-term investments 65,500 42,497 | Purchase of property and equipment ( 32,776 ( 26,581 | Proceeds from sale of a business, net of cash 238,948 \u2014 | Net cash provided by (used in) investing activitie",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-f56c55d2d2",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 320",
+   "locator": "spir-20251231.htm#block=320;char=214112",
+   "text": "Year Ended December 31, 2024 | Consolidated Statements of Operations As Previously Reported Adjustments Revised | Cost of revenue 70,560 16 70,576 | Gross profit 39,891 ( 16 39,875 | Research and development 29,188 49 29,237 | Sales and marketing 22,220 476 22,696 | Total operating expenses 108,625 525 109,150 | Loss from operations ( 68,734 ( 541 ( 69,275 | Loss before income taxes ( 102,659 ( 541 ( 103,200 | Net loss ( 102,818 ( 541 ( 103,359 | Basic and diluted net loss per share ( 4.26 ( 0.02 ( 4.28",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-b30f73c637",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K text block 317",
+   "locator": "spir-20251231.htm#block=317;char=213157",
+   "text": "This also resulted in an understatement of additional paid-in capital at December 31, 2024. The Company evaluated the error and concluded that it was not material to the previously issued financial statements. However, the Company has elected to correct the error by revising the annual financial statements as of and for the year ended December 31, 2024 in this Annual Report on Form 10-K. This error had no impact on the consolidated statements of changes in stockholders\u2019 equity or statements of comprehensive loss for the year ended December 31, 2024, other than the impact to net loss for the period. The error also had no impact on total cash flows from operating, investing, or financing activities for the year ended December 31, 2024. 59 Spire Global, Inc.",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  }
+ ],
+ "agent": {
+  "cycles": 2,
+  "tool_calls": 2,
+  "sec_requests": 0,
+  "input_tokens": 14030,
+  "output_tokens": 484,
+  "cost_usd": "0.0127005",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0000950170-25-047695"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001193125-26-116169"
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.793
+}

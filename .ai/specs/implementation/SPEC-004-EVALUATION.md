@@ -356,6 +356,9 @@ today's code is a seen figure, used only as a prior):
 | 2 | 2.4 case file | done | `cases_eval4.json` committed before any run; harness test; 67 uncached SEC requests for selection (counter 1,133) |
 | 3 | 3.1 blind golden | done | brief, three annotators (G1 E50–E62, G2 E63–E75, G3 E76–E79 and controls), `golden_parts/`, merged `golden.json`; 19 confirmed, 18 no correction, 1 insufficient; 117 SEC requests |
 | 3 | 3.2 format check | done | ran in a scratch helper, not the scorer (`src/` is frozen; the loader checks statuses only); no problem found |
+| 4 | 4.1–4.4 blind runs | done | A, A-1.2, B1, C1, B2, C2, B3, C3: all exit 0, 38 files, no error file (no re-run); model $2.974 of the $10 cap; 405 SEC requests (counter 1,668) |
+| 5 | 5.1 score | done | all eight runs scored; A 20/38, C 21/38 in every run, 0 wrong anywhere; criterion held (E65); ADR threshold not triggered (15/38) |
+| 5 | 5.2 hand scoring | in progress | causes drafted (140 claims; quoted not supporting B1 3/65, C1 2/44), search misses (E58, E62: rule_refused), refusal classes done; product-owner spot-check pending |
 
 ## Done Criteria
 
@@ -371,6 +374,8 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phase 5.1 done and 5.2 drafted: scores, summary, RESULTS.md, cause scores; spot-check pending
+- Phase 4 done: eight blind runs, no errors, $2.974 model spend
 - Phase 3 done: blind golden answers for 38 cases; the 3.2 format check ran in a scratch helper because `src/` is
   frozen
 - Model spend cap: $10 for all B and C runs, checked by hand between runs from each log's `batch cost` line

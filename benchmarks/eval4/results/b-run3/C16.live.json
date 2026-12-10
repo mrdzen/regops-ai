@@ -1,0 +1,68 @@
+{
+ "case_id": "C16",
+ "run_id": "C16-53a3544ba4c0",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "deterministic",
+ "routing": "deterministic",
+ "routing_reason": "baseline no_correction_found: new passages cannot change it; no model call",
+ "goal": "none",
+ "baseline_status": "no_correction_found",
+ "status": "no_correction_found",
+ "status_changed_by": null,
+ "comparison_id": "C16:0001558370-25-000862->0001104659-26-013380",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "400892000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001558370-25-000862",
+   "form": "10-K",
+   "filed": "2025-02-12"
+  },
+  "revised": {
+   "value": "400892000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001104659-26-013380",
+   "form": "10-K",
+   "filed": "2026-02-11"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [],
+ "stop_reason": "deterministic_path",
+ "stop_detail": "no_correction_found",
+ "cause": {
+  "label": "unknown",
+  "summary": null,
+  "claims": [],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [],
+  "note": null
+ },
+ "evidence": [],
+ "agent": {
+  "cycles": 0,
+  "tool_calls": 0,
+  "sec_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": "0",
+  "prices_known": true,
+  "model_calls_made": false,
+  "findings": [],
+  "tool_log": []
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 0.634
+}

@@ -1,0 +1,168 @@
+{
+ "case_id": "E76",
+ "run_id": "E76-a53887435732",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-5805310",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-096778",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-6085710",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001013762-25-004108",
+   "form": "10-K",
+   "filed": "2025-03-28"
+  },
+  "delta": "-280400",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-66a19d1523"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2024 nine-month net loss was revised in the later filing\u2019s restated quarterly table, where the \u201cAs Restated\u201d amount differs from \u201cAs Previously Reported.\u201d",
+    "evidence_ids": [
+     "ev-66a19d1523"
+    ],
+    "quote": "NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE:",
+    "support": "quoted"
+   },
+   {
+    "statement": "The later filing identifies the restatement impact as affecting research and development expense in the nine-month 2024 period, which is the disclosed line-item adjustment associated with the revised net loss context.",
+    "evidence_ids": [
+     "ev-66a19d1523"
+    ],
+    "quote": null,
+    "rejected_quote": "Research and development expense 1,929,741 280,400 2,210,141 | Total operating expenses 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The later filing also presents the same restated 2024 year-to-date net loss in its cash flow reconciliation, confirming the revised amount is carried through the filing.",
+    "evidence_ids": [
+     "ev-de85c3f444"
+    ],
+    "quote": "CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 8,188,300 ( 8,106,122 | Adjustments to reconcile net loss to net cash used in operating activities:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct disclosure explaining why the net income (loss) changed, beyond the restatement impacts shown in the tables."
+  ],
+  "model_limitations": [
+   "The evidence shows restatement impacts but does not explicitly state the narrative cause of the net loss revision.",
+   "The cited tables support the revised reported amount and the affected line item, but not a separate causal explanation."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-66a19d1523",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 622",
+   "locator": "ea0233805-10k_hoth.htm#block=622;char=283569",
+   "text": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS ( 2,132,253 ( 96,964 ( 2,229,217 ( 5,832,250 ( 280,400 ( 6,112,650 | NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.31 ( 0.01 ( 0.32 ( 0.96 ( 0.05 ( 1.00 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,129,563 ( 96,964 ( 2,226,527 ( 5,806,954 ( 280,400 ( 6,087,354",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-de85c3f444",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 451",
+   "locator": "ea0233805-10k_hoth.htm#block=451;char=211830",
+   "text": "For the Year Ended | December 31, | 2024 2023 | (As Restated) | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 8,188,300 ( 8,106,122 | Adjustments to reconcile net loss to net cash used in operating activities: | Gain on termination of license agreement - ( 275,000 | Stock-based compensation 804,277 216,428 | Unrealized loss on marketable securities - 209,320 | Change in fair value of investment in joint ventures 581 ( 4,400 | Changes in operating assets and liabilities: | Prepaid expenses 252,178 213,432 | Accounts payable and accrued expenses 153,013 ( 700,752 | NET CASH USED IN OPERATING ACTIVITIES ( 6,978,251 ( 8,447,094 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from issuance of common stock, common stock warrants and prefunded warrants, net of offering costs 1,060,719 11,314,998 | Proceeds from exercise of warrants, net of issuance costs 3,682,300 2,355 | NET CASH PROVIDED BY FINANCING ACTIVITIES 4,743,019 11,317,353 | NET (DECREASE) INCREASE IN CASH AND CASH EQUIVALENTS ( 2,235,232 2,870,259 | Effect of exchange rate changes on cash and cash equivalents ( 18,197 ( 6,518 | CASH AND CASH EQUIVALENTS - beginning of year 9,292,352 6,428,611 | CASH AND CASH EQUIVALENTS - end of year 7,038,923 9,292,352 | NON-CASH INVESTING AND FINANCING ACTIVITIES: | ROU assets obtained in exchange for lease liability - 59,698",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 0,
+  "input_tokens": 9199,
+  "output_tokens": 563,
+  "cost_usd": "0.00943275",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "as previously reported",
+      "restatement impacts",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.177
+}

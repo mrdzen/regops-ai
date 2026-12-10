@@ -1,0 +1,246 @@
+{
+ "case_id": "E62",
+ "run_id": "E62-2f8dd8a7b4bf",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E62:0001477932-25-001046->0001477932-25-007261",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-687143",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001477932-25-001046",
+   "form": "10-Q",
+   "filed": "2025-02-14"
+  },
+  "revised": {
+   "value": "-724119",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001477932-25-007261",
+   "form": "10-Q/A",
+   "filed": "2025-09-30"
+  },
+  "delta": "-36976",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the restatement, but not a passage specifically correcting the net income (loss) line itself in the statements of operations. The amendment explains the restatement was to correct revenue, accounts receivable, and deferred revenue assumptions, and the cash flow statement sh",
+ "cause": {
+  "label": "quoted",
+  "summary": "The restated filing says the December 31, 2024 interim statements were corrected for misstatements in revenue recognition, accounts receivable, and deferred revenue, and the net loss changed by the restatement adjustment shown in the reconciliation table.",
+  "claims": [
+   {
+    "statement": "The amended 10-Q says the December 31, 2024 interim financial statements were restated because of misstatements affecting revenue recognition, accounts receivable, and deferred revenue.",
+    "evidence_ids": [
+     "ev-20fffe08ee",
+     "ev-13e8e96a4f"
+    ],
+    "quote": "to correct misstatements for certain assumptions used to report accounts receivable, deferred revenue and revenue recognized.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restatement reconciliation shows the net loss for the three months ended December 31, 2024 was adjusted in the amended filing.",
+    "evidence_ids": [
+     "ev-6dc1fa6eaa"
+    ],
+    "quote": "Net loss three months ended December, 2024 ( 687,143 ( 36,976 ( 724,119",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct narrative explanation linking the net loss change specifically to the individual restatement items beyond the reconciliation table.",
+   "Evidence showing which of the corrected revenue-recognition, accounts-receivable, or deferred-revenue items specifically drove the net loss adjustment."
+  ],
+  "model_limitations": [
+   "The evidence supports that a restatement occurred and quantifies the change, but it does not fully isolate the causal mechanism for the net loss difference."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-13e8e96a4f",
+   "accession": "0001477932-25-007261",
+   "url": "https://www.sec.gov/Archives/edgar/data/1383088/000147793225007261/cyca_10qa.htm",
+   "filed": "2025-09-30",
+   "section": "10-Q/A text block 147",
+   "locator": "cyca_10qa.htm#block=147;char=61901",
+   "text": "NOTE 13 - RESTATEMENT OF PREVIOUSLY ISSUED UNAUDITED INTERIM CONDENSED FINANCIAL STATEMENTS Restatement Background On July 8, 2025, the Company's management, upon the recommendation of the Board of Directors, concluded that the Company\u2019s previously issued unaudited interim condensed financial statements as of and for the three months ended December 31, 2024, should no longer be relied upon due to an error described below, and that such financial statements should be restated. The Company evaluated the materiality of the error both qualitatively and quantitatively in accordance with Staff Accounting Bulletin (\u201cSAB\u201d) No. 99, Materiality and SAB No.",
+   "sha256": "dcc60fbfc1afa4e70b144d1167b68a399aa422cdf4edd413e91df1a92e97360d"
+  },
+  {
+   "evidence_id": "ev-20fffe08ee",
+   "accession": "0001477932-25-007261",
+   "url": "https://www.sec.gov/Archives/edgar/data/1383088/000147793225007261/cyca_10qa.htm",
+   "filed": "2025-09-30",
+   "section": "10-Q/A text block 13",
+   "locator": "cyca_10qa.htm#block=13;char=2438",
+   "text": "Explanatory Note Cytta Corp (referred to herein as the \"Company,\" \"Cytta\" we,\" \"us,\" or \"our\") is filing this Amendment No. 1 on Form 10-Q (this \"Amendment No. 1\") to amend our Quarterly Report on Form 10-Q for the three ended December 31, 2024, initially filed with the Securities and Exchange Commission (the \u201cSEC\u201d) on February 14, 2025 (\"Original 10-Q\u201d). Background of Restatement The purpose of this Amendment No. 1 is to restate amounts included in the Company's previously issued financial statements as of and for the three months ended December 31, 2024, to correct misstatements for certain assumptions used to report accounts receivable, deferred revenue and revenue recognized. The restatement had no impact on total net cash flows from operating, investing or financing activities.",
+   "sha256": "dcc60fbfc1afa4e70b144d1167b68a399aa422cdf4edd413e91df1a92e97360d"
+  },
+  {
+   "evidence_id": "ev-6dc1fa6eaa",
+   "accession": "0001477932-25-007261",
+   "url": "https://www.sec.gov/Archives/edgar/data/1383088/000147793225007261/cyca_10qa.htm",
+   "filed": "2025-09-30",
+   "section": "10-Q/A table block 150",
+   "locator": "cyca_10qa.htm#block=150;char=63976",
+   "text": "Description As initially reported Adjustment Restated | Current assets 1,713,526 230,835 1,482,691 | Total assets 1,789,208 230,835 1,558,373 | Current and total liabilities 2,713,795 193,859 2,519,936 | Total shareholder's deficit ( 37,555,035 ( 36,976 ( 37,592,011 | Revenues for the three months ended December 31, 2024 38,225 ( 36,976 1,249 | Net loss three months ended December, 2024 ( 687,143 ( 36,976 ( 724,119 | Loss per share, basic and diluted ( 0.00 ( 0.00 ( 0.00",
+   "sha256": "dcc60fbfc1afa4e70b144d1167b68a399aa422cdf4edd413e91df1a92e97360d"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 32579,
+  "output_tokens": 883,
+  "cost_usd": "0.02840775",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "as initially reported",
+      "restated",
+      "December 31, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "net loss",
+      "December 31, 2024",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "restatement",
+      "net loss",
+      "December 31, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "previously reported",
+      "net loss",
+      "December 31, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-007261",
+     "document": "cyca_10qa.htm",
+     "terms": [
+      "as restated",
+      "net loss",
+      "December 31, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001477932-25-007261",
+       "document": "cyca_10qa.htm",
+       "block": 17
+      },
+      {
+       "accession": "0001477932-25-007261",
+       "document": "cyca_10qa.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001477932-25-007261",
+       "document": "cyca_10qa.htm",
+       "block": 34
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.969
+}

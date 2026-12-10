@@ -1,0 +1,1173 @@
+{
+ "report": {
+  "case_id": "E59",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:13:27+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E59:0000950170-24-024250->0000950170-25-039541",
+  "confirming_evidence_ids": [
+   "ev-e06df2efeb",
+   "ev-f77eec1d9b",
+   "ev-91887da0e2"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E59:0000950170-24-024250->0000950170-25-039541",
+   "case_id": "E59",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001802156",
+    "entity": "Xponential Fitness, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-903000",
+    "raw_value": "-903000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-24-024250",
+     "form": "10-K",
+     "filed": "2024-03-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017024024250/xpof-20231231_htm.xml",
+     "locator": "xbrl:xpof-20231231_htm.xml#F_ba637713-1589-4372-943f-1a731e092edd",
+     "sha256": "2b787e00d1d9d9a192b9f7d29b7c236732df9abe0a823707ebaf9d4ad31d5b27",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001802156",
+    "entity": "Xponential Fitness, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4001000",
+    "raw_value": "-4001000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-039541",
+     "form": "10-K",
+     "filed": "2025-03-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+     "locator": "xbrl:xpof-20241231_htm.xml#F_03ac5128-a61e-4998-8a89-0c97ff39a628",
+     "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-3098000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000950170-25-039541"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-903000",
+   "raw_value": "-903000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-24-024250:None",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4001000",
+   "raw_value": "-4001000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-039541:None",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4001000",
+   "raw_value": "-4001000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001802156-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001802156-26-000016:CY2023",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1713000",
+   "raw_value": "-1713000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-24-024250:None",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-6443000",
+   "raw_value": "-6443000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-039541:None",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-6443000",
+   "raw_value": "-6443000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001802156-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802156.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001802156-26-000016:CY2023",
+    "sha256": "2082957a09e26d9c23e4ba0673748fde7c333955d555f93a936202859dbb8d43",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-903000",
+   "raw_value": "-903000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017024024250/xpof-20231231_htm.xml",
+    "locator": "xbrl:xpof-20231231_htm.xml#F_ba637713-1589-4372-943f-1a731e092edd",
+    "sha256": "2b787e00d1d9d9a192b9f7d29b7c236732df9abe0a823707ebaf9d4ad31d5b27",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-903000",
+   "raw_value": "-903000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017024024250/xpof-20231231_htm.xml",
+    "locator": "xbrl:xpof-20231231_htm.xml#F_44168608-f603-4074-b5f9-e4d429dcbe73",
+    "sha256": "2b787e00d1d9d9a192b9f7d29b7c236732df9abe0a823707ebaf9d4ad31d5b27",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-810000",
+   "raw_value": "-810000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017024024250/xpof-20231231_htm.xml",
+    "locator": "xbrl:xpof-20231231_htm.xml#F_9b0d6b28-0cec-446b-a0aa-c7bdc77df75a",
+    "sha256": "2b787e00d1d9d9a192b9f7d29b7c236732df9abe0a823707ebaf9d4ad31d5b27",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1713000",
+   "raw_value": "-1713000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-024250",
+    "form": "10-K",
+    "filed": "2024-03-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017024024250/xpof-20231231_htm.xml",
+    "locator": "xbrl:xpof-20231231_htm.xml#F_bde137fb-4dbf-4872-a295-fa5da12d86da",
+    "sha256": "2b787e00d1d9d9a192b9f7d29b7c236732df9abe0a823707ebaf9d4ad31d5b27",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1713000 includes noncontrolling interest -810000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-6443000",
+   "raw_value": "-6443000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_901172b0-0b97-447a-94fd-5acb609cd5a1",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -6443000 includes noncontrolling interest -2442000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-903000",
+   "raw_value": "-903000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_8437f442-d58f-4ff0-843f-1221feecca38[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3098000",
+   "raw_value": "-3098000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_e5203325-310d-4f36-87fc-d444a142f318[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4001000",
+   "raw_value": "-4001000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_03ac5128-a61e-4998-8a89-0c97ff39a628",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-903000",
+   "raw_value": "-903000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_90241d06-2ec0-4e68-9eec-9e5fe6ef720e[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-810000",
+   "raw_value": "-810000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_c0cc1b6b-bb26-4dd8-af06-d765692b3d97[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1713000",
+   "raw_value": "-1713000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_49fe3438-1edb-48df-8073-cc98daab21cc[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1713000 includes noncontrolling interest -810000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3098000",
+   "raw_value": "-3098000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_3d0c6e62-92d5-4305-9a6e-617c4f4f6d1f[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1632000",
+   "raw_value": "-1632000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_97e2512e-b90c-4c8a-98cd-cc807cbab066[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4730000",
+   "raw_value": "-4730000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_ea273dad-d6c9-4349-8447-370a74dddc6e[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4730000 includes noncontrolling interest -1632000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4001000",
+   "raw_value": "-4001000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_cf4c91a1-0fdf-4a1b-a7d2-2973cc95e457",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001802156",
+   "entity": "Xponential Fitness, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2442000",
+   "raw_value": "-2442000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-039541",
+    "form": "10-K",
+    "filed": "2025-03-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231_htm.xml",
+    "locator": "xbrl:xpof-20241231_htm.xml#F_8c5fbbf8-e457-4297-8848-013cac64cac9",
+    "sha256": "97778fcf92528edbefd8ad622e112919ffb12f5f249bea94e6b1922e2e521dd5",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-db4e70993d",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 504",
+   "locator": "xpof-20241231.htm#block=504;char=355863",
+   "text": "Years Ended December 31, | 2024 2023 2022 | (As Corrected) (As Corrected) | Revenue, net: | Franchise revenue 174,524 143,247 115,026 | Equipment revenue 54,199 56,454 43,461 | Merchandise revenue 27,174 33,275 25,978 | Franchise marketing fund revenue 33,986 27,292 20,384 | Other service revenue 30,463 57,669 38,350 | Total revenue, net 320,346 317,937 243,199 | Operating costs and expenses: | Costs of product revenue 59,477 60,331 46,451 | Costs of franchise and service revenue 21,806 15,985 18,447 | Selling, general and administrative expenses (Note 11) 176,854 168,863 126,278 | Impairment of goodwill and other assets 62,551 16,750 3,656 | Depreciation and amortization 17,713 16,883 15,315 | Marketing fund expense 26,673 22,683 17,290 | Acquisition and transaction expenses (income) 8,886 ( 18,464 2,438 | Total operating costs and expenses 373,960 283,031 229,875 | Operating income (loss) ( 53,614 34,906 13,324 | Other expense (income): | Interest income ( 1,824 ( 1,611 ( 1,805 | Interest expense 46,250 38,733 13,017 | Other expense 998 3,193 523 | Total other expense 45,424 40,315 11,735 | Income (loss) before income taxes ( 99,038 ( 5,409 1,589 | Income taxes (benefit) ( 342 1,034 488 | Net income (loss) ( 98,696 ( 6,443 1,101 | Less: net loss attributable to noncontrolling interests ( 31,038 ( 2,442 ( 114 | Net income (loss) attributable to Xponential Fitness, Inc. ( 67,658 ( 4,001 1,215 | Net income (loss) per share of Class A common stock: | Basic ( 2.27 1.08 ( 0.88 | ",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-6efb3b4df8",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 541",
+   "locator": "xpof-20241231.htm#block=541;char=371273",
+   "text": "Consolidated Statement of Operations Year Ended December 31, 2022 | As Previously Reported Adjustments Reference As Corrected | Revenue, net: | Franchise revenue 115,286 ( 260 B, F1 115,026 | Merchandise revenue 27,073 ( 1,095 D2, E2, 25,978 | Other service revenue 38,750 ( 400 D1 38,350 | Total revenue, net 244,954 ( 1,755 243,199 | Operating costs and expenses: | Costs of product revenue 47,220 ( 769 D2, F4, E2, 46,451 | Selling, general and administrative expenses 125,452 826 A, F2 126,278 | Total operating costs and expenses 229,818 57 229,875 | Operating income (loss) 15,136 ( 1,812 13,324 | Income (loss) before income taxes 3,401 ( 1,812 1,589 | Income taxes (benefits) 526 ( 38 F1 488 | Net income (loss) 2,875 ( 1,774 1,101 | Less: Net income (loss) attributable to noncontrolling interests 945 ( 1,059 ( 114 | Net income (loss) attributable to Xponential Fitness, Inc. 1,930 ( 715 1,215 | Net loss per share of Class A common stock: | Basic ( 0.87 ( 0.01 ( 0.88 | Diluted ( 0.87 ( 0.01 ( 0.88",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-e06df2efeb",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 535",
+   "locator": "xpof-20241231.htm#block=535;char=370723",
+   "text": "Consolidated Statement of Operations Year Ended December 31, 2023 | As Previously Reported Adjustments Reference As Corrected | Revenue, net: | Franchise revenue 143,615 ( 368 B, F1 143,247 | Merchandise revenue 34,146 ( 871 E2, C 33,275 | Other service revenue 57,153 516 D1, C 57,669 | Total revenue, net 318,660 ( 723 317,937 | Operating costs and expenses: | Costs of product revenue 57,979 2,352 F4, E2, F5, F8, C, F7 60,331 | Costs of franchise and service revenue 15,911 74 F10 15,985 | Selling, general and administrative expenses 166,828 2,035 F3, F6, A, F10, F2 168,863 | Impairment of goodwill and other assets 16,667 83 F5 16,750 | Acquisition and transaction expenses (income) ( 17,964 ( 500 C ( 18,464 | Total operating costs and expenses 278,987 4,044 283,031 | Operating income (loss) 39,673 ( 4,767 34,906 | Loss before income taxes ( 642 ( 4,767 ( 5,409 | Income taxes (benefits) 1,071 ( 37 F1 1,034 | Net loss ( 1,713 ( 4,730 ( 6,443 | Less: Net loss attributable to noncontrolling interests ( 810 ( 1,632 ( 2,442 | Net loss attributable to Xponential Fitness, Inc. ( 903 ( 3,098 ( 4,001 | Net income (loss) per share of Class A common stock: | Basic 1.18 ( 0.10 1.08 | Diluted ( 0.44 ( 0.08 ( 0.52",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-662576a091",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 412",
+   "locator": "xpof-20241231.htm#block=412;char=299491",
+   "text": "Years Ended December 31, | 2024 2023 2022 | (As Corrected) (As Corrected) | (in thousands) | Revenue, net: | Franchise revenue 174,524 143,247 115,026 | Equipment revenue 54,199 56,454 43,461 | Merchandise revenue 27,174 33,275 25,978 | Franchise marketing fund revenue 33,986 27,292 20,384 | Other service revenue 30,463 57,669 38,350 | Total revenue, net 320,346 317,937 243,199 | Operating costs and expenses: | Costs of product revenue 59,477 60,331 46,451 | Costs of franchise and service revenue 21,806 15,985 18,447 | Selling, general and administrative expenses 176,854 168,863 126,278 | Impairment of goodwill and other assets 62,551 16,750 3,656 | Depreciation and amortization 17,713 16,883 15,315 | Marketing fund expense 26,673 22,683 17,290 | Acquisition and transaction expenses (income) 8,886 (18,464 2,438 | Total operating costs and expenses 373,960 283,031 229,875 | Operating income (loss) (53,614 34,906 13,324 | Other expense (income): | Interest income (1,824 (1,611 (1,805 | Interest expense 46,250 38,733 13,017 | Other expense 998 3,193 523 | Total other expense 45,424 40,315 11,735 | Income (loss) before income taxes (99,038 (5,409 1,589 | Income taxes (342 1,034 488 | Net income (loss) (98,696 (6,443 1,101",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-b0714af8f9",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 414",
+   "locator": "xpof-20241231.htm#block=414;char=299655",
+   "text": "Years Ended December 31, | 2024 2023 2022 | (As Corrected) (As Corrected) | Revenue, net: | Franchise revenue 54 % 45 % 47 % | Equipment revenue 17 % 18 % 18 % | Merchandise revenue 8 % 10 % 11 % | Franchise marketing fund revenue 11 % 9 % 8 % | Other service revenue 10 % 18 % 16 % | Total revenue, net 100 % 100 % 100 % | Operating costs and expenses: | Costs of product revenue 19 % 19 % 19 % | Costs of franchise and service revenue 7 % 5 % 8 % | Selling, general and administrative expenses 55 % 53 % 52 % | Impairment of goodwill and other assets 20 % 5 % 2 % | Depreciation and amortization 6 % 5 % 6 % | Marketing fund expense 8 % 7 % 7 % | Acquisition and transaction expenses (income) 3 % (6 )% 1 % | Total operating costs and expenses 118 % 89 % 95 % | Operating income (loss) (18 )% 11 % 5 % | Other expense (income): | Interest income (1 )% (1 )% (1 )% | Interest expense 14 % 12 % 5 % | Other expense \u2014 % 1 % 1 % | Total other expense 13 % 13 % 5 % | Income (loss) before income taxes (31 )% (2 )% (0 )% | Income taxes \u2014 % \u2014 % \u2014 % | Net income (loss) (31 )% (2 )% \u2014 %",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-5bef08ec11",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 506",
+   "locator": "xpof-20241231.htm#block=506;char=356056",
+   "text": "Class A Common Stock Class B Common Stock Treasury Stock | Shares Amount Shares Amount Shares Amount Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2021 (As Corrected) 23,898 2 22,969 2 \u2014 \u2014 \u2014 ( 10,600 ( 644,072 443,713 ( 210,955 | Equity based compensation \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 12,925 \u2014 \u2014 12,193 25,118 | Net income (loss) (As Corrected) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1,215 ( 114 1,101 | Conversion of Class B shares to Class A shares (As Corrected) 3,303 \u2014 ( 3,303 \u2014 \u2014 \u2014 510,069 \u2014 \u2014 ( 510,069 \u2014 | Vesting of Class B Shares \u2014 \u2014 1,981 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Vesting of restricted share units, net of shares withheld for taxes 370 1 \u2014 \u2014 \u2014 \u2014 ( 1,909 \u2014 \u2014 \u2014 ( 1,908 | Loan to shareholder and accumulated interest \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 5,769 \u2014 \u2014 ( 5,769 | Payment of preferred stock dividend \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 13,000 \u2014 \u2014 \u2014 ( 13,000 | Adjustment of preferred stock to redemption value \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 31,185 \u2014 \u2014 \u2014 ( 31,185 | Settlement of contingent consideration \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 29,070 \u2014 \u2014 \u2014 29,070 | Purchase of treasury stock \u2014 \u2014 \u2014 \u2014 75 ( 1,697 ( 1,097 \u2014 \u2014 \u2014 ( 2,794 | Receivable from holders of the preferred stock (As Corrected) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,162 \u2014 \u2014 ( 1,162 | Distributions paid to Pre-IPO LLC Members (As Corrected) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 394 ( 394 | Balance at December 31, 2022 (As Corrected) 27,571 3 21,647 2 75 ( 1,697 504,873 ( 17,531 ( 642,857 ( 54,671 ( 211,878",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-58befab06f",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 455",
+   "locator": "xpof-20241231.htm#block=455;char=323384",
+   "text": "Years Ended December 31, | 2024 2023 2022 | (As Corrected) (As Corrected) | (in thousands) | Net income (loss) (98,696 (6,443 1,101 | Interest expense, net 44,426 37,122 11,212 | Income taxes (benefit) (342 1,034 488 | Depreciation and amortization 17,713 16,883 15,315 | EBITDA (36,899 48,596 28,116 | Equity-based compensation 15,465 17,997 29,044 | Employer payroll taxes related to equity-based compensation 436 672 123 | Acquisition and transaction expenses (income) 8,886 (18,464 2,438 | Litigation expenses 32,575 6,839 10,301 | Employee retention credit \u2014 \u2014 (2,597 | Financial transaction fees and related expenses 620 9,038 836 | TRA remeasurement 998 3,193 523 | Impairment of goodwill and other assets 62,551 16,750 3,656 | Loss on brand divestitures and wind down (excluding impairments) 1,820 \u2014 \u2014 | Executive transition costs 690 \u2014 \u2014 | Non-recurring rebranding expenses 331 \u2014 \u2014 | Transformation initiative costs 1,287 \u2014 \u2014 | Contract settlement costs 1,170 \u2014 \u2014 | Restructuring and related charges (excluding impairments) 26,287 15,700 \u2014 | Adjusted EBITDA 116,217 100,321 72,440",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-35fd0441fc",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 508",
+   "locator": "xpof-20241231.htm#block=508;char=356250",
+   "text": "Class A Common Stock Class B Common Stock Treasury Stock | Shares Amount Shares Amount Shares Amount Additional Paid-In Capital Receivable from Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 (As Corrected) 27,571 3 21,647 2 75 ( 1,697 504,873 ( 17,531 ( 642,857 ( 54,671 ( 211,878 | Equity-based compensation \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 20,006 \u2014 \u2014 19 20,025 | Net loss (As Corrected) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 4,001 ( 2,442 ( 6,443 | Conversion of Class B shares to Class A shares (As Corrected) 5,094 \u2014 ( 5,094 \u2014 \u2014 \u2014 10,193 \u2014 \u2014 ( 10,193 \u2014 | Vesting of Class B shares \u2014 \u2014 13 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Issuance of Class A common stock under stock-based compensation plans, net of shares withheld for taxes 831 \u2014 \u2014 \u2014 \u2014 \u2014 ( 8,111 \u2014 \u2014 \u2014 ( 8,111 | Loan to shareholder and accumulated interest \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 5,670 \u2014 \u2014 ( 5,670 | Deemed contribution from redemption of preferred stock \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 12,679 \u2014 12,679 | Liability-classified restricted stock units vested \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 2,250 \u2014 \u2014 \u2014 2,250 | Receivable from shareholder arising from the Rumble studios acquisition \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,450 \u2014 \u2014 ( 1,450 | Consideration related to the Rumble studios acquisition \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1 \u2014 \u2014 1 | Repurchase and retirement of Class A common stock ( 2,599 \u2014 \u2014 \u2014 \u2014 \u2014 ( 50,378 \u2014 \u2014 \u2014 ( 50,378 | Proceeds from disgorgement of stockholders short-swing profits (Note 11) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 516 \u2014 \u2014 \u2014 516 | Distributions paid to Pre-IPO LLC Members (As Corrected) \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 12,241 ( 12,",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-8597aa1d5d",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 543",
+   "locator": "xpof-20241231.htm#block=543;char=371406",
+   "text": "Consolidated Statement of Changes to Stockholders' Equity (Deficit) As Previously Reported | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2021 \u2014 ( 10,600 ( 643,833 443,960 ( 210,469 | Net income \u2014 \u2014 1,930 945 2,875 | Conversion of Class B shares to Class A shares 510,382 \u2014 \u2014 ( 510,382 \u2014 | Balance at December 31, 2022 505,186 ( 16,369 ( 641,903 ( 53,284 ( 208,062 | Adjustment | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2021 \u2014 \u2014 ( 239 ( 247 ( 486 | Net loss \u2014 \u2014 ( 715 ( 1,059 ( 1,774 | Conversion of Class B shares to Class A shares ( 313 \u2014 \u2014 313 \u2014 | Receivable from holders of the preferred stock \u2014 ( 1,162 \u2014 \u2014 ( 1,162 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 394 ( 394 | Balance at December 31, 2022 ( 313 ( 1,162 ( 954 ( 1,387 ( 3,816 | As Corrected | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2021 \u2014 ( 10,600 ( 644,072 443,713 ( 210,955 | Net income (loss) \u2014 \u2014 1,215 ( 114 1,101 | Conversion of Class B shares to Class A shares 510,069 \u2014 \u2014 ( 510,069 \u2014 | Receivable from holders of the preferred stock \u2014 ( 1,162 \u2014 \u2014 ( 1,162 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 394 ( 394 | Balance at December 31, 2022 504,873 ( 17,531 ( 642,85",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-e8f9f8da2a",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 512",
+   "locator": "xpof-20241231.htm#block=512;char=356606",
+   "text": "Years Ended December 31, | 2024 2023 2022 | (As Corrected) (As Corrected) | Cash flows from operating activities: | Net income (loss) ( 98,696 ( 6,443 1,101 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 17,713 16,883 15,315 | Amortization and write off of debt issuance costs 238 463 126 | Amortization and write off of discount on long-term debt 4,122 2,949 613 | Change in contingent consideration from acquisitions 8,358 ( 18,933 2,440 | Non-cash lease expense 7,139 13,311 2,655 | Bad debt expense (recovery) 3,102 2,450 ( 712 | Equity-based compensation 15,466 17,997 29,044 | Non-cash interest ( 1,320 ( 1,252 ( 1,069 | Gain on disposal of assets ( 12,791 ( 2,120 ( 78 | Impairment of goodwill and other assets 62,551 16,750 3,656 | Changes in assets and liabilities, net of effect of acquisition: | Accounts receivable ( 3,919 ( 7,350 ( 12,183 | Inventories 5,574 ( 3,960 ( 4,365 | Prepaid expenses and other current assets 601 307 ( 629 | Operating lease liabilities ( 3,356 ( 9,325 ( 2,460 | Deferred costs 8,912 ( 5,712 ( 2,024 | Notes receivable, net 5 ( 3 33 | Accounts payable 8,616 889 469 | Accrued expenses 12,903 4,867 ( 3,778 | Other current liabilities 4,230 7,082 2,226 | Deferred revenue ( 19,538 7,020 18,623 | Other assets ( 3,518 ( 648 ( 240 | Other liabilities ( 4,715 ( 2,509 3,301 | Net cash provided by operating activities 11,677 32,713 52,064 | Cash flows from investing activities: | Purchase",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-f77eec1d9b",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 539",
+   "locator": "xpof-20241231.htm#block=539;char=370989",
+   "text": "Consolidated Statement of Cash Flows Year Ended December 31, 2023 | As Previously Reported Adjustments As Corrected | Cash flows from operating activities: | Net loss ( 1,713 ( 4,730 ( 6,443 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Amortization of right-of-use assets 13,005 306 13,311 | Bad debt expense 2,232 218 2,450 | Impairment of goodwill and other assets 16,667 83 16,750 | Changes in assets and liabilities, net of effect of acquisitions: \u2014 | Accounts receivable ( 7,738 388 ( 7,350 | Inventories ( 3,525 ( 435 ( 3,960 | Prepaid expenses and other current assets 438 ( 131 307 | Operating lease liabilities ( 9,049 ( 276 ( 9,325 | Deferred costs ( 5,440 ( 272 ( 5,712 | Accounts payable 1,390 ( 501 889 | Accrued expenses 1,959 2,908 4,867 | Other current liabilities 2,896 4,186 7,082 | Deferred revenue 7,287 ( 267 7,020 | Other liabilities 1,677 ( 4,186 ( 2,509 | Net cash provided by operating activities 35,422 ( 2,709 32,713 | Cash flows from investing activities: | Acquisition of businesses ( 3,467 900 ( 2,567 | Net cash used in investing activities ( 12,589 900 ( 11,689 | Cash flows from financing activities: | Payments for distributions to Pre-IPO LLC Members ( 12,901 660 ( 12,241 | Payment received from shareholder 8,062 1,149 9,211 | Net cash provided by (used in) financing activities ( 23,109 1,809 ( 21,300",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-91887da0e2",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 537",
+   "locator": "xpof-20241231.htm#block=537;char=370856",
+   "text": "Consolidated Statement of Changes to Stockholders' Equity (Deficit) As Previously Reported | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 505,186 ( 16,369 ( 641,903 ( 53,284 ( 208,062 | Net loss \u2014 \u2014 ( 903 ( 810 ( 1,713 | Conversion of Class B shares to Class A shares 10,571 \u2014 \u2014 ( 10,571 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 12,901 ( 12,901 | Payment received from shareholder \u2014 8,062 \u2014 \u2014 8,062 | Balance at December 31, 2023 521,998 ( 15,426 ( 630,127 ( 77,547 ( 202,794 | Adjustments | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 ( 313 ( 1,162 ( 954 ( 1,387 ( 3,816 | Net loss \u2014 \u2014 ( 3,098 ( 1,632 ( 4,730 | Conversion of Class B shares to Class A shares ( 378 \u2014 \u2014 378 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 660 660 | Payment received from shareholder \u2014 1,148 \u2014 \u2014 1,148 | Balance at December 31, 2023 ( 691 ( 14 ( 4,052 ( 1,981 ( 6,738 | As Corrected | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 504,873 ( 17,531 ( 642,857 ( 54,671 ( 211,878 | Net loss \u2014 \u2014 ( 4,001 ( 2,442 ( 6,443 | Conversion of Class B shares to Class A shares 10,193 \u2014 \u2014 ( 10,193 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 12,241 ( 12",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 16
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0000950170-24-024250 10-K 2024-03-04",
+      "0000950170-25-039541 10-K 2025-03-14"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0001802156-26-000116",
+       "10-Q",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0001802156-26-000095",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-24-024250",
+     "10-K",
+     "2024-03-04",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-053936",
+     "8-K",
+     "2025-03-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-039541",
+     "10-K",
+     "2025-03-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-db4e70993d",
+     "score": 36,
+     "accession": "0000950170-25-039541",
+     "block": 504,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6efb3b4df8",
+     "score": 32,
+     "accession": "0000950170-25-039541",
+     "block": 541,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e06df2efeb",
+     "score": 28,
+     "accession": "0000950170-25-039541",
+     "block": 535,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-662576a091",
+     "score": 26,
+     "accession": "0000950170-25-039541",
+     "block": 412,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b0714af8f9",
+     "score": 26,
+     "accession": "0000950170-25-039541",
+     "block": 414,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5bef08ec11",
+     "score": 16,
+     "accession": "0000950170-25-039541",
+     "block": 506,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-58befab06f",
+     "score": 14,
+     "accession": "0000950170-25-039541",
+     "block": 455,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-35fd0441fc",
+     "score": 14,
+     "accession": "0000950170-25-039541",
+     "block": 508,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8597aa1d5d",
+     "score": 14,
+     "accession": "0000950170-25-039541",
+     "block": 543,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e8f9f8da2a",
+     "score": 13,
+     "accession": "0000950170-25-039541",
+     "block": 512,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f77eec1d9b",
+     "score": 13,
+     "accession": "0000950170-25-039541",
+     "block": 539,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-91887da0e2",
+     "score": 12,
+     "accession": "0000950170-25-039541",
+     "block": 537,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E59": 5
+  },
+  "total": 1365
+ },
+ "sec_requests_this_run": {
+  "network": 5,
+  "cache_hit": 4
+ }
+}

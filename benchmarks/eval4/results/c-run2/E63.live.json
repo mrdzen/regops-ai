@@ -1,0 +1,231 @@
+{
+ "case_id": "E63",
+ "run_id": "E63-c8fc38e879d3",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E63:0000950170-25-071582->0001193125-26-221702",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-6495000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-071582",
+   "form": "10-Q",
+   "filed": "2025-05-14"
+  },
+  "revised": {
+   "value": "-6495000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-26-221702",
+   "form": "10-Q",
+   "filed": "2026-05-13"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-180820, 2025-08-14); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "unknown",
+  "summary": null,
+  "claims": [],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence directly addresses the 2025-01-01 to 2025-03-31 net income (loss) line for the 2026-05-13 10-Q filing.",
+   "No evidence from the 2026-05-13 accession 0001193125-26-221702 was provided."
+  ],
+  "model_limitations": [
+   "The available evidence covers other periods and/or different filings, so it does not directly support a correction explanation for the cited line.",
+   "Because the cause is not disclosed in the provided evidence, no causal statement can be made."
+  ],
+  "note": null
+ },
+ "evidence": [],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 10,
+  "sec_requests": 0,
+  "input_tokens": 38580,
+  "output_tokens": 711,
+  "cost_usd": "0.03213450",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-180820",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-180820",
+     "terms": [
+      "March 31, 2025",
+      "As Previously Reported",
+      "As Restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "March 31, 2025",
+      "As Previously Reported",
+      "As Restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-180820",
+     "terms": [
+      "2025 Form 10-Q",
+      "restatement",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "As Previously Reported",
+      "As Restated",
+      "March 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "net income (loss)",
+      "As Restated",
+      "March 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "document": "eldn-20260331.htm",
+     "terms": [
+      "March 31, 2025",
+      "As Previously Reported",
+      "As Restated",
+      "net income (loss)"
+     ],
+     "top_k": 10
+    },
+    "ok": false,
+    "error": "invalid_argument"
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "document": "eldn-20260331.htm",
+     "terms": [
+      "March 31, 2025",
+      "As Previously Reported",
+      "As Restated",
+      "net income (loss)"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.236
+}

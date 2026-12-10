@@ -1,0 +1,783 @@
+{
+ "report": {
+  "case_id": "E54",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:12:56+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "not_comparable",
+  "comparison_id": "E54:0001477932-24-007459->0001477932-25-004247",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [
+   "original filing value -21609179 differs from the corrected filing's 'previously reported' -23174710"
+  ],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E54:0001477932-24-007459->0001477932-25-004247",
+   "case_id": "E54",
+   "status": "not_comparable",
+   "reason": "values differ for comparable context; cause not yet confirmed; original != previously reported",
+   "original": {
+    "cik": "0001906133",
+    "entity": "iCoreConnect Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-21609179",
+    "raw_value": "-21609179",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-24-007459",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793224007459/icct_10q_htm.xml",
+     "locator": "xbrl:icct_10q_htm.xml#fid_895",
+     "sha256": "39fbbfa00eb73e202d0fe0fc7c1db1a448b3d6800ef6adb5d58f3764fd94748f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001906133",
+    "entity": "iCoreConnect Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-25108002",
+    "raw_value": "-25108002",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-25-004247",
+     "form": "10-K",
+     "filed": "2025-05-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+     "locator": "xbrl:icct_10k_htm.xml#fid_3508",
+     "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": null,
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [
+    "original filing value -21609179 differs from the corrected filing's 'previously reported' -23174710"
+   ],
+   "correction_source": "0001477932-25-004247"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001906133",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-21609179",
+   "raw_value": "-21609179",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007459",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001906133.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-24-007459:None",
+    "sha256": "6cf90bbc79a7de1275daa89c52139f6cf52e3711a357ecb85f9767a69366157e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-25108002",
+   "raw_value": "-25108002",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001906133.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001477932-25-004247:None",
+    "sha256": "6cf90bbc79a7de1275daa89c52139f6cf52e3711a357ecb85f9767a69366157e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-23542471",
+   "raw_value": "-23542471",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001906133.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-25-004247:None",
+    "sha256": "6cf90bbc79a7de1275daa89c52139f6cf52e3711a357ecb85f9767a69366157e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21609179",
+   "raw_value": "-21609179",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007459",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793224007459/icct_10q_htm.xml",
+    "locator": "xbrl:icct_10q_htm.xml#fid_895",
+    "sha256": "39fbbfa00eb73e202d0fe0fc7c1db1a448b3d6800ef6adb5d58f3764fd94748f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-21609179",
+   "raw_value": "-21609179",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3521[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1933292",
+   "raw_value": "-1933292",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3515[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-23542471",
+   "raw_value": "-23542471",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3507",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-23174710",
+   "raw_value": "-23174710",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3522[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1933292",
+   "raw_value": "-1933292",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3516[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001906133",
+   "entity": "iCoreConnect Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-25108002",
+   "raw_value": "-25108002",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-004247",
+    "form": "10-K",
+    "filed": "2025-05-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k_htm.xml",
+    "locator": "xbrl:icct_10k_htm.xml#fid_3508",
+    "sha256": "eeffd652c4d2e2703f10ad34e3b4cae4254bd1c9154c732b09b7d7a56f8fd52a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-da924a9dae",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K table block 452",
+   "locator": "icct_10k.htm#block=452;char=202805",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | As previously As previously | Report Adjustment As Restated Report Adjustment As Restated | Other income (expense) | Finance charges ( 632,800 ( 2,855,082 ( 3,487,882 ( 2,378,784 ( 2,757,636 ( 5,136,420 | Fair value change in warrants - 732,070 732,070 - 696,072 696,072 | Fair value change in embedded derivatives - - - - 128,272 128,272 | Total other expenses ( 3,790,464 ( 2,132,011 ( 5,922,475 ( 8,878,856 ( 1,933,292 ( 10,812,148 | Net loss ( 5,990,795 ( 2,132,011 ( 8,122,806 ( 21,609,179 ( 1,933,292 ( 23,542,471 | Net loss attributable to common stockholders ( 6,660,327 ( 2,132,011 ( 8,792,338 ( 23,174,710 ( 1,933,292 ( 25,108,002 | Net loss per share available to common stockholders, basic and diluted ( 0.61 ( 0.81 ( 2.22 ( 2.41 | Weighted average number of shares, basic and diluted 10,899,110 10,899,110 10,425,627 10,425,627",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-236e404d5b",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K table block 226",
+   "locator": "icct_10k.htm#block=226;char=109755",
+   "text": "For the years ended | December 31, December 31, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss ( 33,201,683 ( 15,920,362 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation expense 26,957 17,429 | Amortization expense 2,975,628 1,257,534 | Finance charges 1,835,080 1,287,916 | Change in fair value of embedded derivative instruments ( 2,562,027 - | Change in fair value of warrants 1,616,972 - | Bad debt expense 241,396 158,620 | Change in value of forward purchase agreement 5,350,127 2,312,116 | Stock compensation expense 7,134,163 1,942,036 | Loss (gain) on sale of assets ( 980,197 ( 13,778 | Dividend expense 2,044,866 368,699 | Non-cash interest expense 1,202,281 167,265 | Impairment of intangible assets 6,631,862 105,676 | Changes in assets and liabilities: | Accounts receivable ( 436,334 ( 307,716 | Prepaid expenses and other current assets 1,539,567 ( 1,244,356 | Right of use asset, net of lease liability 2,676 31,034 | Accounts payable and accrued expenses 1,558,077 907,164 | Warrant and embedded derivative liability 1,726,251 - | Deferred revenue 63,649 105,751 | NET CASH USED IN OPERATING ACTIVITIES ( 3,230,688 ( 8,824,972 | INVESTING ACTIVITIES | Cash portion of consideration paid to acquire Preferred Dental ( 1,559,144 | Cash portion of consideration paid to acquire FeatherPay, LLC ( 500,000 - | Cash portion of consideration paid to acquire Verifi Dental LLC ( 370,000 - | Cash portion of consideration paid to ac",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-5d4e1a1cb6",
+   "accession": "0001477932-25-004246",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004246/icct_8k.htm",
+   "filed": "2025-05-30",
+   "section": "8-K text block 16",
+   "locator": "icct_8k.htm#block=16;char=1225",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. On May 29, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the board of directors (the \u201cBoard\u201d) of iCoreConnect Inc. (the \u201cCompany\u201d), after discussion with the Company\u2019s management, concluded that the Company\u2019s previously issued financial statements contained in the Company\u2019s Quarterly Reports on Form 10-Q for the period ended September 30, 2024 originally filed on November 19, 2024 (collectively \u201cNon-Reliance Period\u201d), should no longer be relied upon. Similarly, related press releases, earnings releases, and investor communications describing the Company\u2019s financial statements for the Non-Reliance Period should no longer be relied upon.",
+   "sha256": "28363112df4e3aef00f90d18740896b422d9c416852f19dd460294e9753d7b97"
+  },
+  {
+   "evidence_id": "ev-8df4ba6e31",
+   "accession": "0001477932-25-004246",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004246/icct_8k.htm",
+   "filed": "2025-05-30",
+   "section": "8-K text block 17",
+   "locator": "icct_8k.htm#block=17;char=1998",
+   "text": "The Company restated its previously issued financial statements to fair value and to classify warrant and embedded derivative features on its convertible debt. The Company\u2019s accounting for the fair value and classification of warrant and embedded derivative features did not have any effect on the Company\u2019s previously reported assets and the non-cash adjustments to the financial statement do not impact the amounts previously reported for the Company\u2019s cash and cash equivalents or total assets. The Company will restate the financial statements for the Non-Reliance Periods in its Annual Report on Form 10-K for the year ended December 31, 2024 to properly value and classify warrant and embedded derivatives associated with its convertible debt and will continue to do so in its future financial statements.",
+   "sha256": "28363112df4e3aef00f90d18740896b422d9c416852f19dd460294e9753d7b97"
+  },
+  {
+   "evidence_id": "ev-6815c1472c",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K text block 57",
+   "locator": "icct_10k.htm#block=57;char=28023",
+   "text": "The adjustments resulting therein, change to current liabilities, paid-in-capital, other expenses \u2013 finance fee, other expenses \u2013 change in fair value of warrants, other expenses \u2013 change in fair value of embedded derivatives, net loss, and net loss attributable to common stockholders that we previously reported, but has no impact on previously reported cash. One of our secured creditors has commenced an auction of substantially all of our assets in order to satisfy a debt obligation and we if are unable to satisfy the obligations subject to the auction and prevent the auction for being completed, our business will be irreparably harmed. On March 10, 2025, we received notice from PIGI Solutions, LLC (\u201cPIGI\u201d) that PIGI was exercising its purported right as a secured creditor under the Uniform Commercial Code (Del.",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-db26d22d56",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K text block 200",
+   "locator": "icct_10k.htm#block=200;char=104128",
+   "text": "The Company concluded that conversion features and warrants should have been recognized as embedded derivatives, bifurcated from the host instruments and presented and valued at fair value starting in September 2024. The adjustments resulting therein, change to current liabilities, paid-in-capital, other expenses \u2013 finance fee, other expenses \u2013 change in fair value of warrants, other expenses \u2013 change in fair value of embedded derivatives, net loss, and net loss attributable to common stockholders that we previously reported, but has no impact on previously reported cash. For further information including the impact of this adjustment, please see Notes 16 to the audited consolidated financial statements included in this Annual Report on Form 10-K. Item 7A. Quantitative and Qualitative Disclosures About Market Risk.",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-fc5227b9ac",
+   "accession": "0001477932-24-007459",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793224007459/icct_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 33",
+   "locator": "icct_10q.htm#block=33;char=2876",
+   "text": "Nine Months Ended | September 30, September 30, | 2024 2023 | (unaudited) (unaudited) | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss ( 21,609,179 ( 8,088,429 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation expense 23,281 13,753 | Amortization expense 2,297,671 887,183 | Finance fee 2,378,783 792,930 | Change in allowance for doubtful accounts 155,249 130,439 | Stock compensation expense 6,490,487 1,434,900 | Non-cash interest expense 842,699 720,357 | Change in fair value of forward purchase agreement 5,109,277 419,407 | Gain on sale of assets - ( 13,778 | Changes in operating assets and liabilities: | Accounts receivable ( 334,455 ( 313,288 | Prepaid expenses and other current assets 1,283,862 ( 483,073 | Right of use asset, net of lease liability 2,653 28,223 | Accounts payable and accrued expenses 2,046,733 2,611,741 | Deferred revenue 53,998 97,684 | NET CASH USED IN OPERATING ACTIVITIES ( 1,258,941 ( 1,761,951 | INVESTING ACTIVITIES | Cash portion of consideration paid to acquire assets \u2013 Verifi Dental Limited ( 370,000 - | Cash portion of consideration paid to acquire assets - FeatherPay ( 500,000 - | Cash portion of consideration paid to acquire assets \u2013 Preferred Dental - ( 1,559,145 | Purchase of forward purchase agreement - ( 7,796,672 | Sale of capital assets - 28,000 | Purchase of capital assets - ( 154,231 | Additions to capitalized software ( 1,031,003 ( 507,596 | NET CASH USED IN INVESTING ACTIVITIES ( 1,901,003 (",
+   "sha256": "087d763e4c4fcea30ee2be67a41bc68b57e792799a7a3e04551cbc9fc91a8ba0"
+  },
+  {
+   "evidence_id": "ev-f182a8b3b2",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K text block 95",
+   "locator": "icct_10k.htm#block=95;char=51706",
+   "text": "interface of our services with legacy systems that we did not develop; or errors in data provided by third parties. It is challenging for us to test our software for all potential problems because it is difficult to simulate the wide variety of computing environments or treatment methodologies that its clients may deploy or rely upon. Therefore, despite testing, defects or errors may arise in our existing or new software or service processes following introduction to the market. In light of this, defects, vulnerabilities, and errors and any failure by us to identify and address them could result in loss of revenue or market share; liability to clients, their patients, or others; failure to achieve market acceptance or expansion; diversion of development and management resources; delays in the introduction of new services; injury to our reputation;",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-1c9f8de4c5",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K text block 96",
+   "locator": "icct_10k.htm#block=96;char=52566",
+   "text": "and increased service and maintenance costs. Defects, vulnerabilities, or errors in our software and service processes might discourage existing or potential clients from purchasing services from us. Correction of defects, vulnerabilities, or errors could prove to be impossible or impracticable. The costs incurred in correcting any defects, vulnerabilities, or errors or in responding to resulting claims or liability may be substantial and could adversely affect our operating results.",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-715923ee64",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K table block 454",
+   "locator": "icct_10k.htm#block=454;char=202905",
+   "text": "Total | Additional Stockholders' | Common stock Preferred Stock Paid In Accumulated Equity | Shares Amount Shares Amount Capital Deficit (Deficit) | Previously Reported 11,836,277 1,184 4,480,845 448 135,191,201 ( 138,213,468 ( 3,020,635 | Restatement ( 1,933,292 ( 1,933,292 | Balances at September 30, 2024 11,836,277 1,184 4,480,845 448 135,191,201 ( 140,146,760 ( 4,953,927",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  },
+  {
+   "evidence_id": "ev-069eba4713",
+   "accession": "0001477932-24-007459",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793224007459/icct_10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 88",
+   "locator": "icct_10q.htm#block=88;char=35211",
+   "text": "Under this method of accounting, FGMC is treated as the \u201cacquired\u201d company and Old iCore is treated as the acquirer for financial reporting purposes. Accordingly, for accounting purposes, the Business Combination was treated as the equivalent of Old iCore issuing stock for the net assets of FGMC, accompanied by a recapitalization. The net assets of FGMC are stated at historical cost, with no goodwill or intangible assets recorded. Upon the consummation of the Business Combination, each issued and outstanding share of Old iCore Common Stock was canceled and converted into Company Common Stock based upon the Exchange Ratio (as defined in the Merger Agreement). The shares and corresponding capital amounts and loss per share related to Old iCore Common Stock prior to the Business Combination have been retroactively restated to reflect the Exchange Ratio.",
+   "sha256": "087d763e4c4fcea30ee2be67a41bc68b57e792799a7a3e04551cbc9fc91a8ba0"
+  },
+  {
+   "evidence_id": "ev-db75e97271",
+   "accession": "0001477932-25-004247",
+   "url": "https://www.sec.gov/Archives/edgar/data/1906133/000147793225004247/icct_10k.htm",
+   "filed": "2025-05-30",
+   "section": "10-K text block 11",
+   "locator": "icct_10k.htm#block=11;char=2886",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7 240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of voting and non-voting stock held by non-affiliates of FG Merger Corp. (\u201cFG\u201d), our predecessor, on June 30, 2023, based on the closing price of $210.60 for shares of FG\u2019s common stock, was approximately $ 85.2 million. Shares of common stock beneficially owned by each executive officer, director, and holder of more than 10% of our common stock have been excluded in that such persons may be deemed to be affiliates.",
+   "sha256": "4228de9c168725e38c86181092225803c4edace7b5c6575110b34b8e42ed1559"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 7
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001477932-24-007459 10-Q 2024-11-19",
+      "0001477932-25-004247 10-K 2025-05-30"
+     ],
+     "excluded_count": 11,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001477932-24-007459",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-004247",
+     "10-K",
+     "2025-05-30",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-004246",
+     "8-K",
+     "2025-05-30",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-da924a9dae",
+     "score": 10,
+     "accession": "0001477932-25-004247",
+     "block": 452,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-236e404d5b",
+     "score": 7,
+     "accession": "0001477932-25-004247",
+     "block": 226,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5d4e1a1cb6",
+     "score": 6,
+     "accession": "0001477932-25-004246",
+     "block": 16,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8df4ba6e31",
+     "score": 6,
+     "accession": "0001477932-25-004246",
+     "block": 17,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-6815c1472c",
+     "score": 6,
+     "accession": "0001477932-25-004247",
+     "block": 57,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-db26d22d56",
+     "score": 6,
+     "accession": "0001477932-25-004247",
+     "block": 200,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fc5227b9ac",
+     "score": 5,
+     "accession": "0001477932-24-007459",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f182a8b3b2",
+     "score": 5,
+     "accession": "0001477932-25-004247",
+     "block": 95,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1c9f8de4c5",
+     "score": 5,
+     "accession": "0001477932-25-004247",
+     "block": 96,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-715923ee64",
+     "score": 5,
+     "accession": "0001477932-25-004247",
+     "block": 454,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-069eba4713",
+     "score": 3,
+     "accession": "0001477932-24-007459",
+     "block": 88,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-db75e97271",
+     "score": 3,
+     "accession": "0001477932-25-004247",
+     "block": 11,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E54": 5
+  },
+  "total": 1310
+ },
+ "sec_requests_this_run": {
+  "network": 5,
+  "cache_hit": 4
+ }
+}
