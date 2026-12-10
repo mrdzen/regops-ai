@@ -238,13 +238,13 @@ Any other moved status or any changed delta in the replay stops the work and is 
   never `supported`"), the module docstring of `src/agent/graph.py`.
 
 ### Phase 3: Live check on seen cases (asked for first; may be skipped)
-- [ ] 3.1 One live batch: E13, E45, E16 and one case confirmed today (E11); ceiling $0.80 and 60 new SEC requests.
+- [x] 3.1 One live batch: E13, E45, E16 and one case confirmed today (E11); ceiling $0.80 and 60 new SEC requests.
   Purpose: see the quotes a real model returns and that prompt `agent-v3` does not break the plan loop. Read every
   quote against its passage. Recorded as seen cases, not accuracy.
 
 ### Phase 4: Documentation (asked for first)
-- [ ] 4.1 `AGENTS.md`: the baseline tag `baseline-a-v1.3` (rule wording was done in 1.5 and 2.3).
-- [ ] 4.2 `PRODUCT.md` status notes (product-owner approval): §4 value rule built and quote check with the label
+- [x] 4.1 `AGENTS.md`: the baseline tag `baseline-a-v1.3` (rule wording was done in 1.5 and 2.3).
+- [x] 4.2 `PRODUCT.md` status notes (product-owner approval): §4 value rule built and quote check with the label
   `quoted`; §4 "evaluate the semantic check on labeled examples" still open (the quote check is not semantic; a
   verifier is decided after SPEC-004); §4 and §6 no embeddings or pgvector until a fresh eval shows a keyword miss;
   §5 cause labels; §9 row for SPEC-008; §10.
@@ -256,6 +256,8 @@ Any other moved status or any changed delta in the replay stops the work and is 
 |---|---|---|
 | 1 | done (1.5 approved by the user) | 547 passed, 0 skipped (`fixtures/raw/` present); ruff, format, mypy clean |
 | 2 | done (2.3 approved by the user) | 565 passed, 0 skipped; ruff, format, mypy clean. Added: a kept claim that is not `quoted` carries `quote_check` (`missing`, `too_short`, `too_long`, `not_found`), the reason without the dropped quote text, to read the Phase 3 quotes. Agent replay with the fake model on the 69 seen cases: only `versions` differs (the CLI fake model returns no claims, so every label stays `unknown`). |
+| 3 | done (approved by the user) | Live batch on seen cases: $0.086 of the $0.80 ceiling, 3 new SEC requests of 60; details below |
+| 4 | 4.1-4.2 done (approved); 4.3 tag after the merge (asked for first) | `PRODUCT.md` v1.5 status notes; `AGENTS.md` tag line |
 
 ### Phase 1.3 replay diff (offline, `--no-llm`, 69 seen cases; `baseline-a-v1.2` worktree vs this branch)
 
@@ -280,6 +282,31 @@ Statuses follow 1.3: E13 and E45 move to `confirmed_correction`; E05 and E35 gai
 differs. For E13 and E45 the baseline status change also changes the route ("baseline refused" -> "find the
 cause"), so `goal`, `routing_reason`, `limitations` and the fake model's token count differ there as a direct
 consequence; no other field moves.
+
+### Phase 3 live batch (2026-12-10; seen cases, not accuracy)
+
+Prompt `agent-v3`, graph `spec-003-v1`; `--out` and `--results-dir` in a scratch directory. Cost $0.0857 in total
+(E13 $0.022, E16 $0.017, E11 $0.025, E45 $0.021); 3 new SEC requests (E16).
+
+| Case | Baseline -> status | Stop | Label | Claims kept (quoted) | Notes |
+|---|---|---|---|---|---|
+| E13 | `confirmed_correction` -> same | model stopped | `quoted` | 4 (4) | Baseline now confirms by the value rule, as predicted in 1.3. One quote is the footing row itself. |
+| E45 | `confirmed_correction` -> same | model stopped | `cited_unverified` | 4 (3) | Baseline confirms by the value rule. One quote over 300 characters was dropped (`too_long`); the report was kept. |
+| E16 | `insufficient_evidence` -> `confirmed_correction` | evidence sufficient | `quoted` | 3 (3) | The agent confirms by the word rule, as in SPEC-002 batch 1. |
+| E11 | `confirmed_correction` -> same | model stopped | `quoted` | 4 (4) | One more claim was removed: it cited `ev-d4f67a2b3`, a mistyped id of a registered block (citation gate). |
+
+Every quote was read against its passage: all 14 quoted claims quote words that are in the cited passage. Two
+observations:
+- **A `quoted` claim can describe another correction.** E16 claim 3 quotes the 10-K filed 2026-04-15 on a warrant
+  remeasurement error and an FPA correction; the E16 difference (about $2.8 million) is the omitted bonus-share
+  expense quoted by claims 1 and 2. The quote is verbatim, so the label is `quoted`, but the claim is not the cause
+  of this line. This is the Risks row "a model quotes real words that do not support its claim", seen live; it stays
+  for SPEC-004 to measure (Notes for SPEC-004) and is why the label is not `supported`.
+- **A filing can disagree with itself.** E13's narrative quote gives the original net loss as $38,002,012, its
+  restatement table as 38,001,987 (the compared XBRL value). The value rule reads the table only; the delta is
+  unchanged.
+
+The plan loop worked with `agent-v3` in all four runs (no schema rejection, no budget stop).
 
 ## Notes for SPEC-004
 
@@ -312,6 +339,8 @@ consequence; no other field moves.
 ## Changelog
 
 ### 2026-12-10
+- Phase 4.1-4.2: `PRODUCT.md` v1.5 status notes and `AGENTS.md` tag line (approved)
+- Phase 3.1: live batch on E13, E45, E16, E11 ($0.086, 3 SEC requests); quotes read; results recorded
 - Phase 2.3: rule wording in `AGENTS.md` Always 9, review-checklist section 5a, `graph.py` docstring (approved)
 - Phase 2.1-2.2 implemented: `quote` on `ReportClaim`, prompt `agent-v3`, `gate_claims` `support` and
   `quote_check`, `cause_label`, `GRAPH_VERSION` `spec-003-v1`; old-checkpoint tests

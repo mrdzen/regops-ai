@@ -1,10 +1,10 @@
-# RegOps AI — Product Specification v1.4
+# RegOps AI — Product Specification v1.5
 
 **Financial Restatement Investigation Agent**  
 *Investigate financial restatements with real SEC filings, adaptive AI workflows and verifiable evidence.*
 
 **Path:** `.ai/specs/PRODUCT.md`  
-**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002, December 10, 2026.  
+**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026.  
 **Spike decision:** CLOSED — GO WITH RESTRICTIONS.  
 **Previous revision:** `RegOps_AI_TZ_v1.0.md`. Keep further versions in Git; the document version is not the application version.
 
@@ -112,12 +112,26 @@ Initial RAG: text sections and table fragments, embeddings, pgvector, CIK/access
 > **Status (SPEC-002, 2026-12-10):** the agent searches by keywords over the baseline block splitter; no embeddings or
 > pgvector yet. Whether to add them is decided in SPEC-003, from run traces where keyword search missed.
 
+> **Status (SPEC-003, 2026-12-10):** no embeddings or pgvector. In the seen cases keyword search reached every
+> correction table that was in a visible filing (E13, E16, E45); no trace shows a keyword miss. Vector search is
+> designed only if a fresh eval shows a passage in a visible filing that keyword search could not reach (SPEC-004
+> measures this); the `search_filing_sections` signature stays as it is.
+
 **Completion condition:** a confirmed change requires comparable original and corrected facts and references to them; a claim about the cause requires a separate source that actually supports it. If the cause is not disclosed, it is `unknown`, even when the figures are confirmed. Verifying that a reference exists does not prove semantic support: check that separately. The final verification gate must remove unsupported claims or explicitly mark them as unverified, not merely record an error next to the published claim. Do not present an unconfirmed cause as fact; a confirmed delta may be shown separately. Evaluate the semantic check on labeled examples; LLM self-confidence is not a stopping criterion.
 
 > **Status (SPEC-002, 2026-12-10):** citations are checked for registry, filing date and locator only, so a kept cause
 > is labelled `cited_unverified`, never `supported`; the semantic check is SPEC-003. Confirmation still uses the
 > word-based rule of `investigate.decide`, shared with strategy A; a value-based check (the comparison's values and
 > adjustment appear in a correction table of an accepted source) is SPEC-003.
+
+> **Status (SPEC-003, 2026-12-10):** confirmation has a second deterministic path, shared by strategies A and C: a
+> table row of an accepted source holds the original value, the revised value and their difference exactly, under a
+> before/after correction header (`investigate.value_confirms`). Each cause claim carries a verbatim quote that code
+> checks against a cited passage: the cause is `quoted` when every kept claim's quote is found, otherwise
+> `cited_unverified`, and `unknown` with no kept claim. A quote shows that the words are in the source, not that they
+> support the claim (seen live in SPEC-003 Phase 3, E16), so this is not the semantic check: "evaluate the semantic
+> check on labeled examples" stays open, and a verifier model is decided after SPEC-004 from hand-scored causes.
+> Strategy A with the value rule is tagged `baseline-a-v1.3`.
 
 Preliminary per-run settings (to be checked after the agentic evaluation): up to 6 research cycles, up to 20 tool calls, up to 60k total tokens, a wall-clock budget of 120 seconds, a target of $0.20. The values are configurable; before each call check the remaining budget and limit the response size; the actual cost of external requests may differ. Timeout, lack of progress, cancellation and terminal status are handled separately. When the budget is exhausted, save a partial report rather than producing fabricated confidence.
 
@@ -130,6 +144,9 @@ State (typed): `run_id`, CIK, reporting period, as_of, filing IDs, comparable fa
 ## 5. Report and public UI (P0)
 
 Pydantic/JSON report: company, CIK, period, as_of, outcome (`confirmed_restatement`, `no_restatement_found`, `incomparable`, `insufficient_evidence`, `partial`), discrepancies (concept, reporting entity, period, original/revised Decimal strings, unit, delta, evidence IDs, pair provenance: independent / correction_table_only, rounding policy), a cause with status `supported`/`unknown`, a list of evidence (accession, SEC URL, locator, excerpt), limitations, coverage, metrics (duration, tokens, cost, document/tool counts), model/prompt/workflow versions. Separately, strategy/routing (`deterministic`, `one_shot_rag`, `adaptive_agent`), the reason for the choice and the stop reason. Define the mapping of the spike statuses (`confirmed_correction`, `no_correction_found`, `not_comparable`) to the public contract in SPEC-005 (including whether a separate public vocabulary is needed at all); the confirmed_restatement status must not imply a formal material restatement if only a correction was disclosed. The UI must clearly distinguish the correction type from an unknown type. Execution status is separate (queued/running/completed/partial/failed/cancelled). A network error must never be presented as a negative business result.
+
+> **Status (SPEC-003, 2026-12-10):** the agent report labels a cause `quoted`, `cited_unverified` or `unknown`;
+> `supported` is not produced until a semantic check is measured. The public mapping is SPEC-005.
 
 An English-language responsive React UI, desktop-first. Five screens:
 
@@ -150,6 +167,8 @@ Two modes:
 ## 6. Architecture and API (P0)
 
 A modular monolith: Python 3.12+, FastAPI, Pydantic, SQLAlchemy/Alembic, uv, LangChain/LangGraph, PostgreSQL + pgvector, PostgreSQL checkpointer, one worker from the same codebase. A PostgreSQL-based queue with atomic claim/lease; Redis is not needed for the MVP. React/TypeScript/Vite, Tailwind/shadcn/ui, React Flow, SSE. One LLM provider behind a compact adapter (OpenAI is the preliminary choice), pytest, Ruff, mypy, Docker Compose, GitHub Actions. Reuse the verified lockfile/dependency versions of the data layer where compatible. Pin a specific Python version for the production container (the spike used 3.15.2; choose the production version after compatibility and CI checks). Do not build a universal agent framework.
+
+> **Status (SPEC-003, 2026-12-10):** PostgreSQL holds the agent checkpoints; pgvector is not used (§4).
 
 Main entities: companies, filings, facts, chunks, investigations, evidence, run_events, reports, evaluation_runs/results. Documents are kept in persistent storage with checksums; secrets are not stored in the DB/trace. Checkpoints are a separate LangGraph store; the business status and events are kept consistent through idempotent operations.
 
@@ -220,6 +239,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` | Historical statement of the experiment (done) |
 | `.ai/specs/implemented/SPEC-001-DATA-LAYER.md` | Minimal safety fixes in `src/`, support matrix, regression, freeze as baseline A; deferred coverage designs |
 | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md` | LangGraph, state, router, tools, adaptive loop and recovery |
+| `.ai/specs/implemented/SPEC-008-DATA-LAYER-DEDUP.md` | One copy of the shared data-layer rules (refactor, no behaviour change; tag `baseline-a-v1.2`) |
 | `.ai/specs/implementation/SPEC-003-RAG-VERIFICATION.md` | Retrieval, citations, final verification gate |
 | `.ai/specs/implementation/SPEC-004-EVALUATION.md` | Dataset, three-strategy experiment, reproducible score artifacts |
 | `.ai/specs/implementation/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
@@ -253,13 +273,14 @@ Keep the spike's Git history and the `spike-001-final` tag; before the SPEC-005 
 
 - The exact allowlist of concepts and companies, the NCI/rounding rules, the scope of 8-K exhibits and renames: the support matrix and the safety rules are in SPEC-001; rounding, 8-K exhibits and renames are deferred there with recorded designs.
 - The eval3 statistics require reconciling the reports with the score artifacts (erratum §0.2). No new results were obtained while preparing this revision.
-- Semantic verification of claims, routing thresholds, model/embeddings, budget and stop policy: SPEC-002/003. SPEC-002 built routing by baseline status, the budgets and stop policy (the §4 defaults) and the model interface; semantic verification, embeddings and the value-based confirmation check are SPEC-003. The success of the adaptive agent has not yet been measured (live batch 1 ran on 8 seen cases only).
+- Semantic verification of claims, routing thresholds, model/embeddings, budget and stop policy: SPEC-002/003. SPEC-002 built routing by baseline status, the budgets and stop policy (the §4 defaults) and the model interface; semantic verification, embeddings and the value-based confirmation check are SPEC-003. The success of the adaptive agent has not yet been measured (live batch 1 ran on 8 seen cases only). SPEC-003 built the value-based confirmation and the verbatim quote check, and decided against embeddings for now; semantic verification of causes stays open until after SPEC-004.
 - The production Python version, the raw storage approach, hosting, actual costs and SEC connectivity: verify during implementation/deployment.
 - SPEC-001 must record the acceptance criteria for the restrictions from the ADR, including recent SPACs/mergers; with incomplete support, a restricted catalog, not false findings.
 
 ### Changelog
 
 - v1.0: initial description of the financial AI agent, UI, evaluation and deployment.
+- v1.5 (2026-12-10): status notes from SPEC-003 in §4, §5, §6, §9 and §10: value-based confirmation shared by A and C, verbatim quote check with the cause label `quoted`, no embeddings or pgvector until a fresh eval shows a keyword miss, the semantic check still open (product-owner decision).
 - v1.4 (2026-12-10): status notes from SPEC-002 in §4, §7 and §10: keyword search now, embeddings and pgvector decided in SPEC-003; causes labelled `cited_unverified` until the SPEC-003 semantic check; value-based confirmation check moved to SPEC-003; run events with SPEC-005; strategy B decided in SPEC-004 (product-owner decision).
 - v1.3 (2026-12-09): data layer frozen after minimal safety fixes; the FINDINGS coverage package deferred; no separate data-layer eval, the next unseen eval is SPEC-004 A/B/C; order SPEC-001 → agent → evaluation → API/UI → deployment; as-of rule fixed to the EDGAR filing date; public status mapping moved to SPEC-005 (product-owner decision).
 - v1.2 (2026-12-09): SPEC-001 narrowed to the fix package, data contracts and the fresh eval, applied in place in `src/`; the spike is frozen by the Git tag `spike-001-final` instead of a copied snapshot; restructuring into `backend/` and production hardening moved to SPEC-005 (product-owner decision, option D).

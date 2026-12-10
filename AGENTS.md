@@ -11,7 +11,8 @@ valid answer, a wrong number is not.
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
   `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
   (SPEC-002/003), then the A/B/C evaluation (SPEC-004), which is the next fresh blind eval (product-owner decision,
-  PRODUCT.md v1.3).
+  PRODUCT.md v1.3). SPEC-003 added the value-based confirmation path to `investigate.decide`; `main` after SPEC-003
+  is tagged `baseline-a-v1.3` and is strategy A for SPEC-004.
 
 ## Always
 
