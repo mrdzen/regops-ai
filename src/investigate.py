@@ -15,6 +15,7 @@ Output: results/cases/<case_id>.<mode>[.<variant>].json, labeled with run mode (
 Usage:
   uv run python -m src.investigate --case P01 --mode live --no-llm
   uv run python -m src.investigate --all --mode offline --no-llm
+  uv run python -m src.investigate --all --mode offline --no-llm --out /tmp/x/cases --results-dir /tmp/x/results
   uv run python -m src.investigate --case P01_FILED --mode live --llm [--withhold-evidence]
 """
 
@@ -576,14 +577,28 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--withhold-evidence", action="store_true")
     ap.add_argument("--cases-file", default="cases.json")
     ap.add_argument("--out", default="results/cases")
+    ap.add_argument(
+        "--results-dir",
+        default="results",
+        help="where the SEC fetch log and manifest go; point it away from results/ for a replay that needs no cleanup",
+    )
     a = ap.parse_args(argv)
-    cases_file, out = ROOT / a.cases_file, ROOT / a.out
+    cases_file, out, results_dir = ROOT / a.cases_file, ROOT / a.out, ROOT / a.results_dir
     if a.mode == "offline" and a.llm:
         ap.error("--mode offline never calls the model provider; use --stub-llm (labeled stub) or --mode live --llm")
     ids = [c["case_id"] for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"]] if a.all else [a.case]
     for cid in ids:
         try:
-            o = run(cid, a.mode, a.llm or a.stub_llm, a.withhold_evidence, a.stub_llm, cases_file=cases_file, out=out)
+            o = run(
+                cid,
+                a.mode,
+                a.llm or a.stub_llm,
+                a.withhold_evidence,
+                a.stub_llm,
+                cases_file=cases_file,
+                out=out,
+                results_dir=results_dir,
+            )
         except OfflineMiss as e:
             print(f"{cid}: OFFLINE MISS (fixture not cached): {e}", file=sys.stderr)
             continue
