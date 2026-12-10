@@ -265,7 +265,13 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
     source) would accept E45 and E10. It changes `decide` (Ask First).
   - Decision (product owner, 2026-12-10): the value-based check moves to SPEC-003. SPEC-002 keeps `decide`
     unchanged, so strategies A and C share one rule and A stays frozen as `baseline-a-v1.1` for SPEC-004.
-- 4.3 Prompt or tool fixes from 4.2 with tests; at most one more asked-for batch.
+- [x] 4.3 Prompt or tool fixes from 4.2 with tests; at most one more asked-for batch.
+  - Prompt `agent-v2`: the plan prompt states the search limits (taken from the `SearchArgs` constants, so they
+    cannot drift), forbids guessed accessions (E10 asked for an accession that exists nowhere in the case data) and
+    says block numbers come from search hits of the same document (E14). The plan context lists the visible filings
+    (period end <= filed <= as_of, earliest 40, with a truncation flag); `list_filings` and the context share one
+    `visible_filings` helper. Tests `tests/test_agent_prompts.py` (limits match the schema; filings before the period
+    end or after `as_of` never listed; cap). No second live batch: these errors did not change any outcome.
 
 ### Phase 5: `src/llm.py` on the LangChain interface
 - 5.1 Replace the direct OpenAI call with `src/chat_model.py` + structured output; keep prompt, schema, retry,
@@ -310,7 +316,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 1. Tools and search | Done | 2026-12-10 | `src/agent/tools.py`, `src/agent/search.py`; 28 tests (synthetic SEC client, sockets blocked); 467 passed, 0 skipped. Offline check on seen case E45: all 12 baseline blocks reproduced with identical ids and text, search surfaced relevant blocks beyond the baseline top 12, 0 network requests |
 | 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
 | 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
-| 4. Live model and the seen batch | In progress | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 done (seen, $0.21, 4 SEC requests): E16 flipped correctly; E45 and E10 found the right table but the word rule refused it; locked and 4.02 cases unchanged |
+| 4. Live model and the seen batch | Done | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 done (seen, $0.21, 4 SEC requests): E16 flipped correctly; E45 and E10 found the right table but the word rule refused it; locked and 4.02 cases unchanged; 4.3 done: prompt `agent-v2` (search limits, visible filings, no guessed accessions), 3 tests; 505 passed, 0 skipped |
 
 ## Changelog
 
@@ -318,6 +324,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 4.3 done: prompt agent-v2 and visible filings in the plan context; phase 4 done
 - Value-based confirmation check moved to SPEC-003; `decide` unchanged in SPEC-002
 - Phase 4.2 done: live batch 1 on 8 seen cases; one correct flip (E16); rule wording limits E45 and E10
 - Phase 4.1 done: live chat-model factory and the agent CLI; live batch not run

@@ -35,6 +35,8 @@ from .search import evidence_id, score_blocks
 
 AGENT_SEC_REQUEST_LIMIT = 15
 MAX_LIST_ROWS = 60
+MAX_TERMS = 8
+MAX_TERM_CHARS = 60
 MAX_FACTS = 60
 MAX_DOCUMENTS = 30
 EXCERPT_CHARS = 300
@@ -68,7 +70,9 @@ class CompareFactsArgs(_Args):
 class SearchArgs(_Args):
     accession: Accession
     document: DocName | None = None  # default: the filing's primary document
-    terms: list[Annotated[str, StringConstraints(min_length=2, max_length=60)]] = Field(min_length=1, max_length=8)
+    terms: list[Annotated[str, StringConstraints(min_length=2, max_length=MAX_TERM_CHARS)]] = Field(
+        min_length=1, max_length=MAX_TERMS
+    )
     top_k: int = Field(default=5, ge=1, le=8)
 
 
@@ -107,9 +111,18 @@ class ToolContext:
     _doc_cache: dict[tuple[str, str], tuple[FetchResult, list[tuple[str, str, int]]]] = field(default_factory=dict)
 
     def visible(self) -> dict[str, FilingRow]:
-        """Filings of this CIK with period end <= filed <= as_of, by accession."""
-        end = self.case["period"]["end"]
-        return {f["accession"]: f for f in filter_as_of(self.filings, self.case["as_of"]) if f["filed"] >= end}
+        return visible_filings(self.case, self.filings)
+
+
+def visible_filings(case: Case, filings: list[FilingRow]) -> dict[str, FilingRow]:
+    """Filings of this CIK with period end <= filed <= as_of, by accession."""
+    end = case["period"]["end"]
+    return {f["accession"]: f for f in filter_as_of(filings, case["as_of"]) if f["filed"] >= end}
+
+
+def filing_row(f: FilingRow) -> dict[str, Any]:
+    """The fields of a filing the model sees."""
+    return {k: f.get(k) for k in ("accession", "form", "filed", "items", "primary_doc")}
 
 
 def _charged[T](ctx: ToolContext, fetch: Callable[[], T]) -> T:
@@ -188,7 +201,7 @@ def list_filings(ctx: ToolContext, a: ListFilingsArgs) -> dict[str, Any]:
         rows = [f for f in rows if f["filed"] >= a.filed_from]
     if a.filed_to:
         rows = [f for f in rows if f["filed"] <= a.filed_to]
-    out = [{k: f.get(k) for k in ("accession", "form", "filed", "items", "primary_doc")} for f in rows]
+    out = [filing_row(f) for f in rows]
     return {"filings": out[-MAX_LIST_ROWS:], "truncated": len(out) > MAX_LIST_ROWS}
 
 

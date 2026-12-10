@@ -56,12 +56,13 @@ from .prompts import (
     dumps,
 )
 from .state import InvestigationState
-from .tools import ToolContext, ToolResult, call_tool
+from .tools import ToolContext, ToolResult, call_tool, filing_row, visible_filings
 
 GRAPH_VERSION = "spec-002-v1"
 TOOL_MESSAGE_CHARS = 6_000
 EXCERPT_CHARS = 200
 NO_PROGRESS_CYCLES = 2
+CONTEXT_FILINGS = 40  # earliest visible filings shown up front; list_filings pages the rest
 
 
 @dataclass
@@ -132,6 +133,8 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
         {"evidence_id": e.evidence_id, "section": e.section, "excerpt": e.text[:EXCERPT_CHARS]}
         for e in state["baseline_evidence"]
     ]
+    visible = visible_filings(case, state["filings"]).values()
+    rows = [filing_row(f) for f in sorted(visible, key=lambda f: (f["filed"], f["accession"]))]
     ctx = {
         "case": {k: case[k] for k in ("case_id", "concept_hint", "period", "unit", "as_of")},
         "baseline_status": state["baseline_status"],
@@ -145,6 +148,8 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
             "pair_label": cmp.pair_label,
         },
         "task": task,
+        "visible_filings": rows[:CONTEXT_FILINGS],
+        "visible_filings_truncated": len(rows) > CONTEXT_FILINGS,
         "evidence_already_registered": ev,
         "budget": {
             "cycles": limits.max_cycles,
