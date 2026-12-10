@@ -444,19 +444,17 @@ def gated(quote: str | None, ids: list[str] | None = None) -> dict[str, Any]:
     return kept[0]
 
 
-def test_a_verbatim_quote_from_a_cited_passage_is_quoted() -> None:
-    c = gated("warrants were  reclassified from equity to liabilities")
-    assert (c["support"], c["quote"]) == ("quoted", "warrants were  reclassified from equity to liabilities")
-
-
-def test_a_quote_with_other_whitespace_is_quoted() -> None:
-    assert gated("an error identified in the fourth\tquarter.")["support"] == "quoted"
-
-
-def test_plain_and_typographic_apostrophes_and_dashes_match_each_other() -> None:
-    assert gated("The Company's warrants were reclassified from equity to liabilities - an error")["support"] == (
-        "quoted"
-    )
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "warrants were  reclassified from equity to liabilities",  # verbatim
+        "an error identified in the fourth\tquarter.",  # other whitespace
+        "The Company's warrants were reclassified from equity to liabilities - an error",  # plain apostrophe and dash
+    ],
+)
+def test_a_quote_found_in_a_cited_passage_is_quoted_and_kept_as_given(quote: str) -> None:
+    c = gated(quote)
+    assert (c["support"], c["quote"]) == ("quoted", quote)
 
 
 @pytest.mark.parametrize(
@@ -476,12 +474,12 @@ def test_an_unchecked_quote_leaves_the_claim_cited_unverified_and_is_dropped(quo
     assert c.get("rejected_quote") == quote  # the model's text stays reviewable; absent when it gave none
 
 
-def test_cell_spacing_minus_signs_hyphens_and_ellipses_match_their_plain_forms() -> None:
+@pytest.mark.parametrize("quote", ["Net loss (38,001,987 (5,675,971 (32,326,016)", "non-cash loss of -12 ... restated"])
+def test_cell_spacing_minus_signs_hyphens_and_ellipses_match_their_plain_forms(quote: str) -> None:
     table = "Net loss ( 38,001,987 ( 5,675,971 ( 32,326,016 ) | non\u2011cash loss of \u221212 \u2026 restated"
-    reg = [ev("ev-t", text=table)]
-    for quote in ("Net loss (38,001,987 (5,675,971 (32,326,016)", "non-cash loss of -12 ... restated"):
-        kept, _ = gate_claims([{"statement": "s", "evidence_ids": ["ev-t"], "quote": quote}], reg, CASE["as_of"])
-        assert kept[0]["support"] == "quoted", quote
+    claim = {"statement": "s", "evidence_ids": ["ev-t"], "quote": quote}
+    kept, _ = gate_claims([claim], [ev("ev-t", text=table)], CASE["as_of"])
+    assert kept[0]["support"] == "quoted"
 
 
 def test_a_quote_may_come_from_any_one_cited_passage() -> None:

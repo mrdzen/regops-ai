@@ -203,22 +203,14 @@ def report_context(state: InvestigationState) -> str:
 
 QUOTE_CHARS = str.maketrans(
     {
-        "\u2018": "'",
-        "\u2019": "'",
-        "\u201a": "'",
-        "\u201b": "'",
-        "\u201c": '"',
-        "\u201d": '"',
-        "\u201e": '"',
-        "\u201f": '"',
-        "\u2011": "-",
-        "\u2013": "-",
-        "\u2014": "-",
-        "\u2212": "-",
+        **dict.fromkeys("\u2018\u2019\u201a\u201b", "'"),  # typographic single quotes and apostrophes
+        **dict.fromkeys("\u201c\u201d\u201e\u201f", '"'),  # typographic double quotes
+        **dict.fromkeys("\u2011\u2013\u2014\u2212", "-"),  # non-breaking hyphen, en and em dash, minus sign
         "\u2026": "...",
     }
 )
-# the block splitter joins cells with spaces, so "(38,001,987" is stored as "( 38,001,987"
+# the block splitter joins cells with spaces, so "(38,001,987" is stored as "( 38,001,987"; it also drops ")"
+# cells, so a quote that closes the bracket, "(38,001,987)", stays not_found (a safe miss)
 BRACKET_SPACE = re.compile(r"\(\s+|\s+\)")
 
 
@@ -264,8 +256,15 @@ def gate_claims(
             if check == "quoted":
                 kept.append({**c, "support": "quoted"})
             else:
-                rejected = {"rejected_quote": c["quote"]} if c.get("quote") is not None else {}
-                kept.append({**c, "quote": None, **rejected, "support": "cited_unverified", "quote_check": check})
+                kept.append(
+                    {
+                        **c,
+                        "quote": None,
+                        "rejected_quote": c.get("quote"),
+                        "support": "cited_unverified",
+                        "quote_check": check,
+                    }
+                )
     return kept, removed
 
 

@@ -333,7 +333,6 @@ BOILERPLATE = re.compile(
     r"(?i)check mark|clawback|240\.10D-1|recovery of erroneously awarded|"
     r"articles of incorporation|certificate of incorporation|bylaws"
 )
-SCALE_WORDS = {3: "thousand", 6: "million"}
 
 
 def _period_terms(period: CasePeriod) -> list[str]:
@@ -374,8 +373,23 @@ def _sig_digits(printed: str) -> int:
 
 def _table_scale(low: str) -> Decimal | None:
     """The block's stated scale; None when it states both thousands and millions (ambiguous)."""
-    found = [s for word, s in (("in thousands", Decimal(1000)), ("in millions", Decimal(1_000_000))) if word in low]
-    return found[0] if len(found) == 1 else (Decimal(1) if not found else None)
+    thousands, millions = "in thousands" in low, "in millions" in low
+    if thousands and millions:
+        return None
+    return Decimal(1000) if thousands else Decimal(1_000_000) if millions else Decimal(1)
+
+
+def _screened(e: Evidence, period: CasePeriod) -> tuple[str, str] | None:
+    """The filter both confirmation rules share: the block text with corporate-law "amended and restated" removed,
+    no clawback or charter boilerplate, naming the period end date -> (text, lower-case whitespace-normalised
+    text); else None."""
+    t = LEGAL_RESTATE.sub(" ", e.text)
+    if BOILERPLATE.search(t):
+        return None
+    low = " ".join(t.lower().split())
+    if not any(pt.lower() in low for pt in _period_terms(period)):
+        return None
+    return t, low
 
 
 def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
@@ -388,15 +402,11 @@ def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
     caller."""
     if not (cmp.original and cmp.revised) or cmp.original.value == cmp.revised.value:
         return False
-    if not TABLE_SECTION.search(e.section):
+    screened = _screened(e, case["period"]) if TABLE_SECTION.search(e.section) else None
+    if screened is None:
         return False
-    t = LEGAL_RESTATE.sub(" ", e.text)
-    if BOILERPLATE.search(t):
-        return False
-    low = " ".join(t.lower().split())
+    low = screened[1]
     if NON_GAAP.search(low) or not (VALUE_BEFORE.search(low) and VALUE_AFTER.search(low)):
-        return False
-    if not any(pt.lower() in low for pt in _period_terms(case["period"])):
         return False
     scale = _table_scale(low)
     if scale is None:
@@ -414,12 +424,10 @@ def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
 def _word_confirms(e: Evidence, terms: list[str], period: CasePeriod) -> bool:
     """The word rule: correction language (not corporate-law or clawback boilerplate), the period end date, and the
     concept hint or a correction-table row with 'previously reported'."""
-    t = LEGAL_RESTATE.sub(" ", e.text)
-    if BOILERPLATE.search(t) or not STRONG.search(t):
+    screened = _screened(e, period)
+    if screened is None or not STRONG.search(screened[0]):
         return False
-    low = " ".join(t.lower().split())
-    if not any(pt.lower() in low for pt in _period_terms(period)):
-        return False
+    t, low = screened
     return all(w in low for w in terms) or ("previously reported" in low and "|" in t)
 
 

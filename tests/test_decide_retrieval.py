@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 
+import pytest
+
 from src.compare_facts import compare
 from src.html_tables import correction_table_rows
 from src.investigate import confirming_sources, decide, post_period_402
@@ -244,6 +246,8 @@ def test_block_evidence_keeps_the_baseline_id_section_and_locator_for_a_primary_
 
 # The E45 header: the word rule refuses it ("previously stated", no concept words), so only the value rule can accept.
 HEAD = "Year Ended September 28, 2024 | As Previously Stated Restatement Adjustments As Restated"
+# the E45 footing row: 3,154,207 - 1,392,298 = 1,761,909
+ROW = " | Net income 3,154,207 ( 1,392,298 1,761,909"
 
 
 def tev(text, acc="B", filed="2025-10-31", eid="ev-t"):
@@ -259,26 +263,31 @@ def _pair(orig, rev, decimals=0):
     return c
 
 
-def _status(c, e, filings=(), former_names=()):
-    return decide(c, [e], list(filings), CASE, former_names)
+def _status(c, e, filings=()):
+    return decide(c, [e], list(filings), CASE)
+
+
+def _e45():
+    """The E45 pair, unscaled: 3,154,207 -> 1,761,909."""
+    return _pair("3154207", "1761909")
 
 
 def test_value_rule_confirms_a_footing_row_unscaled():
     c = _pair("-38001987", "-32326016")
     e = tev(HEAD + " | Other line 1,111 | Net loss ( 38,001,987 ( 5,675,971 ( 32,326,016 | Per share ( 2.10 ( 0.32")
-    assert _status(c, e)[0] == "confirmed_correction"
-    assert _status(c, e)[2] == ["ev-t"]
+    status, _, ids = _status(c, e)
+    assert (status, ids) == ("confirmed_correction", ["ev-t"])
 
 
 def test_value_rule_applies_the_stated_scale_in_thousands():
     c = _pair("3154207000", "1761909000")
-    e = tev("(in thousands) | " + HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909")
+    e = tev("(in thousands) | " + HEAD + ROW)
     assert _status(c, e)[0] == "confirmed_correction"
 
 
 def test_value_rule_unscaled_numbers_do_not_match_a_scaled_table():
-    c = _pair("3154207", "1761909")
-    e = tev("(in thousands) | " + HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909")
+    c = _e45()
+    e = tev("(in thousands) | " + HEAD + ROW)
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
@@ -289,19 +298,19 @@ def test_value_rule_difference_may_equal_the_revised_value():
 
 
 def test_value_rule_needs_the_difference_as_a_third_number():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     e = tev(HEAD + " | Net income 3,154,207 1,761,909")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_a_third_number_that_does_not_foot():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     e = tev(HEAD + " | Net income 3,154,207 ( 1,392,299 1,761,909")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_values_in_two_different_rows():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     e = tev(HEAD + " | Net income 3,154,207 1,392,298 | Other income 1,761,909")
     assert _status(c, e)[0] == "insufficient_evidence"
 
@@ -313,43 +322,43 @@ def test_value_rule_needs_four_significant_digits():
 
 
 def test_value_rule_refuses_a_text_block():
-    c = _pair("3154207", "1761909")
-    e = ev(HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909", eid="ev-t")
+    c = _e45()
+    e = ev(HEAD + ROW, eid="ev-t")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_needs_the_period_end_date():
-    c = _pair("3154207", "1761909")
-    e = tev(HEAD.replace("September 28, 2024", "June 29, 2024") + " | Net income 3,154,207 ( 1,392,298 1,761,909")
+    c = _e45()
+    e = tev(HEAD.replace("September 28, 2024", "June 29, 2024") + ROW)
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_a_consolidating_table_without_correction_header():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     e = tev("September 28, 2024 | Parent Subsidiaries Consolidated | Net income 3,154,207 1,392,298 1,761,909")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_an_after_word_without_a_before_word():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     elim = tev(
         "September 28, 2024 | Parent Eliminations and adjustments Consolidated | "
         "Net income 3,154,207 ( 1,392,298 1,761,909"
     )
-    non_gaap = tev("September 28, 2024 | GAAP Adjustments Adjusted | Net income 3,154,207 ( 1,392,298 1,761,909")
+    non_gaap = tev("September 28, 2024 | GAAP Adjustments Adjusted" + ROW)
     assert _status(c, elim)[0] == "insufficient_evidence"
     assert _status(c, non_gaap)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_a_filing_outside_confirming_sources():
-    c = _pair("3154207", "1761909")
-    e = tev(HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909", acc="OTHER")
+    c = _e45()
+    e = tev(HEAD + ROW, acc="OTHER")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
 def test_value_rule_refuses_evidence_filed_after_as_of():
-    c = _pair("3154207", "1761909")
-    e = tev(HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909", filed="2025-11-02")
+    c = _e45()
+    e = tev(HEAD + ROW, filed="2025-11-02")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
@@ -360,11 +369,11 @@ def test_value_rule_refuses_a_rounded_previously_reported_value():
 
 
 def test_tagging_flag_and_business_combination_guard_return_before_the_value_rule():
-    e = tev(HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909")
-    flagged = _pair("3154207", "1761909")
+    e = tev(HEAD + ROW)
+    flagged = _e45()
     flagged.revised.quality_flags = ["nci_tag_conflict: test"]
     assert _status(flagged, e)[0] == "insufficient_evidence"
-    c = _pair("3154207", "1761909")
+    c = _e45()
     assert c.independent_sources
     shell = [{"accession": "S", "form": "8-K", "items": "5.06", "filed": "2025-01-01"}]
     assert _status(c, e, filings=shell)[0] == "not_comparable"
@@ -379,7 +388,7 @@ def test_word_rule_confirmation_is_unchanged_by_the_value_rule():
 
 def test_value_rule_refuses_a_block_with_two_stated_scales():
     c = _pair("3154207000", "1761909000")
-    e = tev("(in thousands) (in millions) | " + HEAD + " | Net income 3,154,207 ( 1,392,298 1,761,909")
+    e = tev("(in thousands) (in millions) | " + HEAD + ROW)
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
@@ -404,19 +413,20 @@ def test_value_rule_refuses_a_difference_from_another_period_column():
 
 
 def test_value_rule_refuses_values_out_of_before_adjustment_after_order():
-    c = _pair("3154207", "1761909")
+    c = _e45()
     e = tev(HEAD + " | Net income 1,761,909 ( 1,392,298 3,154,207")
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
-def test_value_rule_refuses_non_gaap_and_legal_restatement_headers():
-    c = _pair("3154207", "1761909")
-    row = " | Net income 3,154,207 ( 1,392,298 1,761,909"
-    for header in (
+@pytest.mark.parametrize(
+    "header",
+    [
         "September 28, 2024 | GAAP as reported Adjustments Non-GAAP adjusted",
         "September 28, 2024 | Adjusted EBITDA as reported Adjustments",
         "September 28, 2024 | Amended and Restated Credit Agreement as filed",
         "September 28, 2024 | As reported Corrections to the Certificate of Incorporation",
         "September 28, 2024 | As reported correctly stated",
-    ):
-        assert _status(c, tev(header + row))[0] == "insufficient_evidence", header
+    ],
+)
+def test_value_rule_refuses_non_gaap_and_legal_restatement_headers(header):
+    assert _status(_e45(), tev(header + ROW))[0] == "insufficient_evidence"

@@ -3,13 +3,11 @@ blocked. Expected values come from the correction-table rows in the filings, rec
 files are never read. Skipped without fixtures/raw."""
 
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 
-from tests.test_offline_replay import needs_fixtures
+from tests.test_offline_replay import ROOT, needs_fixtures
 
-ROOT = Path(__file__).resolve().parent.parent
 EVAL2 = ROOT / "spikes" / "001-sec-edgar" / "eval2" / "cases_eval2.json"
 EVAL3 = ROOT / "spikes" / "001-sec-edgar" / "eval3" / "cases_eval3.json"
 

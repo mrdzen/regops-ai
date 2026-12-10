@@ -134,16 +134,14 @@ def test_an_unfinished_run_with_an_unquoted_stored_draft_resumes_as_cited_unveri
 ) -> None:
     run_id = rid()
     bl = fake_baseline("insufficient_evidence", discrepancy())
-    real_gate = graph.gate_claims
 
     def dying_gate(*a: Any, **k: Any) -> Any:
         raise Crash("process died in final_gate")
 
-    monkeypatch.setattr(graph, "gate_claims", dying_gate)  # the draft is checkpointed, the gate never finishes
     first = ScriptedChatModel(script=[search(), fetch_first_hit, unquoted_report])
-    with pytest.raises(Crash):
+    with monkeypatch.context() as m, pytest.raises(Crash):
+        m.setattr(graph, "gate_claims", dying_gate)  # the draft is checkpointed, the gate never finishes
         run_agent(CASE, runtime(tmp_path, first, bl, DOCS), run_id=run_id, checkpointer=pg_checkpointer)
-    monkeypatch.setattr(graph, "gate_claims", real_gate)
 
     second = ScriptedChatModel(script=[crash])  # the report is not asked for again
     rep = run_agent(CASE, runtime(tmp_path, second, bl, DOCS), run_id=run_id, checkpointer=pg_checkpointer)
