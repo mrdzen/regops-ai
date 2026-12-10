@@ -215,6 +215,11 @@ none is disclosed. Three blind annotator agents, 12 or 13 cases each, SEC only t
   codes and file counts (including the count of `*.error.json`) are read.
 - A case with an error file is re-run once with the same command for that case, still blind; what remains is scored
   `error`.
+- **Model spend cap of $10 for all six B and C runs (temporary, by hand; user 2026-12-10).** `--batch-usd` only checks
+  the worst case before a run starts and does not stop a run on actual spend, and the frozen code is not changed for
+  this. After each B or C run only the last line of its log, `batch cost X USD`, is read (it holds no answer). The
+  next run starts only if the spend so far plus twice the most expensive run so far stays within $10; otherwise the
+  runs stop and the product owner decides. The spend of every run is recorded in the findings.
 - No case is dropped or re-selected after the first system run.
 
 **Rejected alternatives:**
@@ -349,6 +354,8 @@ today's code is a seen figure, used only as a prior):
 | 2 | 2.2 positives | done | pool indexes 59–96 (1-based, as in eval2/eval3), E50–E79; 9 skips, all "company already used"; reserve 97–135 (31 companies) |
 | 2 | 2.3 controls | done | seed 20261213 (see 2.3), C14–C21; 16 drawn, 7 without an FY2024 10-K, 1 already an eval4 positive |
 | 2 | 2.4 case file | done | `cases_eval4.json` committed before any run; harness test; 67 uncached SEC requests for selection (counter 1,133) |
+| 3 | 3.1 blind golden | done | brief, three annotators (G1 E50–E62, G2 E63–E75, G3 E76–E79 and controls), `golden_parts/`, merged `golden.json`; 19 confirmed, 18 no correction, 1 insufficient; 117 SEC requests |
+| 3 | 3.2 format check | done | ran in a scratch helper, not the scorer (`src/` is frozen; the loader checks statuses only); no problem found |
 
 ## Done Criteria
 
@@ -364,6 +371,10 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phase 3 done: blind golden answers for 38 cases; the 3.2 format check ran in a scratch helper because `src/` is
+  frozen
+- Model spend cap: $10 for all B and C runs, checked by hand between runs from each log's `batch cost` line
+  (temporary measure, no code)
 - Phase 2 done: freeze, 30 positives, 8 controls, `cases_eval4.json`; control seed 20261213 instead of the
   selection date, which eval1 had already used as its seed
 - Phase 1 implemented (steps 1.1–1.6): eval-set scorer `src.evaluate --score`, `duration_s` in the agent report,
