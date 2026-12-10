@@ -274,10 +274,17 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
     end or after `as_of` never listed; cap). No second live batch: these errors did not change any outcome.
 
 ### Phase 5: `src/llm.py` on the LangChain interface
-- 5.1 Replace the direct OpenAI call with `src/chat_model.py` + structured output; keep prompt, schema, retry,
+- [x] 5.1 Replace the direct OpenAI call with `src/chat_model.py` + structured output; keep prompt, schema, retry,
   budgets, run record, stub and labels — tests `tests/test_llm_step.py` with the fake model: valid output, one retry
   on a schema failure, second failure recorded, budget guard blocks the call (negative), run record fields unchanged.
-- 5.2 Offline replay of the four seen case files with `--no-llm` identical to `baseline-a-v1.1`.
+- [x] 5.2 Offline replay of the four seen case files with `--no-llm` identical to `baseline-a-v1.1`.
+- Design details settled in phase 5: `OpenAILLM(chat=None, runs=None)` builds the live model with
+  `make_chat_model` unless a chat model is given, and uses `with_structured_output(LLMReport, include_raw=True)`
+  (strict JSON schema for OpenAI, tool calling for the fake). Prompt, schema, the single retry, the budget guard and
+  the run record keys are unchanged; the record's `status` now holds the provider's status or finish reason (it held
+  the Responses API status). `RUNS` is resolved at call time. The three SPEC-000 tests that patched the old OpenAI
+  client (`tests/test_audit_fixes.py`) now drive a scripted model that raises; the asserted behaviour is the same.
+  The live structured-output call has not been run (no `--llm` run asked for).
 
 ### Phase 6: Documentation
 - 6.1 `AGENTS.md` (Task Router, Commands, Architecture, Always 9 wording), `.ai/skills/review-gate` checklist rows
@@ -317,6 +324,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 2. Graph with a fake model | Done | 2026-12-10 | `investigate.baseline()` extracted: offline replay of all 69 seen cases byte-identical to the previous code (every output file except the start time). `src/agent/{budget,state,prompts,fake,graph}.py`; 17 graph tests + 7 fixture-backed replay tests (agent with a do-nothing model reproduces every `cases.json` status, delta and pair; zero model calls on the deterministic path); 491 passed, 0 skipped |
 | 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
 | 4. Live model and the seen batch | Done | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 done (seen, $0.21, 4 SEC requests): E16 flipped correctly; E45 and E10 found the right table but the word rule refused it; locked and 4.02 cases unchanged; 4.3 done: prompt `agent-v2` (search limits, visible filings, no guessed accessions), 3 tests; 505 passed, 0 skipped |
+| 5. `src/llm.py` on LangChain | Done | 2026-12-10 | 6 tests in `tests/test_llm_step.py` (valid output, one retry after a schema failure, second failure recorded with no third call, budget guard blocks the call, record keys unchanged, live factory used by default); offline `--no-llm` replay of all 69 seen cases identical to `baseline-a-v1.1` (every file except the start time); `--stub-llm` path unchanged; 511 passed, 0 skipped |
 
 ## Changelog
 
@@ -324,6 +332,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- Phase 5 done: `src/llm.py` on the LangChain chat-model interface
 - Phase 4.3 done: prompt agent-v2 and visible filings in the plan context; phase 4 done
 - Value-based confirmation check moved to SPEC-003; `decide` unchanged in SPEC-002
 - Phase 4.2 done: live batch 1 on 8 seen cases; one correct flip (E16); rule wording limits E45 and E10

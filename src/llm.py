@@ -4,8 +4,9 @@ How it works:
 - Python passes the model: the deterministic comparison (values, delta, status, reason) and the evidence
   registry (id + short excerpt). No golden data, no browsing tools, no spec anchors.
 - System instructions treat filing text as untrusted data and require every claim to cite evidence ids.
-- Output is schema-constrained (`LLMReport`) via the OpenAI Responses API structured output; at most one
-  retry on parse/validation failure (max 2 calls per run).
+- Output is schema-constrained (`LLMReport`) through LangChain structured output on the chat model from
+  `chat_model.make_chat_model` (OpenAI JSON schema, strict); at most one retry on parse/validation failure (max 2
+  calls per run). Tests pass a scripted fake model instead.
 - Budget: input is capped (MAX_INPUT_CHARS) and the estimated cost is checked BEFORE sending against
   RUN_BUDGET_USD and the remaining spike budget (results/llm_runs.jsonl). Prices come from env
   LLM_PRICE_IN_PER_MTOK / LLM_PRICE_OUT_PER_MTOK; if unset, cost is reported as null and a conservative
@@ -28,8 +29,12 @@ from typing import Any
 
 import openai
 from dotenv import load_dotenv
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 from pydantic import ValidationError
 
+from .chat_model import make_chat_model
 from .models import Case, Comparison, Evidence, LLMReport
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,12 +68,14 @@ def _price() -> tuple[Decimal | None, Decimal | None]:
     return (Decimal(i) if i else None, Decimal(o) if o else None)
 
 
-def spent_so_far() -> Decimal:
-    """Total estimated cost of past runs. Old entries hold floats, new ones strings; both go through `str`."""
-    if not RUNS.exists():
+def spent_so_far(runs: Path | None = None) -> Decimal:
+    """Total estimated cost of past runs (default log: `RUNS`). Old entries hold floats, new ones strings; both go
+    through `str`."""
+    runs = runs or RUNS
+    if not runs.exists():
         return Decimal(0)
     total = Decimal(0)
-    for line in RUNS.read_text(encoding="utf-8").splitlines():
+    for line in runs.read_text(encoding="utf-8").splitlines():
         cost = json.loads(line).get("estimated_cost_usd") if line.strip() else None
         if cost is not None:
             total += Decimal(str(cost))
@@ -146,14 +153,17 @@ def validate_citations(report: LLMReport, evidence: list[Evidence], as_of: str) 
 class OpenAILLM:
     label = "live"
 
-    def __init__(self) -> None:
-        load_dotenv(ROOT / ".env")
-        from openai import OpenAI
-
-        self.model = os.getenv("LLM_MODEL", "").strip()
-        if not os.getenv("OPENAI_API_KEY") or not self.model:
-            raise RuntimeError("OPENAI_API_KEY and LLM_MODEL must be set for a live LLM run")
-        self.client = OpenAI()
+    def __init__(self, chat: BaseChatModel | None = None, runs: Path | None = None) -> None:
+        """`chat` defaults to the live OpenAI model (needs OPENAI_API_KEY and LLM_MODEL); `runs` is the run log
+        (default `RUNS`)."""
+        if chat is None:
+            load_dotenv(ROOT / ".env")
+            chat = make_chat_model(MAX_OUTPUT_TOKENS)
+        self.model = str(getattr(chat, "model_name", None) or type(chat).__name__)
+        self.runs = runs or RUNS
+        # OpenAI: strict JSON schema, as the direct Responses API call used; other chat models use tool calling
+        kw: dict[str, Any] = {"method": "json_schema", "strict": True} if isinstance(chat, ChatOpenAI) else {}
+        self.structured = chat.with_structured_output(LLMReport, include_raw=True, **kw)
 
     def explain(self, case: Case, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport | None, dict[str, Any]]:
         user = build_input(case, cmp, evidence)
@@ -177,22 +187,19 @@ class OpenAILLM:
         }
         report, err = None, None
         for attempt in (1, 2):
-            if worst * 2 > RUN_BUDGET_USD or spent_so_far() + worst > SPIKE_BUDGET_USD:
+            if worst * 2 > RUN_BUDGET_USD or spent_so_far(self.runs) + worst > SPIKE_BUDGET_USD:
                 err = f"budget guard: worst-case {worst:.4f} USD per call"
                 break
             t0 = time.monotonic()
             try:
-                resp = self.client.responses.parse(
-                    model=self.model,
-                    instructions=SYSTEM,
-                    input=user,
-                    text_format=LLMReport,
-                    max_output_tokens=MAX_OUTPUT_TOKENS,
-                    store=False,
-                )
+                out = self.structured.invoke([SystemMessage(SYSTEM), HumanMessage(user)])
+                if not isinstance(out, dict):  # include_raw=True always returns {"raw", "parsed", "parsing_error"}
+                    raise TypeError(f"unexpected structured output {type(out).__name__}")
                 lat = int((time.monotonic() - t0) * 1000)
-                u = resp.usage
-                it, ot = (u.input_tokens, u.output_tokens) if u else (None, None)
+                raw: BaseMessage = out["raw"]
+                u = getattr(raw, "usage_metadata", None)
+                it, ot = (u["input_tokens"], u["output_tokens"]) if u else (None, None)
+                rmeta = raw.response_metadata or {}
                 cost = (
                     (it * pin + ot * pout) / PER_MILLION
                     if (it is not None and ot is not None and pin is not None and pout is not None)
@@ -201,17 +208,19 @@ class OpenAILLM:
                 meta["calls"].append(
                     {
                         "attempt": attempt,
-                        "response_model": resp.model,
+                        "response_model": rmeta.get("model_name") or rmeta.get("model"),
                         "input_tokens": it,
                         "output_tokens": ot,
                         "latency_ms": lat,
                         "estimated_cost_usd": cost,
-                        "status": resp.status,
+                        "status": rmeta.get("status") or rmeta.get("finish_reason"),
                     }
                 )
-                report = resp.output_parsed
+                if out.get("parsing_error") is not None:
+                    raise ValueError(f"output failed the schema: {out['parsing_error']}")
+                report = out["parsed"]
                 if report is None:
-                    raise ValueError(f"no parsed output (status={resp.status})")
+                    raise ValueError(f"no parsed output (status={meta['calls'][-1]['status']})")
                 LLMReport.model_validate(report.model_dump())
                 err = None
                 break
@@ -228,8 +237,8 @@ class OpenAILLM:
         meta["output_tokens"] = sum(c.get("output_tokens") or 0 for c in meta["calls"]) or None
         meta["latency_ms"] = sum(c.get("latency_ms") or 0 for c in meta["calls"])
         meta["output"] = report.model_dump() if report else None
-        RUNS.parent.mkdir(exist_ok=True)
-        with RUNS.open("a", encoding="utf-8") as f:
+        self.runs.parent.mkdir(parents=True, exist_ok=True)
+        with self.runs.open("a", encoding="utf-8") as f:
             f.write(json.dumps(meta, default=_json_default) + "\n")
         return report, meta
 

@@ -3,7 +3,6 @@
 import json
 import os
 from decimal import Decimal
-from types import SimpleNamespace
 
 import httpx
 import openai
@@ -56,19 +55,17 @@ def test_xbrl_non_numeric_fact_text_is_skipped(tmp_path):
 
 def _fake_llm(tmp_path, monkeypatch, exc):
     from src import llm
+    from src.agent.fake import ScriptedChatModel
 
     monkeypatch.setattr(llm, "RUNS", tmp_path / "llm_runs.jsonl")
     calls = []
 
-    class Responses:
-        def parse(self, **kwargs):
-            calls.append(kwargs)
-            raise exc
+    def fail(messages):
+        calls.append(messages)
+        raise exc
 
-    model = object.__new__(llm.OpenAILLM)  # skip __init__: no API key, no network
-    model.model = "test-model"
-    model.client = SimpleNamespace(responses=Responses())
-    return model, calls
+    # a scripted chat model whose every call raises: no API key, no network
+    return llm.OpenAILLM(chat=ScriptedChatModel(script=[fail, fail, fail])), calls
 
 
 CMP = Comparison(comparison_id="T1:x", case_id="T1", status="candidate_discrepancy", reason="r")
