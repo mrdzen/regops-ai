@@ -358,7 +358,8 @@ today's code is a seen figure, used only as a prior):
 | 3 | 3.2 format check | done | ran in a scratch helper, not the scorer (`src/` is frozen; the loader checks statuses only); no problem found |
 | 4 | 4.1–4.4 blind runs | done | A, A-1.2, B1, C1, B2, C2, B3, C3: all exit 0, 38 files, no error file (no re-run); model $2.974 of the $10 cap; 405 SEC requests (counter 1,668) |
 | 5 | 5.1 score | done | all eight runs scored; A 20/38, C 21/38 in every run, 0 wrong anywhere; criterion held (E65); ADR threshold not triggered (15/38) |
-| 5 | 5.2 hand scoring | in progress | causes drafted (140 claims; quoted not supporting B1 3/65, C1 2/44), search misses (E58, E62: rule_refused), refusal classes done; product-owner spot-check pending |
+| 5 | 5.2 hand scoring | done | causes 140 claims (quoted not supporting B1 3/65, C1 2/44), search misses (E58, E62: rule_refused), refusal classes; product-owner spot-check 2026-12-11: E65, E56, E77 confirmed in filings, E51 and E71 counted (predecessor figures, immaterial revision), disputed causes scored as drafted; no golden change |
+| 5 | 5.3 findings | done | predictions against actuals (A correct below range: Item 4.02 rule), verdicts (criterion held narrowly; ADR threshold not triggered, one-case margin), recommendations on the five waiting decisions |
 
 ## Done Criteria
 
@@ -374,6 +375,7 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phases 5.2 and 5.3 done: product-owner spot-check (no golden change), findings, verdicts, recommendations
 - Phase 5.1 done and 5.2 drafted: scores, summary, RESULTS.md, cause scores; spot-check pending
 - Phase 4 done: eight blind runs, no errors, $2.974 model spend
 - Phase 3 done: blind golden answers for 38 cases; the 3.2 format check ran in a scratch helper because `src/` is
