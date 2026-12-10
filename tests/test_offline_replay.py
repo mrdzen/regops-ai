@@ -39,11 +39,10 @@ def test_fixture_hashes():
 
 @needs_fixtures
 @pytest.mark.parametrize("case_id", CASES)
-def test_offline_replay_matches_live(case_id, no_network, tmp_path, monkeypatch):
+def test_offline_replay_matches_live(case_id, no_network, tmp_path):
     from src import investigate
 
-    monkeypatch.setattr(investigate, "OUT", tmp_path)
-    out = investigate.run(case_id, "offline", llm=False)
+    out = investigate.run(case_id, "offline", llm=False, out=tmp_path / "cases", results_dir=tmp_path / "results")
     assert out["report"]["run_mode"] == "offline"
     assert out["report"]["as_of_convention"] == investigate.AS_OF_CONVENTION == "sec_filing_date_inclusive"
     live = ROOT / "results" / "cases" / f"{case_id}.live.json"
@@ -54,6 +53,23 @@ def test_offline_replay_matches_live(case_id, no_network, tmp_path, monkeypatch)
     oc = [(c.comparison_id, c.status, None if c.delta is None else str(c.delta)) for c in out["comparisons"]]
     lc = [(c["comparison_id"], c["status"], c["delta"]) for c in lv["comparisons"]]
     assert oc == lc
+
+
+@needs_fixtures
+def test_offline_replay_leaves_tracked_results_untouched(no_network, tmp_path):
+    """SPEC-000 3.4: a run with its own results_dir writes its fetch log and manifest there, never into results/."""
+    from src import investigate
+
+    tracked = [ROOT / "results" / "fetch_log.jsonl", ROOT / "results" / "fetch_manifest.json"]
+
+    def digest() -> list[str | None]:
+        return [hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in tracked]
+
+    before = digest()
+    investigate.run("P02", "offline", llm=False, out=tmp_path / "cases", results_dir=tmp_path / "results")
+    assert digest() == before
+    assert (tmp_path / "results" / "fetch_log.jsonl").exists()
+    assert (tmp_path / "results" / "fetch_manifest.json").exists()
 
 
 def test_offline_llm_refused():

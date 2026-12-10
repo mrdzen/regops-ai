@@ -3,13 +3,15 @@
 How it works:
 - Every SEC request in the spike goes through `SecClient.get`.
 - A process-wide limiter spaces requests at SEC_REQUESTS_PER_SECOND (default 2/s).
-- Successful raw responses are cached under fixtures/raw/<sha-of-url>; a cache hit makes
+- Successful raw responses are cached under `raw_dir` (default fixtures/raw/<sha-of-url>); a cache hit makes
   no network call and does not count against the budget.
-- Budget: 60 uncached requests per case and 200 overall (spec section 5). Exceeding it raises.
+- Budget: 60 uncached requests per case and SEC_TOTAL_BUDGET (default 200) overall, read when the client is built.
+  Exceeding it raises.
 - Retries: bounded (3) with exponential backoff; Retry-After is honored. Persistent 403/429
   raises `SecBlocked` and the caller must stop live requests.
 - Offline mode (`offline=True`) never touches the network: a cache miss raises `OfflineMiss`.
-- Every attempt (hit or miss) is appended to results/fetch_log.jsonl.
+- Every attempt (hit or miss) is appended to `results_dir`/fetch_log.jsonl (default results/).
+- The cache index and the manifest are written atomically (`write_atomic`).
 """
 
 from __future__ import annotations
@@ -27,14 +29,26 @@ import httpx
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")  # before reading budget settings below
-RAW_DIR = ROOT / "fixtures" / "raw"
-RESULTS = ROOT / "results"
-FETCH_LOG = RESULTS / "fetch_log.jsonl"
-CACHE_INDEX = RAW_DIR / "index.json"
+RAW_DIR = ROOT / "fixtures" / "raw"  # default raw cache
+RESULTS = ROOT / "results"  # default run logs (fetch_log.jsonl, fetch_manifest.json)
 
 PER_CASE_BUDGET = 60
-TOTAL_BUDGET = int(os.getenv("SEC_TOTAL_BUDGET", "200"))  # spike cap 200; eval follow-up raised it via env
+DEFAULT_TOTAL_BUDGET = 200  # spike cap; SEC_TOTAL_BUDGET overrides it (eval follow-ups raised it)
+
+
+def write_atomic(path: Path, data: str | bytes) -> None:
+    """Write through a temporary file in the same directory and `os.replace` it, so an interrupted write never leaves
+    a half-written file; on failure the old file stays and the temporary file is removed."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        if isinstance(data, bytes):
+            tmp.write_bytes(data)
+        else:
+            tmp.write_text(data, encoding="utf-8")
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 class SecBlocked(RuntimeError):
@@ -73,18 +87,35 @@ class SecClient:
     offline: bool = False
     case_id: str = "global"
     run_case: str | None = None  # the run's own case id for manifest rows (e.g. P01_FILED); budgets use `case_id`
+    raw_dir: Path = RAW_DIR
+    results_dir: Path = RESULTS
     rps: float = field(default_factory=lambda: float(os.getenv("SEC_REQUESTS_PER_SECOND", "2")))
     _last: float = 0.0
     _client: httpx.Client | None = None
+    total_budget: int = field(init=False, default=DEFAULT_TOTAL_BUDGET)
 
     def __post_init__(self) -> None:
         load_dotenv(ROOT / ".env")
         self.rps = min(float(os.getenv("SEC_REQUESTS_PER_SECOND", self.rps)), 2.0)
-        RAW_DIR.mkdir(parents=True, exist_ok=True)
-        RESULTS.mkdir(parents=True, exist_ok=True)
-        self._index = json.loads(CACHE_INDEX.read_text()) if CACHE_INDEX.exists() else {}
+        self.total_budget = int(os.getenv("SEC_TOTAL_BUDGET", str(DEFAULT_TOTAL_BUDGET)))
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+        self.results_dir.mkdir(parents=True, exist_ok=True)
+        index = self.cache_index
+        self._index = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
         self._counts = self._index.setdefault("_budget", {"total": 0, "per_case": {}})
         self.stats = {"network": 0, "cache_hit": 0}  # per-process counters, reported in each run output
+
+    @property
+    def cache_index(self) -> Path:
+        return self.raw_dir / "index.json"
+
+    @property
+    def fetch_log(self) -> Path:
+        return self.results_dir / "fetch_log.jsonl"
+
+    @property
+    def manifest_path(self) -> Path:
+        return self.results_dir / "fetch_manifest.json"
 
     # --- networking -------------------------------------------------------
     def _http(self) -> httpx.Client:
@@ -110,25 +141,25 @@ class SecClient:
 
     def _charge(self) -> None:
         per = self._counts["per_case"].get(self.case_id, 0)
-        if self._counts["total"] >= TOTAL_BUDGET:
-            raise BudgetExceeded(f"total uncached SEC budget {TOTAL_BUDGET} exhausted")
+        if self._counts["total"] >= self.total_budget:
+            raise BudgetExceeded(f"total uncached SEC budget {self.total_budget} exhausted")
         if per >= PER_CASE_BUDGET:
             raise BudgetExceeded(f"case {self.case_id} budget {PER_CASE_BUDGET} exhausted")
         self._counts["total"] += 1
         self._counts["per_case"][self.case_id] = per + 1
 
     def _log(self, **rec: object) -> None:
-        with FETCH_LOG.open("a") as f:
+        with self.fetch_log.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": _now(), "case": self.case_id, "offline": self.offline, **rec}) + "\n")
 
     def _save_index(self) -> None:
-        CACHE_INDEX.write_text(json.dumps(self._index, indent=1, sort_keys=True))
+        write_atomic(self.cache_index, json.dumps(self._index, indent=1, sort_keys=True))
 
     # --- public -----------------------------------------------------------
     def get(self, url: str) -> FetchResult:
         key = url_key(url)
         meta = self._index.get(key)
-        path = RAW_DIR / key
+        path = self.raw_dir / key
         if meta and path.exists():
             content = path.read_bytes()
             sha = hashlib.sha256(content).hexdigest()
@@ -178,7 +209,7 @@ class SecClient:
 
         content = r.content
         sha = hashlib.sha256(content).hexdigest()
-        path.write_bytes(content)
+        write_atomic(path, content)
         ts = _now()
         self._index[key] = {
             "url": url,

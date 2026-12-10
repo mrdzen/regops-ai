@@ -22,9 +22,11 @@ import json
 import os
 import time
 from datetime import UTC
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+import openai
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
@@ -35,9 +37,12 @@ RUNS = ROOT / "results" / "llm_runs.jsonl"
 PROMPT_VERSION = "v1"
 MAX_INPUT_CHARS = 24_000
 MAX_OUTPUT_TOKENS = 1_500
-RUN_BUDGET_USD = 0.20
-SPIKE_BUDGET_USD = 3.00
-CEILING_IN, CEILING_OUT = 5.0, 20.0  # USD / 1M tokens, conservative pre-send ceiling when prices unknown
+# Money is Decimal here as everywhere else; costs are written to llm_runs.jsonl as strings.
+RUN_BUDGET_USD = Decimal("0.20")
+SPIKE_BUDGET_USD = Decimal("3.00")
+CEILING_IN, CEILING_OUT = Decimal(5), Decimal(20)  # USD / 1M tokens, conservative pre-send ceiling when prices unknown
+CHARS_PER_TOKEN = Decimal("3.5")
+PER_MILLION = Decimal(1_000_000)
 
 SYSTEM = """You are an accounting-evidence analyst. Explain a possible correction of one financial line item.
 Rules:
@@ -53,17 +58,27 @@ Rules:
 - Keep 2-6 concise claims. List missing evidence and limitations honestly."""
 
 
-def _price() -> tuple[float | None, float | None]:
+def _price() -> tuple[Decimal | None, Decimal | None]:
     i, o = os.getenv("LLM_PRICE_IN_PER_MTOK"), os.getenv("LLM_PRICE_OUT_PER_MTOK")
-    return (float(i) if i else None, float(o) if o else None)
+    return (Decimal(i) if i else None, Decimal(o) if o else None)
 
 
-def spent_so_far() -> float:
+def spent_so_far() -> Decimal:
+    """Total estimated cost of past runs. Old entries hold floats, new ones strings; both go through `str`."""
     if not RUNS.exists():
-        return 0.0
-    return sum(
-        (json.loads(line).get("estimated_cost_usd") or 0) for line in RUNS.read_text().splitlines() if line.strip()
-    )
+        return Decimal(0)
+    total = Decimal(0)
+    for line in RUNS.read_text(encoding="utf-8").splitlines():
+        cost = json.loads(line).get("estimated_cost_usd") if line.strip() else None
+        if cost is not None:
+            total += Decimal(str(cost))
+    return total
+
+
+def _json_default(o: object) -> str:
+    if isinstance(o, Decimal):
+        return str(o)
+    raise TypeError(type(o))
 
 
 def build_input(case: Case, cmp: Comparison, evidence: list[Evidence]) -> str:
@@ -143,8 +158,8 @@ class OpenAILLM:
     def explain(self, case: Case, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport | None, dict[str, Any]]:
         user = build_input(case, cmp, evidence)
         pin, pout = _price()
-        est_in_tokens = (len(SYSTEM) + len(user)) / 3.5
-        worst = (est_in_tokens * (pin or CEILING_IN) + MAX_OUTPUT_TOKENS * (pout or CEILING_OUT)) / 1e6
+        est_in_tokens = Decimal(len(SYSTEM) + len(user)) / CHARS_PER_TOKEN
+        worst = (est_in_tokens * (pin or CEILING_IN) + MAX_OUTPUT_TOKENS * (pout or CEILING_OUT)) / PER_MILLION
         prompt_hash = hashlib.sha256((PROMPT_VERSION + SYSTEM).encode()).hexdigest()[:12]
         from datetime import datetime
 
@@ -179,7 +194,7 @@ class OpenAILLM:
                 u = resp.usage
                 it, ot = (u.input_tokens, u.output_tokens) if u else (None, None)
                 cost = (
-                    (it * pin + ot * pout) / 1e6
+                    (it * pin + ot * pout) / PER_MILLION
                     if (it is not None and ot is not None and pin is not None and pout is not None)
                     else None
                 )
@@ -200,7 +215,8 @@ class OpenAILLM:
                 LLMReport.model_validate(report.model_dump())
                 err = None
                 break
-            except (ValidationError, ValueError, Exception) as e:  # noqa: BLE001 - record any failure, retry once
+            except (openai.APIError, ValidationError, ValueError) as e:  # provider or output failure: retry once;
+                # anything else is a bug and propagates (the batch records the case as an error)
                 err = f"{type(e).__name__}: {str(e)[:300]}"
                 meta["calls"].append(
                     {"attempt": attempt, "error": err, "latency_ms": int((time.monotonic() - t0) * 1000)}
@@ -213,8 +229,8 @@ class OpenAILLM:
         meta["latency_ms"] = sum(c.get("latency_ms") or 0 for c in meta["calls"])
         meta["output"] = report.model_dump() if report else None
         RUNS.parent.mkdir(exist_ok=True)
-        with RUNS.open("a") as f:
-            f.write(json.dumps(meta) + "\n")
+        with RUNS.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(meta, default=_json_default) + "\n")
         return report, meta
 
 

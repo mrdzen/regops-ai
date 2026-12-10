@@ -17,7 +17,7 @@ Commit only a verified tree, and only when the user asked for a commit in this r
    uv run ruff format --check .         # clean; run `uv run ruff format .` to fix
    uv run mypy                          # clean
    uv run pytest tests/test_harness.py -q
-   git checkout -- results/fetch_log.jsonl   # tests append offline cache hits to it (see .ai/lessons.md)
+   git status --short results/               # tests leave results/ untouched; a CLI replay does not (see .ai/lessons.md)
    ```
 3. **Hygiene** (each must print nothing):
    ```bash

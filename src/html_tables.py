@@ -10,8 +10,8 @@ How it works:
 - `correction_table_rows(html, label)` looks for tables whose header contains both a
   "previously reported" and an "as corrected|as restated|restated" column, and returns the matched
   row with the column headers and the nearest period phrase from the table header text.
-- `statement_row(html, title_regex, label)` finds the first table after a heading matching
-  `title_regex` and returns the labeled row (used for the original, pre-correction statement).
+- `statement_row(html, label, header_must)` returns the labeled row of every table whose first header rows contain
+  all `header_must` phrases (case-insensitive); used for the original, pre-correction statement.
 Nothing here invents numbers: only cells present in the source are returned, with table index and row
 index as the locator.
 """

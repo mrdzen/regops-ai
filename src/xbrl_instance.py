@@ -9,7 +9,7 @@ and fact id. No values are scaled: XBRL instance values are already in base unit
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from lxml import etree
@@ -110,7 +110,7 @@ def parse_instance(path: Path) -> list[RawFact]:
         txt = el.text.strip()
         try:
             val = Decimal(txt)
-        except Exception:
+        except InvalidOperation:  # non-numeric fact text (e.g. a footnote or 'n/a')
             continue
         kind, start, end, dims = contexts[cref]
         dec = el.get("decimals")
