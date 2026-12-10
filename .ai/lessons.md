@@ -29,13 +29,14 @@ because the fixes were designed from those very failures.
 accuracy comes only from a fresh eval run with `fresh-eval`.
 **Applies to**: `spikes/001-sec-edgar/eval*/`, `spikes/001-sec-edgar/FINDINGS.md`, any accuracy claim.
 
-## Restore `results/fetch_log.jsonl` and `results/fetch_manifest.json` after a CLI replay
+## Replay with `--results-dir` outside `results/`, or restore the run logs
 
-**Context**: Every `src.investigate` CLI run, live or offline and whatever `--out` is, appends to the tracked
-`results/fetch_log.jsonl` and rewrites `results/fetch_manifest.json`. Since SPEC-000 the tests pass their own
-`results_dir` and no longer touch either file (`test_offline_replay_leaves_tracked_results_untouched`).
-**Rule**: After a CLI replay that is not a deliberate live pass, `git checkout -- results/fetch_log.jsonl
-results/fetch_manifest.json`; never commit replay noise in them. In tests, always pass `results_dir=tmp_path`.
+**Context**: A `src.investigate` CLI run, live or offline and whatever `--out` is, appends to `fetch_log.jsonl` and
+rewrites `fetch_manifest.json` in `--results-dir` (default `results/`, both files tracked). Tests pass their own
+`results_dir` and never touch them (`test_offline_replay_leaves_tracked_results_untouched`).
+**Rule**: For a replay that is not a deliberate live pass, pass `--results-dir` to a scratch directory together with
+`--out`. If a run wrote to `results/` anyway, `git checkout -- results/fetch_log.jsonl results/fetch_manifest.json`;
+never commit replay noise in them. In tests, always pass `results_dir=tmp_path`.
 **Applies to**: `check-and-commit`, `implement-spec`, `review-gate`, any offline replay.
 
 ## Do not enforce the English-only rule with a test

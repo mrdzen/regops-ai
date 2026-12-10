@@ -72,6 +72,25 @@ def test_offline_replay_leaves_tracked_results_untouched(no_network, tmp_path):
     assert (tmp_path / "results" / "fetch_manifest.json").exists()
 
 
+@needs_fixtures
+def test_cli_results_dir_keeps_tracked_results_untouched(no_network, tmp_path):
+    """`--results-dir` sends the CLI's fetch log and manifest to another directory, so a replay needs no cleanup."""
+    from src import investigate
+
+    tracked = [ROOT / "results" / "fetch_log.jsonl", ROOT / "results" / "fetch_manifest.json"]
+
+    def digest() -> list[str | None]:
+        return [hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in tracked]
+
+    before = digest()
+    argv = ["--case", "P02", "--mode", "offline", "--no-llm", "--out", str(tmp_path / "cases")]
+    investigate.main([*argv, "--results-dir", str(tmp_path / "results")])
+    assert digest() == before
+    assert (tmp_path / "cases" / "P02.offline.json").exists()
+    assert (tmp_path / "results" / "fetch_log.jsonl").exists()
+    assert (tmp_path / "results" / "fetch_manifest.json").exists()
+
+
 def test_offline_llm_refused():
     from src import investigate
 
