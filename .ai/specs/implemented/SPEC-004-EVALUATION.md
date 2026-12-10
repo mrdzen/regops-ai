@@ -1,6 +1,6 @@
 # SPEC-004: A/B/C Evaluation on a Fresh Unseen Dataset
 
-Status: In progress
+Status: Done
 Date: 2026-12-10
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1, §7, §9
@@ -360,7 +360,7 @@ today's code is a seen figure, used only as a prior):
 | 5 | 5.1 score | done | all eight runs scored; A 20/38, C 21/38 in every run, 0 wrong anywhere; criterion held (E65); ADR threshold not triggered (15/38) |
 | 5 | 5.2 hand scoring | done | causes 140 claims (quoted not supporting B1 3/65, C1 2/44), search misses (E58, E62: rule_refused), refusal classes; product-owner spot-check 2026-12-11: E65, E56, E77 confirmed in filings, E51 and E71 counted (predecessor figures, immaterial revision), disputed causes scored as drafted; no golden change |
 | 5 | 5.3 findings | done | predictions against actuals (A correct below range: Item 4.02 rule), verdicts (criterion held narrowly; ADR threshold not triggered, one-case margin), recommendations on the five waiting decisions |
-| 5 | 5.4 docs | done except Done | PRODUCT.md v1.6 status notes in §7 and §10 (product owner approved), README Results section, AGENTS.md headline; spec stays In progress until the product owner closes it |
+| 5 | 5.4 docs | done | PRODUCT.md v1.6 status notes in §7 and §10 (product owner approved), README Results section, AGENTS.md headline; spec closed by the product owner |
 
 ## Done Criteria
 
@@ -374,6 +374,9 @@ today's code is a seen figure, used only as a prior):
 - The 31 reserve pool indexes are listed and untouched.
 
 ## Changelog
+
+### 2026-12-11
+- Closed by the product owner: Status Done, moved to `.ai/specs/implemented/`; `src/` freeze lifted after the merge. Follow-up: a code-cleanup spec for the review findings
 
 ### 2026-12-10
 - Phase 5.4 docs: PRODUCT.md v1.6 notes, README results, AGENTS.md headline; spec not yet Done

@@ -1,6 +1,6 @@
 # Eval4 Findings: A/B/C on a Fresh Unseen Dataset (SPEC-004)
 
-Protocol log, written as the eval runs. Spec: `.ai/specs/implementation/SPEC-004-EVALUATION.md`; protocol:
+Protocol log, written as the eval runs. Spec: `.ai/specs/implemented/SPEC-004-EVALUATION.md`; protocol:
 `.ai/skills/fresh-eval/SKILL.md`.
 
 ## Protocol log

@@ -9,10 +9,11 @@ valid answer, a wrong number is not.
   GO WITH RESTRICTIONS decision, `spikes/001-sec-edgar/FINDINGS.md`. Do not edit either.
 - Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`.
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
-  `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
-  (SPEC-002/003), then the A/B/C evaluation (SPEC-004), which is the next fresh blind eval (product-owner decision,
-  PRODUCT.md v1.3). SPEC-003 added the value-based confirmation path to `investigate.decide`; `main` after SPEC-003
-  is tagged `baseline-a-v1.3` and is strategy A for SPEC-004.
+  `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. The agent
+  (SPEC-002/003) and the A/B/C evaluation (SPEC-004, eval4) are done. SPEC-003 added the value-based confirmation
+  path to `investigate.decide`; `main` after SPEC-003 is tagged `baseline-a-v1.3` and was strategy A for SPEC-004.
+  Next: a code-cleanup spec for the SPEC-004 review findings, then the candidate specs in
+  `benchmarks/eval4/EVAL4_FINDINGS.md`, each measured on the next fresh eval.
 
 ## Always
 
@@ -121,7 +122,7 @@ uv run python -m src.evaluate --score benchmarks/eval4                   # score
 | Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
-| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implementation/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
 | SEC fetching, budgets, cache, offline mode | `src/sec_client.py`, `src/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
 | Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
