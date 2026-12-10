@@ -13,6 +13,8 @@ Commit only a verified tree, and only when the user asked for a commit in this r
 2. **Gates** (in order; report real output):
    ```bash
    uv run pytest -q                     # all green; state skips and whether fixtures/raw/ exists
+   uv run ruff check .                  # clean
+   uv run mypy                          # clean
    uv run pytest tests/test_harness.py -q
    git checkout -- results/fetch_log.jsonl   # tests append offline cache hits to it (see .ai/lessons.md)
    ```
