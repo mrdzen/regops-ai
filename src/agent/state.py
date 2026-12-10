@@ -29,7 +29,6 @@ class InvestigationState(TypedDict, total=False):
     baseline_evidence: list[Evidence]
     baseline_status: str
     baseline_limitations: list[str]
-    baseline_confirming: list[str]
     # routing
     routing: Routing
     routing_reason: str

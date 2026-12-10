@@ -31,7 +31,7 @@ from ..investigate import CASES_FILE, OUT, RESULTS, ROOT, load_case
 from ..sec_client import OfflineMiss, SecClient, write_atomic
 from .budget import Limits, Prices
 from .fake import stop_immediately
-from .graph import Runtime, run_agent
+from .graph import Runtime, report_path, run_agent
 
 DEFAULT_OUT = OUT.parent / "agent"
 
@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
                 out.mkdir(parents=True, exist_ok=True)
                 err: dict[str, Any] = {"case_id": cid, "error": f"{type(e).__name__}: {e}"}
-                write_atomic(out / f"{cid}.{a.mode}.error.json", json.dumps(err))
+                write_atomic(report_path(out, cid, a.mode, label).with_suffix(".error.json"), json.dumps(err))
                 continue
             ag = rep["agent"]
             spent += Decimal(ag["cost_usd"])

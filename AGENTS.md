@@ -33,9 +33,13 @@ valid answer, a wrong number is not.
 8. **MUST keep the decision deterministic** (`investigate.decide`). `candidate_discrepancy` becomes
    `confirmed_correction` only with correction language in evidence from the revising filing or an Item 4.02 8-K. An
    Item 4.02 notice after the period blocks `no_correction_found` (deliberately kept).
-9. **MUST let the LLM only explain** (`llm.py`). It gets the computed comparison and evidence, may not change numbers or
-   status, its citations are validated against the evidence registry, and on disagreement the deterministic status wins
-   and the disagreement is logged in the limitations.
+9. **MUST let a model only explain and choose what to read** (`llm.py`, `src/agent/`). The E5 step gets the computed
+   comparison and evidence. The agent's model may only call the read-only tools in `src/agent/tools.py`, which check
+   every argument against the visible filings (`as_of` inclusive) and fetch through `SecClient`. Neither may change
+   numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
+   evidence, and may only move from `insufficient_evidence` to `confirmed_correction`. Citations are validated against
+   the evidence registry (the agent drops a claim with an invalid citation); on disagreement the deterministic status
+   wins and the disagreement is logged in the limitations.
 10. **MUST apply `filter_as_of` inclusively** (filed date ≤ `as_of`). No future-data leakage anywhere.
 11. **MUST use only these statuses:** `confirmed_correction`, `candidate_discrepancy`, `no_correction_found`,
     `not_comparable`, `insufficient_evidence`, `error`.
@@ -54,7 +58,8 @@ valid answer, a wrong number is not.
   "two sources" rule: each one moves eval scores.
 - Ask before adding a dependency or changing `pyproject.toml` / `uv.lock`.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
-- Ask before any `--llm` run (it costs money and sends data to OpenAI).
+- Ask before any `--llm` run or agent run with `--model live` (each costs money and sends data to OpenAI); name the
+  cases and the `--batch-usd` ceiling.
 - Ask before editing anything under `spikes/001-sec-edgar/` (frozen spike records: `FINDINGS.md`, `eval/`, `eval2/`,
   `eval3/`) or `golden/`.
 - Ask before committing; when committing, never add a `Co-Authored-By` trailer.
@@ -69,12 +74,13 @@ valid answer, a wrong number is not.
 - Never re-score an old eval set as if it were unseen, or tune the pipeline on seen cases "to see the score move".
 - Never view system output for a fresh eval before it is scored (see `.ai/skills/fresh-eval/SKILL.md`).
 - Never commit `.env`, `fixtures/raw/` or API keys.
-- Never run `--mode offline --llm` (it is refused by design).
+- Never run `--mode offline --llm` or `src.agent.run --mode offline --model live` (both are refused by design).
 
 ## Validation Commands
 
 ```bash
-uv run pytest -q                                                          # all tests (~30 s); must stay green
+docker compose up -d --wait postgres                                      # PostgreSQL for the checkpoint tests
+uv run pytest -q                                                          # all tests (~60 s); must stay green
 uv run ruff check .                                                       # lint; must stay clean
 uv run ruff format --check .                                              # formatting; `ruff format .` fixes it
 uv run mypy                                                               # type check of src/; must stay clean
@@ -84,11 +90,15 @@ uv run python -m src.investigate --all --mode offline --no-llm           # repla
 uv run python -m src.evaluate --results results/                         # scores against golden/
 ```
 
+- The PostgreSQL tests (agent checkpoints and recovery) need `DATABASE_URL` and the Docker service above. Without them
+  they **fail**, locally and in CI; they never skip.
+
 - Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
   `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
   passes. A live pass rebuilds the fixtures.
 - CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `ruff format --check .`,
-  `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials. It has no
+  `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials and a PostgreSQL
+  service container. It has no
   `fixtures/raw/`, so the fixture-backed tests skip there: a green CI does not cover offline replay.
 - `ruff` and `mypy` are configured in `pyproject.toml` with no exceptions (SPEC-000 removed the baseline); mypy runs
   with `disallow_untyped_defs` on `src/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
@@ -112,7 +122,8 @@ uv run python -m src.evaluate --results results/                         # score
 | XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
 | Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
 | Evidence retrieval, decision rules | `src/retrieve_evidence.py`, `src/investigate.py`, `tests/test_decide_retrieval.py` |
-| LLM explanation step | `src/llm.py` |
+| LLM explanation step, chat model | `src/llm.py`, `src/chat_model.py` |
+| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implementation/SPEC-002-AGENTIC-INVESTIGATION.md`, `src/agent/graph.py`, `src/agent/tools.py`, `tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
@@ -126,11 +137,16 @@ uv run python -m src.investigate --case P01_FILED --mode live --no-llm   # one c
 uv run python -m src.investigate --case P02 --mode live --llm            # + OpenAI explanation
 uv run python -m src.investigate --case P02 --mode offline --stub-llm    # labeled stub, plumbing only
 uv run python -m src.investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
+uv run python -m src.agent.run --case P02 --mode offline --model fake    # agent, cached SEC data, scripted model, free
+uv run python -m src.agent.run --case P02 --mode live --model live       # agent + OpenAI (Ask First)
+uv run python -m src.agent.run --case P02 --mode live --model live --run-id P02-<id>   # resume or replay a run
 ```
 
 Environment (`.env`, copied from `.env.example`):
 - `EDGAR_IDENTITY` is required for live SEC requests.
-- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm`.
+- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm` and `--model live`; `LLM_PRICE_IN_PER_MTOK` /
+  `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
+- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints and their tests).
 - `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
 - `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
 
@@ -148,7 +164,11 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
 4. **E4 evidence** (`retrieve_evidence.py`) selects documents filed by the cutoff, splits them into blocks, scores them by
    keyword and keeps an evidence registry with IDs.
 5. **Decision** (`investigate.decide`): deterministic; see Always 8.
-6. **E5 LLM** (`llm.py`, OpenAI structured output): explains only; see Always 9.
+6. **E5 LLM** (`llm.py` on `chat_model.py`, LangChain structured output): explains only; see Always 9.
+7. **Agent** (`src/agent/`, strategy C, SPEC-002): `baseline` (the same `investigate.baseline` as strategy A) ->
+   `route` by baseline status -> `plan` / `act` / `verify` loop over read-only tools -> `report` -> `final_gate`
+   (citation check) -> `persist`. Budgets are checked before every call; a LangGraph `PostgresSaver` checkpoints each
+   run by `run_id`. `no_correction_found` and `not_comparable` take the deterministic path with no model call.
 
 ## Data and Leakage Separation
 

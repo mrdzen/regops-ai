@@ -8,9 +8,11 @@ How it works:
   `chat_model.make_chat_model` (OpenAI JSON schema, strict); at most one retry on parse/validation failure (max 2
   calls per run). Tests pass a scripted fake model instead.
 - Budget: input is capped (MAX_INPUT_CHARS) and the estimated cost is checked BEFORE sending against
-  RUN_BUDGET_USD and the remaining spike budget (results/llm_runs.jsonl). Prices come from env
-  LLM_PRICE_IN_PER_MTOK / LLM_PRICE_OUT_PER_MTOK; if unset, cost is reported as null and a conservative
-  ceiling is used for the pre-send check.
+  RUN_BUDGET_USD and the remaining spike budget (results/llm_runs.jsonl). Tokens and cost are counted as the agent
+  counts them (`chat_model.Prices`, `usage_tokens`): unless both LLM_PRICE_IN_PER_MTOK and LLM_PRICE_OUT_PER_MTOK
+  are set, the conservative ceiling prices the call (`prices_known: false`), and a response without token usage is
+  charged an estimate (`usage_reported: false`), so a cost is never null or silently zero and always counts against
+  the spike budget.
 - `validate_citations` checks that cited ids exist, belong to filings dated <= as_of and resolve to local
   locators. It cannot establish semantic support; that is a manual review step.
 - `StubLLM` is an explicitly labeled stub for plumbing tests only (never reported as a live result).
@@ -20,9 +22,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import time
-from datetime import UTC
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -34,7 +35,7 @@ from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from pydantic import ValidationError
 
-from .chat_model import make_chat_model
+from .chat_model import Prices, estimate_tokens, make_chat_model, model_name, usage_reported, usage_tokens
 from .models import Case, Comparison, Evidence, LLMReport
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,9 +46,6 @@ MAX_OUTPUT_TOKENS = 1_500
 # Money is Decimal here as everywhere else; costs are written to llm_runs.jsonl as strings.
 RUN_BUDGET_USD = Decimal("0.20")
 SPIKE_BUDGET_USD = Decimal("3.00")
-CEILING_IN, CEILING_OUT = Decimal(5), Decimal(20)  # USD / 1M tokens, conservative pre-send ceiling when prices unknown
-CHARS_PER_TOKEN = Decimal("3.5")
-PER_MILLION = Decimal(1_000_000)
 
 SYSTEM = """You are an accounting-evidence analyst. Explain a possible correction of one financial line item.
 Rules:
@@ -61,11 +59,6 @@ Rules:
   no_correction_found if the comparison shows no difference; not_comparable if the comparison says so;
   otherwise insufficient_evidence (e.g. evidence missing or not establishing a cause). Abstaining is acceptable.
 - Keep 2-6 concise claims. List missing evidence and limitations honestly."""
-
-
-def _price() -> tuple[Decimal | None, Decimal | None]:
-    i, o = os.getenv("LLM_PRICE_IN_PER_MTOK"), os.getenv("LLM_PRICE_OUT_PER_MTOK")
-    return (Decimal(i) if i else None, Decimal(o) if o else None)
 
 
 def spent_so_far(runs: Path | None = None) -> Decimal:
@@ -132,16 +125,18 @@ def build_input(case: Case, cmp: Comparison, evidence: list[Evidence]) -> str:
     return "\n\n".join(parts)
 
 
+def invalid_citations(ids: list[str], registry: dict[str, Evidence], as_of: str) -> list[str]:
+    """Cited ids that are not a registered block filed <= as_of with a local block locator."""
+    return [i for i in ids if i not in registry or registry[i].filed > as_of or "#block=" not in registry[i].locator]
+
+
 def validate_citations(report: LLMReport, evidence: list[Evidence], as_of: str) -> dict:
     reg = {e.evidence_id: e for e in evidence}
     bad, uncited = [], []
     for i, cl in enumerate(report.claims):
         if not cl.evidence_ids:
             uncited.append(i)
-        for eid in cl.evidence_ids:
-            e = reg.get(eid)
-            if e is None or e.filed > as_of or "#block=" not in e.locator:
-                bad.append({"claim": i, "evidence_id": eid})
+        bad += [{"claim": i, "evidence_id": eid} for eid in invalid_citations(cl.evidence_ids, reg, as_of)]
     return {
         "unknown_or_invalid_citations": bad,
         "uncited_claims": uncited,
@@ -159,7 +154,7 @@ class OpenAILLM:
         if chat is None:
             load_dotenv(ROOT / ".env")
             chat = make_chat_model(MAX_OUTPUT_TOKENS)
-        self.model = str(getattr(chat, "model_name", None) or type(chat).__name__)
+        self.model = model_name(chat)
         self.runs = runs or RUNS
         # OpenAI: strict JSON schema, as the direct Responses API call used; other chat models use tool calling
         kw: dict[str, Any] = {"method": "json_schema", "strict": True} if isinstance(chat, ChatOpenAI) else {}
@@ -167,12 +162,10 @@ class OpenAILLM:
 
     def explain(self, case: Case, cmp: Comparison, evidence: list[Evidence]) -> tuple[LLMReport | None, dict[str, Any]]:
         user = build_input(case, cmp, evidence)
-        pin, pout = _price()
-        est_in_tokens = Decimal(len(SYSTEM) + len(user)) / CHARS_PER_TOKEN
-        worst = (est_in_tokens * (pin or CEILING_IN) + MAX_OUTPUT_TOKENS * (pout or CEILING_OUT)) / PER_MILLION
+        prices = Prices.from_env()
+        est_in = estimate_tokens(len(SYSTEM) + len(user))
+        worst = prices.cost(est_in, MAX_OUTPUT_TOKENS)
         prompt_hash = hashlib.sha256((PROMPT_VERSION + SYSTEM).encode()).hexdigest()[:12]
-        from datetime import datetime
-
         meta: dict[str, Any] = {
             "ts": datetime.now(UTC).isoformat(timespec="seconds"),
             "run_mode": "live",
@@ -184,6 +177,7 @@ class OpenAILLM:
             "evidence_ids": [e.evidence_id for e in evidence],
             "calls": [],
             "label": self.label,
+            "prices_known": prices.known,
         }
         report, err = None, None
         for attempt in (1, 2):
@@ -197,22 +191,17 @@ class OpenAILLM:
                     raise TypeError(f"unexpected structured output {type(out).__name__}")
                 lat = int((time.monotonic() - t0) * 1000)
                 raw: BaseMessage = out["raw"]
-                u = getattr(raw, "usage_metadata", None)
-                it, ot = (u["input_tokens"], u["output_tokens"]) if u else (None, None)
+                it, ot = usage_tokens(raw, est_in)
                 rmeta = raw.response_metadata or {}
-                cost = (
-                    (it * pin + ot * pout) / PER_MILLION
-                    if (it is not None and ot is not None and pin is not None and pout is not None)
-                    else None
-                )
                 meta["calls"].append(
                     {
                         "attempt": attempt,
                         "response_model": rmeta.get("model_name") or rmeta.get("model"),
                         "input_tokens": it,
                         "output_tokens": ot,
+                        "usage_reported": usage_reported(raw),
                         "latency_ms": lat,
-                        "estimated_cost_usd": cost,
+                        "estimated_cost_usd": prices.cost(it, ot),
                         "status": rmeta.get("status") or rmeta.get("finish_reason"),
                     }
                 )
@@ -232,7 +221,7 @@ class OpenAILLM:
                 )
         meta["error"] = err
         costs = [c.get("estimated_cost_usd") for c in meta["calls"] if "estimated_cost_usd" in c]
-        meta["estimated_cost_usd"] = sum(costs) if costs and all(c is not None for c in costs) else None
+        meta["estimated_cost_usd"] = sum(costs) if costs else None  # None only when no call got a reply
         meta["input_tokens"] = sum(c.get("input_tokens") or 0 for c in meta["calls"]) or None
         meta["output_tokens"] = sum(c.get("output_tokens") or 0 for c in meta["calls"]) or None
         meta["latency_ms"] = sum(c.get("latency_ms") or 0 for c in meta["calls"])

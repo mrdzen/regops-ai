@@ -7,6 +7,7 @@ import socket
 from collections.abc import Iterator
 from pathlib import Path
 
+import psycopg
 import pytest
 from dotenv import load_dotenv
 from langgraph.checkpoint.postgres import PostgresSaver
@@ -14,22 +15,26 @@ from langgraph.checkpoint.postgres import PostgresSaver
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
-def database_url_or_skip() -> str:
-    """DATABASE_URL, or skip with a reason locally. In CI a missing database fails instead of skipping, so the
-    PostgreSQL tests cannot silently stop running there."""
+START_DB = "start it with `docker compose up -d --wait postgres`"
+
+
+def database_url() -> str:
+    """DATABASE_URL, or fail: the PostgreSQL tests always run, locally (Docker) and in CI, and never turn into skips."""
     url = os.getenv("DATABASE_URL", "").strip()
-    if url:
-        return url
-    msg = "DATABASE_URL is not set; start PostgreSQL with `docker compose up -d postgres`"
-    if os.getenv("CI"):
-        pytest.fail(msg)
-    pytest.skip(msg)
+    if not url:
+        pytest.fail(f"DATABASE_URL is not set (see .env.example); {START_DB}")
+    return url
 
 
 @pytest.fixture(scope="session")
 def pg_checkpointer() -> Iterator[PostgresSaver]:
     """A LangGraph PostgresSaver with its tables set up. Tests use unique thread ids, so no cleanup is needed."""
-    with PostgresSaver.from_conn_string(database_url_or_skip()) as saver:
+    url = database_url()
+    try:
+        psycopg.connect(url, connect_timeout=5).close()
+    except psycopg.OperationalError as e:
+        pytest.fail(f"PostgreSQL is not reachable ({str(e).strip()[:200]}); {START_DB}")
+    with PostgresSaver.from_conn_string(url) as saver:
         saver.setup()
         yield saver
 

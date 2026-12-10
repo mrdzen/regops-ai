@@ -15,14 +15,24 @@ from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 
 from src.agent.budget import Limits, Prices
 from src.agent.fake import ScriptedChatModel, stop_immediately, tool_call
-from src.agent.graph import Runtime, gate_claims, run_agent
+from src.agent.graph import (
+    REPORT_CONTEXT_CHARS,
+    Runtime,
+    _chars,
+    gate_claims,
+    report_context,
+    request_tokens,
+    run_agent,
+)
+from src.agent.prompts import TOOL_SPECS, dumps
+from src.chat_model import estimate_tokens
 from src.compare_facts import compare
 from src.models import Case, Comparison, Evidence
 from tests.test_agent_tools import CASE, FILINGS, FakeSec, fact, index_json, make_client, row, url
 
 pytestmark = pytest.mark.usefixtures("no_network")
 
-ORIG, AMEND, NOTICE, LATER_Q = (
+ORIG, AMEND, _NOTICE, LATER_Q = (
     "0000012345-24-000001",
     "0000012345-25-000001",
     "0000012345-24-000002",
@@ -98,7 +108,7 @@ def runtime(
         out_dir=tmp_path / "agent",
         baseline_fn=baseline_fn,
         prices=kw.pop("prices", Prices(Decimal(1), Decimal(1), True)),
-        model_label="fake",
+        model_label=kw.pop("model_label", "fake"),
         **kw,
     )
 
@@ -129,7 +139,7 @@ def test_routing_table(tmp_path: Path, status: str, routing: str, goal: str) -> 
     else:
         assert model.calls == 2  # one plan call (stops at once) and one report call
         assert rep["stop_reason"] == "model_stopped"
-    assert (tmp_path / "agent" / "T01.offline.json").exists()
+    assert (tmp_path / "agent" / "T01.offline.fake.json").exists()
 
 
 def test_force_agent_overrides_the_deterministic_path_but_locks_the_status(tmp_path: Path) -> None:
@@ -157,7 +167,7 @@ def test_cycle_limit(tmp_path: Path) -> None:
     assert rep["agent"]["cycles"] == 3 and len(rep["agent"]["findings"]) == 3
     assert [f["cycle"] for f in rep["agent"]["findings"]] == [1, 2, 3]
     assert rep["status"] == "insufficient_evidence"  # partial report keeps the decided status
-    saved = json.loads((tmp_path / "agent" / "T01.offline.json").read_text())
+    saved = json.loads((tmp_path / "agent" / "T01.offline.fake.json").read_text())
     assert saved["stop_reason"] == "budget_exhausted"
 
 
@@ -176,9 +186,9 @@ def test_tool_call_limit(tmp_path: Path) -> None:
 
 def test_token_limit(tmp_path: Path) -> None:
     model = ScriptedChatModel(script=[tool_call("list_filings", {}, "1", tokens=(2_000, 100))] * 3)
-    rt = runtime(tmp_path, model, fake_baseline("insufficient_evidence", unchanged()), limits=Limits(max_tokens=3_000))
+    rt = runtime(tmp_path, model, fake_baseline("insufficient_evidence", unchanged()), limits=Limits(max_tokens=3_750))
     rep = run_agent(CASE, rt)
-    assert rep["stop_reason"] == "budget_exhausted" and rep["stop_detail"] == "max_tokens 3000"
+    assert rep["stop_reason"] == "budget_exhausted" and rep["stop_detail"] == "max_tokens 3750"
     assert rep["agent"]["cycles"] == 1 and rep["agent"]["input_tokens"] == 2_000
 
 
@@ -237,6 +247,21 @@ def test_a_confirming_block_beyond_the_baseline_flips_to_confirmed(tmp_path: Pat
     assert rep["comparison"]["delta"] == str(cmp.delta) == "-909332"  # numbers come only from the comparison
     assert rep["confirming_evidence_ids"] == [rep["agent"]["findings"][0]["evidence_id"]]
     assert any("status changed from insufficient_evidence" in x for x in rep["limitations"])
+
+
+def test_a_document_read_in_one_cycle_is_not_fetched_again_in_the_next(tmp_path: Path) -> None:
+    model = ScriptedChatModel(
+        script=[
+            tool_call("search_filing_sections", {"accession": AMEND, "terms": ["previously reported"]}, "s"),
+            tool_call("get_evidence", {"blocks": [{"accession": AMEND, "block": 2}]}, "g"),
+        ]
+    )
+    rt = runtime(
+        tmp_path, model, fake_baseline("insufficient_evidence", discrepancy()), {url(AMEND, "main.htm"): CONFIRMING_DOC}
+    )
+    rt.client.cached = set()  # every fetch is a network request
+    rep = run_agent(CASE, rt)
+    assert rep["agent"]["cycles"] == 2 and rep["agent"]["sec_requests"] == 2  # the index and main.htm, once each
 
 
 def test_the_same_block_from_a_non_revising_filing_does_not_confirm(tmp_path: Path) -> None:
@@ -348,3 +373,53 @@ def test_cited_cause_is_labelled_unverified_never_supported(tmp_path: Path) -> N
     rep = run_agent(CASE, runtime(tmp_path, model, fake_baseline("confirmed_correction", discrepancy())))
     assert rep["cause"]["label"] == "cited_unverified" and len(rep["cause"]["claims"]) == 1
     assert rep["status"] == "confirmed_correction"
+
+
+# --- review fixes ---------------------------------------------------------------------------------------------------
+
+
+def test_reports_of_a_fake_and_a_live_model_do_not_overwrite_each_other(tmp_path: Path) -> None:
+    for label in ("live", "fake"):
+        rt = runtime(
+            tmp_path, stop_immediately(), fake_baseline("no_correction_found", discrepancy()), model_label=label
+        )
+        run_agent(CASE, rt)
+    live = json.loads((tmp_path / "agent" / "T01.offline.json").read_text())
+    fake = json.loads((tmp_path / "agent" / "T01.offline.fake.json").read_text())
+    assert (live["versions"]["model_label"], fake["versions"]["model_label"]) == ("live", "fake")
+
+
+def big_ev(eid: str) -> Evidence:
+    return Evidence(
+        evidence_id=eid,
+        accession=AMEND,
+        url="u",
+        filed="2025-02-01",
+        section="s",
+        locator="m#block=1;char=0",
+        text="x" * 1500,
+        sha256="s",
+    )
+
+
+def test_report_context_keeps_agent_evidence_first_and_stays_valid_json() -> None:
+    state: Any = {
+        "comparison": discrepancy(),
+        "case": CASE,
+        "status": "confirmed_correction",
+        "baseline_evidence": [big_ev(f"base-{i}") for i in range(30)],
+        "agent_evidence": [big_ev("agent-1"), big_ev("agent-2")],
+    }
+    text = report_context(state)
+    out = json.loads(text)  # never cut in the middle of a string
+    ids = [e["evidence_id"] for e in out["EVIDENCE"]]
+    assert ids[:2] == ["agent-1", "agent-2"] and len(text) <= REPORT_CONTEXT_CHARS
+    assert out["evidence_omitted"] == 32 - len(ids) > 0
+    small: Any = {**state, "baseline_evidence": [big_ev("base-0")]}
+    assert json.loads(report_context(small))["evidence_omitted"] == 0
+
+
+def test_the_token_estimate_counts_the_bound_tool_schemas() -> None:
+    msgs: list[BaseMessage] = [AIMessage("hello")]
+    assert request_tokens(msgs, TOOL_SPECS) == estimate_tokens(_chars(msgs) + len(dumps(TOOL_SPECS)))
+    assert request_tokens(msgs, TOOL_SPECS) > request_tokens(msgs, []) == estimate_tokens(_chars(msgs))

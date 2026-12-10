@@ -99,7 +99,8 @@ graph, no tool layer, no run budget, no persisted run state.
 
 ## Approach
 
-New package `src/agent/`. Two baseline files are touched, both without a behaviour change: `src/llm.py` (Phase 5)
+New package `src/agent/`. Two baseline files are touched, both without a status or number change: `src/llm.py` (Phase 5; its run
+record's cost accounting is now the agent's, see Phase 5)
 and `src/investigate.py`, where the body of `run()` up to the report dict is extracted into
 `baseline(case, client, withhold) -> dict` and `run()` calls it (Phase 2.1). The agent's `baseline` node calls the
 same function, so strategies A and C cannot drift apart. Accepted only if the offline replay of the four seen case
@@ -119,7 +120,7 @@ baseline ──► route ──► plan ──► act ──► verify ──►
 | `verify` | deterministic | Adds new passages to the registry; if `status_can_move`, re-runs `decide(cmp, baseline_evidence + agent_evidence, …)`; detects no progress; picks the next edge from evidence and budget. |
 | `report` | model (skipped on the deterministic path) | One structured call: cause claims with evidence ids, missing evidence, limitations. May not output numbers or a status. |
 | `final_gate` | deterministic | Drops every claim with an unknown, post-`as_of` or unresolvable citation and every uncited claim; sets the cause label; copies numbers only from the `Comparison`. |
-| `persist` | deterministic | Writes `results/agent/<case_id>.<mode>.json` once per `run_id` (atomic replace). |
+| `persist` | deterministic | Writes `results/agent/<case_id>.<mode>.json` (live model) or `<case_id>.<mode>.<label>.json` (other models, e.g. `fake`) once per `run_id` (atomic replace). |
 
 **Tools** (pydantic arguments and results; all read-only; results size-capped):
 
@@ -194,9 +195,11 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   refresh `uv.lock`; confirm resolution on Python 3.12 (CI) and 3.15 (local) — tests: existing suite unchanged.
 - [x] 0.2 `docker-compose.yml` with one PostgreSQL service; `DATABASE_URL` in `.env.example`; PostgreSQL service
   container and `DATABASE_URL` in `.github/workflows/ci.yml`.
-- [x] 0.3 `tests/conftest.py` fixture `pg_checkpointer`: skips with a reason when `DATABASE_URL` is unset, **fails**
-  instead when `CI` is set — tests: `tests/test_agent_checkpoint.py::test_roundtrip_decimal_and_models`,
-  `::test_missing_database_fails_in_ci` (negative).
+- [x] 0.3 `tests/conftest.py` fixture `pg_checkpointer`: **fails** with the `docker compose` hint when `DATABASE_URL`
+  is unset or PostgreSQL is unreachable, locally and in CI; never skips (user, 2026-12-10: Docker is always there,
+  so the PostgreSQL tests always run; the first version skipped locally) — tests:
+  `tests/test_agent_checkpoint.py::test_roundtrip_decimal_and_models`, `::test_missing_database_fails_instead_of_skipping`
+  (negative).
 
 ### Phase 1: Tools and search (no model)
 - [x] 1.1 `src/agent/tools.py`, `src/agent/search.py` — tests `tests/test_agent_tools.py`: listing hides filings after
@@ -285,12 +288,54 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
   the Responses API status). `RUNS` is resolved at call time. The three SPEC-000 tests that patched the old OpenAI
   client (`tests/test_audit_fixes.py`) now drive a scripted model that raises; the asserted behaviour is the same.
   The live structured-output call has not been run (no `--llm` run asked for).
+- One cost accounting for E5 and the agent (user, 2026-12-10, after the cleanup review): `Prices`, the price ceiling
+  and `usage_tokens` moved to `src/chat_model.py`, and `llm.py` uses them instead of its own copies. This changes the
+  E5 run record on purpose, never a status or a number in the report: a reply without token usage is charged an
+  estimate (`usage_reported: false`) instead of a null cost; unless both price variables are set, the ceiling prices
+  the call (`prices_known: false`; one set price is no longer mixed with the ceiling); so every reply's cost counts
+  against the spike budget in `results/llm_runs.jsonl`. The pre-send estimate rounds tokens up, as the agent does.
+  Tests: `tests/test_llm_step.py` (no usage, unknown or partial prices, known prices).
 
 ### Phase 6: Documentation
-- 6.1 `AGENTS.md` (Task Router, Commands, Architecture, Always 9 wording), `.ai/skills/review-gate` checklist rows
-  for the agent — asked for first where the file says so.
-- 6.2 List the `PRODUCT.md` differences for the product owner (cause label, vector search timing, strategy B); no
-  edit without approval.
+- [x] 6.1 `AGENTS.md` (Task Router, Commands, Architecture, Always 9 wording), `.ai/skills/review-gate` checklist rows
+  for the agent — asked for first where the file says so (approved 2026-12-10).
+- [x] 6.2 List the `PRODUCT.md` differences for the product owner (cause label, vector search timing, strategy B); no
+  edit without approval. See "PRODUCT.md Differences" below; the product owner approved status notes (PRODUCT.md v1.4).
+
+## Code Review (2026-12-10)
+
+A correctness review of the whole branch found five problems, fixed with tests:
+
+- A filing index that is not JSON (a 404 page, an empty or malformed body) crashed the run; it is now the typed tool
+  error `not_found`, and search still reads the primary document.
+- The report context was cut at 24,000 characters as a string, which broke the JSON and dropped the agent's evidence
+  first; it now puts agent evidence first, keeps whole items only and counts the rest in `evidence_omitted`.
+- The pre-call token estimate left out the bound tool schemas, which are billed as input; `request_tokens` adds them
+  (plan and report calls).
+- A fake-model report overwrote a live one (same file name); a model other than `live` now writes
+  `<case_id>.<mode>.<label>.json`, and the error file follows the same name.
+- `list_filings(forms=["10-K"])` hid `10-K/A`; a form filter now also matches its `/A` amendment.
+
+Known limitations kept (accepted, not fixed in SPEC-002):
+
+- A failed case writes `<case>.<mode>.error.json` but leaves an earlier successful report next to it; read the error
+  file before scoring.
+- The CLI's printed batch cost adds the stored cost of a replayed finished run, and a resume does not check that
+  `--model` or `--max-cycles` match the stored run.
+- `list_filings` has no offset: with more than 100 visible filings the middle ones are reached only by date filters.
+- `max_retries=1` in `make_chat_model`: a timed-out call can be retried once inside the provider client, beyond the
+  pre-call time and cost checks, and the retried request is not charged.
+- `model_calls_made` is derived from the routing, so it is true for an adaptive run whose first call was refused.
+
+## PRODUCT.md Differences (status notes added to PRODUCT.md v1.4 with product-owner approval, 2026-12-10)
+
+| PRODUCT.md | SPEC-002 as built | Where it is decided |
+|---|---|---|
+| §4 initial RAG with embeddings and pgvector | Keyword search over the baseline block splitter; no embeddings | SPEC-003, from run traces where keyword search missed |
+| §4 a cause claim needs a source that actually supports it | Citations checked for registry, date and locator only; a kept cause is labelled `cited_unverified`, never `supported` | SPEC-003 (semantic check) |
+| §7 strategy B, one-shot RAG | Not built | SPEC-004 |
+| §4 completion condition, confirmed change | `decide` unchanged: word-based confirming rule; live batch 1 showed it refuses exact correction tables (E45, E10) | Value-based check in SPEC-003 (user, 2026-12-10) |
+| §4 state: idempotent writes of the result and run events | Checkpoints and one atomically replaced report per run; no `run_events` | SPEC-005 (events) |
 
 ## Risks
 
@@ -302,11 +347,11 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | Development on seen cases fits the prompts to them | Medium | inflated expectation | Seen results never quoted as accuracy; golden files unread; SPEC-004 uses new cases | Unknown until SPEC-004 |
 | LangGraph serialisation alters `Decimal` or model objects on resume | Medium | wrong delta after recovery | Phase 0 round-trip test; numbers in the report are re-read from the `Comparison` object and compared with a fresh baseline run in the recovery test | Low |
 | Live batch exceeds SEC or cost budgets | Low | none | Per-run and per-batch ceilings checked before each call; `SecClient` budgets unchanged | Low |
-| PostgreSQL absent locally, tests silently skipped | Low | none | Skip reason printed; CI fails instead of skipping | Local runs without Docker cover less |
+| PostgreSQL absent, tests silently skipped | Low | none | The fixture fails instead of skipping, locally and in CI, with the `docker compose` hint | None |
 
 ## Done Criteria
 
-- `uv run pytest -q` green; skips stated; PostgreSQL-backed tests run in CI.
+- `uv run pytest -q` green; skips stated; PostgreSQL-backed tests run locally (Docker) and in CI, never skipped.
 - `ruff check .`, `ruff format --check .` and `mypy` clean with no new exceptions; `src/agent/` fully typed (SPEC-000).
 - Offline replay of the four seen case files with `--no-llm` identical to `baseline-a-v1.1` (statuses, deltas, pairs,
   limitations).
@@ -325,6 +370,7 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 | 3. Persistence and recovery | Done | 2026-12-10 | `run_agent` resumes or replays by `run_id` through `PostgresSaver`; 3 tests in `tests/test_agent_recovery.py` (crash in the cycle-2 model call: resume makes no second baseline and no repeated cycle-1 call, writes one report with the fresh delta; finished `run_id` returns the stored report with 0 model calls; a new `run_id` starts fresh; reuse for another case or `force_agent` refused); no deserialization warnings (`-W error`); 494 passed, 0 skipped |
 | 4. Live model and the seen batch | Done | 2026-12-10 | 4.1 done: `src/chat_model.py`, `src/agent/run.py`; 8 tests in `tests/test_agent_run.py` (factory needs key and model, caps output, no storage; usage from the response else estimated; Decimal cost from usage; unknown prices use the ceiling and refuse before the call; `--mode offline --model live` and an over-ceiling batch refused before any model is built; fixture-backed offline fake run). Offline fake CLI run on P02 and N01_TRAP with PostgreSQL checkpoints, then a replay by `--run-id`: same report, no warnings. 502 passed, 0 skipped. 4.2 done (seen, $0.21, 4 SEC requests): E16 flipped correctly; E45 and E10 found the right table but the word rule refused it; locked and 4.02 cases unchanged; 4.3 done: prompt `agent-v2` (search limits, visible filings, no guessed accessions), 3 tests; 505 passed, 0 skipped |
 | 5. `src/llm.py` on LangChain | Done | 2026-12-10 | 6 tests in `tests/test_llm_step.py` (valid output, one retry after a schema failure, second failure recorded with no third call, budget guard blocks the call, record keys unchanged, live factory used by default); offline `--no-llm` replay of all 69 seen cases identical to `baseline-a-v1.1` (every file except the start time); `--stub-llm` path unchanged; 511 passed, 0 skipped |
+| 6. Documentation | Done | 2026-12-10 | `AGENTS.md` (Always 9 reworded for the agent, Ask First / Never for `--model live`, Validation, Task Router, Commands, Environment, Architecture item 7); review checklist section 5a; PRODUCT.md differences listed in this spec; PostgreSQL tests now fail instead of skipping, locally too |
 
 ## Changelog
 
@@ -332,6 +378,13 @@ Seen cases only (development set). No unseen prediction is scored here; SPEC-004
 - Skeleton with Open Questions
 
 ### 2026-12-10
+- One cost accounting for E5 and the agent (`chat_model.Prices`, `usage_tokens`); E5 run record gains
+  `prices_known` and `usage_reported`, and its cost is never null for a reply
+- Cleanup review (no behaviour change): documents and filing indexes read once per run, not once per cycle; one
+  citation rule (`llm.invalid_citations`) for E5 and the agent; tool dispatch from one table; dead state removed
+- Code review fixes: index errors, report context, token estimate, report file names, amendment forms
+- PRODUCT.md v1.4: SPEC-002 status notes in §4, §7, §10 (product-owner approval)
+- Phase 6 done: AGENTS.md, review checklist, PRODUCT.md differences; PostgreSQL tests never skip
 - Phase 5 done: `src/llm.py` on the LangChain chat-model interface
 - Phase 4.3 done: prompt agent-v2 and visible filings in the plan context; phase 4 done
 - Value-based confirmation check moved to SPEC-003; `decide` unchanged in SPEC-002

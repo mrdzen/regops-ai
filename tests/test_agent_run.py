@@ -15,14 +15,12 @@ from src.agent import run as cli
 from src.agent.budget import Limits, Prices
 from src.agent.fake import ScriptedChatModel, tool_call
 from src.agent.graph import run_agent
+from src.chat_model import CEILING_IN, CEILING_OUT
 from tests.test_agent_graph import discrepancy, fake_baseline, report_call, runtime
 from tests.test_agent_tools import CASE
+from tests.test_offline_replay import needs_fixtures
 
 pytestmark = pytest.mark.usefixtures("no_network")
-
-ROOT = Path(__file__).resolve().parent.parent
-FIXTURES = (ROOT / "fixtures" / "raw" / "index.json").exists()
-
 
 # --- chat model factory ---------------------------------------------------------------------------------------------
 
@@ -75,7 +73,7 @@ def test_unknown_prices_use_the_ceiling_and_refuse_before_the_call(tmp_path: Pat
         tmp_path,
         model,
         fake_baseline("insufficient_evidence", discrepancy()),
-        prices=Prices(Decimal(5), Decimal(20), False),  # what Prices.from_env gives when prices are unset
+        prices=Prices(CEILING_IN, CEILING_OUT, False),  # what Prices.from_env gives when prices are unset
         limits=Limits(max_cost_usd=Decimal("0.01")),  # the output cap alone costs 1500 * 20 / 1e6 = 0.03 at ceiling
     )
     rep = run_agent(CASE, rt)
@@ -112,7 +110,7 @@ def test_a_live_batch_over_its_ceiling_is_refused_before_anything_runs(capsys: p
     assert "--run-id needs exactly one case" in capsys.readouterr().err
 
 
-@pytest.mark.skipif(not FIXTURES, reason="fixtures/raw/ not present (gitignored); offline CLI replay skipped")
+@needs_fixtures
 def test_offline_fake_run_writes_a_labelled_report(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     out = tmp_path / "agent"
     cli.main(
@@ -130,7 +128,7 @@ def test_offline_fake_run_writes_a_labelled_report(tmp_path: Path, capsys: pytes
             "--no-checkpoint",
         ]
     )
-    rep = json.loads((out / "P02.offline.json").read_text())
+    rep = json.loads((out / "P02.offline.fake.json").read_text())
     assert rep["versions"]["model_label"] == "fake" and rep["run_mode"] == "offline"
     assert rep["status"] == rep["baseline_status"]
     assert rep["agent"]["cost_usd"] == "0"  # a fake model is free, whatever LLM_PRICE_* says

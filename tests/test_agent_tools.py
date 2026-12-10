@@ -152,6 +152,15 @@ def test_list_filings_filters_cannot_widen_the_window(tmp_path: Path) -> None:
     assert [f["form"] for f in r.data["filings"]] == ["8-K"]
 
 
+def test_list_filings_form_filter_includes_amendments(tmp_path: Path) -> None:
+    r = call_tool(ctx(tmp_path), "list_filings", {"forms": ["10-K"]})
+    assert [f["form"] for f in r.data["filings"]] == ["10-K", "10-K/A"]
+    r = call_tool(ctx(tmp_path), "list_filings", {"forms": ["10-K/A"]})
+    assert [f["form"] for f in r.data["filings"]] == ["10-K/A"]
+    r = call_tool(ctx(tmp_path), "list_filings", {"forms": ["10"]})  # a prefix is not a form
+    assert r.data["filings"] == []
+
+
 # --- search_filing_sections -----------------------------------------------------------------------------------------
 
 
@@ -302,3 +311,16 @@ def test_facts_and_compare_are_read_only_views(tmp_path: Path) -> None:
     assert len(c.facts) == 2  # nothing added to the baseline facts
     bad = call_tool(c, "compare_facts", {"original_fact_id": "f-nope", "revised_fact_id": facts[1]["fact_id"]})
     assert not bad.ok and bad.error == "unknown_fact"
+
+
+@pytest.mark.parametrize("body", [b"<html>Not Found</html>", b"{}", b'{"directory": {"item": "x"}}'])
+def test_a_broken_filing_index_is_a_typed_error_not_a_crash(tmp_path: Path, body: bytes) -> None:
+    c = ctx(tmp_path)
+    amend = "0000012345-25-000001"
+    c.client.docs[url(amend, "index.json")] = body  # type: ignore[attr-defined]
+    r = call_tool(c, "search_filing_sections", {"accession": amend, "document": "ex99-1.htm", "terms": ["restated"]})
+    assert not r.ok and r.error == "not_found"
+    r = call_tool(c, "get_evidence", {"blocks": [{"accession": amend, "document": "ex99-1.htm", "block": 0}]})
+    assert not r.ok and r.error == "not_found"
+    r = call_tool(c, "search_filing_sections", {"accession": amend, "terms": ["restated"]})
+    assert r.ok and r.data["documents"] is None  # the primary document is still searchable

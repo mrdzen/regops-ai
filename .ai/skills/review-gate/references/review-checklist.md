@@ -35,6 +35,18 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] On status disagreement the deterministic status wins and the disagreement is logged in limitations.
 - [ ] `--mode offline --llm` is still refused.
 
+## 5a. Agent (SPEC-002)
+- [ ] The status comes only from `investigate.decide`, re-run unchanged; the agent can only move
+      `insufficient_evidence` to `confirmed_correction`, and every other goal keeps the status locked.
+- [ ] Agent tools are read-only, check every accession against the visible filings (period end <= filed <= `as_of`)
+      and fetch only through `SecClient` within the agent's 15-request limit; no URL argument.
+- [ ] Every budget (cycles, tool calls, tokens, cost, time) is checked before the call; a limit ends the run with a
+      stop reason and a written report.
+- [ ] Report claims keep only registered, dated, located citations; a kept cause is `cited_unverified`, never
+      `supported`.
+- [ ] Graph state holds data only (no client, model or clock), so a checkpoint resumes without repeating finished nodes.
+- [ ] A live model run (`--model live`) was asked for, with its cases and `--batch-usd` ceiling.
+
 ## 6. Leakage and eval integrity
 - [ ] No pipeline module reads `golden/` or any eval `golden*.json`; only `src/evaluate.py` does.
 - [ ] `cases*.json` contain public inputs only (no expected status or values).

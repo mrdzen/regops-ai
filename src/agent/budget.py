@@ -1,21 +1,18 @@
 """Run budgets for one agent investigation (SPEC-002; PRODUCT §4 defaults, all configurable).
 
 Every model call and every tool call is checked against the limits BEFORE it is made. A model call is charged its
-worst case (estimated input plus the output cap) for the check, then its actual usage after the call. Prices come
-from `LLM_PRICE_IN_PER_MTOK` / `LLM_PRICE_OUT_PER_MTOK`; when they are unset the conservative ceiling of `src/llm.py`
-is used for checks and costs, and the report says the prices were not known. Money is `Decimal`.
+worst case (estimated input plus the output cap) for the check, then its actual usage after the call. Prices are
+`chat_model.Prices`, shared with the E5 step: when they are unset the conservative ceiling is used for checks and
+costs, and the report says the prices were not known. Money is `Decimal`.
 """
 
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import TypedDict
 
-from ..llm import CEILING_IN, CEILING_OUT
-
-MTOK = Decimal(1_000_000)
+from ..chat_model import Prices
 
 
 @dataclass(frozen=True)
@@ -26,23 +23,6 @@ class Limits:
     max_seconds: float = 120.0
     max_cost_usd: Decimal = Decimal("0.20")
     max_output_tokens: int = 1_500  # per model call
-
-
-@dataclass(frozen=True)
-class Prices:
-    in_per_mtok: Decimal
-    out_per_mtok: Decimal
-    known: bool
-
-    @classmethod
-    def from_env(cls) -> Prices:
-        i, o = os.getenv("LLM_PRICE_IN_PER_MTOK", "").strip(), os.getenv("LLM_PRICE_OUT_PER_MTOK", "").strip()
-        if i and o:
-            return cls(Decimal(i), Decimal(o), True)
-        return cls(CEILING_IN, CEILING_OUT, False)
-
-    def cost(self, input_tokens: int, output_tokens: int) -> Decimal:
-        return (input_tokens * self.in_per_mtok + output_tokens * self.out_per_mtok) / MTOK
 
 
 class Counters(TypedDict):

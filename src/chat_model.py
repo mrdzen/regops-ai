@@ -4,7 +4,10 @@
   provider is asked not to store the exchange, and a failed request is retried once.
 - `usage_tokens` reads the provider's token usage from the response; when a response carries none it falls back to
   a conservative estimate, so a cost is never silently zero.
-- Budgets and prices live with their callers (`src/agent/budget.py`); this module never decides whether to call.
+- `Prices` prices a call in `Decimal` from `LLM_PRICE_IN_PER_MTOK` / `LLM_PRICE_OUT_PER_MTOK`; unless both are set
+  it uses the conservative ceiling and says the prices were not known. The E5 step (`src/llm.py`) and the agent
+  (`src/agent/budget.py`) both count tokens and cost through this module.
+- Budgets live with their callers; this module never decides whether to call.
 """
 
 from __future__ import annotations
@@ -12,6 +15,8 @@ from __future__ import annotations
 import json
 import math
 import os
+from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from langchain_core.messages import BaseMessage
@@ -19,6 +24,25 @@ from langchain_openai import ChatOpenAI
 
 CHARS_PER_TOKEN = 3.5
 REQUEST_TIMEOUT_S = 60.0
+CEILING_IN, CEILING_OUT = Decimal(5), Decimal(20)  # USD / 1M tokens, conservative when prices are unknown
+MTOK = Decimal(1_000_000)
+
+
+@dataclass(frozen=True)
+class Prices:
+    in_per_mtok: Decimal
+    out_per_mtok: Decimal
+    known: bool
+
+    @classmethod
+    def from_env(cls) -> Prices:
+        i, o = os.getenv("LLM_PRICE_IN_PER_MTOK", "").strip(), os.getenv("LLM_PRICE_OUT_PER_MTOK", "").strip()
+        if i and o:
+            return cls(Decimal(i), Decimal(o), True)
+        return cls(CEILING_IN, CEILING_OUT, False)
+
+    def cost(self, input_tokens: int, output_tokens: int) -> Decimal:
+        return (input_tokens * self.in_per_mtok + output_tokens * self.out_per_mtok) / MTOK
 
 
 def estimate_tokens(chars: int) -> int:
@@ -38,9 +62,19 @@ def make_chat_model(max_output_tokens: int) -> ChatOpenAI:
     )
 
 
+def model_name(model: Any) -> str:
+    """The provider's model name, or the class name of a model without one (a fake)."""
+    return str(getattr(model, "model_name", None) or type(model).__name__)
+
+
 def _tool_calls_chars(msg: BaseMessage) -> int:
     calls: Any = getattr(msg, "tool_calls", None) or []
     return len(json.dumps(calls, default=str)) if calls else 0
+
+
+def usage_reported(msg: BaseMessage) -> bool:
+    """True when the provider returned token usage for this response (otherwise `usage_tokens` estimates it)."""
+    return bool(getattr(msg, "usage_metadata", None))
 
 
 def usage_tokens(msg: BaseMessage, est_input: int) -> tuple[int, int]:

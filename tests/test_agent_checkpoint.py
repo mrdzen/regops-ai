@@ -17,7 +17,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.graph import END, START, StateGraph
 
 from src.models import Comparison, Evidence
-from tests.conftest import database_url_or_skip
+from tests.conftest import database_url
 
 
 class _State(TypedDict):
@@ -69,12 +69,13 @@ def test_roundtrip_decimal_and_models(pg_checkpointer: PostgresSaver) -> None:
     assert state["evidence"][0].locator == "doc.htm#block=3;char=120"
 
 
-def test_missing_database_fails_in_ci(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Negative: in CI a missing DATABASE_URL must fail the run, never turn PostgreSQL tests into skips."""
+def test_missing_database_fails_instead_of_skipping(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Negative: a missing DATABASE_URL fails the run, locally and in CI; PostgreSQL tests never turn into skips."""
     monkeypatch.delenv("DATABASE_URL", raising=False)
-    monkeypatch.setenv("CI", "true")
-    with pytest.raises(pytest.fail.Exception, match="DATABASE_URL"):
-        database_url_or_skip()
-    monkeypatch.delenv("CI")
-    with pytest.raises(pytest.skip.Exception, match="DATABASE_URL"):
-        database_url_or_skip()
+    for ci in ("true", None):
+        if ci:
+            monkeypatch.setenv("CI", ci)
+        else:
+            monkeypatch.delenv("CI", raising=False)
+        with pytest.raises(pytest.fail.Exception, match="docker compose up"):
+            database_url()

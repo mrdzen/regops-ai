@@ -33,8 +33,9 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Checkpointer
 from pydantic import ValidationError
 
-from ..chat_model import estimate_tokens, usage_tokens
+from ..chat_model import estimate_tokens, model_name, usage_tokens
 from ..investigate import AS_OF_CONVENTION, baseline, decide
+from ..llm import invalid_citations
 from ..models import Case, Evidence
 from ..sec_client import SecClient, write_atomic
 from .budget import (
@@ -56,13 +57,14 @@ from .prompts import (
     dumps,
 )
 from .state import InvestigationState
-from .tools import ToolContext, ToolResult, call_tool, filing_row, visible_filings
+from .tools import AGENT_SEC_REQUEST_LIMIT, DocCache, ToolContext, ToolResult, call_tool, filing_row, visible_filings
 
 GRAPH_VERSION = "spec-002-v1"
 TOOL_MESSAGE_CHARS = 6_000
-EXCERPT_CHARS = 200
+CONTEXT_EXCERPT_CHARS = 200
 NO_PROGRESS_CYCLES = 2
 CONTEXT_FILINGS = 40  # earliest visible filings shown up front; list_filings pages the rest
+REPORT_CONTEXT_CHARS = 24_000
 
 
 @dataclass
@@ -78,6 +80,7 @@ class Runtime:
     clock: Callable[[], float] = time.time
     baseline_fn: Callable[..., dict[str, Any]] = baseline
     model_label: str = "live"
+    doc_caches: dict[str, DocCache] = field(default_factory=dict)  # by run_id: documents read in earlier cycles
 
 
 # --- helpers --------------------------------------------------------------------------------------------------------
@@ -85,6 +88,17 @@ class Runtime:
 
 def _chars(messages: list[BaseMessage]) -> int:
     return sum(len(str(m.content)) + len(dumps(getattr(m, "tool_calls", None) or "")) for m in messages)
+
+
+def request_tokens(messages: list[BaseMessage], tools: list[dict[str, Any]]) -> int:
+    """Input tokens of one call: the messages plus the bound tool schemas, which the provider bills as input too."""
+    return estimate_tokens(_chars(messages) + (len(dumps(tools)) if tools else 0))
+
+
+def report_path(out_dir: Path, case_id: str, mode: str, model_label: str) -> Path:
+    """`<case_id>.<mode>.json` for the live model, `<case_id>.<mode>.<label>.json` for any other (never overwrite)."""
+    variant = "" if model_label == "live" else f".{model_label}"
+    return out_dir / f"{case_id}.{mode}{variant}.json"
 
 
 def _registry(state: InvestigationState) -> list[Evidence]:
@@ -100,6 +114,14 @@ def _fact_summary(f: Any) -> dict[str, Any] | None:
         "accession": f.source.accession,
         "form": f.source.form,
         "filed": f.source.filed,
+    }
+
+
+def _pair_summary(cmp: Any, delta_key: str) -> dict[str, Any]:
+    return {
+        "original": _fact_summary(cmp.original),
+        "revised": _fact_summary(cmp.revised),
+        delta_key: None if cmp.delta is None else str(cmp.delta),
     }
 
 
@@ -130,7 +152,7 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
         else "The status is final. Find passages that explain the cause of the change for this line and period."
     )
     ev = [
-        {"evidence_id": e.evidence_id, "section": e.section, "excerpt": e.text[:EXCERPT_CHARS]}
+        {"evidence_id": e.evidence_id, "section": e.section, "excerpt": e.text[:CONTEXT_EXCERPT_CHARS]}
         for e in state["baseline_evidence"]
     ]
     visible = visible_filings(case, state["filings"]).values()
@@ -142,9 +164,7 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
         "comparison": {
             "status": cmp.status,
             "reason": cmp.reason,
-            "original": _fact_summary(cmp.original),
-            "revised": _fact_summary(cmp.revised),
-            "delta_revised_minus_original": None if cmp.delta is None else str(cmp.delta),
+            **_pair_summary(cmp, "delta_revised_minus_original"),
             "pair_label": cmp.pair_label,
         },
         "task": task,
@@ -154,7 +174,7 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
         "budget": {
             "cycles": limits.max_cycles,
             "tool_calls": limits.max_tool_calls,
-            "sec_requests": "15 network requests (cached documents are free)",
+            "sec_requests": f"{AGENT_SEC_REQUEST_LIMIT} network requests (cached documents are free)",
         },
     }
     return dumps(ctx)
@@ -162,35 +182,39 @@ def plan_context(state: InvestigationState, limits: Limits) -> str:
 
 def report_context(state: InvestigationState) -> str:
     cmp, case = state["comparison"], state["case"]
-    ev = [
-        {"evidence_id": e.evidence_id, "accession": e.accession, "filed": e.filed, "section": e.section, "text": e.text}
-        for e in _registry(state)
-    ]
-    out = {
+    out: dict[str, Any] = {
         "COMPARISON": {
             "case": {k: case[k] for k in ("concept_hint", "period", "as_of")},
             "status": state["status"],
             "reason": cmp.reason,
-            "original": _fact_summary(cmp.original),
-            "revised": _fact_summary(cmp.revised),
-            "delta_revised_minus_original": None if cmp.delta is None else str(cmp.delta),
+            **_pair_summary(cmp, "delta_revised_minus_original"),
         },
-        "EVIDENCE": ev,
+        "EVIDENCE": [],
+        "evidence_omitted": 0,
     }
-    text = dumps(out)
-    return text[:24_000]
+    # The agent's own passages first: they are the ones that can move the status. Whole items only, so the
+    # context stays valid JSON; what does not fit is counted, never cut mid-text.
+    registry = list(state.get("agent_evidence", [])) + list(state.get("baseline_evidence", []))
+    out["EVIDENCE"] = [
+        {"evidence_id": e.evidence_id, "accession": e.accession, "filed": e.filed, "section": e.section, "text": e.text}
+        for e in registry
+    ]
+    while len(text := dumps(out)) > REPORT_CONTEXT_CHARS and out["EVIDENCE"]:
+        out["EVIDENCE"].pop()
+        out["evidence_omitted"] += 1
+    return text
 
 
 def gate_claims(
     claims: list[dict[str, Any]], registry: list[Evidence], as_of: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """-> (kept, removed). A claim is kept only if it cites at least one id and every cited id is a registered block
-    filed <= as_of with a local block locator (the `llm.validate_citations` conditions)."""
+    filed <= as_of with a local block locator (`llm.invalid_citations`, the E5 rule)."""
     reg = {e.evidence_id: e for e in registry}
     kept, removed = [], []
     for c in claims:
         ids = c.get("evidence_ids") or []
-        bad = [i for i in ids if i not in reg or reg[i].filed > as_of or "#block=" not in reg[i].locator]
+        bad = invalid_citations(ids, reg, as_of)
         if not ids:
             removed.append({**c, "removed_because": "no citation"})
         elif bad:
@@ -205,6 +229,8 @@ def gate_claims(
 
 def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
     limits, prices = rt.limits, rt.prices
+    planner = rt.model.bind_tools(TOOL_SPECS)
+    reporter = rt.model.bind_tools([SUBMIT_REPORT_SPEC], tool_choice="submit_report")
 
     def stop(reason: str, detail: str) -> dict[str, Any]:
         return {"stop_reason": reason, "stop_detail": detail}
@@ -222,7 +248,6 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
             "baseline_evidence": b["evidence"],
             "baseline_status": b["status"],
             "baseline_limitations": b["limitations"],
-            "baseline_confirming": b["confirming_evidence_ids"],
             "status": b["status"],
             "limitations": list(b["limitations"]),
             "confirming_evidence_ids": list(b["confirming_evidence_ids"]),
@@ -257,11 +282,11 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
         msgs = list(state["messages"]) or [SystemMessage(PLAN_SYSTEM), HumanMessage(plan_context(state, limits))]
         if c["cycles"] >= limits.max_cycles:
             return budget_stop(f"max_cycles {limits.max_cycles}")
-        est = estimate_tokens(_chars(msgs))
+        est = request_tokens(msgs, TOOL_SPECS)
         if detail := check_model_call(c, limits, prices, est, rt.clock()):
             return budget_stop(detail)
         c["cycles"] += 1
-        ai = rt.model.bind_tools(TOOL_SPECS).invoke(msgs)
+        ai = planner.invoke(msgs)
         charge_model_call(c, prices, *usage_tokens(ai, est))
         msgs.append(ai)
         upd: dict[str, Any] = {"messages": msgs, "counters": c}
@@ -279,6 +304,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
             filings=state["filings"],
             facts=state["facts"],
             sec_requests_used=c["sec_requests"],
+            cache=rt.doc_caches.setdefault(state["run_id"], DocCache()),
         )
         known = {e.evidence_id for e in _registry(state)}
         seen = list(state["seen_ids"])
@@ -319,6 +345,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
     def n_verify(state: InvestigationState) -> dict[str, Any]:
         empty = 0 if state["cycle_new_ids"] else state["empty_cycles"] + 1
         upd: dict[str, Any] = {"empty_cycles": empty}
+        stopped = bool(state.get("stop_reason"))
         if state["goal"] == "confirm_and_explain":
             evidence = _registry(state)
             st, lim, conf = decide(
@@ -333,19 +360,20 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
                 confirming_evidence_ids=conf,
                 status_changed_by="agent_evidence" if st != base else None,
             )
-            if st != base and not state.get("stop_reason"):
+            if st != base and not stopped:
                 upd.update(stop("evidence_sufficient", f"decide: {base} -> {st}"))
-        if not state.get("stop_reason") and "stop_reason" not in upd and empty >= NO_PROGRESS_CYCLES:
+                stopped = True
+        if not stopped and empty >= NO_PROGRESS_CYCLES:
             upd.update(stop("no_progress", f"{empty} cycles without a new evidence id"))
         return upd
 
     def n_report(state: InvestigationState) -> dict[str, Any]:
         c: Counters = dict(state["counters"])  # type: ignore[assignment]
         msgs: list[BaseMessage] = [SystemMessage(REPORT_SYSTEM), HumanMessage(report_context(state))]
-        est = estimate_tokens(_chars(msgs))
+        est = request_tokens(msgs, [SUBMIT_REPORT_SPEC])
         if detail := check_model_call(c, limits, prices, est, rt.clock()):
             return {"draft": {"note": f"no explanation: {detail}"}}
-        ai = rt.model.bind_tools([SUBMIT_REPORT_SPEC], tool_choice="submit_report").invoke(msgs)
+        ai = reporter.invoke(msgs)
         charge_model_call(c, prices, *usage_tokens(ai, est))
         calls = [tc for tc in getattr(ai, "tool_calls", None) or [] if tc["name"] == "submit_report"]
         if not calls:
@@ -374,7 +402,7 @@ def build_graph(rt: Runtime) -> StateGraph[InvestigationState]:
     def n_persist(state: InvestigationState) -> dict[str, Any]:
         report = build_report(state, rt)
         rt.out_dir.mkdir(parents=True, exist_ok=True)
-        path = rt.out_dir / f"{state['case']['case_id']}.{rt.mode}.json"
+        path = report_path(rt.out_dir, state["case"]["case_id"], rt.mode, rt.model_label)
         write_atomic(path, json.dumps(report, default=str, indent=1))
         return {"report": report}
 
@@ -415,7 +443,8 @@ def build_report(state: InvestigationState, rt: Runtime) -> dict[str, Any]:
     cmp, case, c = state["comparison"], state["case"], state["counters"]
     registry = {e.evidence_id: e for e in _registry(state)}
     cited = {i for cl in state["cause"]["claims"] for i in cl["evidence_ids"]} | set(state["confirming_evidence_ids"])
-    used = [registry[i] for i in registry if i in cited or any(f["evidence_id"] == i for f in state["findings"])]
+    agent_ids = {e.evidence_id for e in state["agent_evidence"]}
+    used = [e for i, e in registry.items() if i in cited or i in agent_ids]
     limitations = list(state["limitations"])
     if state["status_changed_by"]:
         limitations.append(
@@ -439,9 +468,7 @@ def build_report(state: InvestigationState, rt: Runtime) -> dict[str, Any]:
         "comparison": {
             "status": cmp.status,
             "reason": cmp.reason,
-            "original": _fact_summary(cmp.original),
-            "revised": _fact_summary(cmp.revised),
-            "delta": None if cmp.delta is None else str(cmp.delta),
+            **_pair_summary(cmp, "delta"),
             "pair_label": cmp.pair_label,
         },
         "confirming_evidence_ids": state["confirming_evidence_ids"],
@@ -465,7 +492,7 @@ def build_report(state: InvestigationState, rt: Runtime) -> dict[str, Any]:
         "versions": {
             "graph": GRAPH_VERSION,
             "prompt": PROMPT_VERSION,
-            "model": getattr(rt.model, "model_name", None) or type(rt.model).__name__,
+            "model": model_name(rt.model),
             "model_label": rt.model_label,
         },
     }

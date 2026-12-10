@@ -101,6 +101,15 @@ class ToolError(Exception):
 
 
 @dataclass
+class DocCache:
+    """Documents and filing indexes already read in one run; only successful reads are kept, so a cached entry never
+    hides a request the limit would have counted (a repeated read of a cached SEC file is free anyway)."""
+
+    blocks: dict[tuple[str, str], tuple[FetchResult, list[tuple[str, str, int]]]] = field(default_factory=dict)
+    documents: dict[str, list[str]] = field(default_factory=dict)
+
+
+@dataclass
 class ToolContext:
     case: Case
     client: SecClient
@@ -108,7 +117,12 @@ class ToolContext:
     facts: list[FinancialFact]  # facts baseline A extracted
     sec_requests_used: int = 0
     sec_request_limit: int = AGENT_SEC_REQUEST_LIMIT
-    _doc_cache: dict[tuple[str, str], tuple[FetchResult, list[tuple[str, str, int]]]] = field(default_factory=dict)
+    cache: DocCache = field(default_factory=DocCache)
+
+    @property
+    def fetch_case_id(self) -> str:
+        """The case id the SEC cache is keyed by (a variant case reads its base case's documents)."""
+        return str(self.case.get("base_case", self.case["case_id"]))
 
     def visible(self) -> dict[str, FilingRow]:
         return visible_filings(self.case, self.filings)
@@ -148,38 +162,50 @@ def _filing(ctx: ToolContext, accession: str) -> FilingRow:
 
 def _documents(ctx: ToolContext, filing: FilingRow) -> list[str]:
     """Text documents of a filing from its index (primary document first)."""
-    case_id = ctx.case.get("base_case", ctx.case["case_id"])
-    items = _charged(ctx, lambda: filing_index(ctx.client, ctx.case["cik"], filing, case_id))
+    if (cached := ctx.cache.documents.get(filing["accession"])) is not None:
+        return cached
+    try:
+        items = _charged(ctx, lambda: filing_index(ctx.client, ctx.case["cik"], filing, ctx.fetch_case_id))
+        listed = [str(it["name"]) for it in items]
+    except (ValueError, KeyError, TypeError) as e:  # a 404 page or another non-index body
+        raise ToolError("not_found", f"the index of {filing['accession']} is unavailable ({type(e).__name__})") from e
     names = [
-        it["name"]
-        for it in items
-        if TEXT_DOC.match(it["name"])
-        and not VIEWER_PAGE.match(it["name"])
-        and not it["name"].startswith(filing["accession"])  # EDGAR index pages and the full submission .txt
-        and it["name"] != filing["primary_doc"]
+        n
+        for n in listed
+        if TEXT_DOC.match(n)
+        and not VIEWER_PAGE.match(n)
+        and not n.startswith(filing["accession"])  # EDGAR index pages and the full submission .txt
+        and n != filing["primary_doc"]
     ]
-    return [filing["primary_doc"], *names][:MAX_DOCUMENTS]
+    docs = ctx.cache.documents[filing["accession"]] = [filing["primary_doc"], *names][:MAX_DOCUMENTS]
+    return docs
+
+
+def _check_listed(filing: FilingRow, doc: str, documents: list[str]) -> None:
+    if doc != filing["primary_doc"] and doc not in documents:
+        raise ToolError("unknown_document", f"{doc} is not a text document of {filing['accession']}")
 
 
 def _resolve_document(ctx: ToolContext, filing: FilingRow, document: str | None) -> str:
-    doc = document or filing["primary_doc"]
-    if doc != filing["primary_doc"] and doc not in _documents(ctx, filing):
-        raise ToolError("unknown_document", f"{doc} is not a text document of {filing['accession']}")
-    return str(doc)
+    doc = str(document or filing["primary_doc"])
+    if doc != filing["primary_doc"]:
+        _check_listed(filing, doc, _documents(ctx, filing))
+    return doc
 
 
 def _doc_blocks(ctx: ToolContext, filing: FilingRow, doc: str) -> tuple[FetchResult, list[tuple[str, str, int]]]:
     key = (filing["accession"], doc)
-    if key not in ctx._doc_cache:
-        case_id = ctx.case.get("base_case", ctx.case["case_id"])
+    if key not in ctx.cache.blocks:
         res = _charged(
             ctx,
-            lambda: fetch_doc(ctx.client, ctx.case["cik"], filing, doc, case_id, kind="agent_doc", method="agent"),
+            lambda: fetch_doc(
+                ctx.client, ctx.case["cik"], filing, doc, ctx.fetch_case_id, kind="agent_doc", method="agent"
+            ),
         )
         if res.status != 200:
             raise ToolError("not_found", f"{doc} of {filing['accession']} returned HTTP {res.status}")
-        ctx._doc_cache[key] = (res, _blocks(res.content))
-    return ctx._doc_cache[key]
+        ctx.cache.blocks[key] = (res, _blocks(res.content))
+    return ctx.cache.blocks[key]
 
 
 def _fact_id(f: FinancialFact) -> str:
@@ -196,7 +222,8 @@ def _fact_id(f: FinancialFact) -> str:
 def list_filings(ctx: ToolContext, a: ListFilingsArgs) -> dict[str, Any]:
     rows = sorted(ctx.visible().values(), key=lambda f: (f["filed"], f["accession"]))
     if a.forms:
-        rows = [f for f in rows if f["form"] in a.forms]
+        wanted = set(a.forms) | {f"{x}/A" for x in a.forms}  # an amendment is where a restatement often is
+        rows = [f for f in rows if f["form"] in wanted]
     if a.filed_from:
         rows = [f for f in rows if f["filed"] >= a.filed_from]
     if a.filed_to:
@@ -247,14 +274,20 @@ def compare_facts(ctx: ToolContext, a: CompareFactsArgs) -> dict[str, Any]:
 
 def search_filing_sections(ctx: ToolContext, a: SearchArgs) -> dict[str, Any]:
     filing = _filing(ctx, a.accession)
+    index_error: ToolError | None = None
     try:
         documents: list[str] | None = _documents(ctx, filing)
     except OfflineMiss:
         documents = None  # index not cached; the primary document can still be searched
+    except ToolError as e:
+        if e.code != "not_found":
+            raise
+        documents, index_error = None, e  # index unavailable; the primary document can still be searched
     doc = a.document or filing["primary_doc"]
-    if doc != filing["primary_doc"] and (documents is None or doc not in documents):
-        raise ToolError("unknown_document", f"{doc} is not a text document of {filing['accession']}")
-    res, blocks = _doc_blocks(ctx, filing, doc)
+    if doc != filing["primary_doc"] and index_error:
+        raise index_error
+    _check_listed(filing, doc, documents or [])
+    _, blocks = _doc_blocks(ctx, filing, doc)
     hits = [
         {
             "evidence_id": evidence_id(filing["accession"], doc, filing["primary_doc"], bi),
@@ -305,39 +338,34 @@ def get_evidence(ctx: ToolContext, a: GetEvidenceArgs) -> tuple[dict[str, Any], 
     return data, evidence
 
 
-TOOL_ARGS: dict[str, type[_Args]] = {
-    "list_filings": ListFilingsArgs,
-    "get_financial_facts": GetFinancialFactsArgs,
-    "compare_facts": CompareFactsArgs,
-    "search_filing_sections": SearchArgs,
-    "get_evidence": GetEvidenceArgs,
+type _Tool = Callable[[ToolContext, Any], tuple[dict[str, Any], list[Evidence]]]
+
+
+def _no_evidence(fn: Callable[[ToolContext, Any], dict[str, Any]]) -> _Tool:
+    return lambda ctx, a: (fn(ctx, a), [])
+
+
+TOOLS: dict[str, tuple[type[_Args], _Tool]] = {
+    "list_filings": (ListFilingsArgs, _no_evidence(list_filings)),
+    "get_financial_facts": (GetFinancialFactsArgs, _no_evidence(get_financial_facts)),
+    "compare_facts": (CompareFactsArgs, _no_evidence(compare_facts)),
+    "search_filing_sections": (SearchArgs, _no_evidence(search_filing_sections)),
+    "get_evidence": (GetEvidenceArgs, get_evidence),
 }
-
-
-def _run(ctx: ToolContext, a: _Args) -> tuple[dict[str, Any], list[Evidence]]:
-    if isinstance(a, ListFilingsArgs):
-        return list_filings(ctx, a), []
-    if isinstance(a, GetFinancialFactsArgs):
-        return get_financial_facts(ctx, a), []
-    if isinstance(a, CompareFactsArgs):
-        return compare_facts(ctx, a), []
-    if isinstance(a, SearchArgs):
-        return search_filing_sections(ctx, a), []
-    assert isinstance(a, GetEvidenceArgs)
-    return get_evidence(ctx, a)
+TOOL_ARGS: dict[str, type[_Args]] = {name: args for name, (args, _) in TOOLS.items()}
 
 
 def call_tool(ctx: ToolContext, name: str, args: dict[str, Any]) -> ToolResult:
     """Validate and run one tool call. Never raises for an expected failure; see the module docstring."""
-    model = TOOL_ARGS.get(name)
-    if model is None:
+    if name not in TOOLS:
         return ToolResult(ok=False, error="unknown_tool", message=f"unknown tool {name!r}")
+    model, run = TOOLS[name]
     try:
         parsed = model.model_validate(args)
     except ValidationError as e:
         return ToolResult(ok=False, error="invalid_argument", message=str(e)[:500])
     try:
-        data, evidence = _run(ctx, parsed)
+        data, evidence = run(ctx, parsed)
     except ToolError as e:
         return ToolResult(ok=False, error=e.code, message=e.message)
     except OfflineMiss as e:
