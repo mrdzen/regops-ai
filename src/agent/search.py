@@ -1,20 +1,12 @@
-"""Keyword search over filing text blocks and stable evidence ids (SPEC-002; no embeddings).
+"""Keyword search over filing text blocks (SPEC-002; no embeddings).
 
 Blocks come from the baseline splitter (`retrieve_evidence._blocks`), so a block index means the same thing for the
-baseline and the agent. A block of a filing's primary document gets the baseline evidence id; a block of any other
-document of the filing also hashes the document name, because the baseline formula (accession + block index) would
-give two documents of one accession the same ids.
+baseline and the agent; evidence ids come from `retrieve_evidence.evidence_id` for both.
 """
 
 from __future__ import annotations
 
-import hashlib
 import re
-
-
-def evidence_id(accession: str, document: str, primary_doc: str, block: int) -> str:
-    key = f"{accession}:{block}" if document == primary_doc else f"{accession}:{document}:{block}"
-    return "ev-" + hashlib.sha1(key.encode()).hexdigest()[:10]
 
 
 def score_blocks(blocks: list[tuple[str, str, int]], terms: list[str]) -> list[tuple[int, int]]:

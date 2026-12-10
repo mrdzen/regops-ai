@@ -61,9 +61,19 @@ class Case(TypedDict):
     deviation: NotRequired[str]
 
 
+def fetch_case_id(case: Case) -> str:
+    """The case id SEC fetches are cached and logged under: a variant case (`base_case`) shares its base's data."""
+    return case.get("base_case", case["case_id"])
+
+
 # A row of SEC submissions metadata (`fetch_filings._flatten`). Stages add keys such as `why` or
 # `excluded_reason`, so it stays a plain dict rather than a TypedDict.
 FilingRow = dict[str, Any]
+
+
+def is_item_402(f: FilingRow) -> bool:
+    """An 8-K whose items include 4.02 (non-reliance on previously issued financial statements)."""
+    return bool(f["form"].startswith("8-K") and "4.02" in (f.get("items") or ""))
 
 
 class Period(BaseModel):

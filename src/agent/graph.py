@@ -34,7 +34,7 @@ from langgraph.types import Checkpointer
 from pydantic import ValidationError
 
 from ..chat_model import estimate_tokens, model_name, usage_tokens
-from ..investigate import AS_OF_CONVENTION, baseline, decide
+from ..investigate import AS_OF_CONVENTION, baseline, confirming_sources, decide
 from ..llm import invalid_citations
 from ..models import Case, Evidence
 from ..sec_client import SecClient, write_atomic
@@ -127,18 +127,7 @@ def _pair_summary(cmp: Any, delta_key: str) -> dict[str, Any]:
 
 def _confirming_sources(state: InvestigationState) -> list[str]:
     """Accessions whose passages the unchanged `confirming_evidence` rule can accept (told to the model)."""
-    cmp, case = state["comparison"], state["case"]
-    out = {cmp.revised.source.accession} if cmp.revised else set()
-    if cmp.correction_source:
-        out.add(cmp.correction_source)
-    for f in state["filings"]:
-        if (
-            f["form"].startswith("8-K")
-            and "4.02" in (f.get("items") or "")
-            and case["period"]["end"] <= f["filed"] <= case["as_of"]
-        ):
-            out.add(f["accession"])
-    return sorted(out)
+    return sorted(confirming_sources(state["comparison"], state["filings"], state["case"]))
 
 
 def plan_context(state: InvestigationState, limits: Limits) -> str:

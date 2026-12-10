@@ -20,15 +20,15 @@ import sys
 from contextlib import ExitStack
 from dataclasses import replace
 from decimal import Decimal
-from typing import Any
 
 from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 from langgraph.checkpoint.postgres import PostgresSaver
 
 from ..chat_model import make_chat_model
-from ..investigate import CASES_FILE, OUT, RESULTS, ROOT, load_case
-from ..sec_client import OfflineMiss, SecClient, write_atomic
+from ..investigate import CASES_FILE, OUT, RESULTS, ROOT, load_case, write_case_error
+from ..models import fetch_case_id
+from ..sec_client import OfflineMiss, SecClient
 from .budget import Limits, Prices
 from .fake import stop_immediately
 from .graph import Runtime, report_path, run_agent
@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> None:
                 case = load_case(cid, cases_file)
                 client = SecClient(
                     offline=(a.mode == "offline"),
-                    case_id=case.get("base_case", cid),
+                    case_id=fetch_case_id(case),
                     run_case=cid,
                     results_dir=results_dir,
                 )
@@ -113,9 +113,7 @@ def main(argv: list[str] | None = None) -> None:
                 continue
             except Exception as e:  # noqa: BLE001 - one broken case must not stop the batch; recorded as error
                 print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
-                out.mkdir(parents=True, exist_ok=True)
-                err: dict[str, Any] = {"case_id": cid, "error": f"{type(e).__name__}: {e}"}
-                write_atomic(report_path(out, cid, a.mode, label).with_suffix(".error.json"), json.dumps(err))
+                write_case_error(report_path(out, cid, a.mode, label).with_suffix(".error.json"), cid, e)
                 continue
             ag = rep["agent"]
             spent += Decimal(ag["cost_usd"])
