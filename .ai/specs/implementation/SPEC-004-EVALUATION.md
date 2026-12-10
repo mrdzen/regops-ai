@@ -297,7 +297,8 @@ today's code is a seen figure, used only as a prior):
 - 2.1 `freeze.json`; hashes re-checked before every system run.
 - 2.2 Positives: pool indexes from 58, first 30 companies not used before; every skip logged; the remaining indexes
   listed as the reserve. Period rule as in eval2/eval3.
-- 2.3 Controls: seed = the selection date as `YYYYMMDD`, eval3 rule, 8 picks, every rejection logged.
+- 2.3 Controls: seed 20261213 (the next number after eval3's 20261212; the selection date 20261210 was already
+  eval1's seed), eval3 rule, 8 picks, every rejection logged, sampling procedure and source sha256 recorded.
 - 2.4 `cases_eval4.json` committed before any system run — test: `tests/test_harness.py` checks that the case file
   holds public inputs only (no `expected`, `golden`, `status`, `delta` keys), 38 unique CIKs unused in earlier
   case files, and `as_of` 2026-06-30 on every case.
@@ -343,7 +344,11 @@ today's code is a seen figure, used only as a prior):
 | 1 | 1.4 RESULTS.md, causes | done | `render_results`, `cause_aggregates`; a claim is `<case_id>` plus its index among the kept claims; CLI `--score <eval dir>` |
 | 1 | 1.5 `duration_s` | done | `Runtime.invoked_at` (by run id, outside graph state), written by `persist`; test with an injected clock |
 | 1 | 1.6 harness | done except PRODUCT.md | `fresh-eval` skill, `AGENTS.md`, `README.md`; PRODUCT.md §7/§9 notes wait for the product owner |
-| 1 | 1.7 validation, tag | pending commit | 611 passed, 0 skipped (fixtures present), ruff, format, mypy clean; offline replay of `cases.json` and eval3 runs clean; `git diff baseline-a-v1.3 -- src` touches only `evaluate.py` and `agent/graph.py`; tag `eval4-freeze` after the commit |
+| 1 | 1.7 validation, tag | done | 611 passed, 0 skipped (fixtures present), ruff, format, mypy clean; offline replay of `cases.json` and eval3 runs clean; `git diff baseline-a-v1.3 -- src` touches only `evaluate.py` and `agent/graph.py`; commit `d304b82` tagged `eval4-freeze`, PR #17 |
+| 2 | 2.1 freeze | done | `benchmarks/eval4/freeze.json`: 24 files (`src/**/*.py`, `uv.lock`), commit, tags, model, versions, limits |
+| 2 | 2.2 positives | done | pool indexes 59–96 (1-based, as in eval2/eval3), E50–E79; 9 skips, all "company already used"; reserve 97–135 (31 companies) |
+| 2 | 2.3 controls | done | seed 20261213 (see 2.3), C14–C21; 16 drawn, 7 without an FY2024 10-K, 1 already an eval4 positive |
+| 2 | 2.4 case file | done | `cases_eval4.json` committed before any run; harness test; 67 uncached SEC requests for selection (counter 1,133) |
 
 ## Done Criteria
 
@@ -359,6 +364,8 @@ today's code is a seen figure, used only as a prior):
 ## Changelog
 
 ### 2026-12-10
+- Phase 2 done: freeze, 30 positives, 8 controls, `cases_eval4.json`; control seed 20261213 instead of the
+  selection date, which eval1 had already used as its seed
 - Phase 1 implemented (steps 1.1–1.6): eval-set scorer `src.evaluate --score`, `duration_s` in the agent report,
   harness updates; Status: In progress
 - Readiness review fixes: exact commands for all eight runs (case file, output and fetch-log directories); SEC

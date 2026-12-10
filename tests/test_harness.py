@@ -135,3 +135,26 @@ def test_adr_names_and_links():
 def test_spec_numbers_unique():
     numbers = [p.name.split("-")[1] for p in (SPECS / "implementation").glob("SPEC-*.md")]
     assert len(numbers) == len(set(numbers))
+
+
+def _keys(obj: object) -> set[str]:
+    if isinstance(obj, dict):
+        return set(obj) | {k for v in obj.values() for k in _keys(v)}
+    if isinstance(obj, list):
+        return {k for v in obj for k in _keys(v)}
+    return set()
+
+
+def test_eval4_case_file_holds_public_inputs_only():
+    import json
+
+    spike = ROOT / "spikes" / "001-sec-edgar"
+    cases = json.loads((ROOT / "benchmarks" / "eval4" / "cases_eval4.json").read_text(encoding="utf-8"))["cases"]
+    assert len(cases) == 38 and len({c["case_id"] for c in cases}) == 38
+    assert not _keys(cases) & {"expected", "golden", "status", "delta", "original_value", "revised_value"}
+    assert all(c["as_of"] == "2026-06-30" for c in cases)
+    ciks = [c["cik"] for c in cases]
+    assert len(set(ciks)) == 38
+    earlier = [ROOT / "cases.json", *(spike / d / f"cases_{d}.json" for d in ("eval", "eval2", "eval3"))]
+    used = {c["cik"].zfill(10) for f in earlier for c in json.loads(f.read_text(encoding="utf-8"))["cases"]}
+    assert not {c.zfill(10) for c in ciks} & used

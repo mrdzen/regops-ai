@@ -1,0 +1,56 @@
+{
+ "frozen_at": "2026-12-10T21:31:42",
+ "note": "code frozen before eval4 selection (SPEC-004); strategies A, B and C run from this commit; no change to src/ or uv.lock until every run is scored",
+ "commit": "d304b82774830a024814a2b02bc1e152345948d2",
+ "tag": "eval4-freeze",
+ "pre_rule": {
+  "tag": "baseline-a-v1.2",
+  "commit": "5ebcca497f27d9d8674854af6ffc96d3a0f0ff82"
+ },
+ "agent": {
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prompt_version": "agent-v4",
+  "graph_version": "spec-003-v1",
+  "limits": {
+   "max_cycles": 6,
+   "max_tool_calls": 20,
+   "max_tokens": 60000,
+   "max_seconds": 120.0,
+   "max_cost_usd": "0.20",
+   "max_output_tokens": 1500
+  },
+  "strategy_b": "same agent with --max-cycles 1",
+  "batch_usd": "8"
+ },
+ "sec": {
+  "total_budget": 3000,
+  "per_case_budget": 60,
+  "requests_per_second": 2
+ },
+ "files": {
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/agent/__init__.py": "51ec587274f18c4474decf6e92c1986087cdd7499122c29719c59194455510da",
+  "src/agent/budget.py": "76afbc01d3b9b39ff5f4a3035fcd8bbb331f74e345dd4471d5570f3433419734",
+  "src/agent/fake.py": "1270d6a76bde2c39088cdb7d4e70ce928d423fe4c87cef19ac9af678cbfb6e07",
+  "src/agent/graph.py": "c5234e829b51bef5312f39587b0f6052ccbc8a3d38337487cba3e9f76298436c",
+  "src/agent/prompts.py": "112bd75f56201c75de48746f4465cb9abfca945be8c74a2fdea88a196b047436",
+  "src/agent/run.py": "4240d2fb1d2bb854f188f0d95749fa2f4fd1fc9be520009c9ce71bb586c1aec9",
+  "src/agent/search.py": "62061fa4761caf72546462897cd73269bb11ba4f4a437667cf827bd80b689b3d",
+  "src/agent/state.py": "1b32f9313510ede3941cbe9bcedee2d4b2e8ead7699889497f441b63eae90a4a",
+  "src/agent/tools.py": "952d3adeb11e1a00846edc2b33c02e249b4fdc9acf03302eb908c2934c883fde",
+  "src/chat_model.py": "27100fbe3d6789b089357011e241d68fccc8f5e1452fd7f1d2c111d6b0390941",
+  "src/compare_facts.py": "514c028696a4f37e1e22eb841a0948159aa7f0cc50bbf0be79d122c6b1217699",
+  "src/evaluate.py": "c780ad084b89ea31d83fb77cc64463882236f405fa1f5b0cb2a759a5f597ea67",
+  "src/extract_facts.py": "3bf843791e84224f0aadb700c0bce9e151db4aad3679c841b490e8978363317a",
+  "src/fetch_filings.py": "9cf202c23d5bb2ad59864ed08f2aef98c31d77f1bc0312de78cd5f58f9af68e4",
+  "src/html_tables.py": "64bc390a17ab9259c0a0a5e7b02677bf9eaee3fb957af75ce20a3e590fa4e923",
+  "src/investigate.py": "f032988d13e87f13a63c7c6c70755d2f1ac97699f1504fdcc6bf8d4b166d9965",
+  "src/llm.py": "ef64fccff17dd7200a071abbcdf58de8eb348ce73c8dfef6b7b59ccfd10a13ab",
+  "src/models.py": "e2bac777101a4cb39d7c9e38c69af63b3c273ff617670ddd83b86af7703923cb",
+  "src/retrieve_evidence.py": "20f144861bfdb627705e98ff4a2a69df60c9c8dbb610cda41416b6a8fed13839",
+  "src/sec_client.py": "d64e5e006206c93c9a24f27e6f36110d7fd4a1788cc8c1b4627047cbc9d4feeb",
+  "src/xbrl_edgartools.py": "180c3e91d6839b45a074862989d8660ebb731a648e49013d4a31726ac3480fa6",
+  "src/xbrl_instance.py": "dba49a3b7612c399b5957aa6074921c811cf3ebe56d9ae718cca27d98c375457",
+  "uv.lock": "deeee973cfb45a1ee768e644c68d516ccd40ad13c3b31a4618e6c6bd07470a19"
+ }
+}
