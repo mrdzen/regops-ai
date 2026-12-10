@@ -27,11 +27,11 @@ from typing import Annotated, Any
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from ..compare_facts import compare, filter_as_of
-from ..fetch_filings import fetch_doc, filing_doc_url, filing_index
-from ..models import Case, Evidence, FilingRow, FinancialFact, IsoDate
-from ..retrieve_evidence import _blocks
+from ..fetch_filings import fetch_doc, filing_index
+from ..models import Case, Evidence, FilingRow, FinancialFact, IsoDate, fetch_case_id
+from ..retrieve_evidence import _blocks, block_evidence, evidence_id
 from ..sec_client import BudgetExceeded, FetchResult, OfflineMiss, SecClient
-from .search import evidence_id, score_blocks
+from .search import score_blocks
 
 AGENT_SEC_REQUEST_LIMIT = 15
 MAX_LIST_ROWS = 60
@@ -40,7 +40,6 @@ MAX_TERM_CHARS = 60
 MAX_FACTS = 60
 MAX_DOCUMENTS = 30
 EXCERPT_CHARS = 300
-BLOCK_CHARS = 1500  # same cap as baseline evidence
 TEXT_DOC = re.compile(r"(?i)^[\w.-]+\.(htm|html|txt)$")
 VIEWER_PAGE = re.compile(r"(?i)^R\d+\.htm$")  # EDGAR's rendered XBRL viewer pages, not filing text
 
@@ -122,7 +121,7 @@ class ToolContext:
     @property
     def fetch_case_id(self) -> str:
         """The case id the SEC cache is keyed by (a variant case reads its base case's documents)."""
-        return str(self.case.get("base_case", self.case["case_id"]))
+        return fetch_case_id(self.case)
 
     def visible(self) -> dict[str, FilingRow]:
         return visible_filings(self.case, self.filings)
@@ -316,19 +315,7 @@ def get_evidence(ctx: ToolContext, a: GetEvidenceArgs) -> tuple[dict[str, Any], 
         if ref.block >= len(blocks):
             raise ToolError("unknown_block", f"{doc} of {filing['accession']} has {len(blocks)} blocks")
         kind, text, off = blocks[ref.block]
-        where = "" if doc == filing["primary_doc"] else f"{doc} "
-        evidence.append(
-            Evidence(
-                evidence_id=evidence_id(filing["accession"], doc, filing["primary_doc"], ref.block),
-                accession=filing["accession"],
-                url=filing_doc_url(ctx.case["cik"], filing["accession"], doc),
-                filed=filing["filed"],
-                section=f"{filing['form']} {where}{kind} block {ref.block}",
-                locator=f"{doc}#block={ref.block};char={off}",
-                text=text[:BLOCK_CHARS],
-                sha256=res.sha256,
-            )
-        )
+        evidence.append(block_evidence(ctx.case["cik"], filing, doc, ref.block, kind, text, off, res.sha256))
     data = {
         "evidence": [
             {"evidence_id": e.evidence_id, "accession": e.accession, "section": e.section, "text": e.text}

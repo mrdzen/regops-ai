@@ -4,10 +4,10 @@ from decimal import Decimal
 
 from src.compare_facts import compare
 from src.html_tables import correction_table_rows
-from src.investigate import decide
+from src.investigate import confirming_sources, decide, post_period_402
 from src.llm import validate_citations
 from src.models import Claim, Evidence, LLMReport
-from src.retrieve_evidence import candidate_documents
+from src.retrieve_evidence import block_evidence, candidate_documents
 from tests.test_compare import fact
 
 CASE = {
@@ -199,3 +199,42 @@ def test_profitloss_pair_with_nci_flag_is_insufficient():
     r.quality_flags = nci_flags("us-gaap:ProfitLoss", r.value, r.value, Decimal("-1220148"))
     st, lim, conf = decide(compare("X", o, r), [ev("restated net loss", acc="B")], [], CASE)
     assert st == "insufficient_evidence" and "profitloss_includes_nci" in lim[0] and conf == []
+
+
+def test_post_period_402_keeps_8k_item_402_from_period_end_to_as_of_inclusive_in_input_order():
+    rows = [
+        {"accession": "after", "form": "8-K", "items": "4.02", "filed": "2025-11-02"},
+        {"accession": "as_of", "form": "8-K/A", "items": "2.02,4.02,9.01", "filed": "2025-11-01"},
+        {"accession": "before", "form": "8-K", "items": "4.02", "filed": "2024-09-27"},
+        {"accession": "end", "form": "8-K", "items": "4.02", "filed": "2024-09-28"},
+        {"accession": "not8k", "form": "10-K", "items": "4.02", "filed": "2025-01-01"},
+        {"accession": "other", "form": "8-K", "items": "5.02", "filed": "2025-01-01"},
+        {"accession": "noitems", "form": "8-K", "filed": "2025-01-01"},
+    ]
+    assert [f["accession"] for f in post_period_402(rows, "2024-09-28", "2025-11-01")] == ["as_of", "end"]
+
+
+def test_confirming_sources_are_the_revising_filing_the_table_filing_and_post_period_402_notices():
+    cmp = _cmp()
+    rows = [{"accession": "N", "form": "8-K", "items": "4.02", "filed": "2025-01-01"}]
+    assert confirming_sources(cmp, rows, CASE) == {cmp.revised.source.accession, "N"}
+    table = cmp.model_copy(update={"correction_source": "T"})
+    assert confirming_sources(table, [], CASE) == {cmp.revised.source.accession, "T"}
+
+
+def test_block_evidence_keeps_the_baseline_id_section_and_locator_for_a_primary_document():
+    filing = {"accession": "0000950170-25-000001", "form": "10-K", "filed": "2025-01-02", "primary_doc": "main.htm"}
+    e = block_evidence("320193", filing, "main.htm", 7, "table", "x" * 2000, 42, "sha")
+    assert (e.evidence_id, e.section, e.locator, len(e.text)) == (
+        "ev-d7b5dd125b",
+        "10-K table block 7",
+        "main.htm#block=7;char=42",
+        1500,
+    )
+    assert e.url.endswith("/000095017025000001/main.htm")
+    o = block_evidence("320193", filing, "ex99.htm", 7, "text", "y", 0, "sha")
+    assert (o.evidence_id, o.section, o.locator) == (
+        "ev-e7166ae599",
+        "10-K ex99.htm text block 7",
+        "ex99.htm#block=7;char=0",
+    )

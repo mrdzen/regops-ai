@@ -24,10 +24,11 @@ from typing import Any
 from bs4 import BeautifulSoup
 
 from .fetch_filings import fetch_doc, filing_doc_url
-from .models import Case, Evidence, FilingRow
+from .models import Case, Evidence, FilingRow, fetch_case_id, is_item_402
 from .sec_client import SecClient
 
 MAX_DOCS = 8
+BLOCK_CHARS = 1500  # evidence text cap per block
 
 
 class LeakageError(RuntimeError):
@@ -90,6 +91,31 @@ def _blocks(html: bytes) -> list[tuple[str, str, int]]:
     return out
 
 
+def evidence_id(accession: str, document: str, primary_doc: str, block: int) -> str:
+    """Stable evidence id. A block of the filing's primary document hashes accession + block index; a block of any
+    other document of the filing also hashes the document name, so two documents of one accession never collide."""
+    key = f"{accession}:{block}" if document == primary_doc else f"{accession}:{document}:{block}"
+    return "ev-" + hashlib.sha1(key.encode()).hexdigest()[:10]
+
+
+def block_evidence(
+    cik: str, filing: FilingRow, document: str, block: int, kind: str, text: str, offset: int, sha256: str
+) -> Evidence:
+    """The registry entry for block `block` of `document` in `filing` (the baseline reads primary documents only;
+    the agent may read others, which are named in the section)."""
+    where = "" if document == filing["primary_doc"] else f"{document} "
+    return Evidence(
+        evidence_id=evidence_id(filing["accession"], document, filing["primary_doc"], block),
+        accession=filing["accession"],
+        url=filing_doc_url(cik, filing["accession"], document),
+        filed=filing["filed"],
+        section=f"{filing['form']} {where}{kind} block {block}",
+        locator=f"{document}#block={block};char={offset}",
+        text=text[:BLOCK_CHARS],
+        sha256=sha256,
+    )
+
+
 def candidate_documents(
     filings: list[FilingRow], fact_accessions: set[str], period_end: str, as_of: str
 ) -> tuple[list[FilingRow], list[FilingRow]]:
@@ -98,7 +124,7 @@ def candidate_documents(
     for f in filings:
         if f["filed"] < period_end:
             continue
-        is402 = f["form"].startswith("8-K") and "4.02" in (f.get("items") or "")
+        is402 = is_item_402(f)
         if not (is402 or f["accession"] in fact_accessions):
             continue
         if f["filed"] > as_of:
@@ -134,7 +160,7 @@ def retrieve(
     for d in docs:
         if d["filed"] > case["as_of"]:  # point-in-time guard; an exception, so `python -O` cannot strip it
             raise LeakageError(f"{d['accession']} filed {d['filed']} is after as_of {case['as_of']}")
-        res = fetch_doc(client, cik, d, d["primary_doc"], case.get("base_case", case["case_id"]), kind="evidence_doc")
+        res = fetch_doc(client, cik, d, d["primary_doc"], fetch_case_id(case), kind="evidence_doc")
         for bi, (kind, text, off) in enumerate(_blocks(res.content)):
             low = text.lower()
             corr = sum(len(re.findall(t, low)) for t in CORRECTION_TERMS)
@@ -146,20 +172,9 @@ def retrieve(
     scored.sort(key=lambda x: (-x[0], x[1]["filed"], x[2]))
     ev = []
     for score, d, bi, kind, text, off, sha in scored[:MAX_CHUNKS]:
-        eid = "ev-" + hashlib.sha1(f"{d['accession']}:{bi}".encode()).hexdigest()[:10]
-        ev.append(
-            Evidence(
-                evidence_id=eid,
-                accession=d["accession"],
-                url=filing_doc_url(cik, d["accession"], d["primary_doc"]),
-                filed=d["filed"],
-                section=f"{d['form']} {kind} block {bi}",
-                locator=f"{d['primary_doc']}#block={bi};char={off}",
-                text=text[:1500],
-                sha256=sha,
-            )
-        )
+        e = block_evidence(cik, d, d["primary_doc"], bi, kind, text, off, sha)
+        ev.append(e)
         trace["scored"].append(
-            {"evidence_id": eid, "score": score, "accession": d["accession"], "block": bi, "kind": kind}
+            {"evidence_id": e.evidence_id, "score": score, "accession": d["accession"], "block": bi, "kind": kind}
         )
     return ev, trace

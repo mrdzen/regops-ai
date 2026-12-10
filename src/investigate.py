@@ -46,6 +46,8 @@ from .models import (
     Role,
     Source,
     Status,
+    fetch_case_id,
+    is_item_402,
     require_iso_date,
 )
 from .retrieve_evidence import retrieve
@@ -161,7 +163,7 @@ def html_fallback(
     Row facts from a filing whose XBRL reports a nonzero noncontrolling interest are flagged (`html_row_nci`): the
     matched row may be the group total rather than the parent's share (SPEC-001)."""
     nci_by_accession = nci_by_accession or {}
-    period, as_of, cid = case["period"], case["as_of"], case.get("base_case", case["case_id"])
+    period, as_of, cid = case["period"], case["as_of"], fetch_case_id(case)
     labels = ROW_LABELS.get(case["concept_hint"], [])
     periodic = sorted(
         [
@@ -255,7 +257,7 @@ def find_original(
     """Search earlier filings (periodic primary docs; EX-99 exhibits of 8-Ks reporting Item 2.01 completion of an
     acquisition) for a statement row with the same label whose column header names the same period end date
     and length. Returns the matching fact (entity parsed from the document title, None if not parsed)."""
-    cid = case.get("base_case", case["case_id"])
+    cid = fetch_case_id(case)
     year = period["end"][:4]
     phrase = {9: "nine months ended", 6: "six months ended", 3: "three months ended"}
     months = None
@@ -340,23 +342,30 @@ def _period_terms(period: CasePeriod) -> list[str]:
     return [f"{month} {int(d)}, {y}", f"{month} {int(d)} {y}", f"{month[:3]}. {int(d)}, {y}"]
 
 
+def post_period_402(filings: list[FilingRow], period_end: str, as_of: str) -> list[FilingRow]:
+    """Item 4.02 8-Ks filed on or after the period end and on or before `as_of`, in input order."""
+    return [f for f in filings if is_item_402(f) and period_end <= f["filed"] <= as_of]
+
+
+def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) -> set[str]:
+    """Accessions whose passages can confirm a correction: the revising filing, the correction table's filing and
+    every post-period Item 4.02 8-K."""
+    out = {f["accession"] for f in post_period_402(filings, case["period"]["end"], case["as_of"])}
+    if cmp.revised:
+        out.add(cmp.revised.source.accession)
+    if cmp.correction_source:
+        out.add(cmp.correction_source)
+    return out
+
+
 def confirming_evidence(
     cmp: Comparison, evidence: list[Evidence], filings: list[FilingRow], case: Case
 ) -> list[Evidence]:
     """Evidence that confirms a correction for THIS line and period: correction language (not corporate-law or
     clawback boilerplate), the case period end date, and the concept hint or a correction-table row with
-    'previously reported', from the revising filing or a post-period Item 4.02 8-K."""
+    'previously reported', from one of the `confirming_sources`."""
     p = case["period"]
-    has402 = {
-        f["accession"]
-        for f in filings
-        if f["form"].startswith("8-K") and "4.02" in (f.get("items") or "") and p["end"] <= f["filed"] <= case["as_of"]
-    }
-    src = (
-        ({cmp.revised.source.accession} if cmp.revised else set())
-        | has402
-        | ({cmp.correction_source} if cmp.correction_source else set())
-    )
+    src = confirming_sources(cmp, filings, case)
     terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
     out = []
     for e in evidence:
@@ -431,13 +440,7 @@ def decide(
             return "confirmed_correction", lim, [e.evidence_id for e in conf]
         lim.append("values differ but no retrieved disclosure names this line, period and a correction")
         return "insufficient_evidence", lim, []
-    notices = [
-        f
-        for f in filings
-        if f["form"].startswith("8-K")
-        and "4.02" in (f.get("items") or "")
-        and case["period"]["end"] <= f["filed"] <= case["as_of"]
-    ]
+    notices = post_period_402(filings, case["period"]["end"], case["as_of"])
     if cmp.status == "no_correction_found" and notices:
         lim.append(
             f"an Item 4.02 non-reliance notice was filed after the period end ({notices[0]['accession']}, "
@@ -523,7 +526,7 @@ def run(
     case = load_case(case_id, cases_file)
     client = SecClient(
         offline=(mode == "offline"),
-        case_id=case.get("base_case", case_id),
+        case_id=fetch_case_id(case),
         run_case=case_id,
         results_dir=results_dir,
     )
@@ -586,6 +589,12 @@ def run(
     return result
 
 
+def write_case_error(path: Path, case_id: str, e: Exception) -> None:
+    """Record a case that failed inside a batch run (the batch goes on)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(path, json.dumps({"case_id": case_id, "error": f"{type(e).__name__}: {e}"}))
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--case")
@@ -625,10 +634,7 @@ def main(argv: list[str] | None = None) -> None:
             continue
         except Exception as e:  # noqa: BLE001 - one broken case must not stop the batch; recorded as error
             print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
-            out.mkdir(parents=True, exist_ok=True)
-            write_atomic(
-                out / f"{cid}.{a.mode}.error.json", json.dumps({"case_id": cid, "error": f"{type(e).__name__}: {e}"})
-            )
+            write_case_error(out / f"{cid}.{a.mode}.error.json", cid, e)
             continue
         r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None
         main_c = next((x for x in o["comparisons"] if x.comparison_id == r["comparison_id"]), c)
