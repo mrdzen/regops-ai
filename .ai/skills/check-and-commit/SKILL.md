@@ -14,6 +14,7 @@ Commit only a verified tree, and only when the user asked for a commit in this r
    ```bash
    uv run pytest -q                     # all green; state skips and whether fixtures/raw/ exists
    uv run ruff check .                  # clean
+   uv run ruff format --check .         # clean; run `uv run ruff format .` to fix
    uv run mypy                          # clean
    uv run pytest tests/test_harness.py -q
    git checkout -- results/fetch_log.jsonl   # tests append offline cache hits to it (see .ai/lessons.md)
