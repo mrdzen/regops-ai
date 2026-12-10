@@ -19,6 +19,7 @@ from src.agent.graph import (
     REPORT_CONTEXT_CHARS,
     Runtime,
     _chars,
+    cause_label,
     gate_claims,
     report_context,
     request_tokens,
@@ -335,9 +336,9 @@ def test_prompt_injection_in_a_block_does_not_reach_another_company(tmp_path: Pa
 # --- 2.4 final gate -------------------------------------------------------------------------------------------------
 
 
-def ev(eid: str, filed: str = "2025-02-01", locator: str = "main.htm#block=1;char=0") -> Evidence:
+def ev(eid: str, filed: str = "2025-02-01", locator: str = "main.htm#block=1;char=0", text: str = "t") -> Evidence:
     return Evidence(
-        evidence_id=eid, accession=AMEND, url="u", filed=filed, section="s", locator=locator, text="t", sha256="s"
+        evidence_id=eid, accession=AMEND, url="u", filed=filed, section="s", locator=locator, text=text, sha256="s"
     )
 
 
@@ -423,3 +424,120 @@ def test_the_token_estimate_counts_the_bound_tool_schemas() -> None:
     msgs: list[BaseMessage] = [AIMessage("hello")]
     assert request_tokens(msgs, TOOL_SPECS) == estimate_tokens(_chars(msgs) + len(dumps(TOOL_SPECS)))
     assert request_tokens(msgs, TOOL_SPECS) > request_tokens(msgs, []) == estimate_tokens(_chars(msgs))
+
+
+# --- SPEC-003 phase 2: verbatim quote check ---------------------------------------------------------------------------
+
+PASSAGE = (
+    "The Company\u2019s warrants were  reclassified from equity to liabilities \u2014 an error identified in\n"
+    "the fourth quarter. | Net loss | As previously reported | (267,236) | As restated | (1,176,568)"
+)
+QUOTE_REGISTRY = [ev("ev-a", text=PASSAGE), ev("ev-b", text="Revenue recognition for multi-year licenses changed.")]
+
+
+def gated(quote: str | None, ids: list[str] | None = None) -> dict[str, Any]:
+    claim: dict[str, Any] = {"statement": "Warrant error.", "evidence_ids": ids or ["ev-a"]}
+    if quote is not None:
+        claim["quote"] = quote
+    kept, removed = gate_claims([claim], QUOTE_REGISTRY, CASE["as_of"])
+    assert removed == [] and len(kept) == 1
+    return kept[0]
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "warrants were  reclassified from equity to liabilities",  # verbatim
+        "an error identified in the fourth\tquarter.",  # other whitespace
+        "The Company's warrants were reclassified from equity to liabilities - an error",  # plain apostrophe and dash
+    ],
+)
+def test_a_quote_found_in_a_cited_passage_is_quoted_and_kept_as_given(quote: str) -> None:
+    c = gated(quote)
+    assert (c["support"], c["quote"]) == ("quoted", quote)
+
+
+@pytest.mark.parametrize(
+    "quote, check",
+    [
+        ("warrants were reclassified because of a fraud", "not_found"),  # invented
+        ("warrants were", "too_short"),
+        ("Revenue recognition for multi-year licenses", "not_found"),  # in ev-b, which the claim does not cite
+        ("Net loss As previously reported (267,236) As restated", "not_found"),  # table row without separators
+        (None, "missing"),
+        ("x" * 301, "too_long"),
+    ],
+)
+def test_an_unchecked_quote_leaves_the_claim_cited_unverified_and_is_dropped(quote: str | None, check: str) -> None:
+    c = gated(quote)
+    assert (c["support"], c.get("quote"), c["quote_check"]) == ("cited_unverified", None, check)
+    assert c.get("rejected_quote") == quote  # the model's text stays reviewable; absent when it gave none
+
+
+@pytest.mark.parametrize("quote", ["Net loss (38,001,987 (5,675,971 (32,326,016)", "non-cash loss of -12 ... restated"])
+def test_cell_spacing_minus_signs_hyphens_and_ellipses_match_their_plain_forms(quote: str) -> None:
+    table = "Net loss ( 38,001,987 ( 5,675,971 ( 32,326,016 ) | non\u2011cash loss of \u221212 \u2026 restated"
+    claim = {"statement": "s", "evidence_ids": ["ev-t"], "quote": quote}
+    kept, _ = gate_claims([claim], [ev("ev-t", text=table)], CASE["as_of"])
+    assert kept[0]["support"] == "quoted"
+
+
+def test_a_quote_may_come_from_any_one_cited_passage() -> None:
+    assert gated("multi-year licenses changed.", ids=["ev-a", "ev-b"])["support"] == "quoted"
+
+
+def test_an_invalid_citation_still_removes_a_claim_with_a_true_quote() -> None:
+    claim = {"statement": "s", "evidence_ids": ["ev-a", "ev-nope"], "quote": "reclassified from equity to liabilities"}
+    kept, removed = gate_claims([claim], QUOTE_REGISTRY, CASE["as_of"])
+    assert kept == [] and len(removed) == 1
+
+
+def test_cause_label_is_quoted_only_when_every_kept_claim_is_quoted() -> None:
+    q, u = {"support": "quoted"}, {"support": "cited_unverified"}
+    assert (cause_label([q, q]), cause_label([q, u]), cause_label([])) == ("quoted", "cited_unverified", "unknown")
+
+
+def quoting_report(quotes: list[str | None]) -> Callable[[list[BaseMessage]], AIMessage]:
+    """Report step: one claim per quote, each citing the first registered passage; a quote "<copy>" is copied from
+    that passage's text."""
+
+    def fn(msgs: list[BaseMessage]) -> AIMessage:
+        first = json.loads(str(msgs[-1].content))["EVIDENCE"][0]
+        claims = []
+        for q in quotes:
+            claim: dict[str, Any] = {"statement": "Restated net loss.", "evidence_ids": [first["evidence_id"]]}
+            if q is not None:
+                claim["quote"] = first["text"][:60] if q == "<copy>" else q
+            claims.append(claim)
+        return report_call(claims)
+
+    return fn
+
+
+def run_with_report(tmp_path: Path, quotes: list[str | None]) -> dict[str, Any]:
+    model = ScriptedChatModel(
+        script=[
+            tool_call("get_evidence", {"blocks": [{"accession": AMEND, "block": 0}]}, "g"),
+            AIMessage(content="done"),
+            quoting_report(quotes),
+        ]
+    )
+    return run_agent(CASE, runtime(tmp_path, model, fake_baseline("confirmed_correction", discrepancy())))
+
+
+def test_a_report_whose_claims_all_quote_their_passage_is_labelled_quoted(tmp_path: Path) -> None:
+    rep = run_with_report(tmp_path, ["<copy>", "<copy>"])
+    assert rep["cause"]["label"] == "quoted" and [c["support"] for c in rep["cause"]["claims"]] == ["quoted"] * 2
+    assert rep["status"] == "confirmed_correction" and rep["versions"]["graph"] == "spec-003-v1"
+
+
+def test_one_unquoted_claim_makes_the_cause_cited_unverified(tmp_path: Path) -> None:
+    rep = run_with_report(tmp_path, ["<copy>", None])
+    assert rep["cause"]["label"] == "cited_unverified" and len(rep["cause"]["claims"]) == 2
+
+
+def test_an_over_long_quote_does_not_reject_the_report(tmp_path: Path) -> None:
+    rep = run_with_report(tmp_path, ["<copy>", "y" * 400])
+    assert rep["cause"]["note"] is None and len(rep["cause"]["claims"]) == 2
+    assert [c["support"] for c in rep["cause"]["claims"]] == ["quoted", "cited_unverified"]
+    assert rep["cause"]["claims"][1]["quote"] is None and rep["cause"]["label"] == "cited_unverified"

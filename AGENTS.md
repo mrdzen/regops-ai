@@ -11,7 +11,8 @@ valid answer, a wrong number is not.
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
   `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. Next: the agent
   (SPEC-002/003), then the A/B/C evaluation (SPEC-004), which is the next fresh blind eval (product-owner decision,
-  PRODUCT.md v1.3).
+  PRODUCT.md v1.3). SPEC-003 added the value-based confirmation path to `investigate.decide`; `main` after SPEC-003
+  is tagged `baseline-a-v1.3` and is strategy A for SPEC-004.
 
 ## Always
 
@@ -31,15 +32,17 @@ valid answer, a wrong number is not.
 7. **MUST NOT accept a number from a single source.** An XBRL value needs a correction table whose arithmetic adds up
    (previous + adjustment = restated) or a later filing.
 8. **MUST keep the decision deterministic** (`investigate.decide`). `candidate_discrepancy` becomes
-   `confirmed_correction` only with correction language in evidence from the revising filing or an Item 4.02 8-K. An
-   Item 4.02 notice after the period blocks `no_correction_found` (deliberately kept).
+   `confirmed_correction` only with correction language, or a footing correction-table row under a before/after
+   header (SPEC-003 value rule), in evidence from the revising filing or an Item 4.02 8-K. An Item 4.02 notice after
+   the period blocks `no_correction_found` (deliberately kept).
 9. **MUST let a model only explain and choose what to read** (`llm.py`, `src/agent/`). The E5 step gets the computed
    comparison and evidence. The agent's model may only call the read-only tools in `src/agent/tools.py`, which check
    every argument against the visible filings (`as_of` inclusive) and fetch through `SecClient`. Neither may change
    numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
    evidence, and may only move from `insufficient_evidence` to `confirmed_correction`. Citations are validated against
    the evidence registry (the agent drops a claim with an invalid citation); on disagreement the deterministic status
-   wins and the disagreement is logged in the limitations.
+   wins and the disagreement is logged in the limitations. A kept cause claim is `quoted` only when code finds its
+   verbatim quote in a cited passage, otherwise `cited_unverified`; never `supported`.
 10. **MUST apply `filter_as_of` inclusively** (filed date ≤ `as_of`). No future-data leakage anywhere.
 11. **MUST use only these statuses:** `confirmed_correction`, `candidate_discrepancy`, `no_correction_found`,
     `not_comparable`, `insufficient_evidence`, `error`.

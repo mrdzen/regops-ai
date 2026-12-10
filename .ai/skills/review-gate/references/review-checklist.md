@@ -24,7 +24,8 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 ## 4. Evidence and decision
 - [ ] `filter_as_of` is inclusive (filed ≤ `as_of`); no document filed after `as_of` reaches evidence or facts.
 - [ ] Every accepted number has two sources: a correction table that adds up, or a later filing.
-- [ ] `confirmed_correction` requires correction language from the revising filing or an Item 4.02 8-K.
+- [ ] `confirmed_correction` requires correction language, or a footing correction-table row under a before/after
+  header (exact `Decimal` match, no tolerance), from the revising filing or an Item 4.02 8-K.
 - [ ] An Item 4.02 notice after the period still blocks `no_correction_found`.
 - [ ] Only the six allowed statuses are produced.
 - [ ] Decision logic stays deterministic (no randomness, no LLM input, stable ordering).
@@ -42,8 +43,8 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
       and fetch only through `SecClient` within the agent's 15-request limit; no URL argument.
 - [ ] Every budget (cycles, tool calls, tokens, cost, time) is checked before the call; a limit ends the run with a
       stop reason and a written report.
-- [ ] Report claims keep only registered, dated, located citations; a kept cause is `cited_unverified`, never
-      `supported`.
+- [ ] Report claims keep only registered, dated, located citations; a kept claim is `quoted` only when code found
+      its quote in a cited passage, otherwise `cited_unverified`; never `supported`.
 - [ ] Graph state holds data only (no client, model or clock), so a checkpoint resumes without repeating finished nodes.
 - [ ] A live model run (`--model live`) was asked for, with its cases and `--batch-usd` ceiling.
 

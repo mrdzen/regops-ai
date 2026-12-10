@@ -333,7 +333,6 @@ BOILERPLATE = re.compile(
     r"(?i)check mark|clawback|240\.10D-1|recovery of erroneously awarded|"
     r"articles of incorporation|certificate of incorporation|bylaws"
 )
-SCALE_WORDS = {3: "thousand", 6: "million"}
 
 
 def _period_terms(period: CasePeriod) -> list[str]:
@@ -358,29 +357,95 @@ def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) ->
     return out
 
 
+VALUE_BEFORE = re.compile(r"\b(?:previously|as reported|as originally|as filed)\b")
+# "adjusted" and "correctly" are left out on purpose: they head non-GAAP and narrative tables, not corrections
+VALUE_AFTER = re.compile(r"\b(?:restat\w*|revis(?:ed|ion|ions)\b|correction|corrections|corrected|adjustments?\b)")
+NON_GAAP = re.compile(r"non-gaap|\bebitda\b")
+TABLE_SECTION = re.compile(r"\btable block \d+$")
+NUMBER = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|,\d)")
+VALUE_MIN_SIG_DIGITS = 4
+
+
+def _sig_digits(printed: str) -> int:
+    """Significant digits of a printed number: separators, leading zeros and trailing zeros removed."""
+    return len(re.sub(r"\D", "", printed).strip("0"))
+
+
+def _table_scale(low: str) -> Decimal | None:
+    """The block's stated scale; None when it states both thousands and millions (ambiguous)."""
+    thousands, millions = "in thousands" in low, "in millions" in low
+    if thousands and millions:
+        return None
+    return Decimal(1000) if thousands else Decimal(1_000_000) if millions else Decimal(1)
+
+
+def _screened(e: Evidence, period: CasePeriod) -> tuple[str, str] | None:
+    """The filter both confirmation rules share: the block text with corporate-law "amended and restated" removed,
+    no clawback or charter boilerplate, naming the period end date -> (text, lower-case whitespace-normalised
+    text); else None."""
+    t = LEGAL_RESTATE.sub(" ", e.text)
+    if BOILERPLATE.search(t):
+        return None
+    low = " ".join(t.lower().split())
+    if not any(pt.lower() in low for pt in _period_terms(period)):
+        return None
+    return t, low
+
+
+def value_confirms(cmp: Comparison, e: Evidence, case: Case) -> bool:
+    """SPEC-003 value rule; pure, exact `Decimal` arithmetic, no tolerance. A table block confirms when it names the
+    case period end date, has a correction-table header (a "before" word and an "after" word, after the word rule's
+    corporate-law and boilerplate filters, never a non-GAAP or EBITDA table), and one row (a ` | ` segment) holds
+    three consecutive number tokens that read, after the block's stated scale, the absolute original value, the
+    absolute difference and the absolute revised value in that order (before | adjustment | after); the printed
+    original and revised each have at least 4 significant digits. The source and `as_of` bounds are checked by the
+    caller."""
+    if not (cmp.original and cmp.revised) or cmp.original.value == cmp.revised.value:
+        return False
+    screened = _screened(e, case["period"]) if TABLE_SECTION.search(e.section) else None
+    if screened is None:
+        return False
+    low = screened[1]
+    if NON_GAAP.search(low) or not (VALUE_BEFORE.search(low) and VALUE_AFTER.search(low)):
+        return False
+    scale = _table_scale(low)
+    if scale is None:
+        return False
+    want_o, want_r = abs(cmp.original.value), abs(cmp.revised.value)
+    want_d = abs(cmp.revised.value - cmp.original.value)
+    for row in e.text.split(" | "):
+        nums = [(abs(Decimal(m.replace(",", ""))) * scale, m) for m in NUMBER.findall(row)]
+        for (o, om), (d, _), (r, rm) in zip(nums, nums[1:], nums[2:], strict=False):
+            if (o, d, r) == (want_o, want_d, want_r) and min(_sig_digits(om), _sig_digits(rm)) >= VALUE_MIN_SIG_DIGITS:
+                return True
+    return False
+
+
+def _word_confirms(e: Evidence, terms: list[str], period: CasePeriod) -> bool:
+    """The word rule: correction language (not corporate-law or clawback boilerplate), the period end date, and the
+    concept hint or a correction-table row with 'previously reported'."""
+    screened = _screened(e, period)
+    if screened is None or not STRONG.search(screened[0]):
+        return False
+    t, low = screened
+    return all(w in low for w in terms) or ("previously reported" in low and "|" in t)
+
+
 def confirming_evidence(
     cmp: Comparison, evidence: list[Evidence], filings: list[FilingRow], case: Case
 ) -> list[Evidence]:
-    """Evidence that confirms a correction for THIS line and period: correction language (not corporate-law or
-    clawback boilerplate), the case period end date, and the concept hint or a correction-table row with
-    'previously reported', from one of the `confirming_sources`."""
-    p = case["period"]
+    """Evidence that confirms a correction for THIS line and period, from one of the `confirming_sources` filed
+    <= `as_of`: correction language naming the period and the line (the word rule), or a footing correction-table
+    row under a before/after header (the value rule, `value_confirms`)."""
     src = confirming_sources(cmp, filings, case)
     terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
-    out = []
-    for e in evidence:
-        if e.accession not in src or e.filed > case["as_of"]:
-            continue
-        t = LEGAL_RESTATE.sub(" ", e.text)
-        if BOILERPLATE.search(t) or not STRONG.search(t):
-            continue
-        low = " ".join(t.lower().split())
-        if not any(pt.lower() in low for pt in _period_terms(p)):
-            continue
-        if not (all(w in low for w in terms) or ("previously reported" in low and "|" in t)):
-            continue
-        out.append(e)
-    return out
+    return [
+        e
+        for e in evidence
+        if e.accession in src
+        and e.filed <= case["as_of"]
+        and (_word_confirms(e, terms, case["period"]) or value_confirms(cmp, e, case))
+    ]
 
 
 SPAC_NAME_RE = re.compile(r"(?i)\bacquisition\b")

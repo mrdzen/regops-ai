@@ -16,6 +16,7 @@ import pytest
 from langchain_core.messages import AIMessage, BaseMessage
 from langgraph.checkpoint.postgres import PostgresSaver
 
+from src.agent import graph
 from src.agent.fake import ScriptedChatModel, tool_call
 from src.agent.graph import run_agent
 from tests.test_agent_graph import AMEND, CONFIRMING_DOC, discrepancy, fake_baseline, report_call, runtime
@@ -117,3 +118,55 @@ def test_a_run_id_cannot_be_reused_for_another_case(tmp_path: Path, pg_checkpoin
             CASE, runtime(tmp_path, model, bl, DOCS), run_id=run_id, force_agent=True, checkpointer=pg_checkpointer
         )
     assert model.calls == 0
+
+
+# --- SPEC-003 2.2: checkpoints written before the quote check ---------------------------------------------------------
+
+
+def unquoted_report(messages: list[BaseMessage]) -> AIMessage:
+    """An agent-v2 style report: a cited claim with no `quote` field."""
+    eid = json.loads(str(messages[-1].content))["EVIDENCE"][0]["evidence_id"]
+    return report_call([{"statement": "Restated net loss.", "evidence_ids": [eid]}])
+
+
+def test_an_unfinished_run_with_an_unquoted_stored_draft_resumes_as_cited_unverified(
+    tmp_path: Path, pg_checkpointer: PostgresSaver, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run_id = rid()
+    bl = fake_baseline("insufficient_evidence", discrepancy())
+
+    def dying_gate(*a: Any, **k: Any) -> Any:
+        raise Crash("process died in final_gate")
+
+    first = ScriptedChatModel(script=[search(), fetch_first_hit, unquoted_report])
+    with monkeypatch.context() as m, pytest.raises(Crash):
+        m.setattr(graph, "gate_claims", dying_gate)  # the draft is checkpointed, the gate never finishes
+        run_agent(CASE, runtime(tmp_path, first, bl, DOCS), run_id=run_id, checkpointer=pg_checkpointer)
+
+    second = ScriptedChatModel(script=[crash])  # the report is not asked for again
+    rep = run_agent(CASE, runtime(tmp_path, second, bl, DOCS), run_id=run_id, checkpointer=pg_checkpointer)
+    assert second.calls == 0
+    assert rep["cause"]["label"] == "cited_unverified"
+    assert [c["support"] for c in rep["cause"]["claims"]] == ["cited_unverified"]
+
+
+def test_a_finished_spec_002_run_returns_its_stored_report_unchanged(
+    tmp_path: Path, pg_checkpointer: PostgresSaver, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run_id = rid()
+    bl = fake_baseline("insufficient_evidence", discrepancy())
+    with monkeypatch.context() as m:
+        m.setattr(graph, "GRAPH_VERSION", "spec-002-v1")
+        done = run_agent(
+            CASE,
+            runtime(tmp_path, ScriptedChatModel(script=[search(), fetch_first_hit, unquoted_report]), bl, DOCS),
+            run_id=run_id,
+            checkpointer=pg_checkpointer,
+        )
+    again = run_agent(
+        CASE,
+        runtime(tmp_path, ScriptedChatModel(script=[crash]), bl, DOCS),
+        run_id=run_id,
+        checkpointer=pg_checkpointer,
+    )
+    assert again == done and again["versions"]["graph"] == "spec-002-v1"
