@@ -1,5 +1,6 @@
 """Structure checks for the AI harness (AGENTS.md, .ai/skills, .claude/skills symlinks)."""
 
+import json
 import re
 from pathlib import Path
 
@@ -145,16 +146,25 @@ def _keys(obj: object) -> set[str]:
     return set()
 
 
-def test_eval4_case_file_holds_public_inputs_only():
-    import json
+GOLDEN_KEYS = {"expected", "golden", "status", "delta", "original_value", "revised_value"}
+SPIKE_CASE_FILES = [ROOT / "cases.json", *sorted((ROOT / "spikes" / "001-sec-edgar").glob("eval*/cases_eval*.json"))]
+BENCHMARK_CASE_FILES = sorted((ROOT / "benchmarks").glob("*/cases_*.json"))
 
-    spike = ROOT / "spikes" / "001-sec-edgar"
-    cases = json.loads((ROOT / "benchmarks" / "eval4" / "cases_eval4.json").read_text(encoding="utf-8"))["cases"]
-    assert len(cases) == 38 and len({c["case_id"] for c in cases}) == 38
-    assert not _keys(cases) & {"expected", "golden", "status", "delta", "original_value", "revised_value"}
-    assert all(c["as_of"] == "2026-06-30" for c in cases)
-    ciks = [c["cik"] for c in cases]
-    assert len(set(ciks)) == 38
-    earlier = [ROOT / "cases.json", *(spike / d / f"cases_{d}.json" for d in ("eval", "eval2", "eval3"))]
-    used = {c["cik"].zfill(10) for f in earlier for c in json.loads(f.read_text(encoding="utf-8"))["cases"]}
-    assert not {c.zfill(10) for c in ciks} & used
+
+def _cases(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["cases"]
+
+
+@pytest.mark.parametrize("path", SPIKE_CASE_FILES + BENCHMARK_CASE_FILES, ids=lambda p: p.name)
+def test_case_files_hold_public_inputs_only(path):
+    cases = _cases(path)
+    assert len({c["case_id"] for c in cases}) == len(cases)
+    assert not _keys(cases) & GOLDEN_KEYS
+
+
+@pytest.mark.parametrize("path", BENCHMARK_CASE_FILES, ids=lambda p: p.parent.name)
+def test_benchmark_case_files_use_unseen_companies(path):
+    ciks = [c["cik"].zfill(10) for c in _cases(path)]
+    assert len(set(ciks)) == len(ciks)
+    seen = {c["cik"].zfill(10) for f in SPIKE_CASE_FILES + BENCHMARK_CASE_FILES if f != path for c in _cases(f)}
+    assert not set(ciks) & seen

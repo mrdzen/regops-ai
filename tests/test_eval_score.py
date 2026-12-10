@@ -239,11 +239,12 @@ GAIN = agent_out("E1", "confirmed_correction", "-100", supports=("quoted", "cite
 WRONG = agent_out("E3", "confirmed_correction", "-5")
 
 
+def score(run: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    return ev.score_run(GOLDEN, {k: ev.result_view(v) for k, v in run.items()})
+
+
 def scores(runs: dict[str, dict[str, dict[str, Any]]]) -> dict[str, dict[str, Any]]:
-    out = {"a": ev.score_run(GOLDEN, {k: ev.result_view(v) for k, v in BASE.items()})}
-    for label, run in runs.items():
-        out[label] = ev.score_run(GOLDEN, {k: ev.result_view(v) for k, v in run.items()})
-    return out
+    return {label: score(run) for label, run in ({"a": BASE} | runs).items()}
 
 
 def test_criterion_held_when_run1_gains_a_case_confirmed_in_two_runs() -> None:
@@ -278,7 +279,7 @@ def test_strategy_b_is_compared_but_has_no_criterion() -> None:
 
 def test_value_rule_only_confirmations_come_from_the_pre_rule_run() -> None:
     old = BASE | {"E2": base_out("E2", "insufficient_evidence", "-200")}
-    sc = scores({}) | {"a-1.2": ev.score_run(GOLDEN, {k: ev.result_view(v) for k, v in old.items()})}
+    sc = scores({}) | {"a-1.2": score(old)}
     assert ev.summarize(GOLDEN, sc)["value_rule_only"] == ["E2"]
 
 
@@ -300,7 +301,7 @@ def test_adr_threshold_on_insufficient_share(n_insufficient: int, triggered: boo
 
 def test_adr_threshold_on_one_false_confirmation() -> None:
     sc = scores({})
-    sc["a"] = ev.score_run(GOLDEN, {k: ev.result_view(v) for k, v in (BASE | {"E3": WRONG}).items()})
+    sc["a"] = score(BASE | {"E3": WRONG})
     t = ev.summarize(GOLDEN, sc)["adr_threshold"]
     assert t["false_confirmations"] == ["E3"] and t["triggered"] is True
 
