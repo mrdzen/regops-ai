@@ -13,8 +13,7 @@ from __future__ import annotations
 
 import uuid
 
-# Celery ships no type information; the `celery-types` stubs are not a dependency (an open question in SPEC-005).
-from celery import Celery  # type: ignore[import-untyped]
+from celery import Celery  # typed by the `celery-types` stubs (dev dependency)
 
 from ..config import get_settings
 

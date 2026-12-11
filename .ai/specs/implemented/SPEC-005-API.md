@@ -439,3 +439,5 @@ No fresh eval is run for this spec: it changes no answer.
 ### 2026-12-11 (after Done)
 - `spikes/001-sec-edgar/eval2/doc_tool.py` ported to `app.pipeline` (product-owner approval); it runs from the root
   with `uv run --project backend python ...`. A test in `tests/test_layout.py` loads it against the current code.
+- `celery-types` 0.26.0 added as a dev dependency (product-owner approval); the `type: ignore[import-untyped]` on the
+  Celery import is gone, so `app/` has no `type: ignore` left for Celery.
