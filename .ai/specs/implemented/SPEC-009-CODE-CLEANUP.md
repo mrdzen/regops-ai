@@ -1,6 +1,6 @@
 # SPEC-009: Code Cleanup After SPEC-004
 
-Status: In progress
+Status: Done
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §7 (evaluation artifacts)
@@ -171,6 +171,7 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
 ## Changelog
 
 ### 2026-12-11
+- Closed by the product owner: Status Done, moved to `.ai/specs/implemented/`
 - Phase 3 done: eval4 artifacts regenerated (no outcome change), fresh-eval skill updated; all phases done
 - Phase 2 done: `resumed` in the agent report and latency; per-run entry cleared in `run_agent`'s `finally` instead of `n_persist` (also covers a crash)
 - Phase 1 done: scorer cleanup (items 1–9, Q1–Q5); eval3 and eval4 re-score unchanged; Status: In progress
