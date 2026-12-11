@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
@@ -106,6 +106,43 @@ describe("HomePage", () => {
     await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent(`/runs/${started.id}`));
     expect(keys).toHaveLength(2);
     expect(keys[1]).toBe(keys[0]);
+  });
+
+  it.each([502, 504])("keeps the key after a %i without the API's error body", async (status) => {
+    let calls = 0;
+    const keys = recordStarts(() => {
+      calls += 1;
+      return calls === 1 ? new HttpResponse("Gateway error", { status }) : HttpResponse.json(started, { status: 200 });
+    });
+    renderApp("/");
+    const card = within(await screen.findByTestId(P02));
+    await userEvent.click(card.getByRole("button", { name: "Run live" }));
+    expect(await card.findByRole("alert")).toHaveTextContent(
+      `the server answered ${status}; the run may have started.`,
+    );
+    await userEvent.click(card.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent(`/runs/${started.id}`));
+    expect(keys).toHaveLength(2);
+    expect(keys[1]).toBe(keys[0]);
+  });
+
+  it("sends one request for two clicks handled before a re-render", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const keys = recordStarts(async () => {
+      await gate;
+      return HttpResponse.json(started, { status: 202 });
+    });
+    renderApp("/");
+    const button = within(await screen.findByTestId(P02)).getByRole("button", { name: "Run live" });
+    // Two synchronous clicks in one task: React has not re-rendered in between, so `isPending` is still false.
+    act(() => {
+      button.click();
+      button.click();
+    });
+    release();
+    await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent(`/runs/${started.id}`));
+    expect(keys).toHaveLength(1);
   });
 
   it("makes a new key after an answer arrived", async () => {

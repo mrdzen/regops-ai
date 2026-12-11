@@ -10,16 +10,20 @@ export const api = createClient<paths>({
   fetch: (request) => globalThis.fetch(request),
 });
 
-/** An answer from the API that is not a success: its status and the API's own code and message. */
+/** An answer that is not a success: its status and the API's own code and message. `fromApi` is false when the
+ * answer carries no API error body, as a 502 or 504 from the web server in front does: then the API may still have
+ * done the work. */
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
+  readonly fromApi: boolean;
 
-  constructor(status: number, code: string, message: string) {
+  constructor(status: number, code: string, message: string, fromApi = true) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.fromApi = fromApi;
   }
 }
 
@@ -33,7 +37,7 @@ export function unwrap<T>(result: { data?: T; error?: unknown; response: Respons
   const { data, error, response } = result;
   if (response.ok && data !== undefined) return data;
   if (isErrorBody(error)) throw new ApiError(response.status, error.error.code, error.error.message);
-  throw new ApiError(response.status, "error", `the API answered ${response.status}`);
+  throw new ApiError(response.status, "error", `the server answered ${response.status}`, false);
 }
 
 export function isApiError(e: unknown, status?: number): e is ApiError {

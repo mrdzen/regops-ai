@@ -575,7 +575,9 @@ def _drive(app: Any, start: InvestigationState | None, cfg: RunnableConfig, on_s
         if pending is not None:
             node, update = pending
             pending = None
-            counters = public_counters(values["counters"]) if values.get("counters") else {}
+            # `baseline`, the first node, sets the counters, so every step carries all of them: the API's event
+            # model (`api.schemas.Counters`) refuses a partial set.
+            counters = public_counters(values["counters"])
             if not on_step(Step(int(chunk["metadata"]["step"]), node, update, counters)):
                 raise RunCancelled(f"stopped after {node}")
     return dict(values if values is not None else app.get_state(cfg).values)

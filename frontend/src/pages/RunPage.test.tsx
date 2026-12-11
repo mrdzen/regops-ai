@@ -182,6 +182,28 @@ describe("RunPage: live status", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("keeps the page and the stream when a background poll of a running run fails", async () => {
+    const run = liveOf(replays.N01, { execution_status: "running" });
+    serveRun(run, replays.N01);
+    renderApp(`/runs/${run.id}`);
+    const src = await stream();
+    push(src, eventsOf(replays.N01).slice(0, 2));
+    let failed = 0;
+    server.use(
+      http.get(`*/api/v1/investigations/${run.id}`, () => {
+        failed += 1;
+        return new HttpResponse("Bad Gateway", { status: 502 });
+      }),
+    );
+    // One poll and its two retries fail; TanStack Query then marks the query as errored but keeps the run.
+    await waitFor(() => expect(failed).toBeGreaterThanOrEqual(3), { timeout: 10000 });
+    await act(() => new Promise((r) => setTimeout(r, 50)));
+    expect(screen.getAllByTestId("step")).toHaveLength(2);
+    expect(screen.getByTestId("execution-badge")).toHaveTextContent("Running");
+    expect(src.closed).toBe(false);
+    expect(FakeEventSource.all).toHaveLength(1);
+  }, 15000);
+
   it("closes the stream when the visitor leaves the page", async () => {
     const run = liveOf(replays.N01, { execution_status: "running" });
     serveRun(run, replays.N01);

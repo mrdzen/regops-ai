@@ -472,3 +472,7 @@ SPEC-005 API and worker tests.
     jsdom, so the Vitest setup stubs SVG `getBBox` beside `ResizeObserver`.
 - Live part of 7.2 by the product owner: P01_FILED, N01 and E65 completed (0.042485 USD); the cancel was not
   checked by hand (product-owner decision). Status Done; moved to `implemented/`
+- Code-review fixes: a failed background poll keeps the run page and its event stream; an answer without the API's
+  error body (a gateway 502 or 504) keeps the Idempotency-Key like a network failure; the "Run live" guard is a ref
+  set on click, so two clicks before a re-render send one request; `agent.graph._drive` always records the full
+  counters, which the typed `RunEventOut` requires.

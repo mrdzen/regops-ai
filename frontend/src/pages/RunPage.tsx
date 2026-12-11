@@ -95,14 +95,17 @@ export function RunPage() {
   const { id = "" } = useParams();
   const run = useRun(id);
   const cases = useCases();
-  const { steps, connection, retry } = useRunEvents(id, run.isSuccess);
   const r = run.data;
+  // A failed background poll keeps the run it already has (TanStack Query keeps `data` and sets `isError`), so the
+  // page and the event stream stay up; only a run that never loaded shows an error.
+  const { steps, connection, retry } = useRunEvents(id, r !== undefined);
   const completed = r?.execution_status === "completed";
   const report = useReport(id, completed);
   const graph = useMemo(() => graphState(steps), [steps]);
 
-  if (run.isError && (isApiError(run.error, 404) || isApiError(run.error, 422))) return <NotFoundPage what="run" />;
-  if (run.isError) return <ErrorNote message={run.error.message} onRetry={() => void run.refetch()} />;
+  if (!r && run.isError && (isApiError(run.error, 404) || isApiError(run.error, 422)))
+    return <NotFoundPage what="run" />;
+  if (!r && run.isError) return <ErrorNote message={run.error.message} onRetry={() => void run.refetch()} />;
   if (!r) return <Loading what="the run" />;
 
   const item = cases.data?.find((c) => c.case_id === r.case_id);
