@@ -43,9 +43,11 @@ def agent_out(
     supports: tuple[str, ...] = (),
     cost: str = "0.02",
     duration: float | None = 1.5,
+    resumed: bool | None = None,
 ) -> dict[str, Any]:
-    """An agent report of `src.agent.run` (only the fields the scorer reads)."""
-    return {
+    """An agent report of `src.agent.run` (only the fields the scorer reads); `resumed=None` leaves the field out,
+    as in reports written before SPEC-009."""
+    out = {
         "case_id": cid,
         "run_id": f"{cid}-abc",
         "routing": "agent",
@@ -66,6 +68,7 @@ def agent_out(
         },
         "duration_s": duration,
     }
+    return out if resumed is None else out | {"resumed": resumed}
 
 
 def gold(expected: str, delta: str | None, cause: dict[str, str] | None = None) -> dict[str, Any]:
@@ -88,7 +91,7 @@ def test_both_report_shapes_read_the_same() -> None:
         "-100",
         "values differ",
     )
-    assert b["limits"] == ["lim"] and b["sec_requests"] == 4 and b["confirming_evidence_ids"] == ["ev-1"]
+    assert b["limits"] == ["lim"] and b["sec_requests"] == 4 and "confirming_evidence_ids" not in b
     assert (a["case_id"], a["status"], a["delta"], a["baseline_status"]) == (
         "E1",
         "confirmed_correction",
@@ -123,6 +126,22 @@ def test_one_dollar_is_within_tolerance_and_two_dollars_is_wrong() -> None:
 )
 def test_wrong_answers(expected: str, g_delta: str | None, system: str, s_delta: str) -> None:
     assert outcome(gold(expected, g_delta), base_out("E1", system, s_delta)) == ("wrong", None)
+
+
+def test_a_golden_confirmation_without_delta_is_refused_at_load(tmp_path: Path) -> None:
+    p = tmp_path / "golden.json"
+    p.write_text(json.dumps({"cases": {"E1": gold("confirmed_correction", None)}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="no delta"):
+        ev.load_eval_golden(p)
+    p.write_text(json.dumps({"cases": {"E1": gold("confirmed_correction", "-1")}}), encoding="utf-8")
+    assert ev.load_eval_golden(p)["E1"]["delta"] == "-1"
+
+
+def test_a_system_confirmation_without_delta_is_wrong() -> None:
+    assert outcome(gold("confirmed_correction", "-100"), base_out("E1", "confirmed_correction", None)) == (
+        "wrong",
+        None,
+    )
 
 
 @pytest.mark.parametrize("system", ["insufficient_evidence", "not_comparable", "candidate_discrepancy"])
@@ -247,24 +266,26 @@ def scores(runs: dict[str, dict[str, dict[str, Any]]]) -> dict[str, dict[str, An
     return {label: score(run) for label, run in ({"a": BASE} | runs).items()}
 
 
+def summarize(golden: dict[str, dict[str, Any]], sc: dict[str, dict[str, Any]], **kw: Any) -> dict[str, Any]:
+    return ev.summarize(golden, sc, baseline="a", pre_rule="a-1.2", candidate="c", **kw)
+
+
 def test_criterion_held_when_run1_gains_a_case_confirmed_in_two_runs() -> None:
-    s = ev.summarize(
-        GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(), "c-run3": agent_run(E1=GAIN)})
-    )
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(), "c-run3": agent_run(E1=GAIN)}))
     assert s["criterion"] == {"verdict": "held", "cases": ["E1"], "new_wrong": []}
     assert s["against_baseline"]["c-run1"] == {"gained": ["E1"], "lost": [], "new_wrong": []}
     assert s["spread"]["c"] == {"runs": 3, "cases": ["E1"]}
 
 
 def test_criterion_not_shown_when_only_one_of_three_runs_confirms() -> None:
-    s = ev.summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(), "c-run3": agent_run()}))
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(), "c-run3": agent_run()}))
     assert s["criterion"]["verdict"] == "not_shown"
-    s = ev.summarize(GOLDEN, scores({"c-run1": agent_run(), "c-run2": agent_run(), "c-run3": agent_run()}))
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(), "c-run2": agent_run(), "c-run3": agent_run()}))
     assert s["criterion"] == {"verdict": "not_shown", "cases": [], "new_wrong": []}
 
 
 def test_criterion_failed_on_a_new_wrong_answer_in_run3() -> None:
-    s = ev.summarize(
+    s = summarize(
         GOLDEN,
         scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(E1=GAIN), "c-run3": agent_run(E3=WRONG)}),
     )
@@ -272,15 +293,27 @@ def test_criterion_failed_on_a_new_wrong_answer_in_run3() -> None:
 
 
 def test_strategy_b_is_compared_but_has_no_criterion() -> None:
-    s = ev.summarize(GOLDEN, scores({"b-run1": agent_run(E3=WRONG)}))
+    s = summarize(GOLDEN, scores({"b-run1": agent_run(E3=WRONG)}))
     assert "criterion" not in s and s["against_baseline"]["b-run1"]["new_wrong"] == ["E3"]
     assert s["strategies"] == {"a": ["a"], "b": ["b-run1"]}
+
+
+def test_the_same_delta_in_two_formats_is_not_spread() -> None:
+    other_format = agent_out("E1", "confirmed_correction", "-100.00")
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run(E1=other_format)}))
+    assert s["spread"]["c"] == {"runs": 2, "cases": []}
+
+
+def test_runs_are_ordered_by_run_number() -> None:
+    s = summarize(GOLDEN, scores({"c-run10": agent_run(), "c-run2": agent_run(), "c-run1": agent_run(E1=GAIN)}))
+    assert s["strategies"]["c"] == ["c-run1", "c-run2", "c-run10"]
+    assert s["criterion"]["verdict"] == "not_shown"  # run 1 gains E1, no second run confirms it
 
 
 def test_value_rule_only_confirmations_come_from_the_pre_rule_run() -> None:
     old = BASE | {"E2": base_out("E2", "insufficient_evidence", "-200")}
     sc = scores({}) | {"a-1.2": score(old)}
-    assert ev.summarize(GOLDEN, sc)["value_rule_only"] == ["E2"]
+    assert summarize(GOLDEN, sc)["value_rule_only"] == ["E2"]
 
 
 def ins_golden(n: int) -> dict[str, dict[str, Any]]:
@@ -294,7 +327,7 @@ def test_adr_threshold_on_insufficient_share(n_insufficient: int, triggered: boo
         cid: ev.result_view(base_out(cid, "insufficient_evidence" if i < n_insufficient else "not_comparable", None))
         for i, cid in enumerate(golden)
     }
-    t = ev.summarize(golden, {"a": ev.score_run(golden, views)})["adr_threshold"]
+    t = summarize(golden, {"a": ev.score_run(golden, views)})["adr_threshold"]
     assert t["insufficient_evidence"] == n_insufficient and t["n"] == 38
     assert t["false_confirmations"] == [] and t["triggered"] is triggered
 
@@ -302,7 +335,7 @@ def test_adr_threshold_on_insufficient_share(n_insufficient: int, triggered: boo
 def test_adr_threshold_on_one_false_confirmation() -> None:
     sc = scores({})
     sc["a"] = score(BASE | {"E3": WRONG})
-    t = ev.summarize(GOLDEN, sc)["adr_threshold"]
+    t = summarize(GOLDEN, sc)["adr_threshold"]
     assert t["false_confirmations"] == ["E3"] and t["triggered"] is True
 
 
@@ -310,11 +343,11 @@ def test_a_missing_case_fails_the_denominators_check() -> None:
     sc = scores({"c-run1": agent_run()})
     del sc["c-run1"]["cases"]["E3"]
     with pytest.raises(ValueError, match="denominators"):
-        ev.summarize(GOLDEN, sc)
+        summarize(GOLDEN, sc)
 
 
 def test_run_metrics_answered_quality_and_controls() -> None:
-    s = ev.summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN, E3=WRONG)}))
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN, E3=WRONG)}))
     r = s["runs"]["c-run1"]
     assert r["answered"] == {"n": 4, "correct": 3} and r["controls"] == {"n": 1, "correct": 1}
     m = r["metrics"]
@@ -323,11 +356,20 @@ def test_run_metrics_answered_quality_and_controls() -> None:
     assert s["runs"]["a"]["metrics"]["sec_requests"] == 16 and s["runs"]["a"]["metrics"]["duration_s"] is None
 
 
+def test_resumed_runs_are_left_out_of_latency_and_counted() -> None:
+    resumed = agent_out("E1", "insufficient_evidence", "-100", duration=99.0, resumed=True)
+    fresh = agent_out("E3", "insufficient_evidence", "0", duration=1.5, resumed=False)
+    m = summarize(GOLDEN, scores({"c-run1": agent_run(E1=resumed, E3=fresh)}))["runs"]["c-run1"]["metrics"]
+    assert m["duration_s"] == {"n": 3, "median": 1.5, "p95": 1.5} and m["n_resumed"] == 1
+    m = summarize(GOLDEN, scores({"c-run1": agent_run()}))["runs"]["c-run1"]["metrics"]
+    assert m["n_resumed"] == 0  # a report without the field counts as not resumed
+
+
 # --- 1.4 RESULTS.md and cause scores ---------------------------------------------------------------------------------
 
 
 def test_results_md_tables_carry_the_summary_denominators() -> None:
-    s = ev.summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run()}))
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN), "c-run2": agent_run()}))
     md = ev.render_results(s)
     assert md.startswith("# ") and "never edited by hand" in md
     outcomes = md.split("## Outcomes per run")[1].split("\n## ")[0]
@@ -337,6 +379,9 @@ def test_results_md_tables_carry_the_summary_denominators() -> None:
         assert f"| {run['correct']} of {n} |" in rows[label]
         assert f"| {run['wrong']} of {n} |" in rows[label]
     assert f"**{s['criterion']['verdict']}**" in md
+    assert f"Within ${ev.DELTA_TOLERANCE}" in outcomes
+    n_conf = s["expected_confirmed"]
+    assert n_conf == 2 and f"| {s['runs']['c-run1']['exact']} of {n_conf} |" in rows["c-run1"]
 
 
 def test_cause_scores_aggregate_by_code_label() -> None:
@@ -346,10 +391,10 @@ def test_cause_scores_aggregate_by_code_label() -> None:
             {"case_id": "E1", "claim": 1, "score": "other_correction"},
         ]
     }
-    s = ev.summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=cs)
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=cs)
     c = s["causes"]["c-run1"]
     assert c["claims"] == {"supports": {"quoted": 1}, "other_correction": {"cited_unverified": 1}}
-    assert c["cases_supported"] == {"n": 1, "of": 1}
+    assert c["cases_supported"] == {"n": 1, "of": 1} and c["scored"] == {"n": 2, "of": 2}
     assert "Causes" in ev.render_results(s)
 
 
@@ -360,11 +405,20 @@ def test_cause_scores_aggregate_by_code_label() -> None:
         {"c-run1": [{"case_id": "E2", "claim": 0, "score": "supports"}]},  # case has no kept claim
         {"c-run9": [{"case_id": "E1", "claim": 0, "score": "supports"}]},  # run not scored
         {"c-run1": [{"case_id": "E1", "claim": 0, "score": "maybe"}]},  # unknown score
+        {"c-run1": [{"case_id": "E1", "claim": 0, "score": "supports"}] * 2},  # the same claim scored twice
     ],
 )
 def test_a_cause_score_for_a_claim_not_in_the_run_fails(bad: dict[str, Any]) -> None:
     with pytest.raises(ValueError):
-        ev.summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=bad)
+        summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=bad)
+
+
+def test_a_partial_cause_score_reports_its_coverage() -> None:
+    cs = {"c-run1": [{"case_id": "E1", "claim": 1, "score": "does_not_support"}]}
+    s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=cs)
+    assert s["causes"]["c-run1"]["scored"] == {"n": 1, "of": 2}
+    causes = ev.render_results(s).split("## Causes")[1]
+    assert causes.count("1 of 2") == 1  # run-level coverage is shown once, on the run's first row
 
 
 def test_score_cli_writes_scores_summary_and_results(tmp_path: Path) -> None:

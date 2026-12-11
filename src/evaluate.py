@@ -12,7 +12,9 @@ Eval-set scoring (SPEC-004, `--score <eval dir>`): reads `<dir>/golden.json` and
 `<dir>/results/` (baseline per-case outputs or agent reports), writes `<dir>/score/<label>.json` per run (eval3 shape),
 `<dir>/summary.json` (strategies against the baseline, spread across runs, the hypothesis criterion, the ADR-001
 threshold, costs, cause scores from `<dir>/cause_scores.json` when present) and `<dir>/RESULTS.md`, generated from the
-summary. A run label `<strategy>-run<N>` groups repeated runs of one strategy.
+summary. A run label `<strategy>-run<N>` groups repeated runs of one strategy, ordered by N. A case whose id starts
+with `C` is a control (the case-id rule of every eval set). `DELTA_TOLERANCE` is an absolute USD amount: every eval
+case so far is in USD, and a future non-USD case must carry its own tolerance in its golden brief (fresh-eval skill).
 Usage: uv run python -m src.evaluate --score benchmarks/eval4
 """
 
@@ -25,13 +27,22 @@ import statistics
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
+
+from src.models import Status
+from src.sec_client import write_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def _load(p: Path) -> Any:
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _main_comparison(output: dict[str, Any]) -> dict[str, Any] | None:
+    """The comparison a baseline per-case output reports on (`report.comparison_id`)."""
+    cid = output["report"]["comparison_id"]
+    return next((c for c in output["comparisons"] if c["comparison_id"] == cid), None)
 
 
 def golden_entry(golden: dict[str, Any], report: dict[str, Any]) -> dict[str, Any] | None:
@@ -48,7 +59,7 @@ def score_case(output: dict[str, Any], g: dict[str, Any]) -> dict[str, bool]:
     """Checks of one per-case output against its golden entry. Pure: no I/O. Values are compared as exact Decimals."""
     r = output["report"]
     cid = r["case_id"]
-    main_c = next((c for c in output["comparisons"] if c["comparison_id"] == r["comparison_id"]), None)
+    main_c = _main_comparison(output)
     checks: dict[str, bool] = {}
     if "status" in g:
         checks["status"] = r["status"] == g["status"]
@@ -85,20 +96,22 @@ def score_case(output: dict[str, Any], g: dict[str, Any]) -> dict[str, bool]:
 
 # --- eval-set scoring (SPEC-004) --------------------------------------------------------------------------------------
 
-STATUSES = frozenset(
-    {
-        "confirmed_correction",
-        "candidate_discrepancy",
-        "no_correction_found",
-        "not_comparable",
-        "insufficient_evidence",
-        "error",
-    }
-)
+STATUSES = frozenset(get_args(Status))
 ANSWERS = frozenset({"confirmed_correction", "no_correction_found"})  # committed answers: a mismatch is wrong
 DELTA_TOLERANCE = Decimal(1)  # documented rounding differences only (eval3 E43)
 OUTCOMES = ("correct", "safe_miss", "wrong", "error")
 CAUSE_SCORES = ("supports", "does_not_support", "other_correction")
+METRIC_KEYS = (
+    "routing",
+    "sec_requests",
+    "tool_calls",
+    "cycles",
+    "input_tokens",
+    "output_tokens",
+    "cost_usd",
+    "duration_s",
+    "resumed",
+)
 
 
 def _status(s: str) -> str:
@@ -108,20 +121,22 @@ def _status(s: str) -> str:
 
 
 def load_eval_golden(path: Path) -> dict[str, dict[str, Any]]:
-    """Golden answers of an eval set (`golden.json`, by case id). Only this module may read golden files."""
+    """Golden answers of an eval set (`golden.json`, by case id). Only this module may read golden files. A golden
+    confirmation without a delta is refused: the gap is fixed in the golden file, not counted against the system."""
     data = _load(path)
     cases: dict[str, dict[str, Any]] = data.get("cases", data)
-    for g in cases.values():
-        _status(g["expected"])
+    for cid, g in cases.items():
+        if _status(g["expected"]) == "confirmed_correction" and g.get("delta") is None:
+            raise ValueError(f"golden {cid}: confirmed_correction with no delta")
     return cases
 
 
 def result_view(output: dict[str, Any]) -> dict[str, Any]:
     """One shape for a baseline per-case output (`src.investigate`), an agent report (`src.agent.run`) or an error
-    file of either: status, delta, reason, limits, confirming ids, baseline status, cost and counters."""
+    file of either: status, delta, reason, limits, baseline status, cost and counters."""
     if "report" in output:
         r = output["report"]
-        main_c = next((c for c in output["comparisons"] if c["comparison_id"] == r["comparison_id"]), None)
+        main_c = _main_comparison(output)
         return {
             "case_id": r["case_id"],
             "status": _status(r["status"]),
@@ -129,7 +144,6 @@ def result_view(output: dict[str, Any]) -> dict[str, Any]:
             "delta": main_c and main_c["delta"],
             "reason": main_c and main_c["reason"],
             "limits": r.get("limitations", []),
-            "confirming_evidence_ids": r.get("confirming_evidence_ids", []),
             "sec_requests": (output.get("sec_requests_this_run") or {}).get("network"),
             "claim_support": [],
         }
@@ -143,7 +157,6 @@ def result_view(output: dict[str, Any]) -> dict[str, Any]:
             "delta": cmp.get("delta"),
             "reason": cmp.get("reason"),
             "limits": output.get("limitations", []),
-            "confirming_evidence_ids": output.get("confirming_evidence_ids", []),
             "sec_requests": ag["sec_requests"],
             "tool_calls": ag["tool_calls"],
             "cycles": ag["cycles"],
@@ -151,10 +164,11 @@ def result_view(output: dict[str, Any]) -> dict[str, Any]:
             "output_tokens": ag["output_tokens"],
             "cost_usd": ag["cost_usd"],
             "duration_s": output.get("duration_s"),
+            "resumed": bool(output.get("resumed")),  # absent in reports written before SPEC-009: not resumed
             "claim_support": [c.get("support") for c in output["cause"]["claims"]],
         }
     if "error" in output:
-        return {"case_id": output["case_id"], "status": "error", "error": output["error"], "claim_support": []}
+        return {"case_id": output["case_id"], "status": "error", "claim_support": []}
     raise ValueError(f"not a result file: keys {sorted(output)}")
 
 
@@ -180,7 +194,7 @@ def case_outcome(g: dict[str, Any], v: dict[str, Any] | None) -> tuple[str, str 
     if system == expected:
         if system != "confirmed_correction":
             return "correct", None
-        if g.get("delta") is None or v.get("delta") is None:
+        if v.get("delta") is None:
             return "wrong", None
         diff = abs(Decimal(v["delta"]) - Decimal(g["delta"]))
         if diff == 0:
@@ -210,26 +224,18 @@ def score_run(golden: dict[str, dict[str, Any]], views: dict[str, dict[str, Any]
             "reason": v.get("reason"),
             "limits": v.get("limits", []),
             "baseline_status": v.get("baseline_status"),
-            "metrics": {
-                k: v.get(k)
-                for k in (
-                    "routing",
-                    "sec_requests",
-                    "tool_calls",
-                    "cycles",
-                    "input_tokens",
-                    "output_tokens",
-                    "cost_usd",
-                    "duration_s",
-                )
-            },
+            "metrics": {k: v.get(k) for k in METRIC_KEYS},
             "claim_support": v["claim_support"],
         }
     oc = Counter(c["outcome"] for c in cases.values())
-    summary = {"n": len(cases), **{o: oc[o] for o in OUTCOMES}}
-    summary["exact"] = sum(c["match"] == "exact" for c in cases.values())
-    summary["within_tolerance"] = sum(c["match"] == "within_tolerance" for c in cases.values())
-    summary["insufficient_evidence"] = sum(c["system"] == "insufficient_evidence" for c in cases.values())
+    mc = Counter(c["match"] for c in cases.values())
+    summary = {
+        "n": len(cases),
+        **{o: oc[o] for o in OUTCOMES},
+        "exact": mc["exact"],
+        "within_tolerance": mc["within_tolerance"],
+        "insufficient_evidence": sum(c["system"] == "insufficient_evidence" for c in cases.values()),
+    }
     score = {"note": note, "summary": summary, "cases": cases}
     check_denominators(score, golden)
     return score
@@ -267,8 +273,9 @@ def against(base: dict[str, Any], other: dict[str, Any]) -> dict[str, list[str]]
 def spread(runs: list[dict[str, Any]]) -> dict[str, Any]:
     """Cases whose status, or confirmed delta, differs between repeated runs of one strategy."""
 
-    def answer(c: dict[str, Any]) -> tuple[str, str | None]:
-        return c["system"], c["system_delta"] if c["system"] == "confirmed_correction" else None
+    def answer(c: dict[str, Any]) -> tuple[str, Decimal | None]:
+        confirmed = c["system"] == "confirmed_correction" and c["system_delta"] is not None
+        return c["system"], Decimal(c["system_delta"]) if confirmed else None
 
     ids = list(runs[0]["cases"])
     return {"runs": len(runs), "cases": [k for k in ids if len({answer(r["cases"][k]) for r in runs}) > 1]}
@@ -293,9 +300,10 @@ def criterion(base: dict[str, Any], runs: list[dict[str, Any]]) -> dict[str, Any
 
 def adr_threshold(base: dict[str, Any]) -> dict[str, Any]:
     """ADR-001 threshold for strategy A: any false confirmation, or `insufficient_evidence` in more than 40%."""
-    cases = base["cases"]
-    false_conf = [k for k, c in cases.items() if c["system"] == "confirmed_correction" and c["outcome"] == "wrong"]
-    n, ins = len(cases), sum(c["system"] == "insufficient_evidence" for c in cases.values())
+    false_conf = [
+        k for k, c in base["cases"].items() if c["system"] == "confirmed_correction" and c["outcome"] == "wrong"
+    ]
+    n, ins = base["summary"]["n"], base["summary"]["insufficient_evidence"]
     return {
         "n": n,
         "insufficient_evidence": ins,
@@ -305,7 +313,8 @@ def adr_threshold(base: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
-    """Totals over the cases that report each counter; latency as median and p95 (nearest rank) with n."""
+    """Totals over the cases that report each counter; latency as median and p95 (nearest rank) with n, over runs
+    that were not resumed (a resumed run reports only its last part); `n_resumed` counts the others."""
     ms = [c["metrics"] for c in score["cases"].values()]
 
     def total(k: str) -> int | None:
@@ -313,7 +322,8 @@ def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
         return sum(vals) if vals else None
 
     costs = [Decimal(m["cost_usd"]) for m in ms if m.get("cost_usd") is not None]
-    durs = sorted(m["duration_s"] for m in ms if m.get("duration_s") is not None)
+    timed = [m for m in ms if m.get("duration_s") is not None]
+    durs = sorted(m["duration_s"] for m in timed if not m.get("resumed"))
     return {
         "agent_routed": sum(m.get("routing") not in (None, "deterministic") for m in ms),
         "cost_usd": str(sum(costs, Decimal(0))) if costs else None,
@@ -321,9 +331,12 @@ def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
         "output_tokens": total("output_tokens"),
         "tool_calls": total("tool_calls"),
         "sec_requests": total("sec_requests"),
-        "duration_s": durs
-        and {"n": len(durs), "median": statistics.median(durs), "p95": durs[math.ceil(0.95 * len(durs)) - 1]}
-        or None,
+        "duration_s": (
+            {"n": len(durs), "median": round(statistics.median(durs), 3), "p95": durs[math.ceil(0.95 * len(durs)) - 1]}
+            if durs
+            else None
+        ),
+        "n_resumed": sum(bool(m.get("resumed")) for m in timed),
     }
 
 
@@ -331,7 +344,8 @@ def cause_aggregates(
     golden: dict[str, dict[str, Any]], scores: dict[str, dict[str, Any]], cause_scores: dict[str, list[dict[str, Any]]]
 ) -> dict[str, Any]:
     """Hand scores of kept cause claims, by score and by the code label (`quoted` / `cited_unverified`). A claim is
-    `<case_id>` plus its index among the case's kept claims; a score for a claim not in the run is refused."""
+    `<case_id>` plus its index among the case's kept claims; a score for a claim not in the run, or a second score for
+    one claim, is refused. `scored` is the coverage: claims scored of the run's kept claims."""
     disclosed = [k for k, g in golden.items() if g["expected"] == "confirmed_correction" and g.get("cause")]
     out: dict[str, Any] = {}
     for label, entries in cause_scores.items():
@@ -339,10 +353,14 @@ def cause_aggregates(
             raise ValueError(f"cause scores for a run that is not scored: {label}")
         claims: dict[str, Counter[str]] = {}
         supported: set[str] = set()
+        seen: set[tuple[str, int]] = set()
         for e in entries:
             case = scores[label]["cases"].get(e["case_id"])
             if case is None or not 0 <= e["claim"] < len(case["claim_support"]):
                 raise ValueError(f"{label}: claim {e['case_id']}#{e['claim']} is not in the run")
+            if (e["case_id"], e["claim"]) in seen:
+                raise ValueError(f"{label}: claim {e['case_id']}#{e['claim']} is scored twice")
+            seen.add((e["case_id"], e["claim"]))
             if e["score"] not in CAUSE_SCORES:
                 raise ValueError(f"{label}: unknown cause score {e['score']!r}")
             claims.setdefault(e["score"], Counter())[case["claim_support"][e["claim"]]] += 1
@@ -351,21 +369,28 @@ def cause_aggregates(
         out[label] = {
             "claims": {k: dict(v) for k, v in claims.items()},
             "cases_supported": {"n": len(supported & set(disclosed)), "of": len(disclosed)},
+            "scored": {"n": len(seen), "of": sum(len(c["claim_support"]) for c in scores[label]["cases"].values())},
         }
     return out
 
 
 def _strategy(label: str) -> str:
-    return label.rsplit("-run", 1)[0] if "-run" in label else label
+    return label.rsplit("-run", 1)[0]
+
+
+def _run_order(label: str) -> tuple[str, int]:
+    """Sort key: strategy, then run number (`c-run2` before `c-run10`); a label without `-run<N>` sorts as run 0."""
+    strategy, _, n = label.rpartition("-run")
+    return (strategy, int(n)) if strategy and n.isdigit() else (label, 0)
 
 
 def summarize(
     golden: dict[str, dict[str, Any]],
     scores: dict[str, dict[str, Any]],
     *,
-    baseline: str = "a",
-    pre_rule: str = "a-1.2",
-    candidate: str = "c",
+    baseline: str,
+    pre_rule: str,
+    candidate: str,
     cause_scores: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """All runs of one eval set: counts with denominators, answered-only quality, controls (`C` case ids), metrics,
@@ -374,7 +399,7 @@ def summarize(
         check_denominators(s, golden)
     base = scores[baseline]
     strategies: dict[str, list[str]] = {}
-    for label in sorted(scores):
+    for label in sorted(scores, key=_run_order):
         strategies.setdefault(_strategy(label), []).append(label)
     runs = {}
     for label, s in scores.items():
@@ -389,6 +414,7 @@ def summarize(
         }
     out: dict[str, Any] = {
         "baseline": baseline,
+        "expected_confirmed": sum(g["expected"] == "confirmed_correction" for g in golden.values()),
         "strategies": strategies,
         "runs": runs,
         "against_baseline": {k: against(base, s) for k, s in scores.items() if k != baseline},
@@ -412,6 +438,7 @@ def render_results(summary: dict[str, Any]) -> str:
     def of(k: int, n: int) -> str:
         return f"{k} of {n}"
 
+    nc = summary["expected_confirmed"]
     lines = [
         "# Results",
         "",
@@ -419,18 +446,27 @@ def render_results(summary: dict[str, Any]) -> str:
         "",
         "## Outcomes per run",
         "",
-        "| Run | Correct | Exact | Within $1 | Safe miss | Wrong | Error | Insufficient | Answered correct | Controls |",
+        f"| Run | Correct | Exact | Within ${DELTA_TOLERANCE} | Safe miss | Wrong | Error | Insufficient "
+        "| Answered correct | Controls |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for label, r in summary["runs"].items():
         n, ans, ctl = r["n"], r["answered"], r["controls"]
         lines.append(
-            f"| {label} | {of(r['correct'], n)} | {r['exact']} | {r['within_tolerance']} | {of(r['safe_miss'], n)} "
+            f"| {label} | {of(r['correct'], n)} | {of(r['exact'], nc)} | {of(r['within_tolerance'], nc)} "
+            f"| {of(r['safe_miss'], n)} "
             f"| {of(r['wrong'], n)} | {of(r['error'], n)} | {of(r['insufficient_evidence'], n)} "
             f"| {of(ans['correct'], ans['n'])} | {of(ctl['correct'], ctl['n'])} |"
         )
-    lines += ["", f"## Against the baseline ({summary['baseline']})", "", "| Run | Gained | Lost | New wrong |"]
-    lines.append("|---|---|---|---|")
+    lines += [
+        "",
+        f"Exact and Within: of the {nc} cases where golden expects `confirmed_correction`.",
+        "",
+        f"## Against the baseline ({summary['baseline']})",
+        "",
+        "| Run | Gained | Lost | New wrong |",
+        "|---|---|---|---|",
+    ]
     for label, d in summary["against_baseline"].items():
         lines.append(
             f"| {label} | {', '.join(d['gained']) or '-'} | {', '.join(d['lost']) or '-'} "
@@ -456,26 +492,42 @@ def render_results(summary: dict[str, Any]) -> str:
         "",
         "## Cost and latency",
         "",
-        "| Run | Agent-routed | Cost USD | Input tokens | Output tokens | Tool calls | SEC requests | Duration s (median / p95, n) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Run | Agent-routed | Cost USD | Input tokens | Output tokens | Tool calls | SEC requests "
+        "| Duration s (median / p95, n) | Resumed |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for label, r in summary["runs"].items():
         m = r["metrics"]
         d = m["duration_s"]
         dur = f"{d['median']} / {d['p95']}, n={d['n']}" if d else "-"
-        cells = [m["agent_routed"], m["cost_usd"], m["input_tokens"], m["output_tokens"], m["tool_calls"]]
-        cells.append(m["sec_requests"])
-        lines.append(f"| {label} | " + " | ".join("-" if x is None else str(x) for x in cells) + f" | {dur} |")
+        cells = [
+            m[k] for k in ("agent_routed", "cost_usd", "input_tokens", "output_tokens", "tool_calls", "sec_requests")
+        ]
+        lines.append(
+            f"| {label} | " + " | ".join("-" if x is None else str(x) for x in cells) + f" | {dur} | {m['n_resumed']} |"
+        )
+    lines += [
+        "",
+        "Duration: wall time of the agent run; strategy A (`src.investigate`) records none. A resumed run reports only "
+        "its last part, so it is left out of median and p95 and counted under Resumed.",
+    ]
     if "causes" in summary:
-        lines += ["", "## Causes (hand-scored)", "", "| Run | Score | Quoted | Cited, unverified | Cases supported |"]
-        lines.append("|---|---|---|---|---|")
+        lines += [
+            "",
+            "## Causes (hand-scored)",
+            "",
+            "| Run | Claims scored | Score | Quoted | Cited, unverified | Cases supported |",
+            "|---|---|---|---|---|---|",
+        ]
         for label, c in summary["causes"].items():
-            cs = c["cases_supported"]
-            for sc in CAUSE_SCORES:
+            cs, sc_n = c["cases_supported"], c["scored"]
+            for i, sc in enumerate(CAUSE_SCORES):
                 by = c["claims"].get(sc, {})
+                first = i == 0  # run-level cells only on the run's first row
                 lines.append(
-                    f"| {label} | {sc} | {by.get('quoted', 0)} | {by.get('cited_unverified', 0)} "
-                    f"| {of(cs['n'], cs['of'])} |"
+                    f"| {label if first else ''} | {of(sc_n['n'], sc_n['of']) if first else ''} | {sc} "
+                    f"| {by.get('quoted', 0)} | {by.get('cited_unverified', 0)} "
+                    f"| {of(cs['n'], cs['of']) if first else ''} |"
                 )
     return "\n".join(lines) + "\n"
 
@@ -487,7 +539,7 @@ def score_eval_dir(eval_dir: Path, *, baseline: str, pre_rule: str, candidate: s
     (eval_dir / "score").mkdir(exist_ok=True)
     for run_dir in sorted(p for p in (eval_dir / "results").iterdir() if p.is_dir()):
         s = score_run(golden, load_run(run_dir), note=f"{eval_dir.name} run {run_dir.name}; scored by src.evaluate")
-        (eval_dir / "score" / f"{run_dir.name}.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
+        write_atomic(eval_dir / "score" / f"{run_dir.name}.json", json.dumps(s, indent=1))
         scores[run_dir.name] = s
         print(f"{run_dir.name:10s} {s['summary']}")
     cs_path = eval_dir / "cause_scores.json"
@@ -499,8 +551,8 @@ def score_eval_dir(eval_dir: Path, *, baseline: str, pre_rule: str, candidate: s
         candidate=candidate,
         cause_scores=_load(cs_path) if cs_path.exists() else None,
     )
-    (eval_dir / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    (eval_dir / "RESULTS.md").write_text(render_results(summary), encoding="utf-8")
+    write_atomic(eval_dir / "summary.json", json.dumps(summary, indent=1))
+    write_atomic(eval_dir / "RESULTS.md", render_results(summary))
     return summary
 
 
@@ -544,7 +596,7 @@ def main(argv: list[str] | None = None) -> None:
             evid.append({"run": run, **e})
         if ".llm" in run or ".withheld" in run:
             continue
-        main_c = next((c for c in o["comparisons"] if c["comparison_id"] == r["comparison_id"]), None)
+        main_c = _main_comparison(o)
         matrix[run] = {
             "methods": Counter(f["source"]["method"] for f in o["facts"]),
             "comparison_methods": main_c
