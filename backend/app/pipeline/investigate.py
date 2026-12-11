@@ -1,4 +1,4 @@
-"""Investigation pipeline / CLI (E1-E5). Never imports golden/expected.json.
+"""Investigation pipeline (E1-E5); its command is `app/commands/investigate.py`. Never imports golden/expected.json.
 
 How it works for one case:
 1. Load the public case from cases.json.
@@ -21,7 +21,6 @@ Usage:
 
 from __future__ import annotations
 
-import argparse
 import json
 import re
 from collections.abc import Iterable
@@ -31,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from ..config import ROOT
-from .batch import case_ids, case_options, run_cases
+from .batch import run_cases
 from .compare_facts import compare, select_pairs
 from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
@@ -652,27 +651,27 @@ def run(
     return result
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="regops investigate", parents=[case_options()])
-    g = ap.add_mutually_exclusive_group()
-    g.add_argument("--llm", action="store_true")
-    g.add_argument("--no-llm", action="store_true")
-    ap.add_argument("--stub-llm", action="store_true", help="labeled stub; plumbing only")
-    ap.add_argument("--withhold-evidence", action="store_true")
-    ap.add_argument("--out", default="results/cases")
-    a = ap.parse_args(argv)
-    cases_file, out, results_dir = ROOT / a.cases_file, ROOT / a.out, ROOT / a.results_dir
-    if a.mode == "offline" and a.llm:
-        ap.error("--mode offline never calls the model provider; use --stub-llm (labeled stub) or --mode live --llm")
-    ids = case_ids(ap, a)
+def run_batch(
+    ids: list[str],
+    *,
+    mode: str,
+    llm: bool,
+    stub_llm: bool,
+    withhold_evidence: bool,
+    cases_file: Path,
+    out: Path,
+    results_dir: Path,
+) -> None:
+    """Run `ids` one at a time and print one summary line per case (`regops investigate`; checks are in
+    `app/commands/investigate.py`)."""
 
     def one(cid: str) -> None:
         o = run(
             cid,
-            a.mode,
-            a.llm or a.stub_llm,
-            a.withhold_evidence,
-            a.stub_llm,
+            mode,
+            llm or stub_llm,
+            withhold_evidence,
+            stub_llm,
             cases_file=cases_file,
             out=out,
             results_dir=results_dir,
@@ -680,7 +679,7 @@ def main(argv: list[str] | None = None) -> None:
         r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None
         main_c = next((x for x in o["comparisons"] if x.comparison_id == r["comparison_id"]), c)
         print(
-            f"{cid} [{a.mode}] status={r['status']} delta={main_c.delta if main_c else None} "
+            f"{cid} [{mode}] status={r['status']} delta={main_c.delta if main_c else None} "
             f"pair={main_c.pair_label if main_c else None} evidence={len(o['evidence'])} llm={r['llm_label']} "
             f"budget={o['sec_budget']['total']}"
         )
@@ -689,8 +688,4 @@ def main(argv: list[str] | None = None) -> None:
                 f"   llm_status={r['llm_status']} citations_ok={r['citation_check']['ok']} cost={r['metrics']['estimated_cost_usd']}"
             )
 
-    run_cases(ids, one, lambda cid: out / f"{cid}.{a.mode}.error.json")
-
-
-if __name__ == "__main__":
-    main()
+    run_cases(ids, one, lambda cid: out / f"{cid}.{mode}.error.json")

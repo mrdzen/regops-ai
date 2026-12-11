@@ -134,6 +134,7 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
+| `regops` commands, logging, worker process resources, session cookie | `.ai/specs/implemented/SPEC-011-PLATFORM-STANDARDS.md`, `backend/app/commands/`, `backend/app/logs.py`, `backend/tests/test_layout.py` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
@@ -177,8 +178,9 @@ Environment (`.env`, copied from `.env.example`):
 
 ## Architecture
 
-Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `cli.py` the
-`regops` command, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
+Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `commands/` the
+`regops` command (Typer, one module per command, SPEC-011), `logs.py` the logging configuration of the API and the
+worker, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
 records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
 `src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
 `spikes/001-sec-edgar/eval2/doc_tool.py` imports `app.pipeline` and runs from the root with
@@ -207,7 +209,9 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirr
    test checks it). A `POST` queues a run of a catalog case (`datasets/demo/catalog.json`) for the Celery worker
    (`worker/`, Redis broker), which runs `run_agent` live with a step callback: one `run_events` row per node, cancel
    between nodes. The browser follows the run over SSE (`Last-Event-ID`). Replays are recorded runs
-   (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes.
+   (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes. The visitor id lives in
+   Starlette's signed session cookie; each worker process holds its engine and a pooled checkpointer
+   (`WorkerResources`, SPEC-011).
 
 ## Data and Leakage Separation
 

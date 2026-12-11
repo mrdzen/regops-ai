@@ -13,6 +13,7 @@ import pytest
 
 from app.config import ROOT
 from app.pipeline import evaluate as ev
+from tests.conftest import regops
 
 EVAL3 = ROOT / "spikes" / "001-sec-edgar" / "eval3"
 
@@ -428,7 +429,8 @@ def test_score_cli_writes_scores_summary_and_results(tmp_path: Path) -> None:
     (e / "golden.json").write_text(json.dumps({"cases": GOLDEN}), encoding="utf-8")
     write_run(e / "results" / "a", {f"{k}.live.json": v for k, v in BASE.items()})
     write_run(e / "results" / "c-run1", {f"{k}.live.json": v for k, v in agent_run(E1=GAIN).items()})
-    ev.main(["--score", str(e)])
+    r = regops("evaluate", "--score", str(e))
+    assert r.exit_code == 0, r.output
     assert json.loads((e / "score" / "c-run1.json").read_text())["summary"]["correct"] == 3
     summary = json.loads((e / "summary.json").read_text())
     assert summary["criterion"]["verdict"] == "not_shown"  # one run cannot confirm a case twice

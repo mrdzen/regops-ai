@@ -16,6 +16,7 @@ from app.agent.fake import ScriptedChatModel, tool_call
 from app.agent.graph import run_agent
 from app.pipeline import chat_model
 from app.pipeline.chat_model import CEILING_IN, CEILING_OUT
+from tests.conftest import regops
 from tests.test_agent_graph import discrepancy, fake_baseline, report_call, runtime
 from tests.test_agent_tools import CASE
 from tests.test_offline_replay import needs_fixtures
@@ -94,27 +95,32 @@ def no_live_model(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.usefixtures("no_live_model")
-def test_offline_mode_with_a_live_model_is_refused(capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit):
-        cli.main(["--case", "P02", "--mode", "offline", "--model", "live"])
-    assert "--mode offline never calls the model provider" in capsys.readouterr().err
+def test_offline_mode_with_a_live_model_is_refused() -> None:
+    r = regops("agent", "--case", "P02", "--mode", "offline", "--model", "live")
+    assert r.exit_code == 2
+    assert "--mode offline never calls the model provider" in r.stderr
 
 
 @pytest.mark.usefixtures("no_live_model")
-def test_a_live_batch_over_its_ceiling_is_refused_before_anything_runs(capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit):
-        cli.main(["--case", "P01", "--case", "P02", "--mode", "live", "--model", "live"])  # 2 x 0.20 > 0.20 default
-    assert "worst case 0.40 USD exceeds --batch-usd 0.20" in capsys.readouterr().err
-    with pytest.raises(SystemExit):
-        cli.main(["--case", "P01", "--case", "P02", "--mode", "live", "--model", "live", "--run-id", "x"])
-    assert "--run-id needs exactly one case" in capsys.readouterr().err
+def test_a_live_batch_over_its_ceiling_is_refused_before_anything_runs() -> None:
+    two = ("agent", "--case", "P01", "--case", "P02", "--mode", "live", "--model", "live")
+    r = regops(*two)  # 2 x 0.20 > 0.20 default
+    assert r.exit_code == 2
+    assert "worst case 0.40 USD exceeds --batch-usd 0.20" in r.stderr
+    r = regops(*two, "--run-id", "x")
+    assert r.exit_code == 2
+    assert "--run-id needs exactly one case" in r.stderr
+    r = regops(*two, "--batch-usd", "lots")
+    assert r.exit_code == 2
+    assert "not an amount" in r.stderr
 
 
 @needs_fixtures
-def test_offline_fake_run_writes_a_labelled_report(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_offline_fake_run_writes_a_labelled_report(tmp_path: Path) -> None:
     out = tmp_path / "agent"
-    cli.main(
-        [
+    r = regops(
+        *[
+            "agent",
             "--case",
             "P02",
             "--mode",
@@ -128,8 +134,9 @@ def test_offline_fake_run_writes_a_labelled_report(tmp_path: Path, capsys: pytes
             "--no-checkpoint",
         ]
     )
+    assert r.exit_code == 0, r.output
     rep = json.loads((out / "P02.offline.fake.json").read_text())
     assert rep["versions"]["model_label"] == "fake" and rep["run_mode"] == "offline"
     assert rep["status"] == rep["baseline_status"]
     assert rep["agent"]["cost_usd"] == "0"  # a fake model is free, whatever LLM_PRICE_* says
-    assert "P02 [offline/fake]" in capsys.readouterr().out
+    assert "P02 [offline/fake]" in r.stdout

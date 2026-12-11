@@ -65,7 +65,7 @@ def test_offline_replay_leaves_tracked_results_untouched(no_network, tmp_path):
 @needs_fixtures
 def test_cli_results_dir_keeps_tracked_results_untouched(no_network, tmp_path):
     """`--results-dir` sends the CLI's fetch log and manifest to another directory, so a replay needs no cleanup."""
-    from app.pipeline import investigate
+    from tests.conftest import regops
 
     tracked = [ROOT / "results" / "fetch_log.jsonl", ROOT / "results" / "fetch_manifest.json"]
 
@@ -74,7 +74,8 @@ def test_cli_results_dir_keeps_tracked_results_untouched(no_network, tmp_path):
 
     before = digest()
     argv = ["--case", "P02", "--mode", "offline", "--no-llm", "--out", str(tmp_path / "cases")]
-    investigate.main([*argv, "--results-dir", str(tmp_path / "results")])
+    r = regops("investigate", *argv, "--results-dir", str(tmp_path / "results"))
+    assert r.exit_code == 0, r.output
     assert digest() == before
     assert (tmp_path / "cases" / "P02.offline.json").exists()
     assert (tmp_path / "results" / "fetch_log.jsonl").exists()
@@ -82,19 +83,22 @@ def test_cli_results_dir_keeps_tracked_results_untouched(no_network, tmp_path):
 
 
 def test_offline_llm_refused():
-    from app.pipeline import investigate
+    from tests.conftest import regops
 
-    with pytest.raises(SystemExit):
-        investigate.main(["--case", "P02", "--mode", "offline", "--llm"])
+    r = regops("investigate", "--case", "P02", "--mode", "offline", "--llm")
+    assert r.exit_code == 2
+    assert "--mode offline never calls the model provider" in r.stderr
 
 
 def test_investigation_never_reads_golden():
-    """No investigation module may reference the golden file in executable code or import the evaluator.
+    """No investigation module or command (SPEC-011) may reference the golden file in executable code or import the
+    evaluator.
     Docstrings are excluded (they document the rule); every other string literal and import is checked."""
-    modules = sorted(PIPELINE.glob("*.py"))
-    assert modules
+    commands = ROOT / "backend" / "app" / "commands"
+    modules = sorted(PIPELINE.glob("*.py")) + sorted(commands.glob("*.py"))
+    assert modules and any(p.parent == commands for p in modules)
     for p in modules:
-        if p.name == "evaluate.py":
+        if p.name == "evaluate.py":  # pipeline/evaluate.py reads golden; commands/evaluate.py only calls it
             continue
         tree = ast.parse(p.read_text())
         docs = set()
@@ -113,7 +117,10 @@ def test_investigation_never_reads_golden():
                     node.value[:80],
                 )
             if isinstance(node, (ast.Import, ast.ImportFrom)):
-                names = [a.name for a in node.names] + [getattr(node, "module", "") or ""]
+                module = getattr(node, "module", "") or ""
+                names = [a.name for a in node.names] + [module]
+                if p.parent == commands and not any("pipeline" in n for n in names):
+                    continue  # `from . import evaluate` registers the command module, not the evaluator
                 assert not any("evaluate" in n for n in names), p.name
 
 
