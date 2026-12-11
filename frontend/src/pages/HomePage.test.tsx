@@ -173,5 +173,8 @@ describe("HomePage", () => {
     expect(await screen.findByText("Correction confirmed")).toBeInTheDocument();
     expect(screen.getByText("Run failed (technical)")).toBeInTheDocument();
     expect(screen.getByText("$0.015117")).toBeInTheDocument();
+    const e65 = screen.getByRole("link", { name: "Net income (loss) for 2023, after an Item 4.02 notice" });
+    expect(e65).toHaveAttribute("href", `/runs/${done.id}`);
+    expect(screen.getAllByText(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/)).toHaveLength(2);
   });
 });

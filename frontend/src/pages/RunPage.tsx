@@ -4,16 +4,18 @@ import { useParams } from "react-router";
 import { isApiError } from "@/api/client";
 import { type Connection, useRunEvents } from "@/api/events";
 import { isFinal, useCancelRun, useCases, useReport, useRun } from "@/api/queries";
-import type { DemoCase, Investigation, Report } from "@/api/types";
+import type { DemoCase, Investigation, Report, RunEvent } from "@/api/types";
 import { CaseInputsList } from "@/components/CaseCard";
-import { ReportPanel } from "@/components/ReportPanel";
+import { AnswerSummary, ReportPanel } from "@/components/ReportPanel";
 import { RunGraph } from "@/components/RunGraph";
 import { ErrorNote, Loading } from "@/components/States";
 import { ExecutionBadge, ResultBadge } from "@/components/StatusBadge";
-import { StepList } from "@/components/StepList";
+import { clockTime, StepList } from "@/components/StepList";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { graphState } from "@/lib/graph";
+import { nodeLabel } from "@/lib/labels";
+import { formatCost } from "@/lib/money";
 import { NotFoundPage } from "./NotFoundPage";
 
 const CONNECTION_TEXT: Record<Connection, string> = {
@@ -67,6 +69,7 @@ function Header({
           )}
         </span>
       </div>
+      {report && <AnswerSummary report={report} inputs={item?.inputs} />}
       {item && <p className="text-sm text-slate-600">{item.description}</p>}
       {item && <CaseInputsList inputs={item.inputs} />}
       {active && !run.is_replay && (
@@ -88,6 +91,31 @@ function Header({
         </div>
       )}
     </header>
+  );
+}
+
+/** While a run is not finished: its last finished step and the counters after it, as the stream reported them. */
+function Progress({ run, last }: { run: Investigation; last: RunEvent | undefined }) {
+  return (
+    <div className="space-y-2 rounded-md border border-sky-200 bg-sky-50 p-3 text-sm" data-testid="progress">
+      {run.execution_status === "queued" ? (
+        <p className="font-medium text-sky-900">Waiting for a worker to start the run…</p>
+      ) : last ? (
+        <p className="font-medium text-sky-900">
+          Last finished step: {nodeLabel(last.node)}
+          {last.counters.cycles > 0 && <> · research cycle {last.counters.cycles}</>} · at {clockTime(last.created_at)}
+        </p>
+      ) : (
+        <p className="font-medium text-sky-900">Started; waiting for the first step…</p>
+      )}
+      {last && (
+        <p className="text-xs text-sky-800">
+          So far: {last.counters.tool_calls} tool calls · {last.counters.sec_requests} SEC requests · model cost{" "}
+          {formatCost(last.counters.cost_usd)}
+        </p>
+      )}
+      <p className="text-xs text-slate-600">The report appears when the run is completed.</p>
+    </div>
   );
 }
 
@@ -130,7 +158,7 @@ export function RunPage() {
         </div>
         <div className="space-y-4">
           <h2 className="text-sm font-semibold">Report</h2>
-          {running && <p className="text-sm text-slate-500">The report appears when the run is completed.</p>}
+          {running && <Progress run={r} last={steps.at(-1)} />}
           {r.execution_status === "failed" && (
             <ErrorNote message="Run failed (technical). This is not a finding: the run stopped before it could answer." />
           )}

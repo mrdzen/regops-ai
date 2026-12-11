@@ -43,7 +43,7 @@ export const STOP_REASON_LABELS: Record<StopReason, string> = {
 export const PAIR_LABELS: Record<PairLabel, string> = {
   independent: "Two independent filings",
   correction_table_only: "Correction table only",
-  "n/a": "n/a",
+  "n/a": "No pair of values",
 };
 
 // The agent graph's nodes (backend/app/agent/graph.py), in their fixed order.

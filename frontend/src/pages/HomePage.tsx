@@ -15,6 +15,10 @@ export function HomePage() {
             Each case asks whether a company corrected one reported number for one period, using only the SEC filings
             filed by a cutoff date. Open the recorded run to see how the answer was reached, or start a live run.
           </p>
+          <p className="max-w-3xl text-xs text-slate-500">
+            A replay is free and instant. A live run calls SEC EDGAR and a language model; it is rate-limited and takes
+            a few minutes.
+          </p>
         </div>
         {cases.isPending && <Loading what="the cases" />}
         {cases.isError && <ErrorNote message={cases.error.message} onRetry={() => void cases.refetch()} />}
@@ -30,7 +34,7 @@ export function HomePage() {
         <h2 className="text-lg font-semibold">Your runs</h2>
         {mine.isPending && <Loading what="your runs" />}
         {mine.isError && <ErrorNote message={mine.error.message} onRetry={() => void mine.refetch()} />}
-        {mine.data && <RunTable runs={mine.data} />}
+        {mine.data && <RunTable runs={mine.data} cases={cases.data} />}
       </section>
     </div>
   );

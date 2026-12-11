@@ -27,20 +27,68 @@ function Accession({ cik, accession }: { cik: string | undefined; accession: str
 }
 
 function Fact({ title, fact, inputs }: { title: string; fact: FactSummary | null; inputs: CaseInputs | undefined }) {
+  const testId = `fact-${title.toLowerCase()}`;
+  if (!fact)
+    return (
+      <div className="rounded-md border border-dashed border-slate-300 p-3" data-testid={testId}>
+        <p className="text-xs text-slate-500">{title}</p>
+        <p className="text-lg font-semibold text-slate-400">{NOT_AVAILABLE}</p>
+        <p className="text-xs text-slate-500">No filing visible as of the cutoff gives this value.</p>
+      </div>
+    );
   return (
-    <div className="rounded-md border border-slate-200 p-3" data-testid={`fact-${title.toLowerCase()}`}>
+    <div className="rounded-md border border-slate-200 p-3" data-testid={testId}>
       <p className="text-xs text-slate-500">{title}</p>
-      <p className="text-lg font-semibold tabular-nums">{formatMoney(fact?.value, inputs?.unit)}</p>
+      <p className="text-lg font-semibold tabular-nums">{formatMoney(fact.value, inputs?.unit)}</p>
       <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2 text-xs">
         <dt className="text-slate-500">Form</dt>
-        <dd>{fact?.form ?? NOT_AVAILABLE}</dd>
+        <dd>{fact.form}</dd>
         <dt className="text-slate-500">Filed</dt>
-        <dd>{fact?.filed ?? NOT_AVAILABLE}</dd>
+        <dd>{fact.filed}</dd>
         <dt className="text-slate-500">Accession</dt>
-        <dd>{fact ? <Accession cik={inputs?.cik} accession={fact.accession} /> : NOT_AVAILABLE}</dd>
+        <dd>
+          <Accession cik={inputs?.cik} accession={fact.accession} />
+        </dd>
         <dt className="text-slate-500">Concept</dt>
-        <dd className="font-mono break-all">{fact?.concept ?? NOT_AVAILABLE}</dd>
+        <dd className="font-mono break-all">{fact.concept}</dd>
       </dl>
+    </div>
+  );
+}
+
+/**
+ * The answer in one line for the page header (beside the result badge): the two values and their difference, and the
+ * filing the revised value comes from. Every value is the report's own; nothing is computed here.
+ */
+export function AnswerSummary({ report, inputs }: { report: Report; inputs: CaseInputs | undefined }) {
+  const { original, revised, delta } = report.comparison;
+  return (
+    <div
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2"
+      data-testid="answer"
+    >
+      {original || revised ? (
+        <p className="text-sm tabular-nums">
+          <span className="text-slate-500">Original </span>
+          <span className="font-semibold">{formatMoney(original?.value, inputs?.unit)}</span>
+          <span className="px-2 text-slate-400">→</span>
+          <span className="text-slate-500">revised </span>
+          <span className="font-semibold">{formatMoney(revised?.value, inputs?.unit)}</span>
+          {delta !== null && (
+            <span className="text-slate-500">
+              {" "}
+              (difference <span className="font-semibold text-slate-900">{formatMoney(delta, inputs?.unit)}</span>)
+            </span>
+          )}
+        </p>
+      ) : (
+        <p className="text-sm text-slate-500">No value was found.</p>
+      )}
+      {revised && (
+        <p className="text-xs text-slate-600">
+          revised in {revised.form} filed {revised.filed} <Accession cik={inputs?.cik} accession={revised.accession} />
+        </p>
+      )}
     </div>
   );
 }
@@ -103,7 +151,10 @@ function EvidenceItem({ e }: { e: Evidence }) {
         {e.accession} · {e.locator}
       </p>
       <p className="max-h-40 overflow-auto whitespace-pre-wrap text-slate-800">{e.text}</p>
-      <p className="font-mono break-all text-[10px] text-slate-400">sha256 {e.sha256}</p>
+      <details className="text-[10px] text-slate-400">
+        <summary className="cursor-pointer">checksum</summary>
+        <p className="font-mono break-all">sha256 {e.sha256}</p>
+      </details>
     </li>
   );
 }
@@ -159,7 +210,7 @@ export function ReportPanel({ report, inputs }: { report: Report; inputs: CaseIn
           <dd>
             {PAIR_LABELS[c.pair_label]} <Code>{c.pair_label}</Code>
           </dd>
-          <dt className="text-slate-500">Comparison</dt>
+          <dt className="text-slate-500">Number comparison (before evidence)</dt>
           <dd>
             <Code>{c.status}</Code> {c.reason}
           </dd>

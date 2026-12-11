@@ -76,6 +76,14 @@ describe("RunPage: trace", () => {
       "11",
     ]);
     expect(screen.getByText("Research cycle 2")).toBeInTheDocument();
+    expect(within(steps[0]!).getByText("09:43:26")).toHaveAttribute("dateTime", eventsOf(replays.E65)[0]!.created_at);
+    // Counters are shown only when they changed: #2 (Route) repeats #1's.
+    expect(within(steps[0]!).queryByTestId("counters")).not.toBeNull();
+    expect(within(steps[1]!).queryByTestId("counters")).toBeNull();
+    // A tool call is one line; its arguments are inside a closed <details>.
+    const tool = within(steps[3]!).getAllByTestId("tool")[0]!;
+    expect(tool.querySelector("details")?.open).toBe(false);
+    expect(tool.querySelector("summary")).toHaveTextContent("search_filing_sections");
     expect(src.closed).toBe(true);
     expect(await screen.findByTestId("report")).toBeInTheDocument();
     expect(screen.getByTestId("replay-badge")).toHaveTextContent("Replay · recorded 2026-12-11 · model gpt-5.4-mini");
@@ -131,6 +139,7 @@ describe("RunPage: live status", () => {
     api.set({ execution_status: "running" });
     await waitFor(() => expect(screen.getByTestId("execution-badge")).toHaveTextContent("Running"), { timeout: 5000 });
     expect(screen.getByText("running…")).toBeInTheDocument();
+    expect(screen.getByTestId("progress")).toHaveTextContent("Last finished step: Baseline (strategy A) · at");
     expect(api.calls.report).toBe(0);
     api.set({ execution_status: "completed", result_status: "no_correction_found" });
     await waitFor(() => expect(screen.getByTestId("execution-badge")).toHaveTextContent("Completed"), {

@@ -40,11 +40,26 @@ describe("ReportPanel", () => {
     }
   });
 
+  it("puts E65's answer in the header: both values, the difference and the revising filing", async () => {
+    await openReport(replays.E65);
+    const answer = within(screen.getByTestId("answer"));
+    expect(answer.getByText("264,000 USD")).toBeInTheDocument();
+    expect(answer.getByText("1,699,000 USD")).toBeInTheDocument();
+    expect(answer.getByText("1,435,000 USD")).toBeInTheDocument();
+    expect(screen.getByTestId("answer")).toHaveTextContent("revised in 10-K/A filed 2025-10-31");
+    expect(answer.getByRole("link", { name: "0001654954-25-012381" }).getAttribute("href")).toMatch(
+      /^https:\/\/www\.sec\.gov\//,
+    );
+  });
+
   it("shows P01_PRE's stop reason, a missing revised value and its claim as a note, not a cause", async () => {
     const r = await openReport(replays.P01_PRE);
     expect(r.getByTestId("stop-reason")).toHaveTextContent("model_stopped");
-    expect(r.getByTestId("fact-revised")).toHaveTextContent("not available");
+    expect(r.getByTestId("fact-revised")).toHaveTextContent("No filing visible as of the cutoff gives this value.");
+    expect(within(r.getByTestId("fact-revised")).queryByText("Form")).toBeNull();
     expect(r.getByTestId("delta")).toHaveTextContent("not available");
+    expect(r.getByText("No pair of values")).toBeInTheDocument();
+    expect(screen.getByTestId("answer")).toHaveTextContent("1,666,000 USD→revised not available");
     const cause = within(r.getByTestId("cause"));
     expect(cause.getByRole("heading", { name: "What the agent found" })).toBeInTheDocument();
     expect(cause.queryByRole("heading", { name: "Cause" })).toBeNull();

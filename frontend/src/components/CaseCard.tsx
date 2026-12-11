@@ -87,17 +87,14 @@ export function CaseCard({ item }: { item: DemoCase }) {
         <CaseInputsList inputs={item.inputs} />
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           {item.replay_run_id && (
-            <Button asChild variant="outline" size="sm">
+            <Button asChild size="sm">
               <Link to={`/runs/${item.replay_run_id}`}>Open replay</Link>
             </Button>
           )}
-          <Button size="sm" onClick={runLive} disabled={start.isPending}>
+          <Button variant="outline" size="sm" onClick={runLive} disabled={start.isPending}>
             {state.networkFailed ? "Try again" : start.isPending ? "Starting…" : "Run live"}
           </Button>
         </div>
-        <p className="text-xs text-slate-500">
-          A live run calls SEC EDGAR and a language model; it is rate-limited and takes a few minutes.
-        </p>
         {state.error && (
           <p role="alert" className="text-sm text-red-700">
             {state.error}

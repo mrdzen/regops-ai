@@ -481,3 +481,8 @@ SPEC-005 API and worker tests.
   (`putRun`); an `ErrorBoundary` around the page keeps a render error from blanking the app, and the act summary's
   tool list is checked before it is rendered; Vitest renders under `StrictMode`, with new tests for moving between
   runs and for the poll race.
+- UX review fixes: the run header carries the answer (both values, the difference and the revising filing, all
+  from the report); the step list shows the time of day, opens tool arguments on demand, shows counters only when
+  they change and stacks on narrow screens; the comparison row is named "Number comparison (before evidence)"; a
+  running run shows its last finished step and counters; a missing fact is one line; "Open replay" is the primary
+  action and the live-run note is shown once; "Your runs" shows case titles and short UTC times.
