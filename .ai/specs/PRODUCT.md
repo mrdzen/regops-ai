@@ -286,7 +286,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implemented/SPEC-009-CODE-CLEANUP.md` | Cleanup of the SPEC-004 scorer and agent duration after review (no behaviour change) |
 | `.ai/specs/implemented/SPEC-010-INITIALLY-HEADER.md` | "As initially reported" in the value rule header (E62); other eval4 candidates deferred |
 | `.ai/specs/implemented/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
-| `.ai/specs/implementation/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
+| `.ai/specs/implemented/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
 | `AGENTS.md` | Rules for Freehand/coding agents, the order for reading specifications, checks and approval of changes |

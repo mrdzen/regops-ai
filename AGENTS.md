@@ -15,7 +15,7 @@ valid answer, a wrong number is not.
   The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
   candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
   to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
-  The UI (SPEC-006) is in progress in `frontend/` (rules: `frontend/AGENTS.md`).
+  The UI (SPEC-006) is done in `frontend/` (rules: `frontend/AGENTS.md`).
 
 ## Always
 
@@ -138,7 +138,7 @@ The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
 | `regops` commands, logging, worker process resources, session cookie | `.ai/specs/implemented/SPEC-011-PLATFORM-STANDARDS.md`, `backend/app/commands/`, `backend/app/logs.py`, `backend/tests/test_layout.py` |
-| UI: pages, typed client, SSE hook, run graph, browser tests | `frontend/AGENTS.md`, `.ai/specs/implementation/SPEC-006-UI.md` |
+| UI: pages, typed client, SSE hook, run graph, browser tests | `frontend/AGENTS.md`, `.ai/specs/implemented/SPEC-006-UI.md` |
 | API response models, `frontend/openapi.json` | `backend/app/api/schemas.py`, `backend/app/api/openapi.py`, `backend/tests/test_api_contract.py` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |

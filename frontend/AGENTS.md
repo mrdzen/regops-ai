@@ -2,7 +2,7 @@
 
 The UI over the SPEC-005 API: the case catalog, a run's trace and report, and the eval4 results. React 19, TypeScript
 (strict), Vite, Tailwind CSS 4, shadcn/ui, React Router, React Flow, TanStack Query, openapi-fetch. The root
-`AGENTS.md` applies here too; spec: `.ai/specs/implementation/SPEC-006-UI.md`.
+`AGENTS.md` applies here too; spec: `.ai/specs/implemented/SPEC-006-UI.md`.
 
 ## Always
 

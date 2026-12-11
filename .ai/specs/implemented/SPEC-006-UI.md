@@ -1,6 +1,6 @@
 # SPEC-006: UI
 
-Status: In progress
+Status: Done
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §2, §5, §6
@@ -386,8 +386,8 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
 | 5 Report panel | Done | 11 Vitest tests |
 | 6 Benchmarks page | Done | 4 Vitest tests |
 | 7.1 Browser tests | Done | 6 Playwright tests, CI steps added |
-| 7.2 Manual check | Replays done; live run pending | The product owner runs the live run and the cancel locally |
-| 7.3 Docs, close | Partly | `AGENTS.md`, `README.md`, `frontend/AGENTS.md` and the `PRODUCT.md` §5 status note (v1.8) done; the move to `implemented/` waits for the live check |
+| 7.2 Manual check | Done | Six replays and three live runs; cancel not checked by hand (product-owner decision) |
+| 7.3 Docs, close | Partly | `AGENTS.md`, `README.md`, `frontend/AGENTS.md` and the `PRODUCT.md` §5 status note (v1.8) done; spec moved to `implemented/` |
 
 ### Manual check (7.2), 2026-12-11
 
@@ -405,8 +405,20 @@ reviewed. Home: 6 cards, empty "Your runs". Each replay reached "all steps recei
 | N01 | 4 | 4 | `no_correction_found` | 0 USD | 0 |
 | N01_TRAP | 4 | 4 | `not_comparable` | not available | 0 |
 
-Benchmarks: 8 rows, C run 1 correct 21. Unknown run id: not-found (its 404 is the only console error). Not done
-yet: `regops worker`, one live run and one cancel (Ask First).
+Benchmarks: 8 rows, C run 1 correct 21. Unknown run id: not-found (its 404 is the only console error).
+
+Live part, run by the product owner on their machine with `regops worker` and `regops serve` on port 8000; the rows
+below are read from the `investigations` and `run_events` tables afterwards:
+
+| Case | Execution | Result | Steps | Duration | Cost (USD) |
+|---|---|---|---|---|---|
+| P01_FILED | `completed` | `confirmed_correction` | 12 | 13.6 s | 0.021032 |
+| N01 | `completed` | `no_correction_found` | 4 | 0.8 s | 0.000000 |
+| E65 | `completed` | `confirmed_correction` | 14 | 10.9 s | 0.021453 |
+
+Total cost 0.042485 USD. The cancel of a live run was not checked by hand: the product owner closed the spec
+without it. Cancel is covered by the Vitest run-page tests (queued and running cancel on a mocked API) and by the
+SPEC-005 API and worker tests.
 
 ## Changelog
 
@@ -458,3 +470,5 @@ yet: `regops worker`, one live run and one cancel (Ask First).
     when a re-render passed new node objects. Nodes now carry a fixed size and explicit handles and are memoised,
     so edges need no DOM measurement; 80 of 80 repeated browser runs passed after the fix. Edges now also render in
     jsdom, so the Vitest setup stubs SVG `getBBox` beside `ResizeObserver`.
+- Live part of 7.2 by the product owner: P01_FILED, N01 and E65 completed (0.042485 USD); the cancel was not
+  checked by hand (product-owner decision). Status Done; moved to `implemented/`
