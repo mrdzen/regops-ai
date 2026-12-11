@@ -56,7 +56,7 @@ _worker: Worker | None = None
 
 
 @celery_app.task(name=TASK)
-def run_investigation(run_id: str) -> str:
+def run_investigation(run_id: str) -> str | None:
     global _worker
     if _worker is None:
         _worker = make_worker()

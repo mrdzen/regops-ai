@@ -101,6 +101,23 @@ def migrated_database_url(api_database_url: str) -> str:
     return api_database_url
 
 
+@pytest.fixture(scope="session")
+def migrated_engine(migrated_database_url: str) -> Iterator[Any]:
+    from app.db.session import make_engine
+
+    eng = make_engine(migrated_database_url)
+    yield eng
+    eng.dispose()
+
+
+@pytest.fixture
+def sessions(migrated_engine: Any) -> Any:
+    """A session factory on the migrated scratch database (`sessionmaker[Session]`)."""
+    from app.db.session import make_sessionmaker
+
+    return make_sessionmaker(migrated_engine)
+
+
 def redis_url() -> str:
     """REDIS_URL, or fail: the Redis tests always run, locally (Docker) and in CI, and never turn into skips."""
     url = os.getenv("REDIS_URL", "").strip()

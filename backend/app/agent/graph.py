@@ -49,7 +49,9 @@ from .budget import (
     check_model_call,
     check_tool_call,
     new_counters,
+    public_counters,
 )
+from .events import OnStep, Step
 from .prompts import (
     PLAN_SYSTEM,
     PROMPT_VERSION,
@@ -536,12 +538,7 @@ def build_report(state: InvestigationState, rt: Runtime) -> dict[str, Any]:
         "cause": state["cause"],
         "evidence": [e.model_dump() for e in used],
         "agent": {
-            "cycles": c["cycles"],
-            "tool_calls": c["tool_calls"],
-            "sec_requests": c["sec_requests"],
-            "input_tokens": c["input_tokens"],
-            "output_tokens": c["output_tokens"],
-            "cost_usd": str(c["cost_usd"]),
+            **public_counters(c),
             "prices_known": rt.prices.known,
             "model_calls_made": state["routing"] != "deterministic",
             "findings": state["findings"],
@@ -560,28 +557,28 @@ class RunCancelled(Exception):
     """Raised by `run_agent` when its `on_step` callback asks to stop; the steps finished so far stay checkpointed."""
 
 
-# Called after each finished node with (checkpoint step, node name, the node's state update). Returning False stops the
-# run between nodes (RunCancelled). The callback reads the update; it cannot change the state.
-OnStep = Callable[[int, str, dict[str, Any]], bool]
-
-
 def _drive(app: Any, start: InvestigationState | None, cfg: RunnableConfig, on_step: OnStep | None) -> dict[str, Any]:
     """Run the compiled graph to its end and return the final state. Without `on_step` this is `invoke`. With it the
     same graph runs through `stream`: each node's update is followed by the checkpoint that records it, whose step
-    number is the node's sequence number in the run (it continues across a resume)."""
+    number is the node's sequence number in the run (it continues across a resume) and whose values carry the
+    counters after the node."""
     if on_step is None:
         return dict(app.invoke(start, cfg))
     pending: tuple[str, dict[str, Any]] | None = None
+    values: dict[str, Any] | None = None
     for mode, chunk in app.stream(start, cfg, stream_mode=["updates", "checkpoints"]):
         if mode == "updates":
             node, update = next(iter(chunk.items()))
             pending = (node, dict(update or {}))
-        elif pending is not None:
+            continue
+        values = chunk["values"]
+        if pending is not None:
             node, update = pending
             pending = None
-            if on_step(int(chunk["metadata"]["step"]), node, update) is False:
+            counters = public_counters(values["counters"]) if values.get("counters") else {}
+            if not on_step(Step(int(chunk["metadata"]["step"]), node, update, counters)):
                 raise RunCancelled(f"stopped after {node}")
-    return dict(app.get_state(cfg).values)
+    return dict(values if values is not None else app.get_state(cfg).values)
 
 
 def run_agent(

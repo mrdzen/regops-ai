@@ -19,7 +19,7 @@ from ..services.catalog import load_catalog
 from ..services.investigations import Enqueue
 from ..worker.celery_app import enqueue as celery_enqueue
 from . import errors
-from .deps import Resources, install_visitor_cookie
+from .deps import Resources, VisitorCookieMiddleware
 from .routes import benchmarks, demo, events, health, investigations
 
 
@@ -48,7 +48,7 @@ def create_app(settings: Settings | None = None, *, enqueue: Enqueue | None = No
 
     app = FastAPI(title="RegOps AI", version="0.1.0", lifespan=lifespan)
     errors.install(app)
-    install_visitor_cookie(app)
+    app.add_middleware(VisitorCookieMiddleware)
     for module in (health, demo, investigations, events, benchmarks):
         app.include_router(module.router)
     return app

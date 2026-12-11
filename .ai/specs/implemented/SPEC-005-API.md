@@ -441,3 +441,26 @@ No fresh eval is run for this spec: it changes no answer.
   with `uv run --project backend python ...`. A test in `tests/test_layout.py` loads it against the current code.
 - `celery-types` 0.26.0 added as a dev dependency (product-owner approval); the `type: ignore[import-untyped]` on the
   Celery import is gone, so `app/` has no `type: ignore` left for Celery.
+
+### 2026-12-11 (review after Done)
+- Review gate (invariants) and a four-angle cleanup review (reuse, simplification, efficiency, altitude), at the
+  product owner's request. No invariant finding: no status or number is computed outside the pipeline, SEC is
+  reached only through `SecClient`, money stays `Decimal`, the catalog holds public inputs only.
+- Fixed:
+  - The SSE endpoint held the request's database session (one pooled connection) and a thread-pool thread for the
+    whole stream; it is now an async generator on FastAPI's `EventSourceResponse`, with a short session per poll in
+    the thread pool that reads only the status and new events. FastAPI sends the keep-alive (`SSE_KEEPALIVE_S`
+    removed).
+  - The rate limit is charged inside `start`, after the idempotency lookup and the catalog check, so a retry with
+    the same key and a refused request are not counted; both windows in one Redis pipeline.
+  - The visitor cookie is a pure ASGI middleware (no wrapping of the streamed body).
+  - All table access goes through `InvestigationRepository` (claim, events, cancel flag, replay upsert); the cancel
+    policy lives in the service; `Investigation.finish()` is the one transition to a final status;
+    `ExecutionStatus` is one `Literal` used by the model, the check constraint and the API schema.
+  - Run events: `OnStep` takes a `Step` (seq, node, update, counters); counters come from the checkpoint state
+    through `budget.public_counters` (the same view the report uses), so a resumed run's events carry full counters
+    and an internal counter cannot leak; `summarize` moved to `app/agent/events.py`, next to the nodes.
+  - Demo export and seed use one Pydantic model (`RunExport`), which also validates seed files.
+  - Status reads defer the report and inputs columns; error bodies are documented in OpenAPI; dead code removed.
+- Left as is: a `PostgresSaver` per run in the worker (one connection per run of minutes); one statement per event
+  write; the reverse-proxy client address for the IP limit is a SPEC-007 setting (uvicorn forwarded headers).

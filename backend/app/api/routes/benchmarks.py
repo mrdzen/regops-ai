@@ -8,9 +8,9 @@ from typing import Any
 from fastapi import APIRouter
 
 from ..deps import Res
-from ..errors import ApiError
+from ..errors import ERROR_RESPONSES, ApiError
 
-router = APIRouter(prefix="/api/v1")
+router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
 
 
 @router.get("/benchmarks")

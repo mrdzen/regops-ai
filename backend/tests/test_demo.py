@@ -4,32 +4,18 @@ from __future__ import annotations
 
 import json
 import uuid
-from collections.abc import Iterator
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.db.models import Investigation, RunEvent
 from app.db.repository import InvestigationRepository
-from app.db.session import make_engine, make_sessionmaker
 from app.services.demo import NotExportable, export_run, seed
 from tests.test_api import CASES, Queue, make_settings, sample_report
-
-
-@pytest.fixture(scope="module")
-def engine(migrated_database_url: str) -> Iterator[Engine]:
-    eng = make_engine(migrated_database_url)
-    yield eng
-    eng.dispose()
-
-
-@pytest.fixture
-def sessions(engine: Engine) -> sessionmaker[Session]:
-    return make_sessionmaker(engine)
 
 
 def finished_run(sessions: sessionmaker[Session], status: str = "completed") -> uuid.UUID:

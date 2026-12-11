@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 
+from app.agent.events import Step
 from app.agent.fake import ScriptedChatModel, stop_immediately, tool_call
 from app.agent.graph import RunCancelled, Runtime, run_agent
 from tests.test_agent_graph import AMEND, CASE, CONFIRMING_DOC, discrepancy, fake_baseline, runtime, unchanged
@@ -52,7 +53,7 @@ def test_streamed_run_gives_the_same_report_and_every_node_in_order(tmp_path: Pa
         flipping_runtime(tmp_path / "b"),
         run_id="r1",
         checkpointer=InMemorySaver(),
-        on_step=lambda step, node, update: seen.append((step, node)) is None,
+        on_step=lambda st: seen.append((st.seq, st.node)) is None,
     )
     assert streamed["status"] == "confirmed_correction"
     assert json.dumps(_without_timing(streamed), default=str) == json.dumps(_without_timing(plain), default=str)
@@ -67,8 +68,8 @@ def test_streamed_run_gives_the_same_report_and_every_node_in_order(tmp_path: Pa
 def test_the_update_carries_what_the_node_wrote(tmp_path: Path) -> None:
     updates: dict[str, dict[str, Any]] = {}
 
-    def keep(step: int, node: str, update: dict[str, Any]) -> bool:
-        updates[node] = update
+    def keep(st: Step) -> bool:
+        updates[st.node] = st.update
         return True
 
     run_agent(CASE, flipping_runtime(tmp_path), run_id="r2", checkpointer=InMemorySaver(), on_step=keep)
@@ -81,9 +82,9 @@ def test_returning_false_stops_between_nodes_and_keeps_the_checkpoints(tmp_path:
     saver = InMemorySaver()
     seen: list[str] = []
 
-    def stop_after_route(step: int, node: str, update: dict[str, Any]) -> bool:
-        seen.append(node)
-        return node != "route"
+    def stop_after_route(st: Step) -> bool:
+        seen.append(st.node)
+        return st.node != "route"
 
     rt = runtime(tmp_path, stop_immediately(), fake_baseline("insufficient_evidence", discrepancy()))
     with pytest.raises(RunCancelled):
@@ -95,11 +96,11 @@ def test_returning_false_stops_between_nodes_and_keeps_the_checkpoints(tmp_path:
 def test_the_deterministic_path_reports_its_four_nodes(tmp_path: Path) -> None:
     seen: list[str] = []
     rt = runtime(tmp_path, stop_immediately(), fake_baseline("no_correction_found", unchanged()))
-    run_agent(CASE, rt, run_id="r4", checkpointer=InMemorySaver(), on_step=lambda s, n, u: seen.append(n) is None)
+    run_agent(CASE, rt, run_id="r4", checkpointer=InMemorySaver(), on_step=lambda st: seen.append(st.node) is None)
     assert seen == ["baseline", "route", "final_gate", "persist"]
 
 
 def test_on_step_needs_a_checkpointer(tmp_path: Path) -> None:
     rt = runtime(tmp_path, stop_immediately(), fake_baseline("no_correction_found", unchanged()))
     with pytest.raises(ValueError, match="checkpointer"):
-        run_agent(CASE, rt, on_step=lambda s, n, u: True)
+        run_agent(CASE, rt, on_step=lambda st: True)

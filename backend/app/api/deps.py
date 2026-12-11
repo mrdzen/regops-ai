@@ -4,10 +4,11 @@ the rate limit on starting runs.
 - Resources (settings, engine, Redis client, catalog, queue) are built once by the app factory and kept on
   `app.state`; routes reach them only through these dependencies.
 - The visitor cookie holds a random id and its HMAC-SHA256 signature under `cookie_secret`, set by a middleware on
-  any response, errors included. A missing, malformed or tampered cookie gets a new id. The id scopes the run history and the per-visitor limit; it is not an access
-  control: anyone with a run's id can read that run (Q6).
-- The rate limit counts `POST /investigations` per visitor and per client address in fixed one-hour windows in Redis
-  (`INCR`, expiry set on the first hit). Over a limit the request gets 429 with `Retry-After`.
+  any response, errors included. A missing, malformed or tampered cookie gets a new id. The id scopes the run
+  history and the per-visitor limit; it is not an access control: anyone with a run's id can read that run (Q6).
+- The rate limit counts started runs per visitor and per client address in fixed one-hour windows in Redis (`INCR`,
+  expiry set on the first hit). Over a limit the request gets 429 with `Retry-After`. Behind a reverse proxy the
+  client address is the proxy's unless uvicorn trusts its forwarded headers (SPEC-007).
 """
 
 from __future__ import annotations
@@ -16,18 +17,19 @@ import hashlib
 import hmac
 import time
 import uuid
-from collections.abc import Awaitable, Callable, Iterator
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, Request, Response
 from redis import Redis
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ..config import Settings
 from ..services.catalog import CatalogEntry
-from ..services.investigations import Enqueue
+from ..services.investigations import Enqueue, Limit
 from .errors import ApiError
 
 VISITOR_COOKIE = "regops_visitor"
@@ -65,31 +67,46 @@ def sign(value: str, secret: str) -> str:
     return hmac.new(secret.encode(), value.encode(), hashlib.sha256).hexdigest()
 
 
-def install_visitor_cookie(app: FastAPI) -> None:
-    """Give every request a visitor id, and set the cookie on whatever response follows, errors included, when the
-    request did not carry a valid one (so a run started by a failing request is still the visitor's own)."""
+class VisitorCookieMiddleware:
+    """Pure ASGI middleware: gives every HTTP request a visitor id (`scope["state"]["visitor_id"]`) and, when the
+    request carried no valid cookie, adds `Set-Cookie` to whatever response follows, errors included, so a run
+    started by a failing request is still the visitor's own. It does not wrap the response body, so the SSE stream
+    passes through untouched."""
 
-    @app.middleware("http")
-    async def visitor_cookie(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        res: Resources = request.app.state.resources
-        secret = res.settings.cookie_secret
-        vid, _, sig = request.cookies.get(VISITOR_COOKIE, "").partition(".")
-        fresh = not (vid and sig and hmac.compare_digest(sig, sign(vid, secret)))
-        if fresh:
-            vid = uuid.uuid4().hex
-        request.state.visitor_id = vid
-        response = await call_next(request)
-        if fresh:
-            response.set_cookie(
-                VISITOR_COOKIE,
-                f"{vid}.{sign(vid, secret)}",
-                max_age=COOKIE_MAX_AGE,
-                httponly=True,
-                samesite="lax",
-                secure=res.settings.cookie_secure,
-                path="/",
-            )
-        return response
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        settings: Settings = scope["app"].state.resources.settings
+        secret = settings.cookie_secret
+        vid, _, sig = Request(scope).cookies.get(VISITOR_COOKIE, "").partition(".")
+        if vid and sig and hmac.compare_digest(sig, sign(vid, secret)):
+            scope.setdefault("state", {})["visitor_id"] = vid
+            await self.app(scope, receive, send)
+            return
+        vid = uuid.uuid4().hex
+        scope.setdefault("state", {})["visitor_id"] = vid
+        cookie = Response()
+        cookie.set_cookie(
+            VISITOR_COOKIE,
+            f"{vid}.{sign(vid, secret)}",
+            max_age=COOKIE_MAX_AGE,
+            httponly=True,
+            samesite="lax",
+            secure=settings.cookie_secure,
+            path="/",
+        )
+        set_cookie = [(k, v) for k, v in cookie.raw_headers if k == b"set-cookie"]
+
+        async def send_with_cookie(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                message = {**message, "headers": [*message.get("headers", []), *set_cookie]}
+            await send(message)
+
+        await self.app(scope, receive, send_with_cookie)
 
 
 def visitor_id(request: Request) -> str:
@@ -100,24 +117,31 @@ def visitor_id(request: Request) -> str:
 Visitor = Annotated[str, Depends(visitor_id)]
 
 
-def rate_limit(request: Request, visitor: Visitor, res: Res) -> None:
-    s = res.settings
-    now = time.time()
-    window = int(now // WINDOW_S)
-    retry_after = str(int(WINDOW_S - now % WINDOW_S) + 1)
-    client = request.client.host if request.client else "unknown"
-    for kind, who, limit in (
-        ("visitor", visitor, s.rate_limit_visitor_per_hour),
-        ("ip", client, s.rate_limit_ip_per_hour),
-    ):
-        key = f"{s.redis_key_prefix}:rl:{kind}:{who}:{window}"
+def rate_limiter(request: Request, visitor: Visitor, res: Res) -> Limit:
+    """The limit on starting runs, as a callable: the service calls it only once it knows the request would create
+    a run (not for an idempotent repeat or an unknown case). Both windows are counted in one Redis round trip."""
+
+    def charge() -> None:
+        s = res.settings
+        now = time.time()
+        window = int(now // WINDOW_S)
+        client = request.client.host if request.client else "unknown"
+        limits = (("visitor", visitor, s.rate_limit_visitor_per_hour), ("ip", client, s.rate_limit_ip_per_hour))
         pipe = res.redis.pipeline()
-        pipe.incr(key)
-        pipe.expire(key, WINDOW_S, nx=True)
-        count = int(pipe.execute()[0])
-        if count > limit:
-            raise ApiError(
-                429,
-                f"too many investigations started from this {kind}; try again later",
-                headers={"Retry-After": retry_after},
-            )
+        for kind, who, _ in limits:
+            key = f"{s.redis_key_prefix}:rl:{kind}:{who}:{window}"
+            pipe.incr(key)
+            pipe.expire(key, WINDOW_S, nx=True)
+        counts = pipe.execute()[::2]
+        for (kind, _, limit), count in zip(limits, counts, strict=True):
+            if int(count) > limit:
+                raise ApiError(
+                    429,
+                    f"too many investigations started from this {kind}; try again later",
+                    headers={"Retry-After": str(int(WINDOW_S - now % WINDOW_S) + 1)},
+                )
+
+    return charge
+
+
+RateLimit = Annotated[Limit, Depends(rate_limiter)]

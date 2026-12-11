@@ -6,24 +6,24 @@ from __future__ import annotations
 import json
 import time
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
 from langgraph.checkpoint.postgres import PostgresSaver
-from sqlalchemy import Engine, select, update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.agent.events import OnStep, Step, summarize
 from app.agent.fake import stop_immediately
-from app.agent.graph import OnStep, run_agent
+from app.agent.graph import run_agent
 from app.db.models import Investigation, RunEvent
 from app.db.repository import InvestigationRepository
-from app.db.session import make_engine, make_sessionmaker
 from app.pipeline.models import CASE as CASE_ADAPTER
 from app.pipeline.models import Case
-from app.services.runs import Worker, execute, summarize
+from app.services.runs import Worker, execute
 from tests.test_agent_graph import CASE, discrepancy, fake_baseline, runtime, unchanged
 from tests.test_agent_stream import flipping_runtime
 
@@ -33,18 +33,6 @@ from tests.test_agent_stream import flipping_runtime
 
 class WorkerDied(BaseException):
     """Stands for the worker process dying mid-run: not an `Exception`, so `execute` cannot catch it."""
-
-
-@pytest.fixture(scope="module")
-def engine(migrated_database_url: str) -> Iterator[Engine]:
-    eng = make_engine(migrated_database_url)
-    yield eng
-    eng.dispose()
-
-
-@pytest.fixture
-def sessions(engine: Engine) -> sessionmaker[Session]:
-    return make_sessionmaker(engine)
 
 
 def new_run(sessions: sessionmaker[Session], **values: Any) -> uuid.UUID:
@@ -161,14 +149,14 @@ def test_a_run_cancelled_while_running_stops_after_the_current_node(
     inner = agent_run(tmp_path, pg_checkpointer, "insufficient_evidence")
 
     def run(case: Case, run_id: str, on_step: OnStep) -> dict[str, Any]:
-        def step(seq: int, node: str, upd: dict[str, Any]) -> bool:
-            if node == "route":  # the visitor presses cancel while route runs
+        def step(st: Step) -> bool:
+            if st.node == "route":  # the visitor presses cancel while route runs
                 with sessions() as s:
                     s.execute(
                         update(Investigation).where(Investigation.id == uuid.UUID(run_id)).values(cancel_requested=True)
                     )
                     s.commit()
-            return on_step(seq, node, upd)
+            return on_step(st)
 
         return inner(case, run_id, step)
 
@@ -195,9 +183,9 @@ def test_a_run_whose_worker_died_resumes_without_duplicate_events(
     inner = agent_run(tmp_path, pg_checkpointer)
 
     def dies_after_route(case: Case, run_id: str, on_step: OnStep) -> dict[str, Any]:
-        def step(seq: int, node: str, upd: dict[str, Any]) -> bool:
-            ok = on_step(seq, node, upd)
-            if node == "route":
+        def step(st: Step) -> bool:
+            ok = on_step(st)
+            if st.node == "route":
                 raise WorkerDied
             return ok
 

@@ -10,6 +10,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ..db.models import ExecutionStatus
+
 ResultStatus = Literal[
     "confirmed_correction",
     "candidate_discrepancy",
@@ -18,7 +20,6 @@ ResultStatus = Literal[
     "insufficient_evidence",
     "error",
 ]
-ExecutionStatus = Literal["queued", "running", "completed", "failed", "cancelled"]
 
 
 class CreateInvestigation(BaseModel):
@@ -115,12 +116,3 @@ class Report(BaseModel):
     versions: dict[str, str]
     duration_s: float | None
     resumed: bool
-
-
-class ErrorBody(BaseModel):
-    code: str
-    message: str
-
-
-class ErrorOut(BaseModel):
-    error: ErrorBody

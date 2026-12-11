@@ -3,7 +3,7 @@ and FastAPI runs synchronous handlers in its thread pool."""
 
 from __future__ import annotations
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
 
 from ..config import get_settings
@@ -11,10 +11,10 @@ from ..config import get_settings
 
 def sqlalchemy_url(url: str) -> str:
     """`DATABASE_URL` as SQLAlchemy needs it: the psycopg 3 driver, not SQLAlchemy's default psycopg2."""
-    for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
-        if url.startswith(prefix):
-            return "postgresql+psycopg://" + url[len(prefix) :]
-    raise ValueError("DATABASE_URL must be a postgresql:// URL")
+    u = make_url(url)
+    if u.drivername not in ("postgresql", "postgres", "postgresql+psycopg"):
+        raise ValueError("DATABASE_URL must be a postgresql:// URL")
+    return u.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)
 
 
 def make_engine(url: str | None = None) -> Engine:

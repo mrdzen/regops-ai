@@ -67,7 +67,7 @@ def test_regops_worker_starts_one_celery_worker(monkeypatch):
     calls: list[list[str]] = []
     monkeypatch.setattr(celery_app, "worker_main", calls.append)
     cli.main(["worker", "--hostname", "w1"])
-    assert calls == [["worker", "--loglevel=INFO", "--concurrency=1", "--hostname", "w1"]]
+    assert calls == [["worker", "--loglevel=INFO", "--hostname", "w1"]]
 
 
 def test_regops_demo_needs_an_action(capsys):

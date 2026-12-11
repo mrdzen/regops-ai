@@ -47,6 +47,19 @@ def new_counters(started_at: float) -> Counters:
     }
 
 
+def public_counters(c: Counters) -> dict[str, int | str]:
+    """The counters a report or a run event shows, JSON-ready (cost as a decimal string); `started_at`, the budget's
+    own clock reading, stays internal."""
+    return {
+        "cycles": c["cycles"],
+        "tool_calls": c["tool_calls"],
+        "sec_requests": c["sec_requests"],
+        "input_tokens": c["input_tokens"],
+        "output_tokens": c["output_tokens"],
+        "cost_usd": str(c["cost_usd"]),
+    }
+
+
 def time_left(c: Counters, limits: Limits, now: float) -> str | None:
     if now - c["started_at"] >= limits.max_seconds:
         return f"max_seconds {limits.max_seconds:g}"

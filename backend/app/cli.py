@@ -42,7 +42,7 @@ def _serve(argv: list[str]) -> None:
 def _worker(argv: list[str]) -> None:
     from .worker.tasks import celery_app
 
-    celery_app.worker_main(["worker", "--loglevel=INFO", "--concurrency=1", *argv])
+    celery_app.worker_main(["worker", "--loglevel=INFO", *argv])  # concurrency 1 is in the Celery config
 
 
 def _demo(argv: list[str]) -> None:

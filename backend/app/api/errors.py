@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 CODES = {
@@ -24,6 +27,19 @@ class ApiError(StarletteHTTPException):
     ):
         super().__init__(status_code=status_code, detail=message, headers=headers)
         self.code = code or CODES.get(status_code, "error")
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorOut(BaseModel):
+    error: ErrorBody
+
+
+# Documents the error shape in the OpenAPI schema of every API router.
+ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {code: {"model": ErrorOut} for code in (404, 409, 422, 429, 503)}
 
 
 def _body(code: str, message: str) -> dict[str, dict[str, str]]:

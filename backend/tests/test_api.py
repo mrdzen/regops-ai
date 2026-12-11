@@ -13,13 +13,13 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import update
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.api.deps import VISITOR_COOKIE
 from app.api.main import create_app
 from app.api.schemas import Report
 from app.config import ROOT, Settings
 from app.db.models import Investigation, RunEvent
-from app.db.session import make_engine, make_sessionmaker
 from tests.conftest import redis_url
 
 CASES = {
@@ -101,12 +101,10 @@ def _post(c: TestClient, case_id: str = "P02", **headers: str) -> Any:
     return c.post("/api/v1/investigations", json={"case_id": case_id}, headers=headers)
 
 
-def _set_run(settings: Settings, run_id: str, **values: Any) -> None:
-    engine = make_engine(settings.database_url)
-    with make_sessionmaker(engine)() as s:
+def _set_run(sessions: sessionmaker[Session], run_id: str, **values: Any) -> None:
+    with sessions() as s:
         s.execute(update(Investigation).where(Investigation.id == uuid.UUID(run_id)).values(**values))
         s.commit()
-    engine.dispose()
 
 
 # --- health, catalog, benchmarks -------------------------------------------------------------------------------------
@@ -189,6 +187,34 @@ def test_the_sixth_post_in_an_hour_is_rate_limited(client: TestClient, queue: Qu
     assert len(queue.sent) == 5
 
 
+def test_a_retry_with_the_same_key_is_not_counted_by_the_rate_limit(client: TestClient, queue: Queue) -> None:
+    first = _post(client, **{"Idempotency-Key": "retry"})
+    for _ in range(9):  # well past the limit of 5: every retry answers with the first run
+        again = _post(client, **{"Idempotency-Key": "retry"})
+        assert (again.status_code, again.json()["id"]) == (200, first.json()["id"])
+    for _ in range(4):  # the first run was the only one counted
+        assert _post(client).status_code == 202
+    assert _post(client).status_code == 429
+    assert len(queue.sent) == 5
+
+
+def test_refused_requests_are_not_counted_by_the_rate_limit(client: TestClient) -> None:
+    for _ in range(6):
+        assert _post(client, "NOPE").status_code == 422
+        assert client.post("/api/v1/investigations", json={"case": "P02"}).status_code == 422
+    assert _post(client).status_code == 202
+
+
+def test_the_api_result_statuses_are_the_pipeline_statuses() -> None:
+    """`api/` may not import the pipeline, so the status Literal is repeated there; this keeps the two equal."""
+    from typing import get_args
+
+    from app.api.schemas import ResultStatus
+    from app.pipeline.models import Status
+
+    assert set(get_args(ResultStatus)) == set(get_args(Status))
+
+
 def test_the_address_limit_applies_across_visitors(settings: Settings, queue: Queue) -> None:
     app = create_app(settings.model_copy(update={"rate_limit_ip_per_hour": 2}), enqueue=queue)
     codes = []
@@ -218,10 +244,12 @@ def test_the_report_of_an_unfinished_run_is_409(client: TestClient) -> None:
     assert r.status_code == 409 and r.json()["error"]["code"] == "conflict"
 
 
-def test_the_report_of_a_completed_run_is_returned_as_stored(client: TestClient, settings: Settings) -> None:
+def test_the_report_of_a_completed_run_is_returned_as_stored(
+    client: TestClient, settings: Settings, sessions: sessionmaker[Session]
+) -> None:
     run = _post(client).json()
     report = sample_report(run["id"])
-    _set_run(settings, run["id"], execution_status="completed", report=report, result_status=report["status"])
+    _set_run(sessions, run["id"], execution_status="completed", report=report, result_status=report["status"])
     r = client.get(f"/api/v1/investigations/{run['id']}/report")
     assert r.status_code == 200
     assert r.json() == report
@@ -301,13 +329,13 @@ def sample_report(run_id: str) -> dict[str, Any]:
 # --- events (SSE) and cancel (phase 6) --------------------------------------------------------------------------------
 
 
-def _add_events(settings: Settings, run_id: str, nodes: list[str], start: int = 0) -> None:
-    engine = make_engine(settings.database_url)
-    with make_sessionmaker(engine)() as s:
-        for i, node in enumerate(nodes, start):
-            s.add(RunEvent(investigation_id=uuid.UUID(run_id), seq=i, node=node, summary={"n": i}, counters={}))
+def _add_events(sessions: sessionmaker[Session], run_id: str, nodes: list[str], start: int = 0) -> None:
+    with sessions() as s:
+        s.add_all(
+            RunEvent(investigation_id=uuid.UUID(run_id), seq=i, node=node, summary={"n": i}, counters={})
+            for i, node in enumerate(nodes, start)
+        )
         s.commit()
-    engine.dispose()
 
 
 def _read_sse(c: TestClient, run_id: str, **headers: str) -> list[dict[str, Any]]:
@@ -332,11 +360,13 @@ def fast_sse(settings: Settings) -> Settings:
     return settings.model_copy(update={"sse_poll_interval_s": 0.05, "sse_max_duration_s": 10.0})
 
 
-def test_a_finished_run_streams_every_event_then_the_end_and_closes(fast_sse: Settings, queue: Queue) -> None:
+def test_a_finished_run_streams_every_event_then_the_end_and_closes(
+    fast_sse: Settings, queue: Queue, sessions: sessionmaker[Session]
+) -> None:
     with TestClient(create_app(fast_sse, enqueue=queue)) as c:
         rid = _post(c).json()["id"]
-        _add_events(fast_sse, rid, ["baseline", "route", "final_gate", "persist"])
-        _set_run(fast_sse, rid, execution_status="completed", result_status="no_correction_found")
+        _add_events(sessions, rid, ["baseline", "route", "final_gate", "persist"])
+        _set_run(sessions, rid, execution_status="completed", result_status="no_correction_found")
         frames = _read_sse(c, rid)
     assert [(f["event"], f.get("id")) for f in frames] == [
         ("step", "0"), ("step", "1"), ("step", "2"), ("step", "3"), ("end", None),
@@ -346,28 +376,32 @@ def test_a_finished_run_streams_every_event_then_the_end_and_closes(fast_sse: Se
     assert (end["execution_status"], end["result_status"]) == ("completed", "no_correction_found")
 
 
-def test_last_event_id_resumes_after_that_event(fast_sse: Settings, queue: Queue) -> None:
+def test_last_event_id_resumes_after_that_event(
+    fast_sse: Settings, queue: Queue, sessions: sessionmaker[Session]
+) -> None:
     with TestClient(create_app(fast_sse, enqueue=queue)) as c:
         rid = _post(c).json()["id"]
-        _add_events(fast_sse, rid, ["baseline", "route", "final_gate", "persist"])
-        _set_run(fast_sse, rid, execution_status="failed")
+        _add_events(sessions, rid, ["baseline", "route", "final_gate", "persist"])
+        _set_run(sessions, rid, execution_status="failed")
         frames = _read_sse(c, rid, **{"Last-Event-ID": "1"})
     assert [f.get("id") for f in frames] == ["2", "3", None]
 
 
-def test_a_live_run_delivers_events_written_after_the_stream_opened(fast_sse: Settings, queue: Queue) -> None:
+def test_a_live_run_delivers_events_written_after_the_stream_opened(
+    fast_sse: Settings, queue: Queue, sessions: sessionmaker[Session]
+) -> None:
     import threading
 
     with TestClient(create_app(fast_sse, enqueue=queue)) as c:
         rid = _post(c).json()["id"]
-        _set_run(fast_sse, rid, execution_status="running")
+        _set_run(sessions, rid, execution_status="running")
 
         def worker() -> None:
             time.sleep(0.3)
-            _add_events(fast_sse, rid, ["baseline", "route"])
+            _add_events(sessions, rid, ["baseline", "route"])
             time.sleep(0.3)
-            _add_events(fast_sse, rid, ["final_gate", "persist"], start=2)
-            _set_run(fast_sse, rid, execution_status="completed", result_status="no_correction_found")
+            _add_events(sessions, rid, ["final_gate", "persist"], start=2)
+            _set_run(sessions, rid, execution_status="completed", result_status="no_correction_found")
 
         t = threading.Thread(target=worker)
         t.start()
@@ -388,19 +422,23 @@ def test_cancel_of_a_queued_run_cancels_it_at_once(client: TestClient) -> None:
     assert (r.json()["execution_status"], r.json()["cancel_requested"]) == ("cancelled", True)
 
 
-def test_cancel_of_a_running_run_only_raises_the_flag(client: TestClient, settings: Settings) -> None:
+def test_cancel_of_a_running_run_only_raises_the_flag(
+    client: TestClient, settings: Settings, sessions: sessionmaker[Session]
+) -> None:
     rid = _post(client).json()["id"]
-    _set_run(settings, rid, execution_status="running")
+    _set_run(sessions, rid, execution_status="running")
     r = client.post(f"/api/v1/investigations/{rid}/cancel")
     assert r.status_code == 202
     assert (r.json()["execution_status"], r.json()["cancel_requested"]) == ("running", True)
 
 
-def test_cancel_of_a_finished_run_or_a_replay_is_409(client: TestClient, settings: Settings) -> None:
+def test_cancel_of_a_finished_run_or_a_replay_is_409(
+    client: TestClient, settings: Settings, sessions: sessionmaker[Session]
+) -> None:
     done = _post(client).json()["id"]
-    _set_run(settings, done, execution_status="completed")
+    _set_run(sessions, done, execution_status="completed")
     replay = _post(client).json()["id"]
-    _set_run(settings, replay, is_replay=True)
+    _set_run(sessions, replay, is_replay=True)
     for rid in (done, replay):
         r = client.post(f"/api/v1/investigations/{rid}/cancel")
         assert r.status_code == 409 and r.json()["error"]["code"] == "conflict"

@@ -5,9 +5,10 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from ..deps import Res
+from ..errors import ERROR_RESPONSES
 from ..schemas import CaseInputs, DemoCase, DemoCaseList
 
-router = APIRouter(prefix="/api/v1")
+router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
 
 
 @router.get("/demo-cases")

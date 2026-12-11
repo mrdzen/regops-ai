@@ -5,79 +5,72 @@ number as the SSE id, then one `end` event carrying the run once it is finished,
 (about twice a second) instead of holding a broker subscription: the table is the record, so a reconnecting browser
 gets exactly what it missed by sending `Last-Event-ID`. A connection is closed after `SSE_MAX_DURATION_S`; the
 browser's EventSource reconnects on its own and resumes from the last id.
+
+The stream is an async generator served by FastAPI's `EventSourceResponse` (which also sends keep-alive comments).
+Each poll opens a short session in the thread pool and reads only the status and the new events, so an open stream
+holds neither a database connection nor a worker thread between polls.
 """
 
 from __future__ import annotations
 
-import json
+import asyncio
 import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import AsyncIterator
 from typing import Annotated
 
-from fastapi import APIRouter, Header
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, Header
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+from starlette.concurrency import run_in_threadpool
 
+from ...db.models import FINISHED
 from ...services import investigations as svc
 from ..deps import DbSession, Res
-from ..errors import ApiError
+from ..errors import ERROR_RESPONSES, ApiError
 from ..schemas import InvestigationOut, RunEventOut
 
-router = APIRouter(prefix="/api/v1/investigations")
-
-FINISHED = {"completed", "failed", "cancelled"}
+router = APIRouter(prefix="/api/v1/investigations", responses=ERROR_RESPONSES)
 
 
-def _frame(event: str, data: str, event_id: int | None = None) -> str:
-    head = f"id: {event_id}\n" if event_id is not None else ""
-    return f"{head}event: {event}\ndata: {data}\n\n"
+def existing_run(run_id: uuid.UUID, res: Res) -> uuid.UUID:
+    """404 before the stream opens; its own short session, so none stays open while streaming."""
+    with res.sessions() as s:
+        if svc.execution_status(s, run_id) is None:
+            raise ApiError(404, f"no investigation {run_id}")
+    return run_id
 
 
-@router.get("/{run_id}/events", response_class=StreamingResponse)
-def events(
-    run_id: uuid.UUID,
-    session: DbSession,
+@router.get("/{run_id}/events", response_class=EventSourceResponse)
+async def events(
+    run_id: Annotated[uuid.UUID, Depends(existing_run)],
     res: Res,
     last_event_id: Annotated[int | None, Header(ge=-1)] = None,
-) -> StreamingResponse:
-    if svc.get(session, run_id) is None:
-        raise ApiError(404, f"no investigation {run_id}")
+) -> AsyncIterator[ServerSentEvent]:
     settings = res.settings
 
-    def stream() -> Iterator[str]:
-        after = -1 if last_event_id is None else last_event_id
-        started = last_sent = time.monotonic()
-        yield f"retry: {int(settings.sse_poll_interval_s * 4000)}\n\n"
-        while True:
-            with res.sessions() as s:
-                # read the run first: a run seen finished has written all its events, so they are read below
-                run = svc.get(s, run_id)
-                batch = svc.events_after(s, run_id, after)
-                frames = [_frame("step", RunEventOut.model_validate(e).model_dump_json(), e.seq) for e in batch]
-                if batch:
-                    after = batch[-1].seq
-                end = run is None or run.execution_status in FINISHED
-                end_frame = _frame("end", InvestigationOut.model_validate(run).model_dump_json()) if run else ""
-            yield from frames
-            now = time.monotonic()
-            if frames:
-                last_sent = now
-            if end and not frames:
-                yield end_frame or _frame("end", json.dumps({"id": str(run_id)}))
-                return
-            if now - started >= settings.sse_max_duration_s:
-                return
-            if now - last_sent >= settings.sse_keepalive_s:
-                yield ": keep-alive\n\n"
-                last_sent = now
-            if not frames:
-                time.sleep(settings.sse_poll_interval_s)
+    def poll(after: int) -> tuple[bool, list[RunEventOut]]:
+        with res.sessions() as s:
+            # status first: a run seen finished has written all its events, so the read below has them all
+            done = svc.execution_status(s, run_id) in FINISHED
+            return done, [RunEventOut.model_validate(e) for e in svc.events_after(s, run_id, after)]
 
-    return StreamingResponse(
-        stream(),
-        media_type="text/event-stream",
-        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
-    )
+    def final() -> InvestigationOut:
+        with res.sessions() as s:
+            return InvestigationOut.model_validate(svc.get(s, run_id))
+
+    after = -1 if last_event_id is None else last_event_id
+    deadline = time.monotonic() + settings.sse_max_duration_s
+    yield ServerSentEvent(retry=int(settings.sse_poll_interval_s * 4000))
+    while time.monotonic() < deadline:
+        done, batch = await run_in_threadpool(poll, after)
+        for e in batch:
+            yield ServerSentEvent(data=e, event="step", id=str(e.seq))
+            after = e.seq
+        if done and not batch:
+            yield ServerSentEvent(data=await run_in_threadpool(final), event="end")
+            return
+        if not batch:
+            await asyncio.sleep(settings.sse_poll_interval_s)
 
 
 @router.post("/{run_id}/cancel", status_code=202)
