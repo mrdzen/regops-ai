@@ -6,6 +6,7 @@ import { ErrorNote, Loading } from "@/components/States";
 import { Code } from "@/components/StatusBadge";
 import { RESULTS_URL } from "@/lib/links";
 import { formatCost, orNotAvailable } from "@/lib/money";
+import { LINK } from "@/lib/utils";
 
 const STRATEGY_NAMES: Record<string, string> = {
   a: "A: deterministic pipeline",
@@ -13,6 +14,19 @@ const STRATEGY_NAMES: Record<string, string> = {
   b: "B: pipeline + one model explanation",
   c: "C: adaptive agent",
 };
+
+const COLUMNS = [
+  "Strategy",
+  "Run",
+  "Cases",
+  "Correct",
+  "Safe miss",
+  "Wrong",
+  "Exact values",
+  "Model cost",
+  "Median time per case",
+  "Gained over A",
+];
 
 function Rows({ summary }: { summary: BenchmarkSummary }) {
   return (
@@ -68,16 +82,11 @@ export function BenchmarksPage() {
             <table className="w-full text-left text-sm">
               <thead className="text-xs text-slate-500">
                 <tr>
-                  <th className="py-2 pr-3 font-medium">Strategy</th>
-                  <th className="py-2 pr-3 font-medium">Run</th>
-                  <th className="py-2 pr-3 font-medium">Cases</th>
-                  <th className="py-2 pr-3 font-medium">Correct</th>
-                  <th className="py-2 pr-3 font-medium">Safe miss</th>
-                  <th className="py-2 pr-3 font-medium">Wrong</th>
-                  <th className="py-2 pr-3 font-medium">Exact values</th>
-                  <th className="py-2 pr-3 font-medium">Model cost</th>
-                  <th className="py-2 pr-3 font-medium">Median time per case</th>
-                  <th className="py-2 font-medium">Gained over A</th>
+                  {COLUMNS.map((c) => (
+                    <th key={c} className="py-2 pr-3 font-medium last:pr-0">
+                      {c}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <Rows summary={q.data} />
@@ -96,12 +105,7 @@ export function BenchmarksPage() {
             </p>
             <p>
               Full results and method:{" "}
-              <a
-                href={RESULTS_URL}
-                className="text-sky-700 underline underline-offset-2"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={RESULTS_URL} className={LINK} target="_blank" rel="noreferrer">
                 benchmarks/eval4/RESULTS.md
               </a>
               .

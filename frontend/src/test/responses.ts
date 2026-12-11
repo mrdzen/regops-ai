@@ -41,12 +41,3 @@ export function catalogOf(doc: CatalogDoc): DemoCase[] {
     replay_run_id: c.replay_run_id ?? null,
   }));
 }
-
-/** The SSE body of a finished run: every step with its seq as id, then `end` with the run. */
-export function sseBody(events: RunEvent[], run: Investigation | null, afterSeq = -1): string {
-  const frames = events
-    .filter((e) => e.seq > afterSeq)
-    .map((e) => `id: ${e.seq}\nevent: step\ndata: ${JSON.stringify(e)}\n\n`);
-  if (run) frames.push(`event: end\ndata: ${JSON.stringify(run)}\n\n`);
-  return frames.join("");
-}

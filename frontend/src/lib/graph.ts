@@ -3,7 +3,7 @@
 import type { RunEvent } from "@/api/types";
 import { isNode, type NodeName } from "./labels";
 
-export type EdgeId = `${NodeName}->${NodeName}`;
+type EdgeId = `${NodeName}->${NodeName}`;
 
 // The agent graph's edges (backend/app/agent/graph.py). `route->final_gate` is the deterministic path (no model
 // call); `verify->plan` is the research loop.

@@ -14,7 +14,7 @@ export interface EventSourceLike {
   close(): void;
 }
 
-export type EventSourceFactory = (url: string) => EventSourceLike;
+type EventSourceFactory = (url: string) => EventSourceLike;
 
 export const EventSourceContext = createContext<EventSourceFactory>((url) => new EventSource(url));
 
@@ -24,7 +24,7 @@ export type Connection = "connecting" | "live" | "reconnecting" | "closed" | "un
 
 const CLOSED = 2;
 
-export function eventsUrl(id: string): string {
+function eventsUrl(id: string): string {
   return `/api/v1/investigations/${encodeURIComponent(id)}/events`;
 }
 
@@ -61,8 +61,10 @@ export function useRunEvents(id: string | undefined, enabled: boolean) {
 
   useEffect(() => {
     if (!enabled || !id) return;
-    const set = (patch: Partial<State>) =>
-      setState((s) => (s.id === id && s.attempt === attempt ? { ...s, ...patch } : s));
+    // Changes only this run's and this attempt's state: a late event of a closed source changes nothing.
+    const update = (change: (s: State) => Partial<State>) =>
+      setState((s) => (s.id === id && s.attempt === attempt ? { ...s, ...change(s) } : s));
+    const set = (patch: Partial<State>) => update(() => patch);
     const src = open(eventsUrl(id));
     src.onopen = () => set({ connection: "live" });
     src.onerror = () => {
@@ -75,7 +77,7 @@ export function useRunEvents(id: string | undefined, enabled: boolean) {
     };
     src.addEventListener("step", (ev) => {
       const step = JSON.parse(ev.data) as RunEvent;
-      setState((s) => (s.id === id && s.attempt === attempt ? { ...s, steps: addStep(s.steps, step) } : s));
+      update((s) => ({ steps: addStep(s.steps, step) }));
     });
     src.addEventListener("end", (ev) => {
       const run = JSON.parse(ev.data) as Investigation;

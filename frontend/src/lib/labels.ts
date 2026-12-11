@@ -1,6 +1,6 @@
 // Display labels (SPEC-006 Q5). Each table is keyed by a generated union, so a status the API adds or drops fails the
 // type check. The UI looks labels up; it never derives a status, a cause label or a stop reason.
-import type { CauseLabel, ClaimSupport, ExecutionStatus, PairLabel, ResultStatus, StopReason } from "@/api/types";
+import type { CauseLabel, ExecutionStatus, PairLabel, ResultStatus, StopReason } from "@/api/types";
 
 export const RESULT_LABELS: Record<ResultStatus, string> = {
   confirmed_correction: "Correction confirmed",
@@ -24,11 +24,6 @@ export const CAUSE_LABELS: Record<CauseLabel, string> = {
   quoted: "Quoted from the filing (wording found, support not checked)",
   cited_unverified: "Cited, not verified",
   unknown: "Cause unknown",
-};
-
-export const SUPPORT_LABELS: Record<ClaimSupport, string> = {
-  quoted: CAUSE_LABELS.quoted,
-  cited_unverified: CAUSE_LABELS.cited_unverified,
 };
 
 export const STOP_REASON_LABELS: Record<StopReason, string> = {

@@ -1,7 +1,7 @@
 // TanStack Query hooks over the API: the server state of every page.
 import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, isApiError, unwrap } from "./client";
-import type { Investigation } from "./types";
+import type { ExecutionStatus, Investigation } from "./types";
 
 // Each kind of data has its own root, so no key is a prefix of another: a run id from the URL (even "mine") never
 // meets the list's cache entry, and invalidating a run leaves its report alone.
@@ -14,7 +14,7 @@ export const keys = {
 };
 
 /** While a run is queued or running the page polls it: the event stream carries steps, not the run's status. */
-export const POLL_MS = 2000;
+const POLL_MS = 2000;
 
 /** Put a run read from another source (the stream's `end`, a cancel's answer) into the cache. A poll already in
  * flight is cancelled first, so its older answer cannot land afterwards and overwrite the newer run. */
@@ -23,8 +23,11 @@ export function putRun(qc: QueryClient, run: Investigation): void {
   qc.setQueryData(keys.run(run.id), run);
 }
 
-export function isFinal(run: Investigation | undefined): boolean {
-  return run !== undefined && ["completed", "failed", "cancelled"].includes(run.execution_status);
+const FINAL: ReadonlySet<ExecutionStatus> = new Set(["completed", "failed", "cancelled"]);
+
+/** A run that will not change any more; a queued or running one is still polled. */
+export function isFinal(run: Investigation): boolean {
+  return FINAL.has(run.execution_status);
 }
 
 export function useCases() {

@@ -25,12 +25,23 @@ export function Code({ children }: { children: string }) {
   return <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">{children}</code>;
 }
 
+/** A label with the API's raw value beside it. */
+export function Labeled({ label, code, testId }: { label: React.ReactNode; code: string; testId?: string }) {
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1.5" data-testid={testId}>
+      {label}
+      <Code>{code}</Code>
+    </span>
+  );
+}
+
 export function ResultBadge({ status }: { status: ResultStatus }) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5" data-testid="result-badge">
-      <Badge tone={RESULT_TONES[status]}>{RESULT_LABELS[status]}</Badge>
-      <Code>{status}</Code>
-    </span>
+    <Labeled
+      label={<Badge tone={RESULT_TONES[status]}>{RESULT_LABELS[status]}</Badge>}
+      code={status}
+      testId="result-badge"
+    />
   );
 }
 
@@ -42,11 +53,9 @@ export function ExecutionBadge({ status }: { status: ExecutionStatus }) {
   );
 }
 
+/** The support of a cause or of one claim: a claim's support takes the same values and labels. */
 export function CauseBadge({ label }: { label: CauseLabel }) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
-      <Badge tone={label === "quoted" ? "info" : "neutral"}>{CAUSE_LABELS[label]}</Badge>
-      <Code>{label}</Code>
-    </span>
+    <Labeled label={<Badge tone={label === "quoted" ? "info" : "neutral"}>{CAUSE_LABELS[label]}</Badge>} code={label} />
   );
 }

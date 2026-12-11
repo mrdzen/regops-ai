@@ -1,8 +1,9 @@
 // One row per received step: the node, its allowlisted summary, the counters after it and the time, grouped by
 // research cycle. The summary's shape depends on the node; a shape this UI does not know is shown as key and value.
-import type { RunEvent } from "@/api/types";
+import type { Counters, RunEvent } from "@/api/types";
 import { isNode, nodeLabel } from "@/lib/labels";
 import { formatCost } from "@/lib/money";
+import { clockTime } from "@/lib/time";
 
 const CYCLE_NODES = new Set(["plan", "act", "verify"]);
 
@@ -45,7 +46,7 @@ function Tools({ tools }: { tools: ToolEntry[] }) {
   );
 }
 
-export function Summary({ node, summary }: { node: string; summary: Record<string, unknown> }) {
+function Summary({ node, summary }: { node: string; summary: Record<string, unknown> }) {
   const entries = Object.entries(summary);
   if (entries.length === 0) return <span className="text-slate-500">—</span>;
   return (
@@ -62,12 +63,7 @@ export function Summary({ node, summary }: { node: string; summary: Record<strin
   );
 }
 
-/** "2026-12-11T09:43:26.329183+00:00" -> "09:43:26"; the full timestamp stays in the tooltip. */
-export function clockTime(ts: string): string {
-  return /T(\d{2}:\d{2}:\d{2})/.exec(ts)?.[1] ?? ts;
-}
-
-function sameCounters(a: RunEvent["counters"], b: RunEvent["counters"]): boolean {
+function sameCounters(a: Counters, b: Counters): boolean {
   return (
     a.cycles === b.cycles &&
     a.tool_calls === b.tool_calls &&
@@ -78,22 +74,30 @@ function sameCounters(a: RunEvent["counters"], b: RunEvent["counters"]): boolean
   );
 }
 
-function groupOf(s: RunEvent, seenCycle: boolean): string {
-  if (CYCLE_NODES.has(s.node)) return `Research cycle ${s.counters.cycles}`;
-  return seenCycle ? "Report" : "Baseline and routing";
+interface Row {
+  step: RunEvent;
+  countersChanged: boolean; // the counters differ from the previous step's (always true for the first step)
+}
+
+/** Consecutive steps under one title: the steps before the first research cycle, each cycle, then the report. */
+function groupSteps(steps: RunEvent[]): { title: string; rows: Row[] }[] {
+  const groups: { title: string; rows: Row[] }[] = [];
+  let seenCycle = false;
+  steps.forEach((step, i) => {
+    const inCycle = CYCLE_NODES.has(step.node);
+    seenCycle ||= inCycle;
+    const title = inCycle ? `Research cycle ${step.counters.cycles}` : seenCycle ? "Report" : "Baseline and routing";
+    const before = steps[i - 1];
+    const row = { step, countersChanged: !before || !sameCounters(before.counters, step.counters) };
+    const last = groups.at(-1);
+    if (last?.title === title) last.rows.push(row);
+    else groups.push({ title, rows: [row] });
+  });
+  return groups;
 }
 
 export function StepList({ steps, deterministic }: { steps: RunEvent[]; deterministic: boolean }) {
   if (steps.length === 0) return <p className="text-sm text-slate-500">No steps received yet.</p>;
-  const groups: { title: string; steps: RunEvent[] }[] = [];
-  let seenCycle = false;
-  for (const s of steps) {
-    if (CYCLE_NODES.has(s.node)) seenCycle = true;
-    const title = groupOf(s, seenCycle);
-    const g = groups.at(-1);
-    if (g && g.title === title) g.steps.push(s);
-    else groups.push({ title, steps: [s] });
-  }
   return (
     <div className="space-y-4" data-testid="step-list">
       {deterministic && (
@@ -102,42 +106,34 @@ export function StepList({ steps, deterministic }: { steps: RunEvent[]; determin
           deterministic path.
         </p>
       )}
-      {groups.map((g) => (
-        <section key={`${g.title}-${g.steps[0]?.seq}`}>
+      {groupSteps(steps).map((g) => (
+        <section key={`${g.title}-${g.rows[0]?.step.seq}`}>
           <h3 className="mb-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{g.title}</h3>
           <ol className="divide-y divide-slate-100 rounded-md border border-slate-200 bg-white">
-            {g.steps.map((s) => {
-              const before = steps[steps.indexOf(s) - 1];
-              const changed = !before || !sameCounters(before.counters, s.counters);
-              return (
-                <li
-                  key={s.seq}
-                  className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-1 p-2 text-sm sm:grid-cols-[2.5rem_9rem_1fr]"
-                  data-testid="step"
-                >
-                  <span className="font-mono text-xs text-slate-400">#{s.seq}</span>
-                  <span className={isNode(s.node) ? "font-medium" : "font-mono text-xs"}>
-                    {nodeLabel(s.node)}{" "}
-                    <time
-                      className="text-[11px] font-normal text-slate-400"
-                      dateTime={s.created_at}
-                      title={s.created_at}
-                    >
-                      {clockTime(s.created_at)}
-                    </time>
-                  </span>
-                  <div className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
-                    <Summary node={s.node} summary={s.summary} />
-                    {changed && (
-                      <p className="text-[11px] text-slate-400" data-testid="counters">
-                        cycles {s.counters.cycles} · tools {s.counters.tool_calls} · SEC {s.counters.sec_requests} ·
-                        tokens {s.counters.input_tokens}/{s.counters.output_tokens} · {formatCost(s.counters.cost_usd)}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
+            {g.rows.map(({ step: s, countersChanged }) => (
+              <li
+                key={s.seq}
+                className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-1 p-2 text-sm sm:grid-cols-[2.5rem_9rem_1fr]"
+                data-testid="step"
+              >
+                <span className="font-mono text-xs text-slate-400">#{s.seq}</span>
+                <span className={isNode(s.node) ? "font-medium" : "font-mono text-xs"}>
+                  {nodeLabel(s.node)}{" "}
+                  <time className="text-[11px] font-normal text-slate-400" dateTime={s.created_at} title={s.created_at}>
+                    {clockTime(s.created_at)}
+                  </time>
+                </span>
+                <div className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
+                  <Summary node={s.node} summary={s.summary} />
+                  {countersChanged && (
+                    <p className="text-[11px] text-slate-400" data-testid="counters">
+                      cycles {s.counters.cycles} · tools {s.counters.tool_calls} · SEC {s.counters.sec_requests} ·
+                      tokens {s.counters.input_tokens}/{s.counters.output_tokens} · {formatCost(s.counters.cost_usd)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
           </ol>
         </section>
       ))}

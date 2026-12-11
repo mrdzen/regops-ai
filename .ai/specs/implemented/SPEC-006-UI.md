@@ -486,3 +486,8 @@ SPEC-005 API and worker tests.
   they change and stacks on narrow screens; the comparison row is named "Number comparison (before evidence)"; a
   running run shows its last finished step and counters; a missing fact is one line; "Open replay" is the primary
   action and the live-run note is shown once; "Your runs" shows case titles and short UTC times.
+- 2026-12-11: Readability review, no behaviour change: removed dead code (the `lucide-react` dependency, `sseBody`,
+  the `ghost` button variant, unused type aliases, `SUPPORT_LABELS`: a claim's support uses the cause labels and
+  badge); one `isFinal` for "still running"; time helpers in `lib/time.ts`; `CaseInputsList` and a `Field` row in
+  their own files; a shared link class and a `Labeled` label-with-code chip; the step list groups its steps in one
+  pass; the live-run start keeps one `retryKey` instead of a key and a flag.

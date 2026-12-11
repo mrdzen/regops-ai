@@ -5,17 +5,18 @@ import { isApiError } from "@/api/client";
 import { type Connection, useRunEvents } from "@/api/events";
 import { isFinal, useCancelRun, useCases, useReport, useRun } from "@/api/queries";
 import type { DemoCase, Investigation, Report, RunEvent } from "@/api/types";
-import { CaseInputsList } from "@/components/CaseCard";
+import { CaseInputsList } from "@/components/CaseInputsList";
 import { AnswerSummary, ReportPanel } from "@/components/ReportPanel";
 import { RunGraph } from "@/components/RunGraph";
 import { ErrorNote, Loading } from "@/components/States";
 import { ExecutionBadge, ResultBadge } from "@/components/StatusBadge";
-import { clockTime, StepList } from "@/components/StepList";
+import { StepList } from "@/components/StepList";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { graphState } from "@/lib/graph";
 import { nodeLabel } from "@/lib/labels";
 import { formatCost } from "@/lib/money";
+import { clockTime, day } from "@/lib/time";
 import { NotFoundPage } from "./NotFoundPage";
 
 const CONNECTION_TEXT: Record<Connection, string> = {
@@ -25,10 +26,6 @@ const CONNECTION_TEXT: Record<Connection, string> = {
   closed: "all steps received",
   unavailable: "updates unavailable",
 };
-
-function day(ts: string | null): string {
-  return ts ? ts.slice(0, 10) : "unknown date";
-}
 
 function Header({
   run,
@@ -44,7 +41,6 @@ function Header({
   onRetry: () => void;
 }) {
   const cancel = useCancelRun(run.id);
-  const active = run.execution_status === "queued" || run.execution_status === "running";
   return (
     <header className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -72,7 +68,7 @@ function Header({
       {report && <AnswerSummary report={report} inputs={item?.inputs} />}
       {item && <p className="text-sm text-slate-600">{item.description}</p>}
       {item && <CaseInputsList inputs={item.inputs} />}
-      {active && !run.is_replay && (
+      {!isFinal(run) && !run.is_replay && (
         <div className="flex items-center gap-3">
           {run.cancel_requested ? (
             <Button variant="destructive" size="sm" disabled>
@@ -131,10 +127,11 @@ export function RunPage() {
   const report = useReport(id, completed);
   const graph = useMemo(() => graphState(steps), [steps]);
 
-  if (!r && run.isError && (isApiError(run.error, 404) || isApiError(run.error, 422)))
-    return <NotFoundPage what="run" />;
-  if (!r && run.isError) return <ErrorNote message={run.error.message} onRetry={() => void run.refetch()} />;
-  if (!r) return <Loading what="the run" />;
+  if (!r) {
+    if (!run.isError) return <Loading what="the run" />;
+    if (isApiError(run.error, 404) || isApiError(run.error, 422)) return <NotFoundPage what="run" />;
+    return <ErrorNote message={run.error.message} onRetry={() => void run.refetch()} />;
+  }
 
   const item = cases.data?.find((c) => c.case_id === r.case_id);
   const running = !isFinal(r);

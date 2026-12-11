@@ -46,9 +46,6 @@ function toNodes(graph: GraphState): Node[] {
       width: W,
       height: H,
       handles: HANDLES,
-      draggable: false,
-      connectable: false,
-      selectable: false,
       className: ["rg-node", visited ? "rg-visited" : "rg-idle", last ? "rg-last" : ""].join(" "),
       style: {
         width: W,
@@ -79,7 +76,6 @@ function toEdges(graph: GraphState): Edge[] {
       target,
       label: loop && graph.cycles > 0 ? `cycles: ${graph.cycles}` : id === "route->final_gate" ? "no model" : undefined,
       type: loop ? "smoothstep" : "default",
-      animated: false,
       markerEnd: { type: MarkerType.ArrowClosed, color: taken ? "#0369a1" : "#cbd5e1" },
       style: { stroke: taken ? "#0369a1" : "#cbd5e1", strokeWidth: taken ? 2 : 1 },
       className: taken ? "rg-edge-taken" : "rg-edge",

@@ -8,7 +8,6 @@ import {
   PAIR_LABELS,
   RESULT_LABELS,
   STOP_REASON_LABELS,
-  SUPPORT_LABELS,
 } from "./labels";
 
 type Prop = { enum?: string[]; anyOf?: { enum?: string[] }[] };
@@ -26,11 +25,14 @@ describe("labels cover exactly the API's values", () => {
     ["Report", "status", RESULT_LABELS],
     ["InvestigationOut", "execution_status", EXECUTION_LABELS],
     ["Cause", "label", CAUSE_LABELS],
-    ["Claim", "support", SUPPORT_LABELS],
     ["Report", "stop_reason", STOP_REASON_LABELS],
     ["Comparison", "pair_label", PAIR_LABELS],
   ])("%s.%s", (model, prop, table) => {
     expect(Object.keys(table).sort()).toEqual([...enumOf(model, prop)].sort());
+  });
+
+  it("labels a claim's support with the cause labels", () => {
+    for (const support of enumOf("Claim", "support")) expect(Object.keys(CAUSE_LABELS)).toContain(support);
   });
 
   it("uses the product owner's wording (Q5)", () => {

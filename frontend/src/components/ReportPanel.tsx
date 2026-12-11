@@ -1,12 +1,13 @@
 // The agent report as the API returned it. Nothing here computes a status, a number, a delta or a cause label:
 // values are the report's decimal strings, formatted as text; filing and model text is rendered as plain text.
 import type { CaseInputs, Claim, Evidence, FactSummary, Report } from "@/api/types";
-import { PAIR_LABELS, STOP_REASON_LABELS, SUPPORT_LABELS } from "@/lib/labels";
+import { PAIR_LABELS, STOP_REASON_LABELS } from "@/lib/labels";
 import { formatCost, formatMoney, NOT_AVAILABLE, orNotAvailable } from "@/lib/money";
 import { filingUrl } from "@/lib/sec";
+import { cn, LINK } from "@/lib/utils";
+import { Field } from "./Field";
 import { SecLink } from "./SecLink";
-import { CauseBadge, Code, ResultBadge } from "./StatusBadge";
-import { Badge } from "./ui/badge";
+import { CauseBadge, Code, Labeled, ResultBadge } from "./StatusBadge";
 
 function Section({ title, children, testId }: { title: string; children: React.ReactNode; testId?: string }) {
   return (
@@ -41,16 +42,14 @@ function Fact({ title, fact, inputs }: { title: string; fact: FactSummary | null
       <p className="text-xs text-slate-500">{title}</p>
       <p className="text-lg font-semibold tabular-nums">{formatMoney(fact.value, inputs?.unit)}</p>
       <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2 text-xs">
-        <dt className="text-slate-500">Form</dt>
-        <dd>{fact.form}</dd>
-        <dt className="text-slate-500">Filed</dt>
-        <dd>{fact.filed}</dd>
-        <dt className="text-slate-500">Accession</dt>
-        <dd>
+        <Field label="Form">{fact.form}</Field>
+        <Field label="Filed">{fact.filed}</Field>
+        <Field label="Accession">
           <Accession cik={inputs?.cik} accession={fact.accession} />
-        </dd>
-        <dt className="text-slate-500">Concept</dt>
-        <dd className="font-mono break-all">{fact.concept}</dd>
+        </Field>
+        <Field label="Concept" className="font-mono break-all">
+          {fact.concept}
+        </Field>
       </dl>
     </div>
   );
@@ -113,7 +112,7 @@ function timeline(report: Report): Dated[] {
     out.push({ date: e.filed, what: "Evidence filing", accession: e.accession });
   }
   out.push({ date: report.as_of, what: "Cutoff: filings filed on or before this date" });
-  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function ClaimItem({ claim }: { claim: Claim }) {
@@ -130,8 +129,7 @@ function ClaimItem({ claim }: { claim: Claim }) {
         </p>
       )}
       <p className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-        <Badge tone={claim.support === "quoted" ? "info" : "neutral"}>{SUPPORT_LABELS[claim.support]}</Badge>
-        <Code>{claim.support}</Code>
+        <CauseBadge label={claim.support} />
         cites {claim.evidence_ids.join(", ")}
       </p>
     </li>
@@ -159,18 +157,22 @@ function EvidenceItem({ e }: { e: Evidence }) {
   );
 }
 
-function List({ items, empty }: { items: string[]; empty: string }) {
-  if (items.length === 0) return <p className="text-sm text-slate-500">{empty}</p>;
+/** A list of texts under an optional title. Empty, it shows `empty`, or nothing when there is none. */
+function List({ items, title, empty }: { items: string[]; title?: string; empty?: string }) {
+  if (items.length === 0) return empty ? <p className="text-sm text-slate-500">{empty}</p> : null;
   return (
-    <ul className="list-disc space-y-1 pl-5 text-sm">
-      {items.map((x, i) => (
-        <li key={i}>{x}</li>
-      ))}
-    </ul>
+    <>
+      {title && <p className="text-xs font-medium text-slate-600">{title}</p>}
+      <ul className="list-disc space-y-1 pl-5 text-sm">
+        {items.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </>
   );
 }
 
-export function downloadHref(report: Report): string {
+function downloadHref(report: Report): string {
   return `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(report, null, 1))}`;
 }
 
@@ -202,18 +204,15 @@ export function ReportPanel({ report, inputs }: { report: Report; inputs: CaseIn
           <Fact title="Revised" fact={c.revised} inputs={inputs} />
         </div>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-slate-500">Difference (revised − original)</dt>
-          <dd className="font-semibold tabular-nums" data-testid="delta">
-            {formatMoney(c.delta, inputs?.unit)}
-          </dd>
-          <dt className="text-slate-500">Sources</dt>
-          <dd>
-            {PAIR_LABELS[c.pair_label]} <Code>{c.pair_label}</Code>
-          </dd>
-          <dt className="text-slate-500">Number comparison (before evidence)</dt>
-          <dd>
+          <Field label="Difference (revised − original)" className="font-semibold tabular-nums">
+            <span data-testid="delta">{formatMoney(c.delta, inputs?.unit)}</span>
+          </Field>
+          <Field label="Sources">
+            <Labeled label={PAIR_LABELS[c.pair_label]} code={c.pair_label} />
+          </Field>
+          <Field label="Number comparison (before evidence)">
             <Code>{c.status}</Code> {c.reason}
-          </dd>
+          </Field>
         </dl>
       </Section>
 
@@ -271,18 +270,8 @@ export function ReportPanel({ report, inputs }: { report: Report; inputs: CaseIn
 
       <Section title="Limits of this answer">
         <List items={report.limitations} empty="No limitation recorded." />
-        {cause.missing_evidence.length > 0 && (
-          <>
-            <p className="text-xs font-medium text-slate-600">Missing evidence (as the model listed it)</p>
-            <List items={cause.missing_evidence} empty="" />
-          </>
-        )}
-        {cause.model_limitations.length > 0 && (
-          <>
-            <p className="text-xs font-medium text-slate-600">Limitations (as the model listed them)</p>
-            <List items={cause.model_limitations} empty="" />
-          </>
-        )}
+        <List items={cause.missing_evidence} title="Missing evidence (as the model listed it)" />
+        <List items={cause.model_limitations} title="Limitations (as the model listed them)" />
         {cause.removed_claims.length > 0 && (
           <div data-testid="removed-claims">
             <p className="text-xs font-medium text-slate-600">Removed claims</p>
@@ -299,9 +288,7 @@ export function ReportPanel({ report, inputs }: { report: Report; inputs: CaseIn
         <p className="text-sm" data-testid="stop-reason">
           Stop reason:{" "}
           {report.stop_reason ? (
-            <>
-              {STOP_REASON_LABELS[report.stop_reason]} <Code>{report.stop_reason}</Code>
-            </>
+            <Labeled label={STOP_REASON_LABELS[report.stop_reason]} code={report.stop_reason} />
           ) : (
             NOT_AVAILABLE
           )}
@@ -311,34 +298,28 @@ export function ReportPanel({ report, inputs }: { report: Report; inputs: CaseIn
 
       <Section title="Run">
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-slate-500">Model calls</dt>
-          <dd>{a.model_calls_made ? "yes" : "none (deterministic path)"}</dd>
-          <dt className="text-slate-500">Research cycles</dt>
-          <dd>{a.cycles}</dd>
-          <dt className="text-slate-500">Tool calls</dt>
-          <dd>{a.tool_calls}</dd>
-          <dt className="text-slate-500">SEC requests by the agent</dt>
-          <dd>{a.sec_requests}</dd>
-          <dt className="text-slate-500">Tokens in / out</dt>
-          <dd>
+          <Field label="Model calls">{a.model_calls_made ? "yes" : "none (deterministic path)"}</Field>
+          <Field label="Research cycles">{a.cycles}</Field>
+          <Field label="Tool calls">{a.tool_calls}</Field>
+          <Field label="SEC requests by the agent">{a.sec_requests}</Field>
+          <Field label="Tokens in / out">
             {a.input_tokens} / {a.output_tokens}
-          </dd>
-          <dt className="text-slate-500">Model cost</dt>
-          <dd>
+          </Field>
+          <Field label="Model cost">
             {formatCost(a.cost_usd)}
             {!a.prices_known && " (at ceiling prices)"}
-          </dd>
-          <dt className="text-slate-500">{report.resumed ? "Last attempt duration" : "Duration"}</dt>
-          <dd data-testid="duration">{orNotAvailable(report.duration_s, " s")}</dd>
-          <dt className="text-slate-500">Versions</dt>
-          <dd className="font-mono text-xs">
+          </Field>
+          <Field label={report.resumed ? "Last attempt duration" : "Duration"}>
+            <span data-testid="duration">{orNotAvailable(report.duration_s, " s")}</span>
+          </Field>
+          <Field label="Versions" className="font-mono text-xs">
             graph {report.versions.graph} · prompt {report.versions.prompt} · model {report.versions.model}
-          </dd>
+          </Field>
         </dl>
         <a
           href={downloadHref(report)}
           download={`${report.case_id}-${report.run_id}.json`}
-          className="inline-block text-sm text-sky-700 underline underline-offset-2"
+          className={cn("inline-block text-sm", LINK)}
         >
           Download JSON
         </a>
