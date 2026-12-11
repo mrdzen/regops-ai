@@ -126,14 +126,16 @@ configuration:
   1. pushes the two images to GHCR under the commit sha and `latest` (the job's own `GITHUB_TOKEN` with
      `packages: write`);
   2. copies `compose.prod.yml` to `/srv/regops/` over SSH;
-  3. runs `IMAGE_TAG=<sha> docker compose pull && docker compose up -d --wait` there, then `docker image prune -f`;
+  3. logs the server in to GHCR with the job's own short-lived token, writes `IMAGE_TAG=<sha>` into the server's
+     `.env`, runs `docker compose pull` and `docker compose up -d --wait` there, then logs out and prunes old images;
   4. requests `https://regops.mrdzen.com/health` until it answers 200 with the status `ok` (through Cloudflare, the
      visitor's path), and fails after a minute.
 - SSH is the runner's own `ssh` and `scp` with three environment secrets: `DEPLOY_HOST`, `DEPLOY_SSH_KEY`,
   `DEPLOY_KNOWN_HOSTS`. No third-party action gets the key.
 - The workflow's `concurrency` stops cancelling runs on `main` (it still cancels superseded PR runs), and `deploy`
   has its own group, so two deploys never overlap and none is cut off halfway.
-- The GHCR packages are public, so the server pulls without a token. They hold only code from the public repository.
+- The server pulls with the job's token, so the GHCR packages work whether private or public and nobody has to
+  change a package setting. They hold only code from the public repository, so making them public later is safe.
 
 ### Who can deploy
 
@@ -211,8 +213,8 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
   shows only 22 and 443; password login over SSH is off.
 
 ### Phase 3: Automatic deploy
-- 3.1 The `deploy` job. The first run happens when this spec's PR is merged; the two GHCR packages are then made
-  public once (a package setting, done by the product owner), and the job is re-run.
+- 3.1 The `deploy` job. The first run happens when this spec's PR is merged, so the product owner's steps of
+  Phase 2.3 must be finished before the merge.
 - Checks: the job is green; `docker compose ps` on the server shows every service healthy and the image tags equal
   to the merged commit; a PR from a branch shows `deploy` skipped.
 
@@ -247,8 +249,8 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
 | Phase | Status | Date | Notes |
 |---|---|---|---|
 | 1. Images and the production stack | Done | 2026-12-11 | `deploy/smoke.sh` passes locally; 915 tests pass, 0 skipped (`fixtures/raw/` present) |
-| 2. The server | Not started | | |
-| 3. Automatic deploy | Not started | | |
+| 2. The server | In progress | 2026-12-11 | 2.1 and 2.2 done; 2.3 (certificate, OpenAI key, `.env` values) is the product owner's |
+| 3. Automatic deploy | In progress | 2026-12-11 | The job is written; its first run is the merge of this PR |
 | 4. Launch checks | Not started | | |
 | 5. Documents | Not started | | |
 
@@ -286,3 +288,11 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
   - nginx resolves `api` through Docker's DNS on every request, so a re-created API container needs no nginx reload.
   - The web image builds with `vite build` only; the type check stays in the CI job `frontend`.
   - The harness test reads `compose.prod.yml` as text: PyYAML is only a transitive dependency.
+- Phase 2.1 and 2.2 done: `deploy/setup-server.sh` ran on the server (Docker 29.10 with Compose 5.8, 2 GB of swap,
+  `ufw` with 22 and 443 only, the user `deploy` without `sudo`, `/srv/regops/.env` with generated secrets);
+  password login over SSH was already off. The GitHub environment `production` is limited to `main` and holds
+  `DEPLOY_HOST`, `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`; the local private key is deleted. `docs/DEPLOYMENT.md`
+  is the runbook.
+- Phase 3 written: the `deploy` job. Changed from the first design: the server pulls with the job's token instead
+  of public packages, and `IMAGE_TAG` and `COMPOSE_FILE` live in the server's `.env`, so plain `docker compose`
+  commands work there. The job `images` is green on the PR.

@@ -137,3 +137,58 @@ jobs:
 
       - name: Build the images and check the production stack
         run: deploy/smoke.sh
+
+  # Publishes the two images and updates the server (SPEC-007). Only for a push to main, after every check; the
+  # address and the SSH key are secrets of the environment `production`, which only runs from main can read.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, frontend, images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    env:
+      TAG: ${{ github.sha }}
+      BACKEND: ghcr.io/mrdzen/regops-ai-backend
+      WEB: ghcr.io/mrdzen/regops-ai-web
+      SERVER: deploy@${{ secrets.DEPLOY_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and push the images
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -q -f backend/Dockerfile -t "$BACKEND:$TAG" -t "$BACKEND:latest" .
+          docker build -q -f frontend/Dockerfile -t "$WEB:$TAG" -t "$WEB:latest" .
+          docker push -q --all-tags "$BACKEND"
+          docker push -q --all-tags "$WEB"
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      # The server pulls with this job's short-lived token and forgets it afterwards. IMAGE_TAG is kept in the
+      # server's .env, so a later `docker compose` command there addresses the same version.
+      - name: Update the stack on the server
+        run: |
+          scp -q compose.prod.yml "$SERVER:/srv/regops/compose.prod.yml"
+          echo "${{ secrets.GITHUB_TOKEN }}" | ssh "$SERVER" "docker login ghcr.io -u '${{ github.actor }}' --password-stdin" > /dev/null
+          ssh "$SERVER" "set -e; cd /srv/regops
+            sed -i '/^IMAGE_TAG=/d' .env && echo 'IMAGE_TAG=$TAG' >> .env
+            docker compose pull -q
+            docker compose up -d --wait --remove-orphans
+            docker logout ghcr.io > /dev/null
+            docker image prune -af > /dev/null"
+
+      # Through Cloudflare, the way a visitor comes.
+      - name: Check the public health endpoint
+        run: |
+          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors https://regops.mrdzen.com/health | grep -q '"status":"ok"'
