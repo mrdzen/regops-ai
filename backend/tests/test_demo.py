@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.db.models import Investigation, RunEvent
 from app.db.repository import InvestigationRepository
 from app.services.demo import NotExportable, export_run, seed
-from tests.test_api import CASES, Queue, make_settings, sample_report
+from tests.test_api import CASES, COUNTERS, Queue, make_settings, sample_report
 
 
 def finished_run(sessions: sessionmaker[Session], status: str = "completed") -> uuid.UUID:
@@ -28,7 +28,11 @@ def finished_run(sessions: sessionmaker[Session], status: str = "completed") -> 
         run.report, run.result_status = rep, rep["status"]
         run.cost_usd, run.model_label = Decimal("0.011000"), "live"
         for i, node in enumerate(["baseline", "route", "final_gate", "persist"]):
-            s.add(RunEvent(investigation_id=run.id, seq=i, node=node, summary={"i": i}, counters={"tool_calls": i}))
+            s.add(
+                RunEvent(
+                    investigation_id=run.id, seq=i, node=node, summary={"i": i}, counters={**COUNTERS, "tool_calls": i}
+                )
+            )
         s.commit()
         return run.id
 

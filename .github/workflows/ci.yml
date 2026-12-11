@@ -80,3 +80,48 @@ jobs:
       # fixtures/raw/ is gitignored, so fixture-backed tests skip here; -rs prints each skip reason.
       - name: Run tests
         run: uv run pytest -q -rs
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The TypeScript types are generated from openapi.json, which a backend test keeps equal to the API's schema.
+      - name: Check the generated API types are up to date
+        run: pnpm gen:api && git diff --exit-code -- src/api/schema.d.ts
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Unit and component tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      # The built app with the API mocked (page.route and the SSE stub in e2e/); no backend, SEC or model.
+      - name: Browser tests
+        run: pnpm e2e

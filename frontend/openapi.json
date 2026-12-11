@@ -1,0 +1,1938 @@
+{
+  "components": {
+    "schemas": {
+      "AdrThreshold": {
+        "additionalProperties": true,
+        "properties": {
+          "false_confirmations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "False Confirmations",
+            "type": "array"
+          },
+          "insufficient_evidence": {
+            "title": "Insufficient Evidence",
+            "type": "integer"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "triggered": {
+            "title": "Triggered",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "n",
+          "insufficient_evidence",
+          "false_confirmations",
+          "triggered"
+        ],
+        "title": "AdrThreshold",
+        "type": "object"
+      },
+      "AgentInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "string"
+          },
+          "cycles": {
+            "title": "Cycles",
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "model_calls_made": {
+            "title": "Model Calls Made",
+            "type": "boolean"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "prices_known": {
+            "title": "Prices Known",
+            "type": "boolean"
+          },
+          "sec_requests": {
+            "title": "Sec Requests",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "title": "Tool Calls",
+            "type": "integer"
+          },
+          "tool_log": {
+            "items": {
+              "$ref": "#/components/schemas/ToolCall"
+            },
+            "title": "Tool Log",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cycles",
+          "tool_calls",
+          "sec_requests",
+          "input_tokens",
+          "output_tokens",
+          "cost_usd",
+          "prices_known",
+          "model_calls_made",
+          "findings",
+          "tool_log"
+        ],
+        "title": "AgentInfo",
+        "type": "object"
+      },
+      "BaselineDiff": {
+        "additionalProperties": true,
+        "properties": {
+          "gained": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Gained",
+            "type": "array"
+          },
+          "lost": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Lost",
+            "type": "array"
+          },
+          "new_wrong": {
+            "items": {
+              "type": "string"
+            },
+            "title": "New Wrong",
+            "type": "array"
+          }
+        },
+        "required": [
+          "gained",
+          "lost",
+          "new_wrong"
+        ],
+        "title": "BaselineDiff",
+        "type": "object"
+      },
+      "BenchmarkSummary": {
+        "additionalProperties": true,
+        "properties": {
+          "adr_threshold": {
+            "$ref": "#/components/schemas/AdrThreshold"
+          },
+          "against_baseline": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BaselineDiff"
+            },
+            "title": "Against Baseline",
+            "type": "object"
+          },
+          "baseline": {
+            "title": "Baseline",
+            "type": "string"
+          },
+          "criterion": {
+            "$ref": "#/components/schemas/Criterion"
+          },
+          "expected_confirmed": {
+            "title": "Expected Confirmed",
+            "type": "integer"
+          },
+          "runs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RunScore"
+            },
+            "title": "Runs",
+            "type": "object"
+          },
+          "strategies": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Strategies",
+            "type": "object"
+          }
+        },
+        "required": [
+          "baseline",
+          "expected_confirmed",
+          "strategies",
+          "runs",
+          "against_baseline",
+          "adr_threshold",
+          "criterion"
+        ],
+        "title": "BenchmarkSummary",
+        "type": "object"
+      },
+      "CaseInputs": {
+        "description": "The public inputs of a catalog case, as the UI shows them.",
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "cik": {
+            "title": "Cik",
+            "type": "string"
+          },
+          "concept_hint": {
+            "title": "Concept Hint",
+            "type": "string"
+          },
+          "period": {
+            "additionalProperties": true,
+            "title": "Period",
+            "type": "object"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cik",
+          "concept_hint",
+          "period",
+          "unit",
+          "as_of"
+        ],
+        "title": "CaseInputs",
+        "type": "object"
+      },
+      "Cause": {
+        "additionalProperties": false,
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "label": {
+            "enum": [
+              "quoted",
+              "cited_unverified",
+              "unknown"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "missing_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Evidence",
+            "type": "array"
+          },
+          "model_limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Model Limitations",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "removed_claims": {
+            "items": {
+              "$ref": "#/components/schemas/RemovedClaim"
+            },
+            "title": "Removed Claims",
+            "type": "array"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "label",
+          "summary",
+          "claims",
+          "removed_claims",
+          "missing_evidence",
+          "model_limitations",
+          "note"
+        ],
+        "title": "Cause",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "description": "A cause claim kept by the citation gate (`agent.graph.gate_claims`). `quoted` when code found its quote in a\ncited passage; otherwise `cited_unverified`, with `quote` set to None, the reason in `quote_check` and the\nmodel's text in `rejected_quote` (both keys exist only on such a claim).",
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "quote_check": {
+            "anyOf": [
+              {
+                "enum": [
+                  "missing",
+                  "too_short",
+                  "too_long",
+                  "not_found"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Check"
+          },
+          "rejected_quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejected Quote"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          },
+          "support": {
+            "enum": [
+              "quoted",
+              "cited_unverified"
+            ],
+            "title": "Support",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement",
+          "evidence_ids",
+          "quote",
+          "support"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Comparison": {
+        "additionalProperties": false,
+        "description": "Baseline A's comparison of the original and the revised fact (E3), as the decision used it.",
+        "properties": {
+          "delta": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta"
+          },
+          "original": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pair_label": {
+            "enum": [
+              "independent",
+              "correction_table_only",
+              "n/a"
+            ],
+            "title": "Pair Label",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "revised": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "confirmed_correction",
+              "candidate_discrepancy",
+              "no_correction_found",
+              "not_comparable",
+              "insufficient_evidence",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason",
+          "original",
+          "revised",
+          "delta",
+          "pair_label"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
+      "Counters": {
+        "additionalProperties": false,
+        "description": "The public budget counters of a run (`agent.budget.public_counters`); cost is a decimal string.",
+        "properties": {
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "string"
+          },
+          "cycles": {
+            "title": "Cycles",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "sec_requests": {
+            "title": "Sec Requests",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "title": "Tool Calls",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cycles",
+          "tool_calls",
+          "sec_requests",
+          "input_tokens",
+          "output_tokens",
+          "cost_usd"
+        ],
+        "title": "Counters",
+        "type": "object"
+      },
+      "CreateInvestigation": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "title": "Case Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id"
+        ],
+        "title": "CreateInvestigation",
+        "type": "object"
+      },
+      "Criterion": {
+        "additionalProperties": true,
+        "properties": {
+          "cases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cases",
+            "type": "array"
+          },
+          "new_wrong": {
+            "items": {
+              "type": "string"
+            },
+            "title": "New Wrong",
+            "type": "array"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict",
+          "cases",
+          "new_wrong"
+        ],
+        "title": "Criterion",
+        "type": "object"
+      },
+      "DemoCase": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/CaseInputs"
+          },
+          "replay_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay Run Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "title",
+          "description",
+          "inputs",
+          "replay_run_id"
+        ],
+        "title": "DemoCase",
+        "type": "object"
+      },
+      "DemoCaseList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DemoCase"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "DemoCaseList",
+        "type": "object"
+      },
+      "DurationStats": {
+        "additionalProperties": true,
+        "properties": {
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95"
+          }
+        },
+        "required": [
+          "n",
+          "median",
+          "p95"
+        ],
+        "title": "DurationStats",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorOut": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorOut",
+        "type": "object"
+      },
+      "EvidenceOut": {
+        "additionalProperties": false,
+        "description": "A registered passage: where it is (accession, section, locator, SEC URL), when it was filed, its text and the\nsha256 of the document it was cut from.",
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "filed": {
+            "title": "Filed",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "accession",
+          "url",
+          "filed",
+          "section",
+          "locator",
+          "text",
+          "sha256"
+        ],
+        "title": "EvidenceOut",
+        "type": "object"
+      },
+      "FactSummary": {
+        "additionalProperties": false,
+        "description": "One side of the comparison: the fact's value (a decimal string) and the filing it came from.",
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "concept": {
+            "title": "Concept",
+            "type": "string"
+          },
+          "filed": {
+            "title": "Filed",
+            "type": "string"
+          },
+          "form": {
+            "title": "Form",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "concept",
+          "accession",
+          "form",
+          "filed"
+        ],
+        "title": "FactSummary",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "cycle": {
+            "title": "Cycle",
+            "type": "integer"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "cycle",
+          "tool"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "redis": {
+            "title": "Redis",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "database",
+          "redis"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "InvestigationList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InvestigationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "InvestigationList",
+        "type": "object"
+      },
+      "InvestigationOut": {
+        "description": "A run as the UI sees it. A technical failure shows as `execution_status = failed` with no result status.",
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "cancel_requested": {
+            "title": "Cancel Requested",
+            "type": "boolean"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "execution_status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Execution Status",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_replay": {
+            "title": "Is Replay",
+            "type": "boolean"
+          },
+          "model_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Label"
+          },
+          "result_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "confirmed_correction",
+                  "candidate_discrepancy",
+                  "no_correction_found",
+                  "not_comparable",
+                  "insufficient_evidence",
+                  "error"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Status"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          }
+        },
+        "required": [
+          "id",
+          "case_id",
+          "is_replay",
+          "execution_status",
+          "result_status",
+          "cancel_requested",
+          "attempts",
+          "cost_usd",
+          "model_label",
+          "created_at",
+          "started_at",
+          "finished_at"
+        ],
+        "title": "InvestigationOut",
+        "type": "object"
+      },
+      "RemovedClaim": {
+        "additionalProperties": false,
+        "description": "A claim the citation gate removed: the model's claim and why (no citation, or invalid citations).",
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "removed_because": {
+            "title": "Removed Because",
+            "type": "string"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement",
+          "evidence_ids",
+          "quote",
+          "removed_because"
+        ],
+        "title": "RemovedClaim",
+        "type": "object"
+      },
+      "Report": {
+        "additionalProperties": false,
+        "description": "The agent report, stored as the agent wrote it, checked at the boundary. The report route returns only the\nkeys the stored report has (`response_model_exclude_unset`), so the optional claim keys never appear as null.",
+        "properties": {
+          "agent": {
+            "$ref": "#/components/schemas/AgentInfo"
+          },
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "as_of_convention": {
+            "title": "As Of Convention",
+            "type": "string"
+          },
+          "baseline_status": {
+            "enum": [
+              "confirmed_correction",
+              "candidate_discrepancy",
+              "no_correction_found",
+              "not_comparable",
+              "insufficient_evidence",
+              "error"
+            ],
+            "title": "Baseline Status",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "cause": {
+            "$ref": "#/components/schemas/Cause"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "comparison_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison Id"
+          },
+          "confirming_evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Confirming Evidence Ids",
+            "type": "array"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceOut"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "goal": {
+            "enum": [
+              "confirm_and_explain",
+              "explain_only",
+              "none"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "resumed": {
+            "title": "Resumed",
+            "type": "boolean"
+          },
+          "routing": {
+            "enum": [
+              "deterministic",
+              "adaptive_agent"
+            ],
+            "title": "Routing",
+            "type": "string"
+          },
+          "routing_reason": {
+            "title": "Routing Reason",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "run_mode": {
+            "enum": [
+              "live",
+              "offline"
+            ],
+            "title": "Run Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "confirmed_correction",
+              "candidate_discrepancy",
+              "no_correction_found",
+              "not_comparable",
+              "insufficient_evidence",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "status_changed_by": {
+            "anyOf": [
+              {
+                "const": "agent_evidence",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Changed By"
+          },
+          "stop_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Detail"
+          },
+          "stop_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "deterministic_path",
+                  "evidence_sufficient",
+                  "no_progress",
+                  "model_stopped",
+                  "budget_exhausted",
+                  "timeout"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Reason"
+          },
+          "strategy": {
+            "enum": [
+              "deterministic",
+              "adaptive_agent"
+            ],
+            "title": "Strategy",
+            "type": "string"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          }
+        },
+        "required": [
+          "case_id",
+          "run_id",
+          "run_mode",
+          "as_of",
+          "as_of_convention",
+          "strategy",
+          "routing",
+          "routing_reason",
+          "goal",
+          "baseline_status",
+          "status",
+          "status_changed_by",
+          "comparison_id",
+          "comparison",
+          "confirming_evidence_ids",
+          "limitations",
+          "stop_reason",
+          "stop_detail",
+          "cause",
+          "evidence",
+          "agent",
+          "versions",
+          "duration_s",
+          "resumed"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "RunEventOut": {
+        "description": "One finished step of a run: the graph node, what it did (an allowlisted summary, no model text) and the run's\ncounters after it. The summary's shape depends on the node (`agent.events.summarize`), so it stays an object.",
+        "properties": {
+          "counters": {
+            "$ref": "#/components/schemas/Counters"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          }
+        },
+        "required": [
+          "seq",
+          "node",
+          "summary",
+          "counters",
+          "created_at"
+        ],
+        "title": "RunEventOut",
+        "type": "object"
+      },
+      "RunMetrics": {
+        "additionalProperties": true,
+        "properties": {
+          "agent_routed": {
+            "title": "Agent Routed",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DurationStats"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "n_resumed": {
+            "title": "N Resumed",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "sec_requests": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sec Requests"
+          },
+          "tool_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Calls"
+          }
+        },
+        "required": [
+          "agent_routed",
+          "cost_usd",
+          "input_tokens",
+          "output_tokens",
+          "tool_calls",
+          "sec_requests",
+          "duration_s",
+          "n_resumed"
+        ],
+        "title": "RunMetrics",
+        "type": "object"
+      },
+      "RunScore": {
+        "additionalProperties": true,
+        "properties": {
+          "correct": {
+            "title": "Correct",
+            "type": "integer"
+          },
+          "error": {
+            "title": "Error",
+            "type": "integer"
+          },
+          "exact": {
+            "title": "Exact",
+            "type": "integer"
+          },
+          "insufficient_evidence": {
+            "title": "Insufficient Evidence",
+            "type": "integer"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/RunMetrics"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "safe_miss": {
+            "title": "Safe Miss",
+            "type": "integer"
+          },
+          "within_tolerance": {
+            "title": "Within Tolerance",
+            "type": "integer"
+          },
+          "wrong": {
+            "title": "Wrong",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n",
+          "correct",
+          "safe_miss",
+          "wrong",
+          "error",
+          "exact",
+          "within_tolerance",
+          "insufficient_evidence",
+          "metrics"
+        ],
+        "title": "RunScore",
+        "type": "object"
+      },
+      "ToolCall": {
+        "additionalProperties": false,
+        "description": "One tool call of the agent: the arguments the model gave (checked by the tool, not here) and the outcome.",
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "title": "Args",
+            "type": "object"
+          },
+          "cycle": {
+            "title": "Cycle",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cycle",
+          "tool",
+          "args",
+          "ok",
+          "error"
+        ],
+        "title": "ToolCall",
+        "type": "object"
+      },
+      "Versions": {
+        "additionalProperties": false,
+        "properties": {
+          "graph": {
+            "title": "Graph",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "model_label": {
+            "title": "Model Label",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "graph",
+          "prompt",
+          "model",
+          "model_label"
+        ],
+        "title": "Versions",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "RegOps AI",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "benchmarks-summary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/v1/demo-cases": {
+      "get": {
+        "operationId": "demo-list_cases",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoCaseList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Cases",
+        "tags": [
+          "demo"
+        ]
+      }
+    },
+    "/api/v1/investigations": {
+      "get": {
+        "description": "The visitor's own runs, newest first (at most 50).",
+        "operationId": "investigations-list_mine",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Mine",
+        "tags": [
+          "investigations"
+        ]
+      },
+      "post": {
+        "description": "Queue a live run of a catalog case; 202 with the run. A repeated `Idempotency-Key` from the same visitor\nreturns the first run (200), queues nothing and is not counted by the rate limit; the same key for another case\nis refused (422).",
+        "operationId": "investigations-create",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvestigation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationOut"
+                }
+              }
+            },
+            "description": "A repeated Idempotency-Key: the first run, nothing queued"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Validation error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Rate limited"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Unavailable"
+          }
+        },
+        "summary": "Create",
+        "tags": [
+          "investigations"
+        ]
+      }
+    },
+    "/api/v1/investigations/{run_id}": {
+      "get": {
+        "operationId": "investigations-read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Read",
+        "tags": [
+          "investigations"
+        ]
+      }
+    },
+    "/api/v1/investigations/{run_id}/cancel": {
+      "post": {
+        "description": "Ask a run to stop. A queued run is cancelled at once; a running one stops after its current step. 409 for a\nfinished run or a replay.",
+        "operationId": "investigations-cancel",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Cancel",
+        "tags": [
+          "investigations"
+        ]
+      }
+    },
+    "/api/v1/investigations/{run_id}/events": {
+      "get": {
+        "operationId": "investigations-events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "last-event-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": -1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last-Event-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "data": {
+                          "contentMediaType": "application/json",
+                          "contentSchema": {
+                            "$ref": "#/components/schemas/RunEventOut"
+                          },
+                          "type": "string"
+                        },
+                        "event": {
+                          "const": "step"
+                        },
+                        "id": {
+                          "description": "The step's `seq`; send it back as `Last-Event-ID`.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "event",
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "contentMediaType": "application/json",
+                          "contentSchema": {
+                            "$ref": "#/components/schemas/InvestigationOut"
+                          },
+                          "type": "string"
+                        },
+                        "event": {
+                          "const": "end"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "event"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Events",
+        "tags": [
+          "investigations"
+        ]
+      }
+    },
+    "/api/v1/investigations/{run_id}/report": {
+      "get": {
+        "description": "The agent report of a completed run, with only the keys the stored report has; 409 until then.",
+        "operationId": "investigations-report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "investigations"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health-check",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "The database or Redis is unreachable"
+          }
+        },
+        "summary": "Check",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}

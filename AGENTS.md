@@ -15,7 +15,7 @@ valid answer, a wrong number is not.
   The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
   candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
   to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
-  Next: the UI (SPEC-006).
+  The UI (SPEC-006) is done in `frontend/` (rules: `frontend/AGENTS.md`).
 
 ## Always
 
@@ -100,6 +100,9 @@ uv run regops evaluate --results results/                                 # scor
 uv run regops evaluate --score benchmarks/eval4                           # scores every eval4 run (SPEC-004)
 ```
 
+The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e2e`), run from `frontend/`; see
+`frontend/AGENTS.md`. CI runs them in the job `frontend`.
+
 - The PostgreSQL tests (agent checkpoints and recovery, the API tables and migrations) need `DATABASE_URL`, and the
   queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
   in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
@@ -115,7 +118,8 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
   with `disallow_untyped_defs` on `app/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
   or a bare `# type: ignore`.
 - `main` is protected by the GitHub ruleset `protect-main` (no admin bypass): changes land only through a PR, the CI
-  check `test` must pass on a branch that is up to date with `main`, and force-push and branch deletion are blocked.
+  checks `test` and `frontend` must pass on a branch that is up to date with `main`, and force-push and branch
+  deletion are blocked.
   Always work on a branch (`<type>/<slug>`) and open a PR; never try to push to `main` directly.
 
 ## Task Router — Where to Find Detailed Guidance
@@ -135,6 +139,8 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
 | `regops` commands, logging, worker process resources, session cookie | `.ai/specs/implemented/SPEC-011-PLATFORM-STANDARDS.md`, `backend/app/commands/`, `backend/app/logs.py`, `backend/tests/test_layout.py` |
+| UI: pages, typed client, SSE hook, run graph, browser tests | `frontend/AGENTS.md`, `.ai/specs/implemented/SPEC-006-UI.md` |
+| API response models, `frontend/openapi.json` | `backend/app/api/schemas.py`, `backend/app/api/openapi.py`, `backend/tests/test_api_contract.py` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
@@ -160,6 +166,7 @@ uv run regops serve --reload                                              # HTTP
 uv run regops worker                                                      # Celery worker: runs queued live runs (Ask First: live SEC + OpenAI)
 uv run regops demo seed                                                   # load datasets/demo/runs/ as replay runs
 uv run regops demo export <run_id>                                        # record a completed run as a replay
+uv run regops openapi                                                     # write frontend/openapi.json (then `pnpm gen:api`)
 ```
 
 Environment (`.env`, copied from `.env.example`):
@@ -211,7 +218,10 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirr
    between nodes. The browser follows the run over SSE (`Last-Event-ID`). Replays are recorded runs
    (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes. The visitor id lives in
    Starlette's signed session cookie; each worker process holds its engine and a pooled checkpointer
-   (`WorkerResources`, SPEC-011).
+   (`WorkerResources`, SPEC-011). The report is typed at the boundary (`api/schemas.py`, SPEC-006); the schema is
+   exported to `frontend/openapi.json`, and a test fails while it differs from the app's.
+9. **UI** (`frontend/`, SPEC-006): React, Vite and TypeScript over the API, with types generated from
+   `frontend/openapi.json`. It shows what the API returns and derives no status, number or cause label.
 
 ## Data and Leakage Separation
 

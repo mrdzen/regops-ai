@@ -1,10 +1,10 @@
-# RegOps AI — Product Specification v1.6
+# RegOps AI — Product Specification v1.8
 
 **Financial Restatement Investigation Agent**  
 *Investigate financial restatements with real SEC filings, adaptive AI workflows and verifiable evidence.*
 
 **Path:** `.ai/specs/PRODUCT.md`  
-**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026; SPEC-005 status notes, December 11, 2026.  
+**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026; SPEC-005 and SPEC-006 status notes, December 11, 2026.  
 **Spike decision:** CLOSED — GO WITH RESTRICTIONS.  
 **Previous revision:** `RegOps_AI_TZ_v1.0.md`. Keep further versions in Git; the document version is not the application version.
 
@@ -169,6 +169,17 @@ An English-language responsive React UI, desktop-first. Five screens:
 
 The Workflow Inspector shows observable actions and brief explanations, not the model's hidden reasoning. On SSE reconnect, restore events by sequence ID without requiring a rerun. Errors, empty states and replay mode are clearly visible.
 
+> **Status (SPEC-006, 2026-12-11):** the five screens are three routes (product-owner decision): `/` holds
+> Investigate and History (the catalog with "Open replay" and "Run live" per case, the visitor's own runs below it);
+> `/runs/:id` holds the Workflow Inspector and the Report (the trace on the left, the report on the right once the
+> run is finished, so a shared link shows both); `/benchmarks` renders the eval4 summary. There is no ticker, period
+> or `as_of` form (live runs take only a catalog case, SPEC-005). The graph is React Flow with 8 fixed nodes and
+> draws the deterministic-only path as its own branch; the step list shows the allowlisted per-node summaries and
+> counters, never model text. A replay shows all its recorded events at once with a "Replay" badge, its date and
+> model, with no simulated playback. The UI uses the API's six statuses and three cause labels with plain-English
+> labels and the raw code beside them, derives no status, number or cause, and renders money from decimal strings.
+> English only, desktop-first, light theme only. Types are generated from the committed `frontend/openapi.json`.
+
 Two modes:
 - Replay — a saved result of an investigation that was actually executed, with date, model and trace; no new LLM calls. No fake metrics.
 - Live — a real run of the backend and the model; document caching is allowed. No registration, with server-side limits and a global budget. At least three prepared historical cases; an arbitrary CIK/period only after its support has been verified.
@@ -275,7 +286,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implemented/SPEC-009-CODE-CLEANUP.md` | Cleanup of the SPEC-004 scorer and agent duration after review (no behaviour change) |
 | `.ai/specs/implemented/SPEC-010-INITIALLY-HEADER.md` | "As initially reported" in the value rule header (E62); other eval4 candidates deferred |
 | `.ai/specs/implemented/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
-| `.ai/specs/implementation/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
+| `.ai/specs/implemented/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
 | `AGENTS.md` | Rules for Freehand/coding agents, the order for reading specifications, checks and approval of changes |
@@ -318,6 +329,7 @@ Keep the spike's Git history and the `spike-001-final` tag; before the SPEC-005 
 ### Changelog
 
 - v1.0: initial description of the financial AI agent, UI, evaluation and deployment.
+- v1.8 (2026-12-11): status note from SPEC-006 in §5: three routes instead of five screens, catalog-only live runs, replay without simulated playback, plain-English labels beside the raw statuses, desktop-first light theme (product-owner decision).
 - v1.7 (2026-12-11): status notes from SPEC-005 in §5, §6 and §7: one status vocabulary with a separate execution status and no `partial`; live runs only from the catalog; Celery with Redis instead of a PostgreSQL queue; two tables; shareable run links; rate limit and idempotency, spend capped by the provider key (product-owner decision).
 - v1.6 (2026-12-11): status notes from SPEC-004 in §7 and §10: strategy B as a one-cycle agent, eval4 results (0 wrong in every strategy, C one case ahead, ADR-001 threshold not triggered), next candidate specs (product-owner decision).
 - v1.5 (2026-12-10): status notes from SPEC-003 in §4, §5, §6, §9 and §10: value-based confirmation shared by A and C, verbatim quote check with the cause label `quoted`, no embeddings or pgvector until a fresh eval shows a keyword miss, the semantic check still open (product-owner decision).
