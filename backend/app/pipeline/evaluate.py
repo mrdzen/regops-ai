@@ -20,7 +20,6 @@ Usage: uv run regops evaluate --score benchmarks/eval4
 
 from __future__ import annotations
 
-import argparse
 import json
 import math
 import statistics
@@ -555,18 +554,9 @@ def score_eval_dir(eval_dir: Path, *, baseline: str, pre_rule: str, candidate: s
     return summary
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="regops evaluate")
-    ap.add_argument("--results", default="results/")
-    ap.add_argument("--score", metavar="EVAL_DIR", help="score every run under EVAL_DIR/results/ (SPEC-004)")
-    ap.add_argument("--baseline", default="a", help="label of the baseline run (strategy A)")
-    ap.add_argument("--pre-rule", default="a-1.2", help="label of the baseline run before the value rule")
-    ap.add_argument("--candidate", default="c", help="strategy the hypothesis criterion is evaluated for")
-    a = ap.parse_args(argv)
-    if a.score:
-        score_eval_dir(ROOT / a.score, baseline=a.baseline, pre_rule=a.pre_rule, candidate=a.candidate)
-        return
-    res = ROOT / a.results
+def evaluate_results(res: Path) -> None:
+    """Aggregate and score the per-case outputs under `res/cases/` against `golden/expected.json` (`regops evaluate
+    --results`; the command is `app/commands/evaluate.py`)."""
     golden = _load(ROOT / "golden" / "expected.json")
     case_files = sorted((res / "cases").glob("*.json"))
     facts, comps, evid, reps, matrix = [], [], [], [], {}
@@ -662,7 +652,3 @@ def main(argv: list[str] | None = None) -> None:
     for k, v in evaluation.items():
         print(f"{k:28s} {'PASS' if v['pass'] else 'FAIL'} {v['status']:22s} {v['checks']}")
     print(out["summary"])
-
-
-if __name__ == "__main__":
-    main()

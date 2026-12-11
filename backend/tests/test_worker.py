@@ -225,3 +225,54 @@ def test_a_real_celery_worker_runs_a_queued_run_end_to_end(
     r = row(sessions, rid)
     assert (r.execution_status, r.result_status) == ("completed", "no_correction_found")
     assert len(events(sessions, rid)) == 4
+
+
+# --- SPEC-011: worker resources and logging ---------------------------------------------------------------------
+
+
+def test_worker_resources_checkpoint_through_the_pool_and_close_once(pg_checkpointer: PostgresSaver) -> None:
+    """The pooled checkpointer works on the migrated tables (the session fixture set them up) and `close()` can run
+    twice (a prefork child and a solo pool may both signal)."""
+    from langgraph.checkpoint.base import empty_checkpoint
+
+    from app.worker.tasks import WorkerResources
+
+    from .conftest import database_url
+
+    res = WorkerResources(database_url())
+    try:
+        config: Any = {"configurable": {"thread_id": f"w-{uuid.uuid4().hex}", "checkpoint_ns": ""}}
+        saved = res.checkpointer.put(config, empty_checkpoint(), {"source": "input", "step": -1}, {})
+        assert res.checkpointer.get_tuple(saved) is not None
+    finally:
+        res.close()
+    assert res.pool.closed
+    res.close()
+
+
+def test_the_shutdown_signal_closes_what_the_process_built(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.worker import tasks
+
+    closed: list[bool] = []
+
+    class Fake:
+        def close(self) -> None:
+            closed.append(True)
+
+    monkeypatch.setattr(tasks, "_resources", None)
+    tasks.close_resources()  # nothing built: nothing to close
+    assert closed == []
+    monkeypatch.setattr(tasks, "_resources", Fake())
+    monkeypatch.setattr(tasks, "_worker", object())
+    tasks.close_resources()
+    assert closed == [True]
+    assert tasks._resources is None and tasks._worker is None
+
+
+def test_the_worker_logs_through_app_logs() -> None:
+    from celery.signals import setup_logging
+
+    from app.worker.celery_app import configure_logging
+
+    receivers = [ref() for _, ref in setup_logging.receivers]  # weak references
+    assert configure_logging in receivers

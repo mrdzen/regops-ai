@@ -87,5 +87,5 @@ say. Eval4 is now a seen set and is never re-scored as unseen.
 | `backend/app/services/` | Use cases behind the API and the worker: start, cancel, run execution, catalog, demo export/seed |
 | `backend/app/db/`, `backend/app/alembic/` | SQLAlchemy models (`investigations`, `run_events`), repository, migrations |
 | `backend/app/worker/` | Celery app and the task that runs one queued investigation |
-| `backend/app/cli.py` | The `regops` command: `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo` |
+| `backend/app/commands/` | The `regops` command (Typer): `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo` |
 | `backend/app/config.py` | The repository root, where the data folders stay |

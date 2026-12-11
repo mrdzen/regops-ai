@@ -498,3 +498,8 @@ No fresh eval is run for this spec: it changes no answer.
 - Tests: the migration creates the checkpoint tables at the library's schema version (fails after a library upgrade
   that adds a step until a new revision calls `setup()` again); downgrade removes them; upgrading again or calling
   `setup()` changes nothing; a checkpointer writes and reads a checkpoint on the migrated tables.
+
+### 2026-12-11 (SPEC-011)
+- SPEC-011 replaces the CLI (`app/cli.py` -> `app/commands/`, Typer), the visitor cookie middleware (Starlette
+  `SessionMiddleware`) and the worker's per-run checkpointer connection (`WorkerResources`, a pool), and adds one
+  logging configuration (`app/logs.py`). Behaviour of the API and the worker is unchanged.

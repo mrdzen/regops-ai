@@ -146,3 +146,12 @@ def redis_prefix() -> Iterator[str]:
     if keys:
         r.delete(*keys)
     r.close()
+
+
+def regops(*args: str) -> Any:
+    """Run the `regops` command in-process (Typer's test runner); the result has `exit_code`, `stdout`, `stderr`."""
+    from typer.testing import CliRunner
+
+    from app.commands import cli
+
+    return CliRunner().invoke(cli, list(args))

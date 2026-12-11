@@ -144,8 +144,7 @@ def test_post_queues_a_run_and_sets_the_visitor_cookie(client: TestClient, queue
     assert run["execution_status"] == "queued" and run["result_status"] is None and run["case_id"] == "P02"
     assert r.headers["location"] == f"/api/v1/investigations/{run['id']}"
     assert queue.sent == [uuid.UUID(run["id"])]
-    cookie = r.cookies[VISITOR_COOKIE]
-    assert "." in cookie
+    assert r.cookies[VISITOR_COOKIE]  # the signed session holding the visitor id
     assert client.get(f"/api/v1/investigations/{run['id']}").json()["execution_status"] == "queued"
     assert [i["id"] for i in client.get("/api/v1/investigations").json()["items"]] == [run["id"]]
 
@@ -156,12 +155,28 @@ def test_the_history_is_per_visitor_and_a_tampered_cookie_starts_a_new_one(setti
         _post(a)
         assert len(a.get("/api/v1/investigations").json()["items"]) == 1
         assert b.get("/api/v1/investigations").json()["items"] == []
-        vid, _, sig = a.cookies[VISITOR_COOKIE].partition(".")
+        good = a.cookies[VISITOR_COOKIE]
         b.cookies.clear()
-        b.cookies.set(VISITOR_COOKIE, f"{vid}.{'0' * len(sig)}")
+        b.cookies.set(VISITOR_COOKIE, good[:-4] + ("AAAA" if not good.endswith("AAAA") else "BBBB"))  # bad signature
         r = b.get("/api/v1/investigations")
         assert r.json()["items"] == []
-        assert not r.cookies[VISITOR_COOKIE].startswith(vid)
+        assert r.cookies[VISITOR_COOKIE] != good
+        b.cookies.clear()
+        b.cookies.set(VISITOR_COOKIE, good)  # the genuine cookie is the same visitor
+        assert len(b.get("/api/v1/investigations").json()["items"]) == 1
+
+
+def test_a_refused_start_still_gives_the_visitor_its_cookie(client: TestClient) -> None:
+    r = _post(client, "NOPE")
+    assert r.status_code == 422
+    assert r.cookies[VISITOR_COOKIE]
+
+
+def test_the_session_cookie_is_http_only_lax_and_long_lived(client: TestClient) -> None:
+    header = _post(client).headers["set-cookie"].lower()
+    assert header.startswith(f"{VISITOR_COOKIE}=")
+    assert "httponly" in header and "samesite=lax" in header and "max-age=31536000" in header
+    assert "secure" not in header  # COOKIE_SECURE is off in the test settings
 
 
 def test_an_unknown_case_is_refused(client: TestClient, queue: Queue) -> None:
@@ -277,9 +292,8 @@ def test_the_report_of_a_completed_run_is_returned_as_stored(
 
 
 def test_the_api_refuses_to_start_without_its_settings(settings: Settings) -> None:
-    app = create_app(settings.model_copy(update={"cookie_secret": ""}), enqueue=Queue())
-    with pytest.raises(RuntimeError, match="COOKIE_SECRET"), TestClient(app):
-        pass
+    with pytest.raises(RuntimeError, match="COOKIE_SECRET"):
+        create_app(settings.model_copy(update={"cookie_secret": ""}), enqueue=Queue())
 
 
 def test_an_unexpected_error_gets_the_error_shape_and_no_details(settings: Settings, queue: Queue) -> None:
@@ -493,3 +507,9 @@ def test_cancel_of_a_finished_run_or_a_replay_is_409(
         r = client.post(f"/api/v1/investigations/{rid}/cancel")
         assert r.status_code == 409 and r.json()["error"]["code"] == "conflict"
     assert client.post(f"/api/v1/investigations/{uuid.uuid4()}/cancel").status_code == 404
+
+
+def test_cookie_secure_marks_the_session_cookie_secure(settings: Settings, queue: Queue) -> None:
+    app = create_app(settings.model_copy(update={"cookie_secure": True}), enqueue=queue)
+    with TestClient(app, base_url="https://testserver") as c:
+        assert "; secure" in _post(c).headers["set-cookie"].lower()

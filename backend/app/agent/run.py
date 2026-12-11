@@ -1,4 +1,4 @@
-"""CLI for strategy C, the agent (SPEC-002).
+"""Batch runs of strategy C, the agent (SPEC-002); the command is `app/commands/agent.py` (SPEC-011).
 
     uv run regops agent --case <id> --mode live|offline --model live|fake [--max-cycles N]
         [--force-agent] [--run-id ID] [--batch-usd X]
@@ -13,25 +13,21 @@
 
 from __future__ import annotations
 
-import argparse
 from contextlib import ExitStack
-from dataclasses import replace
 from decimal import Decimal
+from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
 from langgraph.checkpoint.postgres import PostgresSaver
 
-from ..config import get_settings
-from ..pipeline.batch import case_ids, case_options, run_cases
+from ..pipeline.batch import run_cases
 from ..pipeline.chat_model import make_chat_model
-from ..pipeline.investigate import OUT, ROOT, load_case
+from ..pipeline.investigate import load_case
 from ..pipeline.models import fetch_case_id
 from ..pipeline.sec_client import SecClient
 from .budget import Limits, Prices
 from .fake import stop_immediately
 from .graph import Runtime, report_path, run_agent
-
-DEFAULT_OUT = OUT.parent / "agent"
 
 
 def _model(kind: str, limits: Limits) -> tuple[BaseChatModel, str]:
@@ -40,76 +36,65 @@ def _model(kind: str, limits: Limits) -> tuple[BaseChatModel, str]:
     return make_chat_model(limits.max_output_tokens), "live"
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="regops agent", parents=[case_options()])
-    ap.add_argument("--model", choices=["live", "fake"], default="fake")
-    ap.add_argument("--max-cycles", type=int)
-    ap.add_argument("--force-agent", action="store_true")
-    ap.add_argument("--run-id", help="resume or replay this run (needs exactly one case and DATABASE_URL)")
-    ap.add_argument("--batch-usd", type=Decimal, help="cost ceiling for the whole batch (live model only)")
-    ap.add_argument("--no-checkpoint", action="store_true", help="run without PostgreSQL checkpoints")
-    ap.add_argument("--out", default=str(DEFAULT_OUT.relative_to(ROOT)))
-    a = ap.parse_args(argv)
+def worst_case_usd(n_cases: int, limits: Limits) -> Decimal:
+    """The most a live batch can cost: every case at its per-run cost limit."""
+    return n_cases * limits.max_cost_usd
 
-    if a.mode == "offline" and a.model == "live":
-        ap.error("--mode offline never calls the model provider; use --model fake or --mode live --model live")
-    cases_file, out, results_dir = ROOT / a.cases_file, ROOT / a.out, ROOT / a.results_dir
-    ids = case_ids(ap, a)
-    if a.run_id and len(ids) != 1:
-        ap.error("--run-id needs exactly one case")
-    limits = Limits() if a.max_cycles is None else replace(Limits(), max_cycles=a.max_cycles)
-    if a.model == "live":
-        ceiling = a.batch_usd if a.batch_usd is not None else limits.max_cost_usd
-        worst = len(ids) * limits.max_cost_usd
-        if worst > ceiling:
-            ap.error(f"worst case {worst:.2f} USD exceeds --batch-usd {ceiling:.2f}; raise it explicitly")
 
-    prices = Prices.from_env() if a.model == "live" else Prices(Decimal(0), Decimal(0), True)  # a fake model is free
-    db = "" if a.no_checkpoint else get_settings().database_url.strip()
-    if a.run_id and not db:
-        ap.error("--run-id needs DATABASE_URL (checkpoints) and no --no-checkpoint")
+def run_batch(
+    ids: list[str],
+    *,
+    mode: str,
+    model: str,
+    limits: Limits,
+    run_id: str | None,
+    force_agent: bool,
+    database_url: str,
+    cases_file: Path,
+    out: Path,
+    results_dir: Path,
+) -> None:
+    """Run the agent on `ids` one at a time and print one line per case (`regops agent`; the option checks are in
+    `app/commands/agent.py`). With `database_url` runs are checkpointed; empty means no checkpoints."""
+    prices = Prices.from_env() if model == "live" else Prices(Decimal(0), Decimal(0), True)  # a fake model is free
     spent = Decimal(0)
     with ExitStack() as stack:
         saver = None
-        if db:
-            saver = stack.enter_context(PostgresSaver.from_conn_string(db))
-            saver.setup()
+        if database_url:
+            saver = stack.enter_context(PostgresSaver.from_conn_string(database_url))
+            saver.setup()  # the CLI also runs on a database that Alembic never migrated
         else:
             print("note: no checkpoints (DATABASE_URL unset or --no-checkpoint); a crashed run starts over")
-        label = _model(a.model, limits)[1]  # a live model without its settings fails here, before any case
+        label = _model(model, limits)[1]  # a live model without its settings fails here, before any case
 
         def one(cid: str) -> None:
             nonlocal spent
-            model = _model(a.model, limits)[0]
+            chat = _model(model, limits)[0]
             case = load_case(cid, cases_file)
             client = SecClient(
-                offline=(a.mode == "offline"),
+                offline=(mode == "offline"),
                 case_id=fetch_case_id(case),
                 run_case=cid,
                 results_dir=results_dir,
             )
             rt = Runtime(
                 client=client,
-                model=model,
-                mode=a.mode,
+                model=chat,
+                mode=mode,
                 out_dir=out,
                 limits=limits,
                 prices=prices,
                 model_label=label,
             )
-            rep = run_agent(case, rt, run_id=a.run_id, force_agent=a.force_agent, checkpointer=saver)
+            rep = run_agent(case, rt, run_id=run_id, force_agent=force_agent, checkpointer=saver)
             ag = rep["agent"]
             spent += Decimal(ag["cost_usd"])
             print(
-                f"{cid} [{a.mode}/{label}] run_id={rep['run_id']} baseline={rep['baseline_status']} "
+                f"{cid} [{mode}/{label}] run_id={rep['run_id']} baseline={rep['baseline_status']} "
                 f"status={rep['status']} stop={rep['stop_reason']} cycles={ag['cycles']} tools={ag['tool_calls']} "
                 f"sec={ag['sec_requests']} cost={ag['cost_usd']}{'' if ag['prices_known'] else ' (ceiling prices)'}"
             )
 
-        run_cases(ids, one, lambda cid: report_path(out, cid, a.mode, label).with_suffix(".error.json"))
-    if a.model == "live":
+        run_cases(ids, one, lambda cid: report_path(out, cid, mode, label).with_suffix(".error.json"))
+    if model == "live":
         print(f"batch cost {spent} USD")
-
-
-if __name__ == "__main__":
-    main()

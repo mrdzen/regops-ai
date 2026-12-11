@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from app.agent import run as agent_cli
 from app.config import ROOT
 from app.pipeline import investigate
 from app.pipeline.batch import run_cases
 from app.pipeline.models import CASE
 from app.pipeline.sec_client import OfflineMiss
+from tests.conftest import regops
 
 CASE_FILES = [
     ROOT / "cases.json",
@@ -54,20 +54,18 @@ def test_load_case_raises_a_lookup_error_for_an_unknown_id(tmp_path: Path) -> No
         investigate.load_case("NOPE", cases)
 
 
-@pytest.mark.parametrize("main", [investigate.main, agent_cli.main], ids=["investigate", "agent"])
-def test_an_unknown_case_id_is_a_usage_error(main, capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit) as e:
-        main(["--case", "NOPE", "--mode", "offline"])
-    assert e.value.code == 2
-    assert "unknown case NOPE" in capsys.readouterr().err
+@pytest.mark.parametrize("command", ["investigate", "agent"])
+def test_an_unknown_case_id_is_a_usage_error(command: str) -> None:
+    r = regops(command, "--case", "NOPE", "--mode", "offline")
+    assert r.exit_code == 2
+    assert "unknown case NOPE" in r.stderr
 
 
-@pytest.mark.parametrize("main", [investigate.main, agent_cli.main], ids=["investigate", "agent"])
-def test_no_case_selection_is_a_usage_error(main, capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit) as e:
-        main(["--mode", "offline"])
-    assert e.value.code == 2
-    assert "give --case or --all" in capsys.readouterr().err
+@pytest.mark.parametrize("command", ["investigate", "agent"])
+def test_no_case_selection_is_a_usage_error(command: str) -> None:
+    r = regops(command, "--mode", "offline")
+    assert r.exit_code == 2
+    assert "give --case or --all" in r.stderr
 
 
 def test_run_cases_records_a_failure_and_goes_on(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
