@@ -180,8 +180,10 @@ Environment (`.env`, copied from `.env.example`):
 Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `cli.py` the
 `regops` command, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
 records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
-`src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`; `spikes/001-sec-edgar/eval2/doc_tool.py`
-still imports `src` and runs only from a checkout before SPEC-005 (for example the tag `eval4-freeze`).
+`src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
+`spikes/001-sec-edgar/eval2/doc_tool.py` imports `app.pipeline` and runs from the root with
+`uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ...` (the eval2–eval4 briefs quote the older
+`uv run python ...` form).
 
 The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirror the spec.
 

@@ -41,9 +41,9 @@ was done and when.
    (`DELTA_TOLERANCE`, $1) is an absolute USD amount: if a case is not in USD (e.g. EPS), the brief must state that
    case's tolerance, and the scorer is extended to read it before the set is scored (ask first). When the spec scores
    causes, each golden case also carries `cause`: `{"statement", "accession", "quote"}` or `null`. Split cases into 3 groups and launch 3 annotator agents in parallel, each
-   with the brief and only its case list. They read SEC only via `uv run python eval2/doc_tool.py ... --case <ID>`
-   (it still imports the pre-SPEC-005 `src` package, so port it to `backend/app` before the next eval: ask first,
-   it is a frozen spike file; it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
+   with the brief and only its case list. They read SEC only via
+   `uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ... --case <ID>` from the repository root
+   (write this command into the new brief; it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
    `golden_parts/*.json` into `evalN/golden.json`.
 4. **Run the system blind.** Re-verify the freeze hashes before every run. Each strategy run writes to its own
    `evalN/results/<label>/` and its fetch log to `evalN/logs/<label>/` (labels `a`, `b-run1`, `c-run1`, ...; repeated

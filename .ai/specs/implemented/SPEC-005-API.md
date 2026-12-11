@@ -435,3 +435,7 @@ No fresh eval is run for this spec: it changes no answer.
 - Open after this spec: porting `spikes/001-sec-edgar/eval2/doc_tool.py` to the new paths before the next fresh eval;
   `celery-types` stubs instead of the one `type: ignore[import-untyped]`; the UI (SPEC-006, including the cookie
   notice decision).
+
+### 2026-12-11 (after Done)
+- `spikes/001-sec-edgar/eval2/doc_tool.py` ported to `app.pipeline` (product-owner approval); it runs from the root
+  with `uv run --project backend python ...`. A test in `tests/test_layout.py` loads it against the current code.

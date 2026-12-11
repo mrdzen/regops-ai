@@ -77,3 +77,21 @@ def test_regops_demo_needs_an_action(capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["demo", "export", "not-a-uuid"])
     assert e.value.code == 2
+
+
+def test_the_golden_drafting_tool_imports_the_current_pipeline():
+    """`spikes/001-sec-edgar/eval2/doc_tool.py` (blind golden drafting for fresh evals) loads from today's layout and
+    reaches SEC only through the pipeline's `SecClient`."""
+    import importlib.util
+
+    from app.pipeline import fetch_filings, sec_client
+
+    path = ROOT / "spikes" / "001-sec-edgar" / "eval2" / "doc_tool.py"
+    spec = importlib.util.spec_from_file_location("doc_tool", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.SecClient is sec_client.SecClient
+    assert mod.submissions is fetch_filings.submissions
+    assert mod.ROOT == ROOT
+    assert "import src" not in path.read_text() and "from src" not in path.read_text()

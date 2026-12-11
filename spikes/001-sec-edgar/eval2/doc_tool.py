@@ -4,12 +4,13 @@ All requests go through the project's SecClient (cache, User-Agent, budget) unde
 cross-process file lock, so parallel callers never exceed ~2 requests/second in total and never
 corrupt the shared cache index. It does NOT read system outputs.
 
-Usage:
-  uv run python spikes/001-sec-edgar/eval2/doc_tool.py filings CIK [--forms 10-K,10-Q,8-K]          list filings filed <= 2026-06-30
-  uv run python spikes/001-sec-edgar/eval2/doc_tool.py files CIK ACCESSION                          list documents in a filing
-  uv run python spikes/001-sec-edgar/eval2/doc_tool.py grep CIK ACCESSION PATTERN [--doc NAME] [--ctx 300] [--max 8]
-  uv run python spikes/001-sec-edgar/eval2/doc_tool.py text CIK ACCESSION [--doc NAME] [--start 0] [--len 4000]
-  uv run python spikes/001-sec-edgar/eval2/doc_tool.py table CIK ACCESSION PATTERN [--doc NAME] [--max 2]   tables whose text matches
+Usage (from the repository root; the briefs of eval2-eval4 quote the earlier `uv run python spikes/...` form, which
+worked while pyproject.toml was at the root, before SPEC-005):
+  uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py filings CIK [--forms 10-K,10-Q,8-K]          list filings filed <= 2026-06-30
+  uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py files CIK ACCESSION                          list documents in a filing
+  uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py grep CIK ACCESSION PATTERN [--doc NAME] [--ctx 300] [--max 8]
+  uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py text CIK ACCESSION [--doc NAME] [--start 0] [--len 4000]
+  uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py table CIK ACCESSION PATTERN [--doc NAME] [--max 2]   tables whose text matches
 Use --case <ID> on any command so the request budget is charged to that case.
 """
 import argparse
@@ -24,12 +25,12 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "backend"))  # the `app` package (SPEC-005); before it, `src/` at the root
 
 from bs4 import BeautifulSoup  # noqa: E402
 
-from src.fetch_filings import filing_doc_url, submissions  # noqa: E402
-from src.sec_client import SecClient  # noqa: E402
+from app.pipeline.fetch_filings import filing_doc_url, submissions  # noqa: E402
+from app.pipeline.sec_client import SecClient  # noqa: E402
 
 LOCK = ROOT / "fixtures/raw/.golden.lock"
 AS_OF = "2026-06-30"
