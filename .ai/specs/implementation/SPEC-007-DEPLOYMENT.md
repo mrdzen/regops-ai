@@ -249,10 +249,10 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
 | Phase | Status | Date | Notes |
 |---|---|---|---|
 | 1. Images and the production stack | Done | 2026-12-11 | `deploy/smoke.sh` passes locally; 915 tests pass, 0 skipped (`fixtures/raw/` present) |
-| 2. The server | In progress | 2026-12-11 | 2.1 and 2.2 done; 2.3 (certificate, OpenAI key, `.env` values) is the product owner's |
+| 2. The server | Done | 2026-12-11 | The origin certificate was issued from a request generated on the server |
 | 3. Automatic deploy | In progress | 2026-12-11 | The job is written; its first run is the merge of this PR |
-| 4. Launch checks | Not started | | |
-| 5. Documents | Not started | | |
+| 4. Launch checks | Done | 2026-12-11 | One live run; a stream cut in mid-run and a large filing were not exercised (see Changelog) |
+| 5. Documents | In progress | 2026-12-11 | 5.1–5.4 done; 5.5 (`Done`, move to `implemented/`) waits for the first green `deploy` job |
 
 ## Risks
 
@@ -296,3 +296,35 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
 - Phase 3 written: the `deploy` job. Changed from the first design: the server pulls with the job's token instead
   of public packages, and `IMAGE_TAG` and `COMPOSE_FILE` live in the server's `.env`, so plain `docker compose`
   commands work there. The job `images` is green on the PR.
+- Phase 2.3 done: the origin certificate covers `regops.mrdzen.com` only and was issued from a request generated on
+  the server, so its private key never left it (the runbook describes this way); the server's `.env` is complete.
+- First start, by hand, before the merge: both images were built locally for amd64 and loaded over SSH, and the
+  stack came up healthy on the server. Phase 4 so far:
+  - `/health`, the app, a replay's report and its events answer through Cloudflare at `https://regops.mrdzen.com`.
+  - 4.2 passes: the cookie is `Secure`, `HttpOnly`, `SameSite=Lax`; the API logs the visitor's own address, and a
+    request sent straight to the server with a forged `CF-Connecting-IP` is logged under its real address.
+  - 4.3 passes: `P01_FILED` live without a model ran on the server in 16 s with 9 SEC requests.
+  - Idle memory: about 315 MB for the five services (worker 172 MB, API 93 MB, PostgreSQL 32 MB, nginx 12 MB,
+    Redis 5 MB).
+  - A re-created API container is found by nginx without a reload.
+  - `http://regops.mrdzen.com` answered 522 (nothing listens on port 80). Fixed by turning on "Always Use HTTPS"
+    for the zone in Cloudflare (product owner's decision); it now redirects to HTTPS.
+- Phase 4 finished with one live agent run from the public URL (`P01_FILED`, approved by the product owner):
+  - It completed in 25 s as `confirmed_correction` for 0.0204 USD, on the first attempt.
+  - 4.1 passes: each of the 12 step events reached the client through nginx and Cloudflare within a second of
+    being written to the database; nothing was held back until the end.
+  - 4.4: the worker peaked at 395 MB of its 512 MB ceiling and settled at 286 MB; swap use rose from 134 to
+    276 MB. The limits stay as designed.
+  - 4.5, partly: the API container was re-created during the run. uvicorn finished the open stream before it
+    stopped, so the stream was not cut; a reconnect with `Last-Event-ID` of the last event then returned only the
+    end event, with no repeats. A stream cut in the middle of a run was not exercised on the server (the UI tests
+    cover the page's side of it).
+  - 4.6: the product owner confirmed the OpenAI project's monthly budget.
+  - Not exercised: a live run on a large filing. The memory risk in the table above stays open.
+  - Seen in the API log: the per-address limit counts a full IPv6 address, so a visitor with a /64 can rotate
+    addresses; the per-visitor cookie limit and the OpenAI budget still apply.
+- Phase 5.1–5.4 done: a short `README.md` (what it answers, the demo URL, one example report as
+  `docs/images/report.png` with a legend, the eval4 headline, links); the former README is `docs/DEVELOPMENT.md`
+  with its content unchanged; `docs/adr/ADR-002-DEPLOYMENT.md`; `AGENTS.md` (status, Ask First and Never rules for
+  the server and secrets, the `images` and `deploy` jobs, a Task Router row, the architecture list). `images` is now
+  a required check of `protect-main`.

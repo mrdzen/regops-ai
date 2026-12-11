@@ -40,9 +40,17 @@ Ubuntu 24.04 with 1 GB of RAM or more.
    ssh-keyscan <server> | gh secret set DEPLOY_KNOWN_HOSTS --env production
    ```
 
-3. In Cloudflare: an A record for the host name, proxied; SSL mode "Full (strict)"; an origin certificate for the
-   host name. Put the certificate and its key on the server as `/etc/regops/tls/origin.pem` and
-   `/etc/regops/tls/origin.key` (owner `root`, mode 600).
+3. In Cloudflare: an A record for the host name, proxied, and SSL mode "Full (strict)". Then an origin certificate
+   whose private key never leaves the server. On the server, as `root`:
+
+   ```bash
+   cd /etc/regops/tls && umask 077 && openssl genrsa -out origin.key 2048
+   openssl req -new -key origin.key -subj "/CN=<host name>" -addext "subjectAltName=DNS:<host name>"
+   ```
+
+   Paste the printed request into SSL/TLS → Origin Server → Create Certificate → "Use my private key and CSR", with
+   the host name as the only hostname, and save the certificate Cloudflare returns as
+   `/etc/regops/tls/origin.pem` (owner `root`, mode 600, like the key).
 4. Fill in the empty values of `/srv/regops/.env`: `EDGAR_IDENTITY` (a name and an e-mail address, which SEC
    requires), `OPENAI_API_KEY` (a key of its own project with a hard monthly budget), `LLM_MODEL` and, optionally,
    the two price variables.

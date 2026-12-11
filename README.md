@@ -1,99 +1,60 @@
-# SPIKE-001 — SEC EDGAR data feasibility
+# RegOps AI
 
-Time-boxed discovery code for `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`. Not production code. Results and the decision: `spikes/001-sec-edgar/FINDINGS.md`.
-Product specification: `.ai/specs/PRODUCT.md`. Agent rules: `AGENTS.md`.
+RegOps AI answers one question from public SEC filings: **did company X correct metric Y for period Z, as known on a
+given date? If so, from what value to what value, and which documents show it?** A wrong number is never an
+acceptable answer, so when the filings do not settle the question the answer is "not enough evidence".
 
-## Setup
+**Try it: <https://regops.mrdzen.com>.** No sign-up. Open a recorded run ("Open replay") to see how an answer was
+reached, or start a live one ("Run live"), which reads SEC EDGAR and calls a language model while you watch.
 
-```bash
-brew install uv            # once
-cd backend && uv sync      # Python >=3.12 (resolved: 3.15.2), deps pinned in backend/uv.lock
-cd ..
-cp .env.example .env       # then fill in:
-#   EDGAR_IDENTITY="Name contact@example.com"   (required for live SEC requests)
-#   OPENAI_API_KEY=... LLM_MODEL=...            (only for --llm)
-#   LLM_PRICE_IN_PER_MTOK / LLM_PRICE_OUT_PER_MTOK  (USD per 1M tokens, for cost estimates)
-```
+## An example report
 
-`.env` is gitignored. Never commit it.
+A recorded run: were the accrued liabilities of one company at 2024-09-30 corrected, as known on 2025-04-07?
 
-## Commands
+![A run page: the answer, the trace of steps and the report](docs/images/report.png)
 
-From `backend/`; path arguments are resolved from the repository root.
+How to read it, top to bottom:
 
-```bash
-uv run regops investigate --case P01_FILED --mode live --no-llm           # live SEC (cache-first, 2 req/s, budgets)
-uv run regops investigate --all --mode live --no-llm
-uv run regops investigate --all --mode offline --no-llm                   # replay from fixtures; network never used
-uv run regops investigate --case P02 --mode live --llm                    # + OpenAI explanation (<=2 calls, budget-guarded)
-uv run regops investigate --case P01_FILED --mode live --llm --withhold-evidence   # abstention test
-uv run regops investigate --case P02 --mode offline --stub-llm            # labeled stub, plumbing only
-uv run regops evaluate --results results/                                 # only module that reads golden/
-uv run regops evaluate --score benchmarks/eval4                           # score every eval4 run: score/, summary.json, RESULTS.md
-uv run pytest -q
-```
+1. **The question and the answer.** The header names the case, says whether this is a recorded replay or a live
+   run, and gives the answer as one of six statuses, here `confirmed_correction`. The line under it is the whole
+   answer in numbers: the original value, the revised value, the difference, and the filing that revised it.
+2. **Trace** (left). The steps the run took. Every run starts with the deterministic pipeline ("Baseline"), which
+   compares the reported numbers without any model. "Route" then decides whether a model is needed at all. If it
+   is, the agent plans what to read, reads sections of the filings and checks what it found, in up to six cycles.
+   Each step below the graph shows what it did and what it had spent by then: tool calls, SEC requests, tokens and
+   cost.
+3. **Result** (right). The status, and next to it the status of the deterministic pipeline alone. The model can
+   never change a number; it can move the status only from "not enough evidence" to "correction confirmed", and
+   only by pointing at evidence that the same deterministic rule then accepts.
+4. **Values.** Each of the two numbers with its form, filing date and accession number, which links to the
+   document on sec.gov, and the XBRL concept it was reported under. "Two independent filings" means the numbers
+   come from different documents; a number seen in only one source is not accepted.
+5. **Filings and cutoff.** The timeline. Only filings filed on or before the "known as of" date are used, so the
+   answer is what an analyst could have known that day.
+6. **Cause.** Why the number changed, in the model's words, each claim with the passage it cites. The label says
+   how far the claim was checked: `quoted` means the quoted words were found verbatim in the cited passage. It does
+   not mean anyone verified that the passage supports the claim.
+7. **Limits** (further down the page). What the run could not check, and where the model and the deterministic
+   result disagreed.
 
-HTTP API (SPEC-005), with PostgreSQL and Redis from `docker compose up -d --wait postgres redis` and `COOKIE_SECRET`,
-`DATABASE_URL`, `REDIS_URL` in `.env`:
+## How well it works
 
-```bash
-uv run alembic upgrade head && uv run regops demo seed    # API and checkpoint tables, then the recorded replays
-uv run regops serve                                       # http://127.0.0.1:8000/docs
-uv run regops worker                                      # live runs of catalog cases (live SEC + OpenAI)
-```
+On the latest blind evaluation (38 cases the system had never seen, eval4) it gave **no wrong answer**, and a
+correct one in 20 of 38 cases without a model and 21 of 38 with the agent. The rest are refusals ("not enough
+evidence"), not errors. One extra case is not a statistical claim. Tables: `benchmarks/eval4/RESULTS.md`; what they
+mean and where the system falls short: `benchmarks/eval4/EVAL4_FINDINGS.md`.
 
-UI (SPEC-006), from `frontend/` with Node 24 and pnpm, while `regops serve` runs (Vite proxies `/api` to it):
+It covers a hand-picked list of metrics and US filers, reads only what is on EDGAR, and is a demonstration, not an
+audit tool.
 
-```bash
-pnpm install && pnpm dev                                  # http://127.0.0.1:5173
-pnpm lint && pnpm typecheck && pnpm test && pnpm e2e      # checks; the API is mocked in tests
-```
+## More
 
-`--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A live pass rebuilds it,
-and `results/fetch_manifest.json` lists every URL with its sha256.
-
-## Cases
-
-`cases.json` holds public inputs only. `P01_FILED` is an added, documented variant of P01: it uses the SEC filing date of
-the correction, 2025-04-07, because the spec's `as_of` of 2025-04-04 falls before it. `N01_TRAP` compares FY2024 with
-FY2025 on purpose. `golden/expected.json` is read only by `backend/app/pipeline/evaluate.py`.
-
-## Results
-
-The latest fresh unseen evaluation is eval4 (SPEC-004): 38 cases (30 events, 8 controls), golden answers written
-blind, every run scored by `regops evaluate --score`. Generated tables: `benchmarks/eval4/RESULTS.md`;
-interpretation, spot-check and limits: `benchmarks/eval4/EVAL4_FINDINGS.md`.
-
-| Strategy | Runs | Correct | Wrong | `insufficient_evidence` | Model cost per run |
-|---|---|---|---|---|---|
-| A: deterministic pipeline (`baseline-a-v1.3`) | 1 | 20 of 38 | 0 | 15 of 38 | none |
-| B: agent, one research cycle | 3 | 20 of 38 each | 0 | 15 of 38 | $0.25 |
-| C: agent, up to 6 cycles | 3 | 21 of 38 each | 0 | 14 of 38 | $0.72–0.76 |
-
-C's one extra correct answer (E65) is the whole difference: no statistical claim is made. Known limits: the Item
-4.02 rule costs A 7 correct "no correction" answers; about 4.5% of quoted cause claims do not support what they
-say. Eval4 is now a seen set and is never re-scored as unseen.
-
-## Modules (how each works is in its docstring)
-
-| Module | Role |
+| To | Read |
 |---|---|
-| `backend/app/pipeline/sec_client.py` | One SEC HTTP owner: User-Agent, 2 req/s limiter, cache + sha256, retries/Retry-After, 60/case and 200 total budgets, offline mode, fetch log |
-| `backend/app/pipeline/fetch_filings.py` | E1: submissions, Company Facts, filing index, XBRL files, provenance manifest |
-| `backend/app/pipeline/xbrl_edgartools.py` | Default XBRL fact source: EdgarTools adapter (offline `XBRL.from_files`, Decimal from `value`) |
-| `backend/app/pipeline/xbrl_instance.py` | Fallback lxml XBRL parser (`XBRL_BACKEND=own`); also reads `dei:EntityRegistrantName` |
-| `backend/app/pipeline/extract_facts.py` | E2: metadata-based discovery, Company Facts versions, filing-XBRL facts with restatement roles |
-| `backend/app/pipeline/html_tables.py` | E2 fallback: narrow correction-table / statement-row HTML parser |
-| `backend/app/pipeline/compare_facts.py` | E3: pure comparison (context checks, Decimal delta, rounding flag), as-of filter, pair selection |
-| `backend/app/pipeline/retrieve_evidence.py` | E4: cutoff-filtered candidate docs, block splitter, keyword scoring, evidence registry |
-| `backend/app/pipeline/llm.py` | E5: OpenAI structured output, untrusted-data prompt, budget guard, citation validation, labeled stub |
-| `backend/app/pipeline/investigate.py` | Pipeline/CLI, HTML fallback, deterministic status decision |
-| `backend/app/pipeline/evaluate.py` | Scores results against golden answers, writes aggregate artifacts |
-| `backend/app/agent/` | Strategy C: the LangGraph agent (graph, read-only tools, budgets, checkpoints) |
-| `backend/app/api/` | HTTP API (FastAPI): demo catalog, start and read runs, SSE events, cancel, report, benchmarks |
-| `backend/app/services/` | Use cases behind the API and the worker: start, cancel, run execution, catalog, demo export/seed |
-| `backend/app/db/`, `backend/app/alembic/` | SQLAlchemy models (`investigations`, `run_events`), repository, migrations |
-| `backend/app/worker/` | Celery app and the task that runs one queued investigation |
-| `backend/app/commands/` | The `regops` command (Typer): `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo`, `openapi` |
-| `frontend/` | The UI (React, Vite, TypeScript): catalog, run trace and report, benchmarks |
-| `backend/app/config.py` | The repository root, where the data folders stay |
+| Run it locally, run the checks | `docs/DEVELOPMENT.md` |
+| See how the demo is hosted and deployed | `docs/DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
+| Understand the product and its rules | `.ai/specs/PRODUCT.md` |
+| See why the SEC data is read the way it is | `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
+| Work on the code with an AI agent | `AGENTS.md` |
+
+No license has been chosen yet; all rights are reserved until one is.
