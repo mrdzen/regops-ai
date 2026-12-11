@@ -160,6 +160,8 @@ Environment (`.env`, copied from `.env.example`):
 - `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints and their tests).
 - `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
 - `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
+- All of these are read through one class, `Settings` in `backend/app/config.py` (environment first, then `.env`; an
+  empty value counts as unset). `REGOPS_ROOT` overrides the repository root.
 
 ## Architecture
 

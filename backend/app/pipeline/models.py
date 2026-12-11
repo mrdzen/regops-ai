@@ -6,23 +6,15 @@
 
 from __future__ import annotations
 
-import re
 from decimal import Decimal
 from typing import Annotated, Any, Literal, NotRequired, TypedDict
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, with_config
 
 # Dates are kept as ISO strings (YYYY-MM-DD) and compared lexicographically, which is only correct for this exact
 # format; the type refuses anything else (e.g. "2025-4-7" or a timestamp).
 ISO_DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
 IsoDate = Annotated[str, StringConstraints(pattern=ISO_DATE_PATTERN)]
-
-
-def require_iso_date(value: object, name: str) -> str:
-    """Return `value` if it is an ISO date string (YYYY-MM-DD), else raise ValueError naming the field."""
-    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        raise ValueError(f"{name} is not an ISO date (YYYY-MM-DD): {value!r}")
-    return value
 
 
 Method = Literal["companyfacts", "filing_xbrl", "html_table"]
@@ -38,27 +30,33 @@ Status = Literal[
 ]
 
 
+@with_config(ConfigDict(extra="forbid"))
 class CasePeriod(TypedDict):
     """Period of a public case input (`cases*.json`); `start` is None for an instant."""
 
     kind: Literal["instant", "duration"]
-    start: str | None
-    end: str
+    start: IsoDate | None
+    end: IsoDate
 
 
+@with_config(ConfigDict(extra="forbid"))
 class Case(TypedDict):
-    """One public case input (`cases*.json`). Never holds golden answers."""
+    """One public case input (`cases*.json`). Never holds golden answers. Validated by `CASE` (unknown keys refused, so
+    nothing is silently dropped; dates must be ISO); a validated case equals its input."""
 
     case_id: str
     cik: str
     concept_hint: str
     period: CasePeriod
     unit: str
-    as_of: str
+    as_of: IsoDate
     base_case: NotRequired[str]
     compare_against_period: NotRequired[CasePeriod]
     selection: NotRequired[dict[str, Any]]
     deviation: NotRequired[str]
+
+
+CASE: TypeAdapter[Case] = TypeAdapter(Case)  # the one validator of a public case (CLI, catalog, API)
 
 
 def fetch_case_id(case: Case) -> str:

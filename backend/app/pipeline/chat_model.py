@@ -14,13 +14,15 @@ from __future__ import annotations
 
 import json
 import math
-import os
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
 from langchain_core.messages import BaseMessage
 from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
+
+from ..config import get_settings
 
 CHARS_PER_TOKEN = 3.5
 REQUEST_TIMEOUT_S = 60.0
@@ -36,7 +38,8 @@ class Prices:
 
     @classmethod
     def from_env(cls) -> Prices:
-        i, o = os.getenv("LLM_PRICE_IN_PER_MTOK", "").strip(), os.getenv("LLM_PRICE_OUT_PER_MTOK", "").strip()
+        s = get_settings()
+        i, o = s.llm_price_in_per_mtok.strip(), s.llm_price_out_per_mtok.strip()
         if i and o:
             return cls(Decimal(i), Decimal(o), True)
         return cls(CEILING_IN, CEILING_OUT, False)
@@ -50,11 +53,13 @@ def estimate_tokens(chars: int) -> int:
 
 
 def make_chat_model(max_output_tokens: int) -> ChatOpenAI:
-    model = os.getenv("LLM_MODEL", "").strip()
-    if not os.getenv("OPENAI_API_KEY", "").strip() or not model:
+    s = get_settings()
+    model, key = s.llm_model.strip(), s.openai_api_key.strip()
+    if not key or not model:
         raise RuntimeError("OPENAI_API_KEY and LLM_MODEL must be set for a live model run")
     return ChatOpenAI(
         model=model,
+        api_key=SecretStr(key),  # passed explicitly: settings do not export `.env` into the process environment
         max_tokens=max_output_tokens,
         max_retries=1,
         timeout=REQUEST_TIMEOUT_S,

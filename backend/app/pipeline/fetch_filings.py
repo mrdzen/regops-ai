@@ -13,10 +13,10 @@ Discovery mode selects filings purely from metadata (form type + filed date <= a
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 from typing import Any
 
+from ..config import get_settings
 from .models import FilingRow
 from .sec_client import ROOT, FetchResult, SecClient, write_atomic
 
@@ -154,8 +154,8 @@ def filing_index(client: SecClient, cik: str, filing: FilingRow, case_id: str) -
 
 def xbrl_suffixes() -> tuple[str, ...]:
     """Only the instance is needed by our parser; linkbases are fetched only when XBRL_FULL=1 (e.g. for EdgarTools).
-    Read at call time, after `SecClient` has loaded `.env`."""
-    if os.getenv("XBRL_FULL") == "1":
+    Read at call time."""
+    if get_settings().xbrl_full == "1":
         return ("_htm.xml", ".xsd", "_cal.xml", "_def.xml", "_lab.xml", "_pre.xml")
     return ("_htm.xml",)
 

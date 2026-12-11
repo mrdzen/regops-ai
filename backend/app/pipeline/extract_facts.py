@@ -20,12 +20,12 @@ an explicit, documented limitation, not a general taxonomy mapper.
 
 from __future__ import annotations
 
-import os
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from ..config import get_settings
 from .fetch_filings import company_facts, fetch_xbrl_files, submissions
 from .models import Case, CasePeriod, FilingRow, FinancialFact, Period, Role, Source
 from .sec_client import SecClient
@@ -35,7 +35,7 @@ from .xbrl_instance import parse_instance as _own_parse_instance
 
 def parse_instance(path: Path) -> list[RawFact]:
     """XBRL fact source; default EdgarTools adapter; XBRL_BACKEND=own uses the lxml parser (same RawFact output)."""
-    if os.getenv("XBRL_BACKEND", "edgartools").lower() == "edgartools":
+    if get_settings().xbrl_backend.lower() == "edgartools":
         from .xbrl_edgartools import parse_instance as et
 
         return et(path)

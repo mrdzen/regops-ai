@@ -29,7 +29,6 @@ from pathlib import Path
 from typing import Any
 
 import openai
-from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
@@ -152,7 +151,6 @@ class OpenAILLM:
         """`chat` defaults to the live OpenAI model (needs OPENAI_API_KEY and LLM_MODEL); `runs` is the run log
         (default `RUNS`)."""
         if chat is None:
-            load_dotenv(ROOT / ".env")
             chat = make_chat_model(MAX_OUTPUT_TOKENS)
         self.model = model_name(chat)
         self.runs = runs or RUNS

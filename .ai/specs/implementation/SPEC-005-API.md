@@ -326,7 +326,8 @@ No fresh eval is run for this spec: it changes no answer.
 | Phase | State |
 |---|---|
 | 1 | Done 2026-12-11: replay of 107 seen cases (`cases.json`, eval, eval2, eval3, eval4) for strategy A and the fake-model agent identical before and after (214 outputs; only `started`, `run_id`, `duration_s` differ); 798 tests passed, no skips (fixtures present) |
-| 2–8 | Not started |
+| 2 | Done 2026-12-11: replay of the same 107 cases through `regops` identical to the Phase 1 recording; 819 tests passed, no skips |
+| 3–8 | Not started |
 
 ## Changelog
 
@@ -342,3 +343,15 @@ No fresh eval is run for this spec: it changes no answer.
   `main()` functions. CI runs in `backend/`. AGENTS.md, README, lessons, skills and spec rules use the new paths and
   commands; frozen records keep the old ones. `spikes/001-sec-edgar/eval2/doc_tool.py` still imports `src` (frozen
   file): it runs from a pre-SPEC-005 checkout until ported, which the fresh-eval skill now says to ask about.
+
+### 2026-12-11 (Phase 2)
+- `Settings` (pydantic-settings) in `app/config.py` replaces every `os.getenv` and `load_dotenv`; `.env` is read by
+  the settings, not exported, so the OpenAI key is passed to `ChatOpenAI` explicitly; tests read only the
+  environment (`config.ENV_FILE = None`). `python-dotenv` moved to the dev group (tests load `.env` once). Two edge
+  cases now count an empty value as unset: an empty `XBRL_BACKEND` gives `edgartools` (it gave the lxml parser) and
+  an empty `SEC_REQUESTS_PER_SECOND` gives 2 (it crashed). `SecClient` reads `EDGAR_IDENTITY` at call time as before.
+- `app/pipeline/batch.py`: shared case options, `case_ids` (an unknown id or no selection is a usage error, exit 2)
+  and `run_cases`; `regops investigate --case` may now repeat. A live agent batch without model settings fails
+  before the first case instead of at it.
+- `CASE = TypeAdapter(Case)` with ISO dates and unknown keys refused replaces the hand-written date checks; every
+  public case file validates unchanged. `load_case` raises `UnknownCase` (a `LookupError`) instead of `SystemExit`.

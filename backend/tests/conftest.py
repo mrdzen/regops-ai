@@ -11,9 +11,13 @@ import pytest
 from dotenv import load_dotenv
 from langgraph.checkpoint.postgres import PostgresSaver
 
+from app import config
 from app.config import ROOT
 
+# `.env` is loaded once into the process environment, and settings read only that environment, so `monkeypatch`
+# controls every value a test sees (a value in `.env` cannot leak past `monkeypatch.delenv`).
 load_dotenv(ROOT / ".env")
+config.ENV_FILE = None
 
 
 START_DB = "start it with `docker compose up -d --wait postgres`"

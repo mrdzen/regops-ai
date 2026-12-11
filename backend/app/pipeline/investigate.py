@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -32,11 +31,13 @@ from pathlib import Path
 from typing import Any
 
 from ..config import ROOT
+from .batch import case_ids, case_options, run_cases
 from .compare_facts import compare, select_pairs
 from .extract_facts import CONCEPT_CANDIDATES, extract_case, html_row_nci_flags
 from .fetch_filings import fetch_doc, filing_index
 from .html_tables import correction_table_rows, period_from_phrase, statement_row
 from .models import (
+    CASE,
     Case,
     CasePeriod,
     Comparison,
@@ -49,10 +50,9 @@ from .models import (
     Status,
     fetch_case_id,
     is_item_402,
-    require_iso_date,
 )
 from .retrieve_evidence import retrieve
-from .sec_client import RESULTS, OfflineMiss, SecClient, write_atomic
+from .sec_client import RESULTS, SecClient, write_atomic
 
 OUT = ROOT / "results" / "cases"
 ROW_LABELS = {
@@ -68,19 +68,17 @@ CASES_FILE = ROOT / "cases.json"
 AS_OF_CONVENTION = "sec_filing_date_inclusive"
 
 
+class UnknownCase(LookupError):
+    pass
+
+
 def load_case(case_id: str, cases_file: Path = CASES_FILE) -> Case:
-    """The public case `case_id` from `cases_file`. Its dates must be ISO (YYYY-MM-DD): the as-of cutoff compares
-    them as strings, so any other format would compare wrongly."""
+    """The public case `case_id` from `cases_file`, validated by `CASE`: dates must be ISO (YYYY-MM-DD), because the
+    as-of cutoff compares them as strings, and an unknown key is refused. A validation error is a `ValueError`."""
     for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"]:
         if c["case_id"] == case_id:
-            require_iso_date(c["as_of"], f"{case_id}: as_of")
-            for key in ("period", "compare_against_period"):
-                if key in c:
-                    if c[key]["start"] is not None:
-                        require_iso_date(c[key]["start"], f"{case_id}: {key}.start")
-                    require_iso_date(c[key]["end"], f"{case_id}: {key}.end")
-            return c
-    raise SystemExit(f"unknown case {case_id}")
+            return CASE.validate_python(c)
+    raise UnknownCase(f"unknown case {case_id}")
 
 
 def _html_fact(
@@ -654,53 +652,31 @@ def run(
     return result
 
 
-def write_case_error(path: Path, case_id: str, e: Exception) -> None:
-    """Record a case that failed inside a batch run (the batch goes on)."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_atomic(path, json.dumps({"case_id": case_id, "error": f"{type(e).__name__}: {e}"}))
-
-
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="regops investigate")
-    ap.add_argument("--case")
-    ap.add_argument("--all", action="store_true")
-    ap.add_argument("--mode", choices=["live", "offline"], default="offline")
+    ap = argparse.ArgumentParser(prog="regops investigate", parents=[case_options()])
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--llm", action="store_true")
     g.add_argument("--no-llm", action="store_true")
     ap.add_argument("--stub-llm", action="store_true", help="labeled stub; plumbing only")
     ap.add_argument("--withhold-evidence", action="store_true")
-    ap.add_argument("--cases-file", default="cases.json")
     ap.add_argument("--out", default="results/cases")
-    ap.add_argument(
-        "--results-dir",
-        default="results",
-        help="where the SEC fetch log and manifest go; point it away from results/ for a replay that needs no cleanup",
-    )
     a = ap.parse_args(argv)
     cases_file, out, results_dir = ROOT / a.cases_file, ROOT / a.out, ROOT / a.results_dir
     if a.mode == "offline" and a.llm:
         ap.error("--mode offline never calls the model provider; use --stub-llm (labeled stub) or --mode live --llm")
-    ids = [c["case_id"] for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"]] if a.all else [a.case]
-    for cid in ids:
-        try:
-            o = run(
-                cid,
-                a.mode,
-                a.llm or a.stub_llm,
-                a.withhold_evidence,
-                a.stub_llm,
-                cases_file=cases_file,
-                out=out,
-                results_dir=results_dir,
-            )
-        except OfflineMiss as e:
-            print(f"{cid}: OFFLINE MISS (fixture not cached): {e}", file=sys.stderr)
-            continue
-        except Exception as e:  # noqa: BLE001 - one broken case must not stop the batch; recorded as error
-            print(f"{cid}: ERROR {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
-            write_case_error(out / f"{cid}.{a.mode}.error.json", cid, e)
-            continue
+    ids = case_ids(ap, a)
+
+    def one(cid: str) -> None:
+        o = run(
+            cid,
+            a.mode,
+            a.llm or a.stub_llm,
+            a.withhold_evidence,
+            a.stub_llm,
+            cases_file=cases_file,
+            out=out,
+            results_dir=results_dir,
+        )
         r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None
         main_c = next((x for x in o["comparisons"] if x.comparison_id == r["comparison_id"]), c)
         print(
@@ -712,6 +688,8 @@ def main(argv: list[str] | None = None) -> None:
             print(
                 f"   llm_status={r['llm_status']} citations_ok={r['citation_check']['ok']} cost={r['metrics']['estimated_cost_usd']}"
             )
+
+    run_cases(ids, one, lambda cid: out / f"{cid}.{a.mode}.error.json")
 
 
 if __name__ == "__main__":

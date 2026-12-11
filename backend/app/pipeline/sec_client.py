@@ -26,9 +26,8 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from dotenv import load_dotenv
 
-from ..config import ROOT
+from ..config import ROOT, get_settings
 
 RAW_DIR = ROOT / "fixtures" / "raw"  # default raw cache
 RESULTS = ROOT / "results"  # default run logs (fetch_log.jsonl, fetch_manifest.json)
@@ -90,15 +89,15 @@ class SecClient:
     run_case: str | None = None  # the run's own case id for manifest rows (e.g. P01_FILED); budgets use `case_id`
     raw_dir: Path = RAW_DIR
     results_dir: Path = RESULTS
-    rps: float = field(default_factory=lambda: float(os.getenv("SEC_REQUESTS_PER_SECOND", "2")))
+    rps: float = 2.0  # SEC_REQUESTS_PER_SECOND overrides it; either way it is clamped to 2
     _last: float = 0.0
     _client: httpx.Client | None = None
     total_budget: int = field(init=False, default=DEFAULT_TOTAL_BUDGET)
 
     def __post_init__(self) -> None:
-        load_dotenv(ROOT / ".env")
-        self.rps = min(float(os.getenv("SEC_REQUESTS_PER_SECOND", self.rps)), 2.0)
-        self.total_budget = int(os.getenv("SEC_TOTAL_BUDGET", str(DEFAULT_TOTAL_BUDGET)))
+        s = get_settings()
+        self.rps = min(s.sec_requests_per_second if s.sec_requests_per_second is not None else self.rps, 2.0)
+        self.total_budget = s.sec_total_budget if s.sec_total_budget is not None else DEFAULT_TOTAL_BUDGET
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.results_dir.mkdir(parents=True, exist_ok=True)
         index = self.cache_index
@@ -123,7 +122,7 @@ class SecClient:
         if self.offline:
             raise OfflineMiss("offline mode: network disabled")
         if self._client is None:
-            ident = os.getenv("EDGAR_IDENTITY", "").strip()
+            ident = get_settings().edgar_identity.strip()
             if not ident or "@" not in ident:
                 raise RuntimeError("EDGAR_IDENTITY (name + contact email) must be set in .env")
             self._client = httpx.Client(
