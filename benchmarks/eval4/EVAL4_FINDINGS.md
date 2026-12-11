@@ -146,7 +146,7 @@ answers here.
 
 ### Scorer defect found while reading `RESULTS.md`
 - The latency median is printed as a raw float (`6.891500000000001` for C2), and the "Cases supported" cell repeats
-  on every cause row. Cosmetic; `src/` stays frozen until this eval is closed, then it is fixed.
+  on every cause row. Cosmetic; `src/` stays frozen until this eval is closed, then it is fixed. Fixed after the eval in SPEC-009 (median rounded to 3 places; run-level cells shown once).
 
 ## Product-owner spot-check (step 5.2)
 

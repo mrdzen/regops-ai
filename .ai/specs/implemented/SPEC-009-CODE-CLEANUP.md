@@ -171,6 +171,7 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
 ## Changelog
 
 ### 2026-12-11
+- Follow-up (product owner, after Done): latency median rounded to 3 places; run-level cells of the cause table shown once per run; fresh-eval pool note lists eval4's indexes (58–96) and its reserve; eval4 artifacts regenerated, outcomes unchanged
 - Closed by the product owner: Status Done, moved to `.ai/specs/implemented/`
 - Phase 3 done: eval4 artifacts regenerated (no outcome change), fresh-eval skill updated; all phases done
 - Phase 2 done: `resumed` in the agent report and latency; per-run entry cleared in `run_agent`'s `finally` instead of `n_persist` (also covers a crash)

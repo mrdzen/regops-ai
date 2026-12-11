@@ -27,7 +27,7 @@ was done and when.
    the commit, the tag, and for agent strategies the dated model id, prompt and graph versions and limits. From here until scoring, no change to `src/`. Re-check hashes right
    before the system run; a mismatch voids the run.
 2. **Select by rule.**
-   - Positives: next items of `spikes/001-sec-edgar/eval/candidate_pool.json` after the last index used (eval3 used 33–57); skip only
+   - Positives: next items of `spikes/001-sec-edgar/eval/candidate_pool.json` after the last index used (eval3 used 33–57, eval4 58–96; the latest set's `selection.json` lists its reserve, e.g. `benchmarks/eval4/selection.json` → `reserve`); skip only
      companies already used in any eval, and log every skip with its rule. Period rule and `as_of` as in eval2/eval3
      (latest period the 4.02 notice names, year-to-date for quarters).
    - Controls: seeded sample as in `spikes/001-sec-edgar/eval3/controls.json` (new seed = date as `YYYYMMDD`), same pick rule, log every

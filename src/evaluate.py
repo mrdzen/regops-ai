@@ -332,7 +332,7 @@ def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
         "tool_calls": total("tool_calls"),
         "sec_requests": total("sec_requests"),
         "duration_s": (
-            {"n": len(durs), "median": statistics.median(durs), "p95": durs[math.ceil(0.95 * len(durs)) - 1]}
+            {"n": len(durs), "median": round(statistics.median(durs), 3), "p95": durs[math.ceil(0.95 * len(durs)) - 1]}
             if durs
             else None
         ),
@@ -521,11 +521,13 @@ def render_results(summary: dict[str, Any]) -> str:
         ]
         for label, c in summary["causes"].items():
             cs, sc_n = c["cases_supported"], c["scored"]
-            for sc in CAUSE_SCORES:
+            for i, sc in enumerate(CAUSE_SCORES):
                 by = c["claims"].get(sc, {})
+                first = i == 0  # run-level cells only on the run's first row
                 lines.append(
-                    f"| {label} | {of(sc_n['n'], sc_n['of'])} | {sc} | {by.get('quoted', 0)} | {by.get('cited_unverified', 0)} "
-                    f"| {of(cs['n'], cs['of'])} |"
+                    f"| {label if first else ''} | {of(sc_n['n'], sc_n['of']) if first else ''} | {sc} "
+                    f"| {by.get('quoted', 0)} | {by.get('cited_unverified', 0)} "
+                    f"| {of(cs['n'], cs['of']) if first else ''} |"
                 )
     return "\n".join(lines) + "\n"
 

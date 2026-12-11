@@ -54,11 +54,11 @@ Cases: E65; new wrong: -.
 | a | 0 | - | - | - | - | 390 | - | 0 |
 | a-1.2 | 0 | - | - | - | - | 0 | - | 0 |
 | b-run1 | 27 | 0.25662525 | 251303 | 15144 | 72 | 13 | 4.382 / 6.477, n=38 | 0 |
-| b-run2 | 27 | 0.25374975 | 251303 | 14505 | 71 | 0 | 4.1735 / 6.569, n=38 | 0 |
-| b-run3 | 27 | 0.25111725 | 251303 | 13920 | 66 | 0 | 3.8955 / 5.718, n=38 | 0 |
-| c-run1 | 27 | 0.72035925 | 827879 | 22100 | 166 | 15 | 7.0305 / 11.001, n=38 | 0 |
-| c-run2 | 27 | 0.73411200 | 834810 | 24001 | 162 | 0 | 6.891500000000001 / 10.88, n=38 | 0 |
-| c-run3 | 27 | 0.75814875 | 867729 | 23856 | 164 | 0 | 7.0075 / 10.584, n=38 | 0 |
+| b-run2 | 27 | 0.25374975 | 251303 | 14505 | 71 | 0 | 4.173 / 6.569, n=38 | 0 |
+| b-run3 | 27 | 0.25111725 | 251303 | 13920 | 66 | 0 | 3.896 / 5.718, n=38 | 0 |
+| c-run1 | 27 | 0.72035925 | 827879 | 22100 | 166 | 15 | 7.03 / 11.001, n=38 | 0 |
+| c-run2 | 27 | 0.73411200 | 834810 | 24001 | 162 | 0 | 6.892 / 10.88, n=38 | 0 |
+| c-run3 | 27 | 0.75814875 | 867729 | 23856 | 164 | 0 | 7.008 / 10.584, n=38 | 0 |
 
 Duration: wall time of the agent run; strategy A (`src.investigate`) records none. A resumed run reports only its last part, so it is left out of median and p95 and counted under Resumed.
 
@@ -67,8 +67,8 @@ Duration: wall time of the agent run; strategy A (`src.investigate`) records non
 | Run | Claims scored | Score | Quoted | Cited, unverified | Cases supported |
 |---|---|---|---|---|---|
 | b-run1 | 74 of 74 | supports | 62 | 9 | 17 of 19 |
-| b-run1 | 74 of 74 | does_not_support | 2 | 0 | 17 of 19 |
-| b-run1 | 74 of 74 | other_correction | 1 | 0 | 17 of 19 |
+|  |  | does_not_support | 2 | 0 |  |
+|  |  | other_correction | 1 | 0 |  |
 | c-run1 | 66 of 66 | supports | 42 | 20 | 16 of 19 |
-| c-run1 | 66 of 66 | does_not_support | 2 | 1 | 16 of 19 |
-| c-run1 | 66 of 66 | other_correction | 0 | 1 | 16 of 19 |
+|  |  | does_not_support | 2 | 1 |  |
+|  |  | other_correction | 0 | 1 |  |

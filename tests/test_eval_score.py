@@ -417,7 +417,8 @@ def test_a_partial_cause_score_reports_its_coverage() -> None:
     cs = {"c-run1": [{"case_id": "E1", "claim": 1, "score": "does_not_support"}]}
     s = summarize(GOLDEN, scores({"c-run1": agent_run(E1=GAIN)}), cause_scores=cs)
     assert s["causes"]["c-run1"]["scored"] == {"n": 1, "of": 2}
-    assert "1 of 2" in ev.render_results(s).split("## Causes")[1]
+    causes = ev.render_results(s).split("## Causes")[1]
+    assert causes.count("1 of 2") == 1  # run-level coverage is shown once, on the run's first row
 
 
 def test_score_cli_writes_scores_summary_and_results(tmp_path: Path) -> None:
