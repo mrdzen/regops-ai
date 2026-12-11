@@ -26,7 +26,7 @@ from ..db.session import make_engine, make_sessionmaker
 from ..services.catalog import load_catalog
 from ..services.investigations import Enqueue
 from ..worker.celery_app import enqueue as celery_enqueue
-from . import errors
+from . import errors, openapi
 from .deps import COOKIE_MAX_AGE, VISITOR_COOKIE, Resources
 from .routes import benchmarks, demo, events, health, investigations
 
@@ -70,6 +70,7 @@ def create_app(settings: Settings | None = None, *, enqueue: Enqueue | None = No
 
     app = FastAPI(title="RegOps AI", version="0.1.0", lifespan=lifespan, generate_unique_id_function=operation_id)
     errors.install(app)
+    openapi.install(app)
     app.add_middleware(
         SessionMiddleware,
         secret_key=s.cookie_secret,

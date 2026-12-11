@@ -130,8 +130,27 @@ def test_demo_cases_list_the_catalog_in_order(client: TestClient) -> None:
     assert items[0]["inputs"]["as_of"] == "2025-05-01" and items[0]["replay_run_id"] is None
 
 
-def test_benchmarks_return_the_published_summary(client: TestClient) -> None:
-    assert client.get("/api/v1/benchmarks").json() == {"eval": "eval4", "cases": 38}
+def test_benchmarks_return_the_published_summary_with_every_key(settings: Settings, queue: Queue) -> None:
+    published = ROOT / "benchmarks" / "eval4" / "summary.json"
+    real = settings.model_copy(update={"benchmark_summary": published})
+    with TestClient(create_app(real, enqueue=queue)) as c:
+        r = c.get("/api/v1/benchmarks")
+    assert r.status_code == 200
+    assert r.json() == json.loads(published.read_text())  # typed parts and passed-through keys alike
+
+
+def test_a_benchmark_file_of_another_shape_is_a_500_in_the_error_shape(client: TestClient) -> None:
+    r = client.get("/api/v1/benchmarks")  # the fixture's stub summary is not an eval summary
+    assert r.status_code == 500
+    assert r.json() == {
+        "error": {"code": "internal_error", "message": "the published benchmark has an unexpected shape"}
+    }
+
+
+def test_a_missing_benchmark_file_is_404(settings: Settings, queue: Queue, tmp_path: Path) -> None:
+    gone = settings.model_copy(update={"benchmark_summary": tmp_path / "none.json"})
+    with TestClient(create_app(gone, enqueue=queue)) as c:
+        assert c.get("/api/v1/benchmarks").status_code == 404
 
 
 # --- starting and reading runs ---------------------------------------------------------------------------------------
@@ -361,7 +380,12 @@ def test_the_report_model_accepts_real_agent_reports(tmp_path: Path) -> None:
     flip(tmp_path / "c")  # the confirming scenario itself still holds
 
 
+COUNTERS = {"cycles": 0, "tool_calls": 0, "sec_requests": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": "0"}
+
+
 def sample_report(run_id: str) -> dict[str, Any]:
+    """A complete report of a run the agent flipped to confirmed, in the shape `agent.graph.build_report` writes."""
+    ev = "0000000002-25-000001:main.htm#block=3;char=0"
     return {
         "case_id": "P02",
         "run_id": run_id,
@@ -376,14 +400,69 @@ def sample_report(run_id: str) -> dict[str, Any]:
         "status": "confirmed_correction",
         "status_changed_by": "agent_evidence",
         "comparison_id": "c1",
-        "comparison": {"status": "candidate_discrepancy", "delta": "-909332"},
-        "confirming_evidence_ids": ["ev-1"],
+        "comparison": {
+            "status": "candidate_discrepancy",
+            "reason": "values differ",
+            "original": {
+                "value": "-267236",
+                "concept": "NetIncomeLoss",
+                "accession": "0000000002-24-000001",
+                "form": "10-K",
+                "filed": "2024-03-01",
+            },
+            "revised": {
+                "value": "-1176568",
+                "concept": "NetIncomeLoss",
+                "accession": "0000000002-25-000001",
+                "form": "10-K/A",
+                "filed": "2025-02-01",
+            },
+            "delta": "-909332",
+            "pair_label": "independent",
+        },
+        "confirming_evidence_ids": [ev],
         "limitations": [],
         "stop_reason": "evidence_sufficient",
-        "stop_detail": None,
-        "cause": {"label": "unknown", "claims": []},
-        "evidence": [],
-        "agent": {"cycles": 1, "cost_usd": "0.011"},
+        "stop_detail": "decide: insufficient_evidence -> confirmed_correction",
+        "cause": {
+            "label": "unknown",
+            "summary": None,
+            "claims": [],
+            "removed_claims": [],
+            "missing_evidence": [],
+            "model_limitations": [],
+            "note": None,
+        },
+        "evidence": [
+            {
+                "evidence_id": ev,
+                "accession": "0000000002-25-000001",
+                "url": "https://www.sec.gov/Archives/edgar/data/2/000000000225000001/main.htm",
+                "filed": "2025-02-01",
+                "section": "table",
+                "locator": "main.htm#block=3;char=0",
+                "text": "As previously reported (267,236) As restated (1,176,568)",
+                "sha256": "0" * 64,
+            }
+        ],
+        "agent": {
+            **COUNTERS,
+            "cycles": 1,
+            "tool_calls": 1,
+            "cost_usd": "0.011",
+            "prices_known": True,
+            "model_calls_made": True,
+            "findings": [{"evidence_id": ev, "cycle": 1, "tool": "get_evidence"}],
+            "tool_log": [
+                {
+                    "cycle": 1,
+                    "tool": "get_evidence",
+                    "args": {"blocks": [{"accession": "0000000002-25-000001", "block": 3}]},
+                    "ok": True,
+                    "error": None,
+                }
+            ],
+        },
         "versions": {"graph": "spec-003-v1", "prompt": "agent-v4", "model": "m", "model_label": "live"},
         "duration_s": 41.2,
         "resumed": False,
@@ -396,7 +475,7 @@ def sample_report(run_id: str) -> dict[str, Any]:
 def _add_events(sessions: sessionmaker[Session], run_id: str, nodes: list[str], start: int = 0) -> None:
     with sessions() as s:
         s.add_all(
-            RunEvent(investigation_id=uuid.UUID(run_id), seq=i, node=node, summary={"n": i}, counters={})
+            RunEvent(investigation_id=uuid.UUID(run_id), seq=i, node=node, summary={"n": i}, counters=COUNTERS)
             for i, node in enumerate(nodes, start)
         )
         s.commit()

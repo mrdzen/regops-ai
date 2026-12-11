@@ -55,9 +55,9 @@ def read(run_id: uuid.UUID, investigations: Investigations) -> InvestigationOut:
     return InvestigationOut.model_validate(investigations.get(run_id))
 
 
-@router.get("/{run_id}/report", responses=responses(404, 409, 422))
+@router.get("/{run_id}/report", responses=responses(404, 409, 422), response_model_exclude_unset=True)
 def report(run_id: uuid.UUID, investigations: Investigations) -> Report:
-    """The agent report of a completed run; 409 until then."""
+    """The agent report of a completed run, with only the keys the stored report has; 409 until then."""
     return Report.model_validate(investigations.report(run_id))
 
 

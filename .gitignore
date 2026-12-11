@@ -8,3 +8,9 @@ fixtures/raw/
 !.env.example
 # worker output (SPEC-005): SEC fetch logs and report files of API runs
 /var/
+# frontend (SPEC-006)
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo

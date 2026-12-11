@@ -42,6 +42,13 @@ uv run regops serve                                       # http://127.0.0.1:800
 uv run regops worker                                      # live runs of catalog cases (live SEC + OpenAI)
 ```
 
+UI (SPEC-006), from `frontend/` with Node 24 and pnpm, while `regops serve` runs (Vite proxies `/api` to it):
+
+```bash
+pnpm install && pnpm dev                                  # http://127.0.0.1:5173
+pnpm lint && pnpm typecheck && pnpm test && pnpm e2e      # checks; the API is mocked in tests
+```
+
 `--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A live pass rebuilds it,
 and `results/fetch_manifest.json` lists every URL with its sha256.
 
@@ -87,5 +94,6 @@ say. Eval4 is now a seen set and is never re-scored as unseen.
 | `backend/app/services/` | Use cases behind the API and the worker: start, cancel, run execution, catalog, demo export/seed |
 | `backend/app/db/`, `backend/app/alembic/` | SQLAlchemy models (`investigations`, `run_events`), repository, migrations |
 | `backend/app/worker/` | Celery app and the task that runs one queued investigation |
-| `backend/app/commands/` | The `regops` command (Typer): `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo` |
+| `backend/app/commands/` | The `regops` command (Typer): `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo`, `openapi` |
+| `frontend/` | The UI (React, Vite, TypeScript): catalog, run trace and report, benchmarks |
 | `backend/app/config.py` | The repository root, where the data folders stay |

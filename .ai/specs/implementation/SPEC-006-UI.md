@@ -1,6 +1,6 @@
 # SPEC-006: UI
 
-Status: Ready
+Status: In progress
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §2, §5, §6
@@ -375,6 +375,39 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
   run and one cancel.
 - `AGENTS.md`, `README.md` and the `PRODUCT.md` status notes are updated.
 
+## Implementation Status
+
+| Phase | State | Notes |
+|---|---|---|
+| 1 Typed report, `openapi.json` | Done | 15 new backend tests; `exclude_unset` checked by removing it (3 tests fail) |
+| 2 Frontend scaffold | Done | TypeScript pinned to 5.9 (see Changelog) |
+| 3 Home page | Done | 11 Vitest tests |
+| 4 Run page, events, graph | Done | 4.1 result: SSE stub server for the browser tests |
+| 5 Report panel | Done | 11 Vitest tests |
+| 6 Benchmarks page | Done | 4 Vitest tests |
+| 7.1 Browser tests | Done | 6 Playwright tests, CI steps added |
+| 7.2 Manual check | Replays done; live run pending | The product owner runs the live run and the cancel locally |
+| 7.3 Docs, close | Partly | `AGENTS.md`, `README.md`, `frontend/AGENTS.md` and the `PRODUCT.md` §5 status note (v1.8) done; the move to `implemented/` waits for the live check |
+
+### Manual check (7.2), 2026-12-11
+
+Real stack: Docker PostgreSQL and Redis, `alembic upgrade head`, `regops demo seed` (6 replays), `regops serve`
+(on port 8001: port 8000 was taken by an unrelated local container, so `pnpm dev` ran with
+`API_URL=http://127.0.0.1:8001`), `pnpm dev`; pages opened in headless Chromium by a throwaway script, screenshots
+reviewed. Home: 6 cards, empty "Your runs". Each replay reached "all steps received" and showed its report:
+
+| Case | Steps | Graph nodes visited | Result | Delta | Evidence |
+|---|---|---|---|---|---|
+| P01_FILED | 14 | 8 | `confirmed_correction` | 359,000 USD | 6 |
+| P01_PRE | 21 | 8 | `insufficient_evidence` | not available | 1 |
+| P02 | 15 | 8 | `confirmed_correction` | 18,950,000 USD | 9 |
+| E65 | 11 | 8 | `confirmed_correction` | 1,435,000 USD | 5 |
+| N01 | 4 | 4 | `no_correction_found` | 0 USD | 0 |
+| N01_TRAP | 4 | 4 | `not_comparable` | not available | 0 |
+
+Benchmarks: 8 rows, C run 1 correct 21. Unknown run id: not-found (its 404 is the only console error). Not done
+yet: `regops worker`, one live run and one cancel (Ask First).
+
 ## Changelog
 
 ### 2026-12-11
@@ -403,3 +436,25 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
   cancel transitions; one idempotency key per start attempt, reused on a network retry; typed fixture-to-response
   adapters; resumed duration labelled; claims of a non-confirmed report shown as notes; the worker in the manual
   check; the full Validation Commands in Done Criteria
+- Implementation, phases 1–7.1 and the replay part of 7.2. Departures and findings:
+  - Phase 4.1: under Playwright, `page.route` delivers an `EventSource` response, but every reconnect reached the
+    route without `Last-Event-ID`, so the stream restarted from the start. The fallback was taken: the events route
+    in the browser tests comes from `e2e/sse-stub.mjs` through the `vite preview` proxy (`E2E_SSE_STUB`); the stub
+    closes the stream without `end`, as the API does at `SSE_MAX_DURATION_S`, and the test checks that the second
+    request carried `Last-Event-ID: 5`.
+  - TypeScript is pinned to 5.9: the current 7.0 is outside the supported range of `typescript-eslint` (<6.1)
+    and `openapi-typescript` (^5).
+  - Dev dependencies beyond the Phase 2.1 list, all part of the named tools: `@types/react`, `@types/react-dom`,
+    `@types/node`, `@testing-library/jest-dom`, `@testing-library/user-event`, `@eslint/js`,
+    `eslint-plugin-react-hooks`, `globals`; the one Radix package is `@radix-ui/react-slot` (Button).
+  - `server.fs.allow` was not needed: fixtures are read only by Vitest (through `@fixtures`) and by Node in
+    Playwright, never served by the dev server. ESLint forbids importing `golden*`, `results/` or `logs/`.
+  - The events route's OpenAPI entry also states its 404 and 422 answers as JSON (FastAPI listed them as
+    `text/event-stream`).
+  - The Vite proxy target can be overridden with `API_URL` (default `http://127.0.0.1:8000`).
+  - Known cosmetic issue: the research-loop edge `verify -> plan` is drawn over the straight edges and is hard to see;
+    the cycle count label and the step list carry the same information.
+  - The drawn graph sometimes showed no edges at all (2 of 30 repeated browser runs): measured handles were lost
+    when a re-render passed new node objects. Nodes now carry a fixed size and explicit handles and are memoised,
+    so edges need no DOM measurement; 80 of 80 repeated browser runs passed after the fix. Edges now also render in
+    jsdom, so the Vitest setup stubs SVG `getBBox` beside `ResizeObserver`.

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import typer
 
-from . import agent, demo, evaluate, investigate, serve
+from . import agent, demo, evaluate, investigate, openapi, serve
 
 cli = typer.Typer(
     name="regops",
@@ -23,6 +23,7 @@ cli.command()(investigate.investigate)
 cli.command()(evaluate.evaluate)
 cli.command()(agent.agent)
 cli.command()(serve.serve)
+cli.command()(openapi.openapi)
 cli.command(context_settings={"allow_extra_args": True, "ignore_unknown_options": True})(serve.worker)
 cli.add_typer(demo.demo, name="demo")
 
