@@ -1,7 +1,8 @@
-# Local services for development and tests. SPEC-002 uses PostgreSQL only for LangGraph checkpoints;
-# the application schema arrives in SPEC-005.
-#   docker compose up -d postgres
+# Local services for development and tests: PostgreSQL (LangGraph checkpoints and, through Alembic, the API tables)
+# and Redis (the Celery broker and the rate-limit counters, SPEC-005).
+#   docker compose up -d --wait postgres redis
 #   DATABASE_URL=postgresql://regops:regops@localhost:55432/regops   (copy into .env)
+#   REDIS_URL=redis://localhost:56379/0
 services:
   postgres:
     image: postgres:17
@@ -15,6 +16,16 @@ services:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U regops -d regops"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 2s
       timeout: 3s
       retries: 30

@@ -13,7 +13,9 @@ valid answer, a wrong number is not.
   (SPEC-002/003) and the A/B/C evaluation (SPEC-004, eval4) are done. SPEC-003 added the value-based confirmation
   path to `investigate.decide`; `main` after SPEC-003 is tagged `baseline-a-v1.3` and was strategy A for SPEC-004.
   The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
-  candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). Next: the API (SPEC-005).
+  candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
+  to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
+  Next: the UI (SPEC-006).
 
 ## Always
 
@@ -21,7 +23,7 @@ valid answer, a wrong number is not.
    file).
 2. **MUST check the Task Router below** and read every matching guide before writing code. One task often matches
    several rows.
-3. **MUST keep money as `Decimal`, never float** (`src/models.py`). With EdgarTools, build `Decimal` from the string
+3. **MUST keep money as `Decimal`, never float** (`backend/app/pipeline/models.py`). With EdgarTools, build `Decimal` from the string
    field `value`, never from `numeric_value`, and always call `query(include_dimensions=True)`.
 4. **MUST route all SEC HTTP through `sec_client.SecClient`**, including any EdgarTools use and any eval tooling. It owns
    the User-Agent, the 2 req/s cap, `Retry-After` retries, budgets (60 per case, 200 in total), the sha256 cache in
@@ -36,8 +38,8 @@ valid answer, a wrong number is not.
    `confirmed_correction` only with correction language, or a footing correction-table row under a before/after
    header (SPEC-003 value rule), in evidence from the revising filing or an Item 4.02 8-K. An Item 4.02 notice after
    the period blocks `no_correction_found` (deliberately kept).
-9. **MUST let a model only explain and choose what to read** (`llm.py`, `src/agent/`). The E5 step gets the computed
-   comparison and evidence. The agent's model may only call the read-only tools in `src/agent/tools.py`, which check
+9. **MUST let a model only explain and choose what to read** (`llm.py`, `backend/app/agent/`). The E5 step gets the computed
+   comparison and evidence. The agent's model may only call the read-only tools in `backend/app/agent/tools.py`, which check
    every argument against the visible filings (`as_of` inclusive) and fetch through `SecClient`. Neither may change
    numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
    evidence, and may only move from `insufficient_evidence` to `confirmed_correction`. Citations are validated against
@@ -60,7 +62,7 @@ valid answer, a wrong number is not.
   only on demand from the agent.
 - Ask before changing the decision rules (`investigate.decide`), the status set, the 4.02 blocking rule or the
   "two sources" rule: each one moves eval scores.
-- Ask before adding a dependency or changing `pyproject.toml` / `uv.lock`.
+- Ask before adding a dependency or changing `backend/pyproject.toml` / `backend/uv.lock`.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
 - Ask before any `--llm` run or agent run with `--model live` (each costs money and sends data to OpenAI); name the
   cases and the `--batch-usd` ceiling.
@@ -70,7 +72,7 @@ valid answer, a wrong number is not.
 
 ## Never
 
-- Never read or import `golden/expected.json` (or any eval `golden*.json`) outside `src/evaluate.py`.
+- Never read or import `golden/expected.json` (or any eval `golden*.json`) outside `backend/app/pipeline/evaluate.py`.
 - Never call sec.gov, EDGAR full-text search or EdgarTools' own fetching outside `SecClient`.
 - Never set `SEC_REQUESTS_PER_SECOND` above 2.
 - Never use `float` for money, deltas or tolerances.
@@ -78,25 +80,29 @@ valid answer, a wrong number is not.
 - Never re-score an old eval set as if it were unseen, or tune the pipeline on seen cases "to see the score move".
 - Never view system output for a fresh eval before it is scored (see `.ai/skills/fresh-eval/SKILL.md`).
 - Never commit `.env`, `fixtures/raw/` or API keys.
-- Never run `--mode offline --llm` or `src.agent.run --mode offline --model live` (both are refused by design).
+- Never run `--mode offline --llm` or `regops agent --mode offline --model live` (both are refused by design).
 
 ## Validation Commands
 
+Run `docker compose` from the repository root and every other command from `backend/` (`cd backend`). Path arguments
+such as `--cases-file`, `--out` and `--score` are resolved from the repository root, where the data folders stay.
+
 ```bash
-docker compose up -d --wait postgres                                      # PostgreSQL for the checkpoint tests
+docker compose up -d --wait postgres redis                                # PostgreSQL and Redis for the tests
 uv run pytest -q                                                          # all tests (~60 s); must stay green
 uv run ruff check .                                                       # lint; must stay clean
 uv run ruff format --check .                                              # formatting; `ruff format .` fixes it
-uv run mypy                                                               # type check of src/; must stay clean
+uv run mypy                                                               # type check of app/; must stay clean
 uv run pytest tests/test_compare.py -q                                    # fast: pure compare logic
 uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
-uv run python -m src.investigate --all --mode offline --no-llm           # replay from fixtures, no network
-uv run python -m src.evaluate --results results/                         # scores against golden/
-uv run python -m src.evaluate --score benchmarks/eval4                   # scores every eval4 run (SPEC-004)
+uv run regops investigate --all --mode offline --no-llm                   # replay from fixtures, no network
+uv run regops evaluate --results results/                                 # scores against golden/
+uv run regops evaluate --score benchmarks/eval4                           # scores every eval4 run (SPEC-004)
 ```
 
-- The PostgreSQL tests (agent checkpoints and recovery) need `DATABASE_URL` and the Docker service above. Without them
-  they **fail**, locally and in CI; they never skip.
+- The PostgreSQL tests (agent checkpoints and recovery, the API tables and migrations) need `DATABASE_URL`, and the
+  queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
+  in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
 
 - Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
   `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
@@ -105,8 +111,8 @@ uv run python -m src.evaluate --score benchmarks/eval4                   # score
   `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials and a PostgreSQL
   service container. It has no
   `fixtures/raw/`, so the fixture-backed tests skip there: a green CI does not cover offline replay.
-- `ruff` and `mypy` are configured in `pyproject.toml` with no exceptions (SPEC-000 removed the baseline); mypy runs
-  with `disallow_untyped_defs` on `src/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
+- `ruff` and `mypy` are configured in `backend/pyproject.toml` with no exceptions (SPEC-000 removed the baseline); mypy runs
+  with `disallow_untyped_defs` on `app/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
   or a bare `# type: ignore`.
 - `main` is protected by the GitHub ruleset `protect-main` (no admin bypass): changes land only through a PR, the CI
   check `test` must pass on a branch that is up to date with `main`, and force-push and branch deletion are blocked.
@@ -123,41 +129,63 @@ uv run python -m src.evaluate --score benchmarks/eval4                   # score
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
 | Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
-| SEC fetching, budgets, cache, offline mode | `src/sec_client.py`, `src/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
-| XBRL facts, concepts, restatement axis | `src/extract_facts.py`, `src/xbrl_edgartools.py`, `src/xbrl_instance.py` |
-| Comparing facts, tolerance, `not_comparable` | `src/compare_facts.py`, `tests/test_compare.py` |
-| Evidence retrieval, decision rules | `src/retrieve_evidence.py`, `src/investigate.py`, `tests/test_decide_retrieval.py` |
-| LLM explanation step, chat model | `src/llm.py`, `src/chat_model.py` |
-| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `src/agent/graph.py`, `src/agent/tools.py`, `tests/test_agent_graph.py` |
+| SEC fetching, budgets, cache, offline mode | `backend/app/pipeline/sec_client.py`, `backend/app/pipeline/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
+| XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `backend/app/pipeline/xbrl_instance.py` |
+| Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
+| Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
+| LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
+| HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
+| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
 
 ## Commands
 
+All from `backend/`:
+
 ```bash
 uv sync                                                                   # Python >=3.12, deps pinned in uv.lock
 uv run pytest tests/test_compare.py::test_name -q                         # single test
-uv run python -m src.investigate --case P01_FILED --mode live --no-llm   # one case, live SEC (cache-first)
-uv run python -m src.investigate --case P02 --mode live --llm            # + OpenAI explanation
-uv run python -m src.investigate --case P02 --mode offline --stub-llm    # labeled stub, plumbing only
-uv run python -m src.investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
-uv run python -m src.agent.run --case P02 --mode offline --model fake    # agent, cached SEC data, scripted model, free
-uv run python -m src.agent.run --case P02 --mode live --model live       # agent + OpenAI (Ask First)
-uv run python -m src.agent.run --case P02 --mode live --model live --run-id P02-<id>   # resume or replay a run
+uv run regops investigate --case P01_FILED --mode live --no-llm           # one case, live SEC (cache-first)
+uv run regops investigate --case P02 --mode live --llm                    # + OpenAI explanation
+uv run regops investigate --case P02 --mode offline --stub-llm            # labeled stub, plumbing only
+uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
+uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
+uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
+uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
+uv run alembic upgrade head                                               # create or update the API tables
+uv run regops serve --reload                                              # HTTP API on 127.0.0.1:8000 (needs COOKIE_SECRET)
+uv run regops worker                                                      # Celery worker: runs queued live runs (Ask First: live SEC + OpenAI)
+uv run regops demo seed                                                   # load datasets/demo/runs/ as replay runs
+uv run regops demo export <run_id>                                        # record a completed run as a replay
 ```
 
 Environment (`.env`, copied from `.env.example`):
 - `EDGAR_IDENTITY` is required for live SEC requests.
 - `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm` and `--model live`; `LLM_PRICE_IN_PER_MTOK` /
   `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
-- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints and their tests).
+- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints, the API tables, their tests);
+  `REDIS_URL` at its Redis (the Celery broker and rate limits). `uv run alembic upgrade head` (from `backend/`)
+  creates or updates the API tables.
 - `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
 - `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
+- `COOKIE_SECRET` (required by `regops serve`), `COOKIE_SECURE`, `RATE_LIMIT_VISITOR_PER_HOUR` and
+  `RATE_LIMIT_IP_PER_HOUR` configure the HTTP API.
+- All of these are read through one class, `Settings` in `backend/app/config.py` (environment first, then `.env`; an
+  empty value counts as unset). `REGOPS_ROOT` overrides the repository root.
 
 ## Architecture
 
-The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
+Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `cli.py` the
+`regops` command, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
+records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
+`src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
+`spikes/001-sec-edgar/eval2/doc_tool.py` imports `app.pipeline` and runs from the root with
+`uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ...` (the eval2–eval4 briefs quote the older
+`uv run python ...` form).
+
+The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirror the spec.
 
 1. **E1 fetch** (`fetch_filings.py`) via `SecClient`, the only owner of SEC HTTP.
 2. **E2 extract** (`extract_facts.py`) builds versioned `FinancialFact`s from Company Facts (quick first step only: it
@@ -170,22 +198,30 @@ The pipeline lives in `src/investigate.py`; stages E1–E5 mirror the spec.
    keyword and keeps an evidence registry with IDs.
 5. **Decision** (`investigate.decide`): deterministic; see Always 8.
 6. **E5 LLM** (`llm.py` on `chat_model.py`, LangChain structured output): explains only; see Always 9.
-7. **Agent** (`src/agent/`, strategy C, SPEC-002): `baseline` (the same `investigate.baseline` as strategy A) ->
+7. **Agent** (`backend/app/agent/`, strategy C, SPEC-002): `baseline` (the same `investigate.baseline` as strategy A) ->
    `route` by baseline status -> `plan` / `act` / `verify` loop over read-only tools -> `report` -> `final_gate`
    (citation check) -> `persist`. Budgets are checked before every call; a LangGraph `PostgresSaver` checkpoints each
    run by `run_id`. `no_correction_found` and `not_comparable` take the deterministic path with no model call.
+8. **API** (`backend/app/api/`, SPEC-005): FastAPI routes over `services/`, which use the repository in `db/`
+   (SQLAlchemy, Alembic; tables `investigations` and `run_events`). `api/` never imports the pipeline or the agent (a
+   test checks it). A `POST` queues a run of a catalog case (`datasets/demo/catalog.json`) for the Celery worker
+   (`worker/`, Redis broker), which runs `run_agent` live with a step callback: one `run_events` row per node, cancel
+   between nodes. The browser follows the run over SSE (`Last-Event-ID`). Replays are recorded runs
+   (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes.
 
 ## Data and Leakage Separation
 
 - `cases.json` and `spikes/001-sec-edgar/eval*/cases_eval*.json` hold **public inputs only**.
-- `golden/expected.json` is read **only** by `src/evaluate.py`.
+- `golden/expected.json` is read **only** by `backend/app/pipeline/evaluate.py`.
+- `datasets/demo/catalog.json` holds public inputs copied verbatim from the cases files; `datasets/demo/runs/` holds
+  recorded system output of seen cases. Neither holds golden answers.
 - Per-case output goes to `results/cases/<case_id>.<mode>[.<variant>].json`; `evaluate.py` aggregates into
   `results/*.json(l)`.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
   (2025-04-07).
 - `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
 - `benchmarks/eval4/` is the A/B/C eval of SPEC-004: public cases in `cases_eval4.json`, golden answers in
-  `golden.json` (read only by `src/evaluate.py --score`), one `results/<label>/` and `logs/<label>/` per run, scores
+  `golden.json` (read only by `regops evaluate --score`), one `results/<label>/` and `logs/<label>/` per run, scores
   in `score/`, `summary.json` and the generated `RESULTS.md`. Until every run is scored, nothing under its `results/`
   or `logs/` is opened. The pool indexes it lists as the reserve in `selection.json` stay unused for the next fresh
   eval.

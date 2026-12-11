@@ -31,7 +31,7 @@ accuracy comes only from a fresh eval run with `fresh-eval`.
 
 ## Replay with `--results-dir` outside `results/`, or restore the run logs
 
-**Context**: A `src.investigate` CLI run, live or offline and whatever `--out` is, appends to `fetch_log.jsonl` and
+**Context**: A `regops investigate` run, live or offline and whatever `--out` is, appends to `fetch_log.jsonl` and
 rewrites `fetch_manifest.json` in `--results-dir` (default `results/`, both files tracked). Tests pass their own
 `results_dir` and never touch them (`test_offline_replay_leaves_tracked_results_untouched`).
 **Rule**: For a replay that is not a deliberate live pass, pass `--results-dir` to a scratch directory together with
@@ -44,7 +44,7 @@ never commit replay noise in them. In tests, always pass `results_dir=tmp_path`.
 **Context**: `test_no_russian_text_in_repo` scanned the whole repo for Cyrillic; the product owner removed it as
 redundant noise when CI was added.
 **Rule**: The English-only rule lives in `AGENTS.md` (Always 13) as an instruction only; do not add tests or CI checks for it.
-**Applies to**: `tests/test_harness.py`, `.github/workflows/`.
+**Applies to**: `backend/tests/test_harness.py`, `.github/workflows/`.
 
 ## Treat PRODUCT.md as a proposal to challenge, not as ground truth
 

@@ -1,0 +1,751 @@
+{
+  "run": {
+    "id": "5710a682-de3c-4ba1-a48e-fb9965e3d44a",
+    "case_id": "P02",
+    "inputs": {
+      "cik": "0001964979",
+      "unit": "USD",
+      "as_of": "2025-08-20",
+      "period": {
+        "end": "2024-12-31",
+        "kind": "duration",
+        "start": "2024-01-01"
+      },
+      "case_id": "P02",
+      "concept_hint": "net income (loss)"
+    },
+    "execution_status": "completed",
+    "attempts": 1,
+    "report": {
+      "goal": "explain_only",
+      "agent": {
+        "cycles": 4,
+        "cost_usd": "0.03409275",
+        "findings": [
+          {
+            "tool": "get_evidence",
+            "cycle": 3,
+            "evidence_id": "ev-60ecc3f6bc"
+          },
+          {
+            "tool": "get_evidence",
+            "cycle": 3,
+            "evidence_id": "ev-7b47a8342c"
+          },
+          {
+            "tool": "get_evidence",
+            "cycle": 3,
+            "evidence_id": "ev-b8a09b998d"
+          }
+        ],
+        "tool_log": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income loss",
+                "restated",
+                "year ended december 31, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net loss",
+                "adjustment",
+                "year ended december 31, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income (loss)",
+                "previously reported",
+                "adjustment"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "restatement",
+                "net loss",
+                "adjustment"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "error",
+                "net income (loss)",
+                "2024"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "change in fair value",
+                "revenue interest financing",
+                "net loss"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 19,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 21,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 859,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 574,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "cycle": 3,
+            "error": null
+          }
+        ],
+        "tool_calls": 7,
+        "input_tokens": 39547,
+        "prices_known": true,
+        "sec_requests": 0,
+        "output_tokens": 985,
+        "model_calls_made": true
+      },
+      "as_of": "2025-08-20",
+      "cause": {
+        "note": null,
+        "label": "cited_unverified",
+        "claims": [
+          {
+            "quote": "As a result, the Company is restating the accompanying consolidated financial statements as of and for the years ended December 31, 2024 and 2023.",
+            "support": "quoted",
+            "statement": "The amended filing states that the company is restating its consolidated financial statements for the years ended December 31, 2024 and 2023 after identifying an error.",
+            "evidence_ids": [
+              "ev-60ecc3f6bc",
+              "ev-d0f5241bdd"
+            ]
+          },
+          {
+            "quote": "The Company’s management determined that the Error and the related restatement were the result of material weaknesses in the Company’s internal control over financial reporting.",
+            "support": "quoted",
+            "statement": "The filing says the error and related restatement were the result of material weaknesses in internal control over financial reporting.",
+            "evidence_ids": [
+              "ev-60ecc3f6bc",
+              "ev-4e332aa070"
+            ]
+          },
+          {
+            "quote": null,
+            "support": "cited_unverified",
+            "statement": "The restated 2024 net loss is shown in the amended annual financial statements and differs from the originally reported amount in the prior filing.",
+            "quote_check": "not_found",
+            "evidence_ids": [
+              "ev-aec227a852",
+              "ev-31edf00e77",
+              "ev-1718fe1273"
+            ],
+            "rejected_quote": "Net Income (loss) ( 26,148 18,950 ( 7,198 | Net loss (7,198 (82,817 75,619"
+          }
+        ],
+        "summary": "The filing says the company identified an error in historical financial statements and that the restatement was due to material weaknesses in internal control over financial reporting, but it does not specify the exact cause of the net income change beyond that restatement context.",
+        "removed_claims": [],
+        "missing_evidence": [
+          "A filing note or explanation that directly ties the 2024 net income restatement to a specific accounting error or adjustment category.",
+          "Any disclosure describing why the 2024 net income line changed beyond the general statement that the company identified an error and restated affected periods."
+        ],
+        "model_limitations": [
+          "The filing provides general restatement and internal-control language, but not a line-item explanation for the net income correction itself.",
+          "I relied only on the restated filing evidence provided; no external sources were used."
+        ]
+      },
+      "run_id": "5710a682-de3c-4ba1-a48e-fb9965e3d44a",
+      "status": "confirmed_correction",
+      "case_id": "P02",
+      "resumed": false,
+      "routing": "adaptive_agent",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Year Ended December 31, 2024 | Originally Reported Adjustment As Restated | Revenue 32,110 — 32,110 | Cost of revenue 10,607 — 10,607 | Gross profit 21,503 — 21,503 | Operating expenses: | Sales and marketing 25,933 — 25,933 | Research and development 17,369 — 17,369 | General and administrative 28,399 — 28,399 | Total operating expenses: 71,701 — 71,701 | Loss from operations ( 50,198 — ( 50,198 | Other income (expense): | Interest expense ( 2,264 — ( 2,264 | Changes in fair value of warrants 17,024 — 17,024 | Changes in fair value of debt 8,690 9,400 18,090 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 14,321 9,550 ( 4,771 | Changes in fair value of earn-out liabilities 22,900 — 22,900 | Termination on convertible note side letters — — — | Loss on extinguishment of debt ( 8,713 — ( 8,713 | Other income (expense), net 1,452 — 1,452 | Total other income (expense): 24,768 18,950 43,718 | Income (loss) before income taxes ( 25,430 18,950 ( 6,480 | Provision for income taxes ( 718 — ( 718 | Net Income (loss) ( 26,148 18,950 ( 7,198 | Net income (loss) per share | Basic and diluted ( 11.64 8.44 ( 3.20 | Weighted-average shares outstanding | Basic and diluted 2,247,164 — 2,247,164",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=855;char=622851",
+          "section": "10-K/A table block 855",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-aec227a852"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Year Ended December 31, | 2024 2023 | (Restated) (Restated) | Revenue 32,110 53,467 | Cost of revenue 10,607 11,970 | Gross profit 21,503 41,497 | Operating expenses: | Sales and marketing 25,933 46,857 | Research and development 17,369 27,694 | General and administrative 28,399 46,024 | Total operating expenses: 71,701 120,575 | Loss from operations ( 50,198 ( 79,078 | Other income (expense): | Interest expense ( 2,264 ( 10,566 | Changes in fair value of warrants 17,024 8,364 | Changes in fair value of debt 18,090 ( 3,751 | Changes in fair value of Revenue Interest Financing and PIPE Conversion Option ( 4,771 ( 4,402 | Changes in fair value of earn-out liabilities 22,900 29,050 | Termination of convertible note side letters — ( 17,598 | Loss on extinguishment of debt ( 8,713 ( 3,929 | Other income (expense), net 1,452 ( 643 | Total other income (expense): 43,718 ( 3,475 | Loss before income taxes ( 6,480 ( 82,553 | Provision for income taxes ( 718 ( 264 | Net loss ( 7,198 ( 82,817 | Cumulative undeclared preferred dividends — ( 1,697 | Net loss attributable to common shareholders ( 7,198 ( 84,514 | Net loss per share | Basic and diluted ( 3.20 ( 59.38 | Weighted-average shares outstanding | Basic and diluted 2,247,164 1,423,275",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=822;char=604161",
+          "section": "10-K/A table block 822",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-31edf00e77"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Restatement Background As described in the Company’s Current Report on Form 8-K filed with the SEC on August 14, 2025, while preparing its unaudited condensed consolidated financial statements for the quarter ended June 30, 2025, the Company identified an error (the \"Error\") in the Company’s historical consolidated financial statements as of and for the years ended December 31, 2023 and December 31, 2024, and the quarter and year-to-date periods ended March 31, 2024, June 30, 2024, September 30, 2024, and March 31, 2025 that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated other comprehensive income (loss) and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit.",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=19;char=7551",
+          "section": "10-K/A text block 19",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-0bdbe03cca"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Restatement of Previously Issued Consolidated Financial Statements While preparing its unaudited condensed consolidated financial statements for the quarter ended June 30, 2025, the Company identified an error (the \"Error\") in the Company’s historical consolidated financial statements as of and for the years ended December 31, 2023 and December 31, 2024, and the quarter and year-to-date periods ended March 31, 2024, June 30, 2024, September 30, 2024, and March 31, 2025 that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated other comprehensive income (loss) and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit.",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=850;char=620506",
+          "section": "10-K/A text block 850",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-d0f5241bdd"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Years Ended December 31, | 2024 2023 Change | (Restated) (Restated) (Restated) | Revenue 32,110 53,467 (21,357 | Cost of revenue 10,607 11,970 (1,363 | Gross profit 21,503 41,497 (19,994 | Operating expenses: | Sales and marketing 25,933 46,857 (20,924 | Research and development 17,369 27,694 (10,325 | General and administrative 28,399 46,024 (17,625 | Total operating expenses: 71,701 120,575 (48,874 | Loss from operations (50,198 (79,078 28,880 | Other income (expense): | Interest expense (2,264 (10,566 8,302 | Changes in fair value of warrants 17,024 8,364 8,660 | Changes in fair value of debt 18,090 (3,751 21,841 | Changes in fair value of Revenue Interest Financing and PIPE conversion option (4,771 (4,402 (369 | Changes in fair value of earn-out liabilities 22,900 29,050 (6,150 | Termination of convertible note side letters — (17,598 17,598 | Loss on extinguishment of debt (8,713 (3,929 (4,784 | Other income (expense), net 1,452 (643 2,095 | Total other income (expense): 43,718 (3,475 47,193 | Loss before income taxes: (6,480 (82,553 76,073 | Provision for income taxes: (718 (264 (454 | Net loss (7,198 (82,817 75,619",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=577;char=437974",
+          "section": "10-K/A table block 577",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-1718fe1273"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "72 As discussed in the Explanatory Note to this Form 10-K/A, we are restating certain of our previously issued financial statements for the Affected Periods following the identification of an Error that caused both overstatements and understatements of Other comprehensive income (loss) as reflected in the consolidated statements of comprehensive income (loss), Other income (expense) as reflected in the consolidated statements of operations, Net income (loss) as reflected in the consolidated statements of comprehensive loss and consolidated statements of operations, and Accumulated deficit as reflected in the consolidated balance sheets and consolidated statements of stockholders' deficit. The Company’s management determined that the Error and the related restatement were the result of the material weaknesses in the Company’s internal control over financial reporting described above.",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=482;char=366344",
+          "section": "10-K/A text block 482",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-4e332aa070"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "As a result, the Company is restating the accompanying consolidated financial statements as of and for the years ended December 31, 2024 and 2023. Internal Control Considerations Following the identification of the Error and in connection with the restatement, the Company’s management has re-evaluated the effectiveness of the Company’s disclosure controls and procedures and internal control over financial reporting as of December 31, 2024. The Company’s management determined that the Error and the related restatement were the result of material weaknesses in the Company’s internal control over financial reporting. As a result, management has concluded that the Company’s internal control over financial reporting was not effective as of December 31, 2024 and 2023, and the Company’s disclosure controls and procedures were not effective as of December 31, 2024.",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=21;char=9462",
+          "section": "10-K/A text block 21",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-60ecc3f6bc"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Year Ended December 31, 2024 | As Reported Adjustment As Restated | Operating Activities: | Net loss ( 26,148 18,950 ( 7,198 | Adjustments to reconcile net loss to net cash used in operating activities: | Non-cash lease expense 765 — 765 | Depreciation and amortization 997 — 997 | Stock-based compensation 3,056 — 3,056 | Provision for uncollectible accounts 1,418 — 1,418 | Unrealized exchange gain (loss) 594 — 594 | Provision for inventory 2,228 — 2,228 | Change in fair value of warrant liabilities ( 17,024 — ( 17,024 | Change in fair value of derivative liabilities ( 1,895 — ( 1,895 | Change in fair value of debt ( 8,690 ( 9,400 ( 18,090 | Change in fair value of Revenue Interest Financing and PIPE Conversion Option 14,321 ( 9,550 4,771 | Change in fair value of earn-out liabilities ( 22,900 — ( 22,900 | Interest paid on debt recorded at fair value ( 3,098 — ( 3,098 | Non-cash interest expense 1,464 — 1,464 | Non-cash termination of convertible note side letters — — — | Loss on extinguishment of debt 8,713 — 8,713 | Non-cash issuance of common stock for commitment shares — — — | Debt issuance costs associated with debt recorded at fair value 1,357 — 1,357 | Issuance costs associated with warrants recorded at fair value 942 — 942 | Changes in operating assets and liabilities: — | Accounts receivable 8,977 — 8,977 | Inventory 543 — 543 | Prepaid expenses, other current and long-term assets 913 — 913 | Lease liabilities ( 836 — ( 836 | Accounts payable ( 3,924 — ( 3,924 | Accru",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=859;char=623027",
+          "section": "10-K/A table block 859",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-7b47a8342c"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1964979/000095017025110133/alur-20241231.htm",
+          "text": "Change in Fair Value of Debt The change in fair value of debt consists of the expense recognized upon the mark to market of our convertible debt. Change in Fair Value of Revenue Interest Financing and PIPE Conversion Option The change in fair value of Revenue Interest Financing and PIPE Conversion Option (as defined below) consists of the expense recognized upon the mark to market of the Revenue Interest Financing with RTW and the issuance and mark to market of the PIPE Conversion Option. See Note 11, Fair Value Measurements for further information. Change in Fair Value of Earn-out Liabilities The change in fair value of earn-out liabilities consists of the gain or loss recognized upon the mark to market of the contingent earn-out consideration. See Note 11, Fair Value Measurements for further information.",
+          "filed": "2025-08-19",
+          "sha256": "2893d1f3a52ce817f700d4f9a9a3750b670b853606d92a658caebb44cb363151",
+          "locator": "alur-20241231.htm#block=574;char=436108",
+          "section": "10-K/A text block 574",
+          "accession": "0000950170-25-110133",
+          "evidence_id": "ev-b8a09b998d"
+        }
+      ],
+      "run_mode": "live",
+      "strategy": "adaptive_agent",
+      "versions": {
+        "graph": "spec-003-v1",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "prompt": "agent-v4",
+        "model_label": "live"
+      },
+      "comparison": {
+        "delta": "18950000",
+        "reason": "values differ for comparable context; cause not yet confirmed",
+        "status": "candidate_discrepancy",
+        "revised": {
+          "form": "10-K/A",
+          "filed": "2025-08-19",
+          "value": "-7198000",
+          "concept": "us-gaap:NetIncomeLoss",
+          "accession": "0000950170-25-110133"
+        },
+        "original": {
+          "form": "10-K",
+          "filed": "2025-03-27",
+          "value": "-26148000",
+          "concept": "us-gaap:NetIncomeLoss",
+          "accession": "0000950170-25-046063"
+        },
+        "pair_label": "independent"
+      },
+      "duration_s": 11.734,
+      "limitations": [],
+      "stop_detail": "Found the explanation: the 2025 10-K/A says the company identified an error in historical statements affecting “Net income (loss)” and restated 2024 and 2023 results. The restatement note and the cash flow reconciliation show the 2024 net loss changed from $26.148 million as reported to $7.198 milli",
+      "stop_reason": "model_stopped",
+      "comparison_id": "P02:0000950170-25-046063->0000950170-25-110133",
+      "routing_reason": "find the cause",
+      "baseline_status": "confirmed_correction",
+      "as_of_convention": "sec_filing_date_inclusive",
+      "status_changed_by": null,
+      "confirming_evidence_ids": [
+        "ev-aec227a852",
+        "ev-0bdbe03cca",
+        "ev-d0f5241bdd"
+      ]
+    },
+    "result_status": "confirmed_correction",
+    "cost_usd": "0.034093",
+    "model_label": "live",
+    "created_at": "2026-12-11T09:42:52.513003+00:00",
+    "started_at": "2026-12-11T09:43:13.177135+00:00",
+    "finished_at": "2026-12-11T09:43:24.954726+00:00"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "baseline",
+      "summary": {
+        "filings": 318,
+        "evidence": 12,
+        "baseline_status": "confirmed_correction"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:14.641058+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "route",
+      "summary": {
+        "goal": "explain_only",
+        "routing": "adaptive_agent",
+        "routing_reason": "find the cause"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:14.645400+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections",
+          "search_filing_sections",
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.00419175",
+        "tool_calls": 0,
+        "input_tokens": 4605,
+        "sec_requests": 0,
+        "output_tokens": 164
+      },
+      "created_at": "2026-12-11T09:43:16.102754+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income loss",
+                "restated",
+                "year ended december 31, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net loss",
+                "adjustment",
+                "year ended december 31, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income (loss)",
+                "previously reported",
+                "adjustment"
+              ],
+              "top_k": 5,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.00419175",
+        "tool_calls": 3,
+        "input_tokens": 4605,
+        "sec_requests": 0,
+        "output_tokens": 164
+      },
+      "created_at": "2026-12-11T09:43:16.798499+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.00419175",
+        "tool_calls": 3,
+        "input_tokens": 4605,
+        "sec_requests": 0,
+        "output_tokens": 164
+      },
+      "created_at": "2026-12-11T09:43:16.803437+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections",
+          "search_filing_sections",
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01003500",
+        "tool_calls": 3,
+        "input_tokens": 11490,
+        "sec_requests": 0,
+        "output_tokens": 315
+      },
+      "created_at": "2026-12-11T09:43:18.621337+00:00"
+    },
+    {
+      "seq": 7,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "restatement",
+                "net loss",
+                "adjustment"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "error",
+                "net income (loss)",
+                "2024"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "change in fair value",
+                "revenue interest financing",
+                "net loss"
+              ],
+              "top_k": 8,
+              "accession": "0000950170-25-110133"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01003500",
+        "tool_calls": 6,
+        "input_tokens": 11490,
+        "sec_requests": 0,
+        "output_tokens": 315
+      },
+      "created_at": "2026-12-11T09:43:18.655100+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01003500",
+        "tool_calls": 6,
+        "input_tokens": 11490,
+        "sec_requests": 0,
+        "output_tokens": 315
+      },
+      "created_at": "2026-12-11T09:43:18.657579+00:00"
+    },
+    {
+      "seq": 9,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "get_evidence"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01808475",
+        "tool_calls": 6,
+        "input_tokens": 21491,
+        "sec_requests": 0,
+        "output_tokens": 437
+      },
+      "created_at": "2026-12-11T09:43:20.015771+00:00"
+    },
+    {
+      "seq": 10,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 19,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 21,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 859,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                },
+                {
+                  "block": 574,
+                  "document": "alur-20241231.htm",
+                  "accession": "0000950170-25-110133"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": [
+          "ev-60ecc3f6bc",
+          "ev-7b47a8342c",
+          "ev-b8a09b998d"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01808475",
+        "tool_calls": 7,
+        "input_tokens": 21491,
+        "sec_requests": 0,
+        "output_tokens": 437
+      },
+      "created_at": "2026-12-11T09:43:20.027140+00:00"
+    },
+    {
+      "seq": 11,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01808475",
+        "tool_calls": 7,
+        "input_tokens": 21491,
+        "sec_requests": 0,
+        "output_tokens": 437
+      },
+      "created_at": "2026-12-11T09:43:20.037219+00:00"
+    },
+    {
+      "seq": 12,
+      "node": "plan",
+      "summary": {
+        "stop_reason": "model_stopped",
+        "requested_tools": []
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.02706000",
+        "tool_calls": 7,
+        "input_tokens": 32798,
+        "sec_requests": 0,
+        "output_tokens": 547
+      },
+      "created_at": "2026-12-11T09:43:21.507328+00:00"
+    },
+    {
+      "seq": 13,
+      "node": "report",
+      "summary": {},
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.03409275",
+        "tool_calls": 7,
+        "input_tokens": 39547,
+        "sec_requests": 0,
+        "output_tokens": 985
+      },
+      "created_at": "2026-12-11T09:43:24.921276+00:00"
+    },
+    {
+      "seq": 14,
+      "node": "final_gate",
+      "summary": {
+        "cause_label": "cited_unverified",
+        "claims_kept": 3
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.03409275",
+        "tool_calls": 7,
+        "input_tokens": 39547,
+        "sec_requests": 0,
+        "output_tokens": 985
+      },
+      "created_at": "2026-12-11T09:43:24.926788+00:00"
+    },
+    {
+      "seq": 15,
+      "node": "persist",
+      "summary": {
+        "status": "confirmed_correction",
+        "routing": "adaptive_agent",
+        "baseline_status": "confirmed_correction"
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.03409275",
+        "tool_calls": 7,
+        "input_tokens": 39547,
+        "sec_requests": 0,
+        "output_tokens": 985
+      },
+      "created_at": "2026-12-11T09:43:24.940479+00:00"
+    }
+  ]
+}

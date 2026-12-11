@@ -17,9 +17,9 @@ each part is built; `implement-spec` executes them and `review-gate` checks agai
 ## Always
 
 - MUST read `PRODUCT.md` before writing any spec, and keep every implementation spec consistent with it.
-- MUST check `implementation/` for an existing spec before changing `src/`; update it instead of starting a second one.
+- MUST check `implementation/` for an existing spec before changing `backend/app/`; update it instead of starting a second one.
 - MUST create a spec for: any MVP package item, any change to decision rules or statuses, any new data source or
-  backend, any change touching more than two `src/` modules, and every fresh eval run.
+  backend, any change touching more than two `backend/app/` modules, and every fresh eval run.
 - MUST name implementation specs `implementation/SPEC-NNN-<SLUG>.md`: `NNN` is three digits, `<SLUG>` is UPPER-KEBAB.
   Use the number and slug `PRODUCT.md` §9 reserves when the spec matches one (SPEC-001-DATA-LAYER …
   SPEC-007-DEPLOYMENT); otherwise take the next free number above the highest used or reserved one.

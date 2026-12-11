@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "title": "Accrued liabilities, known on the filing date",
+      "description": "Was accrued liabilities at 2024-09-30 corrected, as known on 2025-04-07, the day the correction and its Item 4.02 notice were filed?",
+      "case": {
+        "case_id": "P01_FILED",
+        "base_case": "P01",
+        "cik": "0001820875",
+        "concept_hint": "accrued liabilities",
+        "period": {
+          "kind": "instant",
+          "start": null,
+          "end": "2024-09-30"
+        },
+        "unit": "USD",
+        "as_of": "2025-04-07",
+        "deviation": "Spec as_of 2025-04-04 precedes the SEC filing date (2025-04-07) of the 8-K Item 4.02 and 10-K per submissions metadata; this variant uses the metadata filing date. P01 with the spec as_of is still run unchanged."
+      },
+      "replay_run_id": "055859f9-07cc-4771-9f51-2312ab9b13a8"
+    },
+    {
+      "title": "The same question, two business days earlier",
+      "description": "The same company, metric and period as known on 2025-04-02, before the correction was filed: nothing after the cutoff may be used.",
+      "case": {
+        "case_id": "P01_PRE",
+        "base_case": "P01",
+        "cik": "0001820875",
+        "concept_hint": "accrued liabilities",
+        "period": {
+          "kind": "instant",
+          "start": null,
+          "end": "2024-09-30"
+        },
+        "unit": "USD",
+        "as_of": "2025-04-02"
+      },
+      "replay_run_id": "bc63c7ae-8085-48ae-819f-4e056a29b644"
+    },
+    {
+      "title": "Net income (loss) for fiscal 2024",
+      "description": "Was net income (loss) for 2024 corrected in a filing made by 2025-08-20?",
+      "case": {
+        "case_id": "P02",
+        "cik": "0001964979",
+        "concept_hint": "net income (loss)",
+        "period": {
+          "kind": "duration",
+          "start": "2024-01-01",
+          "end": "2024-12-31"
+        },
+        "unit": "USD",
+        "as_of": "2025-08-20"
+      },
+      "replay_run_id": "5710a682-de3c-4ba1-a48e-fb9965e3d44a"
+    },
+    {
+      "title": "Net income (loss) for 2023, after an Item 4.02 notice",
+      "description": "Was net income (loss) for 2023 corrected, as known on 2026-06-30? The company filed an Item 4.02 non-reliance notice.",
+      "case": {
+        "case_id": "E65",
+        "cik": "0001141197",
+        "concept_hint": "net income (loss)",
+        "period": {
+          "kind": "duration",
+          "start": "2023-01-01",
+          "end": "2023-12-31"
+        },
+        "unit": "USD",
+        "as_of": "2026-06-30",
+        "selection": {
+          "source": "eval/candidate_pool.json",
+          "pool_index": 82,
+          "item402_8k": "0001654954-25-003701",
+          "period_rule": "FY2022 and FY2023 named; latest = FY2023"
+        }
+      },
+      "replay_run_id": "ee0f4897-97a4-4465-90d7-f2ad994c7622"
+    },
+    {
+      "title": "Total net sales for fiscal 2024",
+      "description": "Was total net sales for the fiscal year ended 2024-09-28 corrected, as known on 2025-11-01?",
+      "case": {
+        "case_id": "N01",
+        "cik": "0000320193",
+        "concept_hint": "total net sales",
+        "period": {
+          "kind": "duration",
+          "start": "2023-10-01",
+          "end": "2024-09-28"
+        },
+        "unit": "USD",
+        "as_of": "2025-11-01"
+      },
+      "replay_run_id": "053408ec-3b2a-4d8d-902b-e37822a67222"
+    },
+    {
+      "title": "Total net sales against a different fiscal year",
+      "description": "Compares fiscal 2024 with fiscal 2025 on purpose: facts for different periods are never compared.",
+      "case": {
+        "case_id": "N01_TRAP",
+        "base_case": "N01",
+        "cik": "0000320193",
+        "concept_hint": "total net sales",
+        "period": {
+          "kind": "duration",
+          "start": "2023-10-01",
+          "end": "2024-09-28"
+        },
+        "unit": "USD",
+        "as_of": "2025-11-01",
+        "compare_against_period": {
+          "kind": "duration",
+          "start": "2024-09-29",
+          "end": "2025-09-27"
+        }
+      },
+      "replay_run_id": "2735f476-7f0c-494b-a02a-c5860b362302"
+    }
+  ]
+}
