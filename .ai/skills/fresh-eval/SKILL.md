@@ -31,11 +31,14 @@ was done and when.
      companies already used in any eval, and log every skip with its rule. Period rule and `as_of` as in eval2/eval3
      (latest period the 4.02 notice names, year-to-date for quarters).
    - Controls: seeded sample as in `spikes/001-sec-edgar/eval3/controls.json` (new seed = date as `YYYYMMDD`), same pick rule, log every
-     rejection.
+     rejection. Control case ids start with `C`, positives with `E`: the scorer counts controls by this prefix.
    - Write `evalN/cases_evalN.json` (public inputs only, same shape as `spikes/001-sec-edgar/eval3/cases_eval3.json`, `selection` block per
      case) and `evalN/selection.json`. Freeze the case list before any system run.
 3. **Blind golden.** Copy `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` to `evalN/`, update paths and the forbidden list (add `evalN/results/`,
-   `evalN/logs/`, `evalN/score/`, all earlier eval dirs, `results/`, `golden/`, `fixtures/`). When the spec scores
+   `evalN/logs/`, `evalN/score/`, all earlier eval dirs, `results/`, `golden/`, `fixtures/`). Every golden
+   `confirmed_correction` carries a `delta` (the scorer refuses one without it). The scorer's tolerance
+   (`DELTA_TOLERANCE`, $1) is an absolute USD amount: if a case is not in USD (e.g. EPS), the brief must state that
+   case's tolerance, and the scorer is extended to read it before the set is scored (ask first). When the spec scores
    causes, each golden case also carries `cause`: `{"statement", "accession", "quote"}` or `null`. Split cases into 3 groups and launch 3 annotator agents in parallel, each
    with the brief and only its case list. They read SEC only via `uv run python eval2/doc_tool.py ... --case <ID>`
    (it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge

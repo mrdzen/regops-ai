@@ -134,12 +134,12 @@ Q4 cannot refuse the existing golden files: the stored scores show a golden delt
   the field counts as fresh.
 
 ### Phase 3: regenerate and document
-- 3.1 Regenerate `benchmarks/eval4/score/`, `summary.json`, `RESULTS.md` with the new scorer; repeat the 1.7
+- [x] 3.1 Regenerate `benchmarks/eval4/score/`, `summary.json`, `RESULTS.md` with the new scorer; repeat the 1.7
   comparison; the diff shows format changes only (no outcome change; `n_resumed` 0 in every run).
-- 3.2 `.ai/skills/fresh-eval/SKILL.md` (its golden-brief and selection steps; each eval's `GOLDEN_BRIEF.md` is a
+- [x] 3.2 `.ai/skills/fresh-eval/SKILL.md` (its golden-brief and selection steps; each eval's `GOLDEN_BRIEF.md` is a
   frozen record and is not edited): C prefix for controls, non-USD tolerance; PRODUCT.md §9 row; AGENTS.md
   only if a command or path changed.
-- 3.3 Full validation: `pytest -q`, `ruff check`, `ruff format --check`, `mypy`, offline replay of `cases.json`.
+- [x] 3.3 Full validation: `pytest -q`, `ruff check`, `ruff format --check`, `mypy`, offline replay of `cases.json`.
 
 ## Risks
 
@@ -166,10 +166,12 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
 |---|---|---|---|
 | 1 | 1.1–1.7 scorer cleanup | done | 788 passed; eval4 re-score equal to the committed one (per-run counts, against-baseline, spread, criterion, ADR threshold, causes, all eight `score/*.json`); new fields only: `expected_confirmed` 19, causes `scored` 74 of 74 and 66 of 66; artifacts reverted until 3.1 |
 | 2 | 2.1–2.2 agent duration | done | 789 passed; `Runtime.invocations` (start, resumed) cleared in `finally`; report field `resumed`; latency over non-resumed runs, `n_resumed`, Resumed column and a note that A has no timing; eval4 re-score: metrics equal, `n_resumed` 0 in every run |
+| 3 | 3.1–3.3 regenerate and document | done | eval4 artifacts regenerated: outcomes, case lists, criterion, ADR threshold, causes and per-case scores equal to the committed ones (only `resumed`, `n_resumed`, `expected_confirmed`, `scored` added; Exact/Within denominators and Resumed column in `RESULTS.md`); `fresh-eval` skill: C prefix, golden delta required, non-USD tolerance; offline replay of `cases.json` 7 of 7 statuses unchanged; 789 passed, ruff, format, mypy clean; AGENTS.md unchanged (no command or path changed) |
 
 ## Changelog
 
 ### 2026-12-11
+- Phase 3 done: eval4 artifacts regenerated (no outcome change), fresh-eval skill updated; all phases done
 - Phase 2 done: `resumed` in the agent report and latency; per-run entry cleared in `run_agent`'s `finally` instead of `n_persist` (also covers a crash)
 - Phase 1 done: scorer cleanup (items 1–9, Q1–Q5); eval3 and eval4 re-score unchanged; Status: In progress
 - Readiness audit: Ready; fixes applied (`resumed` through `result_view` and `METRIC_KEYS`, missing field = fresh;
