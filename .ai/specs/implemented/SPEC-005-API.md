@@ -43,7 +43,8 @@ All Open Questions (Q1–Q11) were resolved one at a time with the product owner
 - Q4 (database): SQLAlchemy 2.0 typed models (`Mapped[...]`) with synchronous sessions on `psycopg` 3, Alembic
   migrations applied in tests, a thin repository layer, and two tables: `investigations` and `run_events`. No tables
   for companies, filings, facts or evidence (they stay in the file cache and the JSON report; the data layer is
-  frozen). The LangGraph checkpoint tables stay owned by `saver.setup()` and are excluded from Alembic. New
+  frozen). The LangGraph checkpoint tables are created by an Alembic revision that calls `saver.setup()`
+  (the library versions their schema) and are excluded from autogenerate and `alembic check`. New
   dependencies `sqlalchemy` and `alembic` — user (2026-12-11).
 - Q5 (live input): a live run takes only a case from the prepared catalog (`POST /investigations {"case_id": ...}`);
   point-in-time is shown by catalog pairs with different `as_of` (as `P01` / `P01_FILED`). Structured input for
@@ -487,3 +488,13 @@ No fresh eval is run for this spec: it changes no answer.
     (503 when degraded).
   - New tests: the 500 shape, Redis timeouts, the connect timeout, the reused key, a degraded `/health`, the
     OpenAPI operations and error responses.
+
+### 2026-12-11 (checkpoint tables in Alembic)
+- `alembic upgrade head` is now the one step that prepares the database. Revision `c6d8cd65aa1e` runs
+  `PostgresSaver.setup()` on Alembic's connection (in an autocommit block: the library creates indexes
+  `CONCURRENTLY`); its downgrade drops the four checkpoint tables. The worker no longer calls `setup()` on every run.
+  The CLI `regops agent` and the test checkpointer still call it, because they also run on a database that Alembic
+  never migrated. `include_name` still keeps the checkpoint tables out of autogenerate and `alembic check`.
+- Tests: the migration creates the checkpoint tables at the library's schema version (fails after a library upgrade
+  that adds a step until a new revision calls `setup()` again); downgrade removes them; upgrading again or calling
+  `setup()` changes nothing; a checkpointer writes and reads a checkpoint on the migrated tables.

@@ -1,4 +1,5 @@
-"""SPEC-005 phase 3: the API tables, their Alembic migration and the investigation repository (PostgreSQL)."""
+"""SPEC-005 phase 3: the API tables, the Alembic migrations (with the LangGraph checkpoint tables) and the
+investigation repository (PostgreSQL)."""
 
 from __future__ import annotations
 
@@ -7,6 +8,9 @@ from collections.abc import Iterator
 
 import pytest
 from alembic import command
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.base import empty_checkpoint
+from langgraph.checkpoint.postgres import PostgresSaver
 from sqlalchemy import Engine, inspect, text
 from sqlalchemy.orm import Session
 
@@ -14,6 +18,7 @@ from app.db.repository import InvestigationRepository
 from app.db.session import make_engine, make_sessionmaker, sqlalchemy_url
 from tests.conftest import alembic_config
 
+CHECKPOINT_TABLES = {"checkpoints", "checkpoint_blobs", "checkpoint_writes", "checkpoint_migrations"}
 INPUTS = {"case_id": "P02", "cik": "0000000002", "as_of": "2025-05-01"}
 
 
@@ -52,17 +57,42 @@ def test_migration_creates_only_the_api_tables_and_matches_the_models(engine: En
 def test_migration_downgrades_and_upgrades_again(api_database_url: str, engine: Engine) -> None:
     cfg = alembic_config(api_database_url)
     command.downgrade(cfg, "base")
-    assert "investigations" not in inspect(engine).get_table_names()
+    assert set(inspect(engine).get_table_names()) == {"alembic_version"}
     command.upgrade(cfg, "head")
-    assert "investigations" in inspect(engine).get_table_names()
+    assert {"investigations", *CHECKPOINT_TABLES} <= set(inspect(engine).get_table_names())
 
 
-def test_checkpoint_tables_are_left_alone(api_database_url: str, engine: Engine) -> None:
-    """A LangGraph checkpoint table in the same database is neither reported as drift nor dropped."""
-    with engine.begin() as c:
-        c.execute(text("CREATE TABLE IF NOT EXISTS checkpoints (thread_id text)"))
-    command.check(alembic_config(api_database_url))
-    assert "checkpoints" in inspect(engine).get_table_names()
+def checkpoint_version(engine: Engine) -> int:
+    with engine.connect() as c:
+        return int(c.execute(text("SELECT max(v) FROM checkpoint_migrations")).scalar_one())
+
+
+def test_migration_creates_the_checkpoint_tables_at_the_library_version(api_database_url: str, engine: Engine) -> None:
+    """The LangGraph checkpoint tables come from `alembic upgrade head`, at the schema version of the installed
+    library. A library upgrade that adds a schema step fails here until a new revision calls `setup()` again."""
+    assert CHECKPOINT_TABLES <= set(inspect(engine).get_table_names())
+    assert checkpoint_version(engine) == len(PostgresSaver.MIGRATIONS) - 1
+    command.check(alembic_config(api_database_url))  # the checkpoint tables are not reported as drift
+
+
+def test_upgrading_again_or_calling_setup_changes_nothing(api_database_url: str, engine: Engine) -> None:
+    before = checkpoint_version(engine)
+    command.upgrade(alembic_config(api_database_url), "head")
+    with PostgresSaver.from_conn_string(api_database_url) as saver:
+        saver.setup()
+    with engine.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM checkpoint_migrations")).scalar_one() == before + 1
+    assert checkpoint_version(engine) == before
+
+
+def test_a_checkpointer_works_on_the_migrated_tables(api_database_url: str) -> None:
+    """The migrated schema is complete: a checkpoint is written and read back with no `setup()` call."""
+    config: RunnableConfig = {"configurable": {"thread_id": f"t-{uuid.uuid4().hex}", "checkpoint_ns": ""}}
+    with PostgresSaver.from_conn_string(api_database_url) as saver:
+        saved = saver.put(config, empty_checkpoint(), {"source": "input", "step": -1}, {})
+        got = saver.get_tuple(saved)
+    assert got is not None
+    assert got.config["configurable"]["checkpoint_id"] == saved["configurable"]["checkpoint_id"]
 
 
 def test_create_queues_a_run_with_defaults(session: Session) -> None:

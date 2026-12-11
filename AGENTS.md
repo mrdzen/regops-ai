@@ -154,7 +154,7 @@ uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_ev
 uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
 uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
 uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
-uv run alembic upgrade head                                               # create or update the API tables
+uv run alembic upgrade head                                               # create or update the API and checkpoint tables
 uv run regops serve --reload                                              # HTTP API on 127.0.0.1:8000 (needs COOKIE_SECRET)
 uv run regops worker                                                      # Celery worker: runs queued live runs (Ask First: live SEC + OpenAI)
 uv run regops demo seed                                                   # load datasets/demo/runs/ as replay runs
@@ -167,7 +167,7 @@ Environment (`.env`, copied from `.env.example`):
   `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
 - `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints, the API tables, their tests);
   `REDIS_URL` at its Redis (the Celery broker and rate limits). `uv run alembic upgrade head` (from `backend/`)
-  creates or updates the API tables.
+  creates or updates the API tables and the LangGraph checkpoint tables (the worker does not create them).
 - `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
 - `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
 - `COOKIE_SECRET` (required by `regops serve`), `COOKIE_SECURE`, `RATE_LIMIT_VISITOR_PER_HOUR` and

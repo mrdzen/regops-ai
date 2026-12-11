@@ -37,7 +37,7 @@ HTTP API (SPEC-005), with PostgreSQL and Redis from `docker compose up -d --wait
 `DATABASE_URL`, `REDIS_URL` in `.env`:
 
 ```bash
-uv run alembic upgrade head && uv run regops demo seed    # tables and the recorded replays
+uv run alembic upgrade head && uv run regops demo seed    # API and checkpoint tables, then the recorded replays
 uv run regops serve                                       # http://127.0.0.1:8000/docs
 uv run regops worker                                      # live runs of catalog cases (live SEC + OpenAI)
 ```
