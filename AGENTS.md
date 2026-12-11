@@ -118,7 +118,8 @@ The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e
   with `disallow_untyped_defs` on `app/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
   or a bare `# type: ignore`.
 - `main` is protected by the GitHub ruleset `protect-main` (no admin bypass): changes land only through a PR, the CI
-  check `test` must pass on a branch that is up to date with `main`, and force-push and branch deletion are blocked.
+  checks `test` and `frontend` must pass on a branch that is up to date with `main`, and force-push and branch
+  deletion are blocked.
   Always work on a branch (`<type>/<slug>`) and open a PR; never try to push to `main` directly.
 
 ## Task Router — Where to Find Detailed Guidance
