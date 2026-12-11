@@ -12,8 +12,8 @@ valid answer, a wrong number is not.
   `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. The agent
   (SPEC-002/003) and the A/B/C evaluation (SPEC-004, eval4) are done. SPEC-003 added the value-based confirmation
   path to `investigate.decide`; `main` after SPEC-003 is tagged `baseline-a-v1.3` and was strategy A for SPEC-004.
-  The code cleanup after it (SPEC-009) is done. Next: the candidate specs in `benchmarks/eval4/EVAL4_FINDINGS.md`,
-  then the next fresh eval (eval5) that measures them, then the API (SPEC-005).
+  The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
+  candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). Next: the API (SPEC-005).
 
 ## Always
 

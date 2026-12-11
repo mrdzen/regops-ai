@@ -357,7 +357,7 @@ def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) ->
     return out
 
 
-VALUE_BEFORE = re.compile(r"\b(?:previously|as reported|as originally|as filed)\b")
+VALUE_BEFORE = re.compile(r"\b(?:previously|as reported|as originally|as initially|as filed)\b")
 # "adjusted" and "correctly" are left out on purpose: they head non-GAAP and narrative tables, not corrections
 VALUE_AFTER = re.compile(r"\b(?:restat\w*|revis(?:ed|ion|ions)\b|correction|corrections|corrected|adjustments?\b)")
 NON_GAAP = re.compile(r"non-gaap|\bebitda\b")
