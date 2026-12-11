@@ -5,6 +5,7 @@ Modules are imported only when their subcommand runs."""
 
 import sys
 from collections.abc import Callable
+from pathlib import Path
 
 
 def _investigate(argv: list[str]) -> None:
@@ -38,11 +39,54 @@ def _serve(argv: list[str]) -> None:
     uvicorn.run("app.api.main:create_app", factory=True, host=a.host, port=a.port, reload=a.reload)
 
 
+def _worker(argv: list[str]) -> None:
+    from .worker.tasks import celery_app
+
+    celery_app.worker_main(["worker", "--loglevel=INFO", "--concurrency=1", *argv])
+
+
+def _demo(argv: list[str]) -> None:
+    import argparse
+    import uuid
+
+    from .config import ROOT, get_settings
+    from .db.session import make_engine, make_sessionmaker
+    from .services import demo
+
+    runs_dir = ROOT / "datasets" / "demo" / "runs"
+    ap = argparse.ArgumentParser(prog="regops demo", description="recorded demo runs (SPEC-005)")
+    sub = ap.add_subparsers(dest="action", required=True)
+    ex = sub.add_parser("export", help="write a completed run and its events to datasets/demo/runs/<case_id>.json")
+    ex.add_argument("run_id", type=uuid.UUID)
+    ex.add_argument("--dir", type=Path, default=runs_dir)
+    sd = sub.add_parser("seed", help="load every export as a replay run (idempotent)")
+    sd.add_argument("--dir", type=Path, default=runs_dir)
+    a = ap.parse_args(argv)
+    url = get_settings().database_url
+    if not url:
+        ap.error("DATABASE_URL is not set")
+    engine = make_engine(url)
+    try:
+        with make_sessionmaker(engine)() as session:
+            if a.action == "export":
+                try:
+                    print(demo.export_run(session, a.run_id, a.dir))
+                except demo.NotExportable as e:
+                    ap.error(str(e))
+            else:
+                ids = demo.seed(session, a.dir)
+                print(f"seeded {len(ids)} replay run(s) from {a.dir}")
+    finally:
+        engine.dispose()
+
+
 COMMANDS: dict[str, tuple[Callable[[list[str]], None], str]] = {
     "investigate": (_investigate, "strategy A: the deterministic pipeline (offline replay or live SEC)"),
     "evaluate": (_evaluate, "score results against golden answers (the only reader of golden files)"),
     "agent": (_agent, "strategy C: the LangGraph agent"),
     "serve": (_serve, "the HTTP API (uvicorn)"),
+    "demo": (_demo, "export a finished run as a replay, or seed the replays"),
+    "worker": (_worker, "the Celery worker that runs queued investigations, one at a time"),
 }
 
 

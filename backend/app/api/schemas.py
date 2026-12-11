@@ -46,6 +46,19 @@ class InvestigationOut(BaseModel):
     finished_at: datetime | None
 
 
+class RunEventOut(BaseModel):
+    """One finished step of a run: the graph node, what it did (an allowlisted summary, no model text) and the run's
+    counters after it."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    seq: int
+    node: str
+    summary: dict[str, Any]
+    counters: dict[str, Any]
+    created_at: datetime
+
+
 class InvestigationList(BaseModel):
     items: list[InvestigationOut]
 

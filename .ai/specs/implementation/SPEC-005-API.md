@@ -329,7 +329,10 @@ No fresh eval is run for this spec: it changes no answer.
 | 2 | Done 2026-12-11: replay of the same 107 cases through `regops` identical to the Phase 1 recording; 819 tests passed, no skips |
 | 3 | Done 2026-12-11: models, first migration, repository; 11 PostgreSQL tests (migration up/down, `alembic check`, checkpoint tables untouched, idempotency, ordering, status check, cascade); 830 tests passed, no skips |
 | 4 | Done 2026-12-11: app factory, error shape, visitor cookie, Redis rate limit, idempotency, routes (health, demo cases, investigations, report, benchmarks), `regops serve`; 17 API tests on PostgreSQL and Redis |
-| 5–8 | Not started |
+| 5 | Done 2026-12-11: `run_agent(on_step=...)` over `stream`, `services/runs.py` (claim, events, cancel, attempts), Celery app and task, `regops worker`; 5 stream tests, 11 worker tests including a real Celery worker on Redis |
+| 6 | Done 2026-12-11: `GET /{id}/events` (SSE, `Last-Event-ID`, polling, `end` event) and `POST /{id}/cancel`; 7 tests |
+| 7 | In progress: `regops demo export` / `seed` done (3 tests); the catalog list and the recording run wait for the product owner |
+| 8 | Not started |
 
 ## Changelog
 
@@ -376,3 +379,39 @@ No fresh eval is run for this spec: it changes no answer.
   the run `failed`. A repeated `Idempotency-Key` answers 200 with the first run. The `Report` response model
   (`extra="forbid"`) is checked against reports produced by the agent graph. The catalog file itself is Phase 7;
   until then `regops serve` needs a catalog file to start.
+
+### 2026-12-11 (Phase 5)
+- 5.1 checked on LangGraph 1.3.1: with `stream_mode=["updates", "checkpoints"]` each node's update arrives as
+  `("updates", {node: update})` followed by `("checkpoints", {..., "metadata": {"step": n}})`; steps start at 0
+  (`baseline`) and continue across a resume. `run_agent` pairs the two and calls `on_step(step, node, update)`;
+  `on_step` needs a checkpointer (event numbers are checkpoint steps). Returning `False` raises `RunCancelled`
+  between nodes. The CLI path (`on_step=None`) still calls `invoke`; offline replay of all 107 seen cases (strategy
+  A and the scripted agent) is unchanged.
+- 5.2 The execution lives in `app/services/runs.py` (`execute`, `summarize`) so it is tested without a broker;
+  `app/worker/tasks.py` only wires the live runtime (`live_run`, output under `WORKER_DATA_DIR`, default `var/`,
+  gitignored) and the Celery task. The API enqueues by task name (`app/worker/celery_app.py`) and imports no agent
+  code. The claim takes a row lock; a redelivered finished run is left alone; the attempt limit counts deliveries
+  (`WORKER_MAX_ATTEMPTS`, default 3, so the fourth delivery fails without running). `WORKER_VISIBILITY_TIMEOUT_S`
+  defaults to 300 s, above the agent's 120 s time budget plus the baseline's SEC fetches.
+- Celery ships no type information: `from celery import Celery  # type: ignore[import-untyped]` in one place.
+  Adding the `celery-types` stubs is a dependency change left to the product owner.
+- The worker tests do not use the `no_network` guard (it would block PostgreSQL and Redis); SEC is never reached
+  because the agent runs on the synthetic documents of `tests/test_agent_graph.py`.
+
+### 2026-12-11 (Phase 6)
+- `GET /api/v1/investigations/{id}/events`: a `retry` hint, then `step` events (SSE id = `seq`, data = `RunEventOut`)
+  and one `end` event carrying the run once it is finished. Each poll reads the run before its events, so a run seen
+  finished has all its events in that read. Settings `SSE_POLL_INTERVAL_S` (0.5), `SSE_MAX_DURATION_S` (600; the
+  browser reconnects and resumes) and `SSE_KEEPALIVE_S` (15, a comment line). The generator is synchronous and runs
+  in Starlette's thread pool with one short session per poll, so a slow client holds no database connection.
+- `POST /api/v1/investigations/{id}/cancel` (202): a queued run becomes `cancelled` at once (the worker then skips
+  it as finished); a running run gets `cancel_requested` and stops after its current node; 409 for a finished run
+  or a replay; 404 for an unknown id. Cancel is not rate-limited (it adds no work).
+
+### 2026-12-11 (Phase 7.1, code only)
+- `app/services/demo.py` and `regops demo export <run_id>` / `regops demo seed`. An export holds the run (inputs,
+  report, statuses, cost, timings; no visitor id or idempotency key) and its events. Seeding upserts under the
+  recorded id with `is_replay = true` and visitor `replay`, replaces the events, and is idempotent. A replay reads
+  through the same routes, is in no visitor's history, and cannot be cancelled.
+- Waiting for the product owner: the case list of `datasets/demo/catalog.json` and the live recording run (Ask First:
+  live SEC and model, with a cost ceiling).

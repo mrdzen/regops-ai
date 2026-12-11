@@ -2,7 +2,7 @@
 
 `create_app` builds the shared resources at start-up from `Settings`: the database engine, the Redis client and the
 catalog. It refuses to start without `cookie_secret`, `database_url` or `redis_url`, or with a catalog that does not
-load. `enqueue` is how a new run reaches the worker; the default sends it to the Celery queue (SPEC-005 phase 5).
+load. `enqueue` is how a new run reaches the worker; the default sends it to the Celery queue by task name.
 """
 
 from __future__ import annotations
@@ -17,13 +17,10 @@ from ..config import Settings, get_settings
 from ..db.session import make_engine, make_sessionmaker
 from ..services.catalog import load_catalog
 from ..services.investigations import Enqueue
+from ..worker.celery_app import enqueue as celery_enqueue
 from . import errors
 from .deps import Resources, install_visitor_cookie
-from .routes import benchmarks, demo, health, investigations
-
-
-def _queue_not_wired(run_id: object) -> None:
-    raise RuntimeError("no queue is configured")
+from .routes import benchmarks, demo, events, health, investigations
 
 
 def create_app(settings: Settings | None = None, *, enqueue: Enqueue | None = None) -> FastAPI:
@@ -41,7 +38,7 @@ def create_app(settings: Settings | None = None, *, enqueue: Enqueue | None = No
             sessions=make_sessionmaker(engine),
             redis=redis,
             catalog=load_catalog(s.catalog_file),
-            enqueue=enqueue or _queue_not_wired,
+            enqueue=enqueue or celery_enqueue,
         )
         try:
             yield
@@ -52,6 +49,6 @@ def create_app(settings: Settings | None = None, *, enqueue: Enqueue | None = No
     app = FastAPI(title="RegOps AI", version="0.1.0", lifespan=lifespan)
     errors.install(app)
     install_visitor_cookie(app)
-    for module in (health, demo, investigations, benchmarks):
+    for module in (health, demo, investigations, events, benchmarks):
         app.include_router(module.router)
     return app

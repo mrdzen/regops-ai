@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
-from ..db.models import Investigation
+from ..db.models import Investigation, RunEvent
 from ..db.repository import InvestigationRepository
 from .catalog import CatalogEntry
 
@@ -65,3 +65,26 @@ def get(session: Session, run_id: uuid.UUID) -> Investigation | None:
 
 def list_for_visitor(session: Session, visitor_id: str) -> list[Investigation]:
     return InvestigationRepository(session).list_for_visitor(visitor_id)
+
+
+class NotCancellable(RuntimeError):
+    pass
+
+
+def events_after(session: Session, run_id: uuid.UUID, after_seq: int) -> list[RunEvent]:
+    return InvestigationRepository(session).events_after(run_id, after_seq)
+
+
+def cancel(session: Session, run_id: uuid.UUID) -> Investigation | None:
+    """Ask for a run to stop. A queued run is cancelled at once; a running one stops after its current step (the
+    worker checks the flag between nodes). A finished run or a replay cannot be cancelled (NotCancellable)."""
+    run, accepted = InvestigationRepository(session).request_cancel(run_id)
+    if run is None:
+        return None
+    if not accepted:
+        session.rollback()
+        if run.is_replay:
+            raise NotCancellable("a replay is a recording and cannot be cancelled")
+        raise NotCancellable(f"the investigation is already {run.execution_status}")
+    session.commit()
+    return run

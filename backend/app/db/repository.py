@@ -2,19 +2,20 @@
 
 `create` is idempotent per visitor: a second create with the same `(visitor_id, idempotency_key)` returns the first
 run instead of inserting a new one. The check is the database's unique constraint, so two concurrent requests with
-the same key cannot both insert.
+the same key cannot both insert. (The worker writes its own rows in `app/services/runs.py`.)
 """
 
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from .models import Investigation
+from .models import FINISHED, Investigation, RunEvent
 
 
 class InvestigationRepository:
@@ -68,3 +69,25 @@ class InvestigationRepository:
             .limit(limit)
         )
         return list(self.session.execute(stmt).scalars())
+
+    def events_after(self, run_id: uuid.UUID, after_seq: int, limit: int = 200) -> list[RunEvent]:
+        stmt = (
+            select(RunEvent)
+            .where(RunEvent.investigation_id == run_id, RunEvent.seq > after_seq)
+            .order_by(RunEvent.seq)
+            .limit(limit)
+        )
+        return list(self.session.execute(stmt).scalars())
+
+    def request_cancel(self, run_id: uuid.UUID) -> tuple[Investigation | None, bool]:
+        """Set `cancel_requested` on an unfinished live run, and cancel it at once while it is still queued (the worker
+        then finds it finished and skips it). Returns the run (None when there is none) and whether it accepted the
+        request; a finished run or a replay does not."""
+        run = self.session.get(Investigation, run_id, with_for_update=True)
+        if run is None or run.is_replay or run.execution_status in FINISHED:
+            return run, False
+        run.cancel_requested = True
+        if run.execution_status == "queued":
+            run.execution_status = "cancelled"
+            run.finished_at = datetime.now(UTC)
+        return run, True

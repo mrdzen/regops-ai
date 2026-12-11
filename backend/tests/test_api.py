@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import time
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
@@ -17,7 +18,7 @@ from app.api.deps import VISITOR_COOKIE
 from app.api.main import create_app
 from app.api.schemas import Report
 from app.config import ROOT, Settings
-from app.db.models import Investigation
+from app.db.models import Investigation, RunEvent
 from app.db.session import make_engine, make_sessionmaker
 from tests.conftest import redis_url
 
@@ -54,6 +55,11 @@ class Queue:
 
 @pytest.fixture
 def settings(tmp_path: Path, migrated_database_url: str, redis_prefix: str) -> Settings:
+    return make_settings(tmp_path / "api", migrated_database_url, redis_prefix)
+
+
+def make_settings(tmp_path: Path, migrated_database_url: str, redis_prefix: str) -> Settings:
+    tmp_path.mkdir(parents=True, exist_ok=True)
     catalog = tmp_path / "catalog.json"
     catalog.write_text(
         json.dumps(
@@ -290,3 +296,112 @@ def sample_report(run_id: str) -> dict[str, Any]:
         "duration_s": 41.2,
         "resumed": False,
     }
+
+
+# --- events (SSE) and cancel (phase 6) --------------------------------------------------------------------------------
+
+
+def _add_events(settings: Settings, run_id: str, nodes: list[str], start: int = 0) -> None:
+    engine = make_engine(settings.database_url)
+    with make_sessionmaker(engine)() as s:
+        for i, node in enumerate(nodes, start):
+            s.add(RunEvent(investigation_id=uuid.UUID(run_id), seq=i, node=node, summary={"n": i}, counters={}))
+        s.commit()
+    engine.dispose()
+
+
+def _read_sse(c: TestClient, run_id: str, **headers: str) -> list[dict[str, Any]]:
+    """Every SSE frame until the server closes the stream, as {field: value} dicts (comments dropped)."""
+    frames: list[dict[str, Any]] = []
+    cur: dict[str, Any] = {}
+    with c.stream("GET", f"/api/v1/investigations/{run_id}/events", headers=headers) as r:
+        assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+        for line in r.iter_lines():
+            if not line:
+                if cur:
+                    frames.append(cur)
+                cur = {}
+            elif not line.startswith(":"):
+                k, _, v = line.partition(": ")
+                cur[k] = v
+    return [f for f in frames if "event" in f]
+
+
+@pytest.fixture
+def fast_sse(settings: Settings) -> Settings:
+    return settings.model_copy(update={"sse_poll_interval_s": 0.05, "sse_max_duration_s": 10.0})
+
+
+def test_a_finished_run_streams_every_event_then_the_end_and_closes(fast_sse: Settings, queue: Queue) -> None:
+    with TestClient(create_app(fast_sse, enqueue=queue)) as c:
+        rid = _post(c).json()["id"]
+        _add_events(fast_sse, rid, ["baseline", "route", "final_gate", "persist"])
+        _set_run(fast_sse, rid, execution_status="completed", result_status="no_correction_found")
+        frames = _read_sse(c, rid)
+    assert [(f["event"], f.get("id")) for f in frames] == [
+        ("step", "0"), ("step", "1"), ("step", "2"), ("step", "3"), ("end", None),
+    ]  # fmt: skip
+    assert json.loads(frames[1]["data"])["node"] == "route"
+    end = json.loads(frames[-1]["data"])
+    assert (end["execution_status"], end["result_status"]) == ("completed", "no_correction_found")
+
+
+def test_last_event_id_resumes_after_that_event(fast_sse: Settings, queue: Queue) -> None:
+    with TestClient(create_app(fast_sse, enqueue=queue)) as c:
+        rid = _post(c).json()["id"]
+        _add_events(fast_sse, rid, ["baseline", "route", "final_gate", "persist"])
+        _set_run(fast_sse, rid, execution_status="failed")
+        frames = _read_sse(c, rid, **{"Last-Event-ID": "1"})
+    assert [f.get("id") for f in frames] == ["2", "3", None]
+
+
+def test_a_live_run_delivers_events_written_after_the_stream_opened(fast_sse: Settings, queue: Queue) -> None:
+    import threading
+
+    with TestClient(create_app(fast_sse, enqueue=queue)) as c:
+        rid = _post(c).json()["id"]
+        _set_run(fast_sse, rid, execution_status="running")
+
+        def worker() -> None:
+            time.sleep(0.3)
+            _add_events(fast_sse, rid, ["baseline", "route"])
+            time.sleep(0.3)
+            _add_events(fast_sse, rid, ["final_gate", "persist"], start=2)
+            _set_run(fast_sse, rid, execution_status="completed", result_status="no_correction_found")
+
+        t = threading.Thread(target=worker)
+        t.start()
+        frames = _read_sse(c, rid)
+        t.join()
+    assert [f["event"] for f in frames] == ["step"] * 4 + ["end"]
+
+
+def test_events_of_an_unknown_run_are_404(client: TestClient) -> None:
+    r = client.get(f"/api/v1/investigations/{uuid.uuid4()}/events")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+
+
+def test_cancel_of_a_queued_run_cancels_it_at_once(client: TestClient) -> None:
+    rid = _post(client).json()["id"]
+    r = client.post(f"/api/v1/investigations/{rid}/cancel")
+    assert r.status_code == 202
+    assert (r.json()["execution_status"], r.json()["cancel_requested"]) == ("cancelled", True)
+
+
+def test_cancel_of_a_running_run_only_raises_the_flag(client: TestClient, settings: Settings) -> None:
+    rid = _post(client).json()["id"]
+    _set_run(settings, rid, execution_status="running")
+    r = client.post(f"/api/v1/investigations/{rid}/cancel")
+    assert r.status_code == 202
+    assert (r.json()["execution_status"], r.json()["cancel_requested"]) == ("running", True)
+
+
+def test_cancel_of_a_finished_run_or_a_replay_is_409(client: TestClient, settings: Settings) -> None:
+    done = _post(client).json()["id"]
+    _set_run(settings, done, execution_status="completed")
+    replay = _post(client).json()["id"]
+    _set_run(settings, replay, is_replay=True)
+    for rid in (done, replay):
+        r = client.post(f"/api/v1/investigations/{rid}/cancel")
+        assert r.status_code == 409 and r.json()["error"]["code"] == "conflict"
+    assert client.post(f"/api/v1/investigations/{uuid.uuid4()}/cancel").status_code == 404

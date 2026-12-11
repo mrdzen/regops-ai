@@ -54,6 +54,19 @@ class Settings(BaseSettings):
     catalog_file: Path = ROOT / "datasets" / "demo" / "catalog.json"
     benchmark_summary: Path = ROOT / "benchmarks" / "eval4" / "summary.json"
 
+    # Server-sent events: how often a stream polls the database, how long one connection lasts before the client is
+    # asked to reconnect (it resumes from Last-Event-ID), and the keep-alive comment interval.
+    sse_poll_interval_s: float = 0.5
+    sse_max_duration_s: float = 600.0
+    sse_keepalive_s: float = 15.0
+
+    # The worker (SPEC-005). Its SEC fetch logs and report files go under `worker_data_dir` (gitignored), never
+    # under the tracked `results/`. A run is delivered at most `worker_max_attempts` times; Redis redelivers an
+    # unacknowledged run after `worker_visibility_timeout_s`, which must exceed a run's wall-clock budget.
+    worker_data_dir: Path = ROOT / "var"
+    worker_max_attempts: int = 3
+    worker_visibility_timeout_s: int = 300
+
 
 def get_settings() -> Settings:
     return Settings(_env_file=ENV_FILE)

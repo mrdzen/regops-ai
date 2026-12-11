@@ -556,6 +556,34 @@ def build_report(state: InvestigationState, rt: Runtime) -> dict[str, Any]:
     }
 
 
+class RunCancelled(Exception):
+    """Raised by `run_agent` when its `on_step` callback asks to stop; the steps finished so far stay checkpointed."""
+
+
+# Called after each finished node with (checkpoint step, node name, the node's state update). Returning False stops the
+# run between nodes (RunCancelled). The callback reads the update; it cannot change the state.
+OnStep = Callable[[int, str, dict[str, Any]], bool]
+
+
+def _drive(app: Any, start: InvestigationState | None, cfg: RunnableConfig, on_step: OnStep | None) -> dict[str, Any]:
+    """Run the compiled graph to its end and return the final state. Without `on_step` this is `invoke`. With it the
+    same graph runs through `stream`: each node's update is followed by the checkpoint that records it, whose step
+    number is the node's sequence number in the run (it continues across a resume)."""
+    if on_step is None:
+        return dict(app.invoke(start, cfg))
+    pending: tuple[str, dict[str, Any]] | None = None
+    for mode, chunk in app.stream(start, cfg, stream_mode=["updates", "checkpoints"]):
+        if mode == "updates":
+            node, update = next(iter(chunk.items()))
+            pending = (node, dict(update or {}))
+        elif pending is not None:
+            node, update = pending
+            pending = None
+            if on_step(int(chunk["metadata"]["step"]), node, update) is False:
+                raise RunCancelled(f"stopped after {node}")
+    return dict(app.get_state(cfg).values)
+
+
 def run_agent(
     case: Case,
     rt: Runtime,
@@ -563,6 +591,7 @@ def run_agent(
     run_id: str | None = None,
     force_agent: bool = False,
     checkpointer: Checkpointer = None,
+    on_step: OnStep | None = None,
 ) -> dict[str, Any]:
     """Run one investigation to the end and return its report (also written to `rt.out_dir`).
 
@@ -570,7 +599,10 @@ def run_agent(
     from its last completed node (completed nodes, model calls included, are not repeated); a finished one returns
     its stored report without running anything. A `run_id` is bound to its case and `force_agent`.
     The time budget counts wall time from the run's start, so a run resumed after a long gap stops with `timeout`
-    at its next budget check and still writes its report."""
+    at its next budget check and still writes its report. `on_step` (needs a checkpointer) is called after every
+    finished node; see `OnStep` and `_drive`."""
+    if on_step is not None and checkpointer is None:
+        raise ValueError("on_step needs a checkpointer: event numbers are checkpoint steps")
     rid = run_id or f"{case['case_id']}-{uuid.uuid4().hex[:12]}"
     app = build_graph(rt).compile(checkpointer=checkpointer)
     cfg: RunnableConfig = {"configurable": {"thread_id": rid}, "recursion_limit": 100}
@@ -586,8 +618,8 @@ def run_agent(
                 raise ValueError(f"run_id {rid} was started with force_agent={bool(stored.get('force_agent'))}")
             if not snap.next:
                 return dict(stored["report"])
-            return dict(app.invoke(None, cfg)["report"])
+            return dict(_drive(app, None, cfg, on_step)["report"])
         start: InvestigationState = {"run_id": rid, "case": case, "force_agent": force_agent}
-        return dict(app.invoke(start, cfg)["report"])
+        return dict(_drive(app, start, cfg, on_step)["report"])
     finally:
         rt.invocations.pop(rid, None)

@@ -24,7 +24,7 @@ def test_only_config_computes_the_repo_root():
 def test_regops_lists_every_subcommand(capsys):
     cli.main([])
     out = capsys.readouterr().out
-    for name in ("investigate", "evaluate", "agent", "serve"):
+    for name in ("investigate", "evaluate", "agent", "serve", "worker", "demo"):
         assert f"  {name}" in out
 
 
@@ -59,3 +59,21 @@ def test_regops_serve_runs_the_app_factory(monkeypatch):
     assert calls == [
         (("app.api.main:create_app",), {"factory": True, "host": "127.0.0.1", "port": 8123, "reload": False})
     ]
+
+
+def test_regops_worker_starts_one_celery_worker(monkeypatch):
+    from app.worker.celery_app import celery_app
+
+    calls: list[list[str]] = []
+    monkeypatch.setattr(celery_app, "worker_main", calls.append)
+    cli.main(["worker", "--hostname", "w1"])
+    assert calls == [["worker", "--loglevel=INFO", "--concurrency=1", "--hostname", "w1"]]
+
+
+def test_regops_demo_needs_an_action(capsys):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["demo"])
+    assert e.value.code == 2
+    with pytest.raises(SystemExit) as e:
+        cli.main(["demo", "export", "not-a-uuid"])
+    assert e.value.code == 2
