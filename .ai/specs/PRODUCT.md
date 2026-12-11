@@ -4,7 +4,7 @@
 *Investigate financial restatements with real SEC filings, adaptive AI workflows and verifiable evidence.*
 
 **Path:** `.ai/specs/PRODUCT.md`  
-**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026.  
+**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026; SPEC-005 status notes, December 11, 2026.  
 **Spike decision:** CLOSED — GO WITH RESTRICTIONS.  
 **Previous revision:** `RegOps_AI_TZ_v1.0.md`. Keep further versions in Git; the document version is not the application version.
 
@@ -148,6 +148,15 @@ Pydantic/JSON report: company, CIK, period, as_of, outcome (`confirmed_restateme
 > **Status (SPEC-003, 2026-12-10):** the agent report labels a cause `quoted`, `cited_unverified` or `unknown`;
 > `supported` is not produced until a semantic check is measured. The public mapping is SPEC-005.
 
+> **Status (SPEC-005, 2026-12-11):** one status vocabulary, no separate public one. The API returns the six
+> statuses `confirmed_correction`, `candidate_discrepancy`, `no_correction_found`, `not_comparable`,
+> `insufficient_evidence`, `error` and the cause labels `quoted` / `cited_unverified` / `unknown`; human-readable
+> labels are SPEC-006. There is no `partial` outcome: a run stopped by its budget reports `insufficient_evidence`
+> with a `stop_reason`. The execution status is `queued` / `running` / `completed` / `failed` / `cancelled`; a
+> technical failure is `failed` with no result status. Live runs take only a catalog case (six cases in
+> `datasets/demo/catalog.json`); free input is a later spec. Replays are recorded live runs seeded as replay rows
+> and read through the same routes.
+
 An English-language responsive React UI, desktop-first. Five screens:
 
 | Screen | Minimum functionality |
@@ -169,6 +178,13 @@ Two modes:
 A modular monolith: Python 3.12+, FastAPI, Pydantic, SQLAlchemy/Alembic, uv, LangChain/LangGraph, PostgreSQL + pgvector, PostgreSQL checkpointer, one worker from the same codebase. A PostgreSQL-based queue with atomic claim/lease; Redis is not needed for the MVP. React/TypeScript/Vite, Tailwind/shadcn/ui, React Flow, SSE. One LLM provider behind a compact adapter (OpenAI is the preliminary choice), pytest, Ruff, mypy, Docker Compose, GitHub Actions. Reuse the verified lockfile/dependency versions of the data layer where compatible. Pin a specific Python version for the production container (the spike used 3.15.2; choose the production version after compatibility and CI checks). Do not build a universal agent framework.
 
 > **Status (SPEC-003, 2026-12-10):** PostgreSQL holds the agent checkpoints; pgvector is not used (§4).
+
+> **Status (SPEC-005, 2026-12-11):** the queue is Celery with Redis (one worker, concurrency 1, `acks_late`), not a
+> PostgreSQL queue; the run row stays the source of truth. The database holds only `investigations` and
+> `run_events`; companies, filings, facts and evidence stay in the file cache and the JSON report. Code lives in
+> `backend/app/` with one `regops` command. A visitor is a signed cookie with no server session: the history lists
+> the visitor's own runs, but a run is readable by its id without an ownership check, so a report link can be
+> shared; the ownership check waits for free input.
 
 Main entities: companies, filings, facts, chunks, investigations, evidence, run_events, reports, evaluation_runs/results. Documents are kept in persistent storage with checksums; secrets are not stored in the DB/trace. Checkpoints are a separate LangGraph store; the business status and events are kept consistent through idempotent operations.
 
@@ -204,6 +220,11 @@ Compare three strategies on one fixed dataset:
 > limit). Model spend $2.97; C cost about $0.027 per routed case, B $0.009. No keyword-search miss was found, so no
 > vector search; `quoted` claims not supporting their claim were 4.5–4.6%, so the verifier model waits for two
 > deterministic claim checks first. Details and recommendations: `benchmarks/eval4/EVAL4_FINDINGS.md`.
+
+> **Status (SPEC-005, 2026-12-11):** limits are a rate limit on starting a run (per visitor 5 and per IP 20 an hour,
+> counted in Redis and so shared across processes) and an `Idempotency-Key`. There is no global daily spend cap in
+> code: total spend is capped by the usage limit on the OpenAI key, and each run by its own 0.20 USD budget.
+> Concurrent runs are limited to one by the worker's concurrency.
 
 A shared data layer, corpus snapshot, as-of, scoring criteria and final verifier for A/B/C. For B/C: the same model, prompts with the same available facts, and comparable maximum budgets; actual consumption is published separately. A gets no LLM budget. Production hybrid routing may be measured separately without mixing it with the C results. A fixed-depth agent is P1. Save the result of every run and the configuration version. Do not tune to the holdout. Where possible, repeat runs, state the actual n, and make no statistical claims on a small sample.
 
@@ -253,7 +274,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implemented/SPEC-004-EVALUATION.md` | Dataset, three-strategy experiment, reproducible score artifacts |
 | `.ai/specs/implemented/SPEC-009-CODE-CLEANUP.md` | Cleanup of the SPEC-004 scorer and agent duration after review (no behaviour change) |
 | `.ai/specs/implemented/SPEC-010-INITIALLY-HEADER.md` | "As initially reported" in the value rule header (E62); other eval4 candidates deferred |
-| `.ai/specs/implementation/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
+| `.ai/specs/implemented/SPEC-005-API.md` | FastAPI, queue, events, sessions, budgets; restructuring into `backend/` and data-layer production hardening (§3.1) |
 | `.ai/specs/implementation/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
@@ -297,6 +318,7 @@ Keep the spike's Git history and the `spike-001-final` tag; before the SPEC-005 
 ### Changelog
 
 - v1.0: initial description of the financial AI agent, UI, evaluation and deployment.
+- v1.7 (2026-12-11): status notes from SPEC-005 in §5, §6 and §7: one status vocabulary with a separate execution status and no `partial`; live runs only from the catalog; Celery with Redis instead of a PostgreSQL queue; two tables; shareable run links; rate limit and idempotency, spend capped by the provider key (product-owner decision).
 - v1.6 (2026-12-11): status notes from SPEC-004 in §7 and §10: strategy B as a one-cycle agent, eval4 results (0 wrong in every strategy, C one case ahead, ADR-001 threshold not triggered), next candidate specs (product-owner decision).
 - v1.5 (2026-12-10): status notes from SPEC-003 in §4, §5, §6, §9 and §10: value-based confirmation shared by A and C, verbatim quote check with the cause label `quoted`, no embeddings or pgvector until a fresh eval shows a keyword miss, the semantic check still open (product-owner decision).
 - v1.4 (2026-12-10): status notes from SPEC-002 in §4, §7 and §10: keyword search now, embeddings and pgvector decided in SPEC-003; causes labelled `cited_unverified` until the SPEC-003 semantic check; value-based confirmation check moved to SPEC-003; run events with SPEC-005; strategy B decided in SPEC-004 (product-owner decision).

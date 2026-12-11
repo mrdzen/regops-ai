@@ -1,6 +1,6 @@
 # SPEC-005: API
 
-Status: In progress
+Status: Done
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1, §5, §6, §7
@@ -332,7 +332,7 @@ No fresh eval is run for this spec: it changes no answer.
 | 5 | Done 2026-12-11: `run_agent(on_step=...)` over `stream`, `services/runs.py` (claim, events, cancel, attempts), Celery app and task, `regops worker`; 5 stream tests, 11 worker tests including a real Celery worker on Redis |
 | 6 | Done 2026-12-11: `GET /{id}/events` (SSE, `Last-Event-ID`, polling, `end` event) and `POST /{id}/cancel`; 7 tests |
 | 7 | Done 2026-12-11: catalog of 6 cases, `regops demo export` / `seed`, 6 replays recorded live (total 0.0947 USD) |
-| 8 | In progress: AGENTS.md and README updated; the `PRODUCT.md` status notes and Done wait for the product owner |
+| 8 | Done 2026-12-11: AGENTS.md, README, `PRODUCT.md` v1.7 status notes (approved by the product owner), spec moved to `implemented/` |
 
 ## Changelog
 
@@ -429,3 +429,9 @@ No fresh eval is run for this spec: it changes no answer.
   `started_at` clock reading; the worker now drops it. The N01 replay was recorded after the fix.
 - Exports are in `datasets/demo/runs/<case_id>.json`, linked from the catalog by `replay_run_id`; a test checks each
   link, inputs and event order.
+
+### 2026-12-11 (Phase 8, Done)
+- The product owner approved the `PRODUCT.md` status notes (v1.7, §5, §6, §7) and the Done status.
+- Open after this spec: porting `spikes/001-sec-edgar/eval2/doc_tool.py` to the new paths before the next fresh eval;
+  `celery-types` stubs instead of the one `type: ignore[import-untyped]`; the UI (SPEC-006, including the cookie
+  notice decision).

@@ -13,8 +13,9 @@ valid answer, a wrong number is not.
   (SPEC-002/003) and the A/B/C evaluation (SPEC-004, eval4) are done. SPEC-003 added the value-based confirmation
   path to `investigate.decide`; `main` after SPEC-003 is tagged `baseline-a-v1.3` and was strategy A for SPEC-004.
   The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
-  candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). In progress: the API (SPEC-005), which moved the
-  code to `backend/app/`.
+  candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
+  to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
+  Next: the UI (SPEC-006).
 
 ## Always
 
@@ -133,7 +134,7 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
-| HTTP API, worker, events, demo catalog and replays | `.ai/specs/implementation/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
+| HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
