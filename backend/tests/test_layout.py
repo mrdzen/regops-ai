@@ -24,7 +24,7 @@ def test_only_config_computes_the_repo_root():
 def test_regops_lists_every_subcommand(capsys):
     cli.main([])
     out = capsys.readouterr().out
-    for name in ("investigate", "evaluate", "agent"):
+    for name in ("investigate", "evaluate", "agent", "serve"):
         assert f"  {name}" in out
 
 
@@ -48,3 +48,14 @@ def test_regops_passes_arguments_through_unchanged(monkeypatch, command, target)
     monkeypatch.setattr(target, seen.append)
     cli.main([command, "--case", "P02", "--mode", "offline"])
     assert seen == [["--case", "P02", "--mode", "offline"]]
+
+
+def test_regops_serve_runs_the_app_factory(monkeypatch):
+    import uvicorn
+
+    calls: list[tuple[tuple[object, ...], dict[str, object]]] = []
+    monkeypatch.setattr(uvicorn, "run", lambda *a, **k: calls.append((a, k)))
+    cli.main(["serve", "--port", "8123"])
+    assert calls == [
+        (("app.api.main:create_app",), {"factory": True, "host": "127.0.0.1", "port": 8123, "reload": False})
+    ]

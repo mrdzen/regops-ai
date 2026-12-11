@@ -6,6 +6,7 @@ import os
 import socket
 import uuid
 from collections.abc import Iterator
+from typing import Any
 
 import psycopg
 import pytest
@@ -76,3 +77,55 @@ def api_database_url() -> Iterator[str]:
     finally:
         with psycopg.connect(base, autocommit=True) as admin:
             admin.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
+
+
+BACKEND = ROOT / "backend"
+START_REDIS = "start it with `docker compose up -d --wait redis`"
+
+
+def alembic_config(url: str) -> Any:
+    """An Alembic config for `url`, without Alembic reconfiguring the test session's logging."""
+    from alembic.config import Config
+
+    cfg = Config(str(BACKEND / "alembic.ini"))
+    cfg.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
+    cfg.attributes["configure_logger"] = False
+    return cfg
+
+
+@pytest.fixture(scope="session")
+def migrated_database_url(api_database_url: str) -> str:
+    from alembic import command
+
+    command.upgrade(alembic_config(api_database_url), "head")
+    return api_database_url
+
+
+def redis_url() -> str:
+    """REDIS_URL, or fail: the Redis tests always run, locally (Docker) and in CI, and never turn into skips."""
+    url = os.getenv("REDIS_URL", "").strip()
+    if not url:
+        pytest.fail(f"REDIS_URL is not set (see .env.example); {START_REDIS}")
+    from redis import Redis
+    from redis.exceptions import RedisError
+
+    try:
+        Redis.from_url(url, socket_connect_timeout=5).ping()
+    except RedisError as e:
+        pytest.fail(f"Redis is not reachable ({str(e)[:200]}); {START_REDIS}")
+    return url
+
+
+@pytest.fixture
+def redis_prefix() -> Iterator[str]:
+    """A key prefix of its own for one test; its keys are deleted afterwards."""
+    from redis import Redis
+
+    url = redis_url()
+    prefix = f"regops-test-{uuid.uuid4().hex[:10]}"
+    yield prefix
+    r = Redis.from_url(url)
+    keys = list(r.scan_iter(f"{prefix}:*"))
+    if keys:
+        r.delete(*keys)
+    r.close()

@@ -4,26 +4,17 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
 from alembic import command
-from alembic.config import Config
 from sqlalchemy import Engine, inspect, text
 from sqlalchemy.orm import Session
 
 from app.db.repository import InvestigationRepository
 from app.db.session import make_engine, make_sessionmaker, sqlalchemy_url
+from tests.conftest import alembic_config
 
-BACKEND = Path(__file__).resolve().parents[1]
 INPUTS = {"case_id": "P02", "cik": "0000000002", "as_of": "2025-05-01"}
-
-
-def alembic_config(url: str) -> Config:
-    cfg = Config(str(BACKEND / "alembic.ini"))
-    cfg.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
-    cfg.attributes["configure_logger"] = False
-    return cfg
 
 
 @pytest.fixture(scope="module")

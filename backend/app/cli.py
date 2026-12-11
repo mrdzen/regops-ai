@@ -25,10 +25,24 @@ def _agent(argv: list[str]) -> None:
     main(argv)
 
 
+def _serve(argv: list[str]) -> None:
+    import argparse
+
+    import uvicorn
+
+    ap = argparse.ArgumentParser(prog="regops serve")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--reload", action="store_true", help="restart on code changes (development)")
+    a = ap.parse_args(argv)
+    uvicorn.run("app.api.main:create_app", factory=True, host=a.host, port=a.port, reload=a.reload)
+
+
 COMMANDS: dict[str, tuple[Callable[[list[str]], None], str]] = {
     "investigate": (_investigate, "strategy A: the deterministic pipeline (offline replay or live SEC)"),
     "evaluate": (_evaluate, "score results against golden answers (the only reader of golden files)"),
     "agent": (_agent, "strategy C: the LangGraph agent"),
+    "serve": (_serve, "the HTTP API (uvicorn)"),
 }
 
 

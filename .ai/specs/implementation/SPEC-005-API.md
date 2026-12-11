@@ -328,7 +328,8 @@ No fresh eval is run for this spec: it changes no answer.
 | 1 | Done 2026-12-11: replay of 107 seen cases (`cases.json`, eval, eval2, eval3, eval4) for strategy A and the fake-model agent identical before and after (214 outputs; only `started`, `run_id`, `duration_s` differ); 798 tests passed, no skips (fixtures present) |
 | 2 | Done 2026-12-11: replay of the same 107 cases through `regops` identical to the Phase 1 recording; 819 tests passed, no skips |
 | 3 | Done 2026-12-11: models, first migration, repository; 11 PostgreSQL tests (migration up/down, `alembic check`, checkpoint tables untouched, idempotency, ordering, status check, cascade); 830 tests passed, no skips |
-| 4–8 | Not started |
+| 4 | Done 2026-12-11: app factory, error shape, visitor cookie, Redis rate limit, idempotency, routes (health, demo cases, investigations, report, benchmarks), `regops serve`; 17 API tests on PostgreSQL and Redis |
+| 5–8 | Not started |
 
 ## Changelog
 
@@ -365,3 +366,13 @@ No fresh eval is run for this spec: it changes no answer.
   `app/alembic/`; `include_name` keeps the LangGraph checkpoint tables out. Tests migrate a scratch database created
   per session. Redis in Docker Compose, CI and `.env.example` (`REDIS_URL`); `Settings` gains `redis_url`. The cookie
   secret, limits and worker directories are added with the code that uses them (Phases 4 and 5).
+
+### 2026-12-11 (Phase 4)
+- `app/api/`: `create_app` (refuses to start without `COOKIE_SECRET`, `DATABASE_URL`, `REDIS_URL` or a loadable
+  catalog), one error shape, routes over `app/services/` (`catalog.py`, `investigations.py`). The visitor cookie is
+  set by a middleware so error responses carry it too (found by the queue-failure test: a dependency-set cookie was
+  lost on a 503, leaving the failed run under an id the browser never got). Rate limit: fixed one-hour windows in
+  Redis per visitor and per address. `POST` commits the row before enqueueing; a queue failure answers 503 and marks
+  the run `failed`. A repeated `Idempotency-Key` answers 200 with the first run. The `Report` response model
+  (`extra="forbid"`) is checked against reports produced by the agent graph. The catalog file itself is Phase 7;
+  until then `regops serve` needs a catalog file to start.

@@ -45,6 +45,15 @@ class Settings(BaseSettings):
     # Redis: the Celery broker and the rate-limit counters.
     redis_url: str = ""
 
+    # The HTTP API (SPEC-005). `cookie_secret` signs the visitor cookie; the API refuses to start without it.
+    cookie_secret: str = ""
+    cookie_secure: bool = False  # True behind HTTPS, so the browser sends the cookie only over TLS
+    rate_limit_visitor_per_hour: int = 5  # POST /investigations per visitor cookie
+    rate_limit_ip_per_hour: int = 20  # POST /investigations per client address
+    redis_key_prefix: str = "regops"
+    catalog_file: Path = ROOT / "datasets" / "demo" / "catalog.json"
+    benchmark_summary: Path = ROOT / "benchmarks" / "eval4" / "summary.json"
+
 
 def get_settings() -> Settings:
     return Settings(_env_file=ENV_FILE)
