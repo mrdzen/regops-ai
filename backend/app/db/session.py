@@ -8,13 +8,18 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from ..config import get_settings
 
+# Seconds to wait for a new database connection before failing, unless DATABASE_URL sets `connect_timeout` itself.
+CONNECT_TIMEOUT_S = 5
+
 
 def sqlalchemy_url(url: str) -> str:
-    """`DATABASE_URL` as SQLAlchemy needs it: the psycopg 3 driver, not SQLAlchemy's default psycopg2."""
+    """`DATABASE_URL` as SQLAlchemy needs it: the psycopg 3 driver, not SQLAlchemy's default psycopg2, and a connect
+    timeout, so an unreachable database fails a request instead of hanging it."""
     u = make_url(url)
     if u.drivername not in ("postgresql", "postgres", "postgresql+psycopg"):
         raise ValueError("DATABASE_URL must be a postgresql:// URL")
-    return u.set(drivername="postgresql+psycopg").render_as_string(hide_password=False)
+    query = {"connect_timeout": str(CONNECT_TIMEOUT_S), **u.query}
+    return u.set(drivername="postgresql+psycopg", query=query).render_as_string(hide_password=False)
 
 
 def make_engine(url: str | None = None) -> Engine:

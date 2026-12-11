@@ -116,6 +116,14 @@ def test_health_reports_database_and_redis(client: TestClient) -> None:
     assert r.json() == {"status": "ok", "database": "ok", "redis": "ok"}
 
 
+def test_health_is_503_when_redis_is_unreachable(settings: Settings, queue: Queue) -> None:
+    down = settings.model_copy(update={"redis_url": "redis://127.0.0.1:1/0"})
+    with TestClient(create_app(down, enqueue=queue)) as c:
+        r = c.get("/health")
+    assert r.status_code == 503
+    assert r.json() == {"status": "degraded", "database": "ok", "redis": "error: ConnectionError"}
+
+
 def test_demo_cases_list_the_catalog_in_order(client: TestClient) -> None:
     items = client.get("/api/v1/demo-cases").json()["items"]
     assert [i["case_id"] for i in items] == ["P02", "N01"]
@@ -174,6 +182,15 @@ def test_a_repeated_idempotency_key_returns_the_first_run_and_queues_once(client
     again = _post(client, **{"Idempotency-Key": "k-1"})
     assert (first.status_code, again.status_code) == (202, 200)
     assert again.json()["id"] == first.json()["id"]
+    assert len(queue.sent) == 1
+
+
+def test_an_idempotency_key_reused_for_another_case_is_refused(client: TestClient, queue: Queue) -> None:
+    first = _post(client, "P02", **{"Idempotency-Key": "k-2"})
+    other = _post(client, "N01", **{"Idempotency-Key": "k-2"})
+    assert (first.status_code, other.status_code) == (202, 422)
+    assert other.json()["error"]["code"] == "idempotency_key_reused"
+    assert "P02" in other.json()["error"]["message"]
     assert len(queue.sent) == 1
 
 
@@ -263,6 +280,39 @@ def test_the_api_refuses_to_start_without_its_settings(settings: Settings) -> No
     app = create_app(settings.model_copy(update={"cookie_secret": ""}), enqueue=Queue())
     with pytest.raises(RuntimeError, match="COOKIE_SECRET"), TestClient(app):
         pass
+
+
+def test_an_unexpected_error_gets_the_error_shape_and_no_details(settings: Settings, queue: Queue) -> None:
+    app = create_app(settings, enqueue=queue)
+
+    @app.get("/boom")
+    def boom() -> None:
+        raise RuntimeError("secret detail")
+
+    with TestClient(app, raise_server_exceptions=False) as c:
+        r = c.get("/boom")
+    assert r.status_code == 500
+    assert r.json() == {"error": {"code": "internal_error", "message": "internal server error"}}
+
+
+def test_the_redis_client_has_timeouts(client: TestClient) -> None:
+    kwargs = client.app_state["resources"].redis.connection_pool.connection_kwargs
+    assert kwargs["socket_timeout"] and kwargs["socket_connect_timeout"]
+
+
+def test_the_openapi_schema_names_operations_and_documents_errors(client: TestClient) -> None:
+    schema = client.get("/openapi.json").json()
+    ops = {(m, p): op for p, item in schema["paths"].items() for m, op in item.items()}
+    assert {op["operationId"] for op in ops.values()} == {
+        "health-check", "demo-list_cases", "benchmarks-summary", "investigations-create", "investigations-list_mine",
+        "investigations-read", "investigations-report", "investigations-events", "investigations-cancel",
+    }  # fmt: skip
+    create = ops[("post", "/api/v1/investigations")]["responses"]
+    assert set(create) == {"200", "202", "422", "429", "503"}
+    error = {"$ref": "#/components/schemas/ErrorOut"}
+    assert create["422"]["content"]["application/json"]["schema"] == error  # our shape, not FastAPI's default
+    assert set(ops[("get", "/api/v1/demo-cases")]["responses"]) == {"200"}
+    assert set(ops[("get", "/api/v1/investigations/{run_id}/report")]["responses"]) == {"200", "404", "409", "422"}
 
 
 def test_the_api_package_never_imports_the_pipeline() -> None:

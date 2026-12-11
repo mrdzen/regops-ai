@@ -1,29 +1,40 @@
-"""`GET /health`: the process answers, and the database and Redis are reachable."""
+"""`GET /health`: the process answers, and the database and Redis are reachable (200), or one is not (503)."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter
-from fastapi.responses import JSONResponse
+from collections.abc import Callable
+from typing import Any, Literal
+
+from fastapi import APIRouter, Response
+from pydantic import BaseModel
 from sqlalchemy import text
 
 from ..deps import Res
 
-router = APIRouter()
+router = APIRouter(tags=["health"])
 
 
-@router.get("/health")
-def health(res: Res) -> JSONResponse:
-    checks: dict[str, str] = {}
-    try:
+class Health(BaseModel):
+    status: Literal["ok", "degraded"]
+    database: str
+    redis: str
+
+
+@router.get("/health", responses={503: {"model": Health, "description": "The database or Redis is unreachable"}})
+def check(res: Res, response: Response) -> Health:
+    def probe(fn: Callable[[], Any]) -> str:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - reported, not raised: health must answer
+            return f"error: {type(e).__name__}"
+        return "ok"
+
+    def database() -> None:
         with res.engine.connect() as c:
             c.execute(text("SELECT 1"))
-        checks["database"] = "ok"
-    except Exception as e:  # noqa: BLE001 - reported, not raised: health must answer
-        checks["database"] = f"error: {type(e).__name__}"
-    try:
-        res.redis.ping()
-        checks["redis"] = "ok"
-    except Exception as e:  # noqa: BLE001
-        checks["redis"] = f"error: {type(e).__name__}"
-    ok = all(v == "ok" for v in checks.values())
-    return JSONResponse({"status": "ok" if ok else "degraded", **checks}, status_code=200 if ok else 503)
+
+    db, redis = probe(database), probe(res.redis.ping)
+    ok = db == redis == "ok"
+    if not ok:
+        response.status_code = 503
+    return Health(status="ok" if ok else "degraded", database=db, redis=redis)

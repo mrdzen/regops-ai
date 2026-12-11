@@ -32,9 +32,13 @@ def session(engine: Engine) -> Iterator[Session]:
         s.rollback()
 
 
-def test_sqlalchemy_url_uses_psycopg3() -> None:
-    assert sqlalchemy_url("postgresql://u:p@h:1/d") == "postgresql+psycopg://u:p@h:1/d"
-    assert sqlalchemy_url("postgresql+psycopg://u:p@h:1/d") == "postgresql+psycopg://u:p@h:1/d"
+def test_sqlalchemy_url_uses_psycopg3_and_a_connect_timeout() -> None:
+    assert sqlalchemy_url("postgresql://u:p@h:1/d") == "postgresql+psycopg://u:p@h:1/d?connect_timeout=5"
+    assert sqlalchemy_url("postgresql+psycopg://u:p@h:1/d") == "postgresql+psycopg://u:p@h:1/d?connect_timeout=5"
+    # a timeout in DATABASE_URL wins
+    assert (
+        sqlalchemy_url("postgresql://u:p@h:1/d?connect_timeout=1") == "postgresql+psycopg://u:p@h:1/d?connect_timeout=1"
+    )
     with pytest.raises(ValueError):
         sqlalchemy_url("mysql://u:p@h/d")
 

@@ -1,8 +1,10 @@
 """FastAPI dependencies (SPEC-005): the shared resources, a database session per request, the visitor cookie and
 the rate limit on starting runs.
 
-- Resources (settings, engine, Redis client, catalog, queue) are built once by the app factory and kept on
-  `app.state`; routes reach them only through these dependencies.
+- Resources (settings, engine, Redis client, catalog, queue) are built once by the app's lifespan and handed to
+  every request as lifespan state (`request.state.resources`); routes reach them only through these dependencies.
+- The services are built per request from those resources (`Investigations`, `Feed`): a route names the service it
+  needs and calls it, as a controller would with constructor injection.
 - The visitor cookie holds a random id and its HMAC-SHA256 signature under `cookie_secret`, set by a middleware on
   any response, errors included. A missing, malformed or tampered cookie gets a new id. The id scopes the run
   history and the per-visitor limit; it is not an access control: anyone with a run's id can read that run (Q6).
@@ -29,7 +31,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ..config import Settings
 from ..services.catalog import CatalogEntry
-from ..services.investigations import Enqueue, Limit
+from ..services.investigations import Enqueue, InvestigationService, Limit, RunFeed
 from .errors import ApiError
 
 VISITOR_COOKIE = "regops_visitor"
@@ -48,7 +50,7 @@ class Resources:
 
 
 def resources(request: Request) -> Resources:
-    res: Resources = request.app.state.resources
+    res: Resources = request.state.resources
     return res
 
 
@@ -61,6 +63,20 @@ def db_session(res: Res) -> Iterator[Session]:
 
 
 DbSession = Annotated[Session, Depends(db_session)]
+
+
+def investigation_service(session: DbSession, res: Res) -> InvestigationService:
+    return InvestigationService(session, res.catalog, res.enqueue)
+
+
+Investigations = Annotated[InvestigationService, Depends(investigation_service)]
+
+
+def run_feed(res: Res) -> RunFeed:
+    return RunFeed(res.sessions)
+
+
+Feed = Annotated[RunFeed, Depends(run_feed)]
 
 
 def sign(value: str, secret: str) -> str:
@@ -80,15 +96,15 @@ class VisitorCookieMiddleware:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        settings: Settings = scope["app"].state.resources.settings
+        settings: Settings = scope["state"]["resources"].settings
         secret = settings.cookie_secret
         vid, _, sig = Request(scope).cookies.get(VISITOR_COOKIE, "").partition(".")
         if vid and sig and hmac.compare_digest(sig, sign(vid, secret)):
-            scope.setdefault("state", {})["visitor_id"] = vid
+            scope["state"]["visitor_id"] = vid
             await self.app(scope, receive, send)
             return
         vid = uuid.uuid4().hex
-        scope.setdefault("state", {})["visitor_id"] = vid
+        scope["state"]["visitor_id"] = vid
         cookie = Response()
         cookie.set_cookie(
             VISITOR_COOKIE,

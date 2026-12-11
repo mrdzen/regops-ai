@@ -5,14 +5,13 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from ..deps import Res
-from ..errors import ERROR_RESPONSES
 from ..schemas import CaseInputs, DemoCase, DemoCaseList
 
-router = APIRouter(prefix="/api/v1", responses=ERROR_RESPONSES)
+router = APIRouter(prefix="/api/v1", tags=["demo"])
 
 
 @router.get("/demo-cases")
-def demo_cases(res: Res) -> DemoCaseList:
+def list_cases(res: Res) -> DemoCaseList:
     return DemoCaseList(
         items=[
             DemoCase(

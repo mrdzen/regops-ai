@@ -172,7 +172,7 @@ turns into its exit code.
 |---|---|---|
 | GET | `/health` | process, database and Redis reachable |
 | GET | `/api/v1/demo-cases` | the catalog, each case with its replay run id |
-| POST | `/api/v1/investigations` | body `{"case_id"}`; validates against the catalog, applies the rate limit and the idempotency key, inserts a `queued` row, enqueues the task, answers 202 with the run |
+| POST | `/api/v1/investigations` | body `{"case_id"}`; validates against the catalog, applies the rate limit and the idempotency key, inserts a `queued` row, enqueues the task, answers 202 with the run; a repeated key answers 200 with the first run, the same key for another case 422 |
 | GET | `/api/v1/investigations` | the visitor's own runs, newest first |
 | GET | `/api/v1/investigations/{id}` | execution status, result status, counters, timestamps |
 | GET | `/api/v1/investigations/{id}/report` | the report; 409 while the run is not `completed` |
@@ -181,7 +181,8 @@ turns into its exit code.
 | GET | `/api/v1/benchmarks` | `benchmarks/eval4/summary.json` |
 
 Routes are thin: they validate with Pydantic schemas and call a service; services use the repository; nothing in
-`api/` imports `app.pipeline`. Errors use one JSON shape (`{"error": {"code", "message"}}`). The report is
+`api/` imports `app.pipeline`. Errors use one JSON shape (`{"error": {"code", "message"}}`), unexpected 500s
+included; service failures are exceptions mapped to status codes in one table (`api/errors.py`). The report is
 returned through one Pydantic response model validated at the boundary (`model_validate(report)`); `build_report`
 and the result files are not changed.
 
@@ -464,3 +465,25 @@ No fresh eval is run for this spec: it changes no answer.
   - Status reads defer the report and inputs columns; error bodies are documented in OpenAPI; dead code removed.
 - Left as is: a `PostgresSaver` per run in the worker (one connection per run of minutes); one statement per event
   write; the reverse-proxy client address for the IP limit is a SPEC-007 setting (uvicorn forwarded headers).
+
+### 2026-12-11 (FastAPI review)
+- A review of the API as FastAPI code. Fixed:
+  - An unexpected exception answered Starlette's plain-text 500; it now gets the error shape, without details (the
+    server still logs the traceback).
+  - The Redis client had no timeouts and the database connection no connect timeout, so an unreachable Redis or
+    database hung requests and `/health`. Redis calls now time out after 2 s; `sqlalchemy_url` adds
+    `connect_timeout=5` unless `DATABASE_URL` sets one.
+  - An `Idempotency-Key` reused for another case returned the first run silently; it is now 422
+    `idempotency_key_reused` (as in the IETF Idempotency-Key draft).
+  - `InvestigationService` (a class built per request on the request's session, injected with `Depends`) and
+    `RunFeed` (the stream's short-session reads) replace the module functions; service failures are `ServiceError`
+    subclasses (`RunNotFound`, `UnknownCatalogCase`, `IdempotencyKeyReused`, `NotCancellable`, `ReportNotReady`,
+    `QueueUnavailable`) mapped to status codes in `api/errors.py`, so routes have no `try`/`except` and no 404
+    checks. Cancel moved to the investigations router.
+  - Resources are lifespan state (`request.state.resources`) instead of `app.state`; the catalog loads before the
+    engine and Redis are created.
+  - OpenAPI: router tags, operation ids `<tag>-<function>` (`investigations-create`), error responses per route
+    (our error shape for 422, not FastAPI's default), the 200 of a repeated `POST`, and a `Health` response model
+    (503 when degraded).
+  - New tests: the 500 shape, Redis timeouts, the connect timeout, the reused key, a degraded `/health`, the
+    OpenAPI operations and error responses.
