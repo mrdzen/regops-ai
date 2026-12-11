@@ -217,9 +217,15 @@ Each is a separate spec after this eval closes; eval4 is then a seen set and is 
    progress 9, evidence sufficient 1), and one cycle (B) gained nothing; neither raising nor lowering the limit is
    supported by this data.
 
+**Product-owner decision (2026-12-11).** Only the E62 header fix is taken now
+(`.ai/specs/implemented/SPEC-010-INITIALLY-HEADER.md`). Recommendations 1 (Item 4.02 relaxation), 2 (rounding) and
+the two cause-claim checks in 4 are deferred: each adds code for 1–7 seen cases, and the 4.02 relaxation can produce a
+wrong `no_correction_found`. They return only if the next fresh eval shows the same refusals again (or the ADR-001
+`insufficient_evidence` threshold is crossed). The API (SPEC-005) comes next.
+
 Narrow findings for later specs:
 - **E62 header pattern.** A footing correction table under "As initially reported" was refused because the value
-  rule's header pattern lacks "initially"; a one-word candidate fix with its own test, measured on the next eval.
+  rule's header pattern lacks "initially"; a one-word candidate fix with its own test, measured on the next eval. Done in SPEC-010 (2026-12-11).
 - **C14 concept tagging.** The issuer tagged the same concept on the total line in one year and on the attributable
   line in the next; the system saw a 43,000 difference and refused safely. The SPEC-001 guards held; no action now.
 - **Scorer cosmetics.** Round the latency median; print "Cases supported" once per run.

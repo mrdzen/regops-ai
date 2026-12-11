@@ -321,6 +321,19 @@ def test_value_rule_needs_four_significant_digits():
     assert _status(c, e)[0] == "insufficient_evidence"
 
 
+def test_value_rule_accepts_an_as_initially_reported_header():
+    # E62 (eval4, seen): a footing 10-Q/A row under "As initially reported" was refused for the header alone
+    c = _pair("-687143", "-724119")
+    e = tev("September 28, 2024 | As Initially Reported Adjustment As Restated | Net loss ( 687,143 ( 36,976 ( 724,119")
+    assert _status(c, e)[0] == "confirmed_correction"
+
+
+def test_value_rule_refuses_initially_without_as():
+    c = _pair("-687143", "-724119")
+    e = tev("September 28, 2024 | Initially Recognized Adjustment As Restated | Net loss ( 687,143 ( 36,976 ( 724,119")
+    assert _status(c, e)[0] == "insufficient_evidence"
+
+
 def test_value_rule_refuses_a_text_block():
     c = _e45()
     e = ev(HEAD + ROW, eid="ev-t")
