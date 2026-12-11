@@ -43,9 +43,11 @@ def agent_out(
     supports: tuple[str, ...] = (),
     cost: str = "0.02",
     duration: float | None = 1.5,
+    resumed: bool | None = None,
 ) -> dict[str, Any]:
-    """An agent report of `src.agent.run` (only the fields the scorer reads)."""
-    return {
+    """An agent report of `src.agent.run` (only the fields the scorer reads); `resumed=None` leaves the field out,
+    as in reports written before SPEC-009."""
+    out = {
         "case_id": cid,
         "run_id": f"{cid}-abc",
         "routing": "agent",
@@ -66,6 +68,7 @@ def agent_out(
         },
         "duration_s": duration,
     }
+    return out if resumed is None else out | {"resumed": resumed}
 
 
 def gold(expected: str, delta: str | None, cause: dict[str, str] | None = None) -> dict[str, Any]:
@@ -351,6 +354,15 @@ def test_run_metrics_answered_quality_and_controls() -> None:
     assert m["cost_usd"] == "0.08" and m["tool_calls"] == 12 and m["input_tokens"] == 400
     assert m["duration_s"] == {"n": 4, "median": 1.5, "p95": 1.5}
     assert s["runs"]["a"]["metrics"]["sec_requests"] == 16 and s["runs"]["a"]["metrics"]["duration_s"] is None
+
+
+def test_resumed_runs_are_left_out_of_latency_and_counted() -> None:
+    resumed = agent_out("E1", "insufficient_evidence", "-100", duration=99.0, resumed=True)
+    fresh = agent_out("E3", "insufficient_evidence", "0", duration=1.5, resumed=False)
+    m = summarize(GOLDEN, scores({"c-run1": agent_run(E1=resumed, E3=fresh)}))["runs"]["c-run1"]["metrics"]
+    assert m["duration_s"] == {"n": 3, "median": 1.5, "p95": 1.5} and m["n_resumed"] == 1
+    m = summarize(GOLDEN, scores({"c-run1": agent_run()}))["runs"]["c-run1"]["metrics"]
+    assert m["n_resumed"] == 0  # a report without the field counts as not resumed
 
 
 # --- 1.4 RESULTS.md and cause scores ---------------------------------------------------------------------------------

@@ -64,8 +64,10 @@ def test_a_run_interrupted_after_act_resumes_without_repeating_completed_nodes(
     bl = counting(fake_baseline("insufficient_evidence", discrepancy()), baseline_calls)
 
     first = ScriptedChatModel(script=[search(), crash])  # cycle 1 plans a search; cycle 2's model call dies
+    rt1 = runtime(tmp_path, first, bl, DOCS)
     with pytest.raises(Crash):
-        run_agent(CASE, runtime(tmp_path, first, bl, DOCS), run_id=run_id, checkpointer=pg_checkpointer)
+        run_agent(CASE, rt1, run_id=run_id, checkpointer=pg_checkpointer)
+    assert rt1.invocations == {}  # a crashed run leaves no entry behind
     assert first.calls == 2 and not (tmp_path / "agent" / "T01.offline.fake.json").exists()
 
     second = ScriptedChatModel(script=[fetch_first_hit, report_call([])])  # a new process: new model, new runtime
@@ -75,7 +77,7 @@ def test_a_run_interrupted_after_act_resumes_without_repeating_completed_nodes(
     assert second.calls == 2  # the failed plan call and the report call; cycle 1 was not repeated
     assert rep["agent"]["cycles"] == 2
     assert [t["tool"] for t in rep["agent"]["tool_log"]] == ["search_filing_sections", "get_evidence"]
-    assert rep["run_id"] == run_id and rep["status"] == "confirmed_correction"
+    assert rep["run_id"] == run_id and rep["status"] == "confirmed_correction" and rep["resumed"] is True
     assert rep["comparison"]["delta"] == str(discrepancy().delta) == "-909332"
     stored = json.loads((tmp_path / "agent" / "T01.offline.fake.json").read_text())
     assert stored["run_id"] == run_id and stored["comparison"]["delta"] == "-909332"

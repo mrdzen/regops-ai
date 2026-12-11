@@ -26,7 +26,7 @@ the same outcomes, and offline replay of `cases.json` must not move.
 - Q5 cause scores: a duplicate `(case_id, claim)` is refused; coverage is reported as `scored` k of `claims` n per run
   in `summary.json` and `RESULTS.md`; a partial run is allowed — product owner (2026-12-11).
 - Q6 duration: the misleading comment and test name are fixed; `run_agent` records the invocation start and whether
-  it resumes a checkpoint, `n_persist` writes `duration_s` and `resumed` and drops the entry; latency median and p95
+  it resumes a checkpoint, `n_persist` writes `duration_s` and `resumed`, and `run_agent` drops the entry in `finally` (so a crashed run leaves none either); latency median and p95
   leave resumed runs out and report `n_resumed`; strategy A keeps no `duration_s`, noted under the latency table — product owner (2026-12-11).
 - Q7 PRODUCT.md §9 gets a SPEC-009 row (approved edit) — product owner (2026-12-11).
 - Number and slug: SPEC-009, the next free number above SPEC-008; branch `refactor/spec-009-cleanup` — `.ai/specs/AGENTS.md`, product owner (2026-12-11).
@@ -124,11 +124,11 @@ Q4 cannot refuse the existing golden files: the stored scores show a golden delt
   threshold. The golden file is not copied anywhere. This check is repeated in 3.1 after Phase 2.
 
 ### Phase 2: agent duration (`src/agent/graph.py`)
-- 2.1 Q6 — tests: rename `test_duration_comes_from_the_injected_clock_outside_graph_state` and fix its claim; a
-  fresh run reports `resumed: false` and leaves `invoked_at` empty; the resumed run in
+- [x] 2.1 Q6 — tests: rename `test_duration_comes_from_the_injected_clock_outside_graph_state` and fix its claim; a
+  fresh run reports `resumed: false` and leaves `Runtime.invocations` (was `invoked_at`) empty; a crashed run leaves it empty too; the resumed run in
   `tests/test_agent_recovery.py::test_a_run_interrupted_after_act_resumes_without_repeating_completed_nodes`
   reports `resumed: true`.
-- 2.2 `result_view` reads `resumed` from an agent report (a report without the field, such as every committed eval4
+- [x] 2.2 `result_view` reads `resumed` from an agent report (a report without the field, such as every committed eval4
   report, counts as not resumed) and `METRIC_KEYS` carries it; `run_metrics` leaves resumed runs out of median and
   p95 and reports `n_resumed` — tests: one resumed and two fresh durations give n=2, `n_resumed` 1; a report without
   the field counts as fresh.
@@ -165,10 +165,12 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
 | Phase | Step | State | Note |
 |---|---|---|---|
 | 1 | 1.1–1.7 scorer cleanup | done | 788 passed; eval4 re-score equal to the committed one (per-run counts, against-baseline, spread, criterion, ADR threshold, causes, all eight `score/*.json`); new fields only: `expected_confirmed` 19, causes `scored` 74 of 74 and 66 of 66; artifacts reverted until 3.1 |
+| 2 | 2.1–2.2 agent duration | done | 789 passed; `Runtime.invocations` (start, resumed) cleared in `finally`; report field `resumed`; latency over non-resumed runs, `n_resumed`, Resumed column and a note that A has no timing; eval4 re-score: metrics equal, `n_resumed` 0 in every run |
 
 ## Changelog
 
 ### 2026-12-11
+- Phase 2 done: `resumed` in the agent report and latency; per-run entry cleared in `run_agent`'s `finally` instead of `n_persist` (also covers a crash)
 - Phase 1 done: scorer cleanup (items 1–9, Q1–Q5); eval3 and eval4 re-score unchanged; Status: In progress
 - Readiness audit: Ready; fixes applied (`resumed` through `result_view` and `METRIC_KEYS`, missing field = fresh;
   eval4 re-scored in place against git, golden not copied; fresh-eval skill instead of a non-existent brief

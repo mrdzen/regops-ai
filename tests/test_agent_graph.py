@@ -216,7 +216,7 @@ def test_time_limit_with_an_injected_clock(tmp_path: Path) -> None:
     assert rep["stop_reason"] == "timeout" and rep["stop_detail"] == "max_seconds 120"
 
 
-def test_duration_comes_from_the_injected_clock_outside_graph_state(tmp_path: Path) -> None:
+def test_duration_comes_from_the_injected_clock_and_is_stored_in_the_report(tmp_path: Path) -> None:
     now = [1000.0]
     inner = fake_baseline("no_correction_found", unchanged())
 
@@ -226,7 +226,8 @@ def test_duration_comes_from_the_injected_clock_outside_graph_state(tmp_path: Pa
 
     rt = runtime(tmp_path, ScriptedChatModel(script=[]), slow_baseline, clock=lambda: now[0])
     rep = run_agent(CASE, rt)
-    assert rep["routing"] == "deterministic" and rep["duration_s"] == 7.25
+    assert rep["routing"] == "deterministic" and rep["duration_s"] == 7.25 and rep["resumed"] is False
+    assert rt.invocations == {}  # the per-run entry does not outlive the run
     stored = json.loads((tmp_path / "agent" / "T01.offline.fake.json").read_text(encoding="utf-8"))
     assert stored["duration_s"] == 7.25
 

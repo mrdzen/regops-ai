@@ -110,6 +110,7 @@ METRIC_KEYS = (
     "output_tokens",
     "cost_usd",
     "duration_s",
+    "resumed",
 )
 
 
@@ -163,6 +164,7 @@ def result_view(output: dict[str, Any]) -> dict[str, Any]:
             "output_tokens": ag["output_tokens"],
             "cost_usd": ag["cost_usd"],
             "duration_s": output.get("duration_s"),
+            "resumed": bool(output.get("resumed")),  # absent in reports written before SPEC-009: not resumed
             "claim_support": [c.get("support") for c in output["cause"]["claims"]],
         }
     if "error" in output:
@@ -311,7 +313,8 @@ def adr_threshold(base: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
-    """Totals over the cases that report each counter; latency as median and p95 (nearest rank) with n."""
+    """Totals over the cases that report each counter; latency as median and p95 (nearest rank) with n, over runs
+    that were not resumed (a resumed run reports only its last part); `n_resumed` counts the others."""
     ms = [c["metrics"] for c in score["cases"].values()]
 
     def total(k: str) -> int | None:
@@ -319,7 +322,8 @@ def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
         return sum(vals) if vals else None
 
     costs = [Decimal(m["cost_usd"]) for m in ms if m.get("cost_usd") is not None]
-    durs = sorted(m["duration_s"] for m in ms if m.get("duration_s") is not None)
+    timed = [m for m in ms if m.get("duration_s") is not None]
+    durs = sorted(m["duration_s"] for m in timed if not m.get("resumed"))
     return {
         "agent_routed": sum(m.get("routing") not in (None, "deterministic") for m in ms),
         "cost_usd": str(sum(costs, Decimal(0))) if costs else None,
@@ -332,6 +336,7 @@ def run_metrics(score: dict[str, Any]) -> dict[str, Any]:
             if durs
             else None
         ),
+        "n_resumed": sum(bool(m.get("resumed")) for m in timed),
     }
 
 
@@ -487,8 +492,9 @@ def render_results(summary: dict[str, Any]) -> str:
         "",
         "## Cost and latency",
         "",
-        "| Run | Agent-routed | Cost USD | Input tokens | Output tokens | Tool calls | SEC requests | Duration s (median / p95, n) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Run | Agent-routed | Cost USD | Input tokens | Output tokens | Tool calls | SEC requests "
+        "| Duration s (median / p95, n) | Resumed |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for label, r in summary["runs"].items():
         m = r["metrics"]
@@ -497,7 +503,14 @@ def render_results(summary: dict[str, Any]) -> str:
         cells = [
             m[k] for k in ("agent_routed", "cost_usd", "input_tokens", "output_tokens", "tool_calls", "sec_requests")
         ]
-        lines.append(f"| {label} | " + " | ".join("-" if x is None else str(x) for x in cells) + f" | {dur} |")
+        lines.append(
+            f"| {label} | " + " | ".join("-" if x is None else str(x) for x in cells) + f" | {dur} | {m['n_resumed']} |"
+        )
+    lines += [
+        "",
+        "Duration: wall time of the agent run; strategy A (`src.investigate`) records none. A resumed run reports only "
+        "its last part, so it is left out of median and p95 and counted under Resumed.",
+    ]
     if "causes" in summary:
         lines += [
             "",
