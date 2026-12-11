@@ -1,6 +1,6 @@
 # SPEC-009: Code Cleanup After SPEC-004
 
-Status: Ready
+Status: In progress
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §7 (evaluation artifacts)
@@ -107,18 +107,18 @@ Q4 cannot refuse the existing golden files: the stored scores show a golden delt
 ## Phases
 
 ### Phase 1: scorer cleanup (`src/evaluate.py`)
-- 1.1 Items 1, 2, 3, 5 (status set from `models.Status`, `_main_comparison`, `write_atomic`, unused view fields) —
+- [x] 1.1 Items 1, 2, 3, 5 (status set from `models.Status`, `_main_comparison`, `write_atomic`, unused view fields) —
   tests: existing `tests/test_eval_score.py` stays green; `test_both_report_shapes_read_the_same` drops the removed fields.
-- 1.2 Items 4, 8, Q2 (`Counter` for matches, `adr_threshold` from summary, small forms, `METRIC_KEYS`, required
+- [x] 1.2 Items 4, 8, Q2 (`Counter` for matches, `adr_threshold` from summary, small forms, `METRIC_KEYS`, required
   keyword arguments) — tests: existing tests; their `summarize` calls pass the labels through one test helper.
-- 1.3 Q4 — tests: golden `confirmed_correction` without delta is refused at load (negative); a system confirmation
+- [x] 1.3 Q4 — tests: golden `confirmed_correction` without delta is refused at load (negative); a system confirmation
   without delta is still `wrong`.
-- 1.4 Items 6, 7 — tests: deltas `-100` and `-100.00` are not spread; with runs `c-run1`, `c-run2`, `c-run10`, run 1
+- [x] 1.4 Items 6, 7 — tests: deltas `-100` and `-100.00` are not spread; with runs `c-run1`, `c-run2`, `c-run10`, run 1
   is `c-run1` and the order is 1, 2, 10.
-- 1.5 Q5 — tests: duplicate `(case_id, claim)` refused; a partial score reports `scored` k of n; a full score n of n.
-- 1.6 Item 9 and docs (docstring for Q1–Q3) — tests: `RESULTS.md` header built from `DELTA_TOLERANCE`; Exact and
+- [x] 1.5 Q5 — tests: duplicate `(case_id, claim)` refused; a partial score reports `scored` k of n; a full score n of n.
+- [x] 1.6 Item 9 and docs (docstring for Q1–Q3) — tests: `RESULTS.md` header built from `DELTA_TOLERANCE`; Exact and
   Within show "k of n".
-- 1.7 Re-score check: eval3 via the existing regression test (golden fields rebuilt from its `score.json`; nothing
+- [x] 1.7 Re-score check: eval3 via the existing regression test (golden fields rebuilt from its `score.json`; nothing
   is written under `spikes/`); eval4 re-scored in place with `--score benchmarks/eval4` and compared run by run with
   the committed version (`git show HEAD:benchmarks/eval4/summary.json`): outcomes, case lists, criterion, ADR
   threshold. The golden file is not copied anywhere. This check is repeated in 3.1 after Phase 2.
@@ -160,9 +160,16 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
   threshold as before; regenerated artifacts committed.
 - Every item in Decisions done or explicitly dropped in the Changelog.
 
+## Implementation Status
+
+| Phase | Step | State | Note |
+|---|---|---|---|
+| 1 | 1.1–1.7 scorer cleanup | done | 788 passed; eval4 re-score equal to the committed one (per-run counts, against-baseline, spread, criterion, ADR threshold, causes, all eight `score/*.json`); new fields only: `expected_confirmed` 19, causes `scored` 74 of 74 and 66 of 66; artifacts reverted until 3.1 |
+
 ## Changelog
 
 ### 2026-12-11
+- Phase 1 done: scorer cleanup (items 1–9, Q1–Q5); eval3 and eval4 re-score unchanged; Status: In progress
 - Readiness audit: Ready; fixes applied (`resumed` through `result_view` and `METRIC_KEYS`, missing field = fresh;
   eval4 re-scored in place against git, golden not copied; fresh-eval skill instead of a non-existent brief
   template; named resume test; no `TypeError` test; Q4 risk closed by the stored scores)
