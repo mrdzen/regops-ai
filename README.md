@@ -33,6 +33,15 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 uv run pytest -q
 ```
 
+HTTP API (SPEC-005), with PostgreSQL and Redis from `docker compose up -d --wait postgres redis` and `COOKIE_SECRET`,
+`DATABASE_URL`, `REDIS_URL` in `.env`:
+
+```bash
+uv run alembic upgrade head && uv run regops demo seed    # tables and the recorded replays
+uv run regops serve                                       # http://127.0.0.1:8000/docs
+uv run regops worker                                      # live runs of catalog cases (live SEC + OpenAI)
+```
+
 `--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A live pass rebuilds it,
 and `results/fetch_manifest.json` lists every URL with its sha256.
 
@@ -74,5 +83,9 @@ say. Eval4 is now a seen set and is never re-scored as unseen.
 | `backend/app/pipeline/investigate.py` | Pipeline/CLI, HTML fallback, deterministic status decision |
 | `backend/app/pipeline/evaluate.py` | Scores results against golden answers, writes aggregate artifacts |
 | `backend/app/agent/` | Strategy C: the LangGraph agent (graph, read-only tools, budgets, checkpoints) |
-| `backend/app/cli.py` | The `regops` command: `investigate`, `evaluate`, `agent` |
+| `backend/app/api/` | HTTP API (FastAPI): demo catalog, start and read runs, SSE events, cancel, report, benchmarks |
+| `backend/app/services/` | Use cases behind the API and the worker: start, cancel, run execution, catalog, demo export/seed |
+| `backend/app/db/`, `backend/app/alembic/` | SQLAlchemy models (`investigations`, `run_events`), repository, migrations |
+| `backend/app/worker/` | Celery app and the task that runs one queued investigation |
+| `backend/app/cli.py` | The `regops` command: `investigate`, `evaluate`, `agent`, `serve`, `worker`, `demo` |
 | `backend/app/config.py` | The repository root, where the data folders stay |

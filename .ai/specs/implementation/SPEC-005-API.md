@@ -332,7 +332,7 @@ No fresh eval is run for this spec: it changes no answer.
 | 5 | Done 2026-12-11: `run_agent(on_step=...)` over `stream`, `services/runs.py` (claim, events, cancel, attempts), Celery app and task, `regops worker`; 5 stream tests, 11 worker tests including a real Celery worker on Redis |
 | 6 | Done 2026-12-11: `GET /{id}/events` (SSE, `Last-Event-ID`, polling, `end` event) and `POST /{id}/cancel`; 7 tests |
 | 7 | Done 2026-12-11: catalog of 6 cases, `regops demo export` / `seed`, 6 replays recorded live (total 0.0947 USD) |
-| 8 | Not started |
+| 8 | In progress: AGENTS.md and README updated; the `PRODUCT.md` status notes and Done wait for the product owner |
 
 ## Changelog
 

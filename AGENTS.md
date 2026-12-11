@@ -133,6 +133,7 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
 | LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
+| HTTP API, worker, events, demo catalog and replays | `.ai/specs/implementation/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
@@ -152,6 +153,11 @@ uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_ev
 uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
 uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
 uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
+uv run alembic upgrade head                                               # create or update the API tables
+uv run regops serve --reload                                              # HTTP API on 127.0.0.1:8000 (needs COOKIE_SECRET)
+uv run regops worker                                                      # Celery worker: runs queued live runs (Ask First: live SEC + OpenAI)
+uv run regops demo seed                                                   # load datasets/demo/runs/ as replay runs
+uv run regops demo export <run_id>                                        # record a completed run as a replay
 ```
 
 Environment (`.env`, copied from `.env.example`):
@@ -193,11 +199,19 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirr
    `route` by baseline status -> `plan` / `act` / `verify` loop over read-only tools -> `report` -> `final_gate`
    (citation check) -> `persist`. Budgets are checked before every call; a LangGraph `PostgresSaver` checkpoints each
    run by `run_id`. `no_correction_found` and `not_comparable` take the deterministic path with no model call.
+8. **API** (`backend/app/api/`, SPEC-005): FastAPI routes over `services/`, which use the repository in `db/`
+   (SQLAlchemy, Alembic; tables `investigations` and `run_events`). `api/` never imports the pipeline or the agent (a
+   test checks it). A `POST` queues a run of a catalog case (`datasets/demo/catalog.json`) for the Celery worker
+   (`worker/`, Redis broker), which runs `run_agent` live with a step callback: one `run_events` row per node, cancel
+   between nodes. The browser follows the run over SSE (`Last-Event-ID`). Replays are recorded runs
+   (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes.
 
 ## Data and Leakage Separation
 
 - `cases.json` and `spikes/001-sec-edgar/eval*/cases_eval*.json` hold **public inputs only**.
 - `golden/expected.json` is read **only** by `backend/app/pipeline/evaluate.py`.
+- `datasets/demo/catalog.json` holds public inputs copied verbatim from the cases files; `datasets/demo/runs/` holds
+  recorded system output of seen cases. Neither holds golden answers.
 - Per-case output goes to `results/cases/<case_id>.<mode>[.<variant>].json`; `evaluate.py` aggregates into
   `results/*.json(l)`.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
