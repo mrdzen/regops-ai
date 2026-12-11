@@ -1,0 +1,122 @@
+# The production stack (SPEC-007), run on the server from /srv/regops/ by the `deploy` job:
+#   IMAGE_TAG=<commit sha> docker compose -f compose.prod.yml up -d --wait
+# Secrets come from the `.env` next to this file (POSTGRES_PASSWORD, COOKIE_SECRET, OPENAI_API_KEY, LLM_MODEL,
+# EDGAR_IDENTITY, the two price variables); see docs/DEPLOYMENT.md. Development and tests use docker-compose.yml.
+# The memory limits are ceilings: a service that passes its own is restarted alone.
+name: regops
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-backend: &backend
+  image: ghcr.io/mrdzen/regops-ai-backend:${IMAGE_TAG:?set IMAGE_TAG to the commit sha}
+  environment:
+    DATABASE_URL: postgresql://regops:${POSTGRES_PASSWORD:?}@postgres:5432/regops
+    REDIS_URL: redis://redis:6379/0
+    COOKIE_SECRET: ${COOKIE_SECRET:?}
+    COOKIE_SECURE: "true"
+    # Only `web` can reach the API (no published port), and nginx sets the one forwarded address it trusts.
+    FORWARDED_ALLOW_IPS: "*"
+    EDGAR_IDENTITY: ${EDGAR_IDENTITY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_PRICE_IN_PER_MTOK: ${LLM_PRICE_IN_PER_MTOK:-}
+    LLM_PRICE_OUT_PER_MTOK: ${LLM_PRICE_OUT_PER_MTOK:-}
+  logging: *logging
+
+services:
+  web:
+    image: ghcr.io/mrdzen/regops-ai-web:${IMAGE_TAG:?}
+    ports:
+      - "${WEB_PORT:-443}:443"
+    volumes:
+      - ${TLS_DIR:-/etc/regops/tls}:/etc/nginx/tls:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --no-check-certificate -O /dev/null https://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 32m
+    restart: unless-stopped
+    logging: *logging
+
+  api:
+    <<: *backend
+    command: ["regops", "serve", "--host", "0.0.0.0"]
+    depends_on: &after-migrate
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 256m
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["regops", "worker"]
+    depends_on: *after-migrate
+    volumes:
+      - sec-cache:/srv/regops/fixtures/raw
+      - worker-data:/srv/regops/var
+    mem_limit: 512m
+    restart: unless-stopped
+
+  # One shot on every deploy: the API and checkpoint tables, then the recorded replays (both idempotent).
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && regops demo seed"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    restart: "no"
+
+  postgres:
+    image: postgres:17
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+    environment:
+      POSTGRES_USER: regops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: regops
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regops -d regops"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 192m
+    restart: unless-stopped
+    logging: *logging
+
+  # The Celery queue and the rate-limit counters. `noeviction`: a full Redis refuses writes instead of dropping a run.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "32mb", "--maxmemory-policy", "noeviction", "--save", "60", "1"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 48m
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  pgdata:
+  redisdata:
+  sec-cache:
+  worker-data:

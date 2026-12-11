@@ -169,3 +169,18 @@ def test_benchmark_case_files_use_unseen_companies(path):
     assert len(set(ciks)) == len(ciks)
     seen = {c["cik"].zfill(10) for f in SPIKE_CASE_FILES + BENCHMARK_CASE_FILES if f != path for c in _cases(f)}
     assert not set(ciks) & seen
+
+
+def test_production_stack_publishes_only_the_web_server():
+    """SPEC-007: PostgreSQL, Redis, the API and the worker are reachable only inside the Compose network."""
+    text = (ROOT / "compose.prod.yml").read_text(encoding="utf-8").split("\nservices:\n", 1)[1]
+    blocks = re.split(r"^  (\w+):\n", text.split("\nvolumes:\n", 1)[0], flags=re.M)[1:]
+    services = dict(zip(blocks[::2], blocks[1::2], strict=True))
+    assert {"web", "api", "worker", "migrate", "postgres", "redis"} <= set(services)
+    assert [name for name, body in services.items() if "ports:" in body] == ["web"]
+
+
+def test_workflows_never_run_untrusted_code_with_secrets():
+    """SPEC-007: `pull_request_target` would give a fork's PR the deploy secrets."""
+    for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+        assert "pull_request_target" not in path.read_text(encoding="utf-8"), path.name

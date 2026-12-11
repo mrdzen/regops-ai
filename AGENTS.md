@@ -15,7 +15,8 @@ valid answer, a wrong number is not.
   The code cleanup after it (SPEC-009) and the "as initially" header fix (SPEC-010) are done; the other eval4
   candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
   to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
-  The UI (SPEC-006) is done in `frontend/` (rules: `frontend/AGENTS.md`).
+  The UI (SPEC-006) is done in `frontend/` (rules: `frontend/AGENTS.md`). The public demo (SPEC-007) runs at
+  `https://regops.mrdzen.com` and is redeployed on every push to `main` (`docs/DEPLOYMENT.md`).
 
 ## Always
 
@@ -68,6 +69,8 @@ valid answer, a wrong number is not.
   cases and the `--batch-usd` ceiling.
 - Ask before editing anything under `spikes/001-sec-edgar/` (frozen spike records: `FINDINGS.md`, `eval/`, `eval2/`,
   `eval3/`) or `golden/`.
+- Ask before changing anything on the production server or in the domain's Cloudflare settings, and before a
+  deploy by hand. A merge to `main` deploys by itself, so say so when asking to merge.
 - Ask before committing; when committing, never add a `Co-Authored-By` trailer.
 
 ## Never
@@ -80,6 +83,10 @@ valid answer, a wrong number is not.
 - Never re-score an old eval set as if it were unseen, or tune the pipeline on seen cases "to see the score move".
 - Never view system output for a fresh eval before it is scored (see `.ai/skills/fresh-eval/SKILL.md`).
 - Never commit `.env`, `fixtures/raw/` or API keys.
+- Never write the production server's address in a committed file, and never put an application secret (the model
+  key, the cookie secret, the database password) in GitHub: they live only in the server's `.env`.
+- Never add `pull_request_target` to a workflow, and never copy golden answers, eval results or `fixtures/raw/` into
+  an image (`.dockerignore` is an allowlist; `deploy/smoke.sh` checks the image).
 - Never run `--mode offline --llm` or `regops agent --mode offline --model live` (both are refused by design).
 
 ## Validation Commands
@@ -103,6 +110,10 @@ uv run regops evaluate --score benchmarks/eval4                           # scor
 The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e2e`), run from `frontend/`; see
 `frontend/AGENTS.md`. CI runs them in the job `frontend`.
 
+After a change to a Dockerfile, `compose.prod.yml`, `frontend/nginx.conf` or `.dockerignore`, run `deploy/smoke.sh`
+from the repository root (needs Docker): it builds both images and checks the whole production stack locally. CI
+runs it in the job `images`.
+
 - The PostgreSQL tests (agent checkpoints and recovery, the API tables and migrations) need `DATABASE_URL`, and the
   queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
   in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
@@ -118,9 +129,11 @@ The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e
   with `disallow_untyped_defs` on `app/`. Fix a finding instead of adding `per-file-ignores`, `[[tool.mypy.overrides]]`
   or a bare `# type: ignore`.
 - `main` is protected by the GitHub ruleset `protect-main` (no admin bypass): changes land only through a PR, the CI
-  checks `test` and `frontend` must pass on a branch that is up to date with `main`, and force-push and branch
+  checks `test`, `frontend` and `images` must pass on a branch that is up to date with `main`, and force-push and branch
   deletion are blocked.
   Always work on a branch (`<type>/<slug>`) and open a PR; never try to push to `main` directly.
+- After those checks pass on `main`, the job `deploy` pushes the images to GHCR and updates the server (SPEC-007). It
+  runs only for a push to `main`, with the secrets of the GitHub environment `production`.
 
 ## Task Router — Where to Find Detailed Guidance
 
@@ -141,6 +154,7 @@ The frontend has its own commands (`pnpm lint`, `typecheck`, `test`, `build`, `e
 | `regops` commands, logging, worker process resources, session cookie | `.ai/specs/implemented/SPEC-011-PLATFORM-STANDARDS.md`, `backend/app/commands/`, `backend/app/logs.py`, `backend/tests/test_layout.py` |
 | UI: pages, typed client, SSE hook, run graph, browser tests | `frontend/AGENTS.md`, `.ai/specs/implemented/SPEC-006-UI.md` |
 | API response models, `frontend/openapi.json` | `backend/app/api/schemas.py`, `backend/app/api/openapi.py`, `backend/tests/test_api_contract.py` |
+| Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
 | Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
@@ -222,6 +236,10 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirr
    exported to `frontend/openapi.json`, and a test fails while it differs from the app's.
 9. **UI** (`frontend/`, SPEC-006): React, Vite and TypeScript over the API, with types generated from
    `frontend/openapi.json`. It shows what the API returns and derives no status, number or cause label.
+10. **Deployment** (SPEC-007): `compose.prod.yml` runs nginx with the built UI (`frontend/Dockerfile`,
+    `frontend/nginx.conf`), the API, one worker, a one-shot `migrate` (Alembic, then `regops demo seed`), PostgreSQL
+    and Redis on one server behind Cloudflare. The backend image (`backend/Dockerfile`) mirrors the repository
+    layout under `REGOPS_ROOT`; the SEC cache and the worker output are volumes.
 
 ## Data and Leakage Separation
 
