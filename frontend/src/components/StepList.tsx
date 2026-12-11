@@ -20,6 +20,12 @@ interface ToolEntry {
   error?: unknown;
 }
 
+/** The summary comes from the API with a shape this UI does not own: render the tool list only when every entry is
+ * an object, otherwise fall back to the generic text. */
+function isToolList(v: unknown): v is ToolEntry[] {
+  return Array.isArray(v) && v.every((t) => typeof t === "object" && t !== null && !Array.isArray(t));
+}
+
 function Tools({ tools }: { tools: ToolEntry[] }) {
   return (
     <ul className="space-y-1">
@@ -43,7 +49,7 @@ export function Summary({ node, summary }: { node: string; summary: Record<strin
         <div key={k} className="contents">
           <dt className="text-slate-500">{k.replaceAll("_", " ")}</dt>
           <dd className="break-all">
-            {node === "act" && k === "tools" && Array.isArray(v) ? <Tools tools={v as ToolEntry[]} /> : text(v)}
+            {node === "act" && k === "tools" && isToolList(v) ? <Tools tools={v} /> : text(v)}
           </dd>
         </div>
       ))}

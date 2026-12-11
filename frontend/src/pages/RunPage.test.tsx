@@ -108,6 +108,15 @@ describe("RunPage: trace", () => {
     expect(await screen.findByText("future_node")).toBeInTheDocument();
     expect(screen.getByText('{"a":[1,2]}')).toBeInTheDocument();
   });
+
+  it("shows a tool list with an entry that is not an object as plain text", async () => {
+    const run = liveOf(replays.N01, { execution_status: "running" });
+    serveRun(run, replays.N01);
+    renderApp(`/runs/${run.id}`);
+    const odd = { ...eventsOf(replays.N01)[0]!, seq: 7, node: "act", summary: { tools: [null, "x"] } };
+    push(await stream(), [odd]);
+    expect(await screen.findByText('[null,"x"]')).toBeInTheDocument();
+  });
 });
 
 describe("RunPage: live status", () => {
@@ -167,6 +176,36 @@ describe("RunPage: live status", () => {
     expect(screen.getAllByTestId("step")).toHaveLength(2);
   });
 
+  it("does not let a poll that was in flight undo a cancel's answer", async () => {
+    const run = liveOf(replays.N01, { execution_status: "running" });
+    let release: () => void = () => {};
+    let polled = 0;
+    let stale = false;
+    server.use(
+      http.get(`*/api/v1/investigations/${run.id}`, async () => {
+        polled += 1;
+        if (polled === 2) {
+          stale = true; // this poll answers only after the cancel, with the run as it was before
+          await new Promise<void>((r) => (release = r));
+        }
+        return HttpResponse.json(run);
+      }),
+      http.post(`*/api/v1/investigations/${run.id}/cancel`, () =>
+        HttpResponse.json({ ...run, cancel_requested: true }, { status: 202 }),
+      ),
+    );
+    renderApp(`/runs/${run.id}`);
+    const cancel = await screen.findByRole("button", { name: "Cancel" });
+    await waitFor(() => expect(stale).toBe(true), { timeout: 5000 });
+    await userEvent.click(cancel);
+    expect(await screen.findByRole("button", { name: "Cancellation requested" })).toBeDisabled();
+    await act(async () => {
+      release();
+      await new Promise((r) => setTimeout(r, 100));
+    });
+    expect(screen.getByRole("button", { name: "Cancellation requested" })).toBeDisabled();
+  }, 15000);
+
   it("reads the run again after a 409 on cancel", async () => {
     const run = liveOf(replays.N01, { execution_status: "running" });
     const api = serveRun(run, replays.N01);
@@ -201,8 +240,35 @@ describe("RunPage: live status", () => {
     expect(screen.getAllByTestId("step")).toHaveLength(2);
     expect(screen.getByTestId("execution-badge")).toHaveTextContent("Running");
     expect(src.closed).toBe(false);
-    expect(FakeEventSource.all).toHaveLength(1);
+    expect(FakeEventSource.all.filter((s) => !s.closed)).toEqual([src]);
   }, 15000);
+
+  it("moves from one run to another on the same page: the old stream closes and its steps go", async () => {
+    const a = liveOf(replays.N01, { execution_status: "running" });
+    serveRun(a, replays.N01);
+    const b = runOf(replays.E65);
+    const { navigate } = renderApp(`/runs/${a.id}`);
+    const srcA = await stream();
+    push(srcA, eventsOf(replays.N01).slice(0, 2));
+    expect(await screen.findAllByTestId("step")).toHaveLength(2);
+    await act(() => navigate(`/runs/${b.id}`));
+    await waitFor(() => expect(FakeEventSource.last().url).toBe(`/api/v1/investigations/${b.id}/events`));
+    expect(srcA.closed).toBe(true);
+    expect(screen.queryAllByTestId("step")).toHaveLength(0);
+    const srcB = await stream();
+    push(srcB, eventsOf(replays.E65).slice(0, 3));
+    expect(await screen.findAllByTestId("step")).toHaveLength(3);
+    expect(FakeEventSource.all.filter((s) => !s.closed)).toEqual([srcB]);
+  });
+
+  it("never takes the cached list of runs for a run whose id is 'mine'", async () => {
+    server.use(http.get("*/api/v1/investigations", () => HttpResponse.json({ items: [runOf(replays.E65)] })));
+    const { navigate } = renderApp("/");
+    expect(await screen.findByText("Correction confirmed")).toBeInTheDocument();
+    await act(() => navigate("/runs/mine"));
+    expect(await screen.findByTestId("not-found")).toBeInTheDocument();
+    expect(FakeEventSource.all).toHaveLength(0);
+  });
 
   it("closes the stream when the visitor leaves the page", async () => {
     const run = liveOf(replays.N01, { execution_status: "running" });

@@ -3,7 +3,7 @@
 // The EventSource is created through a seam (EventSourceContext) so tests can drive a fake one.
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { keys } from "./queries";
+import { keys, putRun } from "./queries";
 import type { Investigation, RunEvent } from "./types";
 
 export interface EventSourceLike {
@@ -68,7 +68,7 @@ export function useRunEvents(id: string | undefined, enabled: boolean) {
     src.onerror = () => {
       if (src.readyState === CLOSED) {
         set({ connection: "unavailable" });
-        void qc.invalidateQueries({ queryKey: keys.run(id) });
+        void qc.invalidateQueries({ queryKey: keys.run(id), exact: true });
       } else {
         set({ connection: "reconnecting" });
       }
@@ -79,7 +79,7 @@ export function useRunEvents(id: string | undefined, enabled: boolean) {
     });
     src.addEventListener("end", (ev) => {
       const run = JSON.parse(ev.data) as Investigation;
-      qc.setQueryData(keys.run(id), run);
+      putRun(qc, run);
       src.close();
       set({ connection: "closed" });
     });

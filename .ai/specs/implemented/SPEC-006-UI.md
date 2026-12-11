@@ -476,3 +476,8 @@ SPEC-005 API and worker tests.
   error body (a gateway 502 or 504) keeps the Idempotency-Key like a network failure; the "Run live" guard is a ref
   set on click, so two clicks before a re-render send one request; `agent.graph._drive` always records the full
   counters, which the typed `RunEventOut` requires.
+- React review fixes: query keys get one root per kind (`list`, `detail`, `report`), so no key is a prefix of
+  another; a run from the stream's `end` or a cancel's answer cancels the poll in flight before it is cached
+  (`putRun`); an `ErrorBoundary` around the page keeps a render error from blanking the app, and the act summary's
+  tool list is checked before it is rendered; Vitest renders under `StrictMode`, with new tests for moving between
+  runs and for the poll race.

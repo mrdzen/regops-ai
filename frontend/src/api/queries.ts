@@ -1,18 +1,27 @@
 // TanStack Query hooks over the API: the server state of every page.
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, isApiError, unwrap } from "./client";
 import type { Investigation } from "./types";
 
+// Each kind of data has its own root, so no key is a prefix of another: a run id from the URL (even "mine") never
+// meets the list's cache entry, and invalidating a run leaves its report alone.
 export const keys = {
   cases: ["demo-cases"] as const,
-  myRuns: ["investigations", "mine"] as const,
-  run: (id: string) => ["investigations", id] as const,
-  report: (id: string) => ["investigations", id, "report"] as const,
+  myRuns: ["investigations", "list"] as const,
+  run: (id: string) => ["investigations", "detail", id] as const,
+  report: (id: string) => ["investigations", "report", id] as const,
   benchmarks: ["benchmarks"] as const,
 };
 
 /** While a run is queued or running the page polls it: the event stream carries steps, not the run's status. */
 export const POLL_MS = 2000;
+
+/** Put a run read from another source (the stream's `end`, a cancel's answer) into the cache. A poll already in
+ * flight is cancelled first, so its older answer cannot land afterwards and overwrite the newer run. */
+export function putRun(qc: QueryClient, run: Investigation): void {
+  void qc.cancelQueries({ queryKey: keys.run(run.id), exact: true });
+  qc.setQueryData(keys.run(run.id), run);
+}
 
 export function isFinal(run: Investigation | undefined): boolean {
   return run !== undefined && ["completed", "failed", "cancelled"].includes(run.execution_status);
@@ -78,8 +87,8 @@ export function useStartRun() {
         }),
       ),
     onSuccess: (run) => {
-      qc.setQueryData(keys.run(run.id), run);
-      void qc.invalidateQueries({ queryKey: keys.myRuns });
+      putRun(qc, run);
+      void qc.invalidateQueries({ queryKey: keys.myRuns, exact: true });
     },
   });
 }
@@ -90,9 +99,9 @@ export function useCancelRun(id: string) {
   return useMutation({
     mutationFn: async () =>
       unwrap(await api.POST("/api/v1/investigations/{run_id}/cancel", { params: { path: { run_id: id } } })),
-    onSuccess: (run) => qc.setQueryData(keys.run(id), run),
+    onSuccess: (run) => putRun(qc, run),
     onError: (e) => {
-      if (isApiError(e, 409)) void qc.invalidateQueries({ queryKey: keys.run(id) });
+      if (isApiError(e, 409)) void qc.invalidateQueries({ queryKey: keys.run(id), exact: true });
     },
   });
 }

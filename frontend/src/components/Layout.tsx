@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useLocation } from "react-router";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { cn } from "@/lib/utils";
 
 function Tab({ to, children }: { to: string; children: string }) {
@@ -16,6 +17,7 @@ function Tab({ to, children }: { to: string; children: string }) {
 }
 
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
@@ -33,7 +35,9 @@ export function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-6">
-        <Outlet />
+        <ErrorBoundary key={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <footer className="border-t border-slate-200 bg-white">
         <p className="mx-auto max-w-7xl px-6 py-3 text-xs text-slate-500">
