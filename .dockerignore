@@ -1,0 +1,18 @@
+# Allowlist (SPEC-007): nothing enters a build context unless it is named here, so golden answers, eval results,
+# the SEC cache and .env cannot reach an image.
+*
+!backend/app/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!datasets/demo/
+!benchmarks/eval4/summary.json
+!cases.json
+!frontend/package.json
+!frontend/pnpm-lock.yaml
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/nginx.conf
+!frontend/src/
+**/__pycache__

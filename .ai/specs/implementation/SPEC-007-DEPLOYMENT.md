@@ -1,6 +1,6 @@
 # SPEC-007: Deployment
 
-Status: Ready
+Status: In progress
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §8 (deployment, Definition of Done), §7 (secrets, limits)
@@ -189,13 +189,14 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
 - 1.2 The `images` job. Its checks, also runnable locally as `deploy/smoke.sh`:
   - `GET /health` through nginx answers 200 with `"status":"ok"`;
   - `GET /` returns the app's `index.html`, and an unknown path such as `/runs/x` returns it too;
-  - `GET /api/v1/demo/cases` returns the catalog, and a seeded replay's report is returned by id;
-  - the events route of a replay streams its events and ends (not buffered: the first event arrives before the
-    stream closes);
+  - `GET /api/v1/demo-cases` returns the catalog, and a seeded replay's report is returned by id;
+  - the events route of a replay streams its recorded events and ends (that a live run's events pass one by one
+    is a Phase 4 check: a finished run sends everything at once, so buffering cannot be seen here);
   - a second `migrate` run exits 0 and leaves the same number of replay rows;
   - negative: the backend image has no `golden/`, no file named `golden*.json`, no `fixtures/raw/` content, no
     `.env`, and its process does not run as root;
-  - negative: `api` does not start when `COOKIE_SECRET` is empty (the stack fails to come up).
+  - negative: `regops serve` in the image exits with "the API needs these settings: COOKIE_SECRET" when it is
+    empty, and Compose refuses to start the stack without it.
 - 1.3 The workflow's `concurrency` change. Tests: `backend/tests/test_harness.py` gains a check that
   `compose.prod.yml` publishes a port only on `web` and that the workflow has no `pull_request_target`.
 
@@ -241,6 +242,16 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
   `images` is added to the required checks of `protect-main`, as `frontend` was in SPEC-006.
 - 5.5 `Status: Done`, `git mv` to `implemented/`, links updated (`PRODUCT.md` §9, `AGENTS.md`).
 
+## Implementation Status
+
+| Phase | Status | Date | Notes |
+|---|---|---|---|
+| 1. Images and the production stack | Done | 2026-12-11 | `deploy/smoke.sh` passes locally; 915 tests pass, 0 skipped (`fixtures/raw/` present) |
+| 2. The server | Not started | | |
+| 3. Automatic deploy | Not started | | |
+| 4. Launch checks | Not started | | |
+| 5. Documents | Not started | | |
+
 ## Risks
 
 | Scenario | Severity | Wrong-answer type | Mitigation | Residual risk |
@@ -269,3 +280,9 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
 - Skeleton with open questions
 - Q1–Q8 resolved; the target moved from the shared server to a dedicated 1 GB droplet behind Cloudflare; full design;
   `Status: Ready`
+- Phase 1 done: `.dockerignore` (allowlist), `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`,
+  `compose.prod.yml`, `deploy/smoke.sh`, the CI job `images`, two harness tests. Notes:
+  - The backend image is about 960 MB (EdgarTools and its data libraries); the web image about 90 MB.
+  - nginx resolves `api` through Docker's DNS on every request, so a re-created API container needs no nginx reload.
+  - The web image builds with `vite build` only; the type check stays in the CI job `frontend`.
+  - The harness test reads `compose.prod.yml` as text: PyYAML is only a transitive dependency.

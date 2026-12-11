@@ -8,9 +8,10 @@ on:
 permissions:
   contents: read
 
+# A newer push to a PR cancels the older run; runs on main are never cancelled (a deploy must not stop halfway).
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -125,3 +126,14 @@ jobs:
       # The built app with the API mocked (page.route and the SSE stub in e2e/); no backend, SEC or model.
       - name: Browser tests
         run: pnpm e2e
+
+  # Builds the backend and web images and checks the whole production stack on the runner (SPEC-007): a self-signed
+  # certificate and throwaway secrets, no SEC or model access, nothing pushed.
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the images and check the production stack
+        run: deploy/smoke.sh
