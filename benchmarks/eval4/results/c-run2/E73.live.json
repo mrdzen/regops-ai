@@ -1,0 +1,368 @@
+{
+ "case_id": "E73",
+ "run_id": "E73-f2678211f71e",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E73:0001628280-24-045033->0001628280-25-017767",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-70397000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-24-045033",
+   "form": "10-Q",
+   "filed": "2024-11-04"
+  },
+  "revised": {
+   "value": "-89996000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-25-017767",
+   "form": "10-K",
+   "filed": "2025-04-15"
+  },
+  "delta": "-19599000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-55433b3a2c"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the restatement passages explaining the net income difference for the nine months ended September 30, 2024:\n\n- Note 14 says the previously reported quarterly information for the three and nine months ended September 30, 2024 \u201chas been restated,\u201d and explains the cause: omitted accounting for t",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restated net loss for the nine months ended September 30, 2024 is attributable to the NC Leases restatement, specifically omitted tenant improvement allowance accounting and an overstatement of sublease income, plus a correction to deferred rent receivable collectibility and other immaterial adjustments. The filing does not isolate the net loss line to a single cause beyond these restatement items.",
+  "claims": [
+   {
+    "statement": "The filing says the interim financial information for the nine months ended September 30, 2024 was restated, and it identifies the restatement as related to the NC Premises lease accounting errors.",
+    "evidence_ids": [
+     "ev-3e763c2044",
+     "ev-8ceef167a5"
+    ],
+    "quote": null,
+    "rejected_quote": "The previously reported financial information for the three months ended March 31, 2024, three and six months ended June 30, 2024 and the three and nine months ended September 30, 2024 and the comparable periods in 2023, has been restated. Restatement Related to NC Premises",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The company states it omitted accounting for available tenant improvement allowance, which misstated the operating lease right-of-use asset and related lease liability.",
+    "evidence_ids": [
+     "ev-3e763c2044",
+     "ev-8ceef167a5"
+    ],
+    "quote": "The Company inappropriately omitted accounting for available tenant improvement allowance that resulted in a misstatement of its operating lease right-of-use asset and related lease liability.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company also says it failed to account for tenant improvement allowances conveyed to the subtenant, causing an overstatement of sublease income.",
+    "evidence_ids": [
+     "ev-3e763c2044",
+     "ev-8ceef167a5"
+    ],
+    "quote": "Additionally, the Company did not account for a tenant improvement allowances that were conveyed to the subtenant resulting in an overstatement of sublease income.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated nine-month 2024 table shows the net loss line adjusted from the previously reported amount to the restated amount, with references to the restatement adjustments.",
+    "evidence_ids": [
+     "ev-35884e9dbe",
+     "ev-55433b3a2c"
+    ],
+    "quote": "Nine Months Ended September 30, 2024 | As Previously Reported Adjustments Reference As Restated | Cash flows from operating activities: | Net loss ( 70,397 ) ( 19,599 ) (a) (b) ( 89,996 )",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing also says the Company corrected a deferred rent receivable collectibility issue in the second and third quarters of 2024, which contributed to the restatement adjustments.",
+    "evidence_ids": [
+     "ev-6af47be1b4"
+    ],
+    "quote": "During the quarter ended June 30, 2024, the Company inappropriately assessed the collectibility of the sublease payments as probable and recorded a deferred rent receivable of $ 7.0 million. The Company corrected its collectibility assessment",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A note or table that directly ties the net loss adjustment for the nine months ended September 30, 2024 to each specific adjustment component individually, rather than only to the aggregate restatement line."
+  ],
+  "model_limitations": [
+   "The filing describes the restatement causes broadly, but it does not provide a single line-item narrative explaining the net loss change in isolation.",
+   "The evidence supports the correction context, but not a more granular cause breakdown for the specific net income line beyond the disclosed restatement items."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-55433b3a2c",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 769",
+   "locator": "advm-20241231.htm#block=769;char=545621",
+   "text": "Three Months Ended Nine Months Ended | September 30, 2024 (unaudited) September 30, 2024 (unaudited) | As Previously Reported Adjustment Reference As Restated As Previously Reported Adjustment Reference As Restated | License revenue 1,000 \u2014 1,000 1,000 \u2014 1,000 | Operating expenses: | Research and development 20,439 \u2014 20,439 52,946 \u2014 52,946 | General and administrative 9,782 5,217 (a) 14,999 24,996 19,599 (a) (b) 44,595 | Total operating expenses 30,221 5,217 35,438 77,942 19,599 97,541 | Operating loss ( 29,221 ) ( 5,217 ) ( 34,438 ) ( 76,942 ) ( 19,599 ) ( 96,541 ) | Other income, net 2,087 \u2014 2,087 6,545 \u2014 6,545 | Net loss ( 27,134 ) ( 5,217 ) ( 32,351 ) ( 70,397 ) ( 19,599 ) ( 89,996 ) | Other comprehensive gain (loss): | Net unrealized gain on marketable securities 241 \u2014 241 198 \u2014 198 | Foreign currency translation adjustment 16 \u2014 16 7 \u2014 7 | Comprehensive loss ( 26,877 ) ( 5,217 ) ( 32,094 ) ( 70,192 ) ( 19,599 ) ( 89,791 ) | Net loss per share \u2014 basic and diluted ( 1.30 ) \u2014 ( 1.55 ) ( 3.63 ) \u2014 ( 4.64 ) | Weighted-average common shares used to compute net loss per share - basic and diluted 20,876 \u2014 20,876 19,408 \u2014 19,408",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-3e763c2044",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 754",
+   "locator": "advm-20241231.htm#block=754;char=542937",
+   "text": "14. Quarterly Financial Information (Unaudited) The previously reported financial information for the three months ended March 31, 2024, three and six months ended June 30, 2024 and the three and nine months ended September 30, 2024 and the comparable periods in 2023, has been restated. Relevant restated financial information for each period is included in this restatement and for other immaterial adjustments in the tables that follow. Restatement Related to NC Premises As described in Note 2, the Company inappropriately omitted accounting for available tenant improvement allowance that resulted in a misstatement of its operating lease right-of-use asset and related lease liability. Additionally, the Company did not account for a tenant improvement allowances that were conveyed to the subtenant resulting in an overstatement of sublease income.",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-6af47be1b4",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 755",
+   "locator": "advm-20241231.htm#block=755;char=543794",
+   "text": "The tables below reflect the adjustments related to this restatement, the amounts of which are included with reference (a). 120 Table of Contents During the quarter ended June 30, 2024, the Company inappropriately assessed the collectibility of the sublease payments as probable and recorded a deferred rent receivable of $ 7.0 million. The Company corrected its collectibility assessment and recognized an adjustment to eliminate the $ 7.0 million and $ 7.1 million deferred rent receivable in the second and third quarters of 2024, respectively, the amounts of which are included in the tables below with reference (b). Other Adjustments As part of this restatement, the Company has corrected certain other immaterial errors. These adjustments are described in more detail references (c) and (d) as follows:",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-35884e9dbe",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 778",
+   "locator": "advm-20241231.htm#block=778;char=546100",
+   "text": "Nine Months Ended September 30, 2024 | As Previously Reported Adjustments Reference As Restated | Cash flows from operating activities: | Net loss ( 70,397 ) ( 19,599 ) (a) (b) ( 89,996 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Non-cash lease expense 1,571 4,006 (a) 5,577 | Non-cash sublease loss \u2014 8,477 (a) 8,477 | Changes in operating assets and liabilities: | Deposit and other long-term assets and deferred rent receivable ( 7,178 ) 7,116 (b) ( 62 )",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  },
+  {
+   "evidence_id": "ev-8ceef167a5",
+   "accession": "0001628280-25-017767",
+   "url": "https://www.sec.gov/Archives/edgar/data/1501756/000162828025017767/advm-20241231.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 658",
+   "locator": "advm-20241231.htm#block=658;char=489928",
+   "text": "In March 2025, the Company discovered that there were errors in its lease accounting related to tenant improvement allowances in connection with an operating lease agreement for a building in North Carolina, which the Company entered into in January 2021 and subsequently subleased in October 2021 (the operating lease agreement and sublease agreements, with their respective amendments, collectively, the \u201cNC Leases\u201d). The Company inappropriately omitted accounting for available tenant improvement allowance that resulted in a misstatement of its operating lease right-of-use asset and related lease liability. Additionally, the Company did not account for tenant improvement allowances that were conveyed to the subtenant, resulting in an overstatement of sublease income. The tables below reflect the adjustments related to this restatement, the amounts of which are included with reference (a).",
+   "sha256": "15cd405281780e12d97112f12b4dc6733e5daf1af2333e67349c99c15358aedc"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 10,
+  "sec_requests": 0,
+  "input_tokens": 51640,
+  "output_tokens": 1642,
+  "cost_usd": "0.04611900",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-3e763c2044",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-6af47be1b4",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-35884e9dbe",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-8ceef167a5",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "net income (loss)",
+      "nine months ended september 30 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "quarterly financial information",
+      "net income (loss)",
+      "september 30 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "adjustment reference",
+      "net income (loss)",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "note 14",
+      "net income (loss)",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "quarterly financial information",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "restated interim",
+      "net income (loss)",
+      "september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "reference (a)",
+      "reference (b)",
+      "note 14"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "non-cash lease expense",
+      "net loss",
+      "reference"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-25-017767",
+     "document": "advm-20241231.htm",
+     "terms": [
+      "lease expense",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001628280-25-017767",
+       "document": "advm-20241231.htm",
+       "block": 754
+      },
+      {
+       "accession": "0001628280-25-017767",
+       "document": "advm-20241231.htm",
+       "block": 755
+      },
+      {
+       "accession": "0001628280-25-017767",
+       "document": "advm-20241231.htm",
+       "block": 778
+      },
+      {
+       "accession": "0001628280-25-017767",
+       "document": "advm-20241231.htm",
+       "block": 658
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.403
+}

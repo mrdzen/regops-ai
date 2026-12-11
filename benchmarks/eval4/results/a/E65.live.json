@@ -1,0 +1,1873 @@
+{
+ "report": {
+  "case_id": "E65",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:14:07+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E65:0001654954-24-003240->0001654954-25-012381",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E65:0001654954-24-003240->0001654954-25-012381",
+   "case_id": "E65",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001141197",
+    "entity": "PEDEVCO Corp.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "264000",
+    "raw_value": "264000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001654954-24-003240",
+     "form": "10-K",
+     "filed": "2024-03-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495424003240/ped_10k_htm.xml",
+     "locator": "xbrl:ped_10k_htm.xml#fid_847",
+     "sha256": "a67c06360ed08f236208253b723c63cfd1b4d77ebd91bd0d06b6697aa32348c4",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001141197",
+    "entity": "PEDEVCO Corp.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "1699000",
+    "raw_value": "1699000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001654954-25-012381",
+     "form": "10-K/A",
+     "filed": "2025-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+     "locator": "xbrl:ped_10ka_htm.xml#fid_1747",
+     "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "1435000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-24-003240",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001654954-24-003240:None",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001654954-25-003703:None",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001654954-25-012328:None",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001654954-25-012381:CY2023",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001654954-25-003703:None",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001654954-25-012328:None",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141197.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001654954-25-012381:CY2023",
+    "sha256": "391859474771be1823bf96f099e5148b3e0a9b7e02ec71e8abc66e88cf550697",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-24-003240",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495424003240/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_847",
+    "sha256": "a67c06360ed08f236208253b723c63cfd1b4d77ebd91bd0d06b6697aa32348c4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-24-003240",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495424003240/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_965",
+    "sha256": "a67c06360ed08f236208253b723c63cfd1b4d77ebd91bd0d06b6697aa32348c4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-24-003240",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495424003240/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_966",
+    "sha256": "a67c06360ed08f236208253b723c63cfd1b4d77ebd91bd0d06b6697aa32348c4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-24-003240",
+    "form": "10-K",
+    "filed": "2024-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495424003240/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_967",
+    "sha256": "a67c06360ed08f236208253b723c63cfd1b4d77ebd91bd0d06b6697aa32348c4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1761",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1826",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1831",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1836",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1747",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1485[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1499",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1511",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1534[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1536",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-003703",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k_htm.xml",
+    "locator": "xbrl:ped_10k_htm.xml#fid_1538",
+    "sha256": "8e110af0cbaa8aa99d292191bd30b719e9ffcbe029a7e800cdf8b44585162c68",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1761",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1826",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1831",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1836",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1747",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1485[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1499",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1511",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1534[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1536",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012328",
+    "form": "10-K/A",
+    "filed": "2025-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1538",
+    "sha256": "c59c25c99fa41ab6cbbf9e483d4d545eac7c8d6068f9db70443c73fc1fa7fa33",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1761",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1826",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1831",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1836",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1747",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1485[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1499",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1511",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "264000",
+   "raw_value": "264000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1534[srt:RestatementAxis=ped:AsPreviouslyReportedMember]",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:ImpactOfAdjustmentMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1435000",
+   "raw_value": "1435000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1536",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001141197",
+   "entity": "PEDEVCO Corp.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:StatementGeographicalAxis": "ped:AsRevisedMember",
+    "us-gaap:PlanNameAxis": "ped:AccumulatedDeficitMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "1699000",
+   "raw_value": "1699000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001654954-25-012381",
+    "form": "10-K/A",
+    "filed": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka_htm.xml",
+    "locator": "xbrl:ped_10ka_htm.xml#fid_1538",
+    "sha256": "86c1cfee2d6571328c582bcfac40e00e9e1617e7a1e64993693e959ae05e563c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-140a3c66e8",
+   "accession": "0001654954-25-012328",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka.htm",
+   "filed": "2025-10-29",
+   "section": "10-K/A table block 663",
+   "locator": "ped_10ka.htm#block=663;char=356621",
+   "text": "December 31, | 2024 2023 | Revenue: As Restated As Restated | Oil and gas sales 39,553 30,784 | Operating expenses: | Lease operating costs 12,449 9,831 | Selling, general and administrative expense 6,391 6,008 | Depreciation, depletion, amortization and accretion 15,920 9,440 | Total operating expenses 34,760 25,279 | Loss on sale of oil and gas properties, net ( 76 ( 4,268 | Operating income 4,717 1,237 | Other income (Expense): | Interest income 351 422 | Gain on sale of fixed asset 12 - | Other (expense) income ( 42 40 | Total other income 321 462 | Income before income taxes 5,038 1,699 | Income tax benefit 7,255 - | Net Income 12,293 1,699 | Earnings per common share: | Basic 0.14 0.02 | Diluted 0.14 0.02 | Weighted average number of common shares outstanding: | Basic 89,234,611 87,031,692 | Diluted 89,236,237 87,031,692",
+   "sha256": "d337d989b669b594e923ba1baf08c82d21ecc208b3ec1db88fb9b0b2c10c8189"
+  },
+  {
+   "evidence_id": "ev-6c7bc7d913",
+   "accession": "0001654954-25-012381",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+   "filed": "2025-10-31",
+   "section": "10-K/A table block 664",
+   "locator": "ped_10ka.htm#block=664;char=357283",
+   "text": "December 31, | 2024 2023 | Revenue: As Restated As Restated | Oil and gas sales 39,553 30,784 | Operating expenses: | Lease operating costs 12,449 9,831 | Selling, general and administrative expense 6,391 6,008 | Depreciation, depletion, amortization and accretion 15,920 9,440 | Total operating expenses 34,760 25,279 | Loss on sale of oil and gas properties, net ( 76 ( 4,268 | Operating income 4,717 1,237 | Other income (Expense): | Interest income 351 422 | Gain on sale of fixed asset 12 - | Other (expense) income ( 42 40 | Total other income 321 462 | Income before income taxes 5,038 1,699 | Income tax benefit 7,255 - | Net Income 12,293 1,699 | Earnings per common share: | Basic 0.14 0.02 | Diluted 0.14 0.02 | Weighted average number of common shares outstanding: | Basic 89,234,611 87,031,692 | Diluted 89,236,237 87,031,692",
+   "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197"
+  },
+  {
+   "evidence_id": "ev-74d4ba0943",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 659",
+   "locator": "ped_10k.htm#block=659;char=351110",
+   "text": "December 31, | 2024 2023 | Revenue: As Restated | Oil and gas sales 39,553 30,784 | Operating expenses: | Lease operating costs 12,449 9,831 | Selling, general and administrative expense 6,391 6,008 | Depreciation, depletion, amortization and accretion 15,920 9,440 | Total operating expenses 34,760 25,279 | Loss on sale of oil and gas properties, net ( 76 ( 4,268 | Operating income 4,717 1,237 | Other income (Expense): | Interest income 351 422 | Gain on sale of fixed asset 12 - | Other (expense) income ( 42 40 | Total other income 321 462 | Income before income taxes 5,038 1,699 | Income tax benefit 12,751 - | Net Income 17,789 1,699 | Earnings per common share: | Basic 0.20 0.02 | Diluted 0.20 0.02 | Weighted average number of common shares outstanding: | Basic 89,234,611 87,031,692 | Diluted 89,236,237 87,031,692",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-e7fbb38a37",
+   "accession": "0001654954-25-012328",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka.htm",
+   "filed": "2025-10-29",
+   "section": "10-K/A table block 667",
+   "locator": "ped_10ka.htm#block=667;char=356783",
+   "text": "December 31, | 2024 2023 | As Restated As Restated | Cash Flows From Operating Activities: | Net income 12,293 1,699 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, depletion and amortization 15,920 9,440 | Share-based compensation expense 1,859 2,043 | Loss on sale of oil and gas properties, net 76 4,268 | Gain on disposal of fixed asset ( 12 - | Uncollected account expense 50 - | Amortization of right-of-use asset 110 100 | Deferred income tax benefit ( 7,255 - | Changes in operating assets and liabilities: | Accounts receivable \u2013 oil and gas ( 2,115 ( 3,360 | Note receivable ( 85 ( 19 | Prepaid expenses and other current assets ( 657 ( 11 | Accounts payable 541 ( 11 | Accrued expenses ( 5,854 6,979 | Revenue payable ( 2,105 2,353 | Net cash provided by operating activities 12,766 23,481 | Cash Flows From Investing Activities: | Cash paid for drilling and completion costs ( 27,857 ( 34,951 | Cash paid for other property and equipment ( 169 ( 45 | Proceeds from the sale of oil and gas property 1,140 366 | Cash received for sale of vehicle 12 - | Cash paid for issuance of note receivable - ( 1,122 | Cash received for security deposit - 9 | Net cash used in investing activities ( 26,874 ( 35,743 | Net decrease in cash and restricted cash ( 14,108 ( 12,262 | Cash and restricted cash at beginning of year 20,715 32,977 | Cash and restricted cash at end of year 6,607 20,715 | Supplemental Disclosure of Cash Flow Information | Cas",
+   "sha256": "d337d989b669b594e923ba1baf08c82d21ecc208b3ec1db88fb9b0b2c10c8189"
+  },
+  {
+   "evidence_id": "ev-2eb7866954",
+   "accession": "0001654954-25-012328",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka.htm",
+   "filed": "2025-10-29",
+   "section": "10-K/A text block 704",
+   "locator": "ped_10ka.htm#block=704;char=377280",
+   "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 \u2013 Oil and Gas Properties, Note 13 \u2013 Earnings Per Common Share and Note 14 \u2013 Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+   "sha256": "d337d989b669b594e923ba1baf08c82d21ecc208b3ec1db88fb9b0b2c10c8189"
+  },
+  {
+   "evidence_id": "ev-0a37dc0de4",
+   "accession": "0001654954-25-012381",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+   "filed": "2025-10-31",
+   "section": "10-K/A table block 668",
+   "locator": "ped_10ka.htm#block=668;char=357445",
+   "text": "December 31, | 2024 2023 | As Restated As Restated | Cash Flows From Operating Activities: | Net income 12,293 1,699 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, depletion and amortization 15,920 9,440 | Share-based compensation expense 1,859 2,043 | Loss on sale of oil and gas properties, net 76 4,268 | Gain on disposal of fixed asset ( 12 - | Uncollected account expense 50 - | Amortization of right-of-use asset 110 100 | Deferred income tax benefit ( 7,255 - | Changes in operating assets and liabilities: | Accounts receivable \u2013 oil and gas ( 2,115 ( 3,360 | Note receivable ( 85 ( 19 | Prepaid expenses and other current assets ( 657 ( 11 | Accounts payable 541 ( 11 | Accrued expenses ( 5,854 6,979 | Revenue payable ( 2,105 2,353 | Net cash provided by operating activities 12,766 23,481 | Cash Flows From Investing Activities: | Cash paid for drilling and completion costs ( 27,857 ( 34,951 | Cash paid for other property and equipment ( 169 ( 45 | Proceeds from the sale of oil and gas property 1,140 366 | Cash received for sale of vehicle 12 - | Cash paid for issuance of note receivable - ( 1,122 | Cash received for security deposit - 9 | Net cash used in investing activities ( 26,874 ( 35,743 | Net decrease in cash and restricted cash ( 14,108 ( 12,262 | Cash and restricted cash at beginning of year 20,715 32,977 | Cash and restricted cash at end of year 6,607 20,715 | Supplemental Disclosure of Cash Flow Information | Cas",
+   "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197"
+  },
+  {
+   "evidence_id": "ev-a1755dd678",
+   "accession": "0001654954-25-012381",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+   "filed": "2025-10-31",
+   "section": "10-K/A text block 705",
+   "locator": "ped_10ka.htm#block=705;char=377942",
+   "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 \u2013 Oil and Gas Properties, Note 13 \u2013 Earnings Per Common Share and Note 14 \u2013 Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+   "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197"
+  },
+  {
+   "evidence_id": "ev-123228fbdd",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 663",
+   "locator": "ped_10k.htm#block=663;char=351272",
+   "text": "December 31, | 2024 2023 | As Restated | Cash Flows From Operating Activities: | Net income 17,789 1,699 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, depletion and amortization 15,920 9,440 | Share-based compensation expense 1,859 2,043 | Loss on sale of oil and gas properties, net 76 4,268 | Gain on disposal of fixed asset ( 12 - | Uncollected account expense 50 - | Amortization of right-of-use asset 110 100 | Deferred income tax benefit ( 12,751 - | Changes in operating assets and liabilities: | Accounts receivable \u2013 oil and gas ( 2,115 ( 3,360 | Note receivable ( 85 ( 19 | Prepaid expenses and other current assets ( 657 ( 11 | Accounts payable 541 ( 11 | Accrued expenses ( 5,854 6,979 | Revenue payable ( 2,105 2,353 | Net cash provided by operating activities 12,766 23,481 | Cash Flows From Investing Activities: | Cash paid for drilling and completion costs ( 27,857 ( 34,951 | Cash paid for other property and equipment ( 169 ( 45 | Proceeds from the sale of oil and gas property 1,140 366 | Cash received for sale of vehicle 12 - | Cash paid for issuance of note receivable - ( 1,122 | Cash received for security deposit - 9 | Net cash used in investing activities ( 26,874 ( 35,743 | Net decrease in cash and restricted cash ( 14,108 ( 12,262 | Cash and restricted cash at beginning of year 20,715 32,977 | Cash and restricted cash at end of year 6,607 20,715 | Supplemental Disclosure of Cash Flow Information | Cash paid for:",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-491bb5b356",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 699",
+   "locator": "ped_10k.htm#block=699;char=370935",
+   "text": "In conjunction with the restatement of DD&A, we also restated certain balances in the net deferred tax asset / deferred tax liability schedule to correct an additional error. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 \u2013 Oil and Gas Properties, Note 13 \u2013 Earnings Per Common Share and Note 14 \u2013 Income Taxes, and as of and for the fiscal years ended December 31, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; depreciation, depletion, amortization and accretion; accumulated deficit; net income; and earnings per share.",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-1c867c8c60",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 702",
+   "locator": "ped_10k.htm#block=702;char=371909",
+   "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-f70707ef7d",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 706",
+   "locator": "ped_10k.htm#block=706;char=371961",
+   "text": "As of December 31, 2022 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 11,153 ( 1,251 9,902 | Total operating expenses 27,404 ( 1,251 26,153 | Operating (loss) income 2,630 1,251 3,881 | Net Income 2,844 1,251 4,095 | Earnings per common share: | Basic 0.03 0.02 0.05 | Diluted 0.03 0.02 0.05",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-ef7dac64eb",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 712",
+   "locator": "ped_10k.htm#block=712;char=372039",
+   "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 (1,435 9,440 | Total operating expenses 26,714 (1,435 25,279 | Operating (loss) income (198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 7,
+    "filing_xbrl": 37
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001654954-24-003240 10-K 2024-03-18",
+      "0001654954-24-011704 10-K/A 2024-09-10",
+      "0001654954-25-003703 10-K 2025-03-31",
+      "0001654954-25-005391 10-K/A 2025-05-12",
+      "0001654954-25-012328 10-K/A 2025-10-29",
+      "0001654954-25-012381 10-K/A 2025-10-31"
+     ],
+     "excluded_count": 88,
+     "excluded_sample": [
+      [
+       "0001437749-26-036567",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001654954-26-007591",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001654954-24-003240",
+     "10-K",
+     "2024-03-18",
+     "source of compared fact"
+    ],
+    [
+     "0001654954-25-003703",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0001654954-25-003701",
+     "8-K",
+     "2025-03-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001654954-25-012328",
+     "10-K/A",
+     "2025-10-29",
+     "source of compared fact"
+    ],
+    [
+     "0001654954-25-012327",
+     "8-K",
+     "2025-10-29",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001654954-25-012381",
+     "10-K/A",
+     "2025-10-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-140a3c66e8",
+     "score": 22,
+     "accession": "0001654954-25-012328",
+     "block": 663,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6c7bc7d913",
+     "score": 22,
+     "accession": "0001654954-25-012381",
+     "block": 664,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-74d4ba0943",
+     "score": 21,
+     "accession": "0001654954-25-003703",
+     "block": 659,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e7fbb38a37",
+     "score": 13,
+     "accession": "0001654954-25-012328",
+     "block": 667,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2eb7866954",
+     "score": 13,
+     "accession": "0001654954-25-012328",
+     "block": 704,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0a37dc0de4",
+     "score": 13,
+     "accession": "0001654954-25-012381",
+     "block": 668,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a1755dd678",
+     "score": 13,
+     "accession": "0001654954-25-012381",
+     "block": 705,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-123228fbdd",
+     "score": 12,
+     "accession": "0001654954-25-003703",
+     "block": 663,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-491bb5b356",
+     "score": 12,
+     "accession": "0001654954-25-003703",
+     "block": 699,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1c867c8c60",
+     "score": 12,
+     "accession": "0001654954-25-003703",
+     "block": 702,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f70707ef7d",
+     "score": 12,
+     "accession": "0001654954-25-003703",
+     "block": 706,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ef7dac64eb",
+     "score": 12,
+     "accession": "0001654954-25-003703",
+     "block": 712,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E65": 15
+  },
+  "total": 1444
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 5
+ }
+}

@@ -1,0 +1,1009 @@
+{
+ "report": {
+  "case_id": "E68",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:14:27+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E68:0000716634-24-000035->0000716634-25-000006",
+  "confirming_evidence_ids": [
+   "ev-1bf4ff6f2c",
+   "ev-22e13c57af",
+   "ev-948088e010",
+   "ev-b2dbf45b05"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E68:0000716634-24-000035->0000716634-25-000006",
+   "case_id": "E68",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000716634",
+    "entity": "READING INTERNATIONAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-29485000",
+    "raw_value": "-29485000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000716634-24-000035",
+     "form": "10-Q",
+     "filed": "2024-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663424000035/rdi-20240930x10q_htm.xml",
+     "locator": "xbrl:rdi-20240930x10q_htm.xml#ct-nonFraction-47f79820-6894-4027-b33e-bc3928766554",
+     "sha256": "de1066dc69bf8ad339d18bf83f7b366725d9470164eb0c5eac405cb0051bc1bb",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000716634",
+    "entity": "READING INTERNATIONAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-33062000",
+    "raw_value": "-33062000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000716634-25-000006",
+     "form": "10-Q/A",
+     "filed": "2025-03-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+     "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-4310d825-0c5e-45cc-a1cf-a08d3482bd43",
+     "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-3577000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000716634-25-000006"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-29485000",
+   "raw_value": "-29485000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-24-000035",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000716634-24-000035:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-33062000",
+   "raw_value": "-33062000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000716634-25-000006:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-33062000",
+   "raw_value": "-33062000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000048",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000716634-25-000048:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-29966000",
+   "raw_value": "-29966000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-24-000035",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000716634-24-000035:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-33543000",
+   "raw_value": "-33543000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000716634-25-000006:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-33543000",
+   "raw_value": "-33543000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000048",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000716634.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000716634-25-000048:None",
+    "sha256": "b8d32002fe775622773b53ae611a586cf4315252bc36f5c234f3a3b4099f65f4",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29966000",
+   "raw_value": "-29966000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-24-000035",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663424000035/rdi-20240930x10q_htm.xml",
+    "locator": "xbrl:rdi-20240930x10q_htm.xml#ct-nonFraction-3fb00ad8-6d3e-400b-a44d-8e626790d5bf",
+    "sha256": "de1066dc69bf8ad339d18bf83f7b366725d9470164eb0c5eac405cb0051bc1bb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -29966000 includes noncontrolling interest -481000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29485000",
+   "raw_value": "-29485000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-24-000035",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663424000035/rdi-20240930x10q_htm.xml",
+    "locator": "xbrl:rdi-20240930x10q_htm.xml#ct-nonFraction-47f79820-6894-4027-b33e-bc3928766554",
+    "sha256": "de1066dc69bf8ad339d18bf83f7b366725d9470164eb0c5eac405cb0051bc1bb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-33543000",
+   "raw_value": "-33543000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-6d61e1b0-e826-4d7b-a99f-dcc8c2558b12",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -33543000 includes noncontrolling interest -481000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29966000",
+   "raw_value": "-29966000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-d561e05a-2a13-4125-a24e-e0a39d504885[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -29966000 includes noncontrolling interest -481000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3577000",
+   "raw_value": "-3577000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-0ee90e77-b644-4518-b380-f5439dad96d7[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -3577000 includes noncontrolling interest -481000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-29485000",
+   "raw_value": "-29485000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-a1056966-0a8d-4784-973a-d327d2e30f2d[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3577000",
+   "raw_value": "-3577000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-0e2cf3b7-7194-479e-9bd9-d1256da8508f[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "nci_tag_conflict: NetIncomeLoss -3577000 equals consolidated ProfitLoss while noncontrolling interest is -481000; the tagged value likely includes the noncontrolling interest"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-33062000",
+   "raw_value": "-33062000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000006",
+    "form": "10-Q/A",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa_htm.xml",
+    "locator": "xbrl:rdi-20240930x10qa_htm.xml#ct-nonFraction-4310d825-0c5e-45cc-a1cf-a08d3482bd43",
+    "sha256": "4b2dcc2f2cc623d46d676a4735341bcb99927cce7a0253430c45a2b8aba1fbd9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-33543000",
+   "raw_value": "-33543000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000048",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000048/rdi-20250930x10q_htm.xml",
+    "locator": "xbrl:rdi-20250930x10q_htm.xml#ct-nonFraction-4c470321-5c0c-4647-a6a0-cff04cd67923",
+    "sha256": "33c44640efde12b858e48e13518219ce75566f627f84ab21c61eab9fade7243e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -33543000 includes noncontrolling interest -481000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000716634",
+   "entity": "READING INTERNATIONAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-33062000",
+   "raw_value": "-33062000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000716634-25-000048",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000048/rdi-20250930x10q_htm.xml",
+    "locator": "xbrl:rdi-20250930x10q_htm.xml#ct-nonFraction-c0e90453-68ca-4888-88c6-cd9d37b8644c",
+    "sha256": "33c44640efde12b858e48e13518219ce75566f627f84ab21c61eab9fade7243e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-a302ca8737",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 18",
+   "locator": "rdi-20240930x10qa.htm#block=18;char=5790",
+   "text": "Quarter Ended Nine Months Ended | September 30, September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Revenue | Cinema 56,357 62,688 140,570 165,731 | Real estate 3,733 3,875 11,381 11,694 | Total revenue 60,090 66,563 151,951 177,425 | Costs and expenses | Cinema ( 49,468 ) ( 53,278 ) ( 132,944 ) ( 146,297 ) | Real estate ( 2,106 ) ( 2,281 ) ( 6,801 ) ( 6,600 ) | Depreciation and amortization ( 3,926 ) ( 4,580 ) ( 12,142 ) ( 13,908 ) | General and administrative ( 4,933 ) ( 5,405 ) ( 15,626 ) ( 15,693 ) | Total costs and expenses ( 60,433 ) ( 65,544 ) ( 167,513 ) ( 182,498 ) | Operating income (loss) ( 343 ) 1,019 ( 15,562 ) ( 5,073 ) | Interest expense, net ( 5,245 ) ( 5,072 ) ( 15,907 ) ( 14,063 ) | Gain (loss) on sale of assets ( 208 ) \u2014 ( 1,324 ) \u2014 | Other income (expense) ( 714 ) 267 ( 593 ) 356 | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 6,510 ) ( 3,786 ) ( 33,386 ) ( 18,780 ) | Equity earnings of unconsolidated joint ventures 71 217 164 443 | Income (loss) before income taxes ( 6,439 ) ( 3,569 ) ( 33,222 ) ( 18,337 ) | Income tax benefit (expense) ( 700 ) ( 896 ) ( 321 ) ( 313 ) | Net income (loss) ( 7,139 ) ( 4,465 ) ( 33,543 ) ( 18,650 ) | Less: net income (loss) attributable to noncontrolling interests ( 111 ) ( 65 ) ( 481 ) ( 361 ) | Net income (loss) attributable to Reading International, Inc. ( 7,028 ) ( 4,400 ) ( 33,062 ) ( 18,289 ) | Basic earnings (loss) per share ( 0.31 ) ( 0.20 ) ( 1.48 ) ( ",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-1bf4ff6f2c",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 27",
+   "locator": "rdi-20240930x10qa.htm#block=27;char=7337",
+   "text": "For the three months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Cinema expenses ( 49,371 ) ( 97 ) ( 49,468 ) | Total costs and expenses ( 60,336 ) ( 97 ) ( 60,433 ) | Operating income (loss) ( 246 ) ( 97 ) ( 343 ) | Interest expense, net ( 5,229 ) ( 16 ) ( 5,245 ) | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 6,398 ) ( 112 ) ( 6,510 ) | Income (loss) before income taxes ( 6,327 ) ( 112 ) ( 6,439 ) | Net income (loss) ( 7,027 ) ( 112 ) ( 7,139 ) | Net income (loss) attributable to Reading International, Inc. ( 6,916 ) ( 112 ) ( 7,028 ) | Basic earnings (loss) per share ( 0.31 ) ( 0.00 ) ( 0.31 ) | Diluted earnings (loss) per share ( 0.31 ) ( 0.00 ) ( 0.31 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-22e13c57af",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 35",
+   "locator": "rdi-20240930x10qa.htm#block=35;char=7946",
+   "text": "For the nine months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Cinema expenses ( 129,509 ) ( 3,435 ) ( 132,944 ) | Total costs and expenses ( 164,078 ) ( 3,435 ) ( 167,513 ) | Operating income (loss) ( 12,127 ) ( 3,435 ) ( 15,562 ) | Interest expense, net ( 15,766 ) ( 141 ) ( 15,907 ) | Income (loss) before income tax expense and equity earnings of unconsolidated joint ventures ( 29,809 ) ( 3,577 ) ( 33,386 ) | Income (loss) before income taxes ( 29,645 ) ( 3,577 ) ( 33,222 ) | Net income (loss) ( 29,966 ) ( 3,577 ) ( 33,543 ) | Net income (loss) attributable to Reading International, Inc. ( 29,485 ) ( 3,577 ) ( 33,062 ) | Basic earnings (loss) per share ( 1.32 ) ( 0.16 ) ( 1.48 ) | Diluted earnings (loss) per share ( 1.32 ) ( 0.16 ) ( 1.48 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-948088e010",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 33",
+   "locator": "rdi-20240930x10qa.htm#block=33;char=7733",
+   "text": "For the three months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Net income (loss) ( 7,027 ) ( 112 ) ( 7,139 ) | Comprehensive income (loss) ( 5,528 ) ( 112 ) ( 5,640 ) | Comprehensive income (loss) ( 5,422 ) ( 112 ) ( 5,534 ) | For the nine months ended September 30, 2024 | As Previously Reported Adjustment in Thousands As Restated | Net income (loss) ( 29,966 ) ( 3,577 ) ( 33,543 ) | Comprehensive income (loss) ( 30,121 ) ( 3,577 ) ( 33,698 ) | Comprehensive income (loss) ( 29,643 ) ( 3,577 ) ( 33,220 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-e0a27b79aa",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 20",
+   "locator": "rdi-20240930x10qa.htm#block=20;char=5996",
+   "text": "Quarter Ended Nine Months Ended | September 30, September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Net income (loss) ( 7,139 ) ( 4,465 ) ( 33,543 ) ( 18,650 ) | Foreign currency translation gain (loss) 1,620 ( 1,686 ) ( 44 ) ( 3,038 ) | Gain (loss) on cash flow hedges ( 171 ) ( 26 ) ( 269 ) ( 813 ) | Other 50 52 158 156 | Comprehensive income (loss) ( 5,640 ) ( 6,125 ) ( 33,698 ) ( 22,345 ) | Less: net income (loss) attributable to noncontrolling interests ( 111 ) ( 65 ) ( 481 ) ( 361 ) | Less: comprehensive income (loss) attributable to noncontrolling interests 5 ( 3 ) 3 ( 5 ) | Comprehensive income (loss) ( 5,534 ) ( 6,057 ) ( 33,220 ) ( 21,979 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-b2dbf45b05",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 131",
+   "locator": "rdi-20240930x10qa.htm#block=131;char=43396",
+   "text": "Common Stock Retained Accumulated Reading | Class A Class A Class B Class B Additional Earnings Other International Inc. Total | Non-Voting Par Voting Par Paid-In (Accumulated Treasury Comprehensive Stockholders\u2019 Noncontrolling Stockholders\u2019 | (Dollars in thousands, except shares) Shares Value Shares Value Capital Deficit) Shares Income (Loss) Equity Interests Equity | At January 1, 2024 20,664 237 1,681 17 155,402 ( 79,489 ) ( 40,407 ) ( 2,673 ) 33,087 ( 91 ) 32,996 | Net income (loss) \u2014 \u2014 \u2014 \u2014 \u2014 ( 13,228 ) \u2014 \u2014 ( 13,228 ) ( 175 ) ( 13,403 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 2,538 ) ( 2,538 ) ( 3 ) ( 2,541 ) | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 678 \u2014 \u2014 \u2014 678 -- 678 | Restricted Stock Units 9 \u2014 \u2014 \u2014 ( 2 ) \u2014 \u2014 \u2014 ( 2 ) -- ( 2 ) | At March 31, 2024 20,673 237 1,681 17 156,078 ( 92,717 ) ( 40,407 ) ( 5,211 ) 17,997 ( 269 ) 17,728 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 12,806 ) \u2014 \u2014 ( 12,806 ) ( 195 ) ( 13,001 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 886 886 1 887 | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 456 \u2014 \u2014 \u2014 456 -- 456 | Restricted Stock Units 70 1 \u2014 \u2014 ( 5 ) \u2014 \u2014 \u2014 ( 4 ) -- ( 4 ) | At June 30, 2024 20,743 238 1,681 17 156,529 ( 105,523 ) ( 40,407 ) ( 4,325 ) 6,529 ( 463 ) 6,066 | Net income \u2014 \u2014 \u2014 \u2014 \u2014 ( 7,028 ) \u2014 \u2014 ( 7,028 ) ( 111 ) ( 7,139 ) | Other comprehensive income, net \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 1,494 1,494 5 1,499 | Share-based compensation expense \u2014 \u2014 \u2014 \u2014 603 \u2014 \u2014 \u2014 603 \u2014 603 | At September 30, 2024( As Restated) 20,743 238 1,681 17 157,132 ( 112,551 ) ( 40,407 ) ( 2",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-cd0d203dc5",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 22",
+   "locator": "rdi-20240930x10qa.htm#block=22;char=6194",
+   "text": "Nine Months Ended | September 30, | 2024 2023 | (As Restated) | Operating Activities | Net income (loss) ( 33,543 ) ( 18,650 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Equity earnings of unconsolidated joint ventures ( 164 ) ( 443 ) | Distributions of earnings from unconsolidated joint ventures 695 468 | (Gain) loss recognized on foreign currency transactions ( 83 ) \u2014 | (Gain) loss on sale of assets 1,324 \u2014 | Amortization of operating leases 15,500 14,871 | Amortization of finance leases 31 23 | Change in operating lease liabilities ( 16,212 ) ( 15,998 ) | Purchase of derivative instruments \u2014 \u2014 | Change in net deferred tax assets 71 ( 98 ) | Depreciation and amortization 12,142 13,908 | Other amortization 1,107 1,157 | Stock based compensation expense 1,737 1,364 | Net changes in operating assets and liabilities: | Receivables 2,107 325 | Prepaid and other assets ( 26 ) ( 483 ) | Payments for accrued pension ( 513 ) ( 513 ) | Accounts payable and accrued expenses 7,151 932 | Film rent payable ( 2,420 ) ( 2,127 ) | Taxes payable ( 1,165 ) 2,155 | Deferred revenue and other liabilities 443 ( 3,257 ) | Net cash provided by (used in) operating activities ( 11,818 ) ( 6,366 ) | Investing Activities | Purchases of and additions to operating and investment properties ( 4,571 ) ( 6,191 ) | Contributions to unconsolidated joint ventures ( 30 ) \u2014 | Proceeds from sale of assets 9,590 \u2014 | Net cash provided by (used in) investing activit",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-5bd9739ed9",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 43",
+   "locator": "rdi-20240930x10qa.htm#block=43;char=10010",
+   "text": "Quarter Ended Nine Months Ended | September 30, September 30, | (Dollars in thousands) 2024 2023 2024 2023 | (As Restated) (As Restated) | Segment operating income (loss) 3,609 5,315 ( 3,329 ) 7,468 | Unallocated corporate expense | Depreciation and amortization expense ( 106 ) ( 172 ) ( 305 ) ( 527 ) | General and administrative expense ( 3,846 ) ( 4,124 ) ( 11,928 ) ( 12,014 ) | Interest expense, net ( 5,245 ) ( 5,072 ) ( 15,907 ) ( 14,063 ) | Equity earnings of unconsolidated joint ventures 71 217 164 443 | Gain (loss) on sale of assets ( 208 ) \u2014 ( 1,324 ) \u2014 | Other income (expense) ( 714 ) 267 ( 593 ) 356 | Income (loss) before income tax expense ( 6,439 ) ( 3,569 ) ( 33,222 ) ( 18,337 )",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-c1253aba12",
+   "accession": "0000716634-24-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663424000035/rdi-20240930x10q.htm",
+   "filed": "2024-11-14",
+   "section": "10-Q table block 19",
+   "locator": "rdi-20240930x10q.htm#block=19;char=3310",
+   "text": "Nine Months Ended | September 30, | 2024 2023 | Operating Activities | Net income (loss) ( 29,966 ) ( 18,650 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Equity earnings of unconsolidated joint ventures ( 164 ) ( 443 ) | Distributions of earnings from unconsolidated joint ventures 695 468 | (Gain) loss recognized on foreign currency transactions ( 83 ) \u2014 | (Gain) loss on sale of assets 1,324 \u2014 | Amortization of operating leases 15,500 14,871 | Amortization of finance leases 31 23 | Change in operating lease liabilities ( 16,212 ) ( 15,998 ) | Purchase of derivative instruments \u2014 \u2014 | Change in net deferred tax assets 71 ( 98 ) | Depreciation and amortization 12,142 13,908 | Other amortization 1,107 1,157 | Stock based compensation expense 1,737 1,364 | Net changes in operating assets and liabilities: | Receivables 2,107 325 | Prepaid and other assets ( 26 ) ( 483 ) | Payments for accrued pension ( 513 ) ( 513 ) | Accounts payable and accrued expenses 3,574 932 | Film rent payable ( 2,420 ) ( 2,127 ) | Taxes payable ( 1,165 ) 2,155 | Deferred revenue and other liabilities 443 ( 3,257 ) | Net cash provided by (used in) operating activities ( 11,818 ) ( 6,366 ) | Investing Activities | Purchases of and additions to operating and investment properties ( 4,571 ) ( 6,191 ) | Contributions to unconsolidated joint ventures ( 30 ) \u2014 | Proceeds from sale of assets 9,590 \u2014 | Net cash provided by (used in) investing activities 4,989 ( 6,19",
+   "sha256": "f7a7729668a91a8733006283f8e521422f923a275d3d3a6ce11b782e878c192b"
+  },
+  {
+   "evidence_id": "ev-4ac22ca9f0",
+   "accession": "0000716634-25-000048",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000048/rdi-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 19",
+   "locator": "rdi-20250930x10q.htm#block=19;char=3310",
+   "text": "Nine Months Ended | September 30, | 2025 2024 | Operating Activities | Net income (loss) ( 12,057 ) ( 33,543 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Equity earnings of unconsolidated joint ventures ( 428 ) ( 164 ) | Distributions of earnings from unconsolidated joint ventures 337 695 | (Gain) loss recognized on foreign currency transactions 2,200 ( 83 ) | (Gain) loss on sale of assets ( 8,332 ) 1,324 | Amortization of operating leases 16,648 15,500 | Amortization of finance leases 31 31 | Change in operating lease liabilities ( 16,126 ) ( 16,212 ) | Change in net deferred tax assets ( 534 ) 71 | Depreciation and amortization 9,992 12,142 | Other amortization 891 1,107 | Stock based compensation expense 1,521 1,737 | Net changes in operating assets and liabilities: | Receivables 588 2,107 | Prepaid and other assets ( 5,090 ) ( 26 ) | Payments for accrued pension ( 513 ) ( 513 ) | Accounts payable and accrued expenses 8,486 7,151 | Film rent payable ( 2,474 ) ( 2,420 ) | Taxes payable ( 29 ) ( 1,165 ) | Deferred revenue and other liabilities ( 967 ) 443 | Net cash provided by (used in) operating activities ( 5,856 ) ( 11,818 ) | Investing Activities | Purchases of and additions to operating and investment properties ( 1,176 ) ( 4,571 ) | Contributions to unconsolidated joint ventures \u2014 ( 30 ) | Proceeds from sale of assets 38,498 9,590 | Net cash provided by (used in) investing activities 37,322 4,989 | Financing Activities",
+   "sha256": "79675987c96a621d4eab6c817abe9128458a2926df52681dd8d702eb301e38f6"
+  },
+  {
+   "evidence_id": "ev-5b79f3adb6",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 59",
+   "locator": "rdi-20240930x10qa.htm#block=59;char=20995",
+   "text": "Quarter Ended Nine Months Ended | September 30, September 30, | (Dollars in thousands, except share data) 2024 2023 2024 2023 | (As Restated) (As Restated) | Numerator: | Net income (loss) attributable to Reading International, Inc. ( 7,028 ) ( 4,400 ) ( 33,062 ) ( 18,289 ) | Denominator: | Weighted average number of common stock \u2013 basic 22,426,184 22,273,423 22,394,385 22,208,757 | Weighted average dilutive impact of awards 776,008 1,240,292 871,190 1,240,292 | Weighted average number of common stock \u2013 diluted 23,202,192 23,513,715 23,265,575 23,449,049 | Basic earnings (loss) per share ( 0.31 ) ( 0.20 ) ( 1.48 ) ( 0.82 ) | Diluted earnings (loss) per share ( 0.31 ) ( 0.20 ) ( 1.48 ) ( 0.82 ) | Awards excluded from diluted earnings (loss) per share 207,657 205,122 207,657 205,122",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  },
+  {
+   "evidence_id": "ev-9af41e60ac",
+   "accession": "0000716634-25-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/716634/000071663425000006/rdi-20240930x10qa.htm",
+   "filed": "2025-03-31",
+   "section": "10-Q/A table block 220",
+   "locator": "rdi-20240930x10qa.htm#block=220;char=98832",
+   "text": "Quarter Ended Nine Months Ended Fav/(Unfav) | (Dollars in thousands) September 30, \u200e 2024 % of Revenue September 30, \u200e 2023 % of Revenue September 30, \u200e 2024 % of Revenue September 30, \u200e 2023 % of Revenue Quarter \u200e Ended Nine Months Ended | (As Restated) (As Restated) | REVENUE | United States Admissions revenue 15,445 27% 19,495 31% 39,368 28% 50,250 30% (21) % (22) % | Food & beverage revenue 9,824 17% 11,663 19% 24,237 17% 31,108 19% (16) % (22) % | Advertising and other revenue 2,547 5% 3,074 5% 6,996 5% 8,700 5% (17) % (20) % | 27,816 49% 34,232 55% 70,601 50% 90,058 54% (19) % (22) % | Australia Admissions revenue 14,445 26% 14,918 24% 35,559 25% 39,428 24% (3) % (10) % | Food & beverage revenue 8,691 15% 7,856 13% 20,805 15% 21,016 13% 11 % (1) % | Advertising and other revenue 1,609 3% 1,412 2% 4,248 3% 3,894 2% 14 % 9 % | 24,745 44% 24,186 39% 60,612 43% 64,338 39% 2 % (6) % | New Zealand Admissions revenue 2,215 4% 2,668 4% 5,559 4% 6,989 4% (17) % (20) % | Food & beverage revenue 1,339 2% 1,383 2% 3,262 2% 3,774 2% (3) % (14) % | Advertising and other revenue 242 0% 219 0% 536 0% 572 0% 11 % (6) % | 3,796 7% 4,270 7% 9,357 7% 11,335 7% (11) % (17) % | Total revenue 56,357 100% 62,688 100% 140,570 100% 165,731 100% (10) % (15) % | OPERATING EXPENSE | United States Film rent and advertising cost (8,780) 16% (10,876) 17% (21,192) 15% (27,563) 17% 19 % 23 % | Food & beverage cost (2,632) 5% (2,908) 5% (6,550) 5% (8,039) 5% 9 % 19 % | Occupancy expense (5,198) 9% (6,265",
+   "sha256": "13e8b02b24f3993c80273d19a9b08960b4e894d0198479e31c5a78076eb5852c"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0000716634-24-000035 10-Q 2024-11-14",
+      "0000716634-25-000008 10-K 2025-03-31",
+      "0000716634-25-000006 10-Q/A 2025-03-31",
+      "0000716634-25-000015 10-K/A 2025-04-21",
+      "0000716634-25-000020 10-K/A 2025-05-01",
+      "0000716634-25-000030 10-Q 2025-05-15",
+      "0000716634-25-000037 10-Q 2025-08-14",
+      "0000716634-25-000048 10-Q 2025-11-14"
+     ],
+     "excluded_count": 51,
+     "excluded_sample": [
+      [
+       "0000716634-26-000040",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0000716634-26-000028",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000716634-24-000035",
+     "10-Q",
+     "2024-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0000716634-25-000002",
+     "8-K",
+     "2025-03-28",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000716634-25-000006",
+     "10-Q/A",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0000716634-25-000048",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-a302ca8737",
+     "score": 40,
+     "accession": "0000716634-25-000006",
+     "block": 18,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1bf4ff6f2c",
+     "score": 33,
+     "accession": "0000716634-25-000006",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-22e13c57af",
+     "score": 33,
+     "accession": "0000716634-25-000006",
+     "block": 35,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-948088e010",
+     "score": 31,
+     "accession": "0000716634-25-000006",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e0a27b79aa",
+     "score": 26,
+     "accession": "0000716634-25-000006",
+     "block": 20,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b2dbf45b05",
+     "score": 19,
+     "accession": "0000716634-25-000006",
+     "block": 131,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cd0d203dc5",
+     "score": 16,
+     "accession": "0000716634-25-000006",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5bd9739ed9",
+     "score": 16,
+     "accession": "0000716634-25-000006",
+     "block": 43,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c1253aba12",
+     "score": 15,
+     "accession": "0000716634-24-000035",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4ac22ca9f0",
+     "score": 15,
+     "accession": "0000716634-25-000048",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5b79f3adb6",
+     "score": 12,
+     "accession": "0000716634-25-000006",
+     "block": 59,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9af41e60ac",
+     "score": 10,
+     "accession": "0000716634-25-000006",
+     "block": 220,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E68": 17
+  },
+  "total": 1486
+ },
+ "sec_requests_this_run": {
+  "network": 17,
+  "cache_hit": 5
+ }
+}

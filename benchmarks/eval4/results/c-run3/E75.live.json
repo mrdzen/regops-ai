@@ -1,0 +1,171 @@
+{
+ "case_id": "E75",
+ "run_id": "E75-b8432fe0b0d0",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E75:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-1291000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-017506",
+   "form": "10-K",
+   "filed": "2026-03-13"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found evidence of a correction disclosure in 0001104659-25-076249. The 8-K says the previously issued 2023 and 2024 financial statements should no longer be relied upon, that the errors impacted net income, and that the company intends to restate the affected financial statements and file amended st",
+ "cause": {
+  "label": "unknown",
+  "summary": null,
+  "claims": [],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing version or amendment that explicitly states the 2024 net income (loss) figure has been corrected or restated, with the reason for any change."
+  ],
+  "model_limitations": [
+   "Only one filing version of the 2024 net income (loss) fact is visible in the evidence set, so a correction cannot be attributed from the record provided."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2e049f1d0e",
+   "accession": "0001104659-25-076249",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000110465925076249/tm2522966d3_8k.htm",
+   "filed": "2025-08-11",
+   "section": "8-K text block 10",
+   "locator": "tm2522966d3_8k.htm#block=10;char=1433",
+   "text": "On August 11, 2025, the Audit Committee of the Board of Directors of Kestrel Group Ltd (the \u201cCompany\u201d), after consultation with management, Ernst & Young LLP (\u201cEY\u201d), the Company\u2019s independent registered public accounting firm, and Frazier & Deeter, LLC (\u201cFD\u201d), Kestrel Group, LLC\u2019s former independent registered public accounting firm, concluded that the previously issued consolidated financial statements of Kestrel Group, LLC (\u201cKestrel\u201d) for the fiscal years ended December 31, 2023 and 2024, should no longer be relied upon due to errors related to the timing of revenue recognition on certain service contracts.",
+   "sha256": "191627d09f8e093ed65565bfa1f2b69fff4bc25ab9f058d9893412640e6df116"
+  },
+  {
+   "evidence_id": "ev-e00eb22bf4",
+   "accession": "0001104659-25-076249",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000110465925076249/tm2522966d3_8k.htm",
+   "filed": "2025-08-11",
+   "section": "8-K text block 11",
+   "locator": "tm2522966d3_8k.htm#block=11;char=2050",
+   "text": "The errors resulted in an understatement of Kestrel\u2019s revenue in the amount of approximately $2.4 million for the year ended December 31, 2023, and overstatement of revenues of approximately $1.6 million and $139,000 for the year ended December 31, 2024 and the three months ended March 31, 2025, respectively. These understatements also impacted net income, earnings per share and shareholders\u2019 equity for the affected periods. The cumulative effect on the Company\u2019s shareholders\u2019 equity in connection with the consummation on May 27, 2025 of the series of mergers contemplated by the combination agreement, dated December 29, 2024 by and between Maiden Holdings, Ltd., Kestrel the equity holders of Kestrel, Ranger Bermuda Topco Ltd, a Bermuda exempted company limited by shares, and the parties thereto, was $674,000.",
+   "sha256": "191627d09f8e093ed65565bfa1f2b69fff4bc25ab9f058d9893412640e6df116"
+  },
+  {
+   "evidence_id": "ev-5b8ed57d1e",
+   "accession": "0001104659-25-076249",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000110465925076249/tm2522966d3_8k.htm",
+   "filed": "2025-08-11",
+   "section": "8-K text block 12",
+   "locator": "tm2522966d3_8k.htm#block=12;char=2871",
+   "text": "The Company believes that such errors are not material with respect to the Company\u2019s combined consolidated financial statements. The Company intends to restate Kestrel\u2019s affected financial statements and is working with FD to file amended consolidated financial statements for the affected periods through a Form 8-K/A which will also file the pro forma combined consolidated financial statements of the Kestrel Group Ltd. for the year ended December 31, 2024 and for the three months ended March 31, 2025 as soon as practicable. Management has also concluded that a material weakness exists in Kestrel\u2019s internal control over financial reporting related to the application of revenue recognition principles. Remediation efforts are currently underway.",
+   "sha256": "191627d09f8e093ed65565bfa1f2b69fff4bc25ab9f058d9893412640e6df116"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 3,
+  "sec_requests": 0,
+  "input_tokens": 25621,
+  "output_tokens": 369,
+  "cost_usd": "0.02087625",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-2e049f1d0e",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-e00eb22bf4",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-5b8ed57d1e",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-076249",
+     "terms": [
+      "net income (loss)",
+      "2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-076249",
+     "terms": [
+      "net income",
+      "2024",
+      "financial statements"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001104659-25-076249",
+       "document": "tm2522966d3_8k.htm",
+       "block": 10
+      },
+      {
+       "accession": "0001104659-25-076249",
+       "document": "tm2522966d3_8k.htm",
+       "block": 11
+      },
+      {
+       "accession": "0001104659-25-076249",
+       "document": "tm2522966d3_8k.htm",
+       "block": 12
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.518
+}

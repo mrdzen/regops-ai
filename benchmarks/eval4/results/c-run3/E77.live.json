@@ -1,0 +1,299 @@
+{
+ "case_id": "E77",
+ "run_id": "E77-657345390eef",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E77:0001213900-25-022972->0001193125-26-102681",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "69789000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-022972",
+   "form": "10-Q",
+   "filed": "2025-03-12"
+  },
+  "revised": {
+   "value": "81942000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-26-102681",
+   "form": "10-K",
+   "filed": "2026-03-12"
+  },
+  "delta": "12153000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-d50535ae61",
+  "ev-f0f8ef27fd",
+  "ev-09698f4726"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found SEC filing passages showing the 2026 10-K was restated and that the restatement included corrections to revenue recognition and other items affecting net income. Key evidence:\n\n- 10-K restatement note: \u201cincludes the restatement of our previously-issued unaudited condensed consolidated financ",
+ "cause": {
+  "label": "quoted",
+  "summary": "The filing discloses a restatement, but the specific cause for the net income change is not fully isolated in the available excerpts. The restatement includes corrections tied to digital cost of sales and other items, and the quarter tables show multiple adjustment lines affecting revenue, cost of sales, operating expenses, taxes, and noncontrolling interest.",
+  "claims": [
+   {
+    "statement": "The company states that the annual report includes a restatement of previously issued unaudited condensed consolidated financial statements for the restated periods.",
+    "evidence_ids": [
+     "ev-bf81cf23ca"
+    ],
+    "quote": "Accordingly, this Annual Report on Form 10-K for the fiscal year ended April 30, 2025 (\u201cForm 10-K\u201d) includes the restatement of our previously-issued unaudited condensed consolidated financial statements and related disclosures for the Restated Periods (the \u201cRestatement\u201d).",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing says the restatement includes corrections related to digital cost of sales matters and additional items.",
+    "evidence_ids": [
+     "ev-bf81cf23ca"
+    ],
+    "quote": "The Restatement includes corrections related to the digital cost of sales matters identified in the Investigation as well as the following items:",
+    "support": "quoted"
+   },
+   {
+    "statement": "For the comparable quarter ended January 31, 2025, the restated income statement shows changes in revenue, cost of sales, operating expenses, income taxes, and noncontrolling interest versus previously reported amounts.",
+    "evidence_ids": [
+     "ev-d50535ae61"
+    ],
+    "quote": "Three Months Ended January 31, 2025 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A narrative explanation connecting the net income difference specifically to the identified adjustments in the comparable period."
+  ],
+  "model_limitations": [
+   "The excerpted filing tables show line-item adjustments, but not a single explicit sentence attributing the net income correction solely to one cause.",
+   "Only the provided evidence was used; no external sources were consulted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-d50535ae61",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 694",
+   "locator": "immr-20250430.htm#block=694;char=424682",
+   "text": "Three Months Ended January 31, 2025 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 8,437 \u2014 8,437 | Barnes & Noble Education | Product and other 423,163 ( 3,500 419,663 | Rental 43,162 \u2014 43,162 | 466,325 ( 3,500 462,825 | Total revenues 474,762 ( 3,500 471,262 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 343,613 ( 14,633 328,980 | Rental cost of sales 25,330 186 25,516 | 368,943 ( 14,447 354,496 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 5,010 \u2014 5,010 | Barnes & Noble Education | Selling and administrative expenses 71,498 \u2014 71,498 | Depreciation and amortization expense 9,979 ( 28 9,951 | Impairment 604 643 1,247 | Restructuring and other charges (credits) ( 7,478 1,300 ( 6,178 | 74,603 1,915 76,518 | Total operating expenses 79,613 1,915 81,528 | Operating Income (Loss) 26,206 9,032 35,238 | Interest and other income (expense), net 14,803 \u2014 14,803 | Interest expense ( 4,167 \u2014 ( 4,167 | Income (Loss) Before Income Taxes 36,842 9,032 45,874 | Income tax benefit (expense) ( 17,417 14,773 ( 2,644 | Net Income (Loss) 19,425 23,805 43,230 | Less: Net income (loss) attributable to noncontrolling interest 3,953 15,216 19,169 | Net Income (Loss) Attributable to Immersion Stockholders 15,472 8,589 24,061 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 0.48 0.26 0.74 | Dil",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-f0f8ef27fd",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 696",
+   "locator": "immr-20250430.htm#block=696;char=424699",
+   "text": "Nine Months Ended January 31, 2025 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 70,989 - 70,989 | Barnes & Noble Education | Product and other 1,112,955 ( 3,500 1,109,455 | Rental 90,556 - 90,556 | 1,203,511 ( 3,500 1,200,011 | Total revenues 1,274,500 ( 3,500 1,271,000 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 897,617 ( 24,913 872,704 | Rental cost of sales 50,513 667 51,180 | 948,130 ( 24,246 923,884 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 22,586 - 22,586 | Barnes & Noble Education | Selling and administrative expenses 178,822 1,722 180,544 | Depreciation and amortization expense 24,630 ( 3 24,627 | Impairment 604 643 1,247 | Restructuring and other charges (credits) ( 2,414 1,300 ( 1,114 | 201,642 3,662 205,304 | Total operating expenses 224,228 3,662 227,890 | Operating Income (Loss) 102,142 17,084 119,226 | Interest and other income (expense), net 29,039 - 29,039 | Interest expense ( 11,081 - ( 11,081 | Income (Loss) Before Income Taxes 120,100 17,084 137,184 | Income tax benefit (expense) ( 32,521 15,154 ( 17,367 | Net Income (Loss) 87,579 32,238 119,817 | Less: Net income (loss) attributable to noncontrolling interest 17,790 20,085 37,875 | Net Income (Loss) Attributable to Immersion Stockholders 69,789 12,153 81,942 | Earnings Per Common Share Attributable to Immersion Sto",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-09698f4726",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 363",
+   "locator": "immr-20250430.htm#block=363;char=259175",
+   "text": "As Restated | (In thousands, except share data) Quarter Ended January 31, 2025 Quarter Ended October 31, 2024 Quarter Ended June 30, 2024 Month Ended July 31, 2024 | REVENUES | Immersion | Royalty and license 8,437 14,127 48,460 1,900 | Barnes & Noble Education | Product and other 419,663 559,674 45,073 85,045 | Rental 43,162 42,448 1,948 2,998 | 462,825 602,122 47,021 88,043 | Total revenues 471,262 616,249 95,481 89,943 | COST OF SALES (excludes depreciation and amortization expense) | Barnes & Noble Education | Product and other cost of sales 328,980 436,859 36,866 69,999 | Rental cost of sales 25,516 22,619 1,131 1,914 | 354,496 459,478 37,997 71,913 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 5,010 4,165 14,175 1,752 | Barnes & Noble Education | Selling and administrative expenses 71,498 72,717 16,172 20,158 | Depreciation and amortization expense 9,951 9,400 2,140 3,135 | Impairment 1,247 \u2014 \u2014 \u2014 | Restructuring and other charges (credits) (6,178 59 2,378 2,627 | 76,518 82,176 20,690 25,920 | Total operating expenses 81,528 86,341 34,865 27,672 | Operating Income (Loss) 35,238 70,430 22,619 (9,642 | Interest and other income (expense), net 14,803 3,540 4,609 6,524 | Interest expense (4,167 (4,547 (901 (1,466 | Income (Loss) Before Income Taxes 45,874 69,423 26,327 (4,584 | Income tax benefit (expense) (2,644 (5,036 (7,221 (3,200 | Net Income (Loss) 43,230 64,387 19,106 (7,784 | Less: Net income (loss) attributable to noncontrolling interest 19,1",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-bf81cf23ca",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K text block 18",
+   "locator": "immr-20250430.htm#block=18;char=6839",
+   "text": "Accordingly, this Annual Report on Form 10-K for the fiscal year ended April 30, 2025 (\u201cForm 10-K\u201d) includes the restatement of our previously-issued unaudited condensed consolidated financial statements and related disclosures for the Restated Periods (the \u201cRestatement\u201d). We have not filed and do not intend to file amendments to our Quarterly Reports on Form 10-Q for the Restated Periods. Accordingly, investors should rely only on the financial information and other disclosures regarding the Restated Periods in this Form 10-K or in future filings with the SEC (as applicable), and not on any previously issued or filed reports, earnings releases or similar communications relating to the Restated Periods. The Restatement includes corrections related to the digital cost of sales matters identified in the Investigation as well as the following items:",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-787107ab51",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K text block 648",
+   "locator": "immr-20250430.htm#block=648;char=421977",
+   "text": "Based on the increasing basis in NCI that was recorded as part of the remeasurement adjustments and other adjustments impacting net income (loss), the Company recorded a $ 11.5 million deferred tax liability with a corresponding decrease to additional paid-in capital as of June 30, 2024, with corresponding adjustments throughout the year based on changes in the NCI. As part recording the deferred tax liability, Immersion has presented the line item Deferred income taxes\u2013noncurrent in its consolidated balance sheets as part of its restated financial statements, and the Company has netted its deferred tax assets with deferred tax liabilities within Deferred income taxes\u2013noncurrent. Revenue Recognition As part of the Restatement, Immersion corrected the timing of recognition of a customer contract from the second quarter of fiscal year 2024.",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-17bfe9f87c",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 615",
+   "locator": "immr-20250430.htm#block=615;char=396111",
+   "text": "Fiscal Year Ended April 30, 2025 Four Months Ended April 30, 2024 Calendar Year Ended December 31, 2023 | Basic | Numerator: | Net income attributable to Immersion Stockholders 64,284 17,777 33,976 | Adjustment for Immersion's portion of Barnes & Noble Education's EPS to be included in the numerator for Immersion's basic EPS calculation (a) ( 1,626 - - | Net income attributable to Immersion Stockholders, basic 62,658 17,777 33,976.00 | Denominator: | Weighted-average shares outstanding, basic 32,219 31,729 32,214 | Net income attributable to Immersion stockholders, basic 1.94 0.56 1.05 | Diluted | Numerator: | Net income attributable to Immersion Stockholders 64,284 17,777 33,976 | Adjustment for Immersion's portion of Barnes & Noble Education's EPS to be included in the numerator for Immersion's diluted EPS calculation ( 1,659 - - | Net income attributable to Immersion stockholders, diluted 62,625 17,777 33,976 | Denominator: | Weighted-average shares outstanding, basic 32,219 31,729 32,214 | Shares related to outstanding options, unvested RSUs, RSAs, and PSUs 784 379 322 | Weighted average shares outstanding, diluted 33,003 32,108 32,536 | Net income per share attributable to Immersion stockholders, diluted 1.90 0.55 1.04",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 39938,
+  "output_tokens": 1030,
+  "cost_usd": "0.03458850",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-bf81cf23ca",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-787107ab51",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-17bfe9f87c",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "net income (loss)",
+      "previously reported",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "prior period"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "net income",
+      "as restated",
+      "quarter ended january 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "net income",
+      "adjustments",
+      "quarter ended january 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-102681",
+     "terms": [
+      "restated",
+      "net income (loss) attributable"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001193125-26-102681",
+       "document": "immr-20250430.htm",
+       "block": 18
+      },
+      {
+       "accession": "0001193125-26-102681",
+       "document": "immr-20250430.htm",
+       "block": 363
+      },
+      {
+       "accession": "0001193125-26-102681",
+       "document": "immr-20250430.htm",
+       "block": 648
+      },
+      {
+       "accession": "0001193125-26-102681",
+       "document": "immr-20250430.htm",
+       "block": 615
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.475
+}

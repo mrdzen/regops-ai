@@ -1,0 +1,954 @@
+{
+ "report": {
+  "case_id": "C14",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:17:15+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "C14:0001013762-25-003450->0001213900-26-034835",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C14:0001013762-25-003450->0001213900-26-034835",
+   "case_id": "C14",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001176309",
+    "entity": "ORAMED PHARMACEUTICALS INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-19103000",
+    "raw_value": "-19103000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001013762-25-003450",
+     "form": "10-K",
+     "filed": "2025-03-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+     "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22840",
+     "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001176309",
+    "entity": "ORAMED PHARMACEUTICALS INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-19060000",
+    "raw_value": "-19060000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-26-034835",
+     "form": "10-K",
+     "filed": "2026-03-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+     "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19243",
+     "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "43000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001176309",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-19103000",
+   "raw_value": "-19103000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001176309.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001013762-25-003450:None",
+    "sha256": "8b0dc3e08c5f72fe9f750170d71ed6a2e7233ea96088fd9a2234e9d704beeebd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001176309.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-26-034835:None",
+    "sha256": "8b0dc3e08c5f72fe9f750170d71ed6a2e7233ea96088fd9a2234e9d704beeebd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001176309.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001013762-25-003450:None",
+    "sha256": "8b0dc3e08c5f72fe9f750170d71ed6a2e7233ea96088fd9a2234e9d704beeebd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-19103000",
+   "raw_value": "-19103000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001176309.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-26-034835:CY2024",
+    "sha256": "8b0dc3e08c5f72fe9f750170d71ed6a2e7233ea96088fd9a2234e9d704beeebd",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22842",
+    "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -19060000 includes noncontrolling interest 43000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-19103000",
+   "raw_value": "-19103000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22840",
+    "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22875",
+    "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22876",
+    "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-43000",
+   "raw_value": "-43000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001013762-25-003450",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0234394-10k_oramed_htm.xml#ixv-22877",
+    "sha256": "516cee20bec16862f623859f54e36cd2331d0c1a1c3d7f76e35696637341fa22",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19305",
+    "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19306",
+    "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-43000",
+   "raw_value": "-43000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19307",
+    "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-19103000",
+   "raw_value": "-19103000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19239",
+    "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -19103000 includes noncontrolling interest -43000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001176309",
+   "entity": "ORAMED PHARMACEUTICALS INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-19060000",
+   "raw_value": "-19060000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-26-034835",
+    "form": "10-K",
+    "filed": "2026-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed_htm.xml",
+    "locator": "xbrl:ea0282618-10k_oramed_htm.xml#ixv-19243",
+    "sha256": "5f1ce6ea44643520e6e0fb0da1ef5490acca1cfd782f95c7951a0ff08a693ba3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-8eb6c6ec8c",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 358",
+   "locator": "ea0234394-10k_oramed.htm#block=358;char=180142",
+   "text": "ITEM 9B. OTHER INFORMATION. (a) Disclosure Pursuant to Item 5.03 of Form 8-K. Amendments to Bylaws On March 27, 2025, the Board amended and restated our by-laws, or the Amended and Restated By-Laws. The Amended and Restated By-Laws became effective as of March 27, 2025. The changes to the Amended and Restated By-Laws include (i) in a contested election, a director nominee shall be elected by a plurality of the votes cast by the stockholders entitled to vote at the election on such election of directors (an election shall be considered contested if, as of the last date on which nominees for director may be submitted in accordance with the Amended and Restated By-laws, the nominees for election to the Board of Directors exceed the number of positions on the Board to be filled by election at that meeting);",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-36b427679a",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 646",
+   "locator": "ea0234394-10k_oramed.htm#block=646;char=272509",
+   "text": "The carrying amount is subsequently remeasured to its fair value in accordance with the provisions of ASC 820 when observable price changes occur as of the date the transaction occurred, or it is impaired. Any adjustments to the carrying amount are recorded in the consolidated statements of comprehensive income (loss). During the year ended December 31, 2023, the Company recorded an $ 824 increase in value due to the closing in June 2023 of a Series C preferred investment round in Diasome. The change was recorded using the transaction price of similar securities issued by Diasome, adjusted for contractual rights and obligations of the securities held by the Company. During the year ended December 31, 2024, there was no change in the value of the Diasome investment. NOTE 6 - ACCOUNTS PAYABLE AND ACCRUED EXPENSES: Composition:",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-bd25c49698",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 713",
+   "locator": "ea0282618-10k_oramed.htm#block=713;char=291770",
+   "text": "The Company\u2019s non-marketable equity securities are an investment in a company without a readily determinable fair value. The Company accounts for this investment under the measurement alternative in ASC 321, whereby the equity investment is recorded at cost, less impairment. The carrying amount is subsequently remeasured to its fair value in accordance with the provisions of ASC 820 when observable price changes occur as of the date the transaction occurred, or it is impaired. Any adjustments to the carrying amount are recorded in the consolidated statements of comprehensive income (loss). During the years ended December 31, 2025 and 2024, there was no change in the value of the Diasome investment. NOTE 11 - ACCOUNTS PAYABLE AND ACCRUED EXPENSES:",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-7556aedbff",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 765",
+   "locator": "ea0234394-10k_oramed.htm#block=765;char=299544",
+   "text": "3.1 Composite Copy of Certificate of Incorporation, as amended as of January 22, 2013, corrected February 8, 2013, as amended as of July 25, 2014, corrected September 5, 2017 and as further amended as of August 3, 2020 (incorporated by reference from our annual report on Form 10-K filed November 24, 2020) | 3.2* Fifth Amended and Restated By-laws, adopted effective March 27, 2025. | 3.3* Fifth Amended and Restated By-laws, adopted effective March 27, 2025 (marked copy). | 4.1 Specimen Common Stock Certificate (incorporated by reference from our registration statement on Form S-1 filed February 1, 2013). | 4.2* Description of Securities. | 10.1+ Consulting Agreement by and between Oramed Pharmaceuticals Inc. and Shnida Ltd., entered into as of November 1, 2022, for the services of Nadav Kidron (incorporated by reference from our annual report on Form 10-K filed March 6, 2023). | 10.2+ Amendment, dated April 27, 2023, to Consulting Agreement by and between Oramed Pharmaceuticals Inc. and Shnida Ltd., entered into as of November 1, 2022, for the services of Nadav Kidron (incorporated by reference from our annual report on Form 10-K filed March 6, 2024). | 10.3+ Amendment, dated January 8, 2024, to Consulting Agreement by and between Oramed Pharmaceuticals Inc. and Shnida Ltd., entered into as of November 1, 2022, for the services of Nadav Kidron (incorporated by reference from our annual report on Form 10-K filed March 6, 2024). | 10.4+ Employment Agreement by and between Oramed",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-522288e533",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K table block 865",
+   "locator": "ea0282618-10k_oramed.htm#block=865;char=329145",
+   "text": "3.1 Composite Copy of Certificate of Incorporation, as amended as of January 22, 2013, corrected February 8, 2013, as amended as of July 25, 2014, corrected September 5, 2017 and as further amended as of August 3, 2020 (incorporated by reference from our annual report on Form 10-K filed November 24, 2020) | 3.2 Fifth Amended and Restated By-laws, adopted effective March 27, 2025 (incorporated by reference from our Annual Report on Form 10-K filed March 27, 2025). | 3.3 Fifth Amended and Restated By-laws, adopted effective March 27, 2025 (marked copy) (incorporated by reference from our Annual Report on Form 10-K filed March 27, 2025). | 4.1 Specimen Common Stock Certificate (incorporated by reference from our registration statement on Form S-1 filed February 1, 2013). | 4.2 Description of Securities (incorporated by reference to Exhibit 4.2 to the Company's Annual Report on Form 10-K filed on March 27, 2025). | 4.3 Rights Agreement, dated as of November 17, 2025, between Oramed Pharmaceuticals Inc. and Continental Stock Transfer & Trust Company, as Rights Agent. (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K filed on November 17, 2025). | 4.4 Form of Pre-Funded Warrant. (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K filed on January 14, 2026). | 4.5 Form of Share Purchase Warrant (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report on Form 8-K filed on January 14, 2026). | 4.6 F",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-932e6a425b",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 8",
+   "locator": "ea0234394-10k_oramed.htm#block=8;char=2791",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates as of the last business day of the registrant\u2019s most recently completed second fiscal quarter was $ 131,190,607 based on a price of $3.58, being the last price at which the shares of the registrant\u2019s common stock were sold on the Nasdaq Capital Market prior to the end of the most recently completed second fiscal quarter. As of March 27, 2025, the registrant had 40,850,455 shares of common stock issued and outstanding.",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-97f87c4968",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 772",
+   "locator": "ea0234394-10k_oramed.htm#block=772;char=299615",
+   "text": "10.28 Patent Transfer Agreement, dated February 22, 2011, between Oramed Ltd. and Entera Bio Ltd. (incorporated by reference from our registration statement on Form S-1 filed March 25, 2011). | 10.29 Amended and Restated Technology License Agreement, dated December 21, 2015, between Hefei Tianhui Incubator of Technologies Co., Ltd., Oramed Pharmaceuticals, Inc. and Oramed Ltd. (Confidential treatment has been granted for portions of this document) (incorporated by reference from our quarterly report on Form 10-Q filed January 13, 2016). | 10.30 Amendment to the Amended and Restated Technology License Agreement, dated June 3, 2016, between Hefei Tianhui Incubator of Technologies Co., Ltd., Oramed Pharmaceuticals, Inc. and Oramed Ltd. (Confidential treatment has been requested for portions of this document. The confidential portions will be omitted and filed separately, on a confidential basis, with the Securities and Exchange Commission) (incorporated by reference from our annual report on Form 10-K filed November 25, 2016). | 10.31 Amendment to the Amended and Restated Technology License Agreement, dated July 24, 2016, between Hefei Tianhui Incubator of Technologies Co., Ltd., Oramed Pharmaceuticals, Inc. and Oramed Ltd. (Confidential treatment has been requested for portions of this document. The confidential portions will be omitted and filed separately, on a confidential basis, with the Securities and Exchange Commission) (incorporated by reference from our annual report o",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-73ccbb4e50",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 8",
+   "locator": "ea0282618-10k_oramed.htm#block=8;char=2791",
+   "text": "\u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b). \u2610 Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes \u2610 No \u2612 The aggregate market value of the voting and non-voting common equity held by non-affiliates as of the last business day of the registrant\u2019s most recently completed second fiscal quarter was $ 77,659,391 based on a price of $2.25, being the last price at which the shares of the registrant\u2019s common stock were sold on the Nasdaq Capital Market prior to the end of the most recently completed second fiscal quarter. As of March 26, 2026, the registrant had 40,446,179 shares of common stock issued and outstanding.",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-5334461e04",
+   "accession": "0001213900-26-034835",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000121390026034835/ea0282618-10k_oramed.htm",
+   "filed": "2026-03-26",
+   "section": "10-K text block 512",
+   "locator": "ea0282618-10k_oramed.htm#block=512;char=223460",
+   "text": "On June 29, 2020, and August 3, 2020, respectively, our Board and stockholders approved to amend and restate the 2019 Plan, the principal change being an increase in the number of shares of common stock available under the 2019 Plan from 1,000,000 shares to 3,000,000 shares. On June 30, 2022, our Board and stockholders approved to amend and restate the 2019 Plan, the principal change being an increase in the number of shares of common stock available under the 2019 Plan from 3,000,000 shares to 7,500,000 shares. On August 19, 2025, our Board and stockholders approved to amend and restate the 2019 Plan, the principal change being an increase in the number of shares of common stock available under the 2019 Plan from 2,000,000 shares to 9,500,000 shares.",
+   "sha256": "7425a345115133360adc06c23e032b6284090a316deebfc518b628750ce3fcf3"
+  },
+  {
+   "evidence_id": "ev-e545c7ce1a",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 7",
+   "locator": "ea0234394-10k_oramed.htm#block=7;char=1958",
+   "text": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements.",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-5c1acac258",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 359",
+   "locator": "ea0234394-10k_oramed.htm#block=359;char=180957",
+   "text": "and (ii) clarification that the officers of the Company shall be a Chief Executive Officer, a President, a Secretary and a Treasurer. This description of the amendments to the Amended and Restated By-Laws is qualified in its entirety by reference to the text of the Amended and Restated By-Laws filed as Exhibit 3.2 to this Annual Report on Form 10-K. (b) Termination of Rule 10b5\u20131 Trading Arrangements Not applicable . ITEM 9C. DISCLOSURE REGARDING FOREIGN JURISDICTIONS THAT PREVENT INSPECTIONS. Not applicable. 46 PART III ITEM 10. DIRECTORS, EXECUTIVE OFFICERS AND CORPORATE GOVERNANCE. Directors and Executive Officers The name and age of each of our directors and executive officers, his or her position with us and the period during which such person has served as a director or executive officer of the Company are set forth below.",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  },
+  {
+   "evidence_id": "ev-0a70eab9ad",
+   "accession": "0001013762-25-003450",
+   "url": "https://www.sec.gov/Archives/edgar/data/1176309/000101376225003450/ea0234394-10k_oramed.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 436",
+   "locator": "ea0234394-10k_oramed.htm#block=436;char=214044",
+   "text": "In the event the Company is required to prepare an accounting restatement of its financial statements due to the Company\u2019s material non-compliance with any financial reporting requirement under the securities laws, the Compensation Committee will require prompt reimbursement or forfeiture of any excess incentive compensation (as defined in the clawback policy) received by any covered executive officer during the three completed years immediately preceding the date on which the Company is required to prepare an accounting restatement. 57 OUTSTANDING EQUITY AWARDS AT DECEMBER 31, 2024 The following table sets forth information concerning stock options and stock awards held by the NEOs as of December 31, 2024.",
+   "sha256": "0d65e9e416e5c31b20dd7c9942cd2d1ecc931b53ed98569430fc53aa17ef5719"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001013762-25-003450 10-K 2025-03-27",
+      "0001213900-25-064678 10-K/A 2025-07-16",
+      "0001213900-26-034835 10-K 2026-03-26"
+     ],
+     "excluded_count": 72,
+     "excluded_sample": [
+      [
+       "0001213900-26-119064",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-087361",
+       "10-Q",
+       "2026-08-10",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001013762-25-003450",
+     "10-K",
+     "2025-03-27",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-26-034835",
+     "10-K",
+     "2026-03-26",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-8eb6c6ec8c",
+     "score": 5,
+     "accession": "0001013762-25-003450",
+     "block": 358,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-36b427679a",
+     "score": 5,
+     "accession": "0001013762-25-003450",
+     "block": 646,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-bd25c49698",
+     "score": 5,
+     "accession": "0001213900-26-034835",
+     "block": 713,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7556aedbff",
+     "score": 4,
+     "accession": "0001013762-25-003450",
+     "block": 765,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-522288e533",
+     "score": 4,
+     "accession": "0001213900-26-034835",
+     "block": 865,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-932e6a425b",
+     "score": 3,
+     "accession": "0001013762-25-003450",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-97f87c4968",
+     "score": 3,
+     "accession": "0001013762-25-003450",
+     "block": 772,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-73ccbb4e50",
+     "score": 3,
+     "accession": "0001213900-26-034835",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5334461e04",
+     "score": 3,
+     "accession": "0001213900-26-034835",
+     "block": 512,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e545c7ce1a",
+     "score": 2,
+     "accession": "0001013762-25-003450",
+     "block": 7,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5c1acac258",
+     "score": 2,
+     "accession": "0001013762-25-003450",
+     "block": 359,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0a70eab9ad",
+     "score": 2,
+     "accession": "0001013762-25-003450",
+     "block": 436,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 10
+ }
+}

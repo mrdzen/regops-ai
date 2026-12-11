@@ -1,0 +1,592 @@
+{
+ "report": {
+  "case_id": "E75",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:17:08+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E75:single-version",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E75:single-version",
+   "case_id": "E75",
+   "status": "insufficient_evidence",
+   "reason": "only one filing version of the fact is visible as of the cutoff",
+   "original": {
+    "cik": "0002055116",
+    "entity": "Kestrel Group Ltd",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1291000",
+    "raw_value": "-1291000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-26-017506",
+     "form": "10-K",
+     "filed": "2026-03-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231_htm.xml",
+     "locator": "xbrl:kg-20251231_htm.xml#f-183",
+     "sha256": "0ab4d885fca56f88a4a7d3e27b43885475fd74765432cd9e6e815f9f8470e2bc",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": null,
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0002055116",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1291000",
+   "raw_value": "-1291000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-017506",
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002055116.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001628280-26-017506:CY2024",
+    "sha256": "4883e33865775e2ccf2f7d918dd1129c10cef4ece36c0a615c865bb007558333",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002055116",
+   "entity": "Kestrel Group Ltd",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1291000",
+   "raw_value": "-1291000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-017506",
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231_htm.xml",
+    "locator": "xbrl:kg-20251231_htm.xml#f-183",
+    "sha256": "0ab4d885fca56f88a4a7d3e27b43885475fd74765432cd9e6e815f9f8470e2bc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002055116",
+   "entity": "Kestrel Group Ltd",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1291000",
+   "raw_value": "-1291000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-26-017506",
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231_htm.xml",
+    "locator": "xbrl:kg-20251231_htm.xml#f-235",
+    "sha256": "0ab4d885fca56f88a4a7d3e27b43885475fd74765432cd9e6e815f9f8470e2bc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-75ffd79a46",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 617",
+   "locator": "kg-20251231.htm#block=617;char=416231",
+   "text": "Valuation of Incurred but not Reported Reserves | Description of the Matter At December 31, 2025, the Company\u2019s reserve for loss and loss adjustment expenses was $637 million of which a significant portion is incurred but not reported reserves. As explained in Notes 2 and 9 of the consolidated financial statements, the reserve for loss and loss adjustment expenses represents management\u2019s estimate of the ultimate costs of all reported and unreported losses incurred not yet paid. There is significant uncertainty inherent in determining management\u2019s estimate of the ultimate cost of all claims that have occurred which is used to determine the incurred but not reported reserves. In particular, the estimate is sensitive to the selection and weighting of actuarial methodologies used to project the ultimate costs and the selection of assumptions such as payment and reporting patterns used to determine loss development factors and expected loss ratios. Auditing management\u2019s estimate of incurred but not reported reserves was complex due to the highly judgmental nature of the significant assumptions used in the valuation of the estimate. The significant judgment was primarily due to the sensitivity of management\u2019s estimate to the actuarial methods selected and the assumptions used in the determination of the loss development factors and ultimate claim costs. | How We Addressed the Matter in our Audit We obtained an understanding, evaluated the design and tested the operating effectivene",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-8b97a227e1",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 619",
+   "locator": "kg-20251231.htm#block=619;char=416247",
+   "text": "Auditing the Company\u2019s accounting for its acquisition was complex due to the significant estimation uncertainty in determining the fair value of the Level 3 financial instruments and the fair value adjustment to net reserves for loss and loss adjustment expenses. In particular, auditing the level 3 financial instruments was complex due to the valuation techniques and models utilized by management and the sensitivity of the measurement to the significant assumptions. Auditing management\u2019s estimate of the fair value adjustment to net reserves for loss and loss adjustment expenses was complex due to the highly judgmental nature of the significant assumptions used in the valuation. The high degree of subjectivity was primarily due to the sensitivity of management\u2019s estimate to the payment patterns used in the determination of the fair value adjustment to net reserves for loss and loss adjustment expenses. | How We Addressed the Matter in our Audit We obtained an understanding, evaluated the design and tested the operating effectiveness of controls relating to the valuation models and significant inputs and assumptions used in the fair value measurement of the acquired assets and liabilities. This included controls over management\u2019s review and approval of valuation methodologies and significant inputs and assumptions used in the valuation of level 3 financial instruments as well as controls over the selection of actuarial assumptions used to estimate the fair value adjustment to n",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-a8e181a2de",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 631",
+   "locator": "kg-20251231.htm#block=631;char=417246",
+   "text": "For the Year Ended December 31, 2025 2024 | Cash flows from operating activities: | Net income (loss) 46,725 ( 1,291 ) | Add: Net loss from discontinued operations 2,813 \u2014 | Adjustments to reconcile net income to net cash flows from operating activities: | Other non-cash expenses (credit losses, depreciation, amortization, share-based compensation, leases) 281 129 | Interest in income of equity method investments ( 24 ) \u2014 | Net realized and unrealized investment gains ( 6,957 ) \u2014 | Gain on bargain purchase option ( 68,306 ) \u2014 | Foreign exchange and other losses 1,723 \u2014 | Changes in assets \u2013 (increase) decrease: | Reinsurance balances receivable, net 9,911 \u2014 | Reinsurance recoverable on unpaid losses 2,628 \u2014 | Accrued investment income ( 836 ) \u2014 | Funds withheld receivable ( 158 ) \u2014 | Other assets ( 1,456 ) 1,465 | Changes in liabilities \u2013 increase (decrease): | Reserve for loss and loss adjustment expenses ( 54,284 ) \u2014 | Unearned premiums ( 6,516 ) \u2014 | Accrued expenses and other liabilities ( 18,736 ) ( 1,570 ) | Net cash used in continuing operations ( 93,192 ) ( 1,267 ) | Net cash used in discontinued operations ( 2,949 ) \u2014 | Net cash used in operating activities ( 96,141 ) ( 1,267 ) | Cash flows from investing activities: | Purchases of fixed maturities ( 95,614 ) \u2014 | Purchases of other investments ( 9,529 ) \u2014 | Purchases of equity method investments ( 1,075 ) \u2014 | Proceeds from sales of fixed maturities 62,788 \u2014 | Proceeds from maturities, paydowns and calls of fixed matur",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-df34bdd89d",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 80",
+   "locator": "kg-20251231.htm#block=80;char=50307",
+   "text": "This includes losses arising from inadequate loss reserves, losses from larger than expected non-catastrophe current accident year losses, and catastrophe losses that exceed our expectation or our reinsurance limits. Maiden Reinsurance is not engaged in active reinsurance underwriting on prospective risks and as a result our insurance risk from premiums is immaterial; \u2022 Investment risk - the risk of loss in our investment portfolio potentially caused by fluctuations in interest rates, credit spreads, foreign exchange rates and inflation on both assets and liabilities; \u2022 Liquidity risk - the risk that the group does not have sufficient unrestricted or liquid funds to pay losses or meet contractual obligations as they become due; and \u2022 Operational risk - the risk of loss from inadequate or failed internal processes, people, systems and/or external events (i.e.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-4f040f2e78",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 678",
+   "locator": "kg-20251231.htm#block=678;char=453765",
+   "text": "The VOBA asset reflects the expected profit or loss embedded in the unearned premium carried at the closing date and will be amortized over the earning pattern of the unearned premium reserve. The fair value of VOBA was determined after taking into consideration certain key assumptions, including the estimated cost of capital, investment yield, loss ratio and related expenses. Please see details for the VOBA in Note 17. Business Combination in the Notes to the Consolidated Financial Statements in this Form 10-K which is recorded as part of Intangible Assets on the Consolidated Balance Sheets. \u2022 Fair value adjustment to historical loss reserves and LAE and reinsurance recoverable on unpaid losses: The adjustment to record the estimated fair value of the reserve for loss and LAE and reinsurance recoverable on unpaid losses that were acquired under the Combination.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-320e8341a1",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 395",
+   "locator": "kg-20251231.htm#block=395;char=294147",
+   "text": "The default factors are based on a model developed by a major rating agency. The default analysis considers both current and forecasted economic conditions in the determination of the credit loss allowance. The Company records credit loss expenses for reinsurance recoverable in net incurred losses and LAE in the consolidated statements of income. Any adjustment to the allowance for expected credit losses is recognized in the period in which it is determined. Write-offs of reinsurance recoverable balances, together with associated allowances for expected credit losses, are recognized in the period in which balances are deemed uncollectible. The Company does not have a history of significant write-offs.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-013fe147e1",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 401",
+   "locator": "kg-20251231.htm#block=401;char=298858",
+   "text": "The adjustment to record the estimated fair value of the reserve for loss and LAE and reinsurance recoverable on unpaid losses that were acquired under the Combination. This amount reflects a decrease to adjust to the present value of loss and LAE and reinsurance recoverable based on estimated payout patterns, partially offset by an increase in net loss and LAE to the estimated market-based risk margin. The risk margin represents the estimated cost of capital required by a market participant to assume the net loss and LAE. The fair value of the net reserve for loss and LAE was determined using certain key assumptions, including the estimated cost of capital and investment yield. This is amortized based on the claims settlement and timing of reinsurance recovery payments. Please see details for the fair value discount on reserves and recoverables in Note 17.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-64b254cb59",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 373",
+   "locator": "kg-20251231.htm#block=373;char=276537",
+   "text": "While there can be no assurance that any of the above assumptions will prove to be correct, we believe that this process represents a realistic and appropriate basis for estimating the reserve for loss and LAE. Loss emergence factors and expected loss ratios used in the reserving process are based on a blend of our own direct experience, cedant experience and industry benchmarks, when appropriate. The benchmarks selected were those that we believe are most similar to our underwriting business. Factors Creating Uncertainty in the Estimation of the Reserve for Loss and LAE: While management does not include an explicit or implicit provision for uncertainty in its reserve for loss and LAE, certain of the Company\u2019s business lines are by their nature subject to additional uncertainties, which are discussed in detail below.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-75064a5d87",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 691",
+   "locator": "kg-20251231.htm#block=691;char=463024",
+   "text": "A valuation allowance is recorded if it is more likely than not that some or all of a deferred tax asset may not be realized. The Company considers future taxable income and feasible tax planning strategies in assessing the need for a valuation allowance. In the event the Company determines that it will not be able to realize all or part of its deferred income tax assets in the future, an adjustment to the deferred income tax assets would be charged to income in the period in which such determination is made. In addition, if the Company subsequently assesses that the valuation allowance is no longer needed, a benefit would be recorded to income in the period in which such determination is made. U.S. GAAP allows for the recognition of tax benefits of uncertain tax positions only where the position is more likely than not to be sustained assuming examination by tax authorities.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-10d6654259",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 400",
+   "locator": "kg-20251231.htm#block=400;char=298065",
+   "text": "The VOBA asset reflects the expected profit or loss embedded in the unearned premium carried at the closing date and will be amortized over the earning pattern of the unearned premium reserve. The fair value of VOBA was determined after taking into consideration certain key assumptions, including the estimated cost of capital, investment yield, loss ratio and related expenses. Please see details for the VOBA in Note 17. Business Combination in the Notes to the Consolidated Financial Statements included under Item 8. \" Financial Statements and Supplementary Data\" of this Annual Report on Form 10-K which is recorded as part of Intangible Assets on the Consolidated Balance Sheets. \u2022 Fair value adjustment to historical loss reserves and LAE and reinsurance recoverable on unpaid losses:",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-491e4d6a68",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 652",
+   "locator": "kg-20251231.htm#block=652;char=433052",
+   "text": "and the determination of an allowance for estimated credit losses on certain types of financial instruments which requires consideration of a broader range of reasonable and supportable information to inform credit loss estimates. Other estimates include the fair value adjustment to historical loss reserves and LAE and reinsurance recoverable on unpaid losses and the value of business acquired (\"VOBA\"), both of which are discussed in Note 17. Business Combination. Short-term investments - These investments are comprised of securities due to mature within one year of the date of purchase. The Company held no short-term investments as at December 31, 2025 and 2024. Equity securities - Equity securities currently include privately held common and preferred stocks.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-d369989e66",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 300",
+   "locator": "kg-20251231.htm#block=300;char=222304",
+   "text": "In October 2021, the OECD/G20 Inclusive Framework (\"Inclusive Framework\") released a statement agreeing a two-pillar solution to address the tax challenges arising from the digital economy. In December 2021, the OECD issued Pillar Two model rules for domestic implementation of the global minimum tax (the \u201cGloBE Rules\u201d), which consist of (1) an Income Inclusion Rule (\u201cIIR\u201d), which imposes top-up tax on a parent entity in respect of the low-taxed income of a constituent entity within that parent entity\u2019s group; and (2) an Undertaxed Profits Rule (\u201cUTPR\u201d), which denies deductions or requires an equivalent adjustment to the extent the low-taxed income of a constituent entity is not subject to tax under an IIR.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 1,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001628280-26-017506 10-K 2026-03-13"
+     ],
+     "excluded_count": 5,
+     "excluded_sample": [
+      [
+       "0001628280-26-071710",
+       "10-Q",
+       "2026-11-06",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-054606",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ],
+   "html_fallback": []
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001104659-25-076249",
+     "8-K",
+     "2025-08-11",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001628280-26-017506",
+     "10-K",
+     "2026-03-13",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-75ffd79a46",
+     "score": 37,
+     "accession": "0001628280-26-017506",
+     "block": 617,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8b97a227e1",
+     "score": 28,
+     "accession": "0001628280-26-017506",
+     "block": 619,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a8e181a2de",
+     "score": 25,
+     "accession": "0001628280-26-017506",
+     "block": 631,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-df34bdd89d",
+     "score": 17,
+     "accession": "0001628280-26-017506",
+     "block": 80,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4f040f2e78",
+     "score": 14,
+     "accession": "0001628280-26-017506",
+     "block": 678,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-320e8341a1",
+     "score": 13,
+     "accession": "0001628280-26-017506",
+     "block": 395,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-013fe147e1",
+     "score": 13,
+     "accession": "0001628280-26-017506",
+     "block": 401,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-64b254cb59",
+     "score": 11,
+     "accession": "0001628280-26-017506",
+     "block": 373,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-75064a5d87",
+     "score": 11,
+     "accession": "0001628280-26-017506",
+     "block": 691,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-10d6654259",
+     "score": 9,
+     "accession": "0001628280-26-017506",
+     "block": 400,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-491e4d6a68",
+     "score": 9,
+     "accession": "0001628280-26-017506",
+     "block": 652,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d369989e66",
+     "score": 7,
+     "accession": "0001628280-26-017506",
+     "block": 300,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 10
+ }
+}

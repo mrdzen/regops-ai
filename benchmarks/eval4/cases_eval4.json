@@ -1,0 +1,665 @@
+{
+ "_note": "Eval4 inputs (unseen; SPEC-004). Positives: next pool items after index 57 skipping used companies; controls: seeded sample (controls.json). Fixed before any system run; code frozen in freeze.json (tag eval4-freeze).",
+ "cases": [
+  {
+   "case_id": "E50",
+   "cik": "0000907471",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 59,
+    "item402_8k": "0000907471-25-000071",
+    "period_rule": "FY2022-FY2024 and interim periods to 2024-12-31 named; FY ends September; three months (Q1 FY2025)"
+   }
+  },
+  {
+   "case_id": "E51",
+   "cik": "0002018064",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 60,
+    "item402_8k": "0001193125-25-085811",
+    "period_rule": "predecessor (Informa Tech Digital Businesses) statements to 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E52",
+   "cik": "0001445815",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 62,
+    "item402_8k": "0001493152-25-001891",
+    "period_rule": "FY2022 and FY2023 named (re-audit); latest = FY2023"
+   }
+  },
+  {
+   "case_id": "E53",
+   "cik": "0001527728",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-07-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 64,
+    "item402_8k": "0001731122-25-000248",
+    "period_rule": "Q3 FY2024, FY ended 2024-06-30 and Q1 FY2025 named; FY ends June; three months (Q1 FY2025)"
+   }
+  },
+  {
+   "case_id": "E54",
+   "cik": "0001906133",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 66,
+    "item402_8k": "0001477932-25-004246",
+    "period_rule": "10-Q for 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E55",
+   "cik": "0001892292",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 68,
+    "item402_8k": "0001213900-25-075760",
+    "period_rule": "FY ended 2024-04-30 and 10-Qs to 2025-01-31 named; FY ends April; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E56",
+   "cik": "0001845149",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 69,
+    "item402_8k": "0001104659-25-007258",
+    "period_rule": "three and nine months to 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E57",
+   "cik": "0001069183",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 70,
+    "item402_8k": "0001069183-25-000074",
+    "period_rule": "FY2024 and quarters ended 2024-03-31 and 2024-09-30 named; latest = FY2024"
+   }
+  },
+  {
+   "case_id": "E58",
+   "cik": "0001414953",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 72,
+    "item402_8k": "0001477932-25-001708",
+    "period_rule": "three and nine months to 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E59",
+   "cik": "0001802156",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 73,
+    "item402_8k": "0001193125-25-053936",
+    "period_rule": "FY2023 named"
+   }
+  },
+  {
+   "case_id": "E60",
+   "cik": "0001004989",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 75,
+    "item402_8k": "0001437749-25-022831",
+    "period_rule": "FY2023, FY2024 and 2024 interim periods named; latest = FY2024"
+   }
+  },
+  {
+   "case_id": "E61",
+   "cik": "0001787518",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 76,
+    "item402_8k": "0001213900-25-001731",
+    "period_rule": "quarters to 2024-06-30 named; FY then ended September; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E62",
+   "cik": "0001383088",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 78,
+    "item402_8k": "0001477932-25-004991",
+    "period_rule": "10-Q for 2024-12-31 named; FY ends September; three months (Q1 FY2025)"
+   }
+  },
+  {
+   "case_id": "E63",
+   "cik": "0001404281",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 79,
+    "item402_8k": "0001193125-25-180820",
+    "period_rule": "FY2023, FY2024, 2024 10-Qs and Q1 2025 named; latest = Q1 2025"
+   }
+  },
+  {
+   "case_id": "E64",
+   "cik": "0001342936",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 80,
+    "item402_8k": "0001376474-25-000509",
+    "period_rule": "10-KT for the transition period ended 2024-06-30 named (previous 10-K ended 2023-12-31)"
+   }
+  },
+  {
+   "case_id": "E65",
+   "cik": "0001141197",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 82,
+    "item402_8k": "0001654954-25-003701",
+    "period_rule": "FY2022 and FY2023 named; latest = FY2023"
+   }
+  },
+  {
+   "case_id": "E66",
+   "cik": "0002032966",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-07-29"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 83,
+    "item402_8k": "0001013762-25-002970",
+    "period_rule": "predecessor period 2024-01-01 to 2024-07-29 named"
+   }
+  },
+  {
+   "case_id": "E67",
+   "cik": "0001992243",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 84,
+    "item402_8k": "0001213900-25-077935",
+    "period_rule": "three months to 2025-03-31 named"
+   }
+  },
+  {
+   "case_id": "E68",
+   "cik": "0000716634",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 85,
+    "item402_8k": "0000716634-25-000002",
+    "period_rule": "quarters ended 2024-06-30 and 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E69",
+   "cik": "0001175151",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 86,
+    "item402_8k": "0001104659-25-029887",
+    "period_rule": "FY2023 and quarters of 2023 and 2024 named; latest = nine months to 2024-09-30"
+   }
+  },
+  {
+   "case_id": "E70",
+   "cik": "0001721741",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 87,
+    "item402_8k": "0001628280-25-021079",
+    "period_rule": "FY2024 named"
+   }
+  },
+  {
+   "case_id": "E71",
+   "cik": "0001816017",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 88,
+    "item402_8k": "0000950170-25-050831",
+    "period_rule": "FY2024 named (10-K filed without the auditor's report)"
+   }
+  },
+  {
+   "case_id": "E72",
+   "cik": "0000874761",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 89,
+    "item402_8k": "0000950103-25-003226",
+    "period_rule": "second and third quarters of 2024 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E73",
+   "cik": "0001501756",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 90,
+    "item402_8k": "0001193125-25-068759",
+    "period_rule": "FY2022, FY2023 and quarterly periods in 2023 and 2024 named; latest = nine months to 2024-09-30"
+   }
+  },
+  {
+   "case_id": "E74",
+   "cik": "0000845385",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 91,
+    "item402_8k": "0001213900-25-003402",
+    "period_rule": "FY2023 named"
+   }
+  },
+  {
+   "case_id": "E75",
+   "cik": "0002055116",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 92,
+    "item402_8k": "0001104659-25-076249",
+    "period_rule": "predecessor Kestrel Group, LLC FY2023 and FY2024 named; latest = FY2024"
+   }
+  },
+  {
+   "case_id": "E76",
+   "cik": "0001711786",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 93,
+    "item402_8k": "0001013762-25-002271",
+    "period_rule": "FY2023 and interim periods to 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E77",
+   "cik": "0001058811",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 94,
+    "item402_8k": "0001058811-25-000008",
+    "period_rule": "six months to 2024-06-30, six months to 2024-10-31 and nine months to 2025-01-31 named; FY changed to end April; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E78",
+   "cik": "0001437958",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 95,
+    "item402_8k": "0001437958-25-000056",
+    "period_rule": "FY2023 and interim periods to 2024-09-30 named; nine months YTD"
+   }
+  },
+  {
+   "case_id": "E79",
+   "cik": "0001857855",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "eval/candidate_pool.json",
+    "pool_index": 96,
+    "item402_8k": "0001641172-25-014577",
+    "period_rule": "FY2023 statements in the FY2024 10-K named (filed without the auditor's report)"
+   }
+  },
+  {
+   "case_id": "C14",
+   "cik": "0001176309",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C15",
+   "cik": "0001378590",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C16",
+   "cik": "0001623925",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C17",
+   "cik": "0001546853",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-11-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C18",
+   "cik": "0001717307",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C19",
+   "cik": "0001534969",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C20",
+   "cik": "0001718512",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-12-31",
+    "end": "2024-12-28"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  },
+  {
+   "case_id": "C21",
+   "cik": "0000038777",
+   "concept_hint": "net income (loss)",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "as_of": "2026-06-30",
+   "selection": {
+    "source": "benchmarks/eval4/controls.json"
+   }
+  }
+ ]
+}

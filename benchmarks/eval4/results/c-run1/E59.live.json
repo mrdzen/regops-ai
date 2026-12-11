@@ -1,0 +1,262 @@
+{
+ "case_id": "E59",
+ "run_id": "E59-0d440551516b",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E59:0000950170-24-024250->0000950170-25-039541",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-903000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-24-024250",
+   "form": "10-K",
+   "filed": "2024-03-04"
+  },
+  "revised": {
+   "value": "-4001000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-039541",
+   "form": "10-K",
+   "filed": "2025-03-14"
+  },
+  "delta": "-3098000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-e06df2efeb",
+  "ev-f77eec1d9b",
+  "ev-91887da0e2"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 6",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The corrected 2023 net loss is supported by the revised 2025 filing, which presents the year ended December 31, 2023 as corrected in the statement of operations.",
+    "evidence_ids": [
+     "ev-e06df2efeb"
+    ],
+    "quote": "Net loss ( 1,713 ( 4,730 ( 6,443 | Less: Net loss attributable to noncontrolling interests ( 810 ( 1,632 ( 2,442 | Net loss attributable to Xponential Fitness, Inc. ( 903 ( 3,098 ( 4,001",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No filing text in the evidence explicitly explains why the 2023 net income (loss) figure changed.",
+   "No narrative disclosure ties the correction specifically to net income (loss) rather than only to related operating line-item adjustments."
+  ],
+  "model_limitations": [
+   "Cause not disclosed in the provided evidence.",
+   "The evidence supports the corrected amount, but not the reason for the correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e06df2efeb",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 535",
+   "locator": "xpof-20241231.htm#block=535;char=370723",
+   "text": "Consolidated Statement of Operations Year Ended December 31, 2023 | As Previously Reported Adjustments Reference As Corrected | Revenue, net: | Franchise revenue 143,615 ( 368 B, F1 143,247 | Merchandise revenue 34,146 ( 871 E2, C 33,275 | Other service revenue 57,153 516 D1, C 57,669 | Total revenue, net 318,660 ( 723 317,937 | Operating costs and expenses: | Costs of product revenue 57,979 2,352 F4, E2, F5, F8, C, F7 60,331 | Costs of franchise and service revenue 15,911 74 F10 15,985 | Selling, general and administrative expenses 166,828 2,035 F3, F6, A, F10, F2 168,863 | Impairment of goodwill and other assets 16,667 83 F5 16,750 | Acquisition and transaction expenses (income) ( 17,964 ( 500 C ( 18,464 | Total operating costs and expenses 278,987 4,044 283,031 | Operating income (loss) 39,673 ( 4,767 34,906 | Loss before income taxes ( 642 ( 4,767 ( 5,409 | Income taxes (benefits) 1,071 ( 37 F1 1,034 | Net loss ( 1,713 ( 4,730 ( 6,443 | Less: Net loss attributable to noncontrolling interests ( 810 ( 1,632 ( 2,442 | Net loss attributable to Xponential Fitness, Inc. ( 903 ( 3,098 ( 4,001 | Net income (loss) per share of Class A common stock: | Basic 1.18 ( 0.10 1.08 | Diluted ( 0.44 ( 0.08 ( 0.52",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-f77eec1d9b",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 539",
+   "locator": "xpof-20241231.htm#block=539;char=370989",
+   "text": "Consolidated Statement of Cash Flows Year Ended December 31, 2023 | As Previously Reported Adjustments As Corrected | Cash flows from operating activities: | Net loss ( 1,713 ( 4,730 ( 6,443 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Amortization of right-of-use assets 13,005 306 13,311 | Bad debt expense 2,232 218 2,450 | Impairment of goodwill and other assets 16,667 83 16,750 | Changes in assets and liabilities, net of effect of acquisitions: \u2014 | Accounts receivable ( 7,738 388 ( 7,350 | Inventories ( 3,525 ( 435 ( 3,960 | Prepaid expenses and other current assets 438 ( 131 307 | Operating lease liabilities ( 9,049 ( 276 ( 9,325 | Deferred costs ( 5,440 ( 272 ( 5,712 | Accounts payable 1,390 ( 501 889 | Accrued expenses 1,959 2,908 4,867 | Other current liabilities 2,896 4,186 7,082 | Deferred revenue 7,287 ( 267 7,020 | Other liabilities 1,677 ( 4,186 ( 2,509 | Net cash provided by operating activities 35,422 ( 2,709 32,713 | Cash flows from investing activities: | Acquisition of businesses ( 3,467 900 ( 2,567 | Net cash used in investing activities ( 12,589 900 ( 11,689 | Cash flows from financing activities: | Payments for distributions to Pre-IPO LLC Members ( 12,901 660 ( 12,241 | Payment received from shareholder 8,062 1,149 9,211 | Net cash provided by (used in) financing activities ( 23,109 1,809 ( 21,300",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-91887da0e2",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K table block 537",
+   "locator": "xpof-20241231.htm#block=537;char=370856",
+   "text": "Consolidated Statement of Changes to Stockholders' Equity (Deficit) As Previously Reported | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 505,186 ( 16,369 ( 641,903 ( 53,284 ( 208,062 | Net loss \u2014 \u2014 ( 903 ( 810 ( 1,713 | Conversion of Class B shares to Class A shares 10,571 \u2014 \u2014 ( 10,571 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 12,901 ( 12,901 | Payment received from shareholder \u2014 8,062 \u2014 \u2014 8,062 | Balance at December 31, 2023 521,998 ( 15,426 ( 630,127 ( 77,547 ( 202,794 | Adjustments | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 ( 313 ( 1,162 ( 954 ( 1,387 ( 3,816 | Net loss \u2014 \u2014 ( 3,098 ( 1,632 ( 4,730 | Conversion of Class B shares to Class A shares ( 378 \u2014 \u2014 378 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 660 660 | Payment received from shareholder \u2014 1,148 \u2014 \u2014 1,148 | Balance at December 31, 2023 ( 691 ( 14 ( 4,052 ( 1,981 ( 6,738 | As Corrected | Additional Paid-In Capital Receivable from Member/ Shareholder Accumulated Deficit Noncontrolling interests Total Equity (Deficit) | Balance at December 31, 2022 504,873 ( 17,531 ( 642,857 ( 54,671 ( 211,878 | Net loss \u2014 \u2014 ( 4,001 ( 2,442 ( 6,443 | Conversion of Class B shares to Class A shares 10,193 \u2014 \u2014 ( 10,193 \u2014 | Distributions paid to Pre-IPO LLC Members \u2014 \u2014 \u2014 ( 12,241 ( 12",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-f1de56b439",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 443",
+   "locator": "xpof-20241231.htm#block=443;char=315603",
+   "text": "Impairment of goodwill and other assets was $16.8 million in the year ended December 31, 2023 compared to $3.7 million in the year ended December 31, 2022, an increase of $13.1 million, or 358%. The increase was primarily related to an increase in goodwill impairment of $3.4 million, impairment of franchise agreement intangible asset net of reacquired franchise right of $7.2 million upon acquisition of 14 Rumble studios in the year ended December 31, 2023, and an aggregate $2.2 million of impairment of reacquired franchise rights and property and equipment related to the Rumble held for sale studios in the year ended December 31, 2023. Depreciation and amortization. Depreciation and amortization expense was $16.9 million in the year ended December 31, 2023 compared to $15.3 million in the year ended December 31, 2022, an increase of $1.6 million, or 10%.",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  },
+  {
+   "evidence_id": "ev-e7120ab7e5",
+   "accession": "0000950170-25-039541",
+   "url": "https://www.sec.gov/Archives/edgar/data/1802156/000095017025039541/xpof-20241231.htm",
+   "filed": "2025-03-14",
+   "section": "10-K text block 441",
+   "locator": "xpof-20241231.htm#block=441;char=314046",
+   "text": "Selling, general and administrative expenses were $168.9 million in the year ended December 31, 2023, compared to $126.3 million in the year ended December 31, 2022, an increase of $42.6 million, or 34%. The increase was primarily attributable to restructuring and related charges of $15.3 million in the year ended December 31, 2023; an increase in salaries and wages of $19.0 million related to higher average number of company-owned transition studios; an increase in occupancy expenses of $9.5 million primarily related to company-owned transition studios; increase in financial transaction fees and related expenses of $8.2 million primarily related to expenses incurred in completed and terminated financing transactions; increase in bad debt expenses of $3.2 million; increase in marketing and promotion expense of $2.1 million;",
+   "sha256": "8c3e49bb1b9f6aec92d94658f968f1ba3a6dcc2373f737cd405d2ed0093075c2"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 50804,
+  "output_tokens": 611,
+  "cost_usd": "0.04085250",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-f1de56b439",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-e7120ab7e5",
+    "cycle": 6,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0000950170-24-024250"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-039541",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "as corrected",
+      "correction"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-039541",
+     "terms": [
+      "net income (loss)",
+      "previously reported",
+      "adjustments",
+      "reference"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-039541",
+     "document": "xpof-20241231.htm",
+     "terms": [
+      "net loss",
+      "as previously reported",
+      "as corrected",
+      "2023"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-039541",
+     "document": "xpof-20241231.htm",
+     "terms": [
+      "impairment of goodwill",
+      "net loss",
+      "2023",
+      "increase"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-039541",
+     "document": "xpof-20241231.htm",
+     "terms": [
+      "goodwill impairment",
+      "other assets",
+      "increase",
+      "2023 compared to"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 6,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000950170-25-039541",
+       "document": "xpof-20241231.htm",
+       "block": 443
+      },
+      {
+       "accession": "0000950170-25-039541",
+       "document": "xpof-20241231.htm",
+       "block": 441
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.594
+}

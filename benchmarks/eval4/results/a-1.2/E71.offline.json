@@ -1,0 +1,1101 @@
+{
+ "report": {
+  "case_id": "E71",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:17:02+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E71:0000950170-25-047695->0001193125-26-116169",
+  "confirming_evidence_ids": [
+   "ev-f56c55d2d2"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E71:0000950170-25-047695->0001193125-26-116169",
+   "case_id": "E71",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001816017",
+    "entity": "SPIRE GLOBAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-102818000",
+    "raw_value": "-102818000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-047695",
+     "form": "10-K",
+     "filed": "2025-03-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231_htm.xml",
+     "locator": "xbrl:spir-20241231_htm.xml#F_7dadcbbd-abe8-4eb5-9902-427d030c97c3",
+     "sha256": "fa8745f8164d500b7c653d946328e6d4303053b3368520056f00b1f9dc7d4728",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001816017",
+    "entity": "SPIRE GLOBAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-103359000",
+    "raw_value": "-103359000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-116169",
+     "form": "10-K",
+     "filed": "2026-03-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+     "locator": "xbrl:spir-20251231_htm.xml#F_2a2b5bd9-1e45-4678-840d-8a723c08c5bb",
+     "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-541000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001193125-26-116169"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047695",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-047695:None",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-051157",
+    "form": "10-K/A",
+    "filed": "2025-04-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-051157:None",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-116169:None",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-152898",
+    "form": "DEF 14A",
+    "filed": "2026-04-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-152898:CY2024",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047695",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-047695:None",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-051157",
+    "form": "10-K/A",
+    "filed": "2025-04-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-051157:None",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001816017.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-116169:CY2024",
+    "sha256": "be5577f555aaa0fab28470c267768db121cf58f61944122f52b4bb82da313086",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047695",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_7dadcbbd-abe8-4eb5-9902-427d030c97c3",
+    "sha256": "fa8745f8164d500b7c653d946328e6d4303053b3368520056f00b1f9dc7d4728",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047695",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_0a83d58e-af4e-42c6-b08c-ff7fb59d4dac",
+    "sha256": "fa8745f8164d500b7c653d946328e6d4303053b3368520056f00b1f9dc7d4728",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047695",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_37c22f74-752d-48b1-9b76-2507e07e11d5",
+    "sha256": "fa8745f8164d500b7c653d946328e6d4303053b3368520056f00b1f9dc7d4728",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-051157",
+    "form": "10-K/A",
+    "filed": "2025-04-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025051157/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_3f6227b3-80df-4a23-82ce-f539b448d03f",
+    "sha256": "96181c47cb0aaa8b8d031f2bcb4c96945d4203197d84c023c701c8684734e1f6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-051157",
+    "form": "10-K/A",
+    "filed": "2025-04-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025051157/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_2f5be3a1-fcc1-4845-98b5-94f2821c6304",
+    "sha256": "96181c47cb0aaa8b8d031f2bcb4c96945d4203197d84c023c701c8684734e1f6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-051157",
+    "form": "10-K/A",
+    "filed": "2025-04-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025051157/spir-20241231_htm.xml",
+    "locator": "xbrl:spir-20241231_htm.xml#F_81bf9c8f-b49f-47c8-85f4-f4e3ebfdae54",
+    "sha256": "96181c47cb0aaa8b8d031f2bcb4c96945d4203197d84c023c701c8684734e1f6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_2a2b5bd9-1e45-4678-840d-8a723c08c5bb",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_746d9368-f83a-42d7-af90-ae1fcb80f2a6",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-102818000",
+   "raw_value": "-102818000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_8876d4b1-b86a-4aec-8467-19b54282d7a7[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-541000",
+   "raw_value": "-541000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_b328540c-054e-46e4-9dee-520617e61a7e[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_84987047-c4d4-4d35-b186-a973aaf1d5cc[srt:RestatementAxis=spir:RevisedMember]",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001816017",
+   "entity": "SPIRE GLOBAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-103359000",
+   "raw_value": "-103359000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-116169",
+    "form": "10-K",
+    "filed": "2026-03-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231_htm.xml",
+    "locator": "xbrl:spir-20251231_htm.xml#F_a1ca5adc-2792-4ab4-864c-de75f742946b",
+    "sha256": "52b92de2c315f992fddb78bf04e463c30f55a4f4bdd76152f6d6f1f094960400",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-01a3866232",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 506",
+   "locator": "spir-20251231.htm#block=506;char=315011",
+   "text": "Year Ended December 31, | 2025 2024 | Numerator: | Net income (loss) 51,305 ( 103,359 | Income allocated to participating Securities Purchase Agreement Warrants ( 111 \u2014 | Basic net income (loss) attributable to common stockholders 51,194 ( 103,359 | Removal of mark-to-market adjustment for 2022 Blue Torch Warrants ( 1,472 \u2014 | Removal of mark-to-market adjustment for 2023 Blue Torch Warrants ( 2,135 \u2014 | Adjustment to income allocated to participating Securities Purchase Agreement Warrants ( 6 \u2014 | Dilutive net income (loss) attributable to common stockholders 47,581 ( 103,359 | Denominator: | Weighted-average Class A common stock outstanding - basic 30,910,259 24,159,770 | Effect of dilutive securities: | Stock Options 91,944 \u2014 | RSUs 715,953 \u2014 | 2022 Blue Torch Warrants 98,339 \u2014 | 2023 Blue Torch Warrants 134,355 \u2014 | Weighted-average Class A common stock outstanding - diluted 31,950,850 24,159,770 | Class A common stock: | Net income (loss) per share - basic 1.66 ( 4.28 | Net income (loss) per share - diluted 1.49 ( 4.28",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-0b93cf0604",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 312",
+   "locator": "spir-20251231.htm#block=312;char=209742",
+   "text": "Year Ended December 31, | 2025 2024 | Cash flows from operating activities | Net income (loss) 51,305 ( 103,359 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Depreciation and amortization 12,405 21,729 | Stock-based compensation 18,702 19,990 | Amortization of operating lease right-of-use assets 3,084 4,843 | Change in fair value of warrant liabilities ( 3,193 5,254 | Change in fair value of contingent earnout liability ( 1,455 1,235 | Issuance of stock warrants \u2014 2,399 | Loss on decommissioned satellites and disposal of assets 9,281 4,023 | Loss on extinguishment of debt 12,008 \u2014 | Gain on sale of a business ( 154,305 \u2014 | Transaction costs on sale of a business ( 23,744 \u2014 | Other, net 2,349 4,199 | Changes in operating assets and liabilities: | Accounts receivable, net 8,915 ( 5,034 | Contract assets ( 846 3,119 | Other current assets ( 2,936 12,445 | Other long-term assets 1,361 1,954 | Accounts payable 1,607 2,649 | Contract liabilities 2,899 2,748 | Other accrued expenses 5,117 8,073 | Operating lease liabilities ( 2,375 ( 4,720 | Other long-term liabilities ( 8 \u2014 | Net cash used in operating activities ( 59,829 ( 18,453 | Cash flows from investing activities | Purchases of short-term investments ( 120,479 ( 30,147 | Maturities of short-term investments 65,500 42,497 | Purchase of property and equipment ( 32,776 ( 26,581 | Proceeds from sale of a business, net of cash 238,948 \u2014 | Net cash provided by (used in) investing activitie",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-f56c55d2d2",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 320",
+   "locator": "spir-20251231.htm#block=320;char=214112",
+   "text": "Year Ended December 31, 2024 | Consolidated Statements of Operations As Previously Reported Adjustments Revised | Cost of revenue 70,560 16 70,576 | Gross profit 39,891 ( 16 39,875 | Research and development 29,188 49 29,237 | Sales and marketing 22,220 476 22,696 | Total operating expenses 108,625 525 109,150 | Loss from operations ( 68,734 ( 541 ( 69,275 | Loss before income taxes ( 102,659 ( 541 ( 103,200 | Net loss ( 102,818 ( 541 ( 103,359 | Basic and diluted net loss per share ( 4.26 ( 0.02 ( 4.28",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-de07a9d4b5",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 325",
+   "locator": "spir-20251231.htm#block=325;char=215595",
+   "text": "Three Months Ended March 31, 2025 | Unaudited Condensed Consolidated Statements of Operations As Previously Reported Adjustments Revised | Cost of revenue 15,092 72 15,164 | Gross profit 8,784 ( 72 8,712 | Research and development 8,509 150 8,659 | Sales and marketing 4,735 796 5,531 | General and administrative 15,810 1,840 17,650 | Total operating expenses 34,214 2,786 37,000 | Loss from operations ( 25,430 ( 2,858 ( 28,288 | Loss before income taxes ( 20,663 ( 2,858 ( 23,521 | Net loss ( 20,657 ( 2,858 ( 23,515 | Loss per share: | Basic ( 0.77 ( 0.11 ( 0.88 | Diluted ( 0.77 ( 0.11 ( 0.88",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-99a62deacb",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 472",
+   "locator": "spir-20241231.htm#block=472;char=345624",
+   "text": "Examples of these types of expenses include accounting, legal and other professional fees associated with the financial restatement, the Transactions, and customer contract enforcement. \u2022 EBITDA. We define EBITDA as net income (loss), plus depreciation and amortization expense, plus interest expense, and plus the provision for (or minus benefit from) income taxes. \u2022 Adjusted EBITDA. We define Adjusted EBITDA as earnings before interest, taxes, depreciation and amortization, further adjusted for any loss on decommissioned satellites, change in fair value of warrant liabilities, change in fair value of contingent earnout liability, issuance of common stock warrants, other (expense) income, net, stock-based compensation, foreign exchange gain/loss, other acquisition accounting amortization, mergers and acquisition related expenses, and other unusual and infrequent costs.",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  },
+  {
+   "evidence_id": "ev-d8f163d68f",
+   "accession": "0000950170-25-051157",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025051157/spir-20241231.htm",
+   "filed": "2025-04-04",
+   "section": "10-K/A text block 475",
+   "locator": "spir-20241231.htm#block=475;char=348301",
+   "text": "Examples of these types of expenses include accounting, legal and other professional fees associated with the financial restatement, the Transactions, and customer contract enforcement. \u2022 EBITDA. We define EBITDA as net income (loss), plus depreciation and amortization expense, plus interest expense, and plus the provision for (or minus benefit from) income taxes. \u2022 Adjusted EBITDA. We define Adjusted EBITDA as earnings before interest, taxes, depreciation and amortization, further adjusted for any loss on decommissioned satellites, change in fair value of warrant liabilities, change in fair value of contingent earnout liability, issuance of common stock warrants, other (expense) income, net, stock-based compensation, foreign exchange gain/loss, other acquisition accounting amortization, mergers and acquisition related expenses, and other unusual and infrequent costs.",
+   "sha256": "299f2696807e4a20158f5bdfe6e28083145f70a24d24779e4c30e6af0a7523a0"
+  },
+  {
+   "evidence_id": "ev-136e38b0a2",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 257",
+   "locator": "spir-20251231.htm#block=257;char=179588",
+   "text": "Year Ended December 31, | (in thousands) 2025 2024 | Net income (loss) 51,305 (103,359 | Depreciation & amortization 12,405 21,729 | Interest, net 4,982 18,811 | Income tax provision 3,611 159 | EBITDA 72,303 (62,660 | Adjustments to EBITDA: | Gain on sale of a business (154,305 \u2014 | Loss on extinguishment of debt 12,008 \u2014 | Change in fair value of contingent earnout liability (1,455 1,235 | Change in fair value of warrant liabilities (3,193 5,254 | Issuance of stock warrants \u2014 2,399 | Foreign exchange (gain) loss (10,583 4,314 | Other expense, net 1,649 1,912 | Stock-based compensation 18,702 19,990 | Loss on decommissioned satellites and other assets write-offs 9,129 3,447 | Other unusual and infrequent costs 15,876 7,336 | Other acquisition accounting amortization 218 675 | Adjusted EBITDA (39,651 (16,098",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-0d09a5a2d7",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K text block 142",
+   "locator": "spir-20251231.htm#block=142;char=103486",
+   "text": "Our security measures or those of our third-party service providers could be insufficient or breached or otherwise fail as a result of third-party action, employee errors, technological limitations, defects, vulnerabilities in our offerings or those of our third-party service providers, malfeasance, or otherwise. Risks Relating to Financial and Accounting Matters Our current insurance does not protect us against all losses that we may experience, including, but not limited to, satellite related losses. Our business is subject to a number of risks and hazards, including adverse conditions that could result in damage to equipment, personal injury or death, monetary losses, and possible legal liability. Our current insurance does not protect us against all satellite-related losses that we may experience or against business interruption, loss or delay of revenue.",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-adcbd8e7ff",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K text block 525",
+   "locator": "spir-20251231.htm#block=525;char=326113",
+   "text": "controls to timely identify and account for the fair value of the contingent earnout liability, which resulted in an error in the fair value of the contingent earnout liability in, and the restatement of, the Company's previously issued unaudited condensed consolidated financial statements as of and for each of the interim periods ended September 30, 2021, March 31, 2022 and June 30, 2022 and the Company's consolidated financial statements as of and for the year ended December 31, 2021; and d. controls to appropriately identify and account for participating securities under the two-class method of determining and presenting net income (loss) per share, which resulted in a material audit adjustment to basic and diluted income (loss) per share for three months ended June 30, 2025.",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-7b573b148b",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 557",
+   "locator": "spir-20241231.htm#block=557;char=401022",
+   "text": "Years Ended December 31, | 2024 2023 | Cash flows from operating activities | Net loss ( 102,818 ( 77,558 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 21,729 18,228 | Stock-based compensation 19,449 12,978 | Amortization of operating lease right-of-use assets 4,843 2,928 | Amortization of debt issuance costs 4,500 2,337 | Change in fair value of warrant liabilities 5,254 1,597 | Change in fair value of contingent earnout liability 1,235 ( 129 | Issuance of stock warrants 2,399 \u2014 | Loss on decommissioned satellites and disposal of assets 4,023 1,024 | Other, net ( 301 ( 505 | Changes in operating assets and liabilities: | Accounts receivable, net ( 5,034 4,144 | Contract assets 3,119 ( 1,647 | Other current assets 12,445 ( 9,803 | Other long-term assets 1,954 1,680 | Accounts payable 2,649 1,371 | Accrued wages and benefits 937 ( 2,747 | Contract liabilities 2,748 13,693 | Other accrued expenses 7,136 ( 1,116 | Operating lease liabilities ( 4,720 ( 2,782 | Net cash used in operating activities ( 18,453 ( 36,307 | Cash flows from investing activities | Purchases of short-term investments ( 30,147 ( 40,116 | Maturities of short-term investments 42,497 52,500 | Purchase of property and equipment ( 26,581 ( 17,352 | Net cash used in investing activities ( 14,231 ( 4,968 | Cash flows from financing activities | Proceeds from Securities Purchase Agreements, net 37,881 \u2014 | Proceeds from long-term debt \u2014 19,886 | Proceed",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  },
+  {
+   "evidence_id": "ev-b851980030",
+   "accession": "0000950170-25-051157",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025051157/spir-20241231.htm",
+   "filed": "2025-04-04",
+   "section": "10-K/A table block 561",
+   "locator": "spir-20241231.htm#block=561;char=404352",
+   "text": "Years Ended December 31, | 2024 2023 | Cash flows from operating activities | Net loss ( 102,818 ( 77,558 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 21,729 18,228 | Stock-based compensation 19,449 12,978 | Amortization of operating lease right-of-use assets 4,843 2,928 | Amortization of debt issuance costs 4,500 2,337 | Change in fair value of warrant liabilities 5,254 1,597 | Change in fair value of contingent earnout liability 1,235 ( 129 | Issuance of stock warrants 2,399 \u2014 | Loss on decommissioned satellites and disposal of assets 4,023 1,024 | Other, net ( 301 ( 505 | Changes in operating assets and liabilities: | Accounts receivable, net ( 5,034 4,144 | Contract assets 3,119 ( 1,647 | Other current assets 12,445 ( 9,803 | Other long-term assets 1,954 1,680 | Accounts payable 2,649 1,371 | Accrued wages and benefits 937 ( 2,747 | Contract liabilities 2,748 13,693 | Other accrued expenses 7,136 ( 1,116 | Operating lease liabilities ( 4,720 ( 2,782 | Net cash used in operating activities ( 18,453 ( 36,307 | Cash flows from investing activities | Purchases of short-term investments ( 30,147 ( 40,116 | Maturities of short-term investments 42,497 52,500 | Purchase of property and equipment ( 26,581 ( 17,352 | Net cash used in investing activities ( 14,231 ( 4,968 | Cash flows from financing activities | Proceeds from Securities Purchase Agreements, net 37,881 \u2014 | Proceeds from long-term debt \u2014 19,886 | Proceed",
+   "sha256": "299f2696807e4a20158f5bdfe6e28083145f70a24d24779e4c30e6af0a7523a0"
+  },
+  {
+   "evidence_id": "ev-b30f73c637",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K text block 317",
+   "locator": "spir-20251231.htm#block=317;char=213157",
+   "text": "This also resulted in an understatement of additional paid-in capital at December 31, 2024. The Company evaluated the error and concluded that it was not material to the previously issued financial statements. However, the Company has elected to correct the error by revising the annual financial statements as of and for the year ended December 31, 2024 in this Annual Report on Form 10-K. This error had no impact on the consolidated statements of changes in stockholders\u2019 equity or statements of comprehensive loss for the year ended December 31, 2024, other than the impact to net loss for the period. The error also had no impact on total cash flows from operating, investing, or financing activities for the year ended December 31, 2024. 59 Spire Global, Inc.",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 7,
+    "filing_xbrl": 12
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000950170-25-047695 10-K 2025-03-31",
+      "0000950170-25-051157 10-K/A 2025-04-04",
+      "0001193125-26-116169 10-K 2026-03-19"
+     ],
+     "excluded_count": 31,
+     "excluded_sample": [
+      [
+       "0001628280-26-072823",
+       "10-Q",
+       "2026-11-10",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-347865",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-25-047695",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-051157",
+     "10-K/A",
+     "2025-04-04",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-050831",
+     "8-K",
+     "2025-04-04",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-26-116169",
+     "10-K",
+     "2026-03-19",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-01a3866232",
+     "score": 25,
+     "accession": "0001193125-26-116169",
+     "block": 506,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0b93cf0604",
+     "score": 15,
+     "accession": "0001193125-26-116169",
+     "block": 312,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f56c55d2d2",
+     "score": 14,
+     "accession": "0001193125-26-116169",
+     "block": 320,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-de07a9d4b5",
+     "score": 14,
+     "accession": "0001193125-26-116169",
+     "block": 325,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-99a62deacb",
+     "score": 13,
+     "accession": "0000950170-25-047695",
+     "block": 472,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d8f163d68f",
+     "score": 13,
+     "accession": "0000950170-25-051157",
+     "block": 475,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-136e38b0a2",
+     "score": 13,
+     "accession": "0001193125-26-116169",
+     "block": 257,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0d09a5a2d7",
+     "score": 11,
+     "accession": "0001193125-26-116169",
+     "block": 142,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-adcbd8e7ff",
+     "score": 11,
+     "accession": "0001193125-26-116169",
+     "block": 525,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7b573b148b",
+     "score": 9,
+     "accession": "0000950170-25-047695",
+     "block": 557,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b851980030",
+     "score": 9,
+     "accession": "0000950170-25-051157",
+     "block": 561,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b30f73c637",
+     "score": 9,
+     "accession": "0001193125-26-116169",
+     "block": 317,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 12
+ }
+}

@@ -1,0 +1,210 @@
+{
+  "annotator": "G2",
+  "cases": {
+    "E63": {
+      "expected": "no_correction_found",
+      "original_value": "-6495000", "original_accession": "0000950170-25-071582",
+      "revised_value": "-6495000", "revised_accession": "0001193125-26-221702", "delta": "0",
+      "evidence": [
+        {"accession": "0000950170-25-071582", "doc": "eldn-20250331.htm", "quote": "Net loss $ ( 6,495 ) $ ( 23,631 )"},
+        {"accession": "0001193125-25-180904", "doc": "eldn-20250331.htm", "quote": "Net loss $ ( 6,495 ) $ ( 23,631 ) Other comprehensive loss: Unrealized loss on available-for-sale securities, net ( 44 ) — Comprehensive loss $ ( 6,539 ) $ ( 23,631 ) Basic and diluted earnings per share of common stock (As Restated) $ ( 0.08 )"},
+        {"accession": "0001193125-26-221702", "doc": "eldn-20260331.htm", "quote": "Net loss $ ( 39,025 ) $ ( 6,495 )"}
+      ],
+      "cause": null,
+      "confidence": "high",
+      "notes": "The Item 4.02 restatement (10-Q/A filed 2025-08-14) reclassified Series X/X-1 preferred stock from permanent to temporary equity and changed EPS (two-class); net loss for Q1 2025 stays -6,495 thousand in the 10-Q/A and the Q1 2026 10-Q."
+    },
+    "E64": {
+      "expected": "no_correction_found",
+      "original_value": "-54677", "original_accession": "0001376474-24-000658",
+      "revised_value": "-54677", "revised_accession": "0001376474-25-000520", "delta": "0",
+      "evidence": [
+        {"accession": "0001376474-24-000658", "doc": "rivf-20240630.htm", "quote": "The net loss for the six months ended June 30, 2024 was ($54,677)"},
+        {"accession": "0001376474-25-000520", "doc": "rivf-20240630.htm", "quote": "Loss before income tax $ ( 54,677 ) $ ( 310,877 ) $ ( 48,589 ) Income tax expense - - - Net loss $ ( 54,677 )"},
+        {"accession": "0001376474-25-000520", "doc": "rivf-20240630.htm", "quote": "The error did not materially impact either the statement of operations or statement of cash flows."}
+      ],
+      "cause": null,
+      "confidence": "high",
+      "notes": "Restatement of the 10-KT (transition period 2024-01-01..2024-06-30) moved a ~$26.9M merger equity prepayment from assets to an offset to equity; balance sheet only. Net loss stays -$54,677 in full dollars. A later 10-KT/A (0001493152-25-021574) is a cover/XBRL-only amendment with no statements."
+    },
+    "E65": {
+      "expected": "confirmed_correction",
+      "original_value": "264000", "original_accession": "0001654954-24-003240",
+      "revised_value": "1699000", "revised_accession": "0001654954-25-012381", "delta": "1435000",
+      "evidence": [
+        {"accession": "0001654954-24-003240", "doc": "ped_10k.htm", "quote": "Total other income 462 214 Net Income $ 264 $ 2,844"},
+        {"accession": "0001654954-25-003703", "doc": "ped_10k.htm", "quote": "Operating (loss) income ( 198 ) 1,435 1,237 Net Income 264 1,435 1,699"},
+        {"accession": "0001654954-25-012381", "doc": "ped_10ka.htm", "quote": "Income before income taxes 5,038 1,699 Income tax benefit 7,255 - Net Income $ 12,293 $ 1,699"}
+      ],
+      "cause": {
+        "statement": "Depletion expense on oil and gas properties had been overstated in prior years, so restating it raised FY2023 net income.",
+        "accession": "0001654954-25-003703",
+        "quote": "the Company concluded that in prior years it had not appropriately accounted for the depletion expense related to its oil and gas properties. These errors led to an overstatement of depletion expense during the impacted periods."
+      },
+      "confidence": "high",
+      "notes": "FY2023 restated in the FY2024 10-K (as previously reported 264 / adjustment 1,435 / as restated 1,699, in thousands). The later FY2024 10-K/A of 2025-10-31 still shows 2023 (As Restated) net income 1,699 thousand. The 2024-09 10-K/A for FY2023 did not change the statements."
+    },
+    "E66": {
+      "expected": "confirmed_correction",
+      "original_value": "-2778000", "original_accession": "0001213900-24-108180",
+      "revised_value": "-15703000", "revised_accession": "0001628280-26-017015", "delta": "-12925000",
+      "evidence": [
+        {"accession": "0001213900-24-108180", "doc": "ea0210768-05.htm", "quote": "Benefit for income taxes (2,097 ) (8,946 ) 2,009 Net income (loss) (89,824 ) (2,778 ) (6,289 )"},
+        {"accession": "0002032966-25-000010", "doc": "a-acurencorporationx123120.htm", "quote": "Prior Presentation Restatement Adjustment As Restated Net income (loss) $ (2,778) $ (12,925) $ (15,703)"},
+        {"accession": "0001628280-26-017015", "doc": "tic-20251231.htm", "quote": "Income tax provision (benefit) (11,056) (5,256) 3,243 2,009 Net loss $ (87,116) $ (105,452) $ (15,703) $ (6,289)"}
+      ],
+      "cause": {
+        "statement": "A valuation allowance was needed on part of the predecessor's deferred tax assets at July 29, 2024, increasing income tax expense (plus other immaterial items).",
+        "accession": "0002032966-25-000010",
+        "quote": "the Company determined that a valuation allowance was necessary on a portion of its deferred tax assets as it was more likely than not that the deferred tax assets would not be realized as of July 29, 2024."
+      },
+      "confidence": "medium",
+      "notes": "Predecessor (ASP Acuren Holdings) period 2024-01-01..2024-07-29. The original value was never in a 10-Q/10-K of this registrant: it was first presented in the S-4/A No. 2 (2024-12-12) and 424B3. Restated in the FY2024 10-K (-15,703 thousand) and unchanged in the FY2025 10-K. Same predecessor entity on both sides, so comparable."
+    },
+    "E67": {
+      "expected": "no_correction_found",
+      "original_value": "-16239000", "original_accession": "0001992243-25-000021",
+      "revised_value": "-16239000", "revised_accession": "0001992243-26-000014", "delta": "0",
+      "evidence": [
+        {"accession": "0001992243-25-000021", "doc": "t1-20250331.htm", "quote": "Net loss ( 16,239 ) ( 28,690 ) Net loss attributable to non-controlling interests — 147"},
+        {"accession": "0001992243-25-000029", "doc": "t1-20250331.htm", "quote": "Net loss ( 16,239 ) ( 28,690 ) Net loss attributable to non-controlling interests — 147"},
+        {"accession": "0001992243-26-000014", "doc": "t1-20260331.htm", "quote": "Net loss ( 20,419 ) ( 16,239 ) Preferred dividends and accretion ( 990 ) ( 891 )"}
+      ],
+      "cause": null,
+      "confidence": "high",
+      "notes": "The Q1 2025 restatement (10-Q/A 2025-08-18) reclassified customer-contract intangible amortization from SG&A to an offset to revenue; net loss unchanged at -16,239 thousand (no NCI share in Q1 2025). Not net loss to common stockholders (-17,130)."
+    },
+    "E68": {
+      "expected": "confirmed_correction",
+      "original_value": "-29485000", "original_accession": "0000716634-24-000035",
+      "revised_value": "-33062000", "revised_accession": "0000716634-25-000048", "delta": "-3577000",
+      "evidence": [
+        {"accession": "0000716634-24-000035", "doc": "rdi-20240930x10q.htm", "quote": "Net income (loss) attributable to Reading International, Inc. $ ( 6,916 ) $ ( 4,400 ) $ ( 29,485 ) $ ( 18,289 )"},
+        {"accession": "0000716634-25-000006", "doc": "rdi-20240930x10qa.htm", "quote": "Net income (loss) attributable to Reading International, Inc. ( 29,485 ) ( 3,577 ) ( 33,062 )"},
+        {"accession": "0000716634-25-000048", "doc": "rdi-20250930x10q.htm", "quote": "Net income (loss) attributable to Reading International, Inc. $ ( 4,157 ) $ ( 7,028 ) $ ( 11,580 ) $ ( 33,062 )"}
+      ],
+      "cause": {
+        "statement": "An accounts payable and accrued liability was incorrectly reversed (removed) in 2024, so restoring it increased expenses for the nine months.",
+        "accession": "0000716634-25-000006",
+        "quote": "the Company identified errors that stemmed from the erroneous reversal and treatment of a liability."
+      },
+      "confidence": "high",
+      "notes": "Value is net loss attributable to Reading International (NCI exists; consolidated net loss went -29,966 -> -33,543 thousand). Restated in the 10-Q/A for Q3 2024 and carried in the Q3 2025 10-Q comparative."
+    },
+    "E69": {
+      "expected": "confirmed_correction",
+      "original_value": "-12835098", "original_accession": "0001410578-24-001795",
+      "revised_value": "-13151343", "revised_accession": "0001410578-25-000591", "delta": "-316245",
+      "evidence": [
+        {"accession": "0001410578-24-001795", "doc": "ctso-20240930x10q.htm", "quote": "Net loss $ ( 2,334,091 ) $ ( 9,193,520 ) $ ( 12,835,098 ) $ ( 22,672,487 )"},
+        {"accession": "0001410578-25-000591", "doc": "ctso-20241231x10k.htm", "quote": "Net Loss Attributable To Common Stockholders As previously reported $ ( 6,357,861 ) $ ( 4,143,146 ) $ ( 2,334,091 ) $ ( 10,501,007 ) $ ( 12,835,098 ) Effect of restatement 269,150 ( 151,963 ) ( 433,432 ) 117,187 ( 316,245 ) As restated $ ( 6,088,711 ) $ ( 4,295,109 ) $ ( 2,767,523 ) $ ( 10,383,820 ) $ ( 13,151,343 )"},
+        {"accession": "0001104659-25-111389", "doc": "ctso-20250930x10q.htm", "quote": "Net loss $ ( 3,170 ) $ ( 2,768 ) $ ( 2,701 ) $ ( 13,152 )"}
+      ],
+      "cause": {
+        "statement": "Misstatements in stock-based compensation expense for restricted stock units and in inventory were corrected.",
+        "accession": "0001410578-25-000591",
+        "quote": "have been restated to correct material misstatements related to stock-based compensation expense for restricted stock units and inventory."
+      },
+      "confidence": "high",
+      "notes": "Restated nine-month 2024 figure is in the FY2024 10-K quarterly restatement note (full dollars); the Q3 2025 10-Q shows the same in thousands (-13,152). The cause quote is from the auditor's emphasis paragraph in that 10-K. No NCI; net loss equals net loss attributable to common stockholders."
+    },
+    "E70": {
+      "expected": "confirmed_correction",
+      "original_value": "-179963000", "original_accession": "0001628280-25-015640",
+      "revised_value": "-163712000", "revised_accession": "0001628280-25-021100", "delta": "16251000",
+      "evidence": [
+        {"accession": "0001628280-25-015640", "doc": "gorv-20241231.htm", "quote": "Income tax (expense) benefit ( 16,652 ) 30,462 Net loss $ ( 179,963 ) $ ( 110,266 )"},
+        {"accession": "0001628280-25-021100", "doc": "gorv-20241231.htm", "quote": "Net loss ( 179,963 ) 16,251 ( 163,712 )"}
+      ],
+      "cause": {
+        "statement": "The Q4 2024 fair value of warrant liabilities was miscalculated, overstating the warrant liability and the loss on its change in fair value.",
+        "accession": "0001628280-25-021100",
+        "quote": "Management identified an error in the calculation of the Company’s fourth quarter 2024 fair value of warrant liabilities, which error resulted in an overstatement of the Company’s previously reported warrant liabilities and loss on change in fair value of warrant liabilities of $ 16.3 million."
+      },
+      "confidence": "high",
+      "notes": "FY2024 10-K/A (2025-04-30) restates net loss; no FY2025 10-K was filed by as_of. Net loss, not net loss to common after preferred dividends (-187,217 -> -170,966)."
+    },
+    "E71": {
+      "expected": "confirmed_correction",
+      "original_value": "-102818000", "original_accession": "0000950170-25-047695",
+      "revised_value": "-103359000", "revised_accession": "0001193125-26-116169", "delta": "-541000",
+      "evidence": [
+        {"accession": "0000950170-25-047695", "doc": "spir-20241231.htm", "quote": "Income tax provision (benefit) 159 (142 ) Net loss $ (102,818 ) $ (77,558 )"},
+        {"accession": "0000950170-25-051157", "doc": "spir-20241231.htm", "quote": "Income tax provision (benefit) 159 (142 ) Net loss $ (102,818 ) $ (77,558 )"},
+        {"accession": "0001193125-26-116169", "doc": "spir-20251231.htm", "quote": "Loss before income taxes $ ( 102,659 ) $ ( 541 ) $ ( 103,200 ) Net loss $ ( 102,818 ) $ ( 541 ) $ ( 103,359 )"},
+        {"accession": "0001193125-26-116169", "doc": "spir-20251231.htm", "quote": "Income tax provision 3,611 159 Net income (loss) $ 51,305 $ ( 103,359 )"}
+      ],
+      "cause": {
+        "statement": "A portion of accelerated stock-based compensation tied to the Maritime Transaction was not recorded in 2024, understating expenses by $0.5 million.",
+        "accession": "0001193125-26-116169",
+        "quote": "In connection with the Maritime Transaction, the Company failed to record a portion of accelerated stock-based compensation in the year ended December 31, 2024 resulting in an aggregate understatement of $ 0.5 million."
+      },
+      "confidence": "medium",
+      "notes": "The Item 4.02 notice was about the 10-K being filed without PwC's audit report; the audited 10-K/A (2025-04-04) kept net loss at -102,818 thousand. A later immaterial revision (first in the Q2 2025 10-Q, then in the FY2025 10-K, explicitly 'As Previously Reported / Adjustments / Revised') changed FY2024 net loss to -103,359 thousand. Medium because it is a revision, not a restatement."
+    },
+    "E72": {
+      "expected": "confirmed_correction",
+      "original_value": "1119000000", "original_accession": "0000874761-24-000070",
+      "revised_value": "1212000000", "revised_accession": "0000874761-25-000084", "delta": "93000000",
+      "evidence": [
+        {"accession": "0000874761-24-000070", "doc": "aes-20240930.htm", "quote": "NET INCOME ATTRIBUTABLE TO THE AES CORPORATION $ 502 $ 231 $ 1,119 $ 343"},
+        {"accession": "0000874761-25-000013", "doc": "aes-20241231.htm", "quote": "NET INCOME ATTRIBUTABLE TO THE AES CORPORATION $ 502 $ 2 $ 504 $ 1,119 $ 93 $ 1,212"},
+        {"accession": "0000874761-25-000084", "doc": "aes-20250930.htm", "quote": "NET INCOME ATTRIBUTABLE TO THE AES CORPORATION $ 639 $ 504 $ 590 $ 1,212"}
+      ],
+      "cause": {
+        "statement": "Impairment expense on the AES Brasil held-for-sale disposal group was overstated because incomplete data were used to estimate the fair value of its net assets.",
+        "accession": "0000874761-25-000013",
+        "quote": "the Company determined that we used incomplete data in the estimation of fair value of the net assets of AES Brasil, which was used in the calculation of impairment expense after AES Brasil was classified as held-for-sale in Q2 2024. The result of which caused an overstatement of impairment expense that was calculated in Q2 2024 and Q3 2024."
+      },
+      "confidence": "high",
+      "notes": "Value is net income attributable to The AES Corporation (large NCI). Consolidated net income went 449 -> 646 million; attributable 1,119 -> 1,212 million. Restatement table in the FY2024 10-K; Q3 2025 10-Q comparative matches."
+    },
+    "E73": {
+      "expected": "confirmed_correction",
+      "original_value": "-70397000", "original_accession": "0001628280-24-045033",
+      "revised_value": "-89996000", "revised_accession": "0001628280-25-051593", "delta": "-19599000",
+      "evidence": [
+        {"accession": "0001628280-24-045033", "doc": "advm-20240930.htm", "quote": "Nine Months Ended September 30, 2024 2023 Cash flows from operating activities: Net loss $ ( 70,397 ) $ ( 93,451 )"},
+        {"accession": "0001628280-25-017767", "doc": "advm-20241231.htm", "quote": "Net loss ( 27,134 ) ( 5,217 ) ( 32,351 ) ( 70,397 ) ( 19,599 ) ( 89,996 )"},
+        {"accession": "0001628280-25-051593", "doc": "advm-20250930.htm", "quote": "Nine Months Ended September 30, 2025 2024 Cash flows from operating activities: Net loss $ ( 143,862 ) $ ( 89,996 )"}
+      ],
+      "cause": {
+        "statement": "Non-cash errors in accounting for tenant improvement allowances on the North Carolina operating lease and sublease increased G&A expense.",
+        "accession": "0001628280-25-017767",
+        "quote": "we have identified non-cash errors in the accounting for tenant improvement allowances that resulted in the restatement of our consolidated financial statements as of and for the year ended December 31, 2023, as well as the unaudited condensed consolidated quarterly financial information for the quarterly periods in the years ended December 31, 2023 and 2024."
+      },
+      "confidence": "high",
+      "notes": "Restatement table in the FY2024 10-K (G&A +19,599 thousand for nine months, footnotes (a)(b)); Q3 2025 10-Q comparative shows -89,996 thousand."
+    },
+    "E74": {
+      "expected": "no_correction_found",
+      "original_value": "-178900", "original_accession": "0001213900-24-027958",
+      "revised_value": "-178900", "revised_accession": "0001213900-25-027110", "delta": "0",
+      "evidence": [
+        {"accession": "0001213900-24-027958", "doc": "ea0202639-10k_princeton.htm", "quote": "Net increase (decrease) in net assets resulting from operations $ (178,900 ) $ (0.001 )"},
+        {"accession": "0001213900-25-020803", "doc": "ea0232642-10ka1_princeton.htm", "quote": "Net increase (decrease) in net assets resulting from operations $ (178,900 ) $ (0.001 )"},
+        {"accession": "0001213900-25-027110", "doc": "ea0235848-10k_princeton.htm", "quote": "Net increase (decrease) in net assets resulting from operations $ (10,861,296 ) $ (0.090 ) $ (178,900 ) $ (0.001 )"}
+      ],
+      "cause": null,
+      "confidence": "high",
+      "notes": "BDC; bottom line is net increase (decrease) in net assets from operations. The 10-K/A restated only the summarized financial information of unconsolidated subsidiary Advantis in Note 10; the Company's own FY2023 result stays -$178,900."
+    },
+    "E75": {
+      "expected": "confirmed_correction",
+      "original_value": "324273", "original_accession": "0001104659-25-021993",
+      "revised_value": "-1290894", "revised_accession": "0001104659-25-078918", "delta": "-1615167",
+      "evidence": [
+        {"accession": "0001104659-25-021993", "doc": "tm2432191-6_s4.htm", "quote": "Provision for income taxes 30,039 — 30,039 Net Income (Loss) $ 324,273 $ (4,215,411 )"},
+        {"accession": "0001104659-25-078918", "doc": "tm2522966d1_ex99-1.htm", "quote": "2024 Previously reported Restatement As restated Revenue $5,249,587 ($1,615,167) $3,634,420 Net loss $324,273 ($1,615,167) ($1,290,894)"},
+        {"accession": "0001628280-26-017506", "doc": "kg-20251231.htm", "quote": "Net income (loss) 46,725 (1,291) 48,016"}
+      ],
+      "cause": {
+        "statement": "Revenue on certain service contracts had been recognized in the wrong period, overstating Kestrel's 2024 revenue.",
+        "accession": "0001104659-25-078918",
+        "quote": "The Company has restated its previously issued consolidated financial statements to correct an error in the timing of revenue recognition related to certain customer contracts."
+      },
+      "confidence": "medium",
+      "notes": "Period is predecessor Kestrel Group, LLC FY2024 (Kestrel is the accounting acquirer in the May 2025 combination with Maiden). The original was never in a 10-K/10-Q: first presented in the S-4 (2025-03-10) and 424B3. Restated in the 8-K/A exhibit 99.1 (full dollars); the FY2025 10-K shows 2024 net loss of (1,291) thousand, consistent."
+    }
+  }
+}

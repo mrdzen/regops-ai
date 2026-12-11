@@ -1,0 +1,167 @@
+{
+ "case_id": "E57",
+ "run_id": "E57-290845059eb0",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E57:0001069183-25-000019->0001628280-26-011360",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001069183-25-000019",
+   "form": "10-K",
+   "filed": "2025-02-28"
+  },
+  "revised": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-011360",
+   "form": "10-K",
+   "filed": "2026-02-25"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001069183-25-000074, 2025-05-07); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The filed evidence does not disclose a cause for a correction to net income (loss) for the comparable annual period, so no explanation can be supported from the record provided.",
+    "evidence_ids": [
+     "ev-2b7ee92298",
+     "ev-9f0c1c2aa1"
+    ],
+    "quote": "Year Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 967,711 ( 3,709 ) 964,002 | Net sales from services 595,680 1,017 596,697 | Net sales 1,563,391 ( 2,692 ) 1,560,699",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing passage that explicitly explains why net income (loss) changed for the comparable annual period"
+  ],
+  "model_limitations": [
+   "Only table blocks were provided; they show revised line items but do not state the reason for the revision.",
+   "The comparable annual net income line is not isolated in the available excerpts, so a direct cause statement is unavailable."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2b7ee92298",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 566",
+   "locator": "axon-20241231.htm#block=566;char=349075",
+   "text": "Year Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 967,711 ( 3,709 ) 964,002 | Net sales from services 595,680 1,017 596,697 | Net sales 1,563,391 ( 2,692 ) 1,560,699 | Cost of product sales 450,718 ( 3,010 ) 447,708 | Cost of service sales 157,291 247 157,538 | Cost of sales 608,009 ( 2,763 ) 605,246 | Gross margin 955,382 71 955,453 | Selling, general and administrative 496,874 ( 1,990 ) 494,884 | Total operating expenses 800,593 ( 1,990 ) 798,603 | Income from operations 154,789 2,061 156,850 | Income before provision for income taxes 155,000 2,061 157,061 | Provision for (benefit from) income taxes ( 19,227 ) 505 ( 18,722 ) | Net income 174,227 1,556 175,783 | Net income per common and common equivalent shares - Basic 2.35 0.02 2.37 | Net income per common and common equivalent shares - Diluted 2.31 0.02 2.33 | Comprehensive income 170,727 1,556 172,283",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-9f0c1c2aa1",
+   "accession": "0001069183-25-000075",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000075/axon-20241231.htm",
+   "filed": "2025-05-07",
+   "section": "10-K/A table block 588",
+   "locator": "axon-20241231.htm#block=588;char=364133",
+   "text": "Year Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 967,711 ( 3,709 ) 964,002 | Net sales from services 595,680 1,017 596,697 | Net sales 1,563,391 ( 2,692 ) 1,560,699 | Cost of product sales 450,718 ( 3,010 ) 447,708 | Cost of service sales 157,291 247 157,538 | Cost of sales 608,009 ( 2,763 ) 605,246 | Gross margin 955,382 71 955,453 | Selling, general and administrative 496,874 ( 1,990 ) 494,884 | Total operating expenses 800,593 ( 1,990 ) 798,603 | Income from operations 154,789 2,061 156,850 | Income before provision for income taxes 155,000 2,061 157,061 | Provision for (benefit from) income taxes ( 19,227 ) 505 ( 18,722 ) | Net income 174,227 1,556 175,783 | Net income per common and common equivalent shares - Basic 2.35 0.02 2.37 | Net income per common and common equivalent shares - Diluted 2.31 0.02 2.33 | Comprehensive income 170,727 1,556 172,283",
+   "sha256": "e9654a028ffaff4b3288108b3ab89bfa13200fc30ec75dff40cd98f2fc942adf"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 9893,
+  "output_tokens": 428,
+  "cost_usd": "0.00934575",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "previously reported",
+      "restatement",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "previously reported",
+      "restatement",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.367
+}

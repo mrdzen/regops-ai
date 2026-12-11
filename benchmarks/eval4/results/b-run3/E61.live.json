@@ -1,0 +1,128 @@
+{
+ "case_id": "E61",
+ "run_id": "E61-828416f010fe",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E61:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-12973753",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-077772",
+   "form": "10-Q",
+   "filed": "2024-09-11"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The June 30, 2024 net loss appears only in the original quarterly filing, and the later non-reliance filing says the Company may file amended quarterly reports because prior quarterly statements should no longer be relied upon.",
+    "evidence_ids": [
+     "ev-f245b79c22",
+     "ev-6ff8aab3dd",
+     "ev-dacb092b38"
+    ],
+    "quote": "The Company is currently working to quantify the impact of these errors and will file amended Quarterly Reports on Form 10-Q for the affected periods as soon as practicable.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filed amended 10-Q or other later filing showing a revised net income (loss) value for the period ended 2024-06-30.",
+   "A disclosure that specifically isolates the June 30, 2024 net income (loss) line change and states the cause for that line."
+  ],
+  "model_limitations": [
+   "Only one filing version of the relevant net income (loss) fact is visible in the provided evidence.",
+   "The later 8-K describes errors affecting prior quarterly filings, but it does not provide a revised numeric value for this specific line."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-f245b79c22",
+   "accession": "0001213900-24-077772",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390024077772/ea0212112-10q_nukkleus.htm",
+   "filed": "2024-09-11",
+   "section": "10-Q table block 23",
+   "locator": "ea0212112-10q_nukkleus.htm#block=23;char=6396",
+   "text": "For the Nine Months Ended | June 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 12,973,753 ( 3,149,315 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization of debt discount 36,315 - | Amortization of intangible assets 10,364 1,778,675 | Stock-based compensation and service expense 2,989,603 296,210 | Loss on debts settlement 176,399 | Provision for bad debt 6,145,942 - | Bad debt recovery ( 4,942 - | Unrealized foreign currency exchange gain ( 2,895 ( 441 | Impairment of digital assets - 7,865 | Changes in operating assets and liabilities: | Customer digital currency assets ( 7,586 270,421 | Accounts receivable ( 1,886 ( 298 | Digital assets ( 3,835 71,062 | Due from affiliates ( 4,128,855 648,073 | Other current assets ( 103,236 ( 34,864 | Accounts payable 198,421 45,496 | Customer custodial cash liabilities ( 610,352 ( 576,514 | Customer digital currency liabilities 7,586 ( 270,421 | Due to affiliates 3,845,945 506,149 | Accrued payroll liability and directors\u2019 compensation 147,906 126,450 | Accrued professional fees 1,609,098 ( 111,362 | Accrued liabilities and other payables 50,644 ( 233,902 | NET CASH USED IN OPERATING ACTIVITIES ( 2,619,117 ( 626,716 | CASH FLOWS FROM INVESTING ACTIVITIES: | Investment in note receivable - ( 154,150 | Purchase of intangible asset - ( 41,706 | Proceeds from note receivable \u2013 related parties 131,740 - | NET CASH PROVIDED BY (USED IN) INVESTING ACTIVITIES 131,740 ( 195,856 | CAS",
+   "sha256": "b88462f57024b5835a22722c0eb6b8f5513277fd3877589c15224de4a8a78c50"
+  },
+  {
+   "evidence_id": "ev-dacb092b38",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 16",
+   "locator": "ea0226927-8k_nukkleus.htm#block=16;char=4386",
+   "text": "This misclassification of costs paid or payable to SPAC-related advisors has led to an overstatement of the Company\u2019s net loss for the Prior Quarterly Filings and the error in interest rate frequency used on a related party loan payable has led to an understatement of the Company\u2019s net loss for the Prior Quarterly Filings. These errors were discovered during the preparation of the Company\u2019s annual report on Form 10-K for the fiscal year ended September 30, 2024. The Company\u2019s management and the Audit Committee have discussed this matter with the Company\u2019s independent registered public accounting firm. The Company is currently working to quantify the impact of these errors and will file amended Quarterly Reports on Form 10-Q for the affected periods as soon as practicable.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-6ff8aab3dd",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 7",
+   "locator": "ea0226927-8k_nukkleus.htm#block=7;char=1516",
+   "text": "(\u201cBrilliant\u201d)) (the \u201cCompany\u201d) in consultation with management of the Company concluded that the Company\u2019s previously issued unaudited condensed financial statements for the quarterly periods ended December 31, 2023, March 31, 2024, and June 30, 2024 (the \u201cPrior Quarterly Filings\u201d), should no longer be relied upon due to errors identified in the financial statements. During the preparation of the Company\u2019s annual report on Form 10-K for the fiscal year ended September 30, 2024, it was discovered that:",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 8372,
+  "output_tokens": 300,
+  "cost_usd": "0.007629",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-001731",
+     "terms": [
+      "net income",
+      "June 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.345
+}

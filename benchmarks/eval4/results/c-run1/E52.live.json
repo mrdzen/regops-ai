@@ -1,0 +1,373 @@
+{
+ "case_id": "E52",
+ "run_id": "E52-53602c16e858",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E52:0001493152-24-011014->0001493152-25-001889",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-4280002",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-24-011014",
+   "form": "10-K",
+   "filed": "2024-03-22"
+  },
+  "revised": {
+   "value": "-4472525",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-25-001889",
+   "form": "10-K/A",
+   "filed": "2025-01-13"
+  },
+  "delta": "-192523",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-ea43314fe9",
+  "ev-a2b1d90724",
+  "ev-365e91e0db",
+  "ev-df4bad3020",
+  "ev-e53cfb70d1",
+  "ev-97d3896e22",
+  "ev-d94e4807e3"
+ ],
+ "limitations": [],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The correction appears tied to a restatement that revised the 2023 statement of operations, with the filing describing a valuation-related adjustment that increased loss on issuance and an APIC correction. However, the source does not explicitly state that this alone explains the net income change, so the cause is only partially disclosed.",
+  "claims": [
+   {
+    "statement": "The amended filing restated the 2023 net loss / net loss attributable to Bioxytran from the originally reported amount to the revised amount shown in the restatement table.",
+    "evidence_ids": [
+     "ev-ea43314fe9",
+     "ev-a2b1d90724"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss (4,370,260 (192,523 (4,562,783 | Net loss attributable to the non-controlling interest 90,258 \u2014 90,258 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN (4,280,002 (192,523 (4,472,525",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The company says the loss on issuance in 2023 came from a valuation difference that led to an APIC restatement.",
+    "evidence_ids": [
+     "ev-d94e4807e3"
+    ],
+    "quote": "The loss on issuance at December 31, 2023, was due to a valuation difference of $ 212,458 leading to a restatement of Additional Paid In Capital (\u201cAPIC\u201d) corrected in December 2024",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated statement of operations shows a new loss on issuance line item for 2023 that was not present in the originally reported statement.",
+    "evidence_ids": [
+     "ev-ea43314fe9",
+     "ev-dd18445b5d"
+    ],
+    "quote": null,
+    "rejected_quote": "Loss of issuance \u2014 (212,458 (212,458 | Total other (expense) income (550,113 (212,458 (762,571",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing sentence explicitly linking the restatement of 2023 net loss to the full set of adjustments, rather than only describing the loss-on-issuance valuation difference and related APIC adjustment.",
+   "A direct disclosure explaining whether any other 2023 statement-of-operations adjustments besides loss on issuance affected the net income line."
+  ],
+  "model_limitations": [
+   "The evidence supports that the financial statements were restated and identifies at least one driver, but it does not fully disclose every cause of the net income change."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-ea43314fe9",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 22",
+   "locator": "form8-k.htm#block=22;char=5451",
+   "text": "Statement of Operations As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Adjustment to R&D (300,000 (300,000 | Adjustment to GNA 19,935 19,935 (9,202 (9,202 | Loss from operations (3,820,147 19,935 (3,800,212 (2,134,112 (309,202 (2,436,541 | Adjustment to other income \u2014 \u2014 \u2014 \u2014 300,000 300,000 | Loss of issuance \u2014 (212,458 (212,458 \u2014 \u2014 \u2014 | Total other (expense) income (550,113 (212,458 (762,571 (523,192 300,000 (229,965 | Net loss (4,370,260 (192,523 (4,562,783 (2,657,304 (9,202 (2,666,506 | Net loss attributable to the non-controlling interest 90,258 \u2014 90,258 193,372 \u2014 193,372 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN (4,280,002 (192,523 (4,472,525 (2,463,932 (9,202 (2,473,134 | Loss per Common share, basic and diluted (0.03 \u2014 (0.03 (0.02 \u2014 (0.02 | Adjustment of average number of Common shares out-standing (251,473 (251,473 (2,427,075 (2,427,075 | Weighted average number of Common shares out-standing, basic and diluted 134,224,825 (251,473 133,973,352 115,139,380 (2,427,075 112,712,305",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-a2b1d90724",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 350",
+   "locator": "form10-ka.htm#block=350;char=146609",
+   "text": "Statement of Operations As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Adjustment to R&D ( 300,000 ( 300,000 | Adjustment to GNA 19,935 19,935 ( 9,202 ( 9,202 | Loss from operations ( 3,820,147 19,935 ( 3,800,212 ( 2,134,112 ( 309,202 ( 2,436,541 | Adjustment to other income \u2014 \u2014 \u2014 \u2014 300,000 300,000 | Loss of issuance \u2014 ( 212,458 ( 212,458 \u2014 \u2014 \u2014 | Total other income (expense) ( 550,113 ( 212,458 ( 762,571 ( 523,192 300,000 ( 229,965 | Net loss ( 4,370,260 ( 192,523 ( 4,562,783 ( 2,657,304 ( 9,202 ( 2,666,506 | Net loss attributable to the non-controlling interest 90,258 \u2014 90,258 193,372 \u2014 193,372 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN ( 4,280,002 ( 192,523 ( 4,472,525 ( 2,463,932 ( 9,202 ( 2,473,134 | Loss per Common share, basic and diluted ( 0.03 \u2014 ( 0.03 ( 0.02 \u2014 ( 0.02 | Adjustment of average number of Common shares out-standing ( 251,473 ( 251,473 ( 2,427,075 ( 2,427,075 | Weighted average number of Common shares out-standing, basic and diluted 134,224,825 ( 251,473 133,973,352 115,139,380 ( 2,427,075 112,712,305",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-365e91e0db",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 21",
+   "locator": "form8-k.htm#block=21;char=5439",
+   "text": "Balance Sheet As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Assets | Adjustment to Intangibles \u2014 1,744 1,744 \u2014 \u2014 \u2014 | Total assets 137,638 1,744 139,382 370,936 \u2014 370,936 | Liabilities | Adjustments to accounts payable (6,369 (6,369 4,429 4,429 | Adjustments to unissued shares 11,631 11,631 | Total liabilities 3,249,500 (5,262 3,244,238 3,663,482 4,429 3,667,911 | Stockholders\u2019 equity | Preferred stock, $0.001 par value \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Adjustment to Common Stock (1,000 (1,000 94 94 | Common stock, $0.001 par value 145,642 (1,000 144,642 123,252 94 123,346 | Adjustment to APIC 164,731 164,731 4,679 4,679 | Additional paid-in capital 12,920,984 164,731 13,085,715 8,392,430 4,679 8,397,109 | Non-controlling interest (680,886 \u2014 (680,886 (590,628 \u2014 (590,628 | Accumulated deficit (15,497,602 (200,775 (15,699,327 (11,217,600 (9,202 (11,226,802 | Total stockholders\u2019 equity (3,111,862 (37,994 (3,104,856 (3,292,546 (4,429 (3,296,975 | Total liabilities and stockholders\u2019 equity 137,638 1,744 139,382 370,936 \u2014 370,936",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-df4bad3020",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 23",
+   "locator": "form8-k.htm#block=23;char=5463",
+   "text": "Statement of Cash Flows As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Net loss (4,370,260 (192,523 (4,562,783 (2,657,304 (9,202 (2,666,506 | Adjustment to reconcile net loss to net cash used in operating activities \u2014 192,523 192,523 \u2014 7,202 7,202 | Net cash used in operating activities (775,375 \u2014 (775,375 (1,805,670 2,000 (1,803,670 | Net cash used in investing activities (44,301 (44,301 (32,247 \u2014 (32,247 | Adjustment in cash investment (2,000 (2,000 | Net cash provided by financing activities 550,361 \u2014 550,361 2,060,960 (2,000 2,058,960 | Net change in cash (269,315 \u2014 (269,315 223,043 \u2014 223,043",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-e53cfb70d1",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 349",
+   "locator": "form10-ka.htm#block=349;char=146596",
+   "text": "Balance Sheet As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Assets | Adjustment to Intangibles \u2014 1,744 1,744 \u2014 \u2014 \u2014 | Total assets 137,638 1,744 139,382 370,936 \u2014 370,936 | Liabilities | Adjustments to accounts payable ( 6,369 ( 6,369 4,429 4,429 | Adjustments to unissued shares 11,631 11,631 | Total liabilities 3,249,500 ( 5,262 3,244,238 3,663,482 4,429 3,667,911 | Stockholders\u2019 equity | Preferred stock, $ 0.001 par value \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Adjustment to Common Stock ( 1,000 ( 1,000 94 94 | Common stock, $ 0.001 par value 145,642 ( 1,000 144,642 123,252 94 123,346 | Adjustment to APIC 164,731 164,731 4,679 4,679 | Additional paid-in capital 12,920,984 164,731 13,085,715 8,392,430 4,679 8,397,109 | Non-controlling interest ( 680,886 \u2014 ( 680,886 ( 590,628 \u2014 ( 590,628 | Accumulated deficit ( 15,497,602 ( 201,725 ( 15,699,327 ( 11,217,600 ( 9,202 ( 11,226,802 | Total stockholders\u2019 equity ( 3,111,862 7,006 ( 3,104,856 ( 3,292,546 ( 4,429 ( 3,296,975 | Total liabilities and stockholders\u2019 equity 137,638 1,744 139,382 370,936 \u2014 370,936",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-97d3896e22",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 351",
+   "locator": "form10-ka.htm#block=351;char=146622",
+   "text": "Statement of Cash Flows As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Net loss ( 4,370,260 ( 192,523 ( 4,562,783 ( 2,657,304 ( 9,202 ( 2,666,506 | Adjustment to reconcile net loss to net cash used in operating activities \u2014 192,523 192,523 \u2014 7,202 7,202 | Net cash used in operating activities ( 775,375 \u2014 ( 775,375 ( 1,805,670 2,000 ( 1,803,670 | Net cash used in investing activities ( 44,301 \u2014 ( 44,301 ( 32,247 \u2014 ( 32,247 | Adjustment in cash investment ( 2,000 ( 2,000 | Net cash provided by financing activities 550,361 \u2014 550,361 2,060,960 ( 2,000 2,058,960 | Net change in cash ( 269,315 \u2014 ( 269,315 223,043 \u2014 223,043",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-dd18445b5d",
+   "accession": "0001493152-24-011014",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k.htm",
+   "filed": "2024-03-22",
+   "section": "10-K table block 327",
+   "locator": "form10-k.htm#block=327;char=134653",
+   "text": "Year Ended | December 31, 2023 December 31, 2022 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 4,370,260 ( 2,657,304 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization of debt discount, incl. issuance of warrants 348,637 312,431 | Amortization of Intellectual Property 8,285 3,644 | Stock-based compensation expense 197,552 178,382 | Interest paid in conversion of note payable 51,588 53,371 | Changes in operating assets and liabilities: | Shares due for debt conversion 500,000 \u2014 | Shares due for debt conversion related party 485,904 \u2014 | Accounts payable and accrued expenses ( 265,033 125,079 | Accounts payable related party 2,267,952 178,727 | Net cash used in operating activities ( 775,375 ( 1,805,670 | CASH FLOWS FROM INVESTING ACTIVITIES: | Investment in intangibles ( 44,301 ( 32,247 | Net cash used in investing activities ( 44,301 ( 32,247 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from issuance of convertible notes payable \u2014 1,380,960 | Proceeds from stock transactions 550,361 680,000 | Net cash provided by financing activities 550,361 2,060,960 | Net increase in cash ( 269,315 223,043 | Cash, beginning of period 295,401 72,358 | Cash, end of period 26,086 295,401 | SUPPLEMENTAL DISCLOSURES OF CASH FLOW INFORMATION: | Interest paid 52,425 104,850 | Income taxes paid \u2014 \u2014 | NON-CASH INVESTING & FINANCING ACTIVITIES: | Issuance of warrants 348,637 190,335 | Forfeiture of warrants \u2014 ( 6,763 | Debt discount on convertible",
+   "sha256": "cfd4ac322dece4fdf7547cb28935894414f32c36bc0e306427f605c865979fc0"
+  },
+  {
+   "evidence_id": "ev-d94e4807e3",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 165",
+   "locator": "form10-ka.htm#block=165;char=85469",
+   "text": "During the twelve months ended December 31, 2023, the Company recorded no amortization of debt discount while the interest expense was $193,191, $8,285 was amortized from the Company\u2019s IP at net of $348,637 in amortization of warrants. During the twelve months ended December 31, 2022, the Company recorded $128,859 in amortization of debt discount and the interest expense was $207,117, $3,644 was amortized from the Company\u2019s IP at net of $183,572 in amortization of warrants. The net difference between the two years is insignificant. The loss on issuance at December 31, 2023, was due to a valuation difference of $ 212,458 leading to a restatement of Additional Paid In Capital (\u201cAPIC\u201d) corrected in December 2024, while the other income that occurred in 2022 was a credit memo in regards to clinical trials.",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-e8ba2d6f06",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 319",
+   "locator": "form10-ka.htm#block=319;char=136900",
+   "text": "Year ended | December 31, 2023 December 31, 2022 | Operating expenses: | Research and development 1,149,209 1,277,768 | General and administrative 1,403,324 834,679 | General and administrative affiliates 1,247,679 324,094 | Total operating expenses 3,800,212 2,436,541 | Loss from operations ( 3,800,212 ( 2,436,541 | Other expenses: | Other income \u2014 300,000 | Loss of issuance ( 212,458 \u2014 | Interest expense ( 193,191 ( 207,117 | Amortization of Intellectual Property ( 8,285 ( 3,644 | Debt discount amortization and amortization of warrants ( 348,637 ( 319,204 | Total other expenses ( 762,571 ( 229,965 | Net loss before provision for income taxes ( 4,562,783 ( 2,666,506 | Provision for income taxes \u2014 \u2014 | Net loss ( 4,562,783 ( 2,666,506 | Net loss attributable to the non-controlling interest 90,258 193,372 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN ( 4,472,525 ( 2,473,134 | Loss per common share, basic and diluted ( 0.03 ( 0.02 | Weighted average number of common shares outstanding, basic and diluted 133,973,352 112,712,305",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-12a4e1630f",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A text block 354",
+   "locator": "form10-ka.htm#block=354;char=146660",
+   "text": "The impact to the balance sheet dated December 31, 2023, and 2022, filed on Form 10-K on March 22, 2024, and on March 31, 2023, the valuation of for shares issued pursuant to the Exchange Exemption in Rule 3(a)(9), resulted in a $ 212,458 increase to the Loss of issuance line item on December 31, 2023, and offsetting to the Additional Paid in Capital (\u201cAPIC\u201d). The adjustment had no impact to total stockholders\u2019 equity at any reported balance sheet date. The impact to the balance sheet dated December 31, 2023, filed on Form 10-K on March 22, 2024, the valuation of for shares issued pursuant to the Exchange Exemption in Rule 701, resulted in a $ 19,935 reduction to the Compensation Expense line item on December 31, 2023, and offsetting to the Additional Paid in Capital (\u201cAPIC\u201d). The adjustment had no impact to total stockholders\u2019 equity at any reported balance sheet date.",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-7677f3d7a1",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 302",
+   "locator": "form10-ka.htm#block=302;char=132625",
+   "text": "Page | Report of Independent Registered Public Accounting Firm F-2 | Financial Statements | Consolidated Balance Sheets for the years ended December 31, 2023 and December 31, 2022 F-3 | Consolidated Statements of Operations for the years ended December 31, 2023 and December 31, 2022 F-4 | Consolidated Statement of Changes in Stockholders\u2019 Deficit for the years ended December 31, 2023 and December 31, 2022 F-5 | Consolidated Statements of Cash Flows for the years ended December 31, 2023 and December 31, 2022 F-6 | Notes to Consolidated Financial Statements for the years ended December 31, 2023 and December 31, 2022 F-7 \u2013 F-23",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 8,
+  "sec_requests": 0,
+  "input_tokens": 44740,
+  "output_tokens": 933,
+  "cost_usd": "0.03775350",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-e8ba2d6f06",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-12a4e1630f",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-7677f3d7a1",
+    "cycle": 6,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "document": "form10-qa.htm",
+     "terms": [
+      "restated",
+      "net income",
+      "2023"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "document": "form10-qa.htm",
+     "terms": [
+      "statement of operations",
+      "restatement",
+      "2023"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "document": "form10-qa.htm",
+     "terms": [
+      "net income (loss)",
+      "as previously reported",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "terms": [
+      "restated",
+      "net income",
+      "2023"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "terms": [
+      "restatement",
+      "statement of operations",
+      "2023"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "terms": [
+      "net loss",
+      "fourth quarter",
+      "2023"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-001889",
+     "terms": [
+      "restatement adjustment",
+      "net loss",
+      "2023"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 6,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001493152-25-001889",
+       "document": "form10-ka.htm",
+       "block": 319
+      },
+      {
+       "accession": "0001493152-25-001889",
+       "document": "form10-ka.htm",
+       "block": 354
+      },
+      {
+       "accession": "0001493152-25-001889",
+       "document": "form10-ka.htm",
+       "block": 302
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.235
+}

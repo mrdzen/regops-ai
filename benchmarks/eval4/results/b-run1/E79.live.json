@@ -1,0 +1,107 @@
+{
+ "case_id": "E79",
+ "run_id": "E79-0dba4f9de02d",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E79:0001493152-24-012498->0001641172-25-014587",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "2494909",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-24-012498",
+   "form": "10-K",
+   "filed": "2024-04-01"
+  },
+  "revised": {
+   "value": "2494909",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-014587",
+   "form": "10-K/A",
+   "filed": "2025-06-11"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001641172-25-014577, 2025-06-11); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "unknown",
+  "summary": null,
+  "claims": [],
+  "removed_claims": [],
+  "missing_evidence": [
+   "Evidence showing the reason for the 10-K/A correction to net income (loss) for the comparable 2023 period.",
+   "Evidence identifying any restatement, reclassification, or typo affecting us-gaap:NetIncomeLoss between the 10-K and 10-K/A."
+  ],
+  "model_limitations": [
+   "The provided evidence excerpts are cover pages, exhibit lists, auditor reports, and general filing language; none discloses a change to net income (loss).",
+   "The comparison indicates the values are identical for the comparable context, so no correction cause is disclosed in the evidence."
+  ],
+  "note": null
+ },
+ "evidence": [],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 2,
+  "sec_requests": 1,
+  "input_tokens": 8334,
+  "output_tokens": 252,
+  "cost_usd": "0.0073845",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014587",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "2023-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-014577",
+     "terms": [
+      "restated",
+      "non-reliance",
+      "2023-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.455
+}

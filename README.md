@@ -26,6 +26,7 @@ uv run python -m src.investigate --case P02 --mode live --llm            # + Ope
 uv run python -m src.investigate --case P01_FILED --mode live --llm --withhold-evidence   # abstention test
 uv run python -m src.investigate --case P02 --mode offline --stub-llm   # labeled stub, plumbing only
 uv run python -m src.evaluate --results results/                         # only module that reads golden/
+uv run python -m src.evaluate --score benchmarks/eval4                   # score every eval4 run: score/, summary.json, RESULTS.md
 uv run pytest -q
 ```
 
@@ -37,6 +38,22 @@ and `results/fetch_manifest.json` lists every URL with its sha256.
 `cases.json` holds public inputs only. `P01_FILED` is an added, documented variant of P01: it uses the SEC filing date of
 the correction, 2025-04-07, because the spec's `as_of` of 2025-04-04 falls before it. `N01_TRAP` compares FY2024 with
 FY2025 on purpose. `golden/expected.json` is read only by `src/evaluate.py`.
+
+## Results
+
+The latest fresh unseen evaluation is eval4 (SPEC-004): 38 cases (30 events, 8 controls), golden answers written
+blind, every run scored by `src/evaluate.py --score`. Generated tables: `benchmarks/eval4/RESULTS.md`;
+interpretation, spot-check and limits: `benchmarks/eval4/EVAL4_FINDINGS.md`.
+
+| Strategy | Runs | Correct | Wrong | `insufficient_evidence` | Model cost per run |
+|---|---|---|---|---|---|
+| A: deterministic pipeline (`baseline-a-v1.3`) | 1 | 20 of 38 | 0 | 15 of 38 | none |
+| B: agent, one research cycle | 3 | 20 of 38 each | 0 | 15 of 38 | $0.25 |
+| C: agent, up to 6 cycles | 3 | 21 of 38 each | 0 | 14 of 38 | $0.72–0.76 |
+
+C's one extra correct answer (E65) is the whole difference: no statistical claim is made. Known limits: the Item
+4.02 rule costs A 7 correct "no correction" answers; about 4.5% of quoted cause claims do not support what they
+say. Eval4 is now a seen set and is never re-scored as unseen.
 
 ## Modules (how each works is in its docstring)
 

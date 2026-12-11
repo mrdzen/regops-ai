@@ -216,6 +216,21 @@ def test_time_limit_with_an_injected_clock(tmp_path: Path) -> None:
     assert rep["stop_reason"] == "timeout" and rep["stop_detail"] == "max_seconds 120"
 
 
+def test_duration_comes_from_the_injected_clock_outside_graph_state(tmp_path: Path) -> None:
+    now = [1000.0]
+    inner = fake_baseline("no_correction_found", unchanged())
+
+    def slow_baseline(case: Case, client: object) -> dict[str, Any]:
+        now[0] += 7.25  # the baseline takes 7.25 s on the fake clock
+        return inner(case, client)
+
+    rt = runtime(tmp_path, ScriptedChatModel(script=[]), slow_baseline, clock=lambda: now[0])
+    rep = run_agent(CASE, rt)
+    assert rep["routing"] == "deterministic" and rep["duration_s"] == 7.25
+    stored = json.loads((tmp_path / "agent" / "T01.offline.fake.json").read_text(encoding="utf-8"))
+    assert stored["duration_s"] == 7.25
+
+
 def test_no_progress_after_two_empty_cycles(tmp_path: Path) -> None:
     model = ScriptedChatModel(script=[tool_call("list_filings", {}, f"{i}") for i in range(6)])
     rep = run_agent(CASE, runtime(tmp_path, model, fake_baseline("insufficient_evidence", unchanged())))

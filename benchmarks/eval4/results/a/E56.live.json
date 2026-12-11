@@ -1,0 +1,867 @@
+{
+ "report": {
+  "case_id": "E56",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:13:06+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E56:0001410578-24-002039->0001213900-25-100839",
+  "confirming_evidence_ids": [
+   "ev-cfd2ea8877",
+   "ev-1f74ab704a",
+   "ev-d0519a1a58"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E56:0001410578-24-002039->0001213900-25-100839",
+   "case_id": "E56",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001845149",
+    "entity": "CHAIN BRIDGE I",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1061871",
+    "raw_value": "-1061871",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001410578-24-002039",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q_htm.xml",
+     "locator": "xbrl:cbrgu-20240930x10q_htm.xml#Tc_s437Jy9t2kupiIBsRsihYg_13_9",
+     "sha256": "024249f1d7c34895d79f56da34e604c989e3910bcf4acfebf7f7303f62a7c2cc",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001845149",
+    "entity": "CHAIN BRIDGE I",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1359371",
+    "raw_value": "-1359371",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-100839",
+     "form": "10-Q/A",
+     "filed": "2025-10-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1_htm.xml",
+     "locator": "xbrl:ea0248943-10qa1_chain1_htm.xml#ixv-6399",
+     "sha256": "322fc6eb249d2ae1daf3308ed27a9033a6282485c4f8c273199058501ed7b155",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-297500",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001213900-25-100839"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001845149",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002039",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845149.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001410578-24-002039:None",
+    "sha256": "39649665afa99d2c3a9d1a2199baa386f6a3dac644c07b74dc9e36ded228397e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1359371",
+   "raw_value": "-1359371",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-100839",
+    "form": "10-Q/A",
+    "filed": "2025-10-21",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845149.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-100839:None",
+    "sha256": "39649665afa99d2c3a9d1a2199baa386f6a3dac644c07b74dc9e36ded228397e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1359371",
+   "raw_value": "-1359371",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111059",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845149.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-111059:None",
+    "sha256": "39649665afa99d2c3a9d1a2199baa386f6a3dac644c07b74dc9e36ded228397e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002039",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845149.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001410578-24-002039:None",
+    "sha256": "39649665afa99d2c3a9d1a2199baa386f6a3dac644c07b74dc9e36ded228397e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002039",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q_htm.xml",
+    "locator": "xbrl:cbrgu-20240930x10q_htm.xml#Tc_s437Jy9t2kupiIBsRsihYg_13_9",
+    "sha256": "024249f1d7c34895d79f56da34e604c989e3910bcf4acfebf7f7303f62a7c2cc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002039",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q_htm.xml",
+    "locator": "xbrl:cbrgu-20240930x10q_htm.xml#Tc_ai1dFVO-q0yJE4iwpX3Y2g_5_3",
+    "sha256": "024249f1d7c34895d79f56da34e604c989e3910bcf4acfebf7f7303f62a7c2cc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1359371",
+   "raw_value": "-1359371",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-100839",
+    "form": "10-Q/A",
+    "filed": "2025-10-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1_htm.xml",
+    "locator": "xbrl:ea0248943-10qa1_chain1_htm.xml#ixv-6399",
+    "sha256": "322fc6eb249d2ae1daf3308ed27a9033a6282485c4f8c273199058501ed7b155",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-100839",
+    "form": "10-Q/A",
+    "filed": "2025-10-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1_htm.xml",
+    "locator": "xbrl:ea0248943-10qa1_chain1_htm.xml#ixv-6678[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "322fc6eb249d2ae1daf3308ed27a9033a6282485c4f8c273199058501ed7b155",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-297500",
+   "raw_value": "-297500",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-100839",
+    "form": "10-Q/A",
+    "filed": "2025-10-21",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1_htm.xml",
+    "locator": "xbrl:ea0248943-10qa1_chain1_htm.xml#ixv-6679[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "322fc6eb249d2ae1daf3308ed27a9033a6282485c4f8c273199058501ed7b155",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1359371",
+   "raw_value": "-1359371",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111059",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1_htm.xml",
+    "locator": "xbrl:ea0265577-10q_chain1_htm.xml#ixv-6189",
+    "sha256": "11d722a9a8d0f0e7935370f1dc215606b57c2d1eef13dc29e6f4bedb024337de",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1061871",
+   "raw_value": "-1061871",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-111059",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1_htm.xml",
+    "locator": "xbrl:ea0265577-10q_chain1_htm.xml#ixv-6518[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "11d722a9a8d0f0e7935370f1dc215606b57c2d1eef13dc29e6f4bedb024337de",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001845149",
+   "entity": "CHAIN BRIDGE I",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-297500",
+   "raw_value": "-297500",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-111059",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1_htm.xml",
+    "locator": "xbrl:ea0265577-10q_chain1_htm.xml#ixv-6519[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "11d722a9a8d0f0e7935370f1dc215606b57c2d1eef13dc29e6f4bedb024337de",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-0b09166449",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 21",
+   "locator": "ea0248943-10qa1_chain1.htm#block=21;char=6165",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | General and administrative expenses 719,158 170,242 1,792,579 933,668 | General and administrative expenses - related party 30,000 90,000 90,000 270,000 | Loss from operations ( 749,158 ( 260,242 ( 1,882,579 ( 1,203,668 | Other income (expense): | Change in fair value of derivative liabilities 882,000 ( 790,817 ( 108,040 451,707 | Change in fair value of convertible note - related party \u2014 3,640 \u2014 66,794 | Change in fair value of contingently issuable private placement warrants 46,000 \u2014 ( 5,635 \u2014 | Income from investments held in Trust Account 147,634 575,592 636,883 4,826,979 | Total other income (expense), net 1,075,634 ( 211,585 523,208 5,345,480 | Net income (loss) 326,476 ( 471,827 ( 1,359,371 4,141,812 | Weighted average shares outstanding of redeemable shares, basic and diluted 1,006,683 4,151,134 1,454,251 13,610,089 | Basic and diluted net income (loss) per share, redeemable shares 0.05 ( 0.05 ( 0.19 0.21 | Weighted average shares outstanding of nonredeemable shares, basic and diluted 5,750,000 5,750,000 5,750,000 5,750,000 | Basic and diluted net income (loss) per share, nonredeemable shares 0.05 ( 0.05 ( 0.19 0.21",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-a781845f5a",
+   "accession": "0001213900-25-111059",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 13",
+   "locator": "ea0265577-10q_chain1.htm#block=13;char=2907",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, September 30, | 2025 2024 (As Restated) 2025 2024 (As Restated) | General and administrative expenses 205,955 719,158 673,088 1,792,579 | General and administrative expenses - related party 30,000 30,000 90,000 90,000 | Loss from operations ( 235,955 ( 749,158 ( 763,088 ( 1,882,579 | Other (expense) income: | Change in fair value of derivative liabilities ( 1,069,420 882,000 ( 1,014,300 ( 108,040 | Change in fair value of contingently issuable private placement warrants ( 55,775 46,000 ( 52,900 ( 5,635 | Income from investments held in Trust Account 56,719 147,634 168,010 636,883 | Total other (expense) income, net ( 1,068,476 1,075,634 ( 899,190 523,208 | Net (loss) income ( 1,304,431 326,476 ( 1,662,278 ( 1,359,371 | Weighted average shares outstanding of redeemable shares, basic and diluted 455,736 1,006,683 455,736 1,454,251 | Basic and diluted net (loss) income per share, redeemable shares ( 0.21 0.05 ( 0.27 ( 0.19 | Weighted average shares outstanding of nonredeemable shares, basic and diluted 5,750,000 5,750,000 5,750,000 5,750,000 | Basic and diluted net (loss) income per share, nonredeemable shares ( 0.21 0.05 ( 0.27 ( 0.19",
+   "sha256": "611e81f72b1f39850094b1298b514f70b9a1d19738aca93508a8cfbfcb100d6d"
+  },
+  {
+   "evidence_id": "ev-4868625aca",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 109",
+   "locator": "ea0248943-10qa1_chain1.htm#block=109;char=60516",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, September 30, | 2024 2023 2024 2023 | (as restated) (as restated) | (unaudited) (unaudited) (unaudited) (unaudited) | Redeemable Nonredeemable Redeemable Nonredeemable Redeemable Nonredeemable Redeemable Nonredeemable | shares shares shares shares shares shares shares shares | Basic and diluted net income(loss) per ordinary share | Numerator: | Allocation of net income (loss) 48,642 277,834 ( 197,817 ( 274,010 ( 274,403 ( 1,084,968 2,911,682 1,230,130 | Denominator: | Basic and diluted weighted average ordinary shares outstanding 1,006,683 5,750,000 4,151,134 5,750,000 1,454,251 5,750,000 13,610,089 5,750,000 | Basic and diluted net income (loss) per ordinary share 0.05 0.05 ( 0.05 ( 0.05 ( 0.19 ( 0.19 0.21 0.21",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-cfd2ea8877",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 83",
+   "locator": "ea0248943-10qa1_chain1.htm#block=83;char=47409",
+   "text": "Unaudited Condensed Statement of Operations for the Three Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 421,658 297,500 719,158 | Loss from operations ( 451,658 ( 297,500 ( 749,158 | Net income 623,976 ( 297,500 326,476 | Basic and diluted net income (loss) per share, redeemable shares 0.09 ( 0.04 0.05 | Basic and diluted net income (loss) per share, nonredeemable shares 0.09 ( 0.04 0.05",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-ade6fee4d5",
+   "accession": "0001213900-25-111059",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 110",
+   "locator": "ea0265577-10q_chain1.htm#block=110;char=63044",
+   "text": "Unaudited Condensed Statement of Operations for the Three Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 421,658 297,500 719,158 | Loss from operations ( 451,658 ( 297,500 ( 749,158 | Net income 623,976 ( 297,500 326,476 | Basic and diluted net income (loss) per share, redeemable shares 0.09 ( 0.04 0.05 | Basic and diluted net income (loss) per share, nonredeemable shares 0.09 ( 0.04 0.05",
+   "sha256": "611e81f72b1f39850094b1298b514f70b9a1d19738aca93508a8cfbfcb100d6d"
+  },
+  {
+   "evidence_id": "ev-28380e3e1c",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 27",
+   "locator": "ea0248943-10qa1_chain1.htm#block=27;char=6662",
+   "text": "For the Nine Months Ended | September 30, | 2024 2023 | (As Restated) | Cash Flows from Operating Activities: | Net (loss) income ( 1,359,371 4,141,812 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Change in fair value of derivative liabilities 108,040 ( 451,707 | Change in fair value of convertible note - related party \u2014 ( 66,794 | Change in fair value of contingently issuable private placement warrants 5,635 \u2014 | Income from investments held in Trust Account ( 636,883 ( 4,826,979 | Changes in operating assets and liabilities: | Prepaid expenses ( 53,598 245,825 | Accounts payable 757,828 103,854 | Accrued expenses 551,841 26,294 | Net cash used in operating activities ( 626,508 ( 827,695 | Cash Flows from Investing Activities: | Cash withdrawn from Trust Account in connection with redemption 34,530,235 197,854,025 | Cash deposited in Trust Account ( 47,500 \u2014 | Net cash provided by investing activities 34,482,735 197,854,025 | Cash Flows from Financing Activities: | Proceeds received from Sponsor for Trust Account contribution 47,500 \u2014 | Proceeds from convertible note \u2013 related party \u2014 744,600 | Proceeds from Exchange Note 188,000 \u2014 | Proceeds from bridge financing note 863,235 \u2014 | Redemption of Class A ordinary shares ( 34,530,235 ( 197,854,025 | Net cash used in financing activities ( 33,431,500 ( 197,109,425 | Net change in cash 424,727 ( 83,095 | Cash \u2014 beginning of the period 3,898 116,320 | Cash \u2014 end of the period 428,625 33,2",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-d0babc430b",
+   "accession": "0001410578-24-002039",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000141057824002039/cbrgu-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 26",
+   "locator": "cbrgu-20240930x10q.htm#block=26;char=3320",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b For the Nine Months Ended | \u200b \u200b September 30, | \u200b \u200b 2024 2023 | Cash Flows from Operating Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Net (loss) income \u200b ( 1,061,871 ) \u200b 4,141,812 | Adjustments to reconcile net (loss) income to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b | Change in fair value of derivative liabilities \u200b \u200b 108,040 \u200b \u200b ( 451,707 ) | Change in fair value of convertible note - related party \u200b \u200b \u2014 \u200b \u200b ( 66,794 ) | Change in fair value of contingently issuable private placement warrants \u200b \u200b 5,635 \u200b \u200b \u2014 | Income from investments held in Trust Account \u200b \u200b ( 636,883 ) \u200b \u200b ( 4,826,979 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b | Prepaid expenses \u200b \u200b ( 151,098 ) \u200b \u200b 245,825 | Accounts payable \u200b \u200b 448,886 \u200b \u200b 103,854 | Accrued expenses \u200b \u200b 551,841 \u200b 26,294 | Net cash used in operating activities \u200b \u200b ( 735,450 ) \u200b ( 827,695 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Investing Activities: \u200b \u200b \u200b \u200b \u200b \u200b | Cash withdrawn from Trust Account in connection with redemption \u200b \u200b 34,530,235 \u200b \u200b 197,854,025 | Cash deposited in Trust Account \u200b \u200b ( 47,500 ) \u200b \u200b \u2014 | Net cash provided by investing activities \u200b \u200b 34,482,735 \u200b \u200b 197,854,025 | \u200b \u200b \u200b \u200b \u200b \u200b | Cash Flows from Financing Activities: \u200b \u200b \u200b \u200b \u200b | Proceeds received from Sponsor for Trust Account contribution \u200b \u200b 47,500 \u200b \u200b \u2014 | Proceeds from convertible note \u2013 related party \u200b \u200b \u2014 \u200b 744,600 | Proceeds from Exchange Note \u200b \u200b 296,942 \u200b \u2014 | Proceeds from bridge financing note \u200b \u200b 863,235 \u200b \u200b \u2014 | Redemption of Class A ordin",
+   "sha256": "eeee40d380e5ed09b15b63fedd9db0b6a25ac73c593def4c199f1dd8079ce6bc"
+  },
+  {
+   "evidence_id": "ev-a0a03ea8c4",
+   "accession": "0001104659-25-007258",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000110465925007258/tm254622d1_8k.htm",
+   "filed": "2025-01-29",
+   "section": "8-K text block 14",
+   "locator": "tm254622d1_8k.htm#block=14;char=2705",
+   "text": "The required corrections are expected to impact adversely the Company\u2019s previously reported unaudited condensed interim financial statements for the Non-Reliance Periods. The Company will disclose in the to-be-filed amended Quarterly Report on Form 10-Q, the restated unaudited condensed interim financial statements for the Non-Reliance Periods (the \u201cRestatement\u201d). As a result, the unaudited condensed interim financial statements for the Non-Reliance Periods should no longer be relied on. Similarly, any previously issued or filed reports, press releases, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Periods should no longer be relied upon. The Restatement has no impact on the Company\u2019s cash position or amount held in the Trust Account.",
+   "sha256": "8c564cd66100aff6e0224ddc40391be562c4762a8d3626c1a87f85d53644e8f9"
+  },
+  {
+   "evidence_id": "ev-1f74ab704a",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A text block 80",
+   "locator": "ea0248943-10qa1_chain1.htm#block=80;char=46487",
+   "text": "Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024. As a result, the Company did not adhere to ASC 340-10 guidance. The impact of the misstatements discussed above affects the unaudited condensed interim financial statements as of September 30, 2024 and for the three and nine month period then ended. The restatement had no impact on the Company\u2019s cash position or investments held in the Trust Account. The Company concluded that the impact of correcting for this misstatement, specifically the impact to total expenses, net income and earnings (loss) per share, on the aforementioned unaudited condensed interim financial statements is material.",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-70b461eae4",
+   "accession": "0001213900-25-111059",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 107",
+   "locator": "ea0265577-10q_chain1.htm#block=107;char=62122",
+   "text": "Consequently, total general and administrative expenses were also understated, resulting in an overstatement of net income for the three and nine months ended September 30, 2024. As a result, the Company did not adhere to ASC 340-10 guidance. The impact of the misstatements discussed above affects the unaudited condensed interim financial statements as of September 30, 2024 and for the three and nine month period then ended. The restatement had no impact on the Company\u2019s cash position or investments held in the Trust Account. The Company concluded that the impact of correcting for this misstatement, specifically the impact to total expenses, net income and earnings (loss) per share, on the aforementioned unaudited condensed interim financial statements is material.",
+   "sha256": "611e81f72b1f39850094b1298b514f70b9a1d19738aca93508a8cfbfcb100d6d"
+  },
+  {
+   "evidence_id": "ev-d0519a1a58",
+   "accession": "0001213900-25-100839",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025100839/ea0248943-10qa1_chain1.htm",
+   "filed": "2025-10-21",
+   "section": "10-Q/A table block 84",
+   "locator": "ea0248943-10qa1_chain1.htm#block=84;char=47421",
+   "text": "Unaudited Condensed Statement of Operations for the Nine Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 1,495,079 297,500 1,792,579 | Loss from operations ( 1,585,079 ( 297,500 ( 1,882,579 | Net loss ( 1,061,871 ( 297,500 ( 1,359,371 | Basic and diluted net loss per share, redeemable shares ( 0.15 ( 0.04 ( 0.19 | Basic and diluted net loss per share, nonredeemable shares ( 0.15 ( 0.04 ( 0.19",
+   "sha256": "c5beabe7b5dec5d8af2c6e0bb380d57d8c66ed8be4079fa3a2cd8cb802ab228a"
+  },
+  {
+   "evidence_id": "ev-aa16e68221",
+   "accession": "0001213900-25-111059",
+   "url": "https://www.sec.gov/Archives/edgar/data/1845149/000121390025111059/ea0265577-10q_chain1.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 111",
+   "locator": "ea0265577-10q_chain1.htm#block=111;char=63056",
+   "text": "Unaudited Condensed Statement of Operations for the Nine Months Ended September 30, 2024 As Reported Adjustment As Restated | General and administrative expenses 1,495,079 297,500 1,792,579 | Loss from operations ( 1,585,079 ( 297,500 ( 1,882,579 | Net loss ( 1,061,871 ( 297,500 ( 1,359,371 | Basic and diluted net loss per share, redeemable shares ( 0.15 ( 0.04 ( 0.19 | Basic and diluted net loss per share, nonredeemable shares ( 0.15 ( 0.04 ( 0.19",
+   "sha256": "611e81f72b1f39850094b1298b514f70b9a1d19738aca93508a8cfbfcb100d6d"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001410578-24-002039 10-Q 2024-11-19",
+      "0001213900-25-056165 10-K 2025-06-20",
+      "0001213900-25-064429 10-Q 2025-07-16",
+      "0001213900-25-076601 10-Q 2025-08-14",
+      "0001213900-25-100839 10-Q/A 2025-10-21",
+      "0001213900-25-111059 10-Q 2025-11-14",
+      "0001213900-26-038489 10-K 2026-04-01"
+     ],
+     "excluded_count": 15,
+     "excluded_sample": [
+      [
+       "0001213900-26-120618",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-090109",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001410578-24-002039",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-007258",
+     "8-K",
+     "2025-01-29",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-100839",
+     "10-Q/A",
+     "2025-10-21",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-111059",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-0b09166449",
+     "score": 22,
+     "accession": "0001213900-25-100839",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a781845f5a",
+     "score": 22,
+     "accession": "0001213900-25-111059",
+     "block": 13,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4868625aca",
+     "score": 14,
+     "accession": "0001213900-25-100839",
+     "block": 109,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cfd2ea8877",
+     "score": 13,
+     "accession": "0001213900-25-100839",
+     "block": 83,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ade6fee4d5",
+     "score": 13,
+     "accession": "0001213900-25-111059",
+     "block": 110,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-28380e3e1c",
+     "score": 12,
+     "accession": "0001213900-25-100839",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d0babc430b",
+     "score": 11,
+     "accession": "0001410578-24-002039",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a0a03ea8c4",
+     "score": 11,
+     "accession": "0001104659-25-007258",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1f74ab704a",
+     "score": 10,
+     "accession": "0001213900-25-100839",
+     "block": 80,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-70b461eae4",
+     "score": 10,
+     "accession": "0001213900-25-111059",
+     "block": 107,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d0519a1a58",
+     "score": 9,
+     "accession": "0001213900-25-100839",
+     "block": 84,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-aa16e68221",
+     "score": 9,
+     "accession": "0001213900-25-111059",
+     "block": 111,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E56": 15
+  },
+  "total": 1338
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 5
+ }
+}

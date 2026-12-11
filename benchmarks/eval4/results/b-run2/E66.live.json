@@ -1,0 +1,215 @@
+{
+ "case_id": "E66",
+ "run_id": "E66-c62723d4a212",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E66:none",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "no candidate fact found for the requested concept/period",
+  "original": null,
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The available evidence explains that the restatement was driven by an income tax error and a related valuation allowance decision affecting deferred tax assets, but it does not disclose a specific net income (loss) amount for the requested period.",
+    "evidence_ids": [
+     "ev-2ca4f89e84",
+     "ev-251cb4be36",
+     "ev-9efe0dfc42"
+    ],
+    "quote": null,
+    "rejected_quote": "For the Predecessor Period, the estimated impact of the error related to income taxes on the Company's condensed consolidated statements of operations and other comprehensive income (loss) is expected to result in a decrease to the income tax benefit and an increase in total comprehensive loss of approximately $12.5 million",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The company says the previously issued Predecessor Period financial statements should no longer be relied upon and should be restated because of the income tax error.",
+    "evidence_ids": [
+     "ev-9efe0dfc42",
+     "ev-1cccb4be6e"
+    ],
+    "quote": null,
+    "rejected_quote": "the Company\u2019s previously issued unaudited condensed consolidated financial statements of ASP Acuren Holdings, Inc. and its subsidiaries (Predecessor) for the period from January 1, 2024 through July 29, 2024 (the \u201cPredecessor Period\u201d) ... should no longer be relied upon due to the error related to income taxes described below as well as other immaterial items and should be restated.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "Management attributes the misstatement to internal control weaknesses and insufficient accounting resources, but the evidence does not isolate a net income (loss) line item for the period requested.",
+    "evidence_ids": [
+     "ev-f53d898c71",
+     "ev-eae8a38cdc"
+    ],
+    "quote": "These material weaknesses resulted in the misstatement of our provision (benefit) for income taxes and deferred tax liabilities and related financial statement disclosures which resulted in the restatement of our financial statements for the predecessor period from January 1, 2024 to July 29, 2024.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing that explicitly states net income (loss) for January 1, 2024 through July 29, 2024 and/or a restated note identifying the exact line item impact.",
+   "A reconciliation or table tying the income tax error to net income (loss) specifically for the requested period."
+  ],
+  "model_limitations": [
+   "The evidence supports the existence and cause of a restatement, but not a direct disclosure of the requested net income (loss) line item for the period.",
+   "No candidate fact for the requested concept/period is explicitly provided in the evidence set."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2ca4f89e84",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 10",
+   "locator": "ea0235446-8k_acuren.htm#block=10;char=2840",
+   "text": "For the Predecessor Period, the estimated impact of the error related to income taxes on the Company's condensed consolidated statements of operations and other comprehensive income (loss) is expected to result in a decrease to the income tax benefit and an increase in total comprehensive loss of approximately $12.5 million, which in turn increases the basic and diluted loss per common share by approximately $2.50 per common share. The error related to income taxes also results in an increase in the deferred tax liabilities of approximately $12.5 million in the Company's condensed consolidated balance sheet as of July 29, 2024 (which will not be presented in the Annual Report). There is no impact to net cash provided by operating activities included in the previously reported condensed consolidated statements of cash flows for the Predecessor Period.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-f53d898c71",
+   "accession": "0001628280-25-051303",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000162828025051303/tic-20250930.htm",
+   "filed": "2025-11-12",
+   "section": "10-Q text block 242",
+   "locator": "tic-20250930.htm#block=242;char=114732",
+   "text": "These material weaknesses resulted in the misstatement of our provision (benefit) for income taxes and deferred tax liabilities and related financial statement disclosures which resulted in the restatement of our financial statements for the predecessor period from January 1, 2024 to July 29, 2024. These material weaknesses also resulted in immaterial audit adjustments to our current and previously issued consolidated financial statements in the following financial statement line items: Accounts receivable; Accounts payable; Accrued expenses and other current liabilities; Deferred income tax liabilities; Lease obligations; Revenue; Cost of revenue; Selling, general and administrative expenses; and Interest expense.",
+   "sha256": "7a30e42f4479b6463bf02540b8f0a3d44b3e0e6cdac184486106f60a9996dfad"
+  },
+  {
+   "evidence_id": "ev-9efe0dfc42",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 8",
+   "locator": "ea0235446-8k_acuren.htm#block=8;char=1605",
+   "text": "and its subsidiaries (Predecessor) for the period from January 1, 2024 through July 29, 2024 (the \u201cPredecessor Period\u201d) as included in Amendment No. 2 to the Company\u2019s Registration Statement on Form S-4 filed with the Securities and Exchange Commission (\u201cSEC\u201d) on December 12, 2024 and the final prospectus dated December 16, 2024 (together, the \u201cForm S-4\u201d) should no longer be relied upon due to the error related to income taxes described below as well as other immaterial items and should be restated. Additionally, related earnings releases, press releases, shareholder communications, investor presentations or other materials describing relevant portions of such financial statements should no longer be relied upon.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-1cccb4be6e",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 11",
+   "locator": "ea0235446-8k_acuren.htm#block=11;char=3703",
+   "text": "This estimated amount is unaudited and subject to change, but will be finalized with the issuance of the Annual Report. The Company will present the restated Predecessor Period in its Annual Report which the Company expects to file on or prior to the deadline for filing the Annual Report. The Company will also present the restated Predecessor Period in a post-effective amendment to the Form S-4. There was no impact to the period from July 30, 2024 through December 31, 2024 as a result of the error described above. The Company previously identified and disclosed material weaknesses in its internal control over financial reporting (\u201cICFR\u201d) and concluded that it had not designed and maintained an effective control environment commensurate with its financial reporting requirements.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-eae8a38cdc",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 12",
+   "locator": "ea0235446-8k_acuren.htm#block=12;char=4492",
+   "text": "Specifically, it lacked a sufficient complement of resources with (i) an appropriate level of accounting knowledge, training, and experience to appropriately analyze, record and disclose accounting matters timely and accurately, and (ii) an appropriate level of knowledge and experience to establish effective processes and controls. The Company has evaluated the impact of the errors described above on its ICFR and concluded the existing material weaknesses resulted in these errors. The Company\u2019s management and the Audit Committee have discussed the matters disclosed in this Current Report on Form 8-K with PricewaterhouseCoopers LLP, the Company\u2019s independent registered public accounting firm.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  },
+  {
+   "evidence_id": "ev-251cb4be36",
+   "accession": "0001013762-25-002970",
+   "url": "https://www.sec.gov/Archives/edgar/data/2032966/000101376225002970/ea0235446-8k_acuren.htm",
+   "filed": "2025-03-27",
+   "section": "8-K text block 9",
+   "locator": "ea0235446-8k_acuren.htm#block=9;char=2328",
+   "text": "In connection with the preparation of the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2024 (the \u201cAnnual Report\u201d), the Company determined that a valuation allowance was necessary on a portion of its deferred tax assets as it was more likely than not that the deferred tax assets would not be realized as of July 29, 2024. The Company concluded that the error is material to the Company's previously issued unaudited condensed consolidated financial statements for the Predecessor Period.",
+   "sha256": "9a56b8315bae930feaead6e776ef3fd8f8f08eab298a000e99141c49d4454d9f"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 7635,
+  "output_tokens": 733,
+  "cost_usd": "0.00902475",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "net income (loss)",
+      "July 29, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "restated",
+      "July 29, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "income taxes",
+      "July 29, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-002970",
+     "terms": [
+      "condensed consolidated statements",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.169
+}

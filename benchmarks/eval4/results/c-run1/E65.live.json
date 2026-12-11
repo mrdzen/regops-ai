@@ -1,0 +1,248 @@
+{
+ "case_id": "E65",
+ "run_id": "E65-4510f84471f4",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "confirmed_correction",
+ "status_changed_by": "agent_evidence",
+ "comparison_id": "E65:0001654954-24-003240->0001654954-25-012381",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "264000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001654954-24-003240",
+   "form": "10-K",
+   "filed": "2024-03-18"
+  },
+  "revised": {
+   "value": "1699000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001654954-25-012381",
+   "form": "10-K/A",
+   "filed": "2025-10-31"
+  },
+  "delta": "1435000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-a2d1b012f6"
+ ],
+ "limitations": [
+  "status changed from insufficient_evidence by passages the agent registered: ['ev-a2d1b012f6']"
+ ],
+ "stop_reason": "evidence_sufficient",
+ "stop_detail": "decide: insufficient_evidence -> confirmed_correction",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The correction appears to come from a restatement that reduced depreciation, depletion, amortization and accretion expense, which increased operating income and net income. The filing says the errors caused an overstatement of that expense and that correcting them would increase net income, and the corrected statements show net income restated upward for 2023.",
+  "claims": [
+   {
+    "statement": "The company disclosed that the error was an overstatement of depreciation, depletion, amortization and accretion expense, and that correcting it would increase 2023 net income.",
+    "evidence_ids": [
+     "ev-46869a4571"
+    ],
+    "quote": null,
+    "rejected_quote": "The Errors led to an overstatement of depletion expense during the impacted periods. ... The correction of the Errors will result in an increase in net income for December 31, 2023 of approximately $1.4 million",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The corrected 2023 statements show depreciation, depletion, amortization and accretion reduced and net income restated upward.",
+    "evidence_ids": [
+     "ev-a2d1b012f6"
+    ],
+    "quote": null,
+    "rejected_quote": "Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | ... | Net Income 264 1,435 1,699",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The earlier 2023 restated filing likewise shows the same upward adjustment to net income from the depreciation, depletion, amortization and accretion correction.",
+    "evidence_ids": [
+     "ev-1c867c8c60"
+    ],
+    "quote": "Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The available evidence ties the correction to DD&A overstatement, not to any other cause for the net income revision.",
+   "The evidence does not separately explain every component affecting net income beyond the disclosed DD&A correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-1c867c8c60",
+   "accession": "0001654954-25-003703",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 702",
+   "locator": "ped_10k.htm#block=702;char=371909",
+   "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+   "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6"
+  },
+  {
+   "evidence_id": "ev-a2d1b012f6",
+   "accession": "0001654954-25-012381",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+   "filed": "2025-10-31",
+   "section": "10-K/A table block 709",
+   "locator": "ped_10ka.htm#block=709;char=378932",
+   "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+   "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197"
+  },
+  {
+   "evidence_id": "ev-46869a4571",
+   "accession": "0001654954-25-003701",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003701/ped_8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 15",
+   "locator": "ped_8k.htm#block=15;char=2666",
+   "text": "These Errors led to an overstatement of depletion expense during the impacted periods. Accordingly, investors should no longer rely upon the Company\u2019s previously released Prior Financial Statements. In addition, investors should no longer rely upon earnings releases for these periods and other communications relating to these financial statements. The Errors resulted in an overstatement of depreciation, depletion, amortization and accretion expense of approximately $1.4 million and $1.25 million for the fiscal years ended December 31, 2023 and 2022, respectively. The Errors did not have any impact on the Company\u2019s cash position, cash flow, revenues or liquidity. The correction of the Errors will result in an increase in net income for December 31, 2023 of approximately $1.4 million and an increase in net income for December 31, 2022 of approximately $1.25 million.",
+   "sha256": "2f7b6466d35328bc1ca70f678bb6e82ac3142b970cd642017d623c1ad4b530a8"
+  },
+  {
+   "evidence_id": "ev-aa7f9e2526",
+   "accession": "0001654954-25-012327",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012327/ped_8k.htm",
+   "filed": "2025-10-29",
+   "section": "8-K text block 14",
+   "locator": "ped_8k.htm#block=14;char=1573",
+   "text": "(the \u201c Company \u201d), after discussion with the Company\u2019s senior management and the Company\u2019s former independent registered public accounting firm, Marcum LLP (\u201c Marcum \u201d), which audited the Company\u2019s financial statements for the year ended December 31, 2024, concluded that the Company\u2019s previously issued audited financial statements included in the Company\u2019s audited consolidated financial statements as of and for the fiscal year ended December 31, 2024, originally included in the Company\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2024 (the \u201c Prior Financial Statements \u201d) filed with the Securities and Exchange Commission (the \u201c SEC \u201d) on March 31, 2025, should no longer be relied upon and should be restated due to an error in the accounting for the prior period net operating losses in the calculation of the tax provision for the impacted period (the \u201c Error \u201d).",
+   "sha256": "fcf1d2034dd2fcc2a1f25454467eb0ac6ef60695fc9f6f34c2f92d1cb17209b3"
+  }
+ ],
+ "agent": {
+  "cycles": 2,
+  "tool_calls": 5,
+  "sec_requests": 2,
+  "input_tokens": 16613,
+  "output_tokens": 766,
+  "cost_usd": "0.01590675",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-a2d1b012f6",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-46869a4571",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-aa7f9e2526",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012381",
+     "terms": [
+      "net income loss",
+      "December 31, 2023",
+      "previously reported",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012381",
+     "terms": [
+      "net income",
+      "December 31, 2023",
+      "impact of adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-003701",
+     "terms": [
+      "net income loss",
+      "December 31, 2023",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001654954-25-012327",
+     "terms": [
+      "net income loss",
+      "December 31, 2023",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001654954-25-012381",
+       "document": "ped_10ka.htm",
+       "block": 709
+      },
+      {
+       "accession": "0001654954-25-003701",
+       "document": "ped_8k.htm",
+       "block": 15
+      },
+      {
+       "accession": "0001654954-25-012327",
+       "document": "ped_8k.htm",
+       "block": 14
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.961
+}

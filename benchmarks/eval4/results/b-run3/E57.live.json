@@ -1,0 +1,254 @@
+{
+ "case_id": "E57",
+ "run_id": "E57-3001886c53a1",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E57:0001069183-25-000019->0001628280-26-011360",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001069183-25-000019",
+   "form": "10-K",
+   "filed": "2025-02-28"
+  },
+  "revised": {
+   "value": "377034000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-011360",
+   "form": "10-K",
+   "filed": "2026-02-25"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001069183-25-000074, 2025-05-07); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The filing evidence shows the company issued a revision to the reported net income line in its 2024 and 2023 comparative tables, but it does not disclose a specific narrative cause for the change in net income itself.",
+    "evidence_ids": [
+     "ev-ed0bb63a9d",
+     "ev-f4f51ee4e1",
+     "ev-d89a80019c"
+    ],
+    "quote": null,
+    "rejected_quote": "Three Months Ended June 30, 2024 As Reported Revision As Revised | Net income 40,797 676 41,473 | Net income per common and common equivalent shares - Basic 0.54 0.01 0.55",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The year-ended comparative table likewise shows net income was revised, but the table presents only line-item adjustments and no explanatory text for why the net income figure changed.",
+    "evidence_ids": [
+     "ev-2b7ee92298",
+     "ev-9f0c1c2aa1"
+    ],
+    "quote": null,
+    "rejected_quote": "Year Ended December 31, 2023 As Reported Revision As Revised | Net income 174,227 1,556 175,783 | Net income per common and common equivalent shares - Basic 2.35 0.02 2.37",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The cited materials are quantitative restatements in the tables; they do not provide a management discussion or note that identifies the underlying cause for the corrected net income line.",
+    "evidence_ids": [
+     "ev-95887c492e",
+     "ev-e1d2000ed8",
+     "ev-46bae8f255"
+    ],
+    "quote": null,
+    "rejected_quote": "Three Months Ended June 30, 2023 As Reported Revision As Revised | Income (loss) before provision for income taxes ( 12,109 ) ( 1,166 ) ( 13,275 ) | Provision for (benefit from) income taxes ( 24,529 ) ( 260 ) ( 24,789 ) | Net income 12,420 ( 906 ) 11,514",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A narrative footnote or MD&A explanation stating the specific reason for the net income revision.",
+   "Any document mapping the net income restatement to a particular accounting error, reclassification, or tax adjustment in plain language."
+  ],
+  "model_limitations": [
+   "The evidence only contains comparative tables with revised line items.",
+   "No direct disclosure identifies the cause of the net income correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-95887c492e",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 584",
+   "locator": "axon-20241231.htm#block=584;char=350557",
+   "text": "Three Months Ended June 30, 2023 As Reported Revision As Revised | Net sales from products 233,474 214 233,688 | Net sales from services 141,131 ( 2,115 ) 139,016 | Net sales 374,605 ( 1,901 ) 372,704 | Cost of product sales 101,192 ( 254 ) 100,938 | Cost of service sales 41,292 133 41,425 | Cost of sales 142,484 ( 121 ) 142,363 | Gross margin 232,121 ( 1,780 ) 230,341 | Sales, general and administrative 119,922 ( 614 ) 119,308 | Total operating expenses 191,862 ( 614 ) 191,248 | Income from operations 40,259 ( 1,166 ) 39,093 | Income (loss) before provision for income taxes ( 12,109 ) ( 1,166 ) ( 13,275 ) | Provision for (benefit from) income taxes ( 24,529 ) ( 260 ) ( 24,789 ) | Net income 12,420 ( 906 ) 11,514 | Net income per common and common equivalent shares - Basic 0.17 ( 0.01 ) 0.16 | Net income per common and common equivalent shares - Diluted 0.16 ( 0.01 ) 0.15 | Comprehensive income 11,013 ( 906 ) 10,107",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-e1d2000ed8",
+   "accession": "0001069183-25-000075",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000075/axon-20241231.htm",
+   "filed": "2025-05-07",
+   "section": "10-K/A table block 605",
+   "locator": "axon-20241231.htm#block=605;char=365665",
+   "text": "Three Months Ended June 30, 2023 As Reported Revision As Revised | Net sales from products 233,474 214 233,688 | Net sales from services 141,131 ( 2,115 ) 139,016 | Net sales 374,605 ( 1,901 ) 372,704 | Cost of product sales 101,192 ( 254 ) 100,938 | Cost of service sales 41,292 133 41,425 | Cost of sales 142,484 ( 121 ) 142,363 | Gross margin 232,121 ( 1,780 ) 230,341 | Sales, general and administrative 119,922 ( 614 ) 119,308 | Total operating expenses 191,862 ( 614 ) 191,248 | Income from operations 40,259 ( 1,166 ) 39,093 | Income (loss) before provision for income taxes ( 12,109 ) ( 1,166 ) ( 13,275 ) | Provision for (benefit from) income taxes ( 24,529 ) ( 260 ) ( 24,789 ) | Net income 12,420 ( 906 ) 11,514 | Net income per common and common equivalent shares - Basic 0.17 ( 0.01 ) 0.16 | Net income per common and common equivalent shares - Diluted 0.16 ( 0.01 ) 0.15 | Comprehensive income 11,013 ( 906 ) 10,107",
+   "sha256": "e9654a028ffaff4b3288108b3ab89bfa13200fc30ec75dff40cd98f2fc942adf"
+  },
+  {
+   "evidence_id": "ev-2b7ee92298",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 566",
+   "locator": "axon-20241231.htm#block=566;char=349075",
+   "text": "Year Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 967,711 ( 3,709 ) 964,002 | Net sales from services 595,680 1,017 596,697 | Net sales 1,563,391 ( 2,692 ) 1,560,699 | Cost of product sales 450,718 ( 3,010 ) 447,708 | Cost of service sales 157,291 247 157,538 | Cost of sales 608,009 ( 2,763 ) 605,246 | Gross margin 955,382 71 955,453 | Selling, general and administrative 496,874 ( 1,990 ) 494,884 | Total operating expenses 800,593 ( 1,990 ) 798,603 | Income from operations 154,789 2,061 156,850 | Income before provision for income taxes 155,000 2,061 157,061 | Provision for (benefit from) income taxes ( 19,227 ) 505 ( 18,722 ) | Net income 174,227 1,556 175,783 | Net income per common and common equivalent shares - Basic 2.35 0.02 2.37 | Net income per common and common equivalent shares - Diluted 2.31 0.02 2.33 | Comprehensive income 170,727 1,556 172,283",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-ed0bb63a9d",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 578",
+   "locator": "axon-20241231.htm#block=578;char=350465",
+   "text": "Three Months Ended June 30, 2024 As Reported Revision As Revised | Net sales from products 295,185 ( 2,422 ) 292,763 | Net sales from services 208,914 1,559 210,473 | Net sales 504,099 ( 863 ) 503,236 | Cost of product sales 145,154 ( 2,527 ) 142,627 | Cost of service sales 55,210 ( 757 ) 54,453 | Cost of sales 200,364 ( 3,284 ) 197,080 | Gross margin 303,735 2,421 306,156 | Sales, general and administrative 169,427 1,537 170,964 | Total operating expenses 270,861 1,537 272,398 | Income from operations 32,874 884 33,758 | Income before provision for income taxes 50,590 884 51,474 | Provision for (benefit from) income taxes 9,793 208 10,001 | Net income 40,797 676 41,473 | Net income per common and common equivalent shares - Basic 0.54 0.01 0.55 | Net income per common and common equivalent shares - Diluted 0.53 \u2014 0.53 | Comprehensive income 38,189 676 38,865",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-f4f51ee4e1",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 580",
+   "locator": "axon-20241231.htm#block=580;char=350499",
+   "text": "Three Months Ended March 31, 2024 As Reported Revision As Revised | Net sales from products 272,048 ( 1,624 ) 270,424 | Net sales from services 188,688 759 189,447 | Net sales 460,736 ( 865 ) 459,871 | Cost of product sales 151,698 462 152,160 | Cost of service sales 48,992 91 49,083 | Cost of sales 200,690 553 201,243 | Gross margin 260,046 ( 1,418 ) 258,628 | Sales, general and administrative 152,669 ( 1,594 ) 151,075 | Total operating expenses 243,766 ( 1,594 ) 242,172 | Income from operations 16,280 176 16,456 | Income before provision for income taxes 165,720 176 165,896 | Provision for (benefit from) income taxes 32,502 42 32,544 | Net income 133,218 134 133,352 | Net income per common and common equivalent shares - Basic 1.77 \u2014 1.77 | Net income per common and common equivalent shares - Diluted 1.73 \u2014 1.73 | Comprehensive income 132,311 134 132,445",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-d89a80019c",
+   "accession": "0001069183-25-000019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000019/axon-20241231.htm",
+   "filed": "2025-02-28",
+   "section": "10-K table block 581",
+   "locator": "axon-20241231.htm#block=581;char=350511",
+   "text": "Three Months Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 258,405 ( 1,966 ) 256,439 | Net sales from services 173,737 200 173,937 | Net sales 432,142 ( 1,766 ) 430,376 | Cost of product sales 125,664 ( 1,764 ) 123,900 | Cost of service sales 42,591 ( 107 ) 42,484 | Cost of sales 168,255 ( 1,871 ) 166,384 | Gross margin 263,887 105 263,992 | Sales, general and administrative 137,106 167 137,273 | Total operating expenses 221,078 167 221,245 | Income from operations 42,809 ( 62 ) 42,747 | Income before provision for income taxes 55,802 ( 62 ) 55,740 | Provision for (benefit from) income taxes ( 1,469 ) 148 ( 1,321 ) | Net income 57,271 ( 210 ) 57,061 | Net income per common and common equivalent shares - Basic 0.76 \u2014 0.76 | Net income per common and common equivalent shares - Diluted 0.75 \u2014 0.75 | Comprehensive income 59,461 ( 210 ) 59,251",
+   "sha256": "69ef63307b77fc877952b97acf3c51183fc725a5c6bb6958b279eaff6b85086f"
+  },
+  {
+   "evidence_id": "ev-9f0c1c2aa1",
+   "accession": "0001069183-25-000075",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000075/axon-20241231.htm",
+   "filed": "2025-05-07",
+   "section": "10-K/A table block 588",
+   "locator": "axon-20241231.htm#block=588;char=364133",
+   "text": "Year Ended December 31, 2023 As Reported Revision As Revised | Net sales from products 967,711 ( 3,709 ) 964,002 | Net sales from services 595,680 1,017 596,697 | Net sales 1,563,391 ( 2,692 ) 1,560,699 | Cost of product sales 450,718 ( 3,010 ) 447,708 | Cost of service sales 157,291 247 157,538 | Cost of sales 608,009 ( 2,763 ) 605,246 | Gross margin 955,382 71 955,453 | Selling, general and administrative 496,874 ( 1,990 ) 494,884 | Total operating expenses 800,593 ( 1,990 ) 798,603 | Income from operations 154,789 2,061 156,850 | Income before provision for income taxes 155,000 2,061 157,061 | Provision for (benefit from) income taxes ( 19,227 ) 505 ( 18,722 ) | Net income 174,227 1,556 175,783 | Net income per common and common equivalent shares - Basic 2.35 0.02 2.37 | Net income per common and common equivalent shares - Diluted 2.31 0.02 2.33 | Comprehensive income 170,727 1,556 172,283",
+   "sha256": "e9654a028ffaff4b3288108b3ab89bfa13200fc30ec75dff40cd98f2fc942adf"
+  },
+  {
+   "evidence_id": "ev-46bae8f255",
+   "accession": "0001069183-25-000075",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000075/axon-20241231.htm",
+   "filed": "2025-05-07",
+   "section": "10-K/A table block 600",
+   "locator": "axon-20241231.htm#block=600;char=365585",
+   "text": "Three Months Ended June 30, 2024 As Reported Revision As Revised | Net sales from products 295,185 ( 2,422 ) 292,763 | Net sales from services 208,914 1,559 210,473 | Net sales 504,099 ( 863 ) 503,236 | Cost of product sales 145,154 ( 2,527 ) 142,627 | Cost of service sales 55,210 ( 757 ) 54,453 | Cost of sales 200,364 ( 3,284 ) 197,080 | Gross margin 303,735 2,421 306,156 | Sales, general and administrative 169,427 1,537 170,964 | Total operating expenses 270,861 1,537 272,398 | Income from operations 32,874 884 33,758 | Income before provision for income taxes 50,590 884 51,474 | Provision for (benefit from) income taxes 9,793 208 10,001 | Net income 40,797 676 41,473 | Net income per common and common equivalent shares - Basic 0.54 0.01 0.55 | Net income per common and common equivalent shares - Diluted 0.53 \u2014 0.53 | Comprehensive income 38,189 676 38,865",
+   "sha256": "e9654a028ffaff4b3288108b3ab89bfa13200fc30ec75dff40cd98f2fc942adf"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 9893,
+  "output_tokens": 696,
+  "cost_usd": "0.01055175",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "net income loss",
+      "2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "net income loss",
+      "2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001069183-25-000074",
+     "terms": [
+      "non-reliance",
+      "net income loss",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-011360",
+     "terms": [
+      "non-reliance",
+      "net income loss",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 5.275
+}

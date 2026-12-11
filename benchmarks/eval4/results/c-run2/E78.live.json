@@ -1,0 +1,264 @@
+{
+ "case_id": "E78",
+ "run_id": "E78-f90833854620",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E78:0001437958-24-000161->0001437958-25-000168",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-24-000161",
+   "form": "10-Q",
+   "filed": "2024-11-08"
+  },
+  "revised": {
+   "value": "31852000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437958-25-000168",
+   "form": "10-Q",
+   "filed": "2025-11-07"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001437958-25-000056, 2025-03-17); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a restatement notice for the affected September 30, 2024 period, but it says the relevant misstatements had no impact on consolidated pre-tax or net income. The 2025 10-Q also shows the same net income amount for the comparable period. No filing passage found that discloses a correction to t",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The company disclosed a restatement affecting interim 2024 financial statements because of accounting errors tied to fintech partner loans.",
+    "evidence_ids": [
+     "ev-8d6c4feba9"
+    ],
+    "quote": "should no longer be relied upon due to certain errors made in the Company\u2019s accounting related to certain fintech partner loans",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company stated that the identified errors did not affect net income or earnings per share for the affected periods.",
+    "evidence_ids": [
+     "ev-2bce112a1a"
+    ],
+    "quote": "The errors resulted in impacts to certain line items of the Company\u2019s income statement but did not impact the Company\u2019s net income or earnings per share for any of the Affected Periods.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company also said certain interest income and BaaS loan expense amounts were misstated because of differences between partner accounting policies and the company\u2019s policies.",
+    "evidence_ids": [
+     "ev-2bce112a1a"
+    ],
+    "quote": "Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence in the provided materials explains a change to net income for the specific comparable period in the comparison, and the cited restatement disclosures state net income was not impacted.",
+   "No evidence ties the 2025-11-07 filing\u2019s net income line for the comparable period to a revised correction of the 2024-09-30 period."
+  ],
+  "model_limitations": [
+   "The comparison indicates the values are identical for the comparable context, so no corrective cause for the line item is disclosed in the evidence.",
+   "The provided evidence supports a restatement narrative, but not a specific change to net income for the period in question."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2bce112a1a",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 12",
+   "locator": "ck1437958-20250314.htm#block=12;char=2657",
+   "text": "Similarly, related earnings releases, press releases, shareholder communications, investor presentations or other communications describing relevant portions of the Affected Financials should no longer be relied upon. The adjustments required to be made in the Affected Financials were as a result of errors identified during the Company\u2019s annual review process related to the preparation of its consolidated financial statements for the year ended December 31, 2024. The errors resulted in impacts to certain line items of the Company\u2019s income statement but did not impact the Company\u2019s net income or earnings per share for any of the Affected Periods. Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-8d6c4feba9",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 11",
+   "locator": "ck1437958-20250314.htm#block=11;char=1512",
+   "text": "Restatement of Historical Financial Results On March 14, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of Coastal Financial Corporation (the \u201cCompany\u201d), based on the recommendation of, and after consultation with, the Company\u2019s management and independent registered public accounting firm, concluded that the Company\u2019s previously issued audited consolidated financial statements as of and for the year ended December 31, 2023 and the unaudited financial statements as of and for the interim periods ended March 31, 2024, June 30, 2024, and September 30, 2024 (the \u201cAffected Periods\u201d) included in the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2023 and the Company\u2019s Quarterly Reports on Form 10-Q for each of the applicable interim periods (the financial statements contained in such reports, the \u201cAffected Financials\u201d), should no longer be relied upon due to certain errors made in the Company\u2019s accounting related to certain fintech partner loans that were determined to be material to the Company\u2019s results of operations and financial condition as reflected in the Affected Financials.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-34582f058b",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q table block 36",
+   "locator": "ck1437958-20250930.htm#block=36;char=9083",
+   "text": "Shares of Common Stock Amount of Common Stock Retained Earnings Accumulated Other Comprehensive Income (Loss) Total | BALANCE, June 30, 2024 13,453,805 132,989 183,706 ( 2 ) 316,693 | Net income \u2014 \u2014 13,456 \u2014 13,456 | Issuance of restricted stock awards \u2014 \u2014 \u2014 \u2014 \u2014 | Vesting of restricted stock units 1,728 \u2014 \u2014 \u2014 \u2014 | Exercise of stock options 87,749 699 \u2014 \u2014 699 | Stock-based compensation \u2014 1,081 \u2014 \u2014 1,081 | Other comprehensive loss, net of tax \u2014 \u2014 \u2014 1 1 | BALANCE, September 30, 2024 13,543,282 134,769 197,162 ( 1 ) 331,930 | BALANCE, December 31, 2023 13,304,339 130,136 165,310 ( 468 ) 294,978 | Net income \u2014 \u2014 31,852 \u2014 31,852 | Issuance of restricted stock awards 16,698 \u2014 \u2014 \u2014 \u2014 | Vesting of restricted stock units 66,806 \u2014 \u2014 \u2014 \u2014 | Exercise of stock options 155,439 1,273 \u2014 \u2014 1,273 | Stock-based compensation \u2014 3,360 \u2014 \u2014 3,360 | Other comprehensive loss, net of tax \u2014 \u2014 \u2014 467 467 | BALANCE, September 30, 2024 13,543,282 134,769 197,162 ( 1 ) 331,930 | BALANCE, June 30, 2025 15,093,036 230,423 231,287 ( 1 ) 461,709 | Net income \u2014 \u2014 13,592 \u2014 13,592 | Issuance of restricted stock awards, net of \u2014 shares held to cover for taxes \u2014 ( 28 ) \u2014 \u2014 ( 28 ) | Vesting of restricted stock units, net of 685 shares held to cover for taxes 16,516 ( 73 ) \u2014 \u2014 ( 73 ) | Exercise of stock options, net of \u2014 shares held to cover for exercise and taxes 2,448 27 \u2014 \u2014 27 | Stock-based compensation \u2014 50 \u2014 \u2014 50 | BALANCE, September 30, 2025 15,112,000 230,399 244,879 ( 1 ) 475,277 | BALANCE, December 31, 2024 14,935",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-dfd63a0b04",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 212",
+   "locator": "ck1437958-20250930.htm#block=212;char=83004",
+   "text": "Net Interest Income Comparison of the quarter ended September 30, 2025 to the comparable quarter in the prior year Net interest income for the three months ended September 30, 2025 was $77.9 million, compared to $72.3 million for the three months ended September 30, 2024, an increase of $5.6 million, or 7.8%. The increase in net interest income compared to the quarter ended September 30, 2024 was primarily related to an increase in interest earning deposits with other banks and growth in loans receivable. The average balance of CCBX loans were $212.5 million more for the three months ended September 30, 2025 compared to the three months ended September 30, 2024. Total average loans receivable for the three months ended September 30, 2025 was $3.64 billion, compared to $3.46 billion for the three months ended September 30, 2024.",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 6,
+  "sec_requests": 0,
+  "input_tokens": 34004,
+  "output_tokens": 879,
+  "cost_usd": "0.02945850",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-8d6c4feba9",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-34582f058b",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-dfd63a0b04",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000056",
+     "terms": [
+      "affected financials",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437958-25-000168",
+     "terms": [
+      "restatement",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001437958-25-000056",
+       "document": "ck1437958-20250314.htm",
+       "block": 11
+      },
+      {
+       "accession": "0001437958-25-000056",
+       "document": "ck1437958-20250314.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001437958-25-000168",
+       "document": "ck1437958-20250930.htm",
+       "block": 36
+      },
+      {
+       "accession": "0001437958-25-000168",
+       "document": "ck1437958-20250930.htm",
+       "block": 212
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.938
+}

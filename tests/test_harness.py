@@ -1,5 +1,6 @@
 """Structure checks for the AI harness (AGENTS.md, .ai/skills, .claude/skills symlinks)."""
 
+import json
 import re
 from pathlib import Path
 
@@ -135,3 +136,35 @@ def test_adr_names_and_links():
 def test_spec_numbers_unique():
     numbers = [p.name.split("-")[1] for p in (SPECS / "implementation").glob("SPEC-*.md")]
     assert len(numbers) == len(set(numbers))
+
+
+def _keys(obj: object) -> set[str]:
+    if isinstance(obj, dict):
+        return set(obj) | {k for v in obj.values() for k in _keys(v)}
+    if isinstance(obj, list):
+        return {k for v in obj for k in _keys(v)}
+    return set()
+
+
+GOLDEN_KEYS = {"expected", "golden", "status", "delta", "original_value", "revised_value"}
+SPIKE_CASE_FILES = [ROOT / "cases.json", *sorted((ROOT / "spikes" / "001-sec-edgar").glob("eval*/cases_eval*.json"))]
+BENCHMARK_CASE_FILES = sorted((ROOT / "benchmarks").glob("*/cases_*.json"))
+
+
+def _cases(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["cases"]
+
+
+@pytest.mark.parametrize("path", SPIKE_CASE_FILES + BENCHMARK_CASE_FILES, ids=lambda p: p.name)
+def test_case_files_hold_public_inputs_only(path):
+    cases = _cases(path)
+    assert len({c["case_id"] for c in cases}) == len(cases)
+    assert not _keys(cases) & GOLDEN_KEYS
+
+
+@pytest.mark.parametrize("path", BENCHMARK_CASE_FILES, ids=lambda p: p.parent.name)
+def test_benchmark_case_files_use_unseen_companies(path):
+    ciks = [c["cik"].zfill(10) for c in _cases(path)]
+    assert len(set(ciks)) == len(ciks)
+    seen = {c["cik"].zfill(10) for f in SPIKE_CASE_FILES + BENCHMARK_CASE_FILES if f != path for c in _cases(f)}
+    assert not set(ciks) & seen

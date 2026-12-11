@@ -1,0 +1,329 @@
+{
+ "case_id": "E71",
+ "run_id": "E71-2f40a1e785fb",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E71:0000950170-25-047695->0001193125-26-116169",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-102818000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-047695",
+   "form": "10-K",
+   "filed": "2025-03-31"
+  },
+  "revised": {
+   "value": "-103359000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-26-116169",
+   "form": "10-K",
+   "filed": "2026-03-19"
+  },
+  "delta": "-541000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-f56c55d2d2"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 6",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The revised net loss was corrected because the filing says the company identified an error and elected to revise the annual financial statements for 2024, with the revision affecting net loss but not total cash flows. The disclosed cause is a restatement tied to financial statement errors and control weaknesses; the specific underlying accounting error causing the 2024 net loss change is not separately detailed beyond the restatement note.",
+  "claims": [
+   {
+    "statement": "The company says it elected to correct an identified error by revising the annual financial statements for the year ended December 31, 2024.",
+    "evidence_ids": [
+     "ev-b30f73c637"
+    ],
+    "quote": "The Company evaluated the error and concluded that it was not material to the previously issued financial statements. However, the Company has elected to correct the error by revising the annual financial statements as of and for the year ended December 31, 2024 in this Annual Report on Form 10-K.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing states the correction affected net loss for 2024.",
+    "evidence_ids": [
+     "ev-b30f73c637",
+     "ev-f56c55d2d2"
+    ],
+    "quote": "This error had no impact on the consolidated statements of changes in stockholders\u2019 equity or statements of comprehensive loss for the year ended December 31, 2024, other than the impact to net loss for the period.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The revised 2024 statement of operations shows the net loss line updated from previously reported to revised amounts.",
+    "evidence_ids": [
+     "ev-f56c55d2d2"
+    ],
+    "quote": null,
+    "rejected_quote": "Year Ended December 31, 2024 | Consolidated Statements of Operations As Previously Reported Adjustments Revised | Net loss ( 102,818 ( 541 ( 103,359",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct narrative explaining the specific root cause of the 2024 net loss correction beyond the general restatement disclosure.",
+   "A dedicated footnote tying the 2024 net loss revision specifically to the accounting error rather than only to the revised statement table."
+  ],
+  "model_limitations": [
+   "The evidence discloses the correction and its effect, but not a detailed causal narrative for the net loss line itself.",
+   "The underlying accounting misstatement is described at a high level; a precise cause for the 2024 net loss change is not separately stated."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-f56c55d2d2",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K table block 320",
+   "locator": "spir-20251231.htm#block=320;char=214112",
+   "text": "Year Ended December 31, 2024 | Consolidated Statements of Operations As Previously Reported Adjustments Revised | Cost of revenue 70,560 16 70,576 | Gross profit 39,891 ( 16 39,875 | Research and development 29,188 49 29,237 | Sales and marketing 22,220 476 22,696 | Total operating expenses 108,625 525 109,150 | Loss from operations ( 68,734 ( 541 ( 69,275 | Loss before income taxes ( 102,659 ( 541 ( 103,200 | Net loss ( 102,818 ( 541 ( 103,359 | Basic and diluted net loss per share ( 4.26 ( 0.02 ( 4.28",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-b30f73c637",
+   "accession": "0001193125-26-116169",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000119312526116169/spir-20251231.htm",
+   "filed": "2026-03-19",
+   "section": "10-K text block 317",
+   "locator": "spir-20251231.htm#block=317;char=213157",
+   "text": "This also resulted in an understatement of additional paid-in capital at December 31, 2024. The Company evaluated the error and concluded that it was not material to the previously issued financial statements. However, the Company has elected to correct the error by revising the annual financial statements as of and for the year ended December 31, 2024 in this Annual Report on Form 10-K. This error had no impact on the consolidated statements of changes in stockholders\u2019 equity or statements of comprehensive loss for the year ended December 31, 2024, other than the impact to net loss for the period. The error also had no impact on total cash flows from operating, investing, or financing activities for the year ended December 31, 2024. 59 Spire Global, Inc.",
+   "sha256": "31a593ee029b0166068074708739a8c06be5ea45f7131adf86a70e20d8f8d730"
+  },
+  {
+   "evidence_id": "ev-fa4e586055",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 316",
+   "locator": "spir-20241231.htm#block=316;char=237004",
+   "text": "controls to timely identify and account for the fair value of the contingent earnout liability, which resulted in an error in the fair value of the contingent earnout liability in, and the restatement of, our previously issued unaudited condensed consolidated financial statements as of and for each of the interim periods ended September 30, 2021, March 31, 2022 and June 30, 2022 and our consolidated financial statements as of and for the year ended December 31, 2021. Additionally, each of the material weaknesses described above could result in a misstatement of substantially all of our accounts or disclosures that would result in a material misstatement to the annual or interim consolidated financial statements that would not be prevented or detected.",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  },
+  {
+   "evidence_id": "ev-6558c816d7",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 317",
+   "locator": "spir-20241231.htm#block=317;char=237766",
+   "text": "We are taking certain measures to remediate these material weaknesses as described in Part II, Item 9A of this Annual Report on Form 10-K, however such material weaknesses had not been remediated as of December 31, 2024. While these actions and planned actions are subject to ongoing management evaluation and will require validation and testing of the design and operating effectiveness of internal controls over a sustained period, we are committed to continuous improvement and will continue to diligently review our internal control over financial reporting. The material weaknesses will not be considered remediated until management completes the design and implementation of the measures described above and the controls operate for a sufficient period of time and management has concluded, through testing, that these controls are effective.",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  },
+  {
+   "evidence_id": "ev-e6b6f9c1b3",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 320",
+   "locator": "spir-20241231.htm#block=320;char=239920",
+   "text": "Any failure to design, implement and maintain effective internal control over financial reporting and effective disclosure controls and procedures, or any difficulties encountered in their implementation or improvement, may result in additional material misstatements of our consolidated financial statements or cause us to fail to meet our periodic reporting obligations, which may adversely affect our business, financial condition and results of operations. Our failure to maintain an effective system of disclosure controls and internal control over financial reporting could impair our ability to produce timely and accurate financial statements or comply with applicable regulations.",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  },
+  {
+   "evidence_id": "ev-05cd160b64",
+   "accession": "0000950170-25-047695",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017025047695/spir-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 325",
+   "locator": "spir-20241231.htm#block=325;char=243474",
+   "text": "Ineffective disclosure controls and procedures and internal control over financial reporting could also have a material adverse effect on our business and cause investors to lose confidence in our reported financial and other information, which would likely adversely affect the market price of our common stock. In addition, if we are unable to continue to meet these requirements, we may not be able to remain listed on the NYSE. Our metrics and estimates, used to evaluate our performance and to make results of operations projections, rely in large part upon assumptions and analyses developed by us, and are subject to inherent challenges in measurement. Any real or perceived inaccuracies in those estimates may harm our reputation and negatively affect our business.",
+   "sha256": "0424d7d7f3d74cd5df119c076bd17be6749f58a124493e3ae9c61fdfe6bdb7c4"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 8,
+  "sec_requests": 0,
+  "input_tokens": 46295,
+  "output_tokens": 1013,
+  "cost_usd": "0.03927975",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-fa4e586055",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-6558c816d7",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-e6b6f9c1b3",
+    "cycle": 6,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-05cd160b64",
+    "cycle": 6,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "As Previously Reported",
+      "Revised",
+      "Net income (loss)"
+     ],
+     "top_k": 10
+    },
+    "ok": false,
+    "error": "invalid_argument"
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "As Previously Reported",
+      "Revised",
+      "Net income (loss)"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "restatement",
+      "net income (loss)",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "adjustments",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "previously reported",
+      "revised",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-047695",
+     "document": "spir-20241231.htm",
+     "terms": [
+      "restated financial statements",
+      "contingent earnout liability",
+      "error"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 6,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000950170-25-047695",
+       "document": "spir-20241231.htm",
+       "block": 316
+      },
+      {
+       "accession": "0000950170-25-047695",
+       "document": "spir-20241231.htm",
+       "block": 317
+      },
+      {
+       "accession": "0000950170-25-047695",
+       "document": "spir-20241231.htm",
+       "block": 320
+      },
+      {
+       "accession": "0000950170-25-047695",
+       "document": "spir-20241231.htm",
+       "block": 325
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.909
+}

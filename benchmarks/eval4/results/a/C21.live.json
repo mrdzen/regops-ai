@@ -1,0 +1,885 @@
+{
+ "report": {
+  "case_id": "C21",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:16:07+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "no_correction_found",
+  "comparison_id": "C21:0000038777-24-000206->0000038777-25-000238",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C21:0000038777-24-000206->0000038777-25-000238",
+   "case_id": "C21",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000038777",
+    "entity": "FRANKLIN RESOURCES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "464800000",
+    "raw_value": "464800000",
+    "scale": 0,
+    "decimals": -5,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000038777-24-000206",
+     "form": "10-K",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930_htm.xml",
+     "locator": "xbrl:ben-20240930_htm.xml#f-120",
+     "sha256": "dd0a8ec871848214e7d72b1ab3e2ddabf95211cbead8ae9c9517501ea2f19dad",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000038777",
+    "entity": "FRANKLIN RESOURCES, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "464800000",
+    "raw_value": "464800000",
+    "scale": 0,
+    "decimals": -5,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000038777-25-000238",
+     "form": "10-K",
+     "filed": "2025-11-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930_htm.xml",
+     "locator": "xbrl:ben-20250930_htm.xml#f-137",
+     "sha256": "cea330ffd0b0d368f091b5e0f62eb96733ff51d43ca80890227518fb9fafb741",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000038777",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000038777.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000038777-24-000206:None",
+    "sha256": "7d8e5f7d4ee6428b936b2931852ac23bcd1927e83a43424833b90adab831db5b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000038777.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000038777-25-000238:None",
+    "sha256": "7d8e5f7d4ee6428b936b2931852ac23bcd1927e83a43424833b90adab831db5b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "607900000",
+   "raw_value": "607900000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000038777.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000038777-24-000206:None",
+    "sha256": "7d8e5f7d4ee6428b936b2931852ac23bcd1927e83a43424833b90adab831db5b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "607900000",
+   "raw_value": "607900000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000038777.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000038777-25-000238:None",
+    "sha256": "7d8e5f7d4ee6428b936b2931852ac23bcd1927e83a43424833b90adab831db5b",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "607900000",
+   "raw_value": "607900000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930_htm.xml",
+    "locator": "xbrl:ben-20240930_htm.xml#f-111",
+    "sha256": "dd0a8ec871848214e7d72b1ab3e2ddabf95211cbead8ae9c9517501ea2f19dad",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930_htm.xml",
+    "locator": "xbrl:ben-20240930_htm.xml#f-37",
+    "sha256": "dd0a8ec871848214e7d72b1ab3e2ddabf95211cbead8ae9c9517501ea2f19dad",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930_htm.xml",
+    "locator": "xbrl:ben-20240930_htm.xml#f-329",
+    "sha256": "dd0a8ec871848214e7d72b1ab3e2ddabf95211cbead8ae9c9517501ea2f19dad",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-24-000206",
+    "form": "10-K",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930_htm.xml",
+    "locator": "xbrl:ben-20240930_htm.xml#f-120",
+    "sha256": "dd0a8ec871848214e7d72b1ab3e2ddabf95211cbead8ae9c9517501ea2f19dad",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "607900000",
+   "raw_value": "607900000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930_htm.xml",
+    "locator": "xbrl:ben-20250930_htm.xml#f-128",
+    "sha256": "cea330ffd0b0d368f091b5e0f62eb96733ff51d43ca80890227518fb9fafb741",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930_htm.xml",
+    "locator": "xbrl:ben-20250930_htm.xml#f-51",
+    "sha256": "cea330ffd0b0d368f091b5e0f62eb96733ff51d43ca80890227518fb9fafb741",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930_htm.xml",
+    "locator": "xbrl:ben-20250930_htm.xml#f-301",
+    "sha256": "cea330ffd0b0d368f091b5e0f62eb96733ff51d43ca80890227518fb9fafb741",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000038777",
+   "entity": "FRANKLIN RESOURCES, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "464800000",
+   "raw_value": "464800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000038777-25-000238",
+    "form": "10-K",
+    "filed": "2025-11-10",
+    "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930_htm.xml",
+    "locator": "xbrl:ben-20250930_htm.xml#f-137",
+    "sha256": "cea330ffd0b0d368f091b5e0f62eb96733ff51d43ca80890227518fb9fafb741",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-b297192eee",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K table block 459",
+   "locator": "ben-20240930.htm#block=459;char=239548",
+   "text": "Franklin Resources, Inc. Non- redeemable Non- controlling Interests Total Stockholders\u2019 Equity | Common Stock Capital in Excess of Par Value Retained Earnings Accum- ulated Other Compre- hensive Loss Stockholders\u2019 Equity | (in millions) | as of and for the fiscal years ended September 30, 2024, 2023 and 2022 Shares Amount | Balance at October 1, 2021 501.8 50.2 \u2014 11,550.8 ( 377.6 ) 11,223.4 587.2 11,810.6 | Net income 1,291.9 1,291.9 88.2 1,380.1 | Other comprehensive loss ( 243.4 ) ( 243.4 ) ( 243.4 ) | Dividends declared on common stock ($ 1.16 per share) ( 585.2 ) ( 585.2 ) ( 585.2 ) | Repurchase of common stock ( 6.5 ) ( 0.6 ) ( 231.4 ) 51.2 ( 180.8 ) ( 180.8 ) | Issuance of common stock 4.3 0.4 171.4 171.8 171.8 | Stock-based compensation 60.0 60.0 60.0 | Net subscriptions and other \u2014 \u2014 24.7 24.7 | Net deconsolidation of investment products ( 25.7 ) ( 25.7 ) | Acquisitions 149.9 149.9 | Adjustment to fair value of redeemable noncontrolling interests ( 263.1 ) ( 263.1 ) ( 263.1 ) | Balance at September 30, 2022 499.6 50.0 \u2014 12,045.6 ( 621.0 ) 11,474.6 824.3 12,298.9 | Net income 882.8 882.8 7.4 890.2 | Other comprehensive income 111.7 111.7 111.7 | Dividends declared on common stock ($ 1.20 per share) ( 611.4 ) ( 611.4 ) ( 611.4 ) | Repurchase of common stock ( 9.6 ) ( 1.0 ) ( 205.5 ) ( 49.8 ) ( 256.3 ) ( 256.3 ) | Issuance of common stock 5.9 0.6 214.5 215.1 215.1 | Stock-based compensation ( 9.0 ) ( 9.0 ) ( 9.0 ) | Net subscriptions and other \u2014 \u2014 159.8 159.8 | Net decon",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-3a1ca3f2bb",
+   "accession": "0000038777-25-000238",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-K table block 455",
+   "locator": "ben-20250930.htm#block=455;char=236519",
+   "text": "Franklin Resources, Inc. Non- redeemable Non- controlling Interests Total Stockholders\u2019 Equity | Common Stock Capital in Excess of Par Value Retained Earnings Accum- ulated Other Compre- hensive Loss Stockholders\u2019 Equity | (in millions) | as of and for the fiscal years ended September 30, 2025, 2024 and 2023 Shares Amount | Balance at October 1, 2022 499.6 50.0 \u2014 12,045.6 ( 621.0 ) 11,474.6 824.3 12,298.9 | Net income 882.8 882.8 7.4 890.2 | Other comprehensive income 111.7 111.7 111.7 | Dividends declared on common stock ($ 1.20 per share) ( 611.4 ) ( 611.4 ) ( 611.4 ) | Repurchase of common stock ( 9.6 ) ( 1.0 ) ( 205.5 ) ( 49.8 ) ( 256.3 ) ( 256.3 ) | Issuance of common stock 5.9 0.6 214.5 215.1 215.1 | Stock-based compensation ( 9.0 ) ( 9.0 ) ( 9.0 ) | Net subscriptions and other \u2014 \u2014 159.8 159.8 | Net deconsolidation of investment products ( 360.6 ) ( 360.6 ) | Adjustment to fair value of redeemable noncontrolling interests 109.4 109.4 109.4 | Balance at September 30, 2023 495.9 49.6 \u2014 12,376.6 ( 509.3 ) 11,916.9 630.9 12,547.8 | Net income 464.8 464.8 15.2 480.0 | Other comprehensive income 89.8 89.8 89.8 | Dividends declared on common stock ($ 1.24 per share) ( 670.1 ) ( 670.1 ) ( 670.1 ) | Repurchase of common stock ( 12.0 ) ( 1.2 ) ( 281.2 ) 8.0 ( 274.4 ) ( 274.4 ) | Issuance of common stock 8.1 0.8 230.8 231.6 231.6 | Stock-based compensation 61.1 61.1 61.1 | Acquisition 31.6 3.2 936.9 940.1 25.8 965.9 | Net subscriptions and other \u2014 \u2014 108.7 108.7 | Net deconsolidati",
+   "sha256": "a3f8931ffd1b25e8a5829119b3499263269739fd8e1b1f52c7b4e756451bff9c"
+  },
+  {
+   "evidence_id": "ev-6d72e303ce",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K table block 461",
+   "locator": "ben-20240930.htm#block=461;char=239693",
+   "text": "(in millions) | for the fiscal years ended September 30, 2024 2023 2022 | Net Income 607.9 1,025.7 1,333.2 | Adjustments to reconcile net income to net cash provided by operating activities: | Stock-based compensation 246.1 182.6 208.2 | Amortization of deferred sales commissions 62.0 50.0 64.8 | Depreciation and other amortization 116.5 104.3 95.8 | Amortization of intangible assets 338.2 341.1 282.0 | Impairment of intangible asset 389.2 \u2014 \u2014 | Net (gains) losses on investments ( 57.6 ) ( 39.5 ) 75.4 | Income from investments in equity method investees ( 137.5 ) ( 45.4 ) ( 36.2 ) | Net losses on investments of consolidated investment products 24.9 120.4 95.1 | Net purchase of investments by consolidated investment products ( 520.2 ) ( 829.4 ) ( 355.9 ) | Deferred income taxes ( 124.6 ) 41.5 98.0 | Other 172.2 73.2 25.1 | Changes in operating assets and liabilities: | Increase in receivables and other assets ( 111.8 ) ( 63.2 ) ( 86.7 ) | Decrease (increase) in investments, net 9.4 2.8 ( 3.7 ) | Increase in accrued compensation and benefits 86.5 128.9 281.7 | Decrease in income taxes payable ( 93.4 ) ( 1.1 ) ( 180.1 ) | Increase (decrease) in accounts payable, accrued expenses and other liabilities 3.9 ( 4.5 ) 64.8 | Increase (decrease) in accounts payable and accrued expenses of consolidated investment products ( 40.4 ) 1.8 ( 4.8 ) | Net cash provided by operating activities 971.3 1,089.2 1,956.7 | Purchase of investments ( 1,127.7 ) ( 757.8 ) ( 926.4 ) | Liquidation of inves",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-74275f81e8",
+   "accession": "0000038777-25-000238",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-K table block 457",
+   "locator": "ben-20250930.htm#block=457;char=236664",
+   "text": "(in millions) | for the fiscal years ended September 30, 2025 2024 2023 | Net Income 548.9 607.9 1,025.7 | Adjustments to reconcile net income to net cash provided by operating activities: | Stock-based compensation 214.8 246.1 182.6 | Amortization of deferred sales commissions 79.8 62.0 50.0 | Depreciation and other amortization 125.3 116.5 104.3 | Amortization of intangible assets 406.5 338.2 341.1 | Impairment of intangible asset 226.6 389.2 \u2014 | Net losses (gains) on investments 37.6 ( 57.6 ) ( 39.5 ) | Income from investments in equity method investees ( 78.0 ) ( 137.5 ) ( 45.4 ) | Net (gains) losses on investments of consolidated investment products ( 4.1 ) 24.9 120.4 | Net purchase of investments by consolidated investment products ( 369.4 ) ( 520.2 ) ( 829.4 ) | Deferred income taxes ( 47.2 ) ( 124.6 ) 41.5 | Other 174.4 172.2 73.2 | Changes in operating assets and liabilities: | Increase in receivables and other assets ( 128.7 ) ( 111.8 ) ( 63.2 ) | Decrease in investments, net 19.0 9.4 2.8 | Increase (decrease) in accrued compensation and benefits ( 32.9 ) 86.5 128.9 | Decrease in income taxes payable ( 181.5 ) ( 93.4 ) ( 1.1 ) | Increase (decrease) in accounts payable, accrued expenses and other liabilities 90.0 3.9 ( 4.5 ) | Increase (decrease) in accounts payable and accrued expenses of consolidated investment products ( 15.0 ) ( 40.4 ) 1.8 | Net cash provided by operating activities 1,066.1 971.3 1,089.2 | Purchase of investments ( 1,037.2 ) ( 1,127.7 ) ( 757.8 )",
+   "sha256": "a3f8931ffd1b25e8a5829119b3499263269739fd8e1b1f52c7b4e756451bff9c"
+  },
+  {
+   "evidence_id": "ev-cd24c4b1d0",
+   "accession": "0000038777-25-000238",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-K table block 623",
+   "locator": "ben-20250930.htm#block=623;char=311988",
+   "text": "Exhibit No. Description | 4.9 Second Supplemental Indenture, dated as of June 26, 2014, between Legg Mason, Inc. and The Bank of New York Mellon, as trustee, incorporated by reference to Exhibit 4.1 to Legg Mason\u2019s Current Report on Form 8-K filed on June 26, 2014 (File No. 001-08529) | 4.10 Fourth Supplemental Indenture, dated as of March 22, 2016 (inclusive of the form of note of Legg Mason\u2019s 4.750% Senior Notes due 2026), between Legg Mason, Inc. and The Bank New York Mellon, as trustee, incorporated by reference to Exhibit 4.2 to Legg Mason\u2019s Current Report on Form 8-K filed on March 22, 2016 (File No. 001-08529) | 4.11 Registrant Parent Guarantee dated August 2, 2021, incorporated by reference to Exhibit 4.1 to our Quarterly Report on Form 10-Q for the period ended June 30, 2021 (File No. 001-09318) | 4.12 Officer\u2019s Certificate, dated August 12, 2021 (inclusive of the form of additional note of Registrant\u2019s 1.600% Notes due 2030 and form of note of Registrant\u2019s 2.950% Notes due 2051), incorporated by reference to Exhibit 4.3 to our Current Report on Form 8-K filed on August 12, 2021 (File No. 011-09318) | 10.1 Amended and Restated Credit Agreement, dated as of April 30, 2025, between Registrant, as borrower, the financial institutions from time to time party thereto, as lenders, and Bank of America, N.A., as administrative agent, incorporated by reference to Exhibit 10.1 to our Quarterly Report on Form 10-Q for the period ended March 31, 2025 (File No. 001-09318) | 10.2 ",
+   "sha256": "a3f8931ffd1b25e8a5829119b3499263269739fd8e1b1f52c7b4e756451bff9c"
+  },
+  {
+   "evidence_id": "ev-c1632891a6",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K table block 640",
+   "locator": "ben-20240930.htm#block=640;char=315621",
+   "text": "Exhibit No. Description | 4.8 First Supplemental Indenture, dated as of January 22, 2014 (inclusive of the form of note of Legg Mason\u2019s 5.625% Senior Notes due 2044), between Legg Mason, Inc. and The Bank of New York Mellon, as trustee, incorporated by reference to Exhibit 4.2 to Legg Mason\u2019s Current Report on Form 8-K filed on January 22, 2014 (File No. 001-08529) | 4.9 Second Supplemental Indenture, dated as of June 26, 2014, between Legg Mason, Inc. and The Bank of New York Mellon, as trustee, incorporated by reference to Exhibit 4.1 to Legg Mason\u2019s Current Report on Form 8-K filed on June 26, 2014 (File No. 001-08529) | 4.10 Fourth Supplemental Indenture, dated as of March 22, 2016 (inclusive of the form of note of Legg Mason\u2019s 4.750% Senior Notes due 2026), between Legg Mason, Inc. and The Bank New York Mellon, as trustee, incorporated by reference to Exhibit 4.2 to Legg Mason\u2019s Current Report on Form 8-K filed on March 22, 2016 (File No. 001-08529) | 4.11 Registrant Parent Guarantee dated August 2, 2021, incorporated by reference to Exhibit 4.1 to our Quarterly Report on Form 10-Q for the period ended June 30, 2021 (File No. 001-09318) | 4.12 Officer\u2019s Certificate, dated August 12, 2021 (inclusive of the form of additional note of Registrant\u2019s 1.600% Notes due 2030 and form of note of Registrant\u2019s 2.950% Notes due 2051), incorporated by reference to Exhibit 4.3 to our Current Report on Form 8-K filed on August 12, 2021 (File No. 011-09318) | 4.13 Description of Registra",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-91f57507f3",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K text block 466",
+   "locator": "ben-20240930.htm#block=466;char=241264",
+   "text": "During the quarter ended March 31, 2024, the Company identified that it did not eliminate the investment income from certain consolidated limited partnerships for the fiscal year ended September 30, 2023 (\u201cfiscal year 2023\u201d) resulting in offsetting adjustments to investment and other income, net and net income attributable to nonredeemable noncontrolling interest. The Company is not entitled to the economic returns associated with the underlying investments held by these limited partnerships. There is no impact on operating income, net income attributable to Franklin Resources, Inc., earnings per share, total assets, total liabilities, retained earnings or total shareholders\u2019 equity. There is no impact on the financial results attributable to the Company\u2019s shareholders.",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-eb46f35c9f",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K text block 495",
+   "locator": "ben-20240930.htm#block=495;char=260999",
+   "text": "Noncontrolling interests that are redeemable or convertible for cash or other assets at the option of the holder are classified as temporary equity at the higher of fair value on reporting date or issuance-date fair value. Changes in fair value of redeemable noncontrolling interest is recognized as an adjustment to retained earnings. Nonredeemable noncontrolling interests are classified as a component of equity. Net income (loss) attributable to third-party investors is reflected as net income (loss) attributable to nonredeemable and redeemable noncontrolling interests in the consolidated statements of income. Subscriptions and redemptions of shares of CIPs by third-party investors are a component of the change in noncontrolling interests included in financing activities in the consolidated statements of cash flows.",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-631856b068",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K table block 568",
+   "locator": "ben-20240930.htm#block=568;char=286014",
+   "text": "(in millions) for the fiscal years ended September 30, 2024, 2023 and 2022 CIPs Minority Interests Total | Balance at October 1, 2021 622.5 310.5 933.0 | Net income (loss) ( 106.1 ) 59.2 ( 46.9 ) | Net subscriptions (distributions) and other 244.5 ( 49.2 ) 195.3 | Net consolidations 181.3 \u2014 181.3 | Adjustment to fair value \u2014 263.1 263.1 | Balance at September 30, 2022 942.2 583.6 1,525.8 | Net income 77.4 58.1 135.5 | Net subscriptions (distributions) and other 605.5 ( 86.3 ) 519.2 | Net deconsolidations ( 1,045.0 ) \u2014 ( 1,045.0 ) | Adjustment to fair value \u2014 ( 109.4 ) ( 109.4 ) | Balance at September 30, 2023 580.1 446.0 1,026.1 | Net income 80.2 47.7 127.9 | Net subscriptions (distributions) and other 213.4 ( 111.4 ) 102.0 | Net deconsolidations ( 206.1 ) \u2014 ( 206.1 ) | Acquisition 20.2 \u2014 20.2 | Adjustment to fair value \u2014 251.7 251.7 | Balance at September 30, 2024 687.8 634.0 1,321.8",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  },
+  {
+   "evidence_id": "ev-74feaf271b",
+   "accession": "0000038777-25-000238",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-K text block 486",
+   "locator": "ben-20250930.htm#block=486;char=256317",
+   "text": "72 Table of Contents Noncontrolling Interests consist of third-party equity interests in CIPs and minority interests in certain subsidiaries. Noncontrolling interests that are redeemable or convertible for cash or other assets at the option of the holder are classified as temporary equity at the higher of fair value on reporting date or issuance-date fair value. Changes in fair value of redeemable noncontrolling interest is recognized as an adjustment to retained earnings. Nonredeemable noncontrolling interests are classified as a component of equity. Net income (loss) attributable to third-party investors is reflected as net income (loss) attributable to nonredeemable and redeemable noncontrolling interests in the consolidated statements of income.",
+   "sha256": "a3f8931ffd1b25e8a5829119b3499263269739fd8e1b1f52c7b4e756451bff9c"
+  },
+  {
+   "evidence_id": "ev-1f73b1cb04",
+   "accession": "0000038777-25-000238",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877725000238/ben-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-K table block 551",
+   "locator": "ben-20250930.htm#block=551;char=280530",
+   "text": "(in millions) for the fiscal years ended September 30, 2025, 2024 and 2023 CIPs Minority Interests Total | Balance at October 1, 2022 942.2 583.6 1,525.8 | Net income 77.4 58.1 135.5 | Net subscriptions (distributions) and other 605.5 ( 86.3 ) 519.2 | Net deconsolidations ( 1,045.0 ) \u2014 ( 1,045.0 ) | Adjustment to fair value \u2014 ( 109.4 ) ( 109.4 ) | Balance at September 30, 2023 580.1 446.0 1,026.1 | Net income 80.2 47.7 127.9 | Net subscriptions (distributions) and other 213.4 ( 111.4 ) 102.0 | Net deconsolidations ( 206.1 ) \u2014 ( 206.1 ) | Acquisition 20.2 \u2014 20.2 | Adjustment to fair value \u2014 251.7 251.7 | Balance at September 30, 2024 687.8 634.0 1,321.8 | Net income (loss) ( 94.9 ) 42.2 ( 52.7 ) | Net subscriptions (distributions) and other 317.5 ( 31.9 ) 285.6 | Net deconsolidations ( 620.8 ) \u2014 ( 620.8 ) | Adjustment to fair value \u2014 248.1 248.1 | Balance at September 30, 2025 289.6 892.4 1,182.0",
+   "sha256": "a3f8931ffd1b25e8a5829119b3499263269739fd8e1b1f52c7b4e756451bff9c"
+  },
+  {
+   "evidence_id": "ev-a2751d6d55",
+   "accession": "0000038777-24-000206",
+   "url": "https://www.sec.gov/Archives/edgar/data/38777/000003877724000206/ben-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-K text block 633",
+   "locator": "ben-20240930.htm#block=633;char=313126",
+   "text": "The information required by this Item 11 is incorporated by reference from the information to be provided under the sections of our 2025 Proxy Statement titled \u201cDirector Fees,\u201d \u201cCompensation Discussion and Analysis\u201d and \u201cExecutive Compensation.\u201d For the quarter ended March 31, 2024, Franklin revised the comparative prior period amounts included in the consolidated statements of income, consolidated statements of stockholders\u2019 equity, consolidated statements of cash flows, and related footnote disclosures. Franklin determined this did not result in a material misstatement to its previously issued consolidated financial statements, and that there was no impact on operating income, net income attributable to Franklin, earnings per share, total assets, total liabilities, retained earnings, total shareholders\u2019 equity, or the financial results attributable to Franklin\u2019s shareholders.",
+   "sha256": "6095b0909e19ef2cee9865d4227822bb3909a94a95d45b686b88484f22c1a50f"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-10-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0000038777-24-000206 10-K 2024-11-12",
+      "0000038777-25-000238 10-K 2025-11-10"
+     ],
+     "excluded_count": 22,
+     "excluded_sample": [
+      [
+       "0000038777-26-000289",
+       "10-K",
+       "2026-11-09",
+       "filed after as_of"
+      ],
+      [
+       "0000038777-26-000217",
+       "10-Q",
+       "2026-07-31",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000038777-24-000206",
+     "10-K",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0000038777-25-000238",
+     "10-K",
+     "2025-11-10",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-b297192eee",
+     "score": 17,
+     "accession": "0000038777-24-000206",
+     "block": 459,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3a1ca3f2bb",
+     "score": 17,
+     "accession": "0000038777-25-000238",
+     "block": 455,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6d72e303ce",
+     "score": 15,
+     "accession": "0000038777-24-000206",
+     "block": 461,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-74275f81e8",
+     "score": 15,
+     "accession": "0000038777-25-000238",
+     "block": 457,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cd24c4b1d0",
+     "score": 14,
+     "accession": "0000038777-25-000238",
+     "block": 623,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c1632891a6",
+     "score": 12,
+     "accession": "0000038777-24-000206",
+     "block": 640,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-91f57507f3",
+     "score": 11,
+     "accession": "0000038777-24-000206",
+     "block": 466,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-eb46f35c9f",
+     "score": 11,
+     "accession": "0000038777-24-000206",
+     "block": 495,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-631856b068",
+     "score": 11,
+     "accession": "0000038777-24-000206",
+     "block": 568,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-74feaf271b",
+     "score": 11,
+     "accession": "0000038777-25-000238",
+     "block": 486,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1f73b1cb04",
+     "score": 11,
+     "accession": "0000038777-25-000238",
+     "block": 551,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a2751d6d55",
+     "score": 7,
+     "accession": "0000038777-24-000206",
+     "block": 633,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "C21": 5
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 5,
+  "cache_hit": 3
+ }
+}

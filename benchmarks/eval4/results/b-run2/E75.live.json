@@ -1,0 +1,142 @@
+{
+ "case_id": "E75",
+ "run_id": "E75-90ed8f099a0a",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E75:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-1291000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-017506",
+   "form": "10-K",
+   "filed": "2026-03-13"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The visible filing explains that the company\u2019s reserve for loss and loss adjustment expenses includes incurred-but-not-reported reserves and that the estimate depends on actuarial methods and assumptions.",
+    "evidence_ids": [
+     "ev-75ffd79a46"
+    ],
+    "quote": "As explained in Notes 2 and 9 of the consolidated financial statements, the reserve for loss and loss adjustment expenses represents management\u2019s estimate of the ultimate costs of all reported and unreported losses incurred not yet paid.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing also states that management\u2019s reserve estimate is sensitive to the selection and weighting of actuarial methodologies and assumptions such as payment and reporting patterns used to determine loss development factors and expected loss ratios.",
+    "evidence_ids": [
+     "ev-75ffd79a46",
+     "ev-64b254cb59"
+    ],
+    "quote": "The significant judgment was primarily due to the sensitivity of management\u2019s estimate to the actuarial methods selected and the assumptions used in the determination of the loss development factors and ultimate claim costs.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The cash flow reconciliation shows net income (loss) for 2024 in the filing, but it does not disclose any reason for a correction to that line item.",
+    "evidence_ids": [
+     "ev-a8e181a2de"
+    ],
+    "quote": "For the Year Ended December 31, 2025 2024 | Cash flows from operating activities: | Net income (loss) 46,725 ( 1,291 )",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A second filing version or amendment showing a revised net income (loss) amount for the same period.",
+   "Any disclosure explicitly explaining why the net income (loss) line would need correction."
+  ],
+  "model_limitations": [
+   "Only one filing version of the fact is visible as of the cutoff, so no correction cause can be supported from the provided evidence."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-75ffd79a46",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 617",
+   "locator": "kg-20251231.htm#block=617;char=416231",
+   "text": "Valuation of Incurred but not Reported Reserves | Description of the Matter At December 31, 2025, the Company\u2019s reserve for loss and loss adjustment expenses was $637 million of which a significant portion is incurred but not reported reserves. As explained in Notes 2 and 9 of the consolidated financial statements, the reserve for loss and loss adjustment expenses represents management\u2019s estimate of the ultimate costs of all reported and unreported losses incurred not yet paid. There is significant uncertainty inherent in determining management\u2019s estimate of the ultimate cost of all claims that have occurred which is used to determine the incurred but not reported reserves. In particular, the estimate is sensitive to the selection and weighting of actuarial methodologies used to project the ultimate costs and the selection of assumptions such as payment and reporting patterns used to determine loss development factors and expected loss ratios. Auditing management\u2019s estimate of incurred but not reported reserves was complex due to the highly judgmental nature of the significant assumptions used in the valuation of the estimate. The significant judgment was primarily due to the sensitivity of management\u2019s estimate to the actuarial methods selected and the assumptions used in the determination of the loss development factors and ultimate claim costs. | How We Addressed the Matter in our Audit We obtained an understanding, evaluated the design and tested the operating effectivene",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-a8e181a2de",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 631",
+   "locator": "kg-20251231.htm#block=631;char=417246",
+   "text": "For the Year Ended December 31, 2025 2024 | Cash flows from operating activities: | Net income (loss) 46,725 ( 1,291 ) | Add: Net loss from discontinued operations 2,813 \u2014 | Adjustments to reconcile net income to net cash flows from operating activities: | Other non-cash expenses (credit losses, depreciation, amortization, share-based compensation, leases) 281 129 | Interest in income of equity method investments ( 24 ) \u2014 | Net realized and unrealized investment gains ( 6,957 ) \u2014 | Gain on bargain purchase option ( 68,306 ) \u2014 | Foreign exchange and other losses 1,723 \u2014 | Changes in assets \u2013 (increase) decrease: | Reinsurance balances receivable, net 9,911 \u2014 | Reinsurance recoverable on unpaid losses 2,628 \u2014 | Accrued investment income ( 836 ) \u2014 | Funds withheld receivable ( 158 ) \u2014 | Other assets ( 1,456 ) 1,465 | Changes in liabilities \u2013 increase (decrease): | Reserve for loss and loss adjustment expenses ( 54,284 ) \u2014 | Unearned premiums ( 6,516 ) \u2014 | Accrued expenses and other liabilities ( 18,736 ) ( 1,570 ) | Net cash used in continuing operations ( 93,192 ) ( 1,267 ) | Net cash used in discontinued operations ( 2,949 ) \u2014 | Net cash used in operating activities ( 96,141 ) ( 1,267 ) | Cash flows from investing activities: | Purchases of fixed maturities ( 95,614 ) \u2014 | Purchases of other investments ( 9,529 ) \u2014 | Purchases of equity method investments ( 1,075 ) \u2014 | Proceeds from sales of fixed maturities 62,788 \u2014 | Proceeds from maturities, paydowns and calls of fixed matur",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-64b254cb59",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 373",
+   "locator": "kg-20251231.htm#block=373;char=276537",
+   "text": "While there can be no assurance that any of the above assumptions will prove to be correct, we believe that this process represents a realistic and appropriate basis for estimating the reserve for loss and LAE. Loss emergence factors and expected loss ratios used in the reserving process are based on a blend of our own direct experience, cedant experience and industry benchmarks, when appropriate. The benchmarks selected were those that we believe are most similar to our underwriting business. Factors Creating Uncertainty in the Estimation of the Reserve for Loss and LAE: While management does not include an explicit or implicit provision for uncertainty in its reserve for loss and LAE, certain of the Company\u2019s business lines are by their nature subject to additional uncertainties, which are discussed in detail below.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 0,
+  "input_tokens": 8157,
+  "output_tokens": 425,
+  "cost_usd": "0.00803025",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-076249",
+     "terms": [
+      "net income (loss)",
+      "2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 5.499
+}

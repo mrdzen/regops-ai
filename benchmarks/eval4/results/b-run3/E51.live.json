@@ -1,0 +1,178 @@
+{
+ "case_id": "E51",
+ "run_id": "E51-85ef8dd42898",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E51:0001193125-25-274316->0001193125-25-274316",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-70973000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-25-274316",
+   "form": "10-Q",
+   "filed": "2025-11-10"
+  },
+  "revised": {
+   "value": "-77142000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-25-274316",
+   "form": "10-Q",
+   "filed": "2025-11-10"
+  },
+  "delta": "-6169000",
+  "pair_label": "correction_table_only"
+ },
+ "confirming_evidence_ids": [
+  "ev-9c78e54346",
+  "ev-3a8d553be9",
+  "ev-e9baec5e8f",
+  "ev-2233770cc5"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The 2024 nine-month net loss is presented as restated in the filing, and the restated amount differs from the as-reported amount in the same table.",
+    "evidence_ids": [
+     "ev-2233770cc5"
+    ],
+    "quote": null,
+    "rejected_quote": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | ... | Net loss ( 15,657 ( 1,773 ( 17,430 ( 70,973 ( 6,169 ( 77,142",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explaining the specific cause of the 2024 nine-month net income (loss) correction.",
+   "A direct filing excerpt tying the correction to the original and revised net income (loss) line item in the comparable context."
+  ],
+  "model_limitations": [
+   "The evidence shows a restatement and the corrected line amount, but it does not disclose the specific underlying cause for the net income (loss) change in the comparable period."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-9c78e54346",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 14",
+   "locator": "ttgt-20250930.htm#block=14;char=2803",
+   "text": "For the Three Months Ended For the Nine Months Ended | September 30, 2025 September 30, 2024 September 30, 2025 September 30, 2024 | As Restated As Restated | Revenues 1 122,286 62,872 346,116 184,499 | Cost of revenues 1,2 ( 47,350 ( 23,814 ( 142,674 ( 74,484 | Gross profit 74,936 39,058 203,442 110,015 | Operating expenses: | Selling and marketing 2 35,829 14,217 106,202 42,096 | General and administrative 1,2 21,039 18,365 64,244 53,937 | Product development 2 2,894 2,571 8,279 8,499 | Depreciation 529 386 1,592 1,173 | Amortization, excluding amortization of $ 4,131 , $ 158 , $ 9,554 and $ 403 included in cost of revenues 21,631 11,008 67,817 33,038 | Impairment of goodwill 80,252 \u2014 921,600 \u2014 | Impairment of long-lived assets \u2014 \u2014 \u2014 2,019 | Restructuring costs 2 12,412 \u2014 12,412 \u2014 | Acquisition and integration costs 1 8,204 8,788 32,343 38,242 | Remeasurement of contingent consideration \u2014 ( 1,900 \u2014 2,264 | Total operating expenses 182,790 53,435 1,214,489 181,268 | Operating loss ( 107,854 ( 14,377 ( 1,011,047 ( 71,253 | Related party interest expense ( 2,439 ( 5,761 ( 7,067 ( 18,164 | Interest income 1 26 874 914 3,338 | Other income (expense), net 525 ( 1,732 ( 7,791 ( 1,361 | Loss before provision for income taxes ( 109,742 ( 20,996 ( 1,024,991 ( 87,440 | Income tax benefit 32,964 3,566 26,163 10,298 | Net loss ( 76,778 ( 17,430 ( 998,828 ( 77,142 | Other comprehensive income (loss), net of tax: | Foreign currency translation gain (loss) ( 941 ( 13,535 9,817 ( 11,653 | T",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-3a8d553be9",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q text block 35",
+   "locator": "ttgt-20250930.htm#block=35;char=14629",
+   "text": "The Company recorded the income tax impact of correcting the above errors and other adjustments (described below) for the three and nine months ended September 30, 2024, resulting in a decrease in the income tax benefit of $ 0.1 million and an increase in the income tax benefit of $ 3.8 million, respectively. Other adjustments In addition to the errors identified above, the Company has corrected other immaterial errors primarily related to revenue adjustments, acquisition-related adjustments, related party related adjustments and general and administrative expenses for credit losses. These other errors are quantitatively and qualitatively immaterial, individually and in the aggregate. However, the Company has corrected these other errors as part of the correction for the material errors described above.",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-e9baec5e8f",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 16",
+   "locator": "ttgt-20250930.htm#block=16;char=3058",
+   "text": "Net Parent Deficit Accumulated Other Comprehensive Income (Loss) Total Stockholders\u2019 Equity (Deficit) | As Restated As Restated As Restated | Balance, December 31, 2023 ( 76,580 22,245 ( 54,335 | Net loss ( 19,509 \u2014 ( 19,509 | Net transfers to Parent ( 3,098 \u2014 ( 3,098 | Other comprehensive income \u2014 2,551 2,551 | Balance, March 31, 2024 ( 99,187 24,796 ( 74,391 | Net loss ( 40,203 \u2014 ( 40,203 | Net transfers from Parent 22,789 \u2014 22,789 | Other comprehensive loss \u2014 ( 669 ( 669 | Balance, June 30, 2024 ( 116,601 24,127 ( 92,474 | Net loss ( 17,430 \u2014 ( 17,430 | Net transfers from Parent 257,612 \u2014 257,612 | Other comprehensive loss \u2014 ( 13,535 ( 13,535 | Balance, September 30, 2024 123,581 10,592 134,173",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  },
+  {
+   "evidence_id": "ev-2233770cc5",
+   "accession": "0001193125-25-274316",
+   "url": "https://www.sec.gov/Archives/edgar/data/2018064/000119312525274316/ttgt-20250930.htm",
+   "filed": "2025-11-10",
+   "section": "10-Q table block 38",
+   "locator": "ttgt-20250930.htm#block=38;char=16360",
+   "text": "Three months ended September 30, 2024 Nine months ended September 30, 2024 | As Reported Adjustment As Restated As Reported Adjustment As Restated | Revenue 62,742 130 62,872 185,020 ( 521 184,499 | Gross profit 38,928 130 39,058 110,536 ( 521 110,015 | General and administrative 18,205 160 18,365 53,909 28 53,937 | Amortization 8,131 2,877 11,008 24,414 8,624 33,038 | Acquisition and integration costs 8,438 350 8,788 38,086 156 38,242 | Remeasurement of contingent consideration ( 300 ( 1,600 ( 1,900 2,363 ( 99 2,264 | Total operating expenses 51,648 1,787 53,435 172,559 8,709 181,268 | Operating loss ( 12,720 ( 1,657 ( 14,377 ( 62,023 ( 9,230 ( 71,253 | Interest expense on related party loans ( 18,554 390 ( 18,164 | Interest income 4,423 ( 1,085 3,338 | Loss before provision of income taxes ( 19,339 ( 1,657 ( 20,996 ( 77,515 ( 9,925 ( 87,440 | Benefit for income taxes 3,682 ( 116 3,566 6,542 3,756 10,298 | Net loss ( 15,657 ( 1,773 ( 17,430 ( 70,973 ( 6,169 ( 77,142 | Total comprehensive loss ( 29,192 ( 1,773 ( 30,965 ( 82,626 ( 6,169 ( 88,795 | Net loss per common share: | Basic ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85 | Diluted ( 0.38 ( 0.04 ( 0.42 ( 1.70 ( 0.15 ( 1.85",
+   "sha256": "dcd6fd0e25943d635ad0bcddecbff4411dc63d206f7737da282258d870c74aee"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 3,
+  "sec_requests": 0,
+  "input_tokens": 11721,
+  "output_tokens": 414,
+  "cost_usd": "0.01065375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "net income",
+      "as reported",
+      "as restated",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "correction",
+      "net loss",
+      "adjustment",
+      "september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-24-255930",
+     "terms": [
+      "restated",
+      "income tax impact",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 3.844
+}

@@ -1,0 +1,1333 @@
+{
+ "report": {
+  "case_id": "E50",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:11:54+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E50:0000907471-25-000012->0000907471-25-000090",
+  "confirming_evidence_ids": [
+   "ev-b4b6e0c709",
+   "ev-7458c0efbc",
+   "ev-c6f2e49876",
+   "ev-958f22ecde",
+   "ev-e7cdc53e3e",
+   "ev-02eb73faa9",
+   "ev-9afdd1f461",
+   "ev-92f7476ddb"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E50:0000907471-25-000012->0000907471-25-000090",
+   "case_id": "E50",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000907471",
+    "entity": "PATHWARD FINANCIAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-10-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "31427000",
+    "raw_value": "31427000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000907471-25-000012",
+     "form": "10-Q",
+     "filed": "2025-02-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+     "locator": "xbrl:cash-20241231_htm.xml#f-182",
+     "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000907471",
+    "entity": "PATHWARD FINANCIAL, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-10-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "29967000",
+    "raw_value": "29967000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000907471-25-000090",
+     "form": "10-Q/A",
+     "filed": "2025-09-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+     "locator": "xbrl:cash-20241231_htm.xml#f-183",
+     "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-1460000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000907471-25-000090"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "31427000",
+   "raw_value": "31427000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000907471-25-000012:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000907471-25-000090:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000116",
+    "form": "10-K",
+    "filed": "2025-11-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000907471-25-000116:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000907471-26-000011:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "31626000",
+   "raw_value": "31626000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000907471-25-000012:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "30166000",
+   "raw_value": "30166000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000907471-25-000090:None",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "30166000",
+   "raw_value": "30166000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000907471.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000907471-26-000011:CY2024Q4",
+    "sha256": "771c9414c994d68488ddc56c5840951a8d2d1e2ac49cfe97dc8e21823e4ad87c",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31626000",
+   "raw_value": "31626000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-178",
+    "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 31626000 includes noncontrolling interest 199000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "31427000",
+   "raw_value": "31427000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-232",
+    "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "31427000",
+   "raw_value": "31427000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-233",
+    "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "199000",
+   "raw_value": "199000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-234",
+    "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31427000",
+   "raw_value": "31427000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000012",
+    "form": "10-Q",
+    "filed": "2025-02-06",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000012/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-182",
+    "sha256": "5310de3070aac7d45825df95d07e72b0c5d561e16eb4563fd3e1c1116f89b29a",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "30166000",
+   "raw_value": "30166000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-179",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 30166000 includes noncontrolling interest 199000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-233",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-234",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "199000",
+   "raw_value": "199000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-235",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-183",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31427000",
+   "raw_value": "31427000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-3100[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1460000",
+   "raw_value": "-1460000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-3101[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31626000",
+   "raw_value": "31626000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-3094[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 31626000 includes noncontrolling interest 199000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1460000",
+   "raw_value": "-1460000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000907471-25-000090",
+    "form": "10-Q/A",
+    "filed": "2025-09-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231_htm.xml",
+    "locator": "xbrl:cash-20241231_htm.xml#f-3095[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "add889ebf91f3de3fac1915ef11e4392368c32b6fdce43d84c5e935fb032e050",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-25-000116",
+    "form": "10-K",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000116/cash-20250930_htm.xml",
+    "locator": "xbrl:cash-20250930_htm.xml#f-3786",
+    "sha256": "aeb6a1846842c708a59018d4caab51f8d625a5172c490fe55023e582712a53cd",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "30166000",
+   "raw_value": "30166000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231_htm.xml",
+    "locator": "xbrl:cash-20251231_htm.xml#f-179",
+    "sha256": "ea87f151db0f79aa6335ddbd643b1892fe4dca74082542622976ce796dd2866b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 30166000 includes noncontrolling interest 199000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231_htm.xml",
+    "locator": "xbrl:cash-20251231_htm.xml#f-273",
+    "sha256": "ea87f151db0f79aa6335ddbd643b1892fe4dca74082542622976ce796dd2866b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231_htm.xml",
+    "locator": "xbrl:cash-20251231_htm.xml#f-274",
+    "sha256": "ea87f151db0f79aa6335ddbd643b1892fe4dca74082542622976ce796dd2866b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "199000",
+   "raw_value": "199000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231_htm.xml",
+    "locator": "xbrl:cash-20251231_htm.xml#f-275",
+    "sha256": "ea87f151db0f79aa6335ddbd643b1892fe4dca74082542622976ce796dd2866b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000907471",
+   "entity": "PATHWARD FINANCIAL, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-10-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "29967000",
+   "raw_value": "29967000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000907471-26-000011",
+    "form": "10-Q",
+    "filed": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231_htm.xml",
+    "locator": "xbrl:cash-20251231_htm.xml#f-183",
+    "sha256": "ea87f151db0f79aa6335ddbd643b1892fe4dca74082542622976ce796dd2866b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-b4b6e0c709",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 171",
+   "locator": "cash-20241231.htm#block=171;char=61314",
+   "text": "Three Months Ended December 31, 2024 | (Dollars in thousands, except per share data) As Previously Reported on Form 10-Q Restatement Adjustment Restatement Reference As Restated | Interest and dividend income: | Loans and leases, including fees 102,731 9,118 a, b 111,849 | Mortgage-backed securities 8,986 \u2014 8,986 | Other investments 7,522 \u2014 7,522 | 119,239 9,118 128,357 | Interest expense: | Deposits 775 \u2014 775 | FHLB advances and other borrowings 2,331 \u2014 2,331 | 3,106 \u2014 3,106 | Net interest income 116,133 9,118 125,251 | Provision for credit loss 12,032 6,629 a 18,661 | Net interest income after provision for credit loss 104,101 2,489 106,590 | Noninterest income: | Refund transfer product fees 410 \u2014 410 | Refund advance fee income 459 \u2014 459 | Card and deposit fees 29,066 \u2014 29,066 | Rental income 13,708 \u2014 13,708 | (Loss) on sale of securities ( 15,671 ) \u2014 ( 15,671 ) | Gain on divestitures 16,404 \u2014 16,404 | Gain (loss) on sale of loans and leases 4,378 \u2014 4,378 | Gain on sale of other 987 \u2014 987 | Other income 7,637 \u2014 7,637 | Total noninterest income: 57,378 \u2014 57,378 | Noninterest expense: | Compensation and benefits 49,292 \u2014 49,292 | Refund transfer product expense 108 \u2014 108 | Refund advance expense 34 \u2014 34 | Card processing 33,314 \u2014 33,314 | Occupancy and equipment expense 9,706 \u2014 9,706 | Operating lease equipment depreciation 11,426 \u2014 11,426 | Legal and consulting 5,225 \u2014 5,225 | Intangible amortization 812 \u2014 812 | Other expense 13,642 4,238 a 17,880 | Total noninterest expen",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-5abe225543",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 27",
+   "locator": "cash-20241231.htm#block=27;char=10508",
+   "text": "Three Months Ended December 31, | 2024 2023 | (Dollars in thousands, except per share data) (As Restated) (As Restated) | Interest and dividend income: | Loans and leases, including fees 111,849 103,854 | Mortgage-backed securities 8,986 10,049 | Other investments 7,522 10,886 | 128,357 124,789 | Interest expense: | Deposits 775 3,526 | FHLB advances and other borrowings 2,331 2,336 | 3,106 5,862 | Net interest income 125,251 118,927 | Provision for credit loss 18,661 7,758 | Net interest income after provision for credit loss 106,590 111,169 | Noninterest income: | Refund transfer product fees 410 422 | Refund advance fee income 459 111 | Card and deposit fees 29,066 30,750 | Rental income 13,708 13,459 | (Loss) on sale of securities ( 15,671 ) \u2014 | Gain on divestitures 16,404 \u2014 | Gain (loss) on sale of loans and leases 4,378 ( 31 ) | Gain on sale of other 987 2,871 | Other income 7,637 5,179 | Total noninterest income 57,378 52,761 | Noninterest expense: | Compensation and benefits 49,292 46,652 | Refund transfer product expense 108 192 | Refund advance expense 34 30 | Card processing 33,314 34,584 | Occupancy and equipment expense 9,706 8,848 | Operating lease equipment depreciation 11,426 10,423 | Legal and consulting 5,225 4,892 | Intangible amortization 812 984 | Other expense 17,880 14,472 | Total noninterest expense 127,797 121,077 | Income before income tax expense 36,171 42,853 | Income tax expense 6,005 7,697 | Net income before noncontrolling interest 30,166 35,156",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-8b05c1e324",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 29",
+   "locator": "cash-20241231.htm#block=29;char=10716",
+   "text": "Three Months Ended December 31, | (Dollars in thousands) 2024 2023 | (As Restated) (As Restated) | Net income before noncontrolling interest 30,166 35,156 | Other comprehensive income (loss): | Change in net unrealized gain (loss) on debt securities ( 62,340 ) 88,535 | Net loss realized on investment securities 15,671 \u2014 | ( 46,669 ) 88,535 | Unrealized gain (loss) on currency translation ( 2,017 ) 618 | Deferred income tax effect ( 11,163 ) 22,143 | Total other comprehensive income (loss) ( 37,523 ) 67,010 | Total comprehensive income (loss) ( 7,357 ) 102,166 | Total comprehensive income attributable to noncontrolling interest 199 257 | Comprehensive income (loss) attributable to parent ( 7,556 ) 101,909",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-7458c0efbc",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 135",
+   "locator": "cash-20241231.htm#block=135;char=44307",
+   "text": "Consumer Commercial Corporate Services/Other Consolidated Company | (Dollars in thousands) (As Restated) (As Restated) (As Restated) (As Restated) | Three Months Ended December 31, 2024 2023 2024 2023 2024 2023 2024 2023 | Net interest income (1) 81,063 68,922 43,293 45,206 895 4,799 125,251 118,927 | Noninterest income: | Refund transfer product fees 410 422 \u2014 \u2014 \u2014 \u2014 410 422 | Refund advance fee income (1) 459 111 \u2014 \u2014 \u2014 \u2014 459 111 | Card and deposit fees 28,828 30,507 232 236 6 7 29,066 30,750 | Rental income (1) \u2014 \u2014 13,508 13,235 200 224 13,708 13,459 | (Loss) on sale of securities (1) \u2014 \u2014 \u2014 \u2014 ( 15,671 ) \u2014 ( 15,671 ) \u2014 | Gain on divestitures (1) \u2014 \u2014 \u2014 \u2014 16,404 \u2014 16,404 \u2014 | Gain (loss) on sale of loans and leases (1) 40 ( 31 ) 4,338 \u2014 \u2014 \u2014 4,378 ( 31 ) | Gain on sale of other (1) \u2014 \u2014 531 362 456 2,509 987 2,871 | Other income (1) 3,864 1,778 2,630 2,166 1,143 1,235 7,637 5,179 | Total noninterest income 33,601 32,787 21,239 15,999 2,538 3,975 57,378 52,761 | Revenue 114,664 101,709 64,532 61,205 3,433 8,774 182,629 171,688 | (1) These revenues are not within the scope of Topic 606. Additional details are included in other footnotes to the accompanying financial statements. The scope of Topic 606 explicitly excludes net interest income as well as many other revenues for financial assets and liabilities, including loans, leases, and securities.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-c6f2e49876",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 19",
+   "locator": "cash-20241231.htm#block=19;char=7405",
+   "text": "Controls and Procedures As discussed in the notes to the financial statements in Item 1, the Company restated its financial results for the quarters ended December 31, 2024 and 2023 to correct errors in the presentation of interest income, the allowance for credit losses, provision for credit losses, and noninterest expense related to loans originated under agreements to originate loans marketed and serviced by third-party partners (\u201cProgram Agreements\u201d). While this change resulted in an increase in reported interest income and earlier recognition of credit losses, over the life of the portfolio the net income profile is expected to be unchanged as the increase in interest income is offset by a corresponding increase in noninterest expense and increase in provision for credit losses for amounts owed to the third-parties under the Program Agreements.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-958f22ecde",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 165",
+   "locator": "cash-20241231.htm#block=165;char=58796",
+   "text": "DESCRIPTION OF RESTATEMENT RECONCILIATION TABLES In the following tables, we have presented a reconciliation of our condensed consolidated statements of financial condition, operations and cash flows as of December 31, 2024 and for the three months ended December 31, 2024, as previously reported in the Original Report, to the restated amounts. The only change to the condensed consolidated statements of comprehensive income (loss) and the condensed consolidated statements of changes in stockholders' equity for the three months ended December 31, 2024 as a result of the restatement is due to the changes in net income (loss). See the statement of operations reconciliation table below for additional information on the restatement impacts to net income (loss). The restatement relates to the following misstatements:",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-e7cdc53e3e",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 32",
+   "locator": "cash-20241231.htm#block=32;char=10940",
+   "text": "(Dollars in thousands, except per share data) Common Stock Additional Paid-in Capital Retained Earnings Accumulated Other Comprehensive Income (Loss) Treasury Stock Total Pathward Financial, Inc. Stockholders\u2019 Equity Noncontrolling interest Total Stockholders\u2019 Equity | Three Months Ended December 31, 2024 | Balance, September 30, 2024 (As Restated) 248 638,803 337,058 ( 153,394 ) ( 249 ) 822,466 ( 277 ) 822,189 | Cash dividends declared on common stock ($ 0.05 per share) \u2014 \u2014 ( 1,202 ) \u2014 \u2014 ( 1,202 ) \u2014 ( 1,202 ) | Repurchases of common stock ( 7 ) 7 ( 52,377 ) \u2014 ( 4,633 ) ( 57,010 ) \u2014 ( 57,010 ) | Stock compensation \u2014 1,612 \u2014 \u2014 \u2014 1,612 \u2014 1,612 | Total other comprehensive loss \u2014 \u2014 \u2014 ( 37,523 ) \u2014 ( 37,523 ) \u2014 ( 37,523 ) | Net income (Restated) \u2014 \u2014 29,967 \u2014 \u2014 29,967 199 30,166 | Net distribution to noncontrolling interest \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 678 ) ( 678 ) | Balance, December 31, 2024 (As Restated) 241 640,422 313,446 ( 190,917 ) ( 4,882 ) 758,310 ( 756 ) 757,554 | Three Months Ended December 31, 2023 | Balance, September 30, 2023 (As Restated) 262 628,500 246,377 ( 255,443 ) ( 344 ) 619,352 ( 1,005 ) 618,347 | Cash dividends declared on common stock ($ 0.05 per share) \u2014 \u2014 ( 1,299 ) \u2014 \u2014 ( 1,299 ) \u2014 ( 1,299 ) | Issuance of common stock due to restricted stock 1 \u2014 \u2014 \u2014 \u2014 1 \u2014 1 | Repurchases of common stock ( 3 ) 3 ( 11,027 ) \u2014 ( 4,891 ) ( 15,918 ) \u2014 ( 15,918 ) | Stock compensation \u2014 1,234 \u2014 \u2014 \u2014 1,234 \u2014 1,234 | Total other comprehensive income \u2014 \u2014 \u2014 67,010 \u2014 67,010 \u2014 67,010 | Joint venture m",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-02eb73faa9",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 173",
+   "locator": "cash-20241231.htm#block=173;char=61416",
+   "text": "Three Months Ended December 31, 2024 | (Dollars in thousands) As Previously Reported on Form 10-Q Restatement Adjustment Restatement Reference As Restated | Cash flows from operating activities: | Net income before noncontrolling interest 31,626 ( 1,460 ) a, b 30,166 | Adjustments to reconcile net income to net cash provided by (used in) operating activities: | Depreciation and amortization 14,918 14,918 | Provision for credit loss 12,032 6,629 a 18,661 | Provision for deferred taxes 2,157 ( 158 ) b 1,999 | Originations of loans held for sale ( 853,109 ) ( 853,109 ) | Proceeds from sales of loans held for sale 618,432 618,432 | Net change in loans held for sale 264,136 264,136 | Net realized (gain) loss on loans held for sale ( 4,378 ) ( 4,378 ) | Net realized loss on securities available for sale 15,671 15,671 | Net realized (gain) on divestitures ( 16,404 ) ( 16,404 ) | Net realized (gain) on other ( 987 ) ( 987 ) | Net change in accrued interest receivable ( 3,894 ) ( 3,894 ) | Net change in other assets ( 30,339 ) 7 b ( 30,332 ) | Net change in accrued expenses and other liabilities ( 128,088 ) ( 138 ) b ( 128,226 ) | Stock compensation 1,612 1,612 | Net cash provided by operating activities ( 76,615 ) 4,880 ( 71,735 ) | Cash flows from investing activities: | Purchases of securities available for sale ( 1,168 ) ( 1,168 ) | Proceeds from sales of securities available for sale 160,135 160,135 | Proceeds from maturities of and principal collected on securities available for",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-9afdd1f461",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 143",
+   "locator": "cash-20241231.htm#block=143;char=50161",
+   "text": "(Dollars in thousands) Consumer Commercial Corporate Services/Other Total | (As Restated) (As Restated) (As Restated) (As Restated) | Three Months Ended December 31, 2024 2023 2024 2023 2024 2023 2024 2023 | Net interest income 81,063 68,922 43,293 45,206 895 4,799 125,251 118,927 | Provision for (reversal of) credit loss 10,724 1,322 7,831 6,463 106 ( 27 ) 18,661 7,758 | Noninterest income 33,601 32,787 21,239 15,999 2,538 3,975 57,378 52,761 | Noninterest expense 53,380 51,816 32,765 34,856 41,652 34,405 127,797 121,077 | Income (loss) before income tax expense 50,560 48,571 23,936 19,886 ( 38,325 ) ( 25,604 ) 36,171 42,853 | Total assets 509,774 526,452 4,086,116 4,209,557 3,007,535 3,166,502 7,603,425 7,902,511 | Total goodwill 87,145 87,145 210,783 222,360 \u2014 \u2014 297,928 309,505 | Total deposits 6,305,236 6,587,052 1,439 3,669 212,278 345,334 6,518,953 6,936,055",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-92f7476ddb",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 164",
+   "locator": "cash-20241231.htm#block=164;char=58093",
+   "text": "RESTATEMENT OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS The Company is restating its accompanying unaudited historical condensed consolidated financial statements as of December 31, 2024 and for the three months ended December 31, 2024 to correct for identified errors in its accounting for allowance for credit losses, interest income, provision for credit losses, and noninterest expense. In addition, the Company has corrected other unrelated immaterial errors which were previously not recorded or not recorded in the appropriate period. Prior period financial information restated for the quarter ended December 31, 2023, was restated in the Form 10-K/A for the fiscal year ended September 30, 2024.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-578e84d6b3",
+   "accession": "0000907471-26-000011",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747126000011/cash-20251231.htm",
+   "filed": "2026-02-05",
+   "section": "10-Q text block 28",
+   "locator": "cash-20251231.htm#block=28;char=5149",
+   "text": "These reclassifications did not impact previously reported net income, comprehensive income or the statement of financial condition. NOTE 2. SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES AND RECENTLY ADOPTED ACCOUNTING STANDARDS UPDATES (\"ASU\") Significant accounting policies in effect and disclosed within the Company\u2019s most recent audited consolidated financial statements as of September 30, 2025 remain substantially unchanged. The following ASU became effective for the Company on October 1, 2025. ASU 2023-09, Income Taxes (ASC 740): Improvements to Income Tax Disclosures . This ASU requires enhanced income tax disclosures primarily related to the rate reconciliation and income taxes paid information to provide further transparency surrounding the Company\u2019s income tax position.",
+   "sha256": "c98a5e55730b1396b89db5ce12abce4756628a8f203f8f988389b92157d1100d"
+  },
+  {
+   "evidence_id": "ev-50bc54ca06",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 167",
+   "locator": "cash-20241231.htm#block=167;char=60127",
+   "text": "We determined that these payments should instead be accounted for on a separate unit of account or gross basis, with loan yields and interest income recorded at the gross borrower loan rate, and credit losses and associated provisions for credit losses recorded on a gross basis over the life of the loans, and with all credit enhancement and servicing payments recorded separately in noninterest expense (the \u201cGross Basis Approach\u201d). Additionally, there are tax adjustments that relate to the tax impact of the restatement entries discussed. (b) Other Adjustments The adjustments identified in this category include immaterial errors that were addressed and corrected as part of the restatement and tax adjustments. These errors have an immaterial impact on the 2024 condensed consolidated financial statements and they relate to misstatements in insurance premiums and loans.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 7,
+    "filing_xbrl": 20
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-10-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0000907471-25-000012 10-Q 2025-02-06",
+      "0000907471-25-000090 10-Q/A 2025-09-03",
+      "0000907471-25-000093 10-Q 2025-09-10",
+      "0000907471-25-000096 10-Q 2025-09-16",
+      "0000907471-25-000116 10-K 2025-11-25",
+      "0000907471-26-000011 10-Q 2026-02-05",
+      "0000907471-26-000025 10-Q 2026-05-07"
+     ],
+     "excluded_count": 40,
+     "excluded_sample": [
+      [
+       "0000907471-26-000063",
+       "10-K",
+       "2026-11-27",
+       "filed after as_of"
+      ],
+      [
+       "0000907471-26-000034",
+       "10-Q",
+       "2026-08-06",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000907471-25-000012",
+     "10-Q",
+     "2025-02-06",
+     "source of compared fact"
+    ],
+    [
+     "0000907471-25-000071",
+     "8-K",
+     "2025-07-02",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000907471-25-000090",
+     "10-Q/A",
+     "2025-09-03",
+     "source of compared fact"
+    ],
+    [
+     "0000907471-25-000116",
+     "10-K",
+     "2025-11-25",
+     "source of compared fact"
+    ],
+    [
+     "0000907471-26-000011",
+     "10-Q",
+     "2026-02-05",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-b4b6e0c709",
+     "score": 43,
+     "accession": "0000907471-25-000090",
+     "block": 171,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5abe225543",
+     "score": 38,
+     "accession": "0000907471-25-000090",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8b05c1e324",
+     "score": 30,
+     "accession": "0000907471-25-000090",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7458c0efbc",
+     "score": 22,
+     "accession": "0000907471-25-000090",
+     "block": 135,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c6f2e49876",
+     "score": 19,
+     "accession": "0000907471-25-000090",
+     "block": 19,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-958f22ecde",
+     "score": 19,
+     "accession": "0000907471-25-000090",
+     "block": 165,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-e7cdc53e3e",
+     "score": 18,
+     "accession": "0000907471-25-000090",
+     "block": 32,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-02eb73faa9",
+     "score": 18,
+     "accession": "0000907471-25-000090",
+     "block": 173,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9afdd1f461",
+     "score": 16,
+     "accession": "0000907471-25-000090",
+     "block": 143,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-92f7476ddb",
+     "score": 16,
+     "accession": "0000907471-25-000090",
+     "block": 164,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-578e84d6b3",
+     "score": 15,
+     "accession": "0000907471-26-000011",
+     "block": 28,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-50bc54ca06",
+     "score": 14,
+     "accession": "0000907471-25-000090",
+     "block": 167,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E50": 16
+  },
+  "total": 1266
+ },
+ "sec_requests_this_run": {
+  "network": 16,
+  "cache_hit": 5
+ }
+}

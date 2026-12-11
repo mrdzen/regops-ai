@@ -1,0 +1,231 @@
+{
+ "case_id": "E76",
+ "run_id": "E76-2276edeaa3fe",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E76:0001213900-24-096778->0001013762-25-004108",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-5805310",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-096778",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-6085710",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001013762-25-004108",
+   "form": "10-K",
+   "filed": "2025-03-28"
+  },
+  "delta": "-280400",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-66a19d1523"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the explanation in the 2025 10-K restatement note and the 9M 2024 restated statements.\n\nKey passages:\n- The company states it is restating its previously issued quarterly financial statements for the nine months ended September 30, 2024.\n- The 9M 2024 table shows net loss moving from **(5,805,",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The 2024 nine-month net loss was restated because the company says it is restating its prior quarterly financial statements, and the September 30, 2024 table shows the net loss changed with a matching restatement impact to research and development expense and prepaid expenses. The filing does not separately explain the underlying cause beyond the restatement itself.",
+  "claims": [
+   {
+    "statement": "The 2025 10-K states that the company is restating its prior quarterly financial statements, including the September 30, 2024 nine-month period relevant to the net loss line.",
+    "evidence_ids": [
+     "ev-d965f34a9c"
+    ],
+    "quote": null,
+    "rejected_quote": "we are restating (the \u201cRestatement\u201d) our previously issued ... unaudited condensed consolidated statements of operations and comprehensive loss for the three months ended March 31, 2024 and 2023, three and six months ended June 30, 2024 and 2023, and three and nine months ended September 30, 2024 and 2023",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct narrative disclosure explaining the specific reason for the September 30, 2024 net loss restatement beyond the general restatement statement."
+  ],
+  "model_limitations": [
+   "The evidence supports that the line was restated, but it does not provide a separate textual explanation of the root cause for the net loss change.",
+   "Only the registered evidence was used."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-66a19d1523",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 622",
+   "locator": "ea0233805-10k_hoth.htm#block=622;char=283569",
+   "text": "For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated As Previously Reported Restatement Impacts As Restated | OPERATING COSTS AND EXPENSES: | Research and development expense 897,510 96,964 994,474 1,929,741 280,400 2,210,141 | Total operating expenses 2,132,253 96,964 2,229,217 5,832,250 280,400 6,112,650 | LOSS FROM OPERATIONS ( 2,132,253 ( 96,964 ( 2,229,217 ( 5,832,250 ( 280,400 ( 6,112,650 | NET LOSS ( 2,132,053 ( 96,964 ( 2,229,017 ( 5,805,310 ( 280,400 ( 6,085,710 | NET LOSS PER COMMON SHARE: | Basic and diluted ( 0.31 ( 0.01 ( 0.32 ( 0.96 ( 0.05 ( 1.00 | COMPREHENSIVE LOSS: | Total comprehensive loss ( 2,129,563 ( 96,964 ( 2,226,527 ( 5,806,954 ( 280,400 ( 6,087,354",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-d965f34a9c",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K text block 16",
+   "locator": "ea0233805-10k_hoth.htm#block=16;char=6136",
+   "text": "In this Annual Report on Form 10-K for the year ended December 31, 2024, we are restating (the \u201cRestatement\u201d) our previously issued (A) (i) audited consolidated balance sheet as of December 31, 2023, (ii) consolidated statement of operations and comprehensive loss for the year ended December 31, 2023 and (iii) consolidated statement of cash flows for the years ended December 2023, which are included in the Annual Report on Form 10-K for the year ended December 31, 2023 (collectively, the \u201cPrior Annual Financial Statements\u201d), and (B) (i) unaudited condensed consolidated balance sheets as of March 31, 2024 and 2023, June 30, 2024 and 2023, and September 30, 2024 and 2023, (ii) unaudited condensed consolidated statements of operations and comprehensive loss for the three months ended March 31, 2024 and 2023, three and six months ended June 30, 2024 and 2023, and three and nine months ended September 30, 2024 and 2023, and (iii) unaudited condensed consolidated statements of cash flows for the three months ended March 31, 2024 and 2023, six months ended June 30, 2024 and 2023, and nine months ended September 30, 2024 and 2023, which are included in each of the Quarterly Reports on Form 10-Q for the quarterly periods ended March 31, 2024 and 2023, June 30, 2024 and 2023, and September 30, 2024 and 2023 (collectively, the \u201cPrior Quarterly Financial Statements\u201d).",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  },
+  {
+   "evidence_id": "ev-013e209a56",
+   "accession": "0001013762-25-004108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1711786/000101376225004108/ea0233805-10k_hoth.htm",
+   "filed": "2025-03-28",
+   "section": "10-K table block 624",
+   "locator": "ea0233805-10k_hoth.htm#block=624;char=283664",
+   "text": "For the Nine Months Ended September 30, 2024 | As Previously Reported Restatement Impacts As Restated | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 5,805,310 ( 280,400 ( 6,085,710 | Changes in operating assets and liabilities: - | Prepaid expenses ( 78,660 280,400 201,740 | NET CASH USED IN OPERATING ACTIVITIES ( 4,950,245 - ( 4,950,245",
+   "sha256": "47a5c55d022b52803ca2965e2d1e01b311140bd51870f50f571190a416f0e93f"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 6,
+  "sec_requests": 0,
+  "input_tokens": 32782,
+  "output_tokens": 858,
+  "cost_usd": "0.0284475",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-d965f34a9c",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-013e209a56",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001013762-25-004108"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "net income loss",
+      "as previously reported",
+      "restatement impacts",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "net loss",
+      "previously reported",
+      "restated",
+      "2024 nine months"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001013762-25-004108",
+     "terms": [
+      "restate",
+      "net income (loss)",
+      "2024",
+      "2024-09-30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 16
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 624
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 622
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 616
+      },
+      {
+       "accession": "0001013762-25-004108",
+       "document": "ea0233805-10k_hoth.htm",
+       "block": 640
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.728
+}

@@ -1,0 +1,157 @@
+{
+ "case_id": "E75",
+ "run_id": "E75-0b5cd829b218",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E75:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-1291000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001628280-26-017506",
+   "form": "10-K",
+   "filed": "2026-03-13"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The filing discloses net income (loss) on the consolidated cash flow statement, but it only provides the reported 2025 and 2024 figures and no separate explanation for a correction to the 2024 net income (loss) line.",
+    "evidence_ids": [
+     "ev-a8e181a2de"
+    ],
+    "quote": "Net income (loss) 46,725 ( 1,291 ) | Add: Net loss from discontinued operations 2,813 \u2014 | Adjustments to reconcile net income to net cash flows from operating activities:",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing also discusses reserve and fair value estimation uncertainty, but it does not identify any revised net income (loss) amount or an error correction for the 2024 line item.",
+    "evidence_ids": [
+     "ev-75ffd79a46",
+     "ev-8b97a227e1",
+     "ev-4f040f2e78",
+     "ev-013fe147e1"
+    ],
+    "quote": "There is significant uncertainty inherent in determining management\u2019s estimate of the ultimate cost of all claims that have occurred which is used to determine the incurred but not reported reserves.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A second filing version or amended filing showing a revised 2024 net income (loss) amount.",
+   "A disclosure explicitly stating the reason for any correction to the net income (loss) line."
+  ],
+  "model_limitations": [
+   "Only one filing version of the fact is visible as of the cutoff, so no causal correction can be supported from the provided evidence."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-75ffd79a46",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 617",
+   "locator": "kg-20251231.htm#block=617;char=416231",
+   "text": "Valuation of Incurred but not Reported Reserves | Description of the Matter At December 31, 2025, the Company\u2019s reserve for loss and loss adjustment expenses was $637 million of which a significant portion is incurred but not reported reserves. As explained in Notes 2 and 9 of the consolidated financial statements, the reserve for loss and loss adjustment expenses represents management\u2019s estimate of the ultimate costs of all reported and unreported losses incurred not yet paid. There is significant uncertainty inherent in determining management\u2019s estimate of the ultimate cost of all claims that have occurred which is used to determine the incurred but not reported reserves. In particular, the estimate is sensitive to the selection and weighting of actuarial methodologies used to project the ultimate costs and the selection of assumptions such as payment and reporting patterns used to determine loss development factors and expected loss ratios. Auditing management\u2019s estimate of incurred but not reported reserves was complex due to the highly judgmental nature of the significant assumptions used in the valuation of the estimate. The significant judgment was primarily due to the sensitivity of management\u2019s estimate to the actuarial methods selected and the assumptions used in the determination of the loss development factors and ultimate claim costs. | How We Addressed the Matter in our Audit We obtained an understanding, evaluated the design and tested the operating effectivene",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-8b97a227e1",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 619",
+   "locator": "kg-20251231.htm#block=619;char=416247",
+   "text": "Auditing the Company\u2019s accounting for its acquisition was complex due to the significant estimation uncertainty in determining the fair value of the Level 3 financial instruments and the fair value adjustment to net reserves for loss and loss adjustment expenses. In particular, auditing the level 3 financial instruments was complex due to the valuation techniques and models utilized by management and the sensitivity of the measurement to the significant assumptions. Auditing management\u2019s estimate of the fair value adjustment to net reserves for loss and loss adjustment expenses was complex due to the highly judgmental nature of the significant assumptions used in the valuation. The high degree of subjectivity was primarily due to the sensitivity of management\u2019s estimate to the payment patterns used in the determination of the fair value adjustment to net reserves for loss and loss adjustment expenses. | How We Addressed the Matter in our Audit We obtained an understanding, evaluated the design and tested the operating effectiveness of controls relating to the valuation models and significant inputs and assumptions used in the fair value measurement of the acquired assets and liabilities. This included controls over management\u2019s review and approval of valuation methodologies and significant inputs and assumptions used in the valuation of level 3 financial instruments as well as controls over the selection of actuarial assumptions used to estimate the fair value adjustment to n",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-a8e181a2de",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 631",
+   "locator": "kg-20251231.htm#block=631;char=417246",
+   "text": "For the Year Ended December 31, 2025 2024 | Cash flows from operating activities: | Net income (loss) 46,725 ( 1,291 ) | Add: Net loss from discontinued operations 2,813 \u2014 | Adjustments to reconcile net income to net cash flows from operating activities: | Other non-cash expenses (credit losses, depreciation, amortization, share-based compensation, leases) 281 129 | Interest in income of equity method investments ( 24 ) \u2014 | Net realized and unrealized investment gains ( 6,957 ) \u2014 | Gain on bargain purchase option ( 68,306 ) \u2014 | Foreign exchange and other losses 1,723 \u2014 | Changes in assets \u2013 (increase) decrease: | Reinsurance balances receivable, net 9,911 \u2014 | Reinsurance recoverable on unpaid losses 2,628 \u2014 | Accrued investment income ( 836 ) \u2014 | Funds withheld receivable ( 158 ) \u2014 | Other assets ( 1,456 ) 1,465 | Changes in liabilities \u2013 increase (decrease): | Reserve for loss and loss adjustment expenses ( 54,284 ) \u2014 | Unearned premiums ( 6,516 ) \u2014 | Accrued expenses and other liabilities ( 18,736 ) ( 1,570 ) | Net cash used in continuing operations ( 93,192 ) ( 1,267 ) | Net cash used in discontinued operations ( 2,949 ) \u2014 | Net cash used in operating activities ( 96,141 ) ( 1,267 ) | Cash flows from investing activities: | Purchases of fixed maturities ( 95,614 ) \u2014 | Purchases of other investments ( 9,529 ) \u2014 | Purchases of equity method investments ( 1,075 ) \u2014 | Proceeds from sales of fixed maturities 62,788 \u2014 | Proceeds from maturities, paydowns and calls of fixed matur",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-4f040f2e78",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 678",
+   "locator": "kg-20251231.htm#block=678;char=453765",
+   "text": "The VOBA asset reflects the expected profit or loss embedded in the unearned premium carried at the closing date and will be amortized over the earning pattern of the unearned premium reserve. The fair value of VOBA was determined after taking into consideration certain key assumptions, including the estimated cost of capital, investment yield, loss ratio and related expenses. Please see details for the VOBA in Note 17. Business Combination in the Notes to the Consolidated Financial Statements in this Form 10-K which is recorded as part of Intangible Assets on the Consolidated Balance Sheets. \u2022 Fair value adjustment to historical loss reserves and LAE and reinsurance recoverable on unpaid losses: The adjustment to record the estimated fair value of the reserve for loss and LAE and reinsurance recoverable on unpaid losses that were acquired under the Combination.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  },
+  {
+   "evidence_id": "ev-013fe147e1",
+   "accession": "0001628280-26-017506",
+   "url": "https://www.sec.gov/Archives/edgar/data/2055116/000162828026017506/kg-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K text block 401",
+   "locator": "kg-20251231.htm#block=401;char=298858",
+   "text": "The adjustment to record the estimated fair value of the reserve for loss and LAE and reinsurance recoverable on unpaid losses that were acquired under the Combination. This amount reflects a decrease to adjust to the present value of loss and LAE and reinsurance recoverable based on estimated payout patterns, partially offset by an increase in net loss and LAE to the estimated market-based risk margin. The risk margin represents the estimated cost of capital required by a market participant to assume the net loss and LAE. The fair value of the net reserve for loss and LAE was determined using certain key assumptions, including the estimated cost of capital and investment yield. This is amortized based on the claims settlement and timing of reinsurance recovery payments. Please see details for the fair value discount on reserves and recoverables in Note 17.",
+   "sha256": "14f822aa4c2451e54517e1c6ab7652e44b4e0b5209befa8c36b697f3c5858dc7"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 1,
+  "sec_requests": 1,
+  "input_tokens": 8157,
+  "output_tokens": 386,
+  "cost_usd": "0.00785475",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-076249",
+     "document": "tm2522966d3_8k.htm",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "2024-12-31"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 5.477
+}

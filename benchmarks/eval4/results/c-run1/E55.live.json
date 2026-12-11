@@ -1,0 +1,366 @@
+{
+ "case_id": "E55",
+ "run_id": "E55-81b8ea03d39c",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E55:0001213900-25-024574->0001213900-26-029204",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "1456662",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-024574",
+   "form": "10-Q",
+   "filed": "2025-03-17"
+  },
+  "revised": {
+   "value": "1456662",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-26-029204",
+   "form": "10-Q",
+   "filed": "2026-03-17"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-075760, 2025-08-13); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found no passage in the two allowed filings that discloses a correction to net income (loss) for the nine months ended January 31, 2025. The 2025 8-K says the restatement was limited to cash/balance sheet matters and does not affect reported loss from operations, and the 2026 10-Q shows the compar",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The later filing presents net income (loss) in the comparable nine-month period as unchanged relative to the earlier filing, so there is no disclosed correction cause for this line item in the provided evidence.",
+    "evidence_ids": [
+     "ev-b965313174",
+     "ev-80350ae2b8",
+     "ev-378b46c057"
+    ],
+    "quote": null,
+    "rejected_quote": "Nine Months Ended January 31, | 2025 2024 | Cash flows from operating activities | Net income (loss) before noncontrolling interest 1,296,896 ( 470,802 | Adjustments to reconcile net income (loss) to net cash provided by operating activities:",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The restatement disclosure says the restatement did not affect reported loss from operations or cash flows for the affected periods, which does not identify a specific cause for a change to net income (loss).",
+    "evidence_ids": [
+     "ev-fc35f64205",
+     "ev-91621e1496"
+    ],
+    "quote": "\u25cf The Restatement does not affect reported loss from operations from operating, investing, or financing activities as presented on the consolidated statements of operations and consolidated statements of cash flows for the Affected Periods.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The materials include control-deficiency and restatement disclosures, but they do not specifically tie any adjustment to the net income (loss) line item in the comparable period.",
+    "evidence_ids": [
+     "ev-0312e92fd4",
+     "ev-494300f8f6",
+     "ev-91621e1496"
+    ],
+    "quote": null,
+    "rejected_quote": "As previously reported, management has determined that the Company has the following material weaknesses in its internal control over financial reporting, which continue to exist as of January 31, 2025, as related to: (i) insufficient full-time employees with the necessary levels of accounting expertise and knowledge to compile and analyze consolidated financial statements",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explicitly stating that net income (loss) for the period was corrected or restated and explaining the reason for the adjustment.",
+   "A reconciliation or note that isolates the specific line-item change affecting net income (loss) for the comparable period."
+  ],
+  "model_limitations": [
+   "The provided evidence does not disclose a cause for a net income (loss) correction.",
+   "Comparable-period values appear identical in the supplied comparison, so no line-item difference is evidenced in the record."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-80350ae2b8",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q table block 22",
+   "locator": "ea0281006-10q_maison.htm#block=22;char=3047",
+   "text": "Nine Months Ended January 31, | 2026 2025 | Cash flows from operating activities | Net income (loss) ( 11,840,581 1,296,896 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 661,001 779,593 | Inventory impairment 190,564 342,472 | Investment loss 923,493 504,100 | Unrealized loss on digital assets investment 1,864,741 - | Bad debt expense 1,900,000 29,493 | Finance charge for note conversion into shares 25,266 - | Gain on disposal of fixed assets ( 11,543 - | Loss from disposal of assets due to store closure 489,380 - | Stock compensation expense 1,922,055 - | Amortization of debt discount and debt issuance cost of convertible note 1,292,949 - | Change in fair value of derivative liability 3,413,055 - | Changes in deferred taxes ( 24,175 ( 58,288 | Changes in operating assets and liabilities: | Accounts receivable 423,942 24,918 | Accounts receivable - related parties 148,520 5,971 | Inventories ( 103,846 ( 4,197,132 | Prepayments ( 1,085,637 268,713 | Other receivables and other current assets ( 456,078 642,097 | Security deposits - ( 12,000 | Accounts payable ( 699,901 5,107,110 | Accounts payable - related parties 1,737 136,494 | Accrued expenses and other payables 1,400,454 88,366 | Income tax payable 269,645 1,220,635 | Contract liabilities ( 110,475 ( 195,957 | Operating lease liabilities 321,940 396,548 | Other long-term payables ( 4,716 6,114 | Net cash provided by operating activities 911,790 6,",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  },
+  {
+   "evidence_id": "ev-b965313174",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q table block 20",
+   "locator": "ea0234238-10q_maison.htm#block=20;char=3053",
+   "text": "Nine Months Ended January 31, | 2025 2024 | Cash flows from operating activities | Net income (loss) before noncontrolling interest 1,296,896 ( 470,802 | Adjustments to reconcile net income (loss) to net cash provided by (used in) operating activities: | Depreciation and amortization expense 779,593 274,476 | Inventory impairment (reversal) 342,472 ( 1,088 | Bad debt expense (reversal) 29,493 ( 105,322 | Investment loss 504,100 63,982 | Changes in deferred taxes ( 58,288 ( 6,135 | Changes in operating assets and liabilities: | Accounts receivable 24,918 ( 440,985 | Accounts receivable - related parties 5,971 ( 219,260 | Inventories ( 4,197,132 ( 40,147 | Prepayments 268,713 1,065,243 | Other receivables and other current assets 642,097 124,182 | Security deposits ( 12,000 \u2014 | Accounts payable 5,107,110 ( 1,451,371 | Accounts payable - related parties 136,494 128,599 | Accrued expenses and other payables 88,366 ( 9,454 | Income tax payable 1,220,635 108,247 | Contract liabilities ( 195,957 ( 141,009 | Operating lease liabilities 396,548 227,728 | Other long-term payables 6,114 5,677 | Net cash provided by (used in) operating activities 6,386,143 ( 887,439 | Cash flows from investing activities | Payments for equipment purchase ( 154,427 ( 9,656 | Payment for leasehold improvement of the supermarket \u2014 ( 307,427 | Payments of intangible assets purchase \u2014 ( 2,950,000 | Investment into TMA Liquor Inc \u2014 ( 75,000 | Investment into HKGF Market of Arcadia, LLC ( 62,000 ( 1,800,000 | N",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-91621e1496",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K text block 12",
+   "locator": "ea0253125-8k_maison.htm#block=12;char=2789",
+   "text": "In accordance with Staff Accounting Bulletin (\u201cSAB\u201d) 99, Materiality, and SAB 108, Considering the Effects of Prior Period Misstatements when Quantifying Misstatements in Current Period Financial Statements, the Company evaluated the materiality of the errors from qualitative and quantitative perspectives, individually and in aggregate, and concluded that the errors were material to the Consolidated Balance Sheet as of April 30, 2024. The Company has restated the impacted financial statements for the period (the \u201cRestatement\u201d), and presented the effects of the restatement adjustments in the 2025 Form 10-K. The Restatement included an increase of cash balance of $2,074,298 that the Company acquired from the acquisition of 100% of the equity interests in Lee Lee Oriental Supermart, Inc.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-fc35f64205",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K table block 15",
+   "locator": "ea0253125-8k_maison.htm#block=15;char=3907",
+   "text": "\u25cf The Restatement does not affect reported loss from operations from operating, investing, or financing activities as presented on the consolidated statements of operations and consolidated statements of cash flows for the Affected Periods.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-0312e92fd4",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 298",
+   "locator": "ea0234238-10q_maison.htm#block=298;char=148184",
+   "text": "As set forth below, management will continue to take steps to remediate the control deficiencies identified below. Notwithstanding the control deficiencies described below, we have performed additional analyses and other procedures to enable management to conclude that our consolidated financial statements included in this Form 10-Q fairly present, in all material respects, our financial condition and results of operations as of and for the quarter ended January 31, 2025. Material Weaknesses in Internal Control over Financial Reporting A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting, such that there is a reasonable possibility that a material misstatement of the Company\u2019s annual or interim financial statements will not be prevented or detected on a timely basis.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-494300f8f6",
+   "accession": "0001213900-25-024574",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025024574/ea0234238-10q_maison.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q text block 299",
+   "locator": "ea0234238-10q_maison.htm#block=299;char=149025",
+   "text": "As previously reported, management has determined that the Company has the following material weaknesses in its internal control over financial reporting, which continue to exist as of January 31, 2025, as related to: (i) insufficient full-time employees with the necessary levels of accounting expertise and knowledge to compile and analyze consolidated financial statements and related disclosures in accordance with U.S. GAAP and address complex accounting issues under U.S. GAAP; (ii) the lack of timely related party transaction monitoring and the failure to keep a related party list and keep records of related party transactions on a regular basis; (iii) the failure to keep an up-to-date perpetual inventory control system or timely perform company-wide inventory count at or near its fiscal year-end date.",
+   "sha256": "84978a4c07f1dceddaf2f967d69d4d4caa4b4a2198088c4a7e081f38bfde9b65"
+  },
+  {
+   "evidence_id": "ev-99123c5cc0",
+   "accession": "0001213900-25-075760",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025075760/ea0253125-8k_maison.htm",
+   "filed": "2025-08-13",
+   "section": "8-K text block 10",
+   "locator": "ea0253125-8k_maison.htm#block=10;char=1540",
+   "text": "(the \u201cCompany\u201d), after discussions with the Company\u2019s management and its independent registered public accounting firm, Kreit & Chiu CPA LLP, determined that the Company\u2019s (i) audited financial statements included in the Company\u2019s Annual Reports on Form 10-K for the periods ended April 30, 2024 (the \u201cAudited Financial Statements\u201d), filed with the U.S.",
+   "sha256": "3121cbe7d523ddd5110d79fea4f265a188d9c5ecb16e0d74493d564a485e7767"
+  },
+  {
+   "evidence_id": "ev-378b46c057",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q table block 91",
+   "locator": "ea0281006-10q_maison.htm#block=91;char=45119",
+   "text": "For the three months ended January 31, | 2026 2025 | Net income (loss) attributable to the Company from continuing operation ( 5,214,493 1,104,149 | Net income (loss) attributable to the Company from discontinued operation ( 183 ( 92,386 | Weighted average common stock outstanding - basic 25,305,281 17,450,476 | Convertible note 11,161,564 - | Weighted average common stock outstanding - diluted 36,466,845 17,450,476 | Net loss per share of common stock from continuing operation - basic ( 0.21 0.06 | Net income (loss) per share of common stock from discontinued operation - basic - ( 0.005 | Net loss per share of common stock from continuing operation \u2013 diluted ( 0.21 )* 0.06 | Net income (loss) per share of common stock from discontinued operation -diluted - ( 0.005",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  },
+  {
+   "evidence_id": "ev-c7ce365d05",
+   "accession": "0001213900-26-029204",
+   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026029204/ea0281006-10q_maison.htm",
+   "filed": "2026-03-17",
+   "section": "10-Q table block 16",
+   "locator": "ea0281006-10q_maison.htm#block=16;char=2567",
+   "text": "Three Months Ended January 31, Nine Months Ended January 31, | 2026 2025 2026 2025 | Revenue 29,544,900 32,319,930 84,334,537 89,849,752 | Cost of goods sold 22,002,534 25,273,639 63,781,198 66,780,159 | Gross profit 7,542,366 7,046,291 20,553,339 23,069,593 | Operating expenses | Selling expenses 4,360,369 4,409,767 13,925,364 13,837,583 | General and administrative expenses 6,000,170 1,450,315 10,618,952 5,049,106 | Total operating expenses 10,360,539 5,860,082 24,544,316 18,886,689 | Income (loss) from operations ( 2,818,173 1,186,209 ( 3,990,977 4,182,904 | Non-operating income (expenses) | Interest expense, net ( 718,833 ( 264,778 ( 1,991,562 ( 681,908 | Investment loss ( 75,000 ( 71,023 ( 923,493 ( 504,100 | Change in fair value of derivative liability ( 992,094 - ( 3,413,055 - | Unrealized loss on digital assets investment ( 982,337 - ( 1,864,741 - | Other income, net 424,985 228,619 1,210,168 275,069 | Non-operating expenses, net ( 2,343,279 ( 107,182 ( 6,982,683 ( 910,939 | Income (loss) before income taxes ( 5,161,452 1,079,027 ( 10,973,660 3,271,965 | Income tax provision 50,393 ( 16,919 282,260 1,172,846 | Net income (loss) from continuing operation ( 5,211,845 1,095,946 ( 11,255,920 2,099,119 | Net loss from discontinued operations ( 199 ( 100,781 ( 584,661 ( 802,223 | Net income (loss) ( 5,212,044 995,165 ( 11,840,581 1,296,896 | Net income (loss) attributable to noncontrolling interests from continuing operation 2,648 ( 8,203 ( 67,928 ( 92,941 | Net loss attrib",
+   "sha256": "ef93d08e29500a87eee5277a4c05fb2863860997d6564dec1ed75d56bfe287c9"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 0,
+  "input_tokens": 37893,
+  "output_tokens": 1137,
+  "cost_usd": "0.03353625",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-99123c5cc0",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-378b46c057",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-c7ce365d05",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-075760",
+     "terms": [
+      "restatement",
+      "January 31, 2025",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-26-029204",
+     "terms": [
+      "restatement",
+      "January 31, 2025",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-075760",
+     "terms": [
+      "January 31, 2025",
+      "previously reported",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-26-029204",
+     "terms": [
+      "January 31, 2025",
+      "previously reported",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-075760",
+     "terms": [
+      "January 31, 2025",
+      "net income (loss) attributable"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-26-029204",
+     "terms": [
+      "January 31, 2025",
+      "net income (loss) attributable"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-075760",
+     "terms": [
+      "January 31, 2025",
+      "before",
+      "after"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-26-029204",
+     "terms": [
+      "January 31, 2025",
+      "before",
+      "after"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-075760",
+       "document": "ea0253125-8k_maison.htm",
+       "block": 10
+      },
+      {
+       "accession": "0001213900-25-075760",
+       "document": "ea0253125-8k_maison.htm",
+       "block": 12
+      },
+      {
+       "accession": "0001213900-26-029204",
+       "document": "ea0281006-10q_maison.htm",
+       "block": 91
+      },
+      {
+       "accession": "0001213900-26-029204",
+       "document": "ea0281006-10q_maison.htm",
+       "block": 16
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.379
+}

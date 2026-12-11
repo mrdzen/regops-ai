@@ -1,0 +1,131 @@
+{
+ "seed": 20261213,
+ "source": "https://www.sec.gov/files/company_tickers.json",
+ "source_sha256": "9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186",
+ "procedure": "unique CIKs of company_tickers.json sorted by cik_str; order = random.Random(seed).sample(list, len(list)); walk the order",
+ "rule": "first 8 companies not used in any earlier case set or among the eval4 positives, with a 10-K for a fiscal year ending in 2024 and a later 10-K filed by 2026-06-30; period start = previous 10-K end + 1 day when that gap is about one year (350-380 days), otherwise end minus one year plus one day",
+ "log": [
+  [
+   "ORMP",
+   "PICK"
+  ],
+  [
+   "BLIN",
+   "PICK"
+  ],
+  [
+   "SPCX",
+   "no FY2024 10-K"
+  ],
+  [
+   "CDLR",
+   "no FY2024 10-K"
+  ],
+  [
+   "AM",
+   "PICK"
+  ],
+  [
+   "PLUN-RI",
+   "no FY2024 10-K"
+  ],
+  [
+   "SKKY",
+   "PICK"
+  ],
+  [
+   "ILPT",
+   "PICK"
+  ],
+  [
+   "WOK",
+   "no FY2024 10-K"
+  ],
+  [
+   "SERA",
+   "PICK"
+  ],
+  [
+   "KG",
+   "company already used"
+  ],
+  [
+   "ELWT",
+   "no FY2024 10-K"
+  ],
+  [
+   "GTES",
+   "PICK"
+  ],
+  [
+   "RBNE",
+   "no FY2024 10-K"
+  ],
+  [
+   "OIA",
+   "no FY2024 10-K"
+  ],
+  [
+   "BEN",
+   "PICK"
+  ]
+ ],
+ "picked": [
+  {
+   "cik": "0001176309",
+   "ticker": "ORMP",
+   "title": "ORAMED PHARMACEUTICALS INC.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001378590",
+   "ticker": "BLIN",
+   "title": "Bridgeline Digital, Inc.",
+   "fy_start": "2023-10-01",
+   "fy_end": "2024-09-30"
+  },
+  {
+   "cik": "0001623925",
+   "ticker": "AM",
+   "title": "Antero Midstream Corp",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001546853",
+   "ticker": "SKKY",
+   "title": "Skkynet Cloud Systems, Inc.",
+   "fy_start": "2023-11-01",
+   "fy_end": "2024-10-31"
+  },
+  {
+   "cik": "0001717307",
+   "ticker": "ILPT",
+   "title": "Industrial Logistics Properties Trust",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001534969",
+   "ticker": "SERA",
+   "title": "SERA PROGNOSTICS, INC.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001718512",
+   "ticker": "GTES",
+   "title": "Gates Industrial Corp Ltd.",
+   "fy_start": "2023-12-31",
+   "fy_end": "2024-12-28"
+  },
+  {
+   "cik": "0000038777",
+   "ticker": "BEN",
+   "title": "FRANKLIN TEMPLETON INC",
+   "fy_start": "2023-10-01",
+   "fy_end": "2024-09-30"
+  }
+ ]
+}

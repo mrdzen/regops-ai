@@ -1,0 +1,233 @@
+{
+ "case_id": "E61",
+ "run_id": "E61-fc1a8ad0d5ad",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E61:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-12973753",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-24-077772",
+   "form": "10-Q",
+   "filed": "2024-09-11"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found evidence of a restatement/correction for the June 30, 2024 quarter, including the identified error causing the prior quarterly filings to be unreliable and the specific issue with interest expense accrued using an annual rate instead of a monthly rate.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The filing indicates the prior quarterly statements were later deemed unreliable because the company discovered an error in the interest rate frequency used for a related party loan payable, which understated net loss for the affected period.",
+  "claims": [
+   {
+    "statement": "The company disclosed that the prior quarterly filings for the periods ended December 31, 2023, March 31, 2024, and June 30, 2024 should no longer be relied upon because errors were identified during preparation of the annual report.",
+    "evidence_ids": [
+     "ev-1b143972e9",
+     "ev-6ff8aab3dd",
+     "ev-2543c75a43"
+    ],
+    "quote": null,
+    "rejected_quote": "On December 31, 2024, the Audit Committee of the Board of Directors of Nukkleus Inc. (f/k/a Brilliant Acquisition Corp. (\"Brilliant\")) (the \"Company\") in consultation with management of the Company concluded that the Company\u2019s previously issued unaudited condensed financial statements for the quarterly periods ended December 31, 2023, March 31, 2024, and June 30, 2024 (the \"Prior Quarterly Filings\"), should no longer be relied upon due to errors identified in the financial statements.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "One identified error was that interest expense on a shareholder loan was accrued using an annual rate during the quarter ended June 30, 2024 instead of the monthly rate required by the related party loan payable.",
+    "evidence_ids": [
+     "ev-f636039990"
+    ],
+    "quote": "\u25cf interest expense owed to a shareholder was accrued using an annual interest rate during the quarter ended June 30, 2024 instead of a monthly rate the related party loan payable requires.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company stated this interest-rate error caused an understatement of net loss in the prior quarterly filings.",
+    "evidence_ids": [
+     "ev-bef288b013",
+     "ev-dacb092b38"
+    ],
+    "quote": "the error in interest rate frequency used on a related party loan payable has led to an understatement of the Company\u2019s net loss for the Prior Quarterly Filings",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company said it is working to quantify the impact of these errors and expects to file amended quarterly reports for the affected periods.",
+    "evidence_ids": [
+     "ev-dacb092b38",
+     "ev-7407918a85"
+    ],
+    "quote": "The Company is currently working to quantify the impact of these errors and will file amended Quarterly Reports on Form 10-Q for the affected periods as soon as practicable.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A quantified correction specifically for the net income (loss) line for the June 30, 2024 period, including the revised amount or exact restated line item.",
+   "Disclosure explicitly stating the revised net income (loss) for the period, if available."
+  ],
+  "model_limitations": [
+   "The available evidence explains the cause of the misstatement but does not provide a revised figure for net income (loss).",
+   "The evidence supports only that the prior reported net loss was understated due to the interest accrual error; it does not disclose the full quantitative adjustment."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-bef288b013",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 12",
+   "locator": "ea0226927-8k_nukkleus.htm#block=12;char=2066",
+   "text": "This misclassification of costs paid or payable to SPAC-related advisors has led to an overstatement of the Company\u2019s net loss for the Prior Quarterly Filings; the error in interest rate frequency used on a related party loan payable has led to an understatement of the Company\u2019s net loss for the Prior Quarterly Filings, and the misclassification of losses on extinguishment of related party has led to an overstatement of Additional Paid-in Capital and of Accumulated Deficit. On December 31, 2024, the Audit Committee of the Board of Directors of Nukkleus Inc.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-dacb092b38",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 16",
+   "locator": "ea0226927-8k_nukkleus.htm#block=16;char=4386",
+   "text": "This misclassification of costs paid or payable to SPAC-related advisors has led to an overstatement of the Company\u2019s net loss for the Prior Quarterly Filings and the error in interest rate frequency used on a related party loan payable has led to an understatement of the Company\u2019s net loss for the Prior Quarterly Filings. These errors were discovered during the preparation of the Company\u2019s annual report on Form 10-K for the fiscal year ended September 30, 2024. The Company\u2019s management and the Audit Committee have discussed this matter with the Company\u2019s independent registered public accounting firm. The Company is currently working to quantify the impact of these errors and will file amended Quarterly Reports on Form 10-Q for the affected periods as soon as practicable.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-7407918a85",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 17",
+   "locator": "ea0226927-8k_nukkleus.htm#block=17;char=5169",
+   "text": "The restatements are expected to materially impact the previously reported financial results for thePrior Quarterly Filings. Investors are cautioned not to rely on the Company\u2019s previously issued financial statements for the affected periods. The Company will provide updated financial information as soon as it becomes available. The Audit Committee, along with management, discussed with GreenGrowth CPAs, its independent registered public accounting firm, the matters disclosed in this filing pursuant to this Item 4.02 1 SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-1b143972e9",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 6",
+   "locator": "ea0226927-8k_nukkleus.htm#block=6;char=814",
+   "text": "Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 or Rule 12b-2 of the Securities Exchange Act of 1934. Emerging growth company \u2612 If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On December 31, 2024, the Audit Committee of the Board of Directors of Nukkleus Inc. (f/k/a Brilliant Acquisition Corp.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-6ff8aab3dd",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 7",
+   "locator": "ea0226927-8k_nukkleus.htm#block=7;char=1516",
+   "text": "(\u201cBrilliant\u201d)) (the \u201cCompany\u201d) in consultation with management of the Company concluded that the Company\u2019s previously issued unaudited condensed financial statements for the quarterly periods ended December 31, 2023, March 31, 2024, and June 30, 2024 (the \u201cPrior Quarterly Filings\u201d), should no longer be relied upon due to errors identified in the financial statements. During the preparation of the Company\u2019s annual report on Form 10-K for the fiscal year ended September 30, 2024, it was discovered that:",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-f636039990",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K table block 10",
+   "locator": "ea0226927-8k_nukkleus.htm#block=10;char=2045",
+   "text": "\u25cf interest expense owed to a shareholder was accrued using an annual interest rate during the quarter ended June 30, 2024 instead of a monthly rate the related party loan payable requires.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  },
+  {
+   "evidence_id": "ev-2543c75a43",
+   "accession": "0001213900-25-001731",
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025001731/ea0226927-8k_nukkleus.htm",
+   "filed": "2025-01-08",
+   "section": "8-K text block 13",
+   "locator": "ea0226927-8k_nukkleus.htm#block=13;char=2631",
+   "text": "(the \u201cCompany\u201d) in consultation with management of the Company concluded that the Company\u2019s previously issued unaudited condensed financial statements for the quarterly periods ended December 31, 2023, March 31, 2024, and June 30, 2024 (the \u201cPrior Quarterly Filings\u201d), should no longer be relied upon due to errors identified in the financial statements. During the preparation of the Company\u2019s annual report on Form 10-K for the fiscal year ended September 30, 2024, it was discovered that significant costs incurred by Nukkleus Inc.",
+   "sha256": "e61acdc4a1da5b60743d8cfbdbbcf49a9128abdd00d3b260f417e3fa25d74e13"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 2,
+  "sec_requests": 0,
+  "input_tokens": 19752,
+  "output_tokens": 865,
+  "cost_usd": "0.01870650",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-f636039990",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-2543c75a43",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-001731",
+     "document": "ea0226927-8k_nukkleus.htm",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "June 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-001731",
+       "document": "ea0226927-8k_nukkleus.htm",
+       "block": 7
+      },
+      {
+       "accession": "0001213900-25-001731",
+       "document": "ea0226927-8k_nukkleus.htm",
+       "block": 10
+      },
+      {
+       "accession": "0001213900-25-001731",
+       "document": "ea0226927-8k_nukkleus.htm",
+       "block": 13
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.649
+}

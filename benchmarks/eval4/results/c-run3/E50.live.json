@@ -1,0 +1,317 @@
+{
+ "case_id": "E50",
+ "run_id": "E50-b71db795d21d",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E50:0000907471-25-000012->0000907471-25-000090",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "31427000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000907471-25-000012",
+   "form": "10-Q",
+   "filed": "2025-02-06"
+  },
+  "revised": {
+   "value": "29967000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000907471-25-000090",
+   "form": "10-Q/A",
+   "filed": "2025-09-03"
+  },
+  "delta": "-1460000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-b4b6e0c709",
+  "ev-7458c0efbc",
+  "ev-c6f2e49876",
+  "ev-958f22ecde",
+  "ev-e7cdc53e3e",
+  "ev-02eb73faa9",
+  "ev-9afdd1f461",
+  "ev-92f7476ddb"
+ ],
+ "limitations": [],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restatement explanation says the company corrected errors in interest income, provision for credit losses, and noninterest expense tied to Program Agreements, plus other immaterial adjustments. It also states the net income profile is expected to be unchanged over the life of the portfolio, suggesting the quarter\u2019s net income changed due to presentation and timing of related items rather than a new underlying business result.",
+  "claims": [
+   {
+    "statement": "The restated filing says the company corrected errors in interest income, allowance for credit losses, provision for credit losses, and noninterest expense related to loans originated under Program Agreements.",
+    "evidence_ids": [
+     "ev-c6f2e49876",
+     "ev-92f7476ddb"
+    ],
+    "quote": null,
+    "rejected_quote": "The Company restated its financial results for the quarters ended December 31, 2024 and 2023 to correct errors in the presentation of interest income, the allowance for credit losses, provision for credit losses, and noninterest expense related to loans originated under agreements to originate loans marketed and serviced by third-party partners",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The filing explains that the restatement increased reported interest income and earlier recognized credit losses, while offsetting effects were expected to leave the life-of-portfolio net income profile unchanged.",
+    "evidence_ids": [
+     "ev-c6f2e49876"
+    ],
+    "quote": null,
+    "rejected_quote": "While this change resulted in an increase in reported interest income and earlier recognition of credit losses, over the life of the portfolio the net income profile is expected to be unchanged as the increase in interest income is offset by a corresponding increase in noninterest expense and increase in provision for credit losses",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The reconciliation table shows the three months ended December 31, 2024 net income before noncontrolling interest was restated from the originally reported amount to the restated amount.",
+    "evidence_ids": [
+     "ev-02eb73faa9",
+     "ev-e7cdc53e3e"
+    ],
+    "quote": "Net income before noncontrolling interest 31,626 ( 1,460 ) a, b 30,166",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing states that the only change to comprehensive income and stockholders\u2019 equity for the quarter was due to the changes in net income (loss).",
+    "evidence_ids": [
+     "ev-958f22ecde"
+    ],
+    "quote": "The only change to the condensed consolidated statements of comprehensive income (loss) and the condensed consolidated statements of changes in stockholders' equity for the three months ended December 31, 2024 as a result of the restatement is due to the changes in net income (loss).",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The cited evidence discloses the restatement causes at a high level but does not isolate a single root cause for the net income line itself.",
+   "No evidence provided a direct narrative attributing the exact net income difference solely to one adjustment category."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-b4b6e0c709",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 171",
+   "locator": "cash-20241231.htm#block=171;char=61314",
+   "text": "Three Months Ended December 31, 2024 | (Dollars in thousands, except per share data) As Previously Reported on Form 10-Q Restatement Adjustment Restatement Reference As Restated | Interest and dividend income: | Loans and leases, including fees 102,731 9,118 a, b 111,849 | Mortgage-backed securities 8,986 \u2014 8,986 | Other investments 7,522 \u2014 7,522 | 119,239 9,118 128,357 | Interest expense: | Deposits 775 \u2014 775 | FHLB advances and other borrowings 2,331 \u2014 2,331 | 3,106 \u2014 3,106 | Net interest income 116,133 9,118 125,251 | Provision for credit loss 12,032 6,629 a 18,661 | Net interest income after provision for credit loss 104,101 2,489 106,590 | Noninterest income: | Refund transfer product fees 410 \u2014 410 | Refund advance fee income 459 \u2014 459 | Card and deposit fees 29,066 \u2014 29,066 | Rental income 13,708 \u2014 13,708 | (Loss) on sale of securities ( 15,671 ) \u2014 ( 15,671 ) | Gain on divestitures 16,404 \u2014 16,404 | Gain (loss) on sale of loans and leases 4,378 \u2014 4,378 | Gain on sale of other 987 \u2014 987 | Other income 7,637 \u2014 7,637 | Total noninterest income: 57,378 \u2014 57,378 | Noninterest expense: | Compensation and benefits 49,292 \u2014 49,292 | Refund transfer product expense 108 \u2014 108 | Refund advance expense 34 \u2014 34 | Card processing 33,314 \u2014 33,314 | Occupancy and equipment expense 9,706 \u2014 9,706 | Operating lease equipment depreciation 11,426 \u2014 11,426 | Legal and consulting 5,225 \u2014 5,225 | Intangible amortization 812 \u2014 812 | Other expense 13,642 4,238 a 17,880 | Total noninterest expen",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-7458c0efbc",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 135",
+   "locator": "cash-20241231.htm#block=135;char=44307",
+   "text": "Consumer Commercial Corporate Services/Other Consolidated Company | (Dollars in thousands) (As Restated) (As Restated) (As Restated) (As Restated) | Three Months Ended December 31, 2024 2023 2024 2023 2024 2023 2024 2023 | Net interest income (1) 81,063 68,922 43,293 45,206 895 4,799 125,251 118,927 | Noninterest income: | Refund transfer product fees 410 422 \u2014 \u2014 \u2014 \u2014 410 422 | Refund advance fee income (1) 459 111 \u2014 \u2014 \u2014 \u2014 459 111 | Card and deposit fees 28,828 30,507 232 236 6 7 29,066 30,750 | Rental income (1) \u2014 \u2014 13,508 13,235 200 224 13,708 13,459 | (Loss) on sale of securities (1) \u2014 \u2014 \u2014 \u2014 ( 15,671 ) \u2014 ( 15,671 ) \u2014 | Gain on divestitures (1) \u2014 \u2014 \u2014 \u2014 16,404 \u2014 16,404 \u2014 | Gain (loss) on sale of loans and leases (1) 40 ( 31 ) 4,338 \u2014 \u2014 \u2014 4,378 ( 31 ) | Gain on sale of other (1) \u2014 \u2014 531 362 456 2,509 987 2,871 | Other income (1) 3,864 1,778 2,630 2,166 1,143 1,235 7,637 5,179 | Total noninterest income 33,601 32,787 21,239 15,999 2,538 3,975 57,378 52,761 | Revenue 114,664 101,709 64,532 61,205 3,433 8,774 182,629 171,688 | (1) These revenues are not within the scope of Topic 606. Additional details are included in other footnotes to the accompanying financial statements. The scope of Topic 606 explicitly excludes net interest income as well as many other revenues for financial assets and liabilities, including loans, leases, and securities.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-c6f2e49876",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 19",
+   "locator": "cash-20241231.htm#block=19;char=7405",
+   "text": "Controls and Procedures As discussed in the notes to the financial statements in Item 1, the Company restated its financial results for the quarters ended December 31, 2024 and 2023 to correct errors in the presentation of interest income, the allowance for credit losses, provision for credit losses, and noninterest expense related to loans originated under agreements to originate loans marketed and serviced by third-party partners (\u201cProgram Agreements\u201d). While this change resulted in an increase in reported interest income and earlier recognition of credit losses, over the life of the portfolio the net income profile is expected to be unchanged as the increase in interest income is offset by a corresponding increase in noninterest expense and increase in provision for credit losses for amounts owed to the third-parties under the Program Agreements.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-958f22ecde",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 165",
+   "locator": "cash-20241231.htm#block=165;char=58796",
+   "text": "DESCRIPTION OF RESTATEMENT RECONCILIATION TABLES In the following tables, we have presented a reconciliation of our condensed consolidated statements of financial condition, operations and cash flows as of December 31, 2024 and for the three months ended December 31, 2024, as previously reported in the Original Report, to the restated amounts. The only change to the condensed consolidated statements of comprehensive income (loss) and the condensed consolidated statements of changes in stockholders' equity for the three months ended December 31, 2024 as a result of the restatement is due to the changes in net income (loss). See the statement of operations reconciliation table below for additional information on the restatement impacts to net income (loss). The restatement relates to the following misstatements:",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-e7cdc53e3e",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 32",
+   "locator": "cash-20241231.htm#block=32;char=10940",
+   "text": "(Dollars in thousands, except per share data) Common Stock Additional Paid-in Capital Retained Earnings Accumulated Other Comprehensive Income (Loss) Treasury Stock Total Pathward Financial, Inc. Stockholders\u2019 Equity Noncontrolling interest Total Stockholders\u2019 Equity | Three Months Ended December 31, 2024 | Balance, September 30, 2024 (As Restated) 248 638,803 337,058 ( 153,394 ) ( 249 ) 822,466 ( 277 ) 822,189 | Cash dividends declared on common stock ($ 0.05 per share) \u2014 \u2014 ( 1,202 ) \u2014 \u2014 ( 1,202 ) \u2014 ( 1,202 ) | Repurchases of common stock ( 7 ) 7 ( 52,377 ) \u2014 ( 4,633 ) ( 57,010 ) \u2014 ( 57,010 ) | Stock compensation \u2014 1,612 \u2014 \u2014 \u2014 1,612 \u2014 1,612 | Total other comprehensive loss \u2014 \u2014 \u2014 ( 37,523 ) \u2014 ( 37,523 ) \u2014 ( 37,523 ) | Net income (Restated) \u2014 \u2014 29,967 \u2014 \u2014 29,967 199 30,166 | Net distribution to noncontrolling interest \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 678 ) ( 678 ) | Balance, December 31, 2024 (As Restated) 241 640,422 313,446 ( 190,917 ) ( 4,882 ) 758,310 ( 756 ) 757,554 | Three Months Ended December 31, 2023 | Balance, September 30, 2023 (As Restated) 262 628,500 246,377 ( 255,443 ) ( 344 ) 619,352 ( 1,005 ) 618,347 | Cash dividends declared on common stock ($ 0.05 per share) \u2014 \u2014 ( 1,299 ) \u2014 \u2014 ( 1,299 ) \u2014 ( 1,299 ) | Issuance of common stock due to restricted stock 1 \u2014 \u2014 \u2014 \u2014 1 \u2014 1 | Repurchases of common stock ( 3 ) 3 ( 11,027 ) \u2014 ( 4,891 ) ( 15,918 ) \u2014 ( 15,918 ) | Stock compensation \u2014 1,234 \u2014 \u2014 \u2014 1,234 \u2014 1,234 | Total other comprehensive income \u2014 \u2014 \u2014 67,010 \u2014 67,010 \u2014 67,010 | Joint venture m",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-02eb73faa9",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 173",
+   "locator": "cash-20241231.htm#block=173;char=61416",
+   "text": "Three Months Ended December 31, 2024 | (Dollars in thousands) As Previously Reported on Form 10-Q Restatement Adjustment Restatement Reference As Restated | Cash flows from operating activities: | Net income before noncontrolling interest 31,626 ( 1,460 ) a, b 30,166 | Adjustments to reconcile net income to net cash provided by (used in) operating activities: | Depreciation and amortization 14,918 14,918 | Provision for credit loss 12,032 6,629 a 18,661 | Provision for deferred taxes 2,157 ( 158 ) b 1,999 | Originations of loans held for sale ( 853,109 ) ( 853,109 ) | Proceeds from sales of loans held for sale 618,432 618,432 | Net change in loans held for sale 264,136 264,136 | Net realized (gain) loss on loans held for sale ( 4,378 ) ( 4,378 ) | Net realized loss on securities available for sale 15,671 15,671 | Net realized (gain) on divestitures ( 16,404 ) ( 16,404 ) | Net realized (gain) on other ( 987 ) ( 987 ) | Net change in accrued interest receivable ( 3,894 ) ( 3,894 ) | Net change in other assets ( 30,339 ) 7 b ( 30,332 ) | Net change in accrued expenses and other liabilities ( 128,088 ) ( 138 ) b ( 128,226 ) | Stock compensation 1,612 1,612 | Net cash provided by operating activities ( 76,615 ) 4,880 ( 71,735 ) | Cash flows from investing activities: | Purchases of securities available for sale ( 1,168 ) ( 1,168 ) | Proceeds from sales of securities available for sale 160,135 160,135 | Proceeds from maturities of and principal collected on securities available for",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-9afdd1f461",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A table block 143",
+   "locator": "cash-20241231.htm#block=143;char=50161",
+   "text": "(Dollars in thousands) Consumer Commercial Corporate Services/Other Total | (As Restated) (As Restated) (As Restated) (As Restated) | Three Months Ended December 31, 2024 2023 2024 2023 2024 2023 2024 2023 | Net interest income 81,063 68,922 43,293 45,206 895 4,799 125,251 118,927 | Provision for (reversal of) credit loss 10,724 1,322 7,831 6,463 106 ( 27 ) 18,661 7,758 | Noninterest income 33,601 32,787 21,239 15,999 2,538 3,975 57,378 52,761 | Noninterest expense 53,380 51,816 32,765 34,856 41,652 34,405 127,797 121,077 | Income (loss) before income tax expense 50,560 48,571 23,936 19,886 ( 38,325 ) ( 25,604 ) 36,171 42,853 | Total assets 509,774 526,452 4,086,116 4,209,557 3,007,535 3,166,502 7,603,425 7,902,511 | Total goodwill 87,145 87,145 210,783 222,360 \u2014 \u2014 297,928 309,505 | Total deposits 6,305,236 6,587,052 1,439 3,669 212,278 345,334 6,518,953 6,936,055",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  },
+  {
+   "evidence_id": "ev-92f7476ddb",
+   "accession": "0000907471-25-000090",
+   "url": "https://www.sec.gov/Archives/edgar/data/907471/000090747125000090/cash-20241231.htm",
+   "filed": "2025-09-03",
+   "section": "10-Q/A text block 164",
+   "locator": "cash-20241231.htm#block=164;char=58093",
+   "text": "RESTATEMENT OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS The Company is restating its accompanying unaudited historical condensed consolidated financial statements as of December 31, 2024 and for the three months ended December 31, 2024 to correct for identified errors in its accounting for allowance for credit losses, interest income, provision for credit losses, and noninterest expense. In addition, the Company has corrected other unrelated immaterial errors which were previously not recorded or not recorded in the appropriate period. Prior period financial information restated for the quarter ended December 31, 2023, was restated in the Form 10-K/A for the fiscal year ended September 30, 2024.",
+   "sha256": "a605ebecdce6093303a78c3e10cbd92164a9faf4174c065070a16cf02a2253c8"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 24565,
+  "output_tokens": 1022,
+  "cost_usd": "0.02302275",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "terms": [
+      "net income",
+      "December 31, 2024",
+      "restatement"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "terms": [
+      "net income before noncontrolling interest",
+      "December 31, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "terms": [
+      "restatement reference",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "document": "cash-20241231.htm",
+     "terms": [
+      "net income before noncontrolling interest",
+      "31,626",
+      "1,460"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "document": "cash-20241231.htm",
+     "terms": [
+      "restatement reference",
+      "a, b",
+      "31,626"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000907471-25-000090",
+     "document": "cash12312024ex312amended.htm",
+     "terms": [
+      "loan yields",
+      "gross borrower loan rate",
+      "crediting fee amounts"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000907471-25-000090",
+       "document": "cash-20241231.htm",
+       "block": 165
+      },
+      {
+       "accession": "0000907471-25-000090",
+       "document": "cash-20241231.htm",
+       "block": 171
+      },
+      {
+       "accession": "0000907471-25-000090",
+       "document": "cash-20241231.htm",
+       "block": 173
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.077
+}

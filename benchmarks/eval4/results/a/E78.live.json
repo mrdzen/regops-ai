@@ -1,0 +1,902 @@
+{
+ "report": {
+  "case_id": "E78",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:15:29+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E78:0001437958-24-000161->0001437958-25-000168",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001437958-25-000056, 2025-03-17); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E78:0001437958-24-000161->0001437958-25-000168",
+   "case_id": "E78",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001437958",
+    "entity": "COASTAL FINANCIAL CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "31852000",
+    "raw_value": "31852000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001437958-24-000161",
+     "form": "10-Q",
+     "filed": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+     "locator": "xbrl:ck1437958-20240930_htm.xml#f-296",
+     "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001437958",
+    "entity": "COASTAL FINANCIAL CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "31852000",
+    "raw_value": "31852000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001437958-25-000168",
+     "form": "10-Q",
+     "filed": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+     "locator": "xbrl:ck1437958-20250930_htm.xml#f-289",
+     "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001437958",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001437958.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437958-24-000161:None",
+    "sha256": "3a8c40769bcd865efa8414280af6d4e11045b047847d8cd7160d86c1e8ed07b5",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001437958.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001437958-25-000168:None",
+    "sha256": "3a8c40769bcd865efa8414280af6d4e11045b047847d8cd7160d86c1e8ed07b5",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+    "locator": "xbrl:ck1437958-20240930_htm.xml#f-296",
+    "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+    "locator": "xbrl:ck1437958-20240930_htm.xml#f-403",
+    "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:CommunityBankSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25743000",
+   "raw_value": "25743000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+    "locator": "xbrl:ck1437958-20240930_htm.xml#f-3224",
+    "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:CCBXSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "17440000",
+   "raw_value": "17440000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+    "locator": "xbrl:ck1437958-20240930_htm.xml#f-3225",
+    "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:TreasureAndAdministrationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-11330000",
+   "raw_value": "-11330000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-24-000161",
+    "form": "10-Q",
+    "filed": "2024-11-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930_htm.xml",
+    "locator": "xbrl:ck1437958-20240930_htm.xml#f-3226",
+    "sha256": "ffaa460e6c49eb84a3cf074dbe488d731b45eb55cd8256e4e0ce947ec95faf85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+    "locator": "xbrl:ck1437958-20250930_htm.xml#f-289",
+    "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "31852000",
+   "raw_value": "31852000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+    "locator": "xbrl:ck1437958-20250930_htm.xml#f-351",
+    "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:CommunityBankSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "25743000",
+   "raw_value": "25743000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+    "locator": "xbrl:ck1437958-20250930_htm.xml#f-3369",
+    "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:CCBXSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "17441000",
+   "raw_value": "17441000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+    "locator": "xbrl:ck1437958-20250930_htm.xml#f-3370",
+    "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001437958",
+   "entity": "COASTAL FINANCIAL CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "ck1437958:TreasureAndAdministrationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-11332000",
+   "raw_value": "-11332000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001437958-25-000168",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930_htm.xml",
+    "locator": "xbrl:ck1437958-20250930_htm.xml#f-3371",
+    "sha256": "4ee8da1a38e43dd661123eba9d7c36e4db633ffcd030856a5a63425e53379a40",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-90fa6c1250",
+   "accession": "0001437958-24-000161",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930.htm",
+   "filed": "2024-11-08",
+   "section": "10-Q table block 38",
+   "locator": "ck1437958-20240930.htm#block=38;char=8865",
+   "text": "Shares of Common Stock Amount of Common Stock Retained Earnings Accumulated Other Comprehensive Income (Loss) Total | BALANCE, June 30, 2023 13,300,809 128,315 146,029 ( 1,682 ) 272,662 | Net income \u2014 \u2014 10,270 \u2014 10,270 | Issuance of restricted stock awards \u2014 \u2014 \u2014 \u2014 \u2014 | Vesting of restricted stock units \u2014 \u2014 \u2014 \u2014 \u2014 | Exercise of stock options 1,640 11 \u2014 \u2014 11 | Stock-based compensation \u2014 918 \u2014 \u2014 918 | Other comprehensive loss, net of tax \u2014 \u2014 \u2014 589 589 | BALANCE, September 30, 2023 13,302,449 129,244 156,299 ( 1,093 ) 284,450 | BALANCE, December 31, 2022 13,161,147 125,830 119,998 ( 2,334 ) 243,494 | Net income \u2014 \u2014 35,567 \u2014 35,567 | Adjustment to retained earnings; adoption of ASU 2016- 13 \u2014 0 \u2014 734 \u2014 734 | Issuance of restricted stock awards 13,538 \u2014 \u2014 \u2014 \u2014 | Vesting of restricted stock units 46,020 \u2014 \u2014 \u2014 \u2014 | Exercise of stock options 81,744 600 \u2014 \u2014 600 | Stock-based compensation \u2014 2,814 \u2014 \u2014 2,814 | Other comprehensive loss, net of tax \u2014 \u2014 \u2014 1,241 1,241 | BALANCE, September 30, 2023 13,302,449 129,244 156,299 ( 1,093 ) 284,450 | BALANCE, June 30, 2024 13,453,805 132,989 183,706 ( 2 ) 316,693 | Net income \u2014 \u2014 13,456 \u2014 13,456 | Vesting of restricted stock units 1,728 \u2014 \u2014 \u2014 \u2014 | Exercise of stock options 87,749 699 \u2014 \u2014 699 | Stock-based compensation \u2014 1,081 \u2014 \u2014 1,081 | Other comprehensive income, net of tax \u2014 \u2014 \u2014 1 1 | BALANCE, September 30, 2024 13,543,282 134,769 197,162 ( 1 ) 331,930 | BALANCE, December 31, 2023 13,304,339 130,136 165,310 ( 468 ) 294,978 | Net income \u2014 \u2014 31,852 \u2014 31",
+   "sha256": "7518d4b09d5ebd729b132c4a203665af6a87b0277e83c331a54e91f0c2b87081"
+  },
+  {
+   "evidence_id": "ev-35971a8156",
+   "accession": "0001437958-24-000161",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930.htm",
+   "filed": "2024-11-08",
+   "section": "10-Q text block 265",
+   "locator": "ck1437958-20240930.htm#block=265;char=111626",
+   "text": "(1) Annualized calculations shown for periods presented. Noninterest Income Our primary sources of recurring noninterest income are BaaS indemnification income, Baas program income and deposit service charges and fees. Noninterest income does not include loan origination fees, which are generally recognized over the life of the related loan as an adjustment to yield using the interest or similar method. Comparison of the quarter ended September 30, 2024 to the comparable quarter in the prior year For the three months ended September 30, 2024, noninterest income totaled $80.1 million, an increase of $45.5 million, or 131.6%, compared to $34.6 million for the three months ended September 30, 2023. 65 Table of Contents The following table presents, for the periods indicated, the major categories of noninterest income:",
+   "sha256": "7518d4b09d5ebd729b132c4a203665af6a87b0277e83c331a54e91f0c2b87081"
+  },
+  {
+   "evidence_id": "ev-4009ba6d94",
+   "accession": "0001437958-24-000161",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930.htm",
+   "filed": "2024-11-08",
+   "section": "10-Q table block 41",
+   "locator": "ck1437958-20240930.htm#block=41;char=8981",
+   "text": "Nine Months Ended September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES | Net income 31,852 35,567 | Adjustments to reconcile net income to net cash provided by operating activities: | Provision for credit losses 215,740 123,299 | Depreciation and amortization 3,123 1,563 | Loss on disposition of fixed assets \u2014 23 | Increase in operating lease right-of-use assets 627 639 | Increase in operating lease liabilities ( 637 ) ( 660 ) | Gain on sales of loans \u2014 ( 253 ) | Net amortization (accretion) on investment securities 4 ( 19 ) | Unrealized holding (gain) loss on equity investment ( 26 ) ( 199 ) | Stock-based compensation 3,360 2,814 | Increase in bank-owned life insurance value ( 367 ) ( 285 ) | Deferred tax benefit (expense) 654 13,468 | Net change in CCBX receivable ( 6,972 ) ( 207 ) | Net change in CCBX credit enhancement asset ( 59,330 ) ( 34,025 ) | Net change in CCBX payable 5,537 17,810 | Net change in other assets and liabilities 4,248 ( 13,299 ) | Total adjustments 165,961 110,669 | Net cash provided by operating activities 197,813 146,236 | CASH FLOWS FROM INVESTING ACTIVITIES | Purchase of investment securities held for investment \u2014 ( 41,649 ) | Change in other investments, net ( 504 ) ( 1,144 ) | Principal paydowns of investment securities available-for-sale 6 6 | Principal paydowns of investment securities held-to-maturity 2,270 133 | Maturities and calls of investment securities available-for-sale 100,000 \u2014 | Purchase of bank owned life insurance ( 18 ",
+   "sha256": "7518d4b09d5ebd729b132c4a203665af6a87b0277e83c331a54e91f0c2b87081"
+  },
+  {
+   "evidence_id": "ev-d42f29ffb7",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 275",
+   "locator": "ck1437958-20250930.htm#block=275;char=114917",
+   "text": "(1) Annualized calculations shown for periods presented. 68 Tab le of Contents Noninterest Income Our primary sources of recurring noninterest income are BaaS indemnification income, BaaS program income and service charges and fees. Noninterest income does not include loan origination fees, which are generally recognized over the life of the related loan as an adjustment to yield using the interest or similar method. Comparison of the quarter ended September 30, 2025 to the comparable quarter in the prior year For the three months ended September 30, 2025, noninterest income totaled $66.8 million, a decrease of $12.0 million, or 15.2%, compared to $78.8 million for the three months ended September 30, 2024.",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-9f560c7895",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q table block 39",
+   "locator": "ck1437958-20250930.htm#block=39;char=9221",
+   "text": "Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES | Net income 34,350 31,852 | Adjustments to reconcile net income to net cash provided by operating activities: | Provision for credit losses 144,590 215,740 | Depreciation and amortization 4,821 3,123 | Increase in operating lease right-of-use assets 647 627 | Increase in operating lease liabilities ( 658 ) ( 637 ) | Net amortization on investment securities 14 4 | Unrealized holding loss (gain) on equity investment, net 414 ( 26 ) | Stock-based compensation 4,584 3,360 | Increase in bank-owned life insurance value ( 384 ) ( 367 ) | Deferred tax expense 4,399 654 | Net change in CCBX receivable ( 2,122 ) ( 6,972 ) | Net change in CCBX credit enhancement asset 4,149 ( 65,679 ) | Net change in CCBX payable 2,050 4,188 | Net change in other assets and liabilities ( 91 ) 5,597 | Total adjustments 162,413 159,612 | Net cash provided by operating activities 196,763 191,464 | CASH FLOWS FROM INVESTING ACTIVITIES | Change in other investments, net ( 2,392 ) ( 504 ) | Principal paydowns of investment securities available-for-sale 5 6 | Principal paydowns of investment securities held-to-maturity 3,361 2,270 | Maturities and calls of investment securities available-for-sale \u2014 100,000 | Purchase of bank owned life insurance ( 18 ) ( 18 ) | Proceeds from sales of loans held for sale 3,661,886 679,352 | Purchase of loans 11,199 ( 20,705 ) | Increase in loans receivable, net ( 4,059,421 ) ( 1,212,291 ) | Pur",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-2bce112a1a",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 12",
+   "locator": "ck1437958-20250314.htm#block=12;char=2657",
+   "text": "Similarly, related earnings releases, press releases, shareholder communications, investor presentations or other communications describing relevant portions of the Affected Financials should no longer be relied upon. The adjustments required to be made in the Affected Financials were as a result of errors identified during the Company\u2019s annual review process related to the preparation of its consolidated financial statements for the year ended December 31, 2024. The errors resulted in impacts to certain line items of the Company\u2019s income statement but did not impact the Company\u2019s net income or earnings per share for any of the Affected Periods. Certain interest income and Banking as a Service (\u201cBaaS\u201d) loan expense amounts were misstated due to differences between BaaS lending partner accounting policies and the Company\u2019s accounting policies.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-fc21e4ff1c",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 13",
+   "locator": "ck1437958-20250314.htm#block=13;char=3512",
+   "text": "The Company made an adjustment to decrease interest and fees on loans with a corresponding decrease to BaaS loan expense as well as the related balance sheet accounts impacted. Reimbursement of expenses related to interchange fees associated with certain BaaS partners had not been appropriately accounted for under ASU 2014-09, Revenue from Contracts with Customers, where the Company acts as an agent. The Company should have been recording these transactions on a net basis as non-interest expense but reported the transaction gross as both non-interest income and non-interest expense. As a result, the Company made an adjustment to reduce reimbursement of expenses included under non-interest income with a corresponding decrease to point of sale expense under non-interest expense. Neither of these misstatements had any impact on consolidated pre-tax or net income.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-dc7109bd87",
+   "accession": "0001437958-24-000161",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795824000161/ck1437958-20240930.htm",
+   "filed": "2024-11-08",
+   "section": "10-Q text block 96",
+   "locator": "ck1437958-20240930.htm#block=96;char=34926",
+   "text": "The Company classifies some loans as Watch or Other Loans Especially Mentioned (\u201cOLEM\u201d). Loans classified as Watch are performing assets but have elements of risk that require more monitoring than other performing loans and are reported in the OLEM column in the following table. Loans classified as OLEM are assets that continue to perform but have shown deterioration in credit quality and require close monitoring. There are three classifications for problem loans: Substandard, Doubtful, and Loss. Substandard loans have one or more defined weaknesses and are characterized by the distinct possibility that the Company will sustain some loss if the deficiencies are not corrected.",
+   "sha256": "7518d4b09d5ebd729b132c4a203665af6a87b0277e83c331a54e91f0c2b87081"
+  },
+  {
+   "evidence_id": "ev-78c198df16",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 108",
+   "locator": "ck1437958-20250930.htm#block=108;char=40260",
+   "text": "Credit improvements are evidenced by 26 Tab le of Contents known facts regarding the borrower or the collateral property. The Company classifies some loans as Watch or Other Loans Especially Mentioned (\u201cOLEM\u201d). Loans classified as Watch are performing assets but have elements of risk that require more monitoring than other performing loans and are reported in the OLEM column in the following table. Loans classified as OLEM are assets that continue to perform but have shown deterioration in credit quality and require close monitoring. There are three classifications for problem loans: Substandard, Doubtful, and Loss. Substandard loans have one or more defined weaknesses and are characterized by the distinct possibility that the Company will sustain some loss if the deficiencies are not corrected.",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-b62c10f334",
+   "accession": "0001437958-25-000168",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000168/ck1437958-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 500",
+   "locator": "ck1437958-20250930.htm#block=500;char=240926",
+   "text": "and (iii) a deficiency in the design of controls related to the proper presentation of BaaS partner interchange fees on point of sale transactions that conforms with the Company\u2019s adopted accounting policies. As a result, certain amounts included in interest income, non-interest income, BaaS loan expense, non-interest expense, and the related balance sheet accounts were not recognized in accordance with U.S. generally accepted accounting principles, which required a restatement of the financial statements for the year ended December 31, 2023, and the interim quarterly periods in 2024 and 2023. Remediation Plan Since identifying the material weaknesses, management, under the oversight of the Audit Committee has committed to remediate these deficiencies. The Company continues to execute on its remediation plan, which includes implementing controls to:",
+   "sha256": "33fbb0ad2013383454853774335e212a24928dbbd5714166629a75006147b901"
+  },
+  {
+   "evidence_id": "ev-1431618953",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 14",
+   "locator": "ck1437958-20250314.htm#block=14;char=4385",
+   "text": "In addition, the errors resulted in impacts to certain line items of the Company\u2019s balance sheet and statements of cash flows. The adjustments to the Company\u2019s balance sheets for the Affected Periods were deemed necessary for the reconciliation between cash received by the Company and reporting provided by one of the Company\u2019s fintech partners that resulted in an overstatement of assets by $3.4 million, $2.2 million, $2.0 million and $1.3 million for the year ended December 31, 2023, the three months ended March 31, 2024, the three months ended June 30, 2024, and the three months ended September 30, 2024, respectively. The Company determined to correct related errors by making over-the-top adjustments for when the Company records charge-offs, same as cash loans, and settlement (principal forgiveness) loan modifications.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  },
+  {
+   "evidence_id": "ev-c19a37c133",
+   "accession": "0001437958-25-000056",
+   "url": "https://www.sec.gov/Archives/edgar/data/1437958/000143795825000056/ck1437958-20250314.htm",
+   "filed": "2025-03-17",
+   "section": "8-K text block 15",
+   "locator": "ck1437958-20250314.htm#block=15;char=5217",
+   "text": "Because the corrections of these misstatements have, taken as a whole, been determined to be material to the Affected Financials, the Audit Committee concluded that the Affected Financials should no longer be relied upon. Controls and Procedures Due to the discovery of these errors, the Company\u2019s management identified material weaknesses in the Company\u2019s internal control over financial reporting (\u201cICFR\u201d) as of December 31, 2024 relating to the identified control gaps and deficiencies. The Company\u2019s management also re-evaluated the effectiveness of the Company\u2019s ICFR as of December 31, 2023 and determined that the material weakness relating to the identified control gaps and deficiencies existed as of that date as well.",
+   "sha256": "e9960c584938ef650d946cfc283169a92428dbfd9b33830615eef9b304597f9d"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001437958-24-000161 10-Q 2024-11-08",
+      "0001437958-25-000058 10-K 2025-03-17",
+      "0001437958-25-000090 10-Q 2025-05-09",
+      "0001437958-25-000149 10-Q 2025-08-08",
+      "0001437958-25-000168 10-Q 2025-11-07",
+      "0001437958-26-000013 10-K 2026-02-27"
+     ],
+     "excluded_count": 28,
+     "excluded_sample": [
+      [
+       "0001437958-26-000082",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001437958-26-000061",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001437958-24-000161",
+     "10-Q",
+     "2024-11-08",
+     "source of compared fact"
+    ],
+    [
+     "0001437958-25-000056",
+     "8-K",
+     "2025-03-17",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001437958-25-000168",
+     "10-Q",
+     "2025-11-07",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-90fa6c1250",
+     "score": 21,
+     "accession": "0001437958-24-000161",
+     "block": 38,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-35971a8156",
+     "score": 15,
+     "accession": "0001437958-24-000161",
+     "block": 265,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-4009ba6d94",
+     "score": 14,
+     "accession": "0001437958-24-000161",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d42f29ffb7",
+     "score": 13,
+     "accession": "0001437958-25-000168",
+     "block": 275,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-9f560c7895",
+     "score": 11,
+     "accession": "0001437958-25-000168",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2bce112a1a",
+     "score": 10,
+     "accession": "0001437958-25-000056",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fc21e4ff1c",
+     "score": 9,
+     "accession": "0001437958-25-000056",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dc7109bd87",
+     "score": 5,
+     "accession": "0001437958-24-000161",
+     "block": 96,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-78c198df16",
+     "score": 5,
+     "accession": "0001437958-25-000168",
+     "block": 108,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b62c10f334",
+     "score": 5,
+     "accession": "0001437958-25-000168",
+     "block": 500,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1431618953",
+     "score": 4,
+     "accession": "0001437958-25-000056",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c19a37c133",
+     "score": 4,
+     "accession": "0001437958-25-000056",
+     "block": 15,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E78": 13
+  },
+  "total": 1591
+ },
+ "sec_requests_this_run": {
+  "network": 13,
+  "cache_hit": 4
+ }
+}

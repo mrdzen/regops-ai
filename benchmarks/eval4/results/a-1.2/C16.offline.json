@@ -1,0 +1,860 @@
+{
+ "report": {
+  "case_id": "C16",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:17:16+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "no_correction_found",
+  "comparison_id": "C16:0001558370-25-000862->0001104659-26-013380",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C16:0001558370-25-000862->0001104659-26-013380",
+   "case_id": "C16",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001623925",
+    "entity": "ANTERO MIDSTREAM CORPORATION",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "400892000",
+    "raw_value": "400892000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001558370-25-000862",
+     "form": "10-K",
+     "filed": "2025-02-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k_htm.xml",
+     "locator": "xbrl:am-20241231x10k_htm.xml#Tc_wecabtAHv0CjpkJzElYWgQ_27_9",
+     "sha256": "d59b74dac08c742821726f4db84c55d016c7098da283077ae5d5f68ed81806fc",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001623925",
+    "entity": "ANTERO MIDSTREAM CORPORATION",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "400892000",
+    "raw_value": "400892000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001104659-26-013380",
+     "form": "10-K",
+     "filed": "2026-02-11",
+     "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k_htm.xml",
+     "locator": "xbrl:am-20251231x10k_htm.xml#Tc_UIrjsOCcyUiz5ds85jng_A_27_6",
+     "sha256": "68a3fbd2b3b4d7b6e620b87b02efb57c62d5f17244c75dc872204871f23565f1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001623925",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "401000000",
+   "raw_value": "401000000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001308179-26-000332",
+    "form": "DEF 14A",
+    "filed": "2026-04-23",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001623925.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001308179-26-000332:CY2024",
+    "sha256": "68b9293361dc86839fa99fbfd6dbbcefe0dd2e6a9c761bb47191f60307acc5d6",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-000862",
+    "form": "10-K",
+    "filed": "2025-02-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001623925.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001558370-25-000862:None",
+    "sha256": "68b9293361dc86839fa99fbfd6dbbcefe0dd2e6a9c761bb47191f60307acc5d6",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-26-013380",
+    "form": "10-K",
+    "filed": "2026-02-11",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001623925.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001104659-26-013380:CY2024",
+    "sha256": "68b9293361dc86839fa99fbfd6dbbcefe0dd2e6a9c761bb47191f60307acc5d6",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-000862",
+    "form": "10-K",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k_htm.xml",
+    "locator": "xbrl:am-20241231x10k_htm.xml#Tc_Ds33Tbfcb0e2IHVSXmLA7Q_19_15",
+    "sha256": "d59b74dac08c742821726f4db84c55d016c7098da283077ae5d5f68ed81806fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-000862",
+    "form": "10-K",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k_htm.xml",
+    "locator": "xbrl:am-20241231x10k_htm.xml#Tc_wecabtAHv0CjpkJzElYWgQ_27_9",
+    "sha256": "d59b74dac08c742821726f4db84c55d016c7098da283077ae5d5f68ed81806fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvesteesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "284190000",
+   "raw_value": "284190000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-000862",
+    "form": "10-K",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k_htm.xml",
+    "locator": "xbrl:am-20241231x10k_htm.xml#Tc_RL6eUTJ6jU2oTLzQlBUssA_6_9",
+    "sha256": "d59b74dac08c742821726f4db84c55d016c7098da283077ae5d5f68ed81806fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvesteesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "293252000",
+   "raw_value": "293252000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-000862",
+    "form": "10-K",
+    "filed": "2025-02-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k_htm.xml",
+    "locator": "xbrl:am-20241231x10k_htm.xml#Tc_r91Em8r6rEqJV7P_rH9ZIg_7_9",
+    "sha256": "d59b74dac08c742821726f4db84c55d016c7098da283077ae5d5f68ed81806fc",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-26-013380",
+    "form": "10-K",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k_htm.xml",
+    "locator": "xbrl:am-20251231x10k_htm.xml#Tc_BWcbiVsgb0us5xWmjGFBaw_14_15",
+    "sha256": "68a3fbd2b3b4d7b6e620b87b02efb57c62d5f17244c75dc872204871f23565f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "400892000",
+   "raw_value": "400892000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-26-013380",
+    "form": "10-K",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k_htm.xml",
+    "locator": "xbrl:am-20251231x10k_htm.xml#Tc_UIrjsOCcyUiz5ds85jng_A_27_6",
+    "sha256": "68a3fbd2b3b4d7b6e620b87b02efb57c62d5f17244c75dc872204871f23565f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvesteesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "284190000",
+   "raw_value": "284190000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-26-013380",
+    "form": "10-K",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k_htm.xml",
+    "locator": "xbrl:am-20251231x10k_htm.xml#Tc_3oafXbRJZEW9s6ii1-tHQg_6_6",
+    "sha256": "68a3fbd2b3b4d7b6e620b87b02efb57c62d5f17244c75dc872204871f23565f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001623925",
+   "entity": "ANTERO MIDSTREAM CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis": "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvesteesMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "293252000",
+   "raw_value": "293252000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-26-013380",
+    "form": "10-K",
+    "filed": "2026-02-11",
+    "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k_htm.xml",
+    "locator": "xbrl:am-20251231x10k_htm.xml#Tc_TBKNI7k1N0CjDIEYPnuW6g_7_6",
+    "sha256": "68a3fbd2b3b4d7b6e620b87b02efb57c62d5f17244c75dc872204871f23565f1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-f6f427bd20",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K table block 571",
+   "locator": "am-20241231x10k.htm#block=571;char=270752",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Year Ended December 31, \u200b | \u200b 2022 2023 2024 | Cash flows provided by (used in) operating activities: \u200b \u200b \u200b \u200b \u200b \u200b | Net income \u200b 326,242 \u200b \u200b 371,786 \u200b \u200b 400,892 \u200b | Adjustments to reconcile net income to net cash provided by operating activities: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Depreciation \u200b \u200b 131,762 \u200b \u200b 136,059 \u200b \u200b 140,000 \u200b | Accretion of asset retirement obligations \u200b \u200b 222 \u200b \u200b 177 \u200b \u200b 189 \u200b | Impairment of property and equipment \u200b \u200b 3,702 \u200b \u200b 146 \u200b \u200b 332 \u200b | Deferred income tax expense \u200b \u200b 117,494 \u200b \u200b 134,664 \u200b \u200b 147,729 \u200b | Equity-based compensation \u200b \u200b 19,654 \u200b \u200b 31,606 \u200b \u200b 44,332 \u200b | Equity in earnings of unconsolidated affiliates \u200b \u200b ( 94,218 ) \u200b \u200b ( 105,456 ) \u200b \u200b ( 110,573 ) \u200b | Distributions from unconsolidated affiliates \u200b \u200b 120,460 \u200b \u200b 131,835 \u200b \u200b 135,660 \u200b | Amortization of customer relationships \u200b \u200b 70,672 \u200b \u200b 70,672 \u200b \u200b 70,672 \u200b | Amortization of deferred financing costs \u200b \u200b 5,716 \u200b \u200b 5,979 \u200b \u200b 6,004 \u200b | Settlement of asset retirement obligations \u200b \u200b ( 5,454 ) \u200b \u200b ( 1,258 ) \u200b \u200b ( 795 ) \u200b | Loss on settlement of asset retirement obligations \u200b \u200b 539 \u200b \u200b 805 \u200b \u200b \u2014 \u200b | Loss (gain) on asset sale \u200b \u200b ( 2,251 ) \u200b \u200b 6,030 \u200b \u200b 723 \u200b | Loss on early extinguishment of debt \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 14,091 \u200b | Changes in assets and liabilities: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable\u2013Antero Resources \u200b \u200b ( 3,354 ) \u200b \u200b ( 2,458 ) \u200b \u200b ( 26,571 ) \u200b | Accounts receivable\u2013third party \u200b \u200b 723 \u200b \u200b 359 \u200b \u200b 748 \u200b | Income tax receivable \u200b \u200b \u2014 \u200b \u200b 940 \u200b \u200b \u2014 \u200b | Other curr",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-22f5a952e6",
+   "accession": "0001104659-26-013380",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm",
+   "filed": "2026-02-11",
+   "section": "10-K table block 564",
+   "locator": "am-20251231x10k.htm#block=564;char=265159",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Year Ended December 31, \u200b | \u200b \u200b \u200b \u200b 2023 \u200b \u200b \u200b 2024 \u200b \u200b \u200b 2025 | Cash flows provided by (used in) operating activities: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Net income \u200b 371,786 \u200b \u200b 400,892 \u200b \u200b 413,163 \u200b | Adjustments to reconcile net income to net cash provided by operating activities: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Depreciation \u200b \u200b 136,059 \u200b \u200b 140,000 \u200b \u200b 134,310 \u200b | Impairment of property and equipment \u200b \u200b 146 \u200b \u200b 332 \u200b \u200b 984 \u200b | Deferred income tax expense \u200b \u200b 134,664 \u200b \u200b 147,729 \u200b \u200b 149,387 \u200b | Equity-based compensation \u200b \u200b 31,606 \u200b \u200b 44,332 \u200b \u200b 45,958 \u200b | Equity in earnings of unconsolidated affiliates \u200b \u200b ( 105,456 ) \u200b \u200b ( 110,573 ) \u200b \u200b ( 116,439 ) \u200b | Distributions from unconsolidated affiliates \u200b \u200b 131,835 \u200b \u200b 135,660 \u200b \u200b 141,270 \u200b | Amortization of customer relationships \u200b \u200b 70,672 \u200b \u200b 70,672 \u200b \u200b 70,672 \u200b | Amortization of deferred financing costs \u200b \u200b 5,979 \u200b \u200b 6,004 \u200b \u200b 5,255 \u200b | Settlement of asset retirement obligations \u200b \u200b ( 1,258 ) \u200b \u200b ( 795 ) \u200b \u200b ( 467 ) \u200b | Loss on early extinguishment of debt \u200b \u200b \u2014 \u200b \u200b 14,091 \u200b \u200b 1,313 \u200b | Loss on long-lived assets \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 86,626 \u200b | Other operating activities \u200b \u200b 7,012 \u200b \u200b 912 \u200b \u200b 192 \u200b | Changes in assets and liabilities: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable\u2013Antero Resources \u200b \u200b ( 2,458 ) \u200b \u200b ( 26,571 ) \u200b \u200b 3,809 \u200b | Accounts receivable\u2013third party \u200b \u200b 359 \u200b \u200b 748 \u200b \u200b 325 \u200b | Income tax receivable \u200b \u200b 940 \u200b \u200b \u2014 \u200b \u200b ( 1,896 ) \u200b | Other current assets \u200b \u200b ( 2,041 ) \u200b \u200b ( 781 ) \u200b \u200b ( 737 ) \u200b | Acc",
+   "sha256": "1ddf8896e62281844ba7fd009b7dff220f2e8cf9028749a6e120162a94559c2c"
+  },
+  {
+   "evidence_id": "ev-b0d658caeb",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K text block 403",
+   "locator": "am-20241231x10k.htm#block=403;char=197317",
+   "text": "federal income tax purposes or a stockholder may receive a corrected IRS Form 1099-DIV (and may therefore need to file an amended U.S. federal, state or local income tax return). We will attempt to timely notify our stockholders of available information to assist with income tax reporting (such as posting the correct information on our website). However, the information that we provide to our stockholders may be inconsistent with the amounts reported by a broker on IRS Form 1099-DIV, and the IRS may disagree with any such information and may make audit adjustments to a stockholder\u2019s tax return. 36 \u200b Table of Contents For a non-U.S. holder of our common stock, \u201cdividends\u201d for U.S. federal income tax purposes will be subject to withholding of U.S.",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-0a6d4e02a3",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K text block 598",
+   "locator": "am-20241231x10k.htm#block=598;char=282829",
+   "text": "The Company recognizes deferred income tax assets and liabilities for temporary differences resulting from net operating loss and charitable contribution carryforwards and the differences between the financial statement and tax basis of assets and liabilities. The effect of changes in tax laws or tax rates is recognized in income during the period such changes are enacted. Deferred income tax assets are reduced by a valuation allowance when, in the opinion of management, it is more likely than not that some portion, or all, of the deferred income tax assets will not be realized. The Company regularly reviews its tax positions in each significant taxing jurisdiction during the process of evaluating its tax provision. The Company makes adjustments to its tax provision when:",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-1edcf50c5e",
+   "accession": "0001104659-26-013380",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm",
+   "filed": "2026-02-11",
+   "section": "10-K text block 393",
+   "locator": "am-20251231x10k.htm#block=393;char=189495",
+   "text": "federal income tax purposes or a stockholder may receive a corrected IRS Form 1099-DIV (and may therefore need to file an amended U.S. federal, state or local income tax return). We will attempt to timely notify our stockholders of available information to assist with income tax reporting (such as posting the correct information on our website). However, the information that we provide to our stockholders may be inconsistent with the amounts reported by a broker on IRS Form 1099-DIV, and the IRS may disagree with any such information and may make audit adjustments to a stockholder\u2019s tax return. For a non-U.S. holder of our common stock, \u201cdividends\u201d for U.S. federal income tax purposes will be subject to withholding of U.S.",
+   "sha256": "1ddf8896e62281844ba7fd009b7dff220f2e8cf9028749a6e120162a94559c2c"
+  },
+  {
+   "evidence_id": "ev-81408dae7f",
+   "accession": "0001104659-26-013380",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm",
+   "filed": "2026-02-11",
+   "section": "10-K text block 593",
+   "locator": "am-20251231x10k.htm#block=593;char=277552",
+   "text": "The Company recognizes deferred income tax assets and liabilities for temporary differences resulting from net operating loss and charitable contribution carryforwards and the differences between the financial statement and tax basis of assets and liabilities. The effect of changes in tax laws or tax rates is recognized in income during the period such changes are enacted. Deferred income tax assets are reduced by a valuation allowance when, in the opinion of management, it is more likely than not that some portion, or all, of the deferred income tax assets will not be realized. The Company regularly reviews its tax positions in each significant taxing jurisdiction during the process of evaluating its tax provision. The Company makes adjustments to its tax provision when:",
+   "sha256": "1ddf8896e62281844ba7fd009b7dff220f2e8cf9028749a6e120162a94559c2c"
+  },
+  {
+   "evidence_id": "ev-b4accd7bd9",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K text block 401",
+   "locator": "am-20241231x10k.htm#block=401;char=195672",
+   "text": "In addition, failure to report dividend income in a manner consistent with the IRS Forms 1099-DIV may cause the IRS to assert audit adjustments to a stockholder\u2019s U.S. federal income tax return. For non-U.S. holders of our common stock, brokers or other withholding agents may overwithhold taxes from dividends paid, in which case a stockholder generally would have to timely file a U.S. tax return or an appropriate claim for refund to claim a refund of the overwithheld taxes. Distributions we pay with respect to our common stock will constitute \u201cdividends\u201d for U.S. federal income tax purposes only to the extent of our current and accumulated earnings and profits. Distributions we pay in excess of our earnings and profits will not be treated as \u201cdividends\u201d for U.S. federal income tax purposes;",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-a78878ff3d",
+   "accession": "0001104659-26-013380",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm",
+   "filed": "2026-02-11",
+   "section": "10-K text block 391",
+   "locator": "am-20251231x10k.htm#block=391;char=187827",
+   "text": "In addition, failure to report dividend income in a manner consistent with the IRS Forms 1099-DIV may cause the IRS to assert audit adjustments to a stockholder\u2019s U.S. federal income tax return. For non-U.S. holders of our common stock, brokers or other withholding agents may overwithhold taxes from dividends paid, in which case a stockholder generally would have to timely file a U.S. tax return or an appropriate claim for refund to claim a refund of the overwithheld taxes. Distributions we pay with respect to our common stock will constitute \u201cdividends\u201d for U.S. federal income tax purposes only to the extent of our current and accumulated earnings and profits. Distributions we pay in excess of our earnings and profits will not be treated as \u201cdividends\u201d for U.S. federal income tax purposes;",
+   "sha256": "1ddf8896e62281844ba7fd009b7dff220f2e8cf9028749a6e120162a94559c2c"
+  },
+  {
+   "evidence_id": "ev-fd1881ed3c",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K text block 513",
+   "locator": "am-20241231x10k.htm#block=513;char=248714",
+   "text": "However, these estimates are reviewed periodically and can be subject to revision as circumstances warrant. We believe that the estimates and assumptions related to depreciation expense are critical because the assumptions used to estimate useful lives and salvage values of property and equipment are susceptible to change as circumstances warrant. These assumptions affect depreciation expense and, if changed, could have a material effect on the Company's results of operations and financial position. Income Taxes Income taxes are accounted for using the asset and liability approach. Under this approach, deferred income tax assets and liabilities are recognized based on anticipated future tax consequences attributable to differences between financial statement carrying amounts of assets and liabilities and their respective tax basis.",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-440a1ae951",
+   "accession": "0001104659-26-013380",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926013380/am-20251231x10k.htm",
+   "filed": "2026-02-11",
+   "section": "10-K table block 528",
+   "locator": "am-20251231x10k.htm#block=528;char=255903",
+   "text": "4.6 Form of 5.375% Senior Note due 2029 (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on June 8, 2021). | 4.7 Indenture, dated as of January 16, 2024, by and among Antero Midstream Partners LP, Antero Midstream Finance Corporation, the guarantors party thereto and Computer Trust Company, N.A., as trustee (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on January 16, 2024). | 4.8 Form of 6.625% Senior Note due 2032 (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on January 16, 2024). | 4.9 Indenture, dated as of September 22, 2025, by and among Antero Midstream Partners LP, Antero Midstream Finance Corporation, the guarantors party thereto and Computershare Trust Company, N.A., as trustee (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on September 23, 2025). | 4.10 Form of 5.75% Senior Note due 2033 (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on September 23, 2025). | 4.11 Indenture, dated as of December 23, 2025, by and among Antero Midstream Partners LP, Antero Midstream Finance Corporation, the guarantors party thereto and Computershare Trust Company, N.A., as trustee (incorporated by reference",
+   "sha256": "1ddf8896e62281844ba7fd009b7dff220f2e8cf9028749a6e120162a94559c2c"
+  },
+  {
+   "evidence_id": "ev-b34e3ae7d8",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K table block 538",
+   "locator": "am-20241231x10k.htm#block=538;char=261570",
+   "text": "10.5 Amended and Restated Contribution Agreement, dated as of November 10, 2014, by and between Antero Resources Corporation and Antero Midstream Partners LP (incorporated by reference to Exhibit 10.1 to Antero Midstream Partners LP\u2019s Current Report on Form 8-K (Commission File No. 001-36719) filed on November 17, 2014). | 10.6 Second Amended and Restated Right of First Offer Agreement, dated as of February 13, 2018, by and between Antero Resources Corporation and Antero Midstream LLC (incorporated by reference to Exhibit 10.2 to Antero Midstream Partners LP\u2019s Quarterly Report on Form 10-Q (Commission File No. 001-36719) filed on April 25, 2018). | 10.7 License Agreement, dated as of November 10, 2014, by and between Antero Resources Corporation and Antero Midstream Partners LP (incorporated by reference to Exhibit 10.4 to Antero Midstream Partners LP\u2019s Current Report on Form 8-K (Commission File No. 001-36719) filed on November 17, 2014). | 10.8 First Amendment and Joinder Agreement, dated as of October 31, 2018 (incorporated by reference to Exhibit 10.1 to Antero Midstream Partners LP\u2019s Current Report on Form 8-K (Commission File No. 001-36719) filed on November 2, 2018). | 10.9 Second Amendment, dated as of February 26, 2019, by and among the Lenders party thereto, Antero Midstream Partners LP, and Wells Fargo Bank, National Association, as Administrative Agent (incorporated by reference to Exhibit 10.9 to the Company\u2019s Annual Report on Form 10-K (Commission File No. 001-3",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  },
+  {
+   "evidence_id": "ev-f4d12ec427",
+   "accession": "0001558370-25-000862",
+   "url": "https://www.sec.gov/Archives/edgar/data/1623925/000155837025000862/am-20241231x10k.htm",
+   "filed": "2025-02-12",
+   "section": "10-K table block 536",
+   "locator": "am-20241231x10k.htm#block=536;char=261534",
+   "text": "4.1 Indenture, dated as of February 25, 2019, by and among Antero Midstream Partners LP, Antero Midstream Finance Corporation, the subsidiary guarantors party thereto and Wells Fargo Bank, National Association, as trustee (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on February 25, 2019). | 4.2 Form of 5.75% Senior Note due 2027 (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on February 25, 2019). | 4.3 First Supplemental Indenture, dated as of April 15, 2019, among Antero Midstream Partners LP, Antero Midstream Finance Corporation, Antero Midstream Corporation, each of the other parties identified therein and Wells Fargo Bank, National Association, a national banking association, to the indenture governing the 2027 Notes (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on April 16, 2019). | 4.4 Indenture, dated as of June 28, 2019, by and among Antero Midstream Partners LP, Antero Midstream Finance Corporation, the guarantors party thereto and Wells Fargo Bank, National Association, as trustee (incorporated by reference to Exhibit 4.1 to the Company\u2019s Current Report on Form 8-K (Commission File No. 001-38075) filed on June 28, 2019). | 4.5 Form of 5.75% Senior Note due 2028 (incorporated by reference to Exhibit 4.2 to the Company\u2019s Current Report o",
+   "sha256": "db7d6479fd87acbc26697085e882330f7b5eb5cd560cfc92adb4a28d53e48e31"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001558370-25-000862 10-K 2025-02-12",
+      "0001104659-26-013380 10-K 2026-02-11"
+     ],
+     "excluded_count": 37,
+     "excluded_sample": [
+      [
+       "0001104659-26-119634",
+       "10-Q",
+       "2026-10-28",
+       "filed after as_of"
+      ],
+      [
+       "0001104659-26-088150",
+       "10-Q",
+       "2026-07-29",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001558370-25-000862",
+     "10-K",
+     "2025-02-12",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-26-013380",
+     "10-K",
+     "2026-02-11",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-f6f427bd20",
+     "score": 17,
+     "accession": "0001558370-25-000862",
+     "block": 571,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-22f5a952e6",
+     "score": 17,
+     "accession": "0001104659-26-013380",
+     "block": 564,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b0d658caeb",
+     "score": 11,
+     "accession": "0001558370-25-000862",
+     "block": 403,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0a6d4e02a3",
+     "score": 11,
+     "accession": "0001558370-25-000862",
+     "block": 598,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1edcf50c5e",
+     "score": 11,
+     "accession": "0001104659-26-013380",
+     "block": 393,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-81408dae7f",
+     "score": 11,
+     "accession": "0001104659-26-013380",
+     "block": 593,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b4accd7bd9",
+     "score": 9,
+     "accession": "0001558370-25-000862",
+     "block": 401,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a78878ff3d",
+     "score": 9,
+     "accession": "0001104659-26-013380",
+     "block": 391,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fd1881ed3c",
+     "score": 7,
+     "accession": "0001558370-25-000862",
+     "block": 513,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-440a1ae951",
+     "score": 6,
+     "accession": "0001104659-26-013380",
+     "block": 528,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b34e3ae7d8",
+     "score": 5,
+     "accession": "0001558370-25-000862",
+     "block": 538,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f4d12ec427",
+     "score": 4,
+     "accession": "0001558370-25-000862",
+     "block": 536,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

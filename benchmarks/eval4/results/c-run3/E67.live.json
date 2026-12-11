@@ -1,0 +1,234 @@
+{
+ "case_id": "E67",
+ "run_id": "E67-45e2cc924979",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E67:0001992243-25-000021->0001992243-25-000029",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-16239000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001992243-25-000021",
+   "form": "10-Q",
+   "filed": "2025-05-15"
+  },
+  "revised": {
+   "value": "-16239000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001992243-25-000029",
+   "form": "10-Q/A",
+   "filed": "2025-08-18"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-077935, 2025-08-18); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found the restatement disclosure for the March 31, 2025 period, but the correction table shows **Net loss** unchanged at **(16,239)**, with **no restatement impact** for that line. So there is evidence of a restatement filing, but not of a correction to this specific line.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The amendment says the quarter ended March 31, 2025 was restated, but it also shows the net loss line unchanged in the restated comparison.",
+    "evidence_ids": [
+     "ev-2b8d33e6ba",
+     "ev-3726a0dab7"
+    ],
+    "quote": null,
+    "rejected_quote": "the Company has restated its unaudited condensed consolidated financial statements for the quarter ended March 31, 2025. As a result, the previously reported financial information for the quarter ended March 31, 2025... has been amended and restated",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The restatement note identifies the presentation error as intangible asset amortization being reclassified as an offset to revenue, not a change to net loss itself.",
+    "evidence_ids": [
+     "ev-b7e3f1c637",
+     "ev-8ee8425922"
+    ],
+    "quote": "the amortization of intangible assets related to acquired customer contracts should be presented as an offset to revenue rather than as a component of operating expense.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The correction summary shows an impact to net sales, gross profit, and selling, general and administrative expense, while net loss remains unchanged.",
+    "evidence_ids": [
+     "ev-3726a0dab7"
+    ],
+    "quote": "Net sales - related party 64,647 ( 11,195 ) 53,452 | Gross profit 28,976 ( 11,195 ) 17,781 | Selling, general and administrative 52,587 ( 11,195 ) 41,392 | Loss from continuing operations ( 23,611 ) \u2014 ( 23,611 ) | Net loss ( 16,239 ) \u2014 ( 16,239 )",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The filed materials do not disclose any correction to the net loss line itself; the restatement affects presentation lines and leaves net loss unchanged in the cited tables."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-b7e3f1c637",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 41",
+   "locator": "t1-20250331.htm#block=41;char=13292",
+   "text": "However, prior to filing its quarterly report on Form 10-Q for June 30, 2025, the Company determined that the amortization of intangible assets related to acquired customer contracts should be presented as an offset to revenue rather than as a component of operating expense. The Company assessed the impact of the error on its previously issued annual and interim financial statements and determined it to be material to the period ended March 31, 2025 based on its analysis of SAB Topic 1.M, \u201cMateriality\u201d and SAB Topic 1.N, \u201cConsidering the Effects of Prior Year Misstatements when Quantifying Misstatements in Current Year Financial Statements\u201d. The error has been corrected in the condensed consolidated statements of operations and comprehensive income (loss) for the three months ended March 31, 2025. The impact of the correction of the misstatement is summarized below (in thousands):",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-3726a0dab7",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 42",
+   "locator": "t1-20250331.htm#block=42;char=14186",
+   "text": "Three months ended March 31, 2025 | As Previously Reported Restatement Impacts As Restated | Net sales - related party 64,647 ( 11,195 ) 53,452 | Gross profit 28,976 ( 11,195 ) 17,781 | Selling, general and administrative 52,587 ( 11,195 ) 41,392 | Loss from continuing operations ( 23,611 ) \u2014 ( 23,611 ) | Net loss ( 16,239 ) \u2014 ( 16,239 )",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-8ee8425922",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 140",
+   "locator": "t1-20250331.htm#block=140;char=66951",
+   "text": "Material Weakness in Internal Control over Financial Reporting A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting such that there is a reasonable possibility that a material misstatement of the financial statements will not be prevented or detected and corrected on a timely basis. Subsequent to the filing of our Original Form 10-Q, management identified a material misstatement relating to the presentation of intangible asset amortization. Adjustments have been recorded to the previously reported amounts of net sales - related party and selling, general and administrative expense in our condensed consolidated statements of operations and comprehensive income (loss) to correct the identified misstatement noted in this Amendment.",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-2b8d33e6ba",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 110",
+   "locator": "t1-20250331.htm#block=110;char=48169",
+   "text": "Restatement of Previously Issued Financial Statements As discussed in the \u201cExplanatory Note\u201d above, the Company has restated its unaudited condensed consolidated financial statements for the quarter ended March 31, 2025. As a result, the previously reported financial information for the quarter ended March 31, 2025 in this Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations has been amended and restated to reflect the restatement. See Note 1A \u201cRestatement of Previously Issued Financial Statements,\u201d Note 3 \u201cProperty and Equipment, Net and Intangible Assets, Net\u201d and Note 12 \u201cRelated Party Transactions\u201d to the Condensed Consolidated Financial Statements contained in Part I, Item 1.",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 30718,
+  "output_tokens": 804,
+  "cost_usd": "0.02665650",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-2b8d33e6ba",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-077935",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001992243-25-000029",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001992243-25-000029",
+     "terms": [
+      "As Previously Reported",
+      "Restatement Impacts",
+      "As Restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001992243-25-000029",
+     "terms": [
+      "March 31, 2025",
+      "Net income (loss)",
+      "As Restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001992243-25-000029",
+       "document": "t1-20250331.htm",
+       "block": 110
+      },
+      {
+       "accession": "0001992243-25-000029",
+       "document": "t1-20250331.htm",
+       "block": 42
+      },
+      {
+       "accession": "0001213900-25-077935",
+       "document": "ea0253661-8k_t1energy.htm",
+       "block": 11
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.388
+}

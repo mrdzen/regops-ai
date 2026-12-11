@@ -1,0 +1,1144 @@
+{
+ "report": {
+  "case_id": "E52",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:12:39+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E52:0001493152-24-011014->0001493152-25-001889",
+  "confirming_evidence_ids": [
+   "ev-ea43314fe9",
+   "ev-a2b1d90724",
+   "ev-365e91e0db",
+   "ev-df4bad3020",
+   "ev-e53cfb70d1",
+   "ev-97d3896e22",
+   "ev-d94e4807e3"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E52:0001493152-24-011014->0001493152-25-001889",
+   "case_id": "E52",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001445815",
+    "entity": "BIOXYTRAN, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4280002",
+    "raw_value": "-4280002",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-24-011014",
+     "form": "10-K",
+     "filed": "2024-03-22",
+     "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000205",
+     "sha256": "42d6a194bf8864c575f78e1cb74998d2c294ca0b1ae915618c161b4f9cc69530",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001445815",
+    "entity": "BIOXYTRAN, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4472525",
+    "raw_value": "-4472525",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001493152-25-001889",
+     "form": "10-K/A",
+     "filed": "2025-01-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+     "locator": "xbrl:form10-ka_htm.xml#Fact000212",
+     "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-192523",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001493152-25-001889"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4280002",
+   "raw_value": "-4280002",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-011014",
+    "form": "10-K",
+    "filed": "2024-03-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-011014:None",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-25-001889:None",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-002614",
+    "form": "10-K",
+    "filed": "2025-04-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-002614:CY2023",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4370260",
+   "raw_value": "-4370260",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-011014",
+    "form": "10-K",
+    "filed": "2024-03-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001493152-24-011014:None",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4562783",
+   "raw_value": "-4562783",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001493152-25-001889:None",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4562783",
+   "raw_value": "-4562783",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-002614",
+    "form": "10-K",
+    "filed": "2025-04-03",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001445815.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001641172-25-002614:CY2023",
+    "sha256": "0158b1a0da84215ce9fd1ee135896f7f1dc7a04532060821347a3914ff8aaf13",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4280002",
+   "raw_value": "-4280002",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-011014",
+    "form": "10-K",
+    "filed": "2024-03-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000442",
+    "sha256": "42d6a194bf8864c575f78e1cb74998d2c294ca0b1ae915618c161b4f9cc69530",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4280002",
+   "raw_value": "-4280002",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-011014",
+    "form": "10-K",
+    "filed": "2024-03-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000205",
+    "sha256": "42d6a194bf8864c575f78e1cb74998d2c294ca0b1ae915618c161b4f9cc69530",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4370260",
+   "raw_value": "-4370260",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-011014",
+    "form": "10-K",
+    "filed": "2024-03-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000199",
+    "sha256": "42d6a194bf8864c575f78e1cb74998d2c294ca0b1ae915618c161b4f9cc69530",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4370260 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000402",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000212",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4562783",
+   "raw_value": "-4562783",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000206",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4562783 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4280002",
+   "raw_value": "-4280002",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000770[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-192523",
+   "raw_value": "-192523",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000771[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "nci_tag_conflict: NetIncomeLoss -192523 equals consolidated ProfitLoss while noncontrolling interest is -90258; the tagged value likely includes the noncontrolling interest"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000772[srt:RestatementAxis=BIXT:AsRestatedMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4370260",
+   "raw_value": "-4370260",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000756[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4370260 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-192523",
+   "raw_value": "-192523",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000757[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -192523 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4562783",
+   "raw_value": "-4562783",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-001889",
+    "form": "10-K/A",
+    "filed": "2025-01-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka_htm.xml",
+    "locator": "xbrl:form10-ka_htm.xml#Fact000758[srt:RestatementAxis=BIXT:AsRestatedMember]",
+    "sha256": "47fe46ff887a6e1c51d3d066b30ae0b2e6bee79f487bae1e9ced095258b8a64b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4562783 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-002614",
+    "form": "10-K",
+    "filed": "2025-04-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000164117225002614/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000363",
+    "sha256": "6d9f01b29ad2d87fbd13d4998f0cf039970e5df0b8e8c1ffdfd7ec8ec0894a19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4472525",
+   "raw_value": "-4472525",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-002614",
+    "form": "10-K",
+    "filed": "2025-04-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000164117225002614/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000245",
+    "sha256": "6d9f01b29ad2d87fbd13d4998f0cf039970e5df0b8e8c1ffdfd7ec8ec0894a19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001445815",
+   "entity": "BIOXYTRAN, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4562783",
+   "raw_value": "-4562783",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-002614",
+    "form": "10-K",
+    "filed": "2025-04-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/1445815/000164117225002614/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000239",
+    "sha256": "6d9f01b29ad2d87fbd13d4998f0cf039970e5df0b8e8c1ffdfd7ec8ec0894a19",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -4562783 includes noncontrolling interest -90258; it is not net income attributable to the parent"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-ea43314fe9",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 22",
+   "locator": "form8-k.htm#block=22;char=5451",
+   "text": "Statement of Operations As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Adjustment to R&D (300,000 (300,000 | Adjustment to GNA 19,935 19,935 (9,202 (9,202 | Loss from operations (3,820,147 19,935 (3,800,212 (2,134,112 (309,202 (2,436,541 | Adjustment to other income \u2014 \u2014 \u2014 \u2014 300,000 300,000 | Loss of issuance \u2014 (212,458 (212,458 \u2014 \u2014 \u2014 | Total other (expense) income (550,113 (212,458 (762,571 (523,192 300,000 (229,965 | Net loss (4,370,260 (192,523 (4,562,783 (2,657,304 (9,202 (2,666,506 | Net loss attributable to the non-controlling interest 90,258 \u2014 90,258 193,372 \u2014 193,372 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN (4,280,002 (192,523 (4,472,525 (2,463,932 (9,202 (2,473,134 | Loss per Common share, basic and diluted (0.03 \u2014 (0.03 (0.02 \u2014 (0.02 | Adjustment of average number of Common shares out-standing (251,473 (251,473 (2,427,075 (2,427,075 | Weighted average number of Common shares out-standing, basic and diluted 134,224,825 (251,473 133,973,352 115,139,380 (2,427,075 112,712,305",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-a2b1d90724",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 350",
+   "locator": "form10-ka.htm#block=350;char=146609",
+   "text": "Statement of Operations As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Adjustment to R&D ( 300,000 ( 300,000 | Adjustment to GNA 19,935 19,935 ( 9,202 ( 9,202 | Loss from operations ( 3,820,147 19,935 ( 3,800,212 ( 2,134,112 ( 309,202 ( 2,436,541 | Adjustment to other income \u2014 \u2014 \u2014 \u2014 300,000 300,000 | Loss of issuance \u2014 ( 212,458 ( 212,458 \u2014 \u2014 \u2014 | Total other income (expense) ( 550,113 ( 212,458 ( 762,571 ( 523,192 300,000 ( 229,965 | Net loss ( 4,370,260 ( 192,523 ( 4,562,783 ( 2,657,304 ( 9,202 ( 2,666,506 | Net loss attributable to the non-controlling interest 90,258 \u2014 90,258 193,372 \u2014 193,372 | NET LOSS ATTRIBUTABLE TO BIOXYTRAN ( 4,280,002 ( 192,523 ( 4,472,525 ( 2,463,932 ( 9,202 ( 2,473,134 | Loss per Common share, basic and diluted ( 0.03 \u2014 ( 0.03 ( 0.02 \u2014 ( 0.02 | Adjustment of average number of Common shares out-standing ( 251,473 ( 251,473 ( 2,427,075 ( 2,427,075 | Weighted average number of Common shares out-standing, basic and diluted 134,224,825 ( 251,473 133,973,352 115,139,380 ( 2,427,075 112,712,305",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-365e91e0db",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 21",
+   "locator": "form8-k.htm#block=21;char=5439",
+   "text": "Balance Sheet As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Assets | Adjustment to Intangibles \u2014 1,744 1,744 \u2014 \u2014 \u2014 | Total assets 137,638 1,744 139,382 370,936 \u2014 370,936 | Liabilities | Adjustments to accounts payable (6,369 (6,369 4,429 4,429 | Adjustments to unissued shares 11,631 11,631 | Total liabilities 3,249,500 (5,262 3,244,238 3,663,482 4,429 3,667,911 | Stockholders\u2019 equity | Preferred stock, $0.001 par value \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Adjustment to Common Stock (1,000 (1,000 94 94 | Common stock, $0.001 par value 145,642 (1,000 144,642 123,252 94 123,346 | Adjustment to APIC 164,731 164,731 4,679 4,679 | Additional paid-in capital 12,920,984 164,731 13,085,715 8,392,430 4,679 8,397,109 | Non-controlling interest (680,886 \u2014 (680,886 (590,628 \u2014 (590,628 | Accumulated deficit (15,497,602 (200,775 (15,699,327 (11,217,600 (9,202 (11,226,802 | Total stockholders\u2019 equity (3,111,862 (37,994 (3,104,856 (3,292,546 (4,429 (3,296,975 | Total liabilities and stockholders\u2019 equity 137,638 1,744 139,382 370,936 \u2014 370,936",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-df4bad3020",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K table block 23",
+   "locator": "form8-k.htm#block=23;char=5463",
+   "text": "Statement of Cash Flows As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Net loss (4,370,260 (192,523 (4,562,783 (2,657,304 (9,202 (2,666,506 | Adjustment to reconcile net loss to net cash used in operating activities \u2014 192,523 192,523 \u2014 7,202 7,202 | Net cash used in operating activities (775,375 \u2014 (775,375 (1,805,670 2,000 (1,803,670 | Net cash used in investing activities (44,301 (44,301 (32,247 \u2014 (32,247 | Adjustment in cash investment (2,000 (2,000 | Net cash provided by financing activities 550,361 \u2014 550,361 2,060,960 (2,000 2,058,960 | Net change in cash (269,315 \u2014 (269,315 223,043 \u2014 223,043",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-e53cfb70d1",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 349",
+   "locator": "form10-ka.htm#block=349;char=146596",
+   "text": "Balance Sheet As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Assets | Adjustment to Intangibles \u2014 1,744 1,744 \u2014 \u2014 \u2014 | Total assets 137,638 1,744 139,382 370,936 \u2014 370,936 | Liabilities | Adjustments to accounts payable ( 6,369 ( 6,369 4,429 4,429 | Adjustments to unissued shares 11,631 11,631 | Total liabilities 3,249,500 ( 5,262 3,244,238 3,663,482 4,429 3,667,911 | Stockholders\u2019 equity | Preferred stock, $ 0.001 par value \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 | Adjustment to Common Stock ( 1,000 ( 1,000 94 94 | Common stock, $ 0.001 par value 145,642 ( 1,000 144,642 123,252 94 123,346 | Adjustment to APIC 164,731 164,731 4,679 4,679 | Additional paid-in capital 12,920,984 164,731 13,085,715 8,392,430 4,679 8,397,109 | Non-controlling interest ( 680,886 \u2014 ( 680,886 ( 590,628 \u2014 ( 590,628 | Accumulated deficit ( 15,497,602 ( 201,725 ( 15,699,327 ( 11,217,600 ( 9,202 ( 11,226,802 | Total stockholders\u2019 equity ( 3,111,862 7,006 ( 3,104,856 ( 3,292,546 ( 4,429 ( 3,296,975 | Total liabilities and stockholders\u2019 equity 137,638 1,744 139,382 370,936 \u2014 370,936",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-97d3896e22",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 351",
+   "locator": "form10-ka.htm#block=351;char=146622",
+   "text": "Statement of Cash Flows As of December 31, 2023 As of December 31, 2022 | As Previously Reported Restatement Adjustment As Restated As Previously Reported Restatement/ Adjustment As Restated | Net loss ( 4,370,260 ( 192,523 ( 4,562,783 ( 2,657,304 ( 9,202 ( 2,666,506 | Adjustment to reconcile net loss to net cash used in operating activities \u2014 192,523 192,523 \u2014 7,202 7,202 | Net cash used in operating activities ( 775,375 \u2014 ( 775,375 ( 1,805,670 2,000 ( 1,803,670 | Net cash used in investing activities ( 44,301 \u2014 ( 44,301 ( 32,247 \u2014 ( 32,247 | Adjustment in cash investment ( 2,000 ( 2,000 | Net cash provided by financing activities 550,361 \u2014 550,361 2,060,960 ( 2,000 2,058,960 | Net change in cash ( 269,315 \u2014 ( 269,315 223,043 \u2014 223,043",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-dd18445b5d",
+   "accession": "0001493152-24-011014",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315224011014/form10-k.htm",
+   "filed": "2024-03-22",
+   "section": "10-K table block 327",
+   "locator": "form10-k.htm#block=327;char=134653",
+   "text": "Year Ended | December 31, 2023 December 31, 2022 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 4,370,260 ( 2,657,304 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization of debt discount, incl. issuance of warrants 348,637 312,431 | Amortization of Intellectual Property 8,285 3,644 | Stock-based compensation expense 197,552 178,382 | Interest paid in conversion of note payable 51,588 53,371 | Changes in operating assets and liabilities: | Shares due for debt conversion 500,000 \u2014 | Shares due for debt conversion related party 485,904 \u2014 | Accounts payable and accrued expenses ( 265,033 125,079 | Accounts payable related party 2,267,952 178,727 | Net cash used in operating activities ( 775,375 ( 1,805,670 | CASH FLOWS FROM INVESTING ACTIVITIES: | Investment in intangibles ( 44,301 ( 32,247 | Net cash used in investing activities ( 44,301 ( 32,247 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from issuance of convertible notes payable \u2014 1,380,960 | Proceeds from stock transactions 550,361 680,000 | Net cash provided by financing activities 550,361 2,060,960 | Net increase in cash ( 269,315 223,043 | Cash, beginning of period 295,401 72,358 | Cash, end of period 26,086 295,401 | SUPPLEMENTAL DISCLOSURES OF CASH FLOW INFORMATION: | Interest paid 52,425 104,850 | Income taxes paid \u2014 \u2014 | NON-CASH INVESTING & FINANCING ACTIVITIES: | Issuance of warrants 348,637 190,335 | Forfeiture of warrants \u2014 ( 6,763 | Debt discount on convertible",
+   "sha256": "cfd4ac322dece4fdf7547cb28935894414f32c36bc0e306427f605c865979fc0"
+  },
+  {
+   "evidence_id": "ev-7ffaeb5e45",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 329",
+   "locator": "form10-ka.htm#block=329;char=137387",
+   "text": "Year Ended | December 31, 2023 December 31, 2022 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 4,562,783 ( 2,666,506 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization of debt discount, incl. issuance of warrants 348,637 319,204 | Amortization of Intellectual Property 8,285 3,644 | Stock-based compensation expense 88,100 139,982 | Stock-based compensation expense, affiliate 89,321 38,400 | Interest paid in conversion of note payable 51,588 53,371 | Changes in operating assets and liabilities: | Shares due for debt conversion 500,000 \u2014 | Shares due for debt conversion affiliates 485,904 \u2014 | Accounts payable and accrued expenses ( 214,429 129,508 | Accounts payable affiliates 2,430,002 178,727 | Net cash used in operating activities ( 775,375 ( 1,803,670 | CASH FLOWS FROM INVESTING ACTIVITIES: | Investment in intangibles ( 44,301 ( 32,247 | Net cash used in investing activities ( 44,301 ( 32,247 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from issuance of convertible notes payable \u2014 1,380,960 | Proceeds from unissued stock sale 45,000 | Proceeds from stock transactions 505,361 678,000 | Net cash provided by financing activities 550,361 2,058,960 | Net increase in cash ( 269,315 223,043 | Cash, beginning of period 295,401 72,358 | Cash, end of period 26,086 295,401 | SUPPLEMENTAL DISCLOSURES OF CASH FLOW INFORMATION: | Interest paid 52,425 104,850 | Income taxes paid \u2014 \u2014 | NON-CASH INVESTING & FINANCING ACTIVITIES: | Issuan",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-2518ef598f",
+   "accession": "0001641172-25-002614",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000164117225002614/form10-k.htm",
+   "filed": "2025-04-03",
+   "section": "10-K table block 348",
+   "locator": "form10-k.htm#block=348;char=140611",
+   "text": "Year Ended | December 31, 2024 December 31, 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 2,380,005 ( 4,562,783 | Adjustments to reconcile net loss to net cash used in operating activities: | Amortization of debt discount, incl. issuance of warrants 677,781 348,637 | Amortization of Intellectual Property 7,950 8,285 | Stock-based compensation expense 284,095 88,100 | Stock-based compensation expense, affiliate 349,929 89,321 | Gain from Derivative ( 253,008 \u2014 | Change in FV of Derivative ( 133,121 \u2014 | Interest paid in conversion of note payable 164,447 51,588 | Changes in operating assets and liabilities: | Shares due for debt conversion \u2014 500,000 | Shares due for debt conversion affiliates \u2014 485,904 | Accounts payable and accrued expenses 231,940 ( 214,429 | Accounts payable affiliates 994,255 2,430,002 | Net cash used in operating activities ( 55,737 ( 775,375 | CASH FLOWS FROM INVESTING ACTIVITIES: | Investment in intangibles ( 28,195 ( 44,301 | Net cash used in investing activities ( 28,195 ( 44,301 | CASH FLOWS FROM FINANCING ACTIVITIES: | Proceeds from unissued stock sale \u2014 45,000 | Proceeds from stock transactions 63,000 505,361 | Net cash provided by financing activities 63,000 550,361 | Net decrease in cash ( 20,932 ( 269,315 | Cash, beginning of period 26,086 295,401 | Cash, end of period 5,154 26,086 | SUPPLEMENTAL DISCLOSURES OF CASH FLOW INFORMATION: | Interest paid 164,447 52,425 | Income taxes paid \u2014 \u2014 | NON-CASH INVESTING & FINANCING ACTIVITIES: | ",
+   "sha256": "cdbba6c417cd216c69aa97e4edc2cb5e95c85473ebb2afa0b19c774eda984fd4"
+  },
+  {
+   "evidence_id": "ev-fde4709bf5",
+   "accession": "0001493152-25-001891",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001891/form8-k.htm",
+   "filed": "2025-01-13",
+   "section": "8-K text block 18",
+   "locator": "form8-k.htm#block=18;char=4581",
+   "text": "Finally, the Company discovered some timing issues, where the accruals had not been sufficiently allocated, or had been allocated to the incorrect accounting period. Therefore, the Company, in consultation with its Audit Committee, concluded that its previously issued Financial Statements for the years ended December 31, 2023, and 2022 (the \u201cAffected Periods\u201d) should be restated because of a misapplication in the guidance around the valuation for certain of our outstanding shares of Common Stock (the \u201cShares\u201d) and should no longer be relied upon. Impact of the Restatement The impact of the restatement on the balance sheets, statements of operations and statements of cash flows for the Affected Periods is presented below. The restatement had no net impact on net cash flows from operating, investing or financing activities.",
+   "sha256": "caec5c3468f67af970d4a288d29c576538955335de51001be6c4116f8ab35cbf"
+  },
+  {
+   "evidence_id": "ev-d94e4807e3",
+   "accession": "0001493152-25-001889",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000149315225001889/form10-ka.htm",
+   "filed": "2025-01-13",
+   "section": "10-K/A table block 165",
+   "locator": "form10-ka.htm#block=165;char=85469",
+   "text": "During the twelve months ended December 31, 2023, the Company recorded no amortization of debt discount while the interest expense was $193,191, $8,285 was amortized from the Company\u2019s IP at net of $348,637 in amortization of warrants. During the twelve months ended December 31, 2022, the Company recorded $128,859 in amortization of debt discount and the interest expense was $207,117, $3,644 was amortized from the Company\u2019s IP at net of $183,572 in amortization of warrants. The net difference between the two years is insignificant. The loss on issuance at December 31, 2023, was due to a valuation difference of $ 212,458 leading to a restatement of Additional Paid In Capital (\u201cAPIC\u201d) corrected in December 2024, while the other income that occurred in 2022 was a credit memo in regards to clinical trials.",
+   "sha256": "49428753bf5074ba00b4778fae7839d864d4c224ac51cb9df19ac6458def1671"
+  },
+  {
+   "evidence_id": "ev-bf150dea1a",
+   "accession": "0001641172-25-002614",
+   "url": "https://www.sec.gov/Archives/edgar/data/1445815/000164117225002614/form10-k.htm",
+   "filed": "2025-04-03",
+   "section": "10-K text block 182",
+   "locator": "form10-k.htm#block=182;char=86986",
+   "text": "During the twelve months ended December 31, 2024, the Company recorded $677,781 in amortization of debt discount while the interest expense was $92,580 (whereof $8,340 to affiliates), $7,950 was amortized from the Company\u2019s IP, a gain of income mounting to ($488,253) and there was a positive change in the FV of derivative of ($133,121). During the twelve months ended December 31, 2023, the Company recorded an interest expense of $193,191, $8,285 was amortized from the Company\u2019s IP at net of $348,637 in amortization of warrants. The gain on issuance at December, 2024, was due to a valuation difference of $488,253 . The loss on issuance at December 31, 2023, was due to a valuation difference of $ 212,458 leading to a restatement of Additional Paid In Capital (\u201cAPIC\u201d) corrected in December 2023.",
+   "sha256": "cdbba6c417cd216c69aa97e4edc2cb5e95c85473ebb2afa0b19c774eda984fd4"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 15
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0001493152-24-011014 10-K 2024-03-22",
+      "0001493152-25-001889 10-K/A 2025-01-13",
+      "0001641172-25-002614 10-K 2025-04-03"
+     ],
+     "excluded_count": 82,
+     "excluded_sample": [
+      [
+       "0001493152-26-053529",
+       "10-Q",
+       "2026-11-20",
+       "filed after as_of"
+      ],
+      [
+       "0001493152-26-038327",
+       "10-Q",
+       "2026-08-14",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001493152-24-011014",
+     "10-K",
+     "2024-03-22",
+     "source of compared fact"
+    ],
+    [
+     "0001493152-25-001891",
+     "8-K",
+     "2025-01-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-001889",
+     "10-K/A",
+     "2025-01-13",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-002614",
+     "10-K",
+     "2025-04-03",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-ea43314fe9",
+     "score": 28,
+     "accession": "0001493152-25-001891",
+     "block": 22,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a2b1d90724",
+     "score": 28,
+     "accession": "0001493152-25-001889",
+     "block": 350,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-365e91e0db",
+     "score": 14,
+     "accession": "0001493152-25-001891",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-df4bad3020",
+     "score": 14,
+     "accession": "0001493152-25-001891",
+     "block": 23,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e53cfb70d1",
+     "score": 14,
+     "accession": "0001493152-25-001889",
+     "block": 349,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-97d3896e22",
+     "score": 14,
+     "accession": "0001493152-25-001889",
+     "block": 351,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-dd18445b5d",
+     "score": 7,
+     "accession": "0001493152-24-011014",
+     "block": 327,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7ffaeb5e45",
+     "score": 7,
+     "accession": "0001493152-25-001889",
+     "block": 329,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2518ef598f",
+     "score": 7,
+     "accession": "0001641172-25-002614",
+     "block": 348,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fde4709bf5",
+     "score": 6,
+     "accession": "0001493152-25-001891",
+     "block": 18,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d94e4807e3",
+     "score": 6,
+     "accession": "0001493152-25-001889",
+     "block": 165,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-bf150dea1a",
+     "score": 6,
+     "accession": "0001641172-25-002614",
+     "block": 182,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E52": 7
+  },
+  "total": 1288
+ },
+ "sec_requests_this_run": {
+  "network": 7,
+  "cache_hit": 5
+ }
+}

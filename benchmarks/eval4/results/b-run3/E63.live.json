@@ -1,0 +1,161 @@
+{
+ "case_id": "E63",
+ "run_id": "E63-ff4165362bf3",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E63:0000950170-25-071582->0001193125-26-221702",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-6495000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-071582",
+   "form": "10-Q",
+   "filed": "2025-05-14"
+  },
+  "revised": {
+   "value": "-6495000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001193125-26-221702",
+   "form": "10-Q",
+   "filed": "2026-05-13"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-180820, 2025-08-14); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 1",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The filing evidence shows the March 31, 2025 net loss line in the restated quarterly table, but it does not explain any change versus the prior filing because the comparable value is unchanged in the comparison.",
+    "evidence_ids": [
+     "ev-2f8eec7fc9",
+     "ev-44f77938ba"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss ( 6,495 ( 23,631 | Net loss used in the calculation of basic and diluted loss per share ( 6,495 ( 23,631",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The available evidence includes the related March 31, 2025 equity rollforward and loss-per-share disclosure, which confirms the period\u2019s net loss figure but still does not disclose a correction cause for the line item.",
+    "evidence_ids": [
+     "ev-32a5ec10cd",
+     "ev-44f77938ba"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 6,495 ( 6,495 | Net loss used in the calculation of basic and diluted loss per share ( 6,495 ( 23,631",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing explanation describing why the March 31, 2025 net income (loss) line would have been corrected or revised, if any.",
+   "A reconciliation note or restatement footnote explicitly tying the March 31, 2025 net income (loss) amount to a correction."
+  ],
+  "model_limitations": [
+   "The comparison indicates identical values for the comparable context, so no correction cause can be inferred from the provided evidence alone."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-2f8eec7fc9",
+   "accession": "0001193125-25-180904",
+   "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312525180904/eldn-20250331.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 32",
+   "locator": "eldn-20250331.htm#block=32;char=18376",
+   "text": "For the Three Months Ended March 31, | 2025 2024 | Operating expenses | Research and development 13,531 7,410 | General and administrative 4,433 3,459 | Total operating expenses 17,964 10,869 | Loss from operations ( 17,964 ( 10,869 | Other income, net 1,409 574 | Change in fair value of warrant liabilities and fair value of financial instruments issued in excess of proceeds 10,060 ( 13,336 | Net loss ( 6,495 ( 23,631 | Other comprehensive loss: | Unrealized loss on available-for-sale securities, net ( 44 \u2014 | Comprehensive loss ( 6,539 ( 23,631 | Basic and diluted earnings per share of common stock (As Restated) ( 0.08 ( 0.65 | Weighted-average common shares outstanding, basic and diluted 77,126,763 29,989,400 | Basic and diluted earnings per share of Series X and Series X 1 non-voting convertible preferred stock (As Restated) ( 4.32 ( 36.12 | Weighted-average shares outstanding of Series X and Series X 1 non-voting convertible preferred stock, basic and diluted (As Restated) 114,508 114,508",
+   "sha256": "d1cd599a9fa3a68febaa36fddc8b5484f9c70e698467a9885978952fb80a3428"
+  },
+  {
+   "evidence_id": "ev-44f77938ba",
+   "accession": "0001193125-25-180904",
+   "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312525180904/eldn-20250331.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 136",
+   "locator": "eldn-20250331.htm#block=136;char=74174",
+   "text": "For the Three Months Ended March 31, | 2025 2024 | (In thousands, except share and per share data) (As Restated) | Weighted-average common shares outstanding, basic and diluted 77,126,763 29,989,400 | Weighted-average shares outstanding of Series X and Series X1 non-voting convertible preferred stock, basic and diluted 114,508 114,508 | Net loss used in the calculation of basic and diluted loss per share ( 6,495 ( 23,631 | Net loss available to common stock ( 6,000 ( 19,495 | Net loss per share, common stock, basic and diluted ( 0.08 ( 0.65 | Net loss available to Series X and Series X 1 non-voting convertible preferred stock ( 495 ( 4,136 | Basic and diliuted earnings per share of Series X and Series X 1 non-voting convertible preferred stock ( 4.32 ( 36.12",
+   "sha256": "d1cd599a9fa3a68febaa36fddc8b5484f9c70e698467a9885978952fb80a3428"
+  },
+  {
+   "evidence_id": "ev-32a5ec10cd",
+   "accession": "0001193125-25-180904",
+   "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312525180904/eldn-20250331.htm",
+   "filed": "2025-08-14",
+   "section": "10-Q/A table block 34",
+   "locator": "eldn-20250331.htm#block=34;char=18645",
+   "text": "Convertible Preferred Stock Stockholders' Equity | Series X 1 Non-Voting Convertible Preferred Stock Series X Non-Voting Convertible Preferred Stock Common Stock Additional Paid-In Accumulated Other Comprehensive Accumulated Total Stockholders' | Shares Amount Shares Amount Shares Amount Capital Income (loss) Deficit Equity | Balance as of December 31, 2024 110,086 53,543 4,422 2,151 59,789,275 60 417,946 26 ( 355,586 62,446 | Issuance of common stock in connection with vesting of restricted stock units 42,500 \u2014 \u2014 | Stock option exercise - \u2014 \u2014 \u2014 50,000 \u2014 115 \u2014 \u2014 115 | Stock-based compensation 2,864 2,864 | Other comprehensive loss ( 44 ( 44 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 ( 6,495 ( 6,495 | Balance as of March 31, 2025 (As Restated) 110,086 53,543 4,422 2,151 59,881,775 60 420,925 ( 18 ( 362,081 58,886",
+   "sha256": "d1cd599a9fa3a68febaa36fddc8b5484f9c70e698467a9885978952fb80a3428"
+  }
+ ],
+ "agent": {
+  "cycles": 1,
+  "tool_calls": 2,
+  "sec_requests": 0,
+  "input_tokens": 10057,
+  "output_tokens": 458,
+  "cost_usd": "0.00960375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-180820",
+     "document": "eldn-20250811.htm",
+     "terms": [
+      "net income (loss)",
+      "March 31 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-26-221702",
+     "terms": [
+      "net income (loss)",
+      "March 31 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 4.316
+}

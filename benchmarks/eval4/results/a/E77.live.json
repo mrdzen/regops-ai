@@ -1,0 +1,1385 @@
+{
+ "report": {
+  "case_id": "E77",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-10T21:15:22+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E77:0001213900-25-022972->0001193125-26-102681",
+  "confirming_evidence_ids": [
+   "ev-d50535ae61",
+   "ev-f0f8ef27fd",
+   "ev-09698f4726"
+  ],
+  "comparison_notes": [],
+  "limitations": [],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E77:0001213900-25-022972->0001193125-26-102681",
+   "case_id": "E77",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001058811",
+    "entity": "Immersion Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-05-01",
+     "end": "2025-01-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "69789000",
+    "raw_value": "69789000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-022972",
+     "form": "10-Q",
+     "filed": "2025-03-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+     "locator": "xbrl:immr-20250131_htm.xml#Tag1044",
+     "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001058811",
+    "entity": "Immersion Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-05-01",
+     "end": "2025-01-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "81942000",
+    "raw_value": "81942000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001193125-26-102681",
+     "form": "10-K",
+     "filed": "2026-03-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+     "locator": "xbrl:immr-20250430_htm.xml#F_7fa7b052-1a0b-4a00-9480-ed25171e1f6e",
+     "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "12153000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001193125-26-102681"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-022972:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-102681:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-26-201951:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "87579000",
+   "raw_value": "87579000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-022972:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "119817000",
+   "raw_value": "119817000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-102681:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "119817000",
+   "raw_value": "119817000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-26-201951:None",
+    "sha256": "e814bf379d31a6f578b1bd7dcd50c6ed594e2fe05c2d9ef7e76ca3b77e554136",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "87579000",
+   "raw_value": "87579000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+    "locator": "xbrl:immr-20250131_htm.xml#Tag765",
+    "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 87579000 includes noncontrolling interest 17790000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+    "locator": "xbrl:immr-20250131_htm.xml#Tag117",
+    "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+    "locator": "xbrl:immr-20250131_htm.xml#Tag439",
+    "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "17790000",
+   "raw_value": "17790000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+    "locator": "xbrl:immr-20250131_htm.xml#Tag430",
+    "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-022972",
+    "form": "10-Q",
+    "filed": "2025-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390025022972/immr-20250131_htm.xml",
+    "locator": "xbrl:immr-20250131_htm.xml#Tag1044",
+    "sha256": "93fc2f9f05b67ad91af7f9bdfc15233db947e5b59e4bbecd0466d72b7a50ea46",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_7aefb4c9-94f4-4a18-85bf-b37f8b4ecf41[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12153000",
+   "raw_value": "12153000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_df9cc5f3-7cfb-44e4-adea-b148421ea56c[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_7fa7b052-1a0b-4a00-9480-ed25171e1f6e",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "87579000",
+   "raw_value": "87579000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_7e063ecc-5545-48b5-afdd-d244abbbf132[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 87579000 includes noncontrolling interest 17790000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "32238000",
+   "raw_value": "32238000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_8904fea1-bd3f-47eb-80fc-c5ddcec9d1c7[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 32238000 includes noncontrolling interest 20085000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "119817000",
+   "raw_value": "119817000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_af10b8fe-967e-4f91-a9a4-4d31195f4238",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 119817000 includes noncontrolling interest 37875000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_4e867208-9d5a-4618-8085-7e8f12642847[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "69789000",
+   "raw_value": "69789000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_95962ffb-0104-4067-b1e0-8637c3ec9808[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "17790000",
+   "raw_value": "17790000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_3abcfb31-9e6f-458e-b64c-49c8d6c12647[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_39d0e788-887a-463c-8d06-533058422687",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_291ffd75-3ec8-4566-bf8f-f6f1a9b3212c",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "37875000",
+   "raw_value": "37875000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-102681",
+    "form": "10-K",
+    "filed": "2026-03-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430_htm.xml",
+    "locator": "xbrl:immr-20250430_htm.xml#F_d0815bb6-497e-4f70-b063-343c087d72bc",
+    "sha256": "b26eece588fcb96a98f3690f276982a00eeca11532a47ccf3aadf2bd9a17fdb1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "119817000",
+   "raw_value": "119817000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131_htm.xml",
+    "locator": "xbrl:immr-20260131_htm.xml#F_f3cbe4e3-9865-4f63-ac7b-7afcc8e8318d",
+    "sha256": "90abcc79d8dd0c614734461efc04608007f2cfe0166749a3bb2cf000f5772585",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 119817000 includes noncontrolling interest 37875000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131_htm.xml",
+    "locator": "xbrl:immr-20260131_htm.xml#F_bdbc996d-dedc-4a64-8dbb-574e5a82fb63",
+    "sha256": "90abcc79d8dd0c614734461efc04608007f2cfe0166749a3bb2cf000f5772585",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131_htm.xml",
+    "locator": "xbrl:immr-20260131_htm.xml#F_d30e9fed-3c0b-402e-83ed-38c79b9507d9",
+    "sha256": "90abcc79d8dd0c614734461efc04608007f2cfe0166749a3bb2cf000f5772585",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "37875000",
+   "raw_value": "37875000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131_htm.xml",
+    "locator": "xbrl:immr-20260131_htm.xml#F_b77f5148-c60d-4c08-b8e9-89e9d6b00920",
+    "sha256": "90abcc79d8dd0c614734461efc04608007f2cfe0166749a3bb2cf000f5772585",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001058811",
+   "entity": "Immersion Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-05-01",
+    "end": "2025-01-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "81942000",
+   "raw_value": "81942000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-26-201951",
+    "form": "10-Q",
+    "filed": "2026-05-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131_htm.xml",
+    "locator": "xbrl:immr-20260131_htm.xml#F_d77b775f-4285-4698-9cfd-b8d2e17e9619",
+    "sha256": "90abcc79d8dd0c614734461efc04608007f2cfe0166749a3bb2cf000f5772585",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-5f24c7a8b9",
+   "accession": "0001193125-26-201951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131.htm",
+   "filed": "2026-05-04",
+   "section": "10-Q table block 21",
+   "locator": "immr-20260131.htm#block=21;char=4554",
+   "text": "Three Months Ended January 31, Nine Months Ended January 31, | 2026 2025 2026 2025 | (In thousands except per-share data) As Restated As Restated | REVENUES | Immersion | Royalty and license 3,396 8,437 13,028 70,989 | Barnes & Noble Education | Product and other 471,825 419,663 1,344,215 1,109,455 | Rental income 43,267 43,162 103,451 90,556 | 515,092 462,825 1,447,666 1,200,011 | Total revenues 518,488 471,262 1,460,694 1,271,000 | COST OF SALES (excludes depreciation and amortization expense) | Barnes & Noble Education | Product and other cost of sales 401,367 328,980 1,117,052 872,704 | Rental cost of sales 24,212 25,516 57,223 51,180 | Total cost of sales 425,579 354,496 1,174,275 923,884 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 2,585 5,010 9,229 22,586 | Barnes & Noble Education | Selling and administrative expenses 72,546 71,498 217,633 180,544 | Depreciation and amortization expense 10,676 9,951 31,560 24,627 | Impairment loss 1,018 1,247 1,018 1,247 | Other (income) expense 1,099 ( 6,178 8,291 ( 1,114 | 85,339 76,518 258,502 205,304 | Total operating expenses 87,924 81,528 267,731 227,890 | Operating Income (Loss) 4,985 35,238 18,688 119,226 | Interest income and other income (expense), net ( 4,435 14,803 7,849 29,039 | Interest expense 3,968 4,167 9,766 11,081 | Income (Loss) Before Income Taxes ( 3,418 45,874 16,771 137,184 | Income tax benefit (expense) ( 6,715 ( 2,644 ( 13,738 ( 17,367 | Net Income (Loss) ( 10,133 43,230 3,033 119,81",
+   "sha256": "1624415d4a13b61c597dd1a8868da227c6c986ac208f056925a1a180f199dd70"
+  },
+  {
+   "evidence_id": "ev-c986af9d10",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 664",
+   "locator": "immr-20250430.htm#block=664;char=424425",
+   "text": "One Month Ended July 31, 2024 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 1,900 \u2014 1,900 | Barnes & Noble Education | Product and other 85,045 \u2014 85,045 | Rental 2,998 \u2014 2,998 | 88,043 \u2014 88,043 | Total revenues 89,943 \u2014 89,943 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 71,206 ( 1,207 69,999 | Rental cost of sales 1,665 249 1,914 | 72,871 ( 958 71,913 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 1,752 \u2014 1,752 | Barnes & Noble Education | Selling and administrative expenses 20,088 70 20,158 | Depreciation and amortization expense 3,120 15 3,135 | Restructuring and other charges (credits) 2,627 \u2014 2,627 | 25,835 85 25,920 | Total operating expenses 27,587 85 27,672 | Operating Income (Loss) ( 10,515 873 ( 9,642 | Interest and other income (expense), net 6,524 \u2014 6,524 | Interest expense ( 1,466 \u2014 ( 1,466 | Income (Loss) Before Income Taxes ( 5,457 873 ( 4,584 | Income tax benefit (expense) ( 976 ( 2,224 ( 3,200 | Net Income (Loss) ( 6,433 ( 1,351 ( 7,784 | Less: Net income (loss) attributable to noncontrolling interest ( 6,756 ( 782 ( 7,538 | Net Income (Loss) Attributable to Immersion Stockholders 323 ( 569 ( 246 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 0.01 ( 0.02 ( 0.01 | Diluted 0.01 ( 0.02 ( 0.01 | Weighted Average Common Shares Outstanding | Basic 31,97",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-428babe595",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 666",
+   "locator": "immr-20250430.htm#block=666;char=424441",
+   "text": "Three Months Ended June 30, 2024 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 52,403 ( 3,943 48,460 | Barnes & Noble Education | Product and other 45,073 \u2014 45,073 | Rental 1,948 \u2014 1,948 | 47,021 \u2014 47,021 | Total revenues 99,424 ( 3,943 95,481 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 39,675 ( 2,809 36,866 | Rental cost of sales 1,131 \u2014 1,131 | 40,806 ( 2,809 37,997 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 14,175 \u2014 14,175 | Barnes & Noble Education | Selling and administrative expenses 14,519 1,653 16,172 | Depreciation and amortization expense 2,140 \u2014 2,140 | Restructuring and other charges (credits) 2,378 \u2014 2,378 | 19,037 1,653 20,690 | Total operating expenses 33,212 1,653 34,865 | Operating Income (Loss) 25,406 ( 2,787 22,619 | Interest and other income (expense), net 4,609 \u2014 4,609 | Interest expense ( 901 \u2014 ( 901 | Income (Loss) Before Income Taxes 29,114 ( 2,787 26,327 | Income tax benefit (expense) ( 8,178 957 ( 7,221 | Net Income (Loss) 20,936 ( 1,830 19,106 | Less: Net income (loss) attributable to noncontrolling interest ( 8,009 670 ( 7,339 | Net Income (Loss) Attributable to Immersion Stockholders 28,945 ( 2,500 26,445 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 0.91 ( 0.08 0.83 | Diluted 0.89 ( 0.08 0.81 | Weighted Average Common Shares Out",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-2bd67103f9",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 668",
+   "locator": "immr-20250430.htm#block=668;char=424457",
+   "text": "Six Months Ended June 30, 2024 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 96,250 ( 3,943 92,307 | Barnes & Noble Education | Product and other 45,073 \u2014 45,073 | Rental 1,948 \u2014 1,948 | 47,021 \u2014 47,021 | Total revenues 143,271 ( 3,943 139,328 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 39,675 ( 2,809 36,866 | Rental cost of sales 1,131 \u2014 1,131 | 40,806 ( 2,809 37,997 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 41,408 \u2014 41,408 | Barnes & Noble Education | Selling and administrative expenses 14,519 1,653 16,172 | Depreciation and amortization expense 2,140 \u2014 2,140 | Restructuring and other charges (credits) 2,378 \u2014 2,378 | 19,037 1,653 20,690 | Total operating expenses 60,445 1,653 62,098 | Operating Income (Loss) 42,020 ( 2,787 39,233 | Interest and other income (expense), net 12,715 \u2014 12,715 | Interest expense ( 901 \u2014 ( 901 | Income (Loss) Before Income Taxes 53,834 ( 2,787 51,047 | Income tax benefit (expense) ( 14,243 957 ( 13,286 | Net Income (Loss) 39,591 ( 1,830 37,761 | Less: Net income (loss) attributable to noncontrolling interest ( 8,009 670 ( 7,339 | Net Income (Loss) Attributable to Immersion Stockholders 47,600 ( 2,500 45,100 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 1.50 ( 0.08 1.42 | Diluted 1.47 ( 0.08 1.39 | Weighted Average Common Shares",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-f366f4b4aa",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 680",
+   "locator": "immr-20250430.htm#block=680;char=424561",
+   "text": "Three Months Ended October 31, 2024 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 14,127 \u2014 14,127 | Barnes & Noble Education | Product and other 559,674 \u2014 559,674 | Rental 42,448 \u2014 42,448 | 602,122 \u2014 602,122 | Total revenues 616,249 \u2014 616,249 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 443,123 ( 6,264 436,859 | Rental cost of sales 22,387 232 22,619 | 465,510 ( 6,032 459,478 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 4,165 \u2014 4,165 | Barnes & Noble Education | Selling and administrative expenses 72,717 \u2014 72,717 | Depreciation and amortization expense 9,391 9 9,400 | Restructuring and other charges (credits) 59 \u2014 59 | 82,167 9 82,176 | Total operating expenses 86,332 9 86,341 | Operating Income (Loss) 64,407 6,023 70,430 | Interest and other income (expense), net 3,540 \u2014 3,540 | Interest expense ( 4,547 \u2014 ( 4,547 | Income (Loss) Before Income Taxes 63,400 6,023 69,423 | Income tax benefit (expense) ( 7,641 2,605 ( 5,036 | Net Income (Loss) 55,759 8,628 64,387 | Less: Net income (loss) attributable to noncontrolling interest 28,602 4,981 33,583 | Net Income (Loss) Attributable to Immersion Stockholders 27,157 3,647 30,804 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 0.84 0.11 0.95 | Diluted 0.83 0.10 0.93 | Weighted Average Common Shares Outstanding | Basic 32",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-e39ed8c7d4",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 682",
+   "locator": "immr-20250430.htm#block=682;char=424577",
+   "text": "Six Months Ended October 31, 2024 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 62,552 \u2014 62,552 | Barnes & Noble Education | Product and other 689,792 \u2014 689,792 | Rental 47,394 \u2014 47,394 | 737,186 \u2014 737,186 | Total revenues 799,738 \u2014 799,738 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 554,004 ( 10,280 543,724 | Rental cost of sales 25,183 481 25,664 | 579,187 ( 9,799 569,388 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 17,576 \u2014 17,576 | Barnes & Noble Education | Selling and administrative expenses 107,324 1,722 109,046 | Depreciation and amortization expense 14,651 25 14,676 | Restructuring and other charges (credits) 5,064 \u2014 5,064 | 127,039 1,747 128,786 | Total operating expenses 144,615 1,747 146,362 | Operating Income (Loss) 75,936 8,052 83,988 | Interest and other income (expense), net 14,236 \u2014 14,236 | Interest expense ( 6,914 \u2014 ( 6,914 | Income (Loss) Before Income Taxes 83,258 8,052 91,310 | Income tax benefit (expense) ( 15,104 381 ( 14,723 | Net Income (Loss) 68,154 8,433 76,587 | Less: Net income (loss) attributable to noncontrolling interest 13,837 4,869 18,706 | Net Income (Loss) Attributable to Immersion Stockholders 54,317 3,564 57,881 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 1.69 0.12 1.81 | Diluted 1.65 0.12 1.77 | Weighted Average Common",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-d50535ae61",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 694",
+   "locator": "immr-20250430.htm#block=694;char=424682",
+   "text": "Three Months Ended January 31, 2025 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 8,437 \u2014 8,437 | Barnes & Noble Education | Product and other 423,163 ( 3,500 419,663 | Rental 43,162 \u2014 43,162 | 466,325 ( 3,500 462,825 | Total revenues 474,762 ( 3,500 471,262 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 343,613 ( 14,633 328,980 | Rental cost of sales 25,330 186 25,516 | 368,943 ( 14,447 354,496 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 5,010 \u2014 5,010 | Barnes & Noble Education | Selling and administrative expenses 71,498 \u2014 71,498 | Depreciation and amortization expense 9,979 ( 28 9,951 | Impairment 604 643 1,247 | Restructuring and other charges (credits) ( 7,478 1,300 ( 6,178 | 74,603 1,915 76,518 | Total operating expenses 79,613 1,915 81,528 | Operating Income (Loss) 26,206 9,032 35,238 | Interest and other income (expense), net 14,803 \u2014 14,803 | Interest expense ( 4,167 \u2014 ( 4,167 | Income (Loss) Before Income Taxes 36,842 9,032 45,874 | Income tax benefit (expense) ( 17,417 14,773 ( 2,644 | Net Income (Loss) 19,425 23,805 43,230 | Less: Net income (loss) attributable to noncontrolling interest 3,953 15,216 19,169 | Net Income (Loss) Attributable to Immersion Stockholders 15,472 8,589 24,061 | Earnings Per Common Share Attributable to Immersion Stockholders | Basic 0.48 0.26 0.74 | Dil",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-f0f8ef27fd",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 696",
+   "locator": "immr-20250430.htm#block=696;char=424699",
+   "text": "Nine Months Ended January 31, 2025 | (In thousands, except share data) As Previously Reported Adjustments As restated | REVENUES | Immersion | Royalty and license 70,989 - 70,989 | Barnes & Noble Education | Product and other 1,112,955 ( 3,500 1,109,455 | Rental 90,556 - 90,556 | 1,203,511 ( 3,500 1,200,011 | Total revenues 1,274,500 ( 3,500 1,271,000 | COST OF SALES (excludes depreciation and amortization expenses) | Barnes & Noble Education | Product and other cost of sales 897,617 ( 24,913 872,704 | Rental cost of sales 50,513 667 51,180 | 948,130 ( 24,246 923,884 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 22,586 - 22,586 | Barnes & Noble Education | Selling and administrative expenses 178,822 1,722 180,544 | Depreciation and amortization expense 24,630 ( 3 24,627 | Impairment 604 643 1,247 | Restructuring and other charges (credits) ( 2,414 1,300 ( 1,114 | 201,642 3,662 205,304 | Total operating expenses 224,228 3,662 227,890 | Operating Income (Loss) 102,142 17,084 119,226 | Interest and other income (expense), net 29,039 - 29,039 | Interest expense ( 11,081 - ( 11,081 | Income (Loss) Before Income Taxes 120,100 17,084 137,184 | Income tax benefit (expense) ( 32,521 15,154 ( 17,367 | Net Income (Loss) 87,579 32,238 119,817 | Less: Net income (loss) attributable to noncontrolling interest 17,790 20,085 37,875 | Net Income (Loss) Attributable to Immersion Stockholders 69,789 12,153 81,942 | Earnings Per Common Share Attributable to Immersion Sto",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-e86dd4d59e",
+   "accession": "0001193125-26-201951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131.htm",
+   "filed": "2026-05-04",
+   "section": "10-Q table block 206",
+   "locator": "immr-20260131.htm#block=206;char=102787",
+   "text": "Three Months Ended January 31, Nine Months Ended January 31, | 2026 2025 2026 2025 | (in thousands) As Restated As Restated | REVENUES | Immersion | Royalty and license 3,396 8,437 13,028 70,989 | Barnes & Noble Education | Product and other 471,825 419,663 1,344,215 1,109,455 | Rental income 43,267 43,162 103,451 90,556 | 515,092 462,825 1,447,666 1,200,011 | Total revenues 518,488 471,262 1,460,694 1,271,000 | COST OF SALES (excludes depreciation and amortization expense) | Barnes & Noble Education | Product and other cost of sales 401,367 328,980 1,117,052 872,704 | Rental cost of sales 24,212 25,516 57,223 51,180 | 425,579 354,496 1,174,275 923,884 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 2,585 5,010 9,229 22,586 | Barnes & Noble Education | Selling and administrative expenses 72,546 71,498 217,633 180,544 | Depreciation and amortization expense 10,676 9,951 31,560 24,627 | Impairment loss 1,018 1,247 1,018 1,247 | Other (income) expense 1,099 (6,178 8,291 (1,114 | 85,339 76,518 258,502 205,304 | Total operating expenses 87,924 81,528 267,731 227,890 | Operating Income (Loss) 4,985 35,238 18,688 119,226 | Interest income and other income (expense), net (4,435 14,803 7,849 29,039 | Interest expense 3,968 4,167 9,766 11,081 | Income (Loss) Before Income Taxes (3,418 45,874 16,771 137,184 | Income tax benefit (expense) (6,715 (2,644 (13,738 (17,367 | Net Income (Loss) (10,133 43,230 3,033 119,817",
+   "sha256": "1624415d4a13b61c597dd1a8868da227c6c986ac208f056925a1a180f199dd70"
+  },
+  {
+   "evidence_id": "ev-09698f4726",
+   "accession": "0001193125-26-102681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526102681/immr-20250430.htm",
+   "filed": "2026-03-12",
+   "section": "10-K table block 363",
+   "locator": "immr-20250430.htm#block=363;char=259175",
+   "text": "As Restated | (In thousands, except share data) Quarter Ended January 31, 2025 Quarter Ended October 31, 2024 Quarter Ended June 30, 2024 Month Ended July 31, 2024 | REVENUES | Immersion | Royalty and license 8,437 14,127 48,460 1,900 | Barnes & Noble Education | Product and other 419,663 559,674 45,073 85,045 | Rental 43,162 42,448 1,948 2,998 | 462,825 602,122 47,021 88,043 | Total revenues 471,262 616,249 95,481 89,943 | COST OF SALES (excludes depreciation and amortization expense) | Barnes & Noble Education | Product and other cost of sales 328,980 436,859 36,866 69,999 | Rental cost of sales 25,516 22,619 1,131 1,914 | 354,496 459,478 37,997 71,913 | OPERATING EXPENSES | Immersion | Selling and administrative expenses 5,010 4,165 14,175 1,752 | Barnes & Noble Education | Selling and administrative expenses 71,498 72,717 16,172 20,158 | Depreciation and amortization expense 9,951 9,400 2,140 3,135 | Impairment 1,247 \u2014 \u2014 \u2014 | Restructuring and other charges (credits) (6,178 59 2,378 2,627 | 76,518 82,176 20,690 25,920 | Total operating expenses 81,528 86,341 34,865 27,672 | Operating Income (Loss) 35,238 70,430 22,619 (9,642 | Interest and other income (expense), net 14,803 3,540 4,609 6,524 | Interest expense (4,167 (4,547 (901 (1,466 | Income (Loss) Before Income Taxes 45,874 69,423 26,327 (4,584 | Income tax benefit (expense) (2,644 (5,036 (7,221 (3,200 | Net Income (Loss) 43,230 64,387 19,106 (7,784 | Less: Net income (loss) attributable to noncontrolling interest 19,1",
+   "sha256": "2187d8441d75db5ee6592b61239135cb1c4687ae5f8076bdb68eadd318ffa917"
+  },
+  {
+   "evidence_id": "ev-04a0e26d83",
+   "accession": "0001193125-26-201951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131.htm",
+   "filed": "2026-05-04",
+   "section": "10-Q table block 169",
+   "locator": "immr-20260131.htm#block=169;char=75041",
+   "text": "Three Months Ended January 31, Nine Months Ended January 31, | 2026 2025 2026 2025 | As Restated As Restated | Basic | Numerator: | Net income (loss) attributable to Immersion Stockholders ( 10,266 24,061 795 81,942 | Adjustment for Immersion's portion of Barnes & Noble Education's EPS to be included in the numerator for Immersion's basic EPS calculation (a) 1 ( 29 1 432 | Net income (loss) attributable to Immersion Stockholders, basic ( 10,265 24,032 796 82,374 | Denominator: | Weighted-average shares outstanding, basic 32,939 32,294 32,797 32,159 | Net income (loss) attributable to Immersion stockholders per share, basic ( 0.31 0.74 0.02 2.56 | Diluted | Numerator: | Net income (loss) attributable to Immersion Stockholders ( 10,266 24,061 795 81,942 | Adjustment for Immersion's portion of Barnes & Noble Education's EPS to be included in the numerator for Immersion's diluted EPS calculation (a) 1 ( 76 1 385 | Net income (loss) attributable to Immersion stockholders, diluted ( 10,265 23,985 796 82,327 | Denominator: | Weighted-average shares outstanding, basic 32,939 32,294 32,797 32,159 | Shares related to outstanding options, unvested RSUs, RSAs, and PSUs \u2014 761 273 800 | Weighted average shares outstanding, diluted 32,939 33,055 33,070 32,959 | Net income (loss) attributable to Immersion stockholders per share, diluted ( 0.31 0.73 0.02 2.50",
+   "sha256": "1624415d4a13b61c597dd1a8868da227c6c986ac208f056925a1a180f199dd70"
+  },
+  {
+   "evidence_id": "ev-483df84993",
+   "accession": "0001193125-26-201951",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058811/000119312526201951/immr-20260131.htm",
+   "filed": "2026-05-04",
+   "section": "10-Q table block 31",
+   "locator": "immr-20260131.htm#block=31;char=5337",
+   "text": "Nine Months Ended January 31, | 2026 2025 | (in thousands) As Restated | Cash flows from operating activities: | Net income (loss) 3,033 119,817 | Adjustments to reconcile net income (loss) to cash flows from operating activities: | Depreciation and amortization expense 31,637 24,701 | Impairment loss 1,018 1,247 | Stock-based compensation 8,955 9,380 | Loss on disposal of property and equipment 2,210 3,209 | Net (gains) losses on investment in marketable securities 4,005 ( 15,596 | Net (gains) losses on derivative instruments ( 6,514 ( 5,586 | Shares issued to an employee in lieu of cash compensation 336 1,545 | Deferred income tax ( 5,819 2,743 | Income tax expense related to write-down of long-term deposits 5,908 \u2014 | Other noncash 50 828 | Changes in operating assets and liabilities, net of acquisitions: | Accounts and other receivables ( 317,911 ( 230,569 | Merchandise inventories ( 29,863 9,916 | Textbook rental inventories ( 17,223 ( 31,198 | Prepaid expenses and other current assets ( 11,463 ( 16,309 | Long-term deposits 39 48 | Changes in lease right-of-use assets and liabilities 4,912 ( 116 | Other assets 7,574 ( 26,292 | Accounts payable and accrued liabilities 255,000 7,046 | Other current liabilities 81 15,747 | Deferred revenue 40,012 30,916 | Other long-term liabilities ( 757 ( 9,151 | Net cash flows provided by (used in) operating activities ( 24,780 ( 107,674 | Cash flows from investing activities: | Purchases of marketable securities and other investments ( 2",
+   "sha256": "1624415d4a13b61c597dd1a8868da227c6c986ac208f056925a1a180f199dd70"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 22
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-05-01",
+      "end": "2025-01-31"
+     },
+     "selected": [
+      "0001213900-25-022972 10-Q 2025-03-12",
+      "0001193125-26-102681 10-K 2026-03-12",
+      "0001193125-26-106305 10-K/A 2026-03-13",
+      "0001193125-26-124580 10-Q 2026-03-26",
+      "0001193125-26-153417 10-Q 2026-04-14",
+      "0001193125-26-201951 10-Q 2026-05-04"
+     ],
+     "excluded_count": 71,
+     "excluded_sample": [
+      [
+       "0001193125-26-389919",
+       "10-Q",
+       "2026-09-14",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-316089",
+       "10-K",
+       "2026-07-24",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-25-022972",
+     "10-Q",
+     "2025-03-12",
+     "source of compared fact"
+    ],
+    [
+     "0001058811-25-000008",
+     "8-K",
+     "2025-09-09",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001193125-26-102681",
+     "10-K",
+     "2026-03-12",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-26-201951",
+     "10-Q",
+     "2026-05-04",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-5f24c7a8b9",
+     "score": 38,
+     "accession": "0001193125-26-201951",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c986af9d10",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 664,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-428babe595",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 666,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2bd67103f9",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 668,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f366f4b4aa",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 680,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e39ed8c7d4",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 682,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d50535ae61",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 694,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f0f8ef27fd",
+     "score": 31,
+     "accession": "0001193125-26-102681",
+     "block": 696,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e86dd4d59e",
+     "score": 28,
+     "accession": "0001193125-26-201951",
+     "block": 206,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-09698f4726",
+     "score": 27,
+     "accession": "0001193125-26-102681",
+     "block": 363,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-04a0e26d83",
+     "score": 26,
+     "accession": "0001193125-26-201951",
+     "block": 169,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-483df84993",
+     "score": 22,
+     "accession": "0001193125-26-201951",
+     "block": 31,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E77": 13
+  },
+  "total": 1578
+ },
+ "sec_requests_this_run": {
+  "network": 13,
+  "cache_hit": 5
+ }
+}

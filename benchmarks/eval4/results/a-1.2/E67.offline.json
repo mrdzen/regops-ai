@@ -1,0 +1,1094 @@
+{
+ "report": {
+  "case_id": "E67",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-10T21:16:59+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E67:0001992243-25-000021->0001992243-25-000029",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001213900-25-077935, 2025-08-18); unchanged values do not show that no correction applies"
+  ],
+  "claims": [],
+  "missing_evidence": [],
+  "llm_label": null,
+  "metrics": null,
+  "evidence_withheld": false
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E67:0001992243-25-000021->0001992243-25-000029",
+   "case_id": "E67",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001992243",
+    "entity": "T1 Energy Inc.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-16239000",
+    "raw_value": "-16239000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001992243-25-000021",
+     "form": "10-Q",
+     "filed": "2025-05-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000021/t1-20250331_htm.xml",
+     "locator": "xbrl:t1-20250331_htm.xml#f-155",
+     "sha256": "88c3f23d2fb30a0c93bbf1c6e9725a117d3e0d2106b074ea1aa48cc423fa8b4f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001992243",
+    "entity": "T1 Energy Inc.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-16239000",
+    "raw_value": "-16239000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001992243-25-000029",
+     "form": "10-Q/A",
+     "filed": "2025-08-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331_htm.xml",
+     "locator": "xbrl:t1-20250331_htm.xml#f-156",
+     "sha256": "72d716772a8d4646ca0d5baf932109532e2116dea499853fce0ec60840c4261c",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001992243-25-000029"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001992243",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000021",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001992243.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001992243-25-000021:None",
+    "sha256": "f1f98e9788d97d98692e802dd601c7a537b63a67ebf7afa28174af8f16f07ac2",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000029",
+    "form": "10-Q/A",
+    "filed": "2025-08-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001992243.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001992243-25-000029:None",
+    "sha256": "f1f98e9788d97d98692e802dd601c7a537b63a67ebf7afa28174af8f16f07ac2",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000033",
+    "form": "10-Q",
+    "filed": "2025-08-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001992243.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001992243-25-000033:None",
+    "sha256": "f1f98e9788d97d98692e802dd601c7a537b63a67ebf7afa28174af8f16f07ac2",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000040",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001992243.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001992243-25-000040:None",
+    "sha256": "f1f98e9788d97d98692e802dd601c7a537b63a67ebf7afa28174af8f16f07ac2",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-26-000014",
+    "form": "10-Q",
+    "filed": "2026-05-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001992243.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001992243-26-000014:None",
+    "sha256": "f1f98e9788d97d98692e802dd601c7a537b63a67ebf7afa28174af8f16f07ac2",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000021",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000021/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-155",
+    "sha256": "88c3f23d2fb30a0c93bbf1c6e9725a117d3e0d2106b074ea1aa48cc423fa8b4f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000021",
+    "form": "10-Q",
+    "filed": "2025-05-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000021/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-223",
+    "sha256": "88c3f23d2fb30a0c93bbf1c6e9725a117d3e0d2106b074ea1aa48cc423fa8b4f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000029",
+    "form": "10-Q/A",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-156",
+    "sha256": "72d716772a8d4646ca0d5baf932109532e2116dea499853fce0ec60840c4261c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000029",
+    "form": "10-Q/A",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-224",
+    "sha256": "72d716772a8d4646ca0d5baf932109532e2116dea499853fce0ec60840c4261c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001992243-25-000029",
+    "form": "10-Q/A",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-319[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "72d716772a8d4646ca0d5baf932109532e2116dea499853fce0ec60840c4261c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001992243-25-000029",
+    "form": "10-Q/A",
+    "filed": "2025-08-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331_htm.xml",
+    "locator": "xbrl:t1-20250331_htm.xml#f-320[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "72d716772a8d4646ca0d5baf932109532e2116dea499853fce0ec60840c4261c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000033",
+    "form": "10-Q",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000033/t1-20250630_htm.xml",
+    "locator": "xbrl:t1-20250630_htm.xml#f-319",
+    "sha256": "aa219f9be37fcf2f059344126bf4f9474c11de1603ef42e0ca36aebc83e32a2b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000033",
+    "form": "10-Q",
+    "filed": "2025-08-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000033/t1-20250630_htm.xml",
+    "locator": "xbrl:t1-20250630_htm.xml#f-320",
+    "sha256": "aa219f9be37fcf2f059344126bf4f9474c11de1603ef42e0ca36aebc83e32a2b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000040",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000040/t1-20250930_htm.xml",
+    "locator": "xbrl:t1-20250930_htm.xml#f-364",
+    "sha256": "79bcabe9da4370da6aeb43453e8f6420cf58bf7e5ca754444b6f53bd7d3fbba9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-25-000040",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000040/t1-20250930_htm.xml",
+    "locator": "xbrl:t1-20250930_htm.xml#f-365",
+    "sha256": "79bcabe9da4370da6aeb43453e8f6420cf58bf7e5ca754444b6f53bd7d3fbba9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-26-000014",
+    "form": "10-Q",
+    "filed": "2026-05-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000014/t1-20260331_htm.xml",
+    "locator": "xbrl:t1-20260331_htm.xml#f-174",
+    "sha256": "274e5fa301dbddd599d6e80fb250c2dba2463055581a313a228847b142cc83b0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16239000",
+   "raw_value": "-16239000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-26-000014",
+    "form": "10-Q",
+    "filed": "2026-05-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000014/t1-20260331_htm.xml",
+    "locator": "xbrl:t1-20260331_htm.xml#f-213",
+    "sha256": "274e5fa301dbddd599d6e80fb250c2dba2463055581a313a228847b142cc83b0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001992243",
+   "entity": "T1 Energy Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:ReclassificationTypeAxis": "t1:ReclassifiedFromHeldForSaleToHeldForUseMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-2126000",
+   "raw_value": "-2126000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001992243-26-000014",
+    "form": "10-Q",
+    "filed": "2026-05-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000014/t1-20260331_htm.xml",
+    "locator": "xbrl:t1-20260331_htm.xml#f-348",
+    "sha256": "274e5fa301dbddd599d6e80fb250c2dba2463055581a313a228847b142cc83b0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d1d40f5a62",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 34",
+   "locator": "t1-20250331.htm#block=34;char=12223",
+   "text": "Three months ended March 31, | 2025 2024 | (As Restated) | Net sales - related party 53,452 \u2014 | Cost of sales 35,671 \u2014 | Gross profit 17,781 \u2014 | Selling, general and administrative 41,392 15,004 | Loss from continuing operations ( 23,611 ) ( 15,004 ) | Other income (expense): | Warrant liability fair value adjustment 1,567 146 | Derivative liabilities fair value adjustment 25,229 \u2014 | Interest (expense) income, net ( 9,853 ) 1,405 | Foreign currency transaction (loss) gain ( 14 ) 554 | Other income, net 34 1,594 | Total other income 16,963 3,699 | Loss from continuing operations before income taxes ( 6,648 ) ( 11,305 ) | Income tax benefit 2,513 \u2014 | Net loss from continuing operations ( 4,135 ) ( 11,305 ) | Net loss from discontinued operations, net of tax ( 12,104 ) ( 17,385 ) | Net loss ( 16,239 ) ( 28,690 ) | Net loss attributable to non-controlling interests \u2014 147 | Preferred dividends and accretion ( 891 ) \u2014 | Net loss attributable to common stockholders ( 17,130 ) ( 28,543 ) | Weighted average shares of common stock outstanding - basic and diluted 155,933 139,705 | Net loss per share from continuing operations - basic and diluted ( 0.03 ) ( 0.08 ) | Net loss per share from discontinued operations - basic and diluted ( 0.08 ) ( 0.12 ) | Net loss per share attributable to common stockholders - basic and diluted ( 0.11 ) ( 0.20 ) | Other comprehensive income (loss): | Net loss ( 16,239 ) ( 28,690 ) | Foreign currency translation adjustments 26,065 ( 26,044 ) | Total compreh",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-c51f9bd48e",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 116",
+   "locator": "t1-20250331.htm#block=116;char=52085",
+   "text": "Three months ended March 31, 2025 vs 2024 Change | 2025 2024 ($) (%) | (As Restated) | Net sales - related party 53,452 \u2014 53,452 NM | Cost of sales 35,671 \u2014 35,671 NM | Gross profit 17,781 \u2014 17,781 NM | Selling, general and administrative 41,392 15,004 26,388 176 % | Loss from continuing operations (23,611) (15,004) (8,607) 57 % | Total other income 16,963 3,699 13,264 359 % | Loss from continuing operations before income taxes (6,648) (11,305) 4,657 (41 %) | Income tax benefit 2,513 \u2014 2,513 NM | Net loss from continuing operations (4,135) (11,305) 7,170 (63) % | Net loss from discontinued operations, net of tax (12,104) (17,385) 5,281 (30) % | Net loss (16,239) (28,690) 12,451 (43 %) | Net loss attributable to non-controlling interests \u2014 147 (147) (100 %) | Preferred dividends and accretion (891) \u2014 (891) NM | Net loss attributable to common stockholders (17,130) (28,543) 11,413 (40) %",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-822d5426f0",
+   "accession": "0001992243-25-000040",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000040/t1-20250930.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 31",
+   "locator": "t1-20250930.htm#block=31;char=7862",
+   "text": "Nine months ended September 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 178,707 ) ( 83,407 ) | Adjustments to reconcile net loss to cash used in operating activities: | Share-based compensation expense 7,103 6,449 | Depreciation and amortization 68,630 7,028 | Impairment of intangible assets 53,208 \u2014 | Change in fair value of derivative liabilities 4,591 \u2014 | Loss on settlement of warrant liability 5,836 \u2014 | Gain on sale of property and equipment ( 5,675 ) \u2014 | Accretion of discount on long-term debt 12,322 \u2014 | Reduction in the carrying amount of right-of-use assets 5,025 1,282 | Warrant liability fair value adjustment ( 2,868 ) ( 1,294 ) | Deferred income taxes ( 19,399 ) \u2014 | Share of net loss of equity method investee 425 484 | Foreign currency transaction net unrealized loss (gain) 257 ( 1,075 ) | Write-down of held for sale assets 3,793 \u2014 | Other 1,674 \u2014 | Changes in assets and liabilities: | Accounts receivable trade ( 78,896 ) \u2014 | Government grants receivable ( 92,378 ) \u2014 | Inventory 22,591 \u2014 | Advances to suppliers and other current assets 25,107 13 | Accounts payable, accrued liabilities and other 194,622 ( 2,055 ) | Deferred revenue 25,214 \u2014 | Net cash (used in) provided by operating activities 52,475 ( 72,575 ) | Cash flows from investing activities: | Proceeds from the return of property and equipment deposits 1,202 22,735 | Purchases of property and equipment ( 60,817 ) ( 34,683 ) | Proceeds from the sale of property and equipment 50,000 \u2014 |",
+   "sha256": "99ad5a718b6bf23dda9f1483fbcd9210d6f3dd094568157de866c71d3cb5857b"
+  },
+  {
+   "evidence_id": "ev-b7e3f1c637",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 41",
+   "locator": "t1-20250331.htm#block=41;char=13292",
+   "text": "However, prior to filing its quarterly report on Form 10-Q for June 30, 2025, the Company determined that the amortization of intangible assets related to acquired customer contracts should be presented as an offset to revenue rather than as a component of operating expense. The Company assessed the impact of the error on its previously issued annual and interim financial statements and determined it to be material to the period ended March 31, 2025 based on its analysis of SAB Topic 1.M, \u201cMateriality\u201d and SAB Topic 1.N, \u201cConsidering the Effects of Prior Year Misstatements when Quantifying Misstatements in Current Year Financial Statements\u201d. The error has been corrected in the condensed consolidated statements of operations and comprehensive income (loss) for the three months ended March 31, 2025. The impact of the correction of the misstatement is summarized below (in thousands):",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-3726a0dab7",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 42",
+   "locator": "t1-20250331.htm#block=42;char=14186",
+   "text": "Three months ended March 31, 2025 | As Previously Reported Restatement Impacts As Restated | Net sales - related party 64,647 ( 11,195 ) 53,452 | Gross profit 28,976 ( 11,195 ) 17,781 | Selling, general and administrative 52,587 ( 11,195 ) 41,392 | Loss from continuing operations ( 23,611 ) \u2014 ( 23,611 ) | Net loss ( 16,239 ) \u2014 ( 16,239 )",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-8ee8425922",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A text block 140",
+   "locator": "t1-20250331.htm#block=140;char=66951",
+   "text": "Material Weakness in Internal Control over Financial Reporting A material weakness is a deficiency, or a combination of deficiencies, in internal control over financial reporting such that there is a reasonable possibility that a material misstatement of the financial statements will not be prevented or detected and corrected on a timely basis. Subsequent to the filing of our Original Form 10-Q, management identified a material misstatement relating to the presentation of intangible asset amortization. Adjustments have been recorded to the previously reported amounts of net sales - related party and selling, general and administrative expense in our condensed consolidated statements of operations and comprehensive income (loss) to correct the identified misstatement noted in this Amendment.",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-1eec0ad710",
+   "accession": "0001992243-25-000021",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000021/t1-20250331.htm",
+   "filed": "2025-05-15",
+   "section": "10-Q table block 31",
+   "locator": "t1-20250331.htm#block=31;char=7699",
+   "text": "Three months ended March 31, | 2025 2024 | Cash flows from operating activities: | Net loss ( 16,239 ) ( 28,690 ) | Adjustments to reconcile net loss to cash used in operating activities: | Share-based compensation expense 3,939 3,551 | Depreciation and amortization 14,678 2,211 | Change in fair value of derivative liabilities ( 25,229 ) \u2014 | Gain on sale of property and equipment ( 5,675 ) \u2014 | Accretion of discount on long-term debt 4,640 \u2014 | Reduction in the carrying amount of right-of-use assets 1,689 277 | Warrant liability fair value adjustment ( 1,567 ) ( 146 ) | Deferred income taxes ( 995 ) \u2014 | Share of net loss of equity method investee 425 156 | Foreign currency transaction net unrealized gain 251 ( 1,359 ) | Other 1,311 \u2014 | Changes in assets and liabilities: | Inventory ( 58,483 ) \u2014 | Advances to suppliers and other current assets ( 358 ) 2,852 | Trade accounts receivable ( 18,005 ) \u2014 | Government grants receivable ( 13,393 ) \u2014 | Accounts payable, accrued liabilities and other 56,827 4,930 | Deferred revenue 11,370 \u2014 | Net cash used in operating activities ( 44,814 ) ( 16,218 ) | Cash flows from investing activities: | Proceeds from the return of property and equipment deposits 1,202 19,021 | Purchases of property and equipment ( 29,141 ) ( 21,455 ) | Proceeds from the sale of property and equipment 50,000 \u2014 | Net cash provided by (used in) investing activities 22,061 ( 2,434 ) | Cash flows from financing activities: | Debt fees paid ( 3,760 ) \u2014 | Net cash used in f",
+   "sha256": "bc6abbbf7cb7bd1486c897b602173b0e38205d4535ee8c4f73516178481e10a2"
+  },
+  {
+   "evidence_id": "ev-ce3d019b33",
+   "accession": "0001992243-25-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000029/t1-20250331.htm",
+   "filed": "2025-08-18",
+   "section": "10-Q/A table block 39",
+   "locator": "t1-20250331.htm#block=39;char=12595",
+   "text": "Three months ended March 31, | 2025 2024 | Cash flows from operating activities: | Net loss ( 16,239 ) ( 28,690 ) | Adjustments to reconcile net loss to cash used in operating activities: | Share-based compensation expense 3,939 3,551 | Depreciation and amortization 14,678 2,211 | Change in fair value of derivative liabilities ( 25,229 ) \u2014 | Gain on sale of property and equipment ( 5,675 ) \u2014 | Accretion of discount on long-term debt 4,640 \u2014 | Reduction in the carrying amount of right-of-use assets 1,689 277 | Warrant liability fair value adjustment ( 1,567 ) ( 146 ) | Deferred income taxes ( 995 ) \u2014 | Share of net loss of equity method investee 425 156 | Foreign currency transaction net unrealized gain 251 ( 1,359 ) | Other 1,311 \u2014 | Changes in assets and liabilities: | Inventory ( 58,483 ) \u2014 | Advances to suppliers and other current assets ( 358 ) 2,852 | Trade accounts receivable ( 18,005 ) \u2014 | Government grants receivable ( 13,393 ) \u2014 | Accounts payable, accrued liabilities and other 56,827 4,930 | Deferred revenue 11,370 \u2014 | Net cash used in operating activities ( 44,814 ) ( 16,218 ) | Cash flows from investing activities: | Proceeds from the return of property and equipment deposits 1,202 19,021 | Purchases of property and equipment ( 29,141 ) ( 21,455 ) | Proceeds from the sale of property and equipment 50,000 \u2014 | Net cash provided by (used in) investing activities 22,061 ( 2,434 ) | Cash flows from financing activities: | Debt fees paid ( 3,760 ) \u2014 | Net cash used in f",
+   "sha256": "ef74fc92ba2b328fef5868fa4553aaedf31f00eaa3c5a325e0cbac05e11461ef"
+  },
+  {
+   "evidence_id": "ev-77471b2a4e",
+   "accession": "0001992243-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000033/t1-20250630.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q table block 31",
+   "locator": "t1-20250630.htm#block=31;char=8116",
+   "text": "Six months ended June 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 48,148 ) ( 55,851 ) | Adjustments to reconcile net loss to cash used in operating activities: | Share-based compensation expense 5,220 5,044 | Depreciation and amortization 43,598 4,578 | Change in fair value of derivative liabilities ( 26,277 ) \u2014 | Gain on sale of property and equipment ( 5,675 ) \u2014 | Accretion of discount on long-term debt 7,923 \u2014 | Reduction in the carrying amount of right-of-use assets 3,259 732 | Warrant liability fair value adjustment ( 1,347 ) ( 198 ) | Deferred income taxes ( 6,994 ) \u2014 | Share of net loss of equity method investee 425 334 | Foreign currency transaction net unrealized gain 251 ( 1,188 ) | Other 2,882 \u2014 | Changes in assets and liabilities: | Inventory ( 51,673 ) \u2014 | Advances to suppliers and other current assets 29,904 2,038 | Accounts receivable trade ( 34,584 ) \u2014 | Government grants receivable ( 43,970 ) \u2014 | Accounts payable, accrued liabilities and other 75,035 310 | Deferred revenue 38,788 \u2014 | Net cash used in operating activities ( 11,383 ) ( 44,201 ) | Cash flows from investing activities: | Proceeds from the return of property and equipment deposits 1,202 22,735 | Purchases of property and equipment ( 51,943 ) ( 29,099 ) | Proceeds from the sale of property and equipment 50,000 \u2014 | Net cash used in investing activities ( 741 ) ( 6,364 ) | Cash flows from financing activities: | Repayment of debt ( 14,874 ) \u2014 | Debt fees paid ( 3,760 ) \u2014 | Ne",
+   "sha256": "aa13b215bf05be5b7208cf113cd6f3aca6a4560bbbb91caca8a26d719b1b36aa"
+  },
+  {
+   "evidence_id": "ev-5dee65fc23",
+   "accession": "0001213900-25-077935",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390025077935/ea0253661-8k_t1energy.htm",
+   "filed": "2025-08-18",
+   "section": "8-K text block 11",
+   "locator": "ea0253661-8k_t1energy.htm#block=11;char=2291",
+   "text": "On August 18, 2025, the Audit and Risk Committee of the Board of Directors (the \u201cAudit Committee\u201d) of the Company concluded, after considering the recommendations of management and discussing with the Company\u2019s independent registered public accounting firm, PricewaterhouseCoopers AS (\u201cPwC\u201d), that the Company\u2019s unaudited condensed consolidated financial statements as of and for the three months ended March 31, 2025 (the \u201cNon-Reliance Period\u201d), should not be relied upon due to the above described misstatement and needs to be restated. The errors in the consolidated financial statements for the Non-Reliance Period will be corrected in restated financial statements for each such period in an amendment to the Company\u2019s Quarterly Report on Form 10-Q for the fiscal quarter ended March 31, 2025.",
+   "sha256": "8e5973fc0fb30f5b96b95534ddb2b67c6d7fd236765fafddb1d8a425794071e0"
+  },
+  {
+   "evidence_id": "ev-291e0330e8",
+   "accession": "0001992243-25-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224325000033/t1-20250630.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q text block 135",
+   "locator": "t1-20250630.htm#block=135;char=63101",
+   "text": "1 to our Quarterly Report on Form 10-Q/A to correct the identified misstatement. In conjunction with the restatement, management identified a material weakness in internal control over financial reporting related to its controls over applying technical accounting guidance to nonrecurring events and transactions, including the design and maintenance of effective controls to evaluate the appropriate presentation of the amortization of intangible assets related to certain customer contracts within our statements of operations and comprehensive income (loss). In light of this material weakness, management has performed additional analysis, as deemed necessary, to ensure that our financial statements were prepared in accordance with U.S. GAAP.",
+   "sha256": "aa13b215bf05be5b7208cf113cd6f3aca6a4560bbbb91caca8a26d719b1b36aa"
+  },
+  {
+   "evidence_id": "ev-670c644b32",
+   "accession": "0001992243-26-000014",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000014/t1-20260331.htm",
+   "filed": "2026-05-12",
+   "section": "10-Q table block 31",
+   "locator": "t1-20260331.htm#block=31;char=11178",
+   "text": "Three months ended March 31, | 2026 2025 | Cash flows from operating activities: | Net loss ( 20,419 ) ( 16,239 ) | Adjustments to reconcile net loss to cash used in operating activities: | Share-based compensation expense 2,738 3,939 | Depreciation and amortization 25,105 14,678 | Impairment of assets previously classified as held for sale \u2014 282 | Change in valuation allowance 15,358 ( 645 ) | Change in fair value of derivative liabilities ( 19,955 ) ( 25,229 ) | Gain on sale of property and equipment \u2014 ( 5,675 ) | Amortization of debt issuance costs, premium and discount 1,873 4,640 | Reduction in the carrying amount of right-of-use assets 2,095 1,689 | Warrant liability fair value adjustment ( 10,413 ) ( 1,567 ) | Deferred income taxes ( 536 ) ( 995 ) | Other ( 20 ) 2,350 | Changes in operating assets and liabilities: | Accounts receivable trade, net - related parties ( 15,542 ) ( 18,005 ) | Government grants receivable, net ( 41,425 ) ( 13,393 ) | Inventory ( 12,898 ) ( 58,483 ) | Other assets 183 \u2014 | Advances to suppliers and other current assets ( 10,027 ) ( 358 ) | Accounts payable, accrued liabilities and other ( 22,266 ) 56,827 | Deferred revenue 33,275 11,370 | Net cash used in operating activities ( 72,874 ) ( 44,814 ) | Cash flows from investing activities: | Proceeds from the return of property and equipment deposits \u2014 1,202 | Purchases of property and equipment ( 60,724 ) ( 29,141 ) | Proceeds from the sale of property and equipment \u2014 50,000 | Net cash (used in)",
+   "sha256": "0134062ef60c72f197383ad3770d906b91c75a3d7e1fc84521b530b07697f398"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 5,
+    "filing_xbrl": 13
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001992243-25-000021 10-Q 2025-05-15",
+      "0001992243-25-000029 10-Q/A 2025-08-18",
+      "0001992243-25-000033 10-Q 2025-08-19",
+      "0001992243-25-000040 10-Q 2025-11-14",
+      "0001992243-26-000007 10-K 2026-03-31",
+      "0001213900-26-049667 10-K/A 2026-04-30",
+      "0001992243-26-000014 10-Q 2026-05-12"
+     ],
+     "excluded_count": 8,
+     "excluded_sample": [
+      [
+       "0001992243-26-000032",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001992243-26-000022",
+       "10-Q",
+       "2026-08-12",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001992243-25-000021",
+     "10-Q",
+     "2025-05-15",
+     "source of compared fact"
+    ],
+    [
+     "0001992243-25-000029",
+     "10-Q/A",
+     "2025-08-18",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-077935",
+     "8-K",
+     "2025-08-18",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001992243-25-000033",
+     "10-Q",
+     "2025-08-19",
+     "source of compared fact"
+    ],
+    [
+     "0001992243-25-000040",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0001992243-26-000014",
+     "10-Q",
+     "2026-05-12",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "withheld": false,
+   "scored": [
+    {
+     "evidence_id": "ev-d1d40f5a62",
+     "score": 51,
+     "accession": "0001992243-25-000029",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c51f9bd48e",
+     "score": 21,
+     "accession": "0001992243-25-000029",
+     "block": 116,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-822d5426f0",
+     "score": 13,
+     "accession": "0001992243-25-000040",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b7e3f1c637",
+     "score": 11,
+     "accession": "0001992243-25-000029",
+     "block": 41,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3726a0dab7",
+     "score": 10,
+     "accession": "0001992243-25-000029",
+     "block": 42,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8ee8425922",
+     "score": 10,
+     "accession": "0001992243-25-000029",
+     "block": 140,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1eec0ad710",
+     "score": 9,
+     "accession": "0001992243-25-000021",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ce3d019b33",
+     "score": 9,
+     "accession": "0001992243-25-000029",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-77471b2a4e",
+     "score": 9,
+     "accession": "0001992243-25-000033",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5dee65fc23",
+     "score": 7,
+     "accession": "0001213900-25-077935",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-291e0330e8",
+     "score": 7,
+     "accession": "0001992243-25-000033",
+     "block": 135,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-670c644b32",
+     "score": 7,
+     "accession": "0001992243-26-000014",
+     "block": 31,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 16,
+   "E51": 15,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 13,
+   "E56": 15,
+   "E57": 7,
+   "E58": 15,
+   "E59": 5,
+   "E60": 8,
+   "E61": 18,
+   "E62": 12,
+   "E63": 15,
+   "E64": 11,
+   "E65": 15,
+   "E66": 8,
+   "E67": 17,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 6,
+   "E76": 13,
+   "E77": 13,
+   "E78": 13,
+   "E79": 7,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_E10": 1,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 1640
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 22
+ }
+}
