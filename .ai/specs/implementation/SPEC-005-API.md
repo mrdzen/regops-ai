@@ -1,6 +1,6 @@
 # SPEC-005: API
 
-Status: Ready
+Status: In progress
 Date: 2026-12-11
 
 Product spec: `.ai/specs/PRODUCT.md` §3.1, §5, §6, §7
@@ -325,7 +325,8 @@ No fresh eval is run for this spec: it changes no answer.
 
 | Phase | State |
 |---|---|
-| 1–8 | Not started |
+| 1 | Done 2026-12-11: replay of 107 seen cases (`cases.json`, eval, eval2, eval3, eval4) for strategy A and the fake-model agent identical before and after (214 outputs; only `started`, `run_id`, `duration_s` differ); 798 tests passed, no skips (fixtures present) |
+| 2–8 | Not started |
 
 ## Changelog
 
@@ -333,3 +334,11 @@ No fresh eval is run for this spec: it changes no answer.
 - Skeleton with Open Questions
 - Q1–Q11 resolved with the product owner; Open Questions block removed
 - Design written; package audit taken in (settings, CLI parsers, case validation as Phase 2; stream-based events)
+
+### 2026-12-11 (Phase 1)
+- Code moved to `backend/app/` (`pipeline/`, `agent/`), tests and scripts to `backend/`, `pyproject.toml` and
+  `uv.lock` to `backend/` (project `regops`, `uv_build` backend, `regops` script; lockfile changed only in the project
+  entry). `app/config.py` is the only place computing the repo root; `app/cli.py` dispatches to the three unchanged
+  `main()` functions. CI runs in `backend/`. AGENTS.md, README, lessons, skills and spec rules use the new paths and
+  commands; frozen records keep the old ones. `spikes/001-sec-edgar/eval2/doc_tool.py` still imports `src` (frozen
+  file): it runs from a pre-SPEC-005 checkout until ported, which the fresh-eval skill now says to ask about.

@@ -23,8 +23,9 @@ was done and when.
 ## Steps
 
 1. **Freeze before selecting.** Write `evalN/freeze.json` = `{"frozen_at", "note", "files": {path: sha256}}` for every
-   `src/**/*.py` and `uv.lock` (eval3's `freeze.json` covered only `src/*.py`; the agent lives in `src/agent/`), plus
-   the commit, the tag, and for agent strategies the dated model id, prompt and graph versions and limits. From here until scoring, no change to `src/`. Re-check hashes right
+   `backend/app/**/*.py` and `backend/uv.lock` (eval4's `freeze.json` lists the same files under their earlier `src/`
+   paths; eval3's covered only `src/*.py`), plus
+   the commit, the tag, and for agent strategies the dated model id, prompt and graph versions and limits. From here until scoring, no change to `backend/app/`. Re-check hashes right
    before the system run; a mismatch voids the run.
 2. **Select by rule.**
    - Positives: next items of `spikes/001-sec-edgar/eval/candidate_pool.json` after the last index used (eval3 used 33–57, eval4 58–96; the latest set's `selection.json` lists its reserve, e.g. `benchmarks/eval4/selection.json` → `reserve`); skip only
@@ -41,20 +42,21 @@ was done and when.
    case's tolerance, and the scorer is extended to read it before the set is scored (ask first). When the spec scores
    causes, each golden case also carries `cause`: `{"statement", "accession", "quote"}` or `null`. Split cases into 3 groups and launch 3 annotator agents in parallel, each
    with the brief and only its case list. They read SEC only via `uv run python eval2/doc_tool.py ... --case <ID>`
-   (it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
+   (it still imports the pre-SPEC-005 `src` package, so port it to `backend/app` before the next eval: ask first,
+   it is a frozen spike file; it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
    `golden_parts/*.json` into `evalN/golden.json`.
 4. **Run the system blind.** Re-verify the freeze hashes before every run. Each strategy run writes to its own
    `evalN/results/<label>/` and its fetch log to `evalN/logs/<label>/` (labels `a`, `b-run1`, `c-run1`, ...; repeated
    runs of one strategy are `<strategy>-run<N>`); the spec freezes the exact commands. Strategy A, for example:
    ```bash
-   uv run python -m src.investigate --all --cases-file evalN/cases_evalN.json --mode live --no-llm \
+   uv run regops investigate --all --cases-file evalN/cases_evalN.json --mode live --no-llm \
      --out evalN/results/a --results-dir evalN/logs/a > evalN/logs/a.log 2>&1; echo "exit=$?"
    ls evalN/results/a | wc -l; ls evalN/results/a/*.error.json 2>/dev/null | wc -l
    ```
-   Agent strategies (`src.agent.run`, `--model live`) are asked for first with the cases and `--batch-usd`. Look only
+   Agent strategies (`regops agent`, `--model live`) are asked for first with the cases and `--batch-usd`. Look only
    at exit codes and file counts, including the count of `*.error.json`. Re-run each errored case once with the same
    command, still blind; what remains is scored `error`.
-5. **Score** with `uv run python -m src.evaluate --score evalN` (the only code that reads `golden.json`). It writes
+5. **Score** with `uv run regops evaluate --score evalN` (the only code that reads `golden.json`). It writes
    `evalN/score/<label>.json` per run in the eval3 shape (`note`, `summary`,
    `cases[id] = {expected, system, golden_delta, system_delta, conf, outcome, match, reason, limits, ...}`),
    `summary.json` (every run against the baseline, spread across repeated runs, the spec's criterion, the ADR-001
@@ -73,7 +75,7 @@ was done and when.
 
 ## Never
 
-- Never edit `src/` between freeze and scoring, even for an obvious bug; record it as a finding instead.
+- Never edit `backend/app/` between freeze and scoring, even for an obvious bug; record it as a finding instead.
 - Never view system output or the run log before the score is written.
 - Never let annotators see system output, earlier golden files or other annotators' parts.
 - Never drop or re-select a case after the system run.

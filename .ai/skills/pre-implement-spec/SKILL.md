@@ -10,14 +10,14 @@ Catch problems in the spec while they are cheap. Do not write code here.
 ## Workflow
 
 1. **Load.** Read the spec fully, `.ai/specs/PRODUCT.md`, `AGENTS.md`, `.ai/specs/AGENTS.md`, `.ai/lessons.md`,
-   `.ai/skills/review-gate/references/review-checklist.md`, and every `src/` file the spec names. Use an Explore
+   `.ai/skills/review-gate/references/review-checklist.md`, and every `backend/app/` file the spec names. Use an Explore
    subagent only if the spec touches more than four modules.
 2. **Completeness.** Status line, TLDR, Decisions, Approach with one rejected alternative, Invariants Touched, Eval
    Predictions, Phases with tests per step, Risks, Done Criteria, Changelog. No Open Questions left.
 3. **Invariant audit.** For each phase, walk the review checklist sections 1–6 and note any step that could break one:
    float arithmetic, HTTP outside `SecClient`, I/O in `compare_facts.py`, `None` vs `{}` confusion, single-source
    numbers, LLM influence on status, as-of off-by-one.
-4. **Leakage audit.** Confirm the plan never reads `golden/` or eval `golden*.json` outside `src/evaluate.py`, never
+4. **Leakage audit.** Confirm the plan never reads `golden/` or eval `golden*.json` outside `backend/app/pipeline/evaluate.py`, never
    tunes on a pending eval's outputs, and never uses filings after `as_of`.
 5. **Prediction audit.** Every behaviour change has Eval Predictions with at least one "must not move" case. A
    relaxation without a negative test is a High finding.

@@ -22,8 +22,8 @@ rules a generic reviewer does not know.
    Report pass/fail/skip counts. Any failure is a Critical finding, whoever caused it.
 4. **Mechanical scans** on the changed lines (`git diff -U0`), each hit is a lead to inspect, not an automatic finding:
    ```bash
-   git diff -U0 HEAD -- src eval* | grep -nE '^\+.*(float\(|numeric_value|requests\.|httpx\.|urllib|sec\.gov|golden|expected\.json)'
-   git diff -U0 HEAD -- src/compare_facts.py | grep -nE '^\+.*(open\(|Path\(|SecClient|llm|import os)'
+   git diff -U0 HEAD -- backend/app eval* | grep -nE '^\+.*(float\(|numeric_value|requests\.|httpx\.|urllib|sec\.gov|golden|expected\.json)'
+   git diff -U0 HEAD -- backend/app/pipeline/compare_facts.py | grep -nE '^\+.*(open\(|Path\(|SecClient|llm|import os)'
    ```
 5. **Checklist.** Apply `references/review-checklist.md` to every changed hunk.
 6. **Tests.** Changed behaviour needs a test, and a relaxation needs a negative test showing where it stops. Missing

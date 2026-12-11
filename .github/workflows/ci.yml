@@ -37,13 +37,16 @@ jobs:
       UV_PYTHON: "3.12"
       # PostgreSQL-backed tests fail (not skip) in CI when this is missing; see tests/conftest.py.
       DATABASE_URL: postgresql://regops:regops@localhost:5432/regops
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-          cache-dependency-glob: uv.lock
+          cache-dependency-glob: backend/uv.lock
 
       - name: Install Python
         run: uv python install 3.12

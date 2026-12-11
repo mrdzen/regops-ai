@@ -1,0 +1,50 @@
+"""SPEC-005 phase 1: the code lives in `backend/app/`, takes the repository root from one place, and is run through
+the `regops` command."""
+
+import pytest
+
+from app import cli
+from app.config import ROOT
+
+APP = ROOT / "backend" / "app"
+
+
+def test_repo_root_holds_the_data_folders():
+    for name in ("AGENTS.md", "cases.json", "golden", "benchmarks", "spikes", "fixtures"):
+        assert (ROOT / name).exists(), name
+
+
+def test_only_config_computes_the_repo_root():
+    modules = sorted(APP.rglob("*.py"))
+    assert len(modules) > 20
+    offenders = [str(p.relative_to(APP)) for p in modules if p.name != "config.py" and "__file__" in p.read_text()]
+    assert offenders == []
+
+
+def test_regops_lists_every_subcommand(capsys):
+    cli.main([])
+    out = capsys.readouterr().out
+    for name in ("investigate", "evaluate", "agent"):
+        assert f"  {name}" in out
+
+
+def test_regops_rejects_an_unknown_subcommand(capsys):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["investigat"])
+    assert e.value.code == 2
+    assert "unknown command 'investigat'" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "command,target",
+    [
+        ("investigate", "app.pipeline.investigate.main"),
+        ("evaluate", "app.pipeline.evaluate.main"),
+        ("agent", "app.agent.run.main"),
+    ],
+)
+def test_regops_passes_arguments_through_unchanged(monkeypatch, command, target):
+    seen: list[list[str]] = []
+    monkeypatch.setattr(target, seen.append)
+    cli.main([command, "--case", "P02", "--mode", "offline"])
+    assert seen == [["--case", "P02", "--mode", "offline"]]

@@ -49,7 +49,7 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] A live model run (`--model live`) was asked for, with its cases and `--batch-usd` ceiling.
 
 ## 6. Leakage and eval integrity
-- [ ] No pipeline module reads `golden/` or any eval `golden*.json`; only `src/evaluate.py` does.
+- [ ] No pipeline module reads `golden/` or any eval `golden*.json`; only `backend/app/pipeline/evaluate.py` does.
 - [ ] `cases*.json` contain public inputs only (no expected status or values).
 - [ ] Frozen eval directories (`spikes/001-sec-edgar/eval/`, `spikes/001-sec-edgar/eval2/`, `spikes/001-sec-edgar/eval3/`) are not modified.
 - [ ] No accuracy claim quotes a re-run of an old eval set as unseen.
