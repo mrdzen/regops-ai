@@ -42,7 +42,9 @@ All Open Questions (Q1–Q7) were resolved one at a time with the product owner 
   `no_correction_found` "No correction found in the filings examined"; `not_comparable` "Not comparable";
   `insufficient_evidence` "Not enough evidence"; `error` "Error". Execution `failed` is shown as "Run failed
   (technical)", never beside a result label. Cause labels: `quoted` "Quoted from the filing (wording found, support
-  not checked)"; `cited_unverified` "Cited, not verified"; `unknown` "Cause not disclosed". The visitor cookie is
+  not checked)"; `cited_unverified` "Cited, not verified"; `unknown` "Cause unknown" (not "not disclosed": the label is
+  also set when no claim survived the checks or no explanation was attempted, as on the deterministic path). The
+  visitor cookie is
   strictly necessary (own-run history and rate limits, no tracking): no consent banner, one line in the footer says
   what it is — user (2026-12-11).
 - Q6 (tests and CI): two layers, both on a mocked API with the six recorded replays (`datasets/demo/runs/*.json`)
@@ -120,10 +122,18 @@ frontend/
     lib/labels.ts              # status, cause, node and stop-reason labels (Q5)
     lib/money.ts               # decimal-string formatting, no `number`
     lib/sec.ts                 # SEC link checks (https://www.sec.gov/ only)
+    lib/graph.ts               # graphState(events): visited nodes and edges, last finished node, cycles
+    lib/links.ts               # the repository URL, one constant (the RESULTS.md link)
     components/ui/             # shadcn/ui components, copied in
     components/                # StatusBadge, CaseCard, RunTable, RunGraph, StepList, ReportPanel, EvidenceList, ...
     pages/HomePage.tsx  pages/RunPage.tsx  pages/BenchmarksPage.tsx  pages/NotFoundPage.tsx
-    test/                      # MSW handlers and fixtures loaded from datasets/demo/ and benchmarks/eval4/summary.json
+    test/                      # MSW handlers; fixtures are imported from datasets/demo/ and
+                               # benchmarks/eval4/summary.json through one alias (`@fixtures`, with Vite's
+                               # `server.fs.allow` for the two folders), not copied; `test/responses.ts`
+                               # turns them into API responses the way seeding and the routes do (a run gets
+                               # `is_replay` and `cancel_requested`; a catalog entry becomes `items[].inputs`),
+                               # typed by the generated schema and used by MSW and by Playwright (which reads
+                               # the files with Node, since Vite's alias does not apply to its runner)
   e2e/                         # Playwright tests, API mocked with page.route from the same fixtures
 ```
 
@@ -133,24 +143,46 @@ frontend/
 `ToolCall`, `AgentInfo`, `Counters` and `BenchmarkSummary`; `Report` uses them instead of `dict[str, Any]`. The
 report models keep `extra="forbid"`, so a change of the report's shape still fails the API tests. Money stays
 `str` in these models (they describe what the agent wrote; nothing is parsed or re-serialised). Nothing under
-`app/pipeline/` or `app/agent/` changes, and `api/` still imports neither. A new subcommand `regops openapi` writes
-the app's schema (sorted keys, trailing newline) to `frontend/openapi.json`; a backend test compares the committed
-file with `create_app().openapi()`, so a schema change without a regenerated file fails `pytest`.
+`app/pipeline/` or `app/agent/` changes, and `api/` still imports neither. Three details keep the contract honest:
+the report route returns only the fields the stored report has (`response_model_exclude_unset`), because
+`quote_check` and `rejected_quote` exist only on some claims and must not appear as `null` on the others; the
+events route declares `RunEventOut` (the data of a `step` event) and `InvestigationOut` (the data of `end`) in its
+OpenAPI description, because an SSE route does not put them into `components.schemas` by itself and the generated
+TypeScript types would miss them; a benchmark file that does not fit `BenchmarkSummary` is a 500 in the common
+error shape, not a partial answer. The cause has two claim shapes, as `gate_claims` writes them
+(`backend/app/agent/graph.py`): a kept claim (`statement`, `evidence_ids`, `quote`, `support`, and on a rejected
+quote `quote_check` and `rejected_quote`) and a removed claim (the model's claim plus `removed_because`, no
+`support`); they are two models, `Claim` and `RemovedClaim`. The six replays have no removed claim, so the shapes
+are also tested on reports built by the agent graph.
+
+`create_app` refuses to build without `COOKIE_SECRET`, `DATABASE_URL` and `REDIS_URL`, and CI has no cookie
+secret, so the schema is produced by one helper, `api/openapi.py: schema()`, which builds the app with fixed
+placeholder settings and never starts the lifespan (no connection is made). A new subcommand `regops openapi`
+writes its result (sorted keys, trailing newline) to `frontend/openapi.json`, and a backend test compares the
+committed file with the same helper, so a schema change without a regenerated file fails `pytest`.
 
 ### Pages
 
 - **`/` (HomePage).** The six catalog cases as cards: title, description, CIK, metric, period, `as_of`, "Open
   replay" (link to `/runs/<replay_run_id>`, shown when the case has one) and "Run live". "Run live" explains in one
-  line that it calls SEC and a model and is rate-limited, sends `POST /investigations` with a fresh
-  `Idempotency-Key` per click, is disabled while the request is open and navigates to the new run. 429, 503 and 422
-  show the API's own message. Below: "Your runs" from `GET /investigations` (case, execution status, result label,
+  line that it calls SEC and a model and is rate-limited, sends `POST /investigations` with one
+  `Idempotency-Key` per start attempt, is disabled while the request is open and navigates to the run (202 or the
+  200 of a repeated key). After a network failure with no answer the card offers "Try again", which sends the same
+  key, so a run the server did create is returned instead of a second billable one; a new key is made only after
+  an answer arrived. 429, 503 and 422 show the API's own message. Below: "Your runs" from `GET /investigations` (case,
+  execution status, result label,
   cost, started), empty state included.
 - **`/runs/:id` (RunPage).** Header: the catalog case, a "Replay" badge with the recorded date and model for a
   replay or a "Live" badge, the execution status, the result badge once there is one, "Cancel" while the run is
-  `queued` or `running`. Left: the graph (React Flow, fixed positions for `baseline`, `route`, `plan`, `act`,
+  `queued` or `running`: a queued run comes back `cancelled` at once; a running one comes back with
+  `cancel_requested`, shown as "Cancellation requested" with the button disabled until the run ends; a 409 (the run
+  finished meanwhile) refetches the run. Also in the header: `attempts` when above 1. Left: the graph (React Flow,
+  fixed positions for `baseline`, `route`, `plan`, `act`,
   `verify`, `report`, `final_gate`, `persist`; edges for the research loop and for the deterministic branch
-  `route -> final_gate`; visited nodes and edges and the current node are highlighted from the node names of the
-  received events; the loop edge shows the cycle count from the counters) and the step list (one row per event:
+  `route -> final_gate`; visited nodes and edges are highlighted from the node names of the received events, and the
+  last finished node is marked; an event reports a finished node and the API does not say which node is running,
+  so while the run is live the page shows a "running" indicator and does not guess the next node; the loop edge
+  shows the cycle count from the counters) and the step list (one row per event:
   node label, the allowlisted summary, counters after the step, time; rows grouped by research cycle; a run on the
   deterministic path says "No model call was made"). Right: the report once the run is `completed`. `failed` shows
   "Run failed (technical)" and no result; `cancelled` shows the steps received and no report.
@@ -159,11 +191,18 @@ file with `create_app().openapi()`, so a schema change without a regenerated fil
   delta, the pair label (`independent` / `correction_table_only`) and the comparison reason; a dated list of the
   filings involved (original, revised, evidence filings, the `as_of` cutoff), ordered by the date strings; the cause
   label, summary and each claim with its quote, support label and cited evidence; the evidence list (section,
-  locator, excerpt, SEC link, sha256); limitations, missing evidence and the stop reason; counters, cost, duration
-  and versions; "Download JSON" (the report as received).
+  locator, excerpt, SEC link, sha256); limitations, missing evidence, removed claims with their reason and the stop
+  reason; counters, cost,
+  duration (labelled "Last attempt duration" when `resumed` is true: `duration_s` covers only the last invocation,
+  and no total is computed) and versions; "Download JSON" (the report as received).
+  When the status is not `confirmed_correction`, the cause block is titled "What the agent found" and its claims
+  are shown with their raw support labels as notes on the evidence, not as the cause of a correction; a missing
+  `revised` fact shows "not available" for its value, form, date and accession.
 - **`/benchmarks` (BenchmarksPage).** From `GET /benchmarks`: one row per run (strategy, n, correct, safe miss,
-  wrong, exact, cost, median duration), the case C gained over A, the ADR-001 threshold line, and fixed text: 38
-  unseen cases, one case is not a statistical claim, eval4 is now a seen set, link to `benchmarks/eval4/RESULTS.md`.
+  wrong, exact, cost, median duration; a `null` cost or duration, as for strategy A, is "not available", not 0), the
+  case C gained over A, the ADR-001 threshold line, and fixed text: 38
+  unseen cases, one case is not a statistical claim, eval4 is now a seen set, link to `benchmarks/eval4/RESULTS.md` in
+  the repository (`lib/links.ts`).
 
 ### Data flow
 
@@ -172,6 +211,19 @@ TanStack Query holds the catalog, the run, the report and the benchmark summary.
 appends `step` events in `seq` order (a repeated `seq` is ignored), and on `end` stores the final run in the query
 cache and closes the source, so the browser does not reconnect to a finished stream. Reconnecting and
 `Last-Event-ID` are the browser's own behaviour. A replay goes through the same hook: its events arrive at once.
+The stream carries steps and, only at its end, the run. So while a run is `queued` or `running` the page also
+refetches `GET /investigations/{id}` every 2 s and shows the execution status, `attempts` and `cancel_requested`
+from that answer; it never infers "running" from the arrival of a step. Polling stops at a final status.
+
+The connection has its own states, shown apart from any result: "connecting", "live", "reconnecting" (the browser
+retries by itself, also after the server closes a stream at `SSE_MAX_DURATION_S`; the steps received stay on the
+page) and "updates unavailable" when the source closes for good (for example a 404 on the stream): then the page
+refetches the run once and offers "Retry". A report request that answers 409 (not finished yet) is retried after
+the next status read; any other report error shows "Report unavailable" with "Retry", and never a result. Leaving
+the page or moving to another run closes the source.
+
+What the graph shows (visited nodes and edges, the last finished node, the cycle count) is one pure function of the
+event list, `graphState(events)`, in `lib/graph.ts`; the React Flow component only draws its result.
 
 ### Rules of display
 
@@ -195,7 +247,7 @@ cases; the app is static files).
 | 8. Deterministic decision | No UI code computes or changes a status; badges are a lookup from the API's value |
 | 9. The model only explains | The UI shows cause labels as returned, with the `quoted` label saying that support is not checked; no model text is requested beyond the report |
 | 10. `as_of` inclusive | The UI sends only a `case_id`; it filters nothing by date and shows the cutoff from the case inputs |
-| 11. Status set | `lib/labels.ts` is typed by the generated `ResultStatus` union: a missing or extra status fails the type check; execution status is shown separately |
+| 11. Status set | `lib/labels.ts` is typed by the generated status union, taken from the property (`components["schemas"]["Report"]["status"]`; OpenAPI inlines the enum and has no `ResultStatus` component), likewise the execution status and the cause label: a missing or extra value fails the type check; execution status is shown separately |
 | 13. English | All UI text, code comments and docs are English |
 | Golden separation | Test fixtures are `datasets/demo/` and `benchmarks/eval4/summary.json` (public inputs and published scores); no frontend file reads a `golden*.json` or anything under an eval's `results/` or `logs/` |
 | `api/` imports no pipeline | The new response models are declared in `api/schemas.py`; the import test stays |
@@ -214,19 +266,32 @@ No fresh eval is run for this spec: it changes no answer.
 ### Phase 1: Typed report and `openapi.json` (backend)
 - 1.1 The response models in `api/schemas.py`; `Report`, `RunEventOut` and the benchmarks route use them.
 - 1.2 `regops openapi`; commit `frontend/openapi.json`.
-- Tests: every recorded replay's report validates and is returned unchanged (response JSON equals the stored
-  report); the agent-graph reports still validate; the benchmark summary validates and keeps its other keys;
-  negatives: an unknown key inside `comparison`, a claim without `statement`; the committed `openapi.json` equals
-  the app's schema; `api/` still imports no pipeline module.
+- Tests: for each of the six recorded replays the response JSON of the report route equals the stored report (P02
+  has the one claim with `quote_check` and `rejected_quote`; the other claims get no such keys); the agent-graph
+  reports validate and round-trip through the route, for these scenarios of `tests/test_agent_graph.py`: the
+  deterministic path, a confirmed run, a claim removed for a bad citation, a claim with a rejected quote, a claim
+  without a quote, a run stopped by its budget before the report step (the incomplete `sample_report` and the
+  empty-counter event fixtures of `tests/test_api.py` are brought to the real shapes, the models are not loosened);
+  `RunEventOut`, `Counters` and `InvestigationOut` are in `components.schemas`; `schema()` works with
+  `COOKIE_SECRET`, `DATABASE_URL` and `REDIS_URL` unset; the
+  benchmarks test moves from its stub body to the real `benchmarks/eval4/summary.json`, which validates and keeps
+  its other keys; negatives: an unknown key inside `comparison`, a claim without `statement`, a benchmark file of
+  another shape gives 500 in the error shape; the committed `openapi.json` equals the app's schema; `api/` still
+  imports no pipeline module.
 
 ### Phase 2: Frontend scaffold
 - 2.1 `frontend/` with Vite, React, TypeScript strict, Tailwind, the first shadcn/ui components, React Router (three
   routes and a not-found page), TanStack Query, the generated `schema.d.ts` and the typed client, the dev proxy,
   ESLint, Prettier, Vitest, MSW with the fixtures; the app shell with navigation and the footer cookie line.
+  Direct dependencies this brings beside those named in Q4: `@vitejs/plugin-react`, `@tailwindcss/vite`, `clsx`,
+  `tailwind-merge`, `class-variance-authority`, `lucide-react`, the `@radix-ui/*` packages of the copied
+  components, `jsdom`, `typescript-eslint`, `@playwright/test`; anything else is asked for first.
 - 2.2 `lib/labels.ts`, `lib/money.ts`, `lib/sec.ts`.
 - 2.3 CI job `frontend` (Node 24, pnpm frozen lockfile, `pnpm gen:api` leaves no diff, lint, type check, Vitest,
-  build); `frontend/AGENTS.md`; `.gitignore` for `node_modules/`, `dist/` and Playwright output.
-- Tests: every `ResultStatus`, execution status and cause label has a label; money: grouping, a negative value, a
+  build; the Chromium install and the Playwright step join it in Phase 7.1); `frontend/AGENTS.md`; `.gitignore` for
+  `node_modules/`, `dist/` and Playwright output.
+- Tests: every result status, execution status and cause label of the generated types has a label; money: grouping, a
+  negative value, a
   value above 2^53 and one with decimals are formatted exactly, `null` gives "not available"; negatives: a
   non-numeric string is shown as it is and never as `NaN`, a non-SEC URL gives no link.
 
@@ -234,14 +299,26 @@ No fresh eval is run for this spec: it changes no answer.
 - Catalog cards, "Open replay", "Run live", "Your runs".
 - Tests (MSW): six cards with their inputs; a case without a replay has no replay link; "Run live" sends one `POST`
   with an `Idempotency-Key` and navigates to the run; negatives: 429 and 503 show the API message and no
-  navigation; a double click sends one request; an empty history shows the empty state.
+  navigation; a double click sends one request; "Try again" after a network error sends the same key, and a 200 with
+  the first
+  run navigates to it; an empty history shows the empty state.
 
 ### Phase 4: Run page, events and graph
-- 4.1 `useRunEvents` behind a small `EventSource` seam (a fake source in Vitest).
-- 4.2 Step list, React Flow graph, header, cancel.
-- Tests: E65 shows 11 steps in order, two research cycles and the agent path; N01_TRAP shows the deterministic
-  branch and "No model call was made"; a repeated `seq` adds no row; `end` closes the source; a `running` run shows
-  the current node and "Cancel", which sends one `POST .../cancel`; negatives: `failed` shows "Run failed
+- 4.1 First, a throwaway Playwright check that `page.route` intercepts an `EventSource` request and that the
+  reconnect carries `Last-Event-ID`. If it does not, the browser tests serve the events route from a small SSE stub
+  server started by the Playwright config, and `page.route` mocks the rest; the result is recorded in the Changelog.
+- 4.2 `useRunEvents` behind a small `EventSource` seam (a fake source in Vitest); `graphState`.
+- 4.3 Step list, React Flow graph, header, cancel. React Flow does not lay out in jsdom, so Vitest tests
+  `graphState` and the step list, and the drawn graph is checked in the browser tests of Phase 7.
+- Tests: E65 shows 11 steps in order; `graphState` gives two research cycles and the agent path for E65 and the
+  deterministic branch for N01_TRAP, whose page says "No model call was made"; `graphState` of a running run marks
+  the last finished node and no later one; a repeated `seq` adds no row; `end` closes the source; a `queued` run with
+  no events
+  turns `running` and then `completed` from the polled run, not from the steps; a `running` run shows the "running"
+  indicator and "Cancel"; cancel of a queued run shows `cancelled` with no steps and no report request; cancel of
+  a running run shows "Cancellation requested" until `end`; a 409 on cancel refetches the run; the source is closed
+  on leaving the page; a stream closed for good shows "updates unavailable" and keeps the steps; negatives: `failed`
+  shows "Run failed
   (technical)" with no result badge and no report request; an unknown id shows not-found and opens no stream; an
   unknown node name or summary shape is shown as plain text without a crash.
 
@@ -249,19 +326,24 @@ No fresh eval is run for this spec: it changes no answer.
 - Tests: E65 shows 264,000 and 1,699,000 and the delta 1,435,000 from the report strings, both accessions linked to
   SEC, the cause label `quoted` with its caveat, three claims with their quotes, five evidence items; P01_PRE
   (`insufficient_evidence`) shows the stop reason and no cause presented as a finding; N01_TRAP shows the comparison
-  reason and "not available" for the delta; "Download JSON" gives the report as received; negatives: a claim with a
+  reason and "not available" for the delta, while N01 (delta `"0"`) shows 0; P01_PRE shows "not available" for the
+  revised value and its claim under "What the agent found"; a resumed report labels its duration "Last attempt
+  duration"; a report with a removed claim shows it with its reason; a report 409 is retried and a 500 shows
+  "Report unavailable"; "Download JSON" gives the report as received; negatives: the P02 claim with a
   rejected quote is labelled `cited_unverified`, an excerpt containing HTML is shown as text.
 
 ### Phase 6: Benchmarks page
 - Tests: the table shows the counts of `summary.json` for A, B and C runs; the E65 gain and the caveat text are
-  shown; negative: a 404 from the API shows "No published benchmark".
+  shown; strategy A's cost shows "not available"; negative: a 404 from the API shows "No published benchmark".
 
 ### Phase 7: Browser tests, manual check, close
-- 7.1 The Playwright tests of Q6 against `pnpm preview` with `page.route`; the Playwright step in the CI job.
+- 7.1 The Playwright tests of Q6 against `pnpm preview` with `page.route` (and the SSE stub if 4.1 needed it),
+  including the drawn graph for E65 and N01_TRAP; in the CI job, `playwright install --with-deps chromium` and the
+  Playwright step.
 - 7.2 Manual check on the real stack, recorded in this spec: Docker services, `alembic upgrade head`,
   `regops demo seed`, `regops serve`, `pnpm dev`, each of the six replays opened, the history and benchmarks pages.
-  One live run from the UI with cancel of a second one (Ask First: live SEC and model; the case and the cost ceiling
-  are named in the request).
+  Then, after approval, `regops worker` and one live run from the UI with cancel of a second one (Ask First: live
+  SEC and model; both cases and their combined cost ceiling are named in the request).
 - 7.3 `AGENTS.md` (Task Router row, commands, validation, architecture), `README.md`, `PRODUCT.md` status notes for
   the departures decided here (shown to the product owner first), the spec to `implemented/`.
 
@@ -275,7 +357,7 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
 | A failed or cancelled run is shown like a negative finding | High | false "no correction" | A result badge is rendered only from `result_status`; `failed` has its own text and no report request; tests | None known |
 | A number is changed on the way to the screen (float rounding, a missing value shown as 0) | High | wrong value or delta | String-only formatting; tests with a value above 2^53 and with `null`; no arithmetic in the UI | None known |
 | A label says more than the status (a `quoted` cause read as verified, `confirmed_correction` read as a formal restatement) | Medium | overstated finding | The Q5 wording; the raw status beside every label; the `quoted` caveat is part of the label | A reader may still skip the caveat |
-| A replay is taken for a live result | Medium | none (trust) | The "Replay" badge with the recorded date and model on the run page and on the card link | None known |
+| A replay is taken for a live result | Medium | none (trust) | The "Replay" badge with the recorded date and model on the run page (the catalog has neither, so the card only says "Open replay") | None known |
 | Text from a filing or the model runs as markup or leads to a foreign site | Medium | none (security) | Plain-text rendering, no `dangerouslySetInnerHTML` (lint rule); links only to `https://www.sec.gov/` | None known |
 | The generated types drift from the API | Medium | any (a field read from the wrong place) | `openapi.json` equality test in `pytest`; `pnpm gen:api` must leave no diff in CI | The free `summary` object of an event is not typed |
 | The mocked browser tests pass while the real API or SSE is broken | Medium | none (availability) | The API has its own tests (SPEC-005); the manual check of 7.2 on the real stack | Not repeated in CI (Q6) |
@@ -284,8 +366,9 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
 ## Done Criteria
 
 - From `backend/`: `uv run pytest -q` green with PostgreSQL and Redis (state skips), `ruff check`, `ruff format
-  --check`, `mypy` clean; the offline replay of the seen cases is not re-recorded because no pipeline or agent file
-  changed (checked with `git diff --stat main -- backend/app/pipeline backend/app/agent`, which must be empty).
+  --check`, `mypy` clean, and the offline replay and `regops evaluate` of the Validation Commands run with a scratch
+  `--results-dir` and `--out`, scores unchanged; `git diff --stat main -- backend/app/pipeline backend/app/agent`
+  is empty.
 - From `frontend/`: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm e2e` green; the CI job
   `frontend` green.
 - The manual check of Phase 7.2 is recorded with its date: six replays, the history, the benchmarks page, one live
@@ -306,3 +389,17 @@ Each phase ends with the backend suite green (`pytest`, `ruff`, `mypy`) and, fro
 - Q1–Q7 resolved with the product owner; Open Questions block removed
 - Design written (pages, typed report at the API boundary, phases, risks); the SSE resume test moved from Vitest to
   Playwright because reconnecting is the browser's own behaviour; status Ready
+- Readiness audit (`pre-implement-spec`): 2 High, 5 Medium, 5 Low, all fixed here. Event models declared in
+  OpenAPI; the report route returns only stored fields; the benchmarks test uses the real summary; an early check
+  of `EventSource` under Playwright with an SSE stub as the fallback; graph state as a pure function tested in
+  Vitest, the drawn graph in the browser tests; no guessed "current node"; the Replay badge only on the run page;
+  direct dependencies, the repository link, fixture access and the Chromium install named
+- Cross-check by Codex (independent readiness review; its concrete numbers for the six replays matched the spec):
+  5 High, 6 Medium, 2 Low, verified against the code and fixed here; the `unknown` cause label changed from
+  "Cause not disclosed" to "Cause unknown" with the product owner's approval (Q5). Schema export through a helper with
+  placeholder settings (`create_app`
+  needs settings CI does not have); status types taken from the generated property; separate kept and removed
+  claim models with graph-built test reports; the run polled while live; connection and report error states;
+  cancel transitions; one idempotency key per start attempt, reused on a network retry; typed fixture-to-response
+  adapters; resumed duration labelled; claims of a non-confirmed report shown as notes; the worker in the manual
+  check; the full Validation Commands in Done Criteria
