@@ -1,0 +1,563 @@
+{
+  "run": {
+    "id": "055859f9-07cc-4771-9f51-2312ab9b13a8",
+    "case_id": "P01_FILED",
+    "inputs": {
+      "cik": "0001820875",
+      "unit": "USD",
+      "as_of": "2025-04-07",
+      "period": {
+        "end": "2024-09-30",
+        "kind": "instant",
+        "start": null
+      },
+      "case_id": "P01_FILED",
+      "base_case": "P01",
+      "deviation": "Spec as_of 2025-04-04 precedes the SEC filing date (2025-04-07) of the 8-K Item 4.02 and 10-K per submissions metadata; this variant uses the metadata filing date. P01 with the spec as_of is still run unchanged.",
+      "concept_hint": "accrued liabilities"
+    },
+    "execution_status": "completed",
+    "attempts": 1,
+    "report": {
+      "goal": "explain_only",
+      "agent": {
+        "cycles": 3,
+        "cost_usd": "0.01593900",
+        "findings": [
+          {
+            "tool": "get_evidence",
+            "cycle": 3,
+            "evidence_id": "ev-75e999f540"
+          }
+        ],
+        "tool_log": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "restated",
+                "accrued liabilities",
+                "Note 21"
+              ],
+              "top_k": 5,
+              "document": "cxappinc_10k.htm",
+              "accession": "0001829126-25-002438"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "NOTE 8",
+                "Accrued liabilities consisted",
+                "as of September 30, 2024"
+              ],
+              "top_k": 5,
+              "document": "cxappinc_10k.htm",
+              "accession": "0001829126-25-002438"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 814,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                },
+                {
+                  "block": 817,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                },
+                {
+                  "block": 619,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "cycle": 3,
+            "error": null
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 17310,
+        "prices_known": true,
+        "sec_requests": 0,
+        "output_tokens": 657,
+        "model_calls_made": true
+      },
+      "as_of": "2025-04-07",
+      "cause": {
+        "note": null,
+        "label": "quoted",
+        "claims": [
+          {
+            "quote": "The Company should have established a liability at inception of the Stock Purchase Agreement and relieved such liability in October 2024 when the shares were issued to the lender.",
+            "support": "quoted",
+            "statement": "The 2024 restatement explains that the company should have recorded a liability at inception of the Stock Purchase Agreement and later relieved it when the shares were issued to the lender, which is the disclosed basis for the corrected accrued liabilities presentation.",
+            "evidence_ids": [
+              "ev-75e999f540"
+            ]
+          },
+          {
+            "quote": "As of September 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | Accrued liabilities 1,666 - 359 2,025",
+            "support": "quoted",
+            "statement": "The restated September 30, 2024 balance sheet shows accrued liabilities increased from the previously reported amount to the restated amount, consistent with the correction identified in the comparison.",
+            "evidence_ids": [
+              "ev-42c69135dd"
+            ]
+          },
+          {
+            "quote": "the previously reported unaudited consolidated financial information for the three and six months ended June 30, 2024, and the three and nine months ended September 30, 2024 are required to be restated.",
+            "support": "quoted",
+            "statement": "The interim restatement tables state that the impacted quarterly financial information for June 30, 2024 and September 30, 2024 was restated, supporting that the September 30, 2024 balance sheet figures were revised in Note 21.",
+            "evidence_ids": [
+              "ev-245ce306a1"
+            ]
+          }
+        ],
+        "summary": "",
+        "removed_claims": [],
+        "missing_evidence": [
+          "A specific disclosure naming the exact balance-sheet line item correction as a reclassification from accrued liabilities to accounts payable and accrued liabilities current.",
+          "A direct narrative explanation tying the accrued liabilities adjustment specifically to the stock purchase agreement liability rather than the broader restatement context."
+        ],
+        "model_limitations": [
+          "The cause for the line-item correction is only partially disclosed in the evidence; the filing identifies the stock purchase agreement liability issue, but not an explicit line-item mapping explanation for the revised balance-sheet caption."
+        ]
+      },
+      "run_id": "055859f9-07cc-4771-9f51-2312ab9b13a8",
+      "status": "confirmed_correction",
+      "case_id": "P01_FILED",
+      "resumed": false,
+      "routing": "adaptive_agent",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "Nine Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | Operating activities | Net loss ( 15,430 ( 283 ( 359 ( 16,072 | Change in operating assets and liabilities: | Accrued liabilities 214 - 359 573 | Adjustments to reconcile net loss to net cash used in operating activities | Amortization of debt discount and deferred financing cost 678 310 - 988 | Accrued interest expense on promissory note and convertible debt 340 ( 44 - 296 | Change in fair value of derivative liability 3,575 17 - 3,592 | Net cash used in operating activities ( 4,629 - - ( 4,629",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=832;char=338414",
+          "section": "10-K table block 832",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-ef39ab3315"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "As of September 30, 2024 | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | Accrued liabilities 1,666 - 359 2,025 | Contract to issue common stock - 130 - 130 | Convertible debt 3,539 153 - 3,692 | Total Liabilities 17,300 283 359 17,942 | Stockholders’ Equity | Accumulated deficit ( 73,231 ( 283 ( 359 ( 73,873 | Total Stockholders’ Equity 14,275 ( 283 ( 359 13,633 | Total Liabilities and Stockholders’ Equity 31,575 - - 31,575",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=817;char=337482",
+          "section": "10-K table block 817",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-42c69135dd"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "NOTE 21 – Restatement of Quarterly Financial Information (Unaudited) As further described in Note 1, the previously reported unaudited consolidated financial information for the three and six months ended June 30, 2024, and the three and nine months ended September 30, 2024 are required to be restated. The as-restated interim financial information for each relevant period is included in the tables that follow. As part of the restatement, the Company recorded adjustments to correct the misstatements in the impacted interim periods. Consolidated Balance Sheets The following unaudited consolidated balance sheet tables present the impacts of the restatement adjustments as of the periods ended June 30, 2024, and September 30, 2024.",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=814;char=336725",
+          "section": "10-K text block 814",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-245ce306a1"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "Three Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | General and administrative 1,927 - 359 2,826 | Total Operating Expenses 4,851 - 359 2,826 | Interest income (expense), net ( 312 ( 4 - ( 316 | Change in fair value of derivative liability ( 1,052 ( 67 - ( 1,119 | Total Other Income (Expense) ( 1,825 ( 71 - ( 1,896 | Net Loss, before tax ( 5,151 ( 71 ( 359 ( 5,581 | Net Loss ( 5,004 ( 71 ( 359 ( 5,434 | Comprehensive Loss ( 5,046 ( 71 ( 359 ( 5,476 | Basic and diluted net loss per share, Class A common stock ( 0.32 - ( 0.02 ( 0.34",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=822;char=337837",
+          "section": "10-K table block 822",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-3b6b21542f"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "Nine Months Ended September 30, 2024, | (in thousands) As Previously Reported Adjustments to Debt Adjustments to Accrued Legal Fees As Restated | General and administrative 5,384 - 359 5,743 | Total Operating Expenses 14,992 - 359 15,351 | Interest income (expense), net ( 1,258 ( 266 - ( 1,524 | Change in fair value of derivative liability ( 3,575 ( 17 - ( 3,592 | Total Other Income (Expense) ( 5,380 ( 283 - ( 5,663 | Net Loss, before tax ( 15,943 ( 283 ( 359 ( 16,585 | Net Loss ( 15,430 ( 283 ( 359 ( 16,072 | Comprehensive Loss ( 15,396 ( 283 ( 359 ( 16,038 | Basic and diluted net loss per share, Class A common stock ( 1.00 ( 0.02 ( 0.02 ( 1.04",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=823;char=337850",
+          "section": "10-K table block 823",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-d02bd20536"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912625002438/cxappinc_10k.htm",
+          "text": "The Company should have established a liability at inception of the Stock Purchase Agreement and relieved such liability in October 2024 when the shares were issued to the lender. Accordingly, the Company has restated its previously issued unaudited consolidated financial statements as of and for the periods ended June 30, 2024 and September 30, 2024. The Company has also restated impacted amounts within the notes to the consolidated financial statements, as applicable. The restated unaudited consolidated financial information is disclosed in Note 21, Quarterly Financial Information (Unaudited). Amounts included in the previously issued consolidated financial statements for the period March 15, 2023 to December 31, 2023 (Successor) and for period January 1, 2023 to March 14, 2023 (Predecessor) and were not impacted.",
+          "filed": "2025-04-07",
+          "sha256": "33a3d6e2cdcaef9c42de993f11c6d77d4f04831a27b17b05cff996ee5ebb620c",
+          "locator": "cxappinc_10k.htm#block=619;char=242093",
+          "section": "10-K text block 619",
+          "accession": "0001829126-25-002438",
+          "evidence_id": "ev-75e999f540"
+        }
+      ],
+      "run_mode": "live",
+      "strategy": "adaptive_agent",
+      "versions": {
+        "graph": "spec-003-v1",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "prompt": "agent-v4",
+        "model_label": "live"
+      },
+      "comparison": {
+        "delta": "359000",
+        "reason": "values differ for comparable context; cause not yet confirmed; mapping us-gaap:AccruedLiabilitiesCurrent -> us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent verified: 0001829126-25-002438 tags us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} as previously reported = 1666000, equal to us-gaap:AccruedLiabilitiesCurrent{'srt:StatementScenarioAxis': 'cxai:SuccessorMember'} in original filing 0001829126-24-007426",
+        "status": "candidate_discrepancy",
+        "revised": {
+          "form": "10-K",
+          "filed": "2025-04-07",
+          "value": "2025000",
+          "concept": "us-gaap:AccountsPayableAndAccruedLiabilitiesCurrent",
+          "accession": "0001829126-25-002438"
+        },
+        "original": {
+          "form": "10-Q",
+          "filed": "2024-11-12",
+          "value": "1666000",
+          "concept": "us-gaap:AccruedLiabilitiesCurrent",
+          "accession": "0001829126-24-007426"
+        },
+        "pair_label": "independent"
+      },
+      "duration_s": 9.955,
+      "limitations": [],
+      "stop_detail": "2 cycles without a new evidence id",
+      "stop_reason": "no_progress",
+      "comparison_id": "P01_FILED:0001829126-24-007426->0001829126-25-002438",
+      "routing_reason": "find the cause",
+      "baseline_status": "confirmed_correction",
+      "as_of_convention": "sec_filing_date_inclusive",
+      "status_changed_by": null,
+      "confirming_evidence_ids": [
+        "ev-ef39ab3315",
+        "ev-42c69135dd",
+        "ev-3b6b21542f",
+        "ev-d02bd20536"
+      ]
+    },
+    "result_status": "confirmed_correction",
+    "cost_usd": "0.015939",
+    "model_label": "live",
+    "created_at": "2026-12-11T09:42:52.468893+00:00",
+    "started_at": "2026-12-11T09:42:52.505652+00:00",
+    "finished_at": "2026-12-11T09:43:02.555567+00:00"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "baseline",
+      "summary": {
+        "filings": 285,
+        "evidence": 12,
+        "baseline_status": "confirmed_correction"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:42:54.132570+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "route",
+      "summary": {
+        "goal": "explain_only",
+        "routing": "adaptive_agent",
+        "routing_reason": "find the cause"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:42:54.143543+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0029385",
+        "tool_calls": 0,
+        "input_tokens": 3570,
+        "sec_requests": 0,
+        "output_tokens": 58
+      },
+      "created_at": "2026-12-11T09:42:56.192456+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "restated",
+                "accrued liabilities",
+                "Note 21"
+              ],
+              "top_k": 5,
+              "document": "cxappinc_10k.htm",
+              "accession": "0001829126-25-002438"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0029385",
+        "tool_calls": 1,
+        "input_tokens": 3570,
+        "sec_requests": 0,
+        "output_tokens": 58
+      },
+      "created_at": "2026-12-11T09:42:56.431829+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0029385",
+        "tool_calls": 1,
+        "input_tokens": 3570,
+        "sec_requests": 0,
+        "output_tokens": 58
+      },
+      "created_at": "2026-12-11T09:42:56.436244+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.0065835",
+        "tool_calls": 1,
+        "input_tokens": 8034,
+        "sec_requests": 0,
+        "output_tokens": 124
+      },
+      "created_at": "2026-12-11T09:42:57.735200+00:00"
+    },
+    {
+      "seq": 7,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "NOTE 8",
+                "Accrued liabilities consisted",
+                "as of September 30, 2024"
+              ],
+              "top_k": 5,
+              "document": "cxappinc_10k.htm",
+              "accession": "0001829126-25-002438"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.0065835",
+        "tool_calls": 2,
+        "input_tokens": 8034,
+        "sec_requests": 0,
+        "output_tokens": 124
+      },
+      "created_at": "2026-12-11T09:42:57.757261+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.0065835",
+        "tool_calls": 2,
+        "input_tokens": 8034,
+        "sec_requests": 0,
+        "output_tokens": 124
+      },
+      "created_at": "2026-12-11T09:42:57.762047+00:00"
+    },
+    {
+      "seq": 9,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "get_evidence"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01081875",
+        "tool_calls": 2,
+        "input_tokens": 13087,
+        "sec_requests": 0,
+        "output_tokens": 223
+      },
+      "created_at": "2026-12-11T09:42:58.918027+00:00"
+    },
+    {
+      "seq": 10,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 814,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                },
+                {
+                  "block": 817,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                },
+                {
+                  "block": 619,
+                  "document": "cxappinc_10k.htm",
+                  "accession": "0001829126-25-002438"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": [
+          "ev-75e999f540"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01081875",
+        "tool_calls": 3,
+        "input_tokens": 13087,
+        "sec_requests": 0,
+        "output_tokens": 223
+      },
+      "created_at": "2026-12-11T09:42:58.927432+00:00"
+    },
+    {
+      "seq": 11,
+      "node": "verify",
+      "summary": {
+        "status": null,
+        "stop_reason": "no_progress",
+        "status_changed_by": null,
+        "confirming_evidence_ids": null
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01081875",
+        "tool_calls": 3,
+        "input_tokens": 13087,
+        "sec_requests": 0,
+        "output_tokens": 223
+      },
+      "created_at": "2026-12-11T09:42:58.938226+00:00"
+    },
+    {
+      "seq": 12,
+      "node": "report",
+      "summary": {},
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01593900",
+        "tool_calls": 3,
+        "input_tokens": 17310,
+        "sec_requests": 0,
+        "output_tokens": 657
+      },
+      "created_at": "2026-12-11T09:43:02.528098+00:00"
+    },
+    {
+      "seq": 13,
+      "node": "final_gate",
+      "summary": {
+        "cause_label": "quoted",
+        "claims_kept": 3
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01593900",
+        "tool_calls": 3,
+        "input_tokens": 17310,
+        "sec_requests": 0,
+        "output_tokens": 657
+      },
+      "created_at": "2026-12-11T09:43:02.534421+00:00"
+    },
+    {
+      "seq": 14,
+      "node": "persist",
+      "summary": {
+        "status": "confirmed_correction",
+        "routing": "adaptive_agent",
+        "baseline_status": "confirmed_correction"
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01593900",
+        "tool_calls": 3,
+        "input_tokens": 17310,
+        "sec_requests": 0,
+        "output_tokens": 657
+      },
+      "created_at": "2026-12-11T09:43:02.543194+00:00"
+    }
+  ]
+}

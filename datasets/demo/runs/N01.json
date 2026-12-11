@@ -1,0 +1,169 @@
+{
+  "run": {
+    "id": "053408ec-3b2a-4d8d-902b-e37822a67222",
+    "case_id": "N01",
+    "inputs": {
+      "cik": "0000320193",
+      "unit": "USD",
+      "as_of": "2025-11-01",
+      "period": {
+        "end": "2024-09-28",
+        "kind": "duration",
+        "start": "2023-10-01"
+      },
+      "case_id": "N01",
+      "concept_hint": "total net sales"
+    },
+    "execution_status": "completed",
+    "attempts": 1,
+    "report": {
+      "goal": "none",
+      "agent": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "findings": [],
+        "tool_log": [],
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "prices_known": true,
+        "sec_requests": 0,
+        "output_tokens": 0,
+        "model_calls_made": false
+      },
+      "as_of": "2025-11-01",
+      "cause": {
+        "note": null,
+        "label": "unknown",
+        "claims": [],
+        "summary": null,
+        "removed_claims": [],
+        "missing_evidence": [],
+        "model_limitations": []
+      },
+      "run_id": "053408ec-3b2a-4d8d-902b-e37822a67222",
+      "status": "no_correction_found",
+      "case_id": "N01",
+      "resumed": false,
+      "routing": "deterministic",
+      "evidence": [],
+      "run_mode": "live",
+      "strategy": "deterministic",
+      "versions": {
+        "graph": "spec-003-v1",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "prompt": "agent-v4",
+        "model_label": "live"
+      },
+      "comparison": {
+        "delta": "0",
+        "reason": "values identical for comparable context",
+        "status": "no_correction_found",
+        "revised": {
+          "form": "10-K",
+          "filed": "2025-10-31",
+          "value": "391035000000",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000320193-25-000079"
+        },
+        "original": {
+          "form": "10-K",
+          "filed": "2024-11-01",
+          "value": "391035000000",
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000320193-24-000123"
+        },
+        "pair_label": "independent"
+      },
+      "duration_s": 0.487,
+      "limitations": [],
+      "stop_detail": "no_correction_found",
+      "stop_reason": "deterministic_path",
+      "comparison_id": "N01:0000320193-24-000123->0000320193-25-000079",
+      "routing_reason": "baseline no_correction_found: new passages cannot change it; no model call",
+      "baseline_status": "no_correction_found",
+      "as_of_convention": "sec_filing_date_inclusive",
+      "status_changed_by": null,
+      "confirming_evidence_ids": []
+    },
+    "result_status": "no_correction_found",
+    "cost_usd": "0.000000",
+    "model_label": "live",
+    "created_at": "2026-12-11T09:42:52.566073+00:00",
+    "started_at": "2026-12-11T09:43:32.778073+00:00",
+    "finished_at": "2026-12-11T09:43:33.304161+00:00"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "baseline",
+      "summary": {
+        "filings": 1001,
+        "evidence": 12,
+        "baseline_status": "no_correction_found"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:33.282030+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "route",
+      "summary": {
+        "goal": "none",
+        "routing": "deterministic",
+        "stop_reason": "deterministic_path",
+        "routing_reason": "baseline no_correction_found: new passages cannot change it; no model call"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:33.289070+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "final_gate",
+      "summary": {
+        "cause_label": "unknown",
+        "claims_kept": 0
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:33.291589+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "persist",
+      "summary": {
+        "status": "no_correction_found",
+        "routing": "deterministic",
+        "baseline_status": "no_correction_found"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:33.295556+00:00"
+    }
+  ]
+}

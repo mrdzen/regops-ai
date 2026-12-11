@@ -331,7 +331,7 @@ No fresh eval is run for this spec: it changes no answer.
 | 4 | Done 2026-12-11: app factory, error shape, visitor cookie, Redis rate limit, idempotency, routes (health, demo cases, investigations, report, benchmarks), `regops serve`; 17 API tests on PostgreSQL and Redis |
 | 5 | Done 2026-12-11: `run_agent(on_step=...)` over `stream`, `services/runs.py` (claim, events, cancel, attempts), Celery app and task, `regops worker`; 5 stream tests, 11 worker tests including a real Celery worker on Redis |
 | 6 | Done 2026-12-11: `GET /{id}/events` (SSE, `Last-Event-ID`, polling, `end` event) and `POST /{id}/cancel`; 7 tests |
-| 7 | In progress: `regops demo export` / `seed` done (3 tests); the catalog list and the recording run wait for the product owner |
+| 7 | Done 2026-12-11: catalog of 6 cases, `regops demo export` / `seed`, 6 replays recorded live (total 0.0947 USD) |
 | 8 | Not started |
 
 ## Changelog
@@ -382,8 +382,8 @@ No fresh eval is run for this spec: it changes no answer.
 
 ### 2026-12-11 (Phase 5)
 - 5.1 checked on LangGraph 1.3.1: with `stream_mode=["updates", "checkpoints"]` each node's update arrives as
-  `("updates", {node: update})` followed by `("checkpoints", {..., "metadata": {"step": n}})`; steps start at 0
-  (`baseline`) and continue across a resume. `run_agent` pairs the two and calls `on_step(step, node, update)`;
+  `("updates", {node: update})` followed by `("checkpoints", {..., "metadata": {"step": n}})`; the first node (`baseline`)
+  is step 1, and steps continue across a resume. `run_agent` pairs the two and calls `on_step(step, node, update)`;
   `on_step` needs a checkpointer (event numbers are checkpoint steps). Returning `False` raises `RunCancelled`
   between nodes. The CLI path (`on_step=None`) still calls `invoke`; offline replay of all 107 seen cases (strategy
   A and the scripted agent) is unchanged.
@@ -415,3 +415,17 @@ No fresh eval is run for this spec: it changes no answer.
   through the same routes, is in no visitor's history, and cannot be cancelled.
 - Waiting for the product owner: the case list of `datasets/demo/catalog.json` and the live recording run (Ask First:
   live SEC and model, with a cost ceiling).
+
+### 2026-12-11 (Phase 7)
+- The product owner approved the catalog (P01_FILED, P01_PRE, P02, E65, N01, N01_TRAP; inputs copied verbatim from
+  `cases.json` and `benchmarks/eval4/cases_eval4.json`, checked by a test) and a recording run with a 2 USD ceiling.
+  Each run's own limit is 0.20 USD and its counters survive a redelivery, so the worst case was 1.20 USD.
+- Recorded through the real path: `regops serve` + `regops worker`, six `POST`s, the events followed over SSE. All
+  six completed on the first attempt: P01_FILED, P02 and E65 `confirmed_correction` (E65 flipped by the agent from
+  `insufficient_evidence`, cause `quoted`), P01_PRE `insufficient_evidence`, N01 `no_correction_found`, N01_TRAP
+  `not_comparable`, the same statuses as the offline replays. Model cost 0.0947 USD in total; N01 and N01_TRAP made
+  no model call.
+- Found on the first (free) N01 run, before the recording: event counters carried the agent's internal
+  `started_at` clock reading; the worker now drops it. The N01 replay was recorded after the fix.
+- Exports are in `datasets/demo/runs/<case_id>.json`, linked from the catalog by `replay_run_id`; a test checks each
+  link, inputs and event order.

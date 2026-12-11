@@ -124,7 +124,7 @@ def execute(run_id: uuid.UUID, worker: Worker) -> str:
 
     def on_step(step: int, node: str, update: dict[str, Any]) -> bool:
         if update.get("counters"):
-            counters.update(_jsonable(update["counters"]))
+            counters.update(_jsonable({k: v for k, v in update["counters"].items() if k != "started_at"}))
         with worker.sessions() as s:
             s.execute(
                 insert(RunEvent)

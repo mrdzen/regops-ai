@@ -1,0 +1,721 @@
+{
+  "run": {
+    "id": "bc63c7ae-8085-48ae-819f-4e056a29b644",
+    "case_id": "P01_PRE",
+    "inputs": {
+      "cik": "0001820875",
+      "unit": "USD",
+      "as_of": "2025-04-02",
+      "period": {
+        "end": "2024-09-30",
+        "kind": "instant",
+        "start": null
+      },
+      "case_id": "P01_PRE",
+      "base_case": "P01",
+      "concept_hint": "accrued liabilities"
+    },
+    "execution_status": "completed",
+    "attempts": 1,
+    "report": {
+      "goal": "confirm_and_explain",
+      "agent": {
+        "cycles": 6,
+        "cost_usd": "0.02958225",
+        "findings": [
+          {
+            "tool": "get_evidence",
+            "cycle": 3,
+            "evidence_id": "ev-7d00bac3d5"
+          }
+        ],
+        "tool_log": [
+          {
+            "ok": true,
+            "args": {
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "get_financial_facts",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "restated",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "correction",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "prior period",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 127,
+                  "document": "cxappinc_10q.htm",
+                  "accession": "0001829126-24-007426"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "cycle": 3,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "Accrued liabilities consisted of",
+                "September 30, 2024",
+                "December 31, 2023"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 4,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "2024",
+                "thousand"
+              ],
+              "top_k": 8,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 5,
+            "error": null
+          }
+        ],
+        "tool_calls": 8,
+        "input_tokens": 35885,
+        "prices_known": true,
+        "sec_requests": 0,
+        "output_tokens": 593,
+        "model_calls_made": true
+      },
+      "as_of": "2025-04-02",
+      "cause": {
+        "note": null,
+        "label": "quoted",
+        "claims": [
+          {
+            "quote": "NOTE 8 – Accrued Liabilities Accrued liabilities consisted of the following (in thousands):",
+            "support": "quoted",
+            "statement": "The filing discloses that accrued liabilities are presented only as a note caption, but the visible excerpt does not include the line-item amounts needed to support a correction to the reported balance.",
+            "evidence_ids": [
+              "ev-7d00bac3d5"
+            ]
+          }
+        ],
+        "summary": "",
+        "removed_claims": [],
+        "missing_evidence": [
+          "The actual accrued liabilities table or line items for September 30, 2024",
+          "Any amended filing or restated note showing a revised accrued liabilities amount for the same period"
+        ],
+        "model_limitations": [
+          "Only one filing version of the fact is visible as of the cutoff, so no corrective basis is disclosed in the evidence."
+        ]
+      },
+      "run_id": "bc63c7ae-8085-48ae-819f-4e056a29b644",
+      "status": "insufficient_evidence",
+      "case_id": "P01_PRE",
+      "resumed": false,
+      "routing": "adaptive_agent",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1820875/000182912624007426/cxappinc_10q.htm",
+          "text": "Deferred revenues were approximately $ 2,338 thousand and $ 2,878 thousand at September 30, 2024 (Successor) and December 31, 2023 (Successor), respectively. The fair value of the deferred revenue approximates the services to be rendered. NOTE 8 – Accrued Liabilities Accrued liabilities consisted of the following (in thousands):",
+          "filed": "2024-11-12",
+          "sha256": "5af8d7a3eaf8babd141aefcecc27c8b39eae0a0879ff1b553186c98901cd5dea",
+          "locator": "cxappinc_10q.htm#block=127;char=60697",
+          "section": "10-Q text block 127",
+          "accession": "0001829126-24-007426",
+          "evidence_id": "ev-7d00bac3d5"
+        }
+      ],
+      "run_mode": "live",
+      "strategy": "adaptive_agent",
+      "versions": {
+        "graph": "spec-003-v1",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "prompt": "agent-v4",
+        "model_label": "live"
+      },
+      "comparison": {
+        "delta": null,
+        "reason": "only one filing version of the fact is visible as of the cutoff",
+        "status": "insufficient_evidence",
+        "revised": null,
+        "original": {
+          "form": "10-Q",
+          "filed": "2024-11-12",
+          "value": "1666000",
+          "concept": "us-gaap:AccruedLiabilitiesCurrentAndNoncurrent",
+          "accession": "0001829126-24-007426"
+        },
+        "pair_label": "n/a"
+      },
+      "duration_s": 10.565,
+      "limitations": [
+        "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+      ],
+      "stop_detail": "I couldn’t find any disclosed correction or restatement for accrued liabilities at 2024-09-30 in the visible filings, so the evidence remains insufficient.",
+      "stop_reason": "model_stopped",
+      "comparison_id": "P01_PRE:single-version",
+      "routing_reason": "baseline refused",
+      "baseline_status": "insufficient_evidence",
+      "as_of_convention": "sec_filing_date_inclusive",
+      "status_changed_by": null,
+      "confirming_evidence_ids": []
+    },
+    "result_status": "insufficient_evidence",
+    "cost_usd": "0.029582",
+    "model_label": "live",
+    "created_at": "2026-12-11T09:42:52.493625+00:00",
+    "started_at": "2026-12-11T09:43:02.570443+00:00",
+    "finished_at": "2026-12-11T09:43:13.171073+00:00"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "baseline",
+      "summary": {
+        "filings": 285,
+        "evidence": 4,
+        "baseline_status": "insufficient_evidence"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:03.151276+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "route",
+      "summary": {
+        "goal": "confirm_and_explain",
+        "routing": "adaptive_agent",
+        "routing_reason": "baseline refused"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:03.154255+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "get_financial_facts"
+        ]
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.002112",
+        "tool_calls": 0,
+        "input_tokens": 2642,
+        "sec_requests": 0,
+        "output_tokens": 29
+      },
+      "created_at": "2026-12-11T09:43:04.187303+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "get_financial_facts",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.002112",
+        "tool_calls": 1,
+        "input_tokens": 2642,
+        "sec_requests": 0,
+        "output_tokens": 29
+      },
+      "created_at": "2026-12-11T09:43:04.191369+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.002112",
+        "tool_calls": 1,
+        "input_tokens": 2642,
+        "sec_requests": 0,
+        "output_tokens": 29
+      },
+      "created_at": "2026-12-11T09:43:04.195163+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections",
+          "search_filing_sections",
+          "search_filing_sections",
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.005412",
+        "tool_calls": 1,
+        "input_tokens": 5770,
+        "sec_requests": 0,
+        "output_tokens": 241
+      },
+      "created_at": "2026-12-11T09:43:06.102953+00:00"
+    },
+    {
+      "seq": 7,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "restated",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "correction",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "prior period",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "September 30, 2024"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.005412",
+        "tool_calls": 5,
+        "input_tokens": 5770,
+        "sec_requests": 0,
+        "output_tokens": 241
+      },
+      "created_at": "2026-12-11T09:43:06.247553+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.005412",
+        "tool_calls": 5,
+        "input_tokens": 5770,
+        "sec_requests": 0,
+        "output_tokens": 241
+      },
+      "created_at": "2026-12-11T09:43:06.251913+00:00"
+    },
+    {
+      "seq": 9,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "get_evidence"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01025175",
+        "tool_calls": 5,
+        "input_tokens": 11953,
+        "sec_requests": 0,
+        "output_tokens": 286
+      },
+      "created_at": "2026-12-11T09:43:07.131243+00:00"
+    },
+    {
+      "seq": 10,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 127,
+                  "document": "cxappinc_10q.htm",
+                  "accession": "0001829126-24-007426"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": [
+          "ev-7d00bac3d5"
+        ]
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01025175",
+        "tool_calls": 6,
+        "input_tokens": 11953,
+        "sec_requests": 0,
+        "output_tokens": 286
+      },
+      "created_at": "2026-12-11T09:43:07.135504+00:00"
+    },
+    {
+      "seq": 11,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 3,
+        "cost_usd": "0.01025175",
+        "tool_calls": 6,
+        "input_tokens": 11953,
+        "sec_requests": 0,
+        "output_tokens": 286
+      },
+      "created_at": "2026-12-11T09:43:07.138319+00:00"
+    },
+    {
+      "seq": 12,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.01530225",
+        "tool_calls": 6,
+        "input_tokens": 18333,
+        "sec_requests": 0,
+        "output_tokens": 345
+      },
+      "created_at": "2026-12-11T09:43:08.244672+00:00"
+    },
+    {
+      "seq": 13,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "Accrued liabilities consisted of",
+                "September 30, 2024",
+                "December 31, 2023"
+              ],
+              "top_k": 5,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.01530225",
+        "tool_calls": 7,
+        "input_tokens": 18333,
+        "sec_requests": 0,
+        "output_tokens": 345
+      },
+      "created_at": "2026-12-11T09:43:08.252617+00:00"
+    },
+    {
+      "seq": 14,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 4,
+        "cost_usd": "0.01530225",
+        "tool_calls": 7,
+        "input_tokens": 18333,
+        "sec_requests": 0,
+        "output_tokens": 345
+      },
+      "created_at": "2026-12-11T09:43:08.255954+00:00"
+    },
+    {
+      "seq": 15,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 5,
+        "cost_usd": "0.02087850",
+        "tool_calls": 7,
+        "input_tokens": 25486,
+        "sec_requests": 0,
+        "output_tokens": 392
+      },
+      "created_at": "2026-12-11T09:43:09.819980+00:00"
+    },
+    {
+      "seq": 16,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "accrued liabilities",
+                "2024",
+                "thousand"
+              ],
+              "top_k": 8,
+              "accession": "0001829126-24-007426"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 5,
+        "cost_usd": "0.02087850",
+        "tool_calls": 8,
+        "input_tokens": 25486,
+        "sec_requests": 0,
+        "output_tokens": 392
+      },
+      "created_at": "2026-12-11T09:43:09.836454+00:00"
+    },
+    {
+      "seq": 17,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 5,
+        "cost_usd": "0.02087850",
+        "tool_calls": 8,
+        "input_tokens": 25486,
+        "sec_requests": 0,
+        "output_tokens": 392
+      },
+      "created_at": "2026-12-11T09:43:09.848197+00:00"
+    },
+    {
+      "seq": 18,
+      "node": "plan",
+      "summary": {
+        "stop_reason": "model_stopped",
+        "requested_tools": []
+      },
+      "counters": {
+        "cycles": 6,
+        "cost_usd": "0.02717025",
+        "tool_calls": 8,
+        "input_tokens": 33665,
+        "sec_requests": 0,
+        "output_tokens": 427
+      },
+      "created_at": "2026-12-11T09:43:10.927314+00:00"
+    },
+    {
+      "seq": 19,
+      "node": "report",
+      "summary": {},
+      "counters": {
+        "cycles": 6,
+        "cost_usd": "0.02958225",
+        "tool_calls": 8,
+        "input_tokens": 35885,
+        "sec_requests": 0,
+        "output_tokens": 593
+      },
+      "created_at": "2026-12-11T09:43:13.153270+00:00"
+    },
+    {
+      "seq": 20,
+      "node": "final_gate",
+      "summary": {
+        "cause_label": "quoted",
+        "claims_kept": 1
+      },
+      "counters": {
+        "cycles": 6,
+        "cost_usd": "0.02958225",
+        "tool_calls": 8,
+        "input_tokens": 35885,
+        "sec_requests": 0,
+        "output_tokens": 593
+      },
+      "created_at": "2026-12-11T09:43:13.156763+00:00"
+    },
+    {
+      "seq": 21,
+      "node": "persist",
+      "summary": {
+        "status": "insufficient_evidence",
+        "routing": "adaptive_agent",
+        "baseline_status": "insufficient_evidence"
+      },
+      "counters": {
+        "cycles": 6,
+        "cost_usd": "0.02958225",
+        "tool_calls": 8,
+        "input_tokens": 35885,
+        "sec_requests": 0,
+        "output_tokens": 593
+      },
+      "created_at": "2026-12-11T09:43:13.164162+00:00"
+    }
+  ]
+}

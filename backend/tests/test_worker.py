@@ -122,6 +122,7 @@ def test_an_agent_run_reports_tools_and_the_status_flip(
     assert ev["verify"].summary["status"] == "confirmed_correction"
     assert ev["verify"].summary["stop_reason"] == "evidence_sufficient"
     assert ev["persist"].counters["tool_calls"] == 2
+    assert "started_at" not in ev["persist"].counters  # an internal clock reading, not progress
 
 
 def test_event_summaries_never_copy_model_text() -> None:

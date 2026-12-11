@@ -1,0 +1,560 @@
+{
+  "run": {
+    "id": "ee0f4897-97a4-4465-90d7-f2ad994c7622",
+    "case_id": "E65",
+    "inputs": {
+      "cik": "0001141197",
+      "unit": "USD",
+      "as_of": "2026-06-30",
+      "period": {
+        "end": "2023-12-31",
+        "kind": "duration",
+        "start": "2023-01-01"
+      },
+      "case_id": "E65",
+      "selection": {
+        "source": "eval/candidate_pool.json",
+        "item402_8k": "0001654954-25-003701",
+        "pool_index": 82,
+        "period_rule": "FY2022 and FY2023 named; latest = FY2023"
+      },
+      "concept_hint": "net income (loss)"
+    },
+    "execution_status": "completed",
+    "attempts": 1,
+    "report": {
+      "goal": "confirm_and_explain",
+      "agent": {
+        "cycles": 2,
+        "cost_usd": "0.01511700",
+        "findings": [
+          {
+            "tool": "get_evidence",
+            "cycle": 2,
+            "evidence_id": "ev-a2d1b012f6"
+          },
+          {
+            "tool": "get_evidence",
+            "cycle": 2,
+            "evidence_id": "ev-86acaf55be"
+          }
+        ],
+        "tool_log": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income (loss)",
+                "December 31, 2023",
+                "as previously reported"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income",
+                "December 31, 2023",
+                "impact of adjustment"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "corrected consolidated statements of operations",
+                "December 31, 2023"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 1,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 709,
+                  "document": "ped_10ka.htm",
+                  "accession": "0001654954-25-012381"
+                },
+                {
+                  "block": 719,
+                  "document": "ped_10ka.htm",
+                  "accession": "0001654954-25-012381"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "cycle": 2,
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income",
+                "As previously reported",
+                "As Restated"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "cycle": 2,
+            "error": null
+          }
+        ],
+        "tool_calls": 5,
+        "input_tokens": 16034,
+        "prices_known": true,
+        "sec_requests": 0,
+        "output_tokens": 687,
+        "model_calls_made": true
+      },
+      "as_of": "2026-06-30",
+      "cause": {
+        "note": null,
+        "label": "quoted",
+        "claims": [
+          {
+            "quote": "Net Income 264 1,435 1,699",
+            "support": "quoted",
+            "statement": "The 2025 amended filing shows 2023 net income as restated at 1,699, compared with 264 previously reported.",
+            "evidence_ids": [
+              "ev-a2d1b012f6",
+              "ev-1c867c8c60"
+            ]
+          },
+          {
+            "quote": "The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+            "support": "quoted",
+            "statement": "The company states that the misstatements were material and that the restatement includes net income among the affected items.",
+            "evidence_ids": [
+              "ev-2eb7866954",
+              "ev-a1755dd678"
+            ]
+          },
+          {
+            "quote": "Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440",
+            "support": "quoted",
+            "statement": "The 2023 correction is specifically shown in the corrected statement of operations, where depreciation, depletion, amortization and accretion was reduced and net income increased.",
+            "evidence_ids": [
+              "ev-a2d1b012f6",
+              "ev-1c867c8c60"
+            ]
+          }
+        ],
+        "summary": "The correction is attributed to a restatement of depreciation, depletion, amortization and accretion, which reduced total operating expenses and increased operating income and net income for 2023.",
+        "removed_claims": [],
+        "missing_evidence": [
+          "A filing note explicitly explaining why the 2023 net income figure changed, beyond the related DD&A restatement.",
+          "A separate narrative tying the net income adjustment to a specific underlying error in the accounting records."
+        ],
+        "model_limitations": [
+          "The evidence supports the restated line item and a general restatement cause, but it does not disclose a more granular explanation for the net income change."
+        ]
+      },
+      "run_id": "ee0f4897-97a4-4465-90d7-f2ad994c7622",
+      "status": "confirmed_correction",
+      "case_id": "E65",
+      "resumed": false,
+      "routing": "adaptive_agent",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012328/ped_10ka.htm",
+          "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 – Oil and Gas Properties, Note 13 – Earnings Per Common Share and Note 14 – Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+          "filed": "2025-10-29",
+          "sha256": "d337d989b669b594e923ba1baf08c82d21ecc208b3ec1db88fb9b0b2c10c8189",
+          "locator": "ped_10ka.htm#block=704;char=377280",
+          "section": "10-K/A text block 704",
+          "accession": "0001654954-25-012328",
+          "evidence_id": "ev-2eb7866954"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+          "text": "The error did not impact total revenue, cash flow from operations and cash balances for the fiscal year ended December 31, 2024. The misstatements were material to the previously issued financial statements of the Company and as a result, the Company has restated its Consolidated Balance Sheets, Consolidated Statements of Operations, Consolidated Statements of Cash Flows, Consolidated Statements of Changes in Shareholder's Equity and for Note 7 – Oil and Gas Properties, Note 13 – Earnings Per Common Share and Note 14 – Income Taxes, and as of and for the fiscal years ended December 31, 2024, 2023 and 2022, respectively, presented herein. The restatement includes adjustments to oil and gas properties, subject to amortization, net; deferred income taxes; depreciation, depletion, amortization and accretion; accumulated deficit; income tax benefit; net income; and earnings per share.",
+          "filed": "2025-10-31",
+          "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197",
+          "locator": "ped_10ka.htm#block=705;char=377942",
+          "section": "10-K/A text block 705",
+          "accession": "0001654954-25-012381",
+          "evidence_id": "ev-a1755dd678"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425003703/ped_10k.htm",
+          "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+          "filed": "2025-03-31",
+          "sha256": "e3b076563d118f559ed146c5ed9868a4028903625f133b99aeebfe843e6767e6",
+          "locator": "ped_10k.htm#block=702;char=371909",
+          "section": "10-K table block 702",
+          "accession": "0001654954-25-003703",
+          "evidence_id": "ev-1c867c8c60"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+          "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 ( 1,435 9,440 | Total operating expenses 26,714 ( 1,435 25,279 | Operating (loss) income ( 198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+          "filed": "2025-10-31",
+          "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197",
+          "locator": "ped_10ka.htm#block=709;char=378932",
+          "section": "10-K/A table block 709",
+          "accession": "0001654954-25-012381",
+          "evidence_id": "ev-a2d1b012f6"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1141197/000165495425012381/ped_10ka.htm",
+          "text": "As of December 31, 2023 | CORRECTED CONSOLIDATED STATEMENTS OF OPERATIONS As previously reported Impact of Adjustment As Restated | Depreciation, depletion, amortization and accretion 10,875 (1,435 9,440 | Total operating expenses 26,714 (1,435 25,279 | Operating (loss) income (198 1,435 1,237 | Net Income 264 1,435 1,699 | Earnings per common share: | Basic 0.00 0.02 0.02 | Diluted 0.00 0.02 0.02",
+          "filed": "2025-10-31",
+          "sha256": "86ca445684baa09347dff5b45a5a03420e506c31aa3dc924744e7d58deb4a197",
+          "locator": "ped_10ka.htm#block=719;char=379062",
+          "section": "10-K/A table block 719",
+          "accession": "0001654954-25-012381",
+          "evidence_id": "ev-86acaf55be"
+        }
+      ],
+      "run_mode": "live",
+      "strategy": "adaptive_agent",
+      "versions": {
+        "graph": "spec-003-v1",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "prompt": "agent-v4",
+        "model_label": "live"
+      },
+      "comparison": {
+        "delta": "1435000",
+        "reason": "values differ for comparable context; cause not yet confirmed",
+        "status": "candidate_discrepancy",
+        "revised": {
+          "form": "10-K/A",
+          "filed": "2025-10-31",
+          "value": "1699000",
+          "concept": "us-gaap:NetIncomeLoss",
+          "accession": "0001654954-25-012381"
+        },
+        "original": {
+          "form": "10-K",
+          "filed": "2024-03-18",
+          "value": "264000",
+          "concept": "us-gaap:NetIncomeLoss",
+          "accession": "0001654954-24-003240"
+        },
+        "pair_label": "independent"
+      },
+      "duration_s": 7.739,
+      "limitations": [
+        "status changed from insufficient_evidence by passages the agent registered: ['ev-a2d1b012f6', 'ev-86acaf55be']"
+      ],
+      "stop_detail": "decide: insufficient_evidence -> confirmed_correction",
+      "stop_reason": "evidence_sufficient",
+      "comparison_id": "E65:0001654954-24-003240->0001654954-25-012381",
+      "routing_reason": "baseline refused",
+      "baseline_status": "insufficient_evidence",
+      "as_of_convention": "sec_filing_date_inclusive",
+      "status_changed_by": "agent_evidence",
+      "confirming_evidence_ids": [
+        "ev-a2d1b012f6",
+        "ev-86acaf55be"
+      ]
+    },
+    "result_status": "confirmed_correction",
+    "cost_usd": "0.015117",
+    "model_label": "live",
+    "created_at": "2026-12-11T09:42:52.533433+00:00",
+    "started_at": "2026-12-11T09:43:24.966507+00:00",
+    "finished_at": "2026-12-11T09:43:32.768201+00:00"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "node": "baseline",
+      "summary": {
+        "filings": 1002,
+        "evidence": 12,
+        "baseline_status": "insufficient_evidence"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:26.329183+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "route",
+      "summary": {
+        "goal": "confirm_and_explain",
+        "routing": "adaptive_agent",
+        "routing_reason": "baseline refused"
+      },
+      "counters": {
+        "cycles": 0,
+        "cost_usd": "0",
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "sec_requests": 0,
+        "output_tokens": 0
+      },
+      "created_at": "2026-12-11T09:43:26.332702+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "search_filing_sections",
+          "search_filing_sections",
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0041745",
+        "tool_calls": 0,
+        "input_tokens": 4570,
+        "sec_requests": 0,
+        "output_tokens": 166
+      },
+      "created_at": "2026-12-11T09:43:28.019936+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income (loss)",
+                "December 31, 2023",
+                "as previously reported"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income",
+                "December 31, 2023",
+                "impact of adjustment"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "corrected consolidated statements of operations",
+                "December 31, 2023"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0041745",
+        "tool_calls": 3,
+        "input_tokens": 4570,
+        "sec_requests": 0,
+        "output_tokens": 166
+      },
+      "created_at": "2026-12-11T09:43:28.371687+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "verify",
+      "summary": {
+        "status": "insufficient_evidence",
+        "status_changed_by": null,
+        "confirming_evidence_ids": []
+      },
+      "counters": {
+        "cycles": 1,
+        "cost_usd": "0.0041745",
+        "tool_calls": 3,
+        "input_tokens": 4570,
+        "sec_requests": 0,
+        "output_tokens": 166
+      },
+      "created_at": "2026-12-11T09:43:28.375561+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "plan",
+      "summary": {
+        "requested_tools": [
+          "get_evidence",
+          "search_filing_sections"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.00977625",
+        "tool_calls": 3,
+        "input_tokens": 11259,
+        "sec_requests": 0,
+        "output_tokens": 296
+      },
+      "created_at": "2026-12-11T09:43:29.848039+00:00"
+    },
+    {
+      "seq": 7,
+      "node": "act",
+      "summary": {
+        "tools": [
+          {
+            "ok": true,
+            "args": {
+              "blocks": [
+                {
+                  "block": 709,
+                  "document": "ped_10ka.htm",
+                  "accession": "0001654954-25-012381"
+                },
+                {
+                  "block": 719,
+                  "document": "ped_10ka.htm",
+                  "accession": "0001654954-25-012381"
+                }
+              ]
+            },
+            "tool": "get_evidence",
+            "error": null
+          },
+          {
+            "ok": true,
+            "args": {
+              "terms": [
+                "net income",
+                "As previously reported",
+                "As Restated"
+              ],
+              "top_k": 5,
+              "accession": "0001654954-25-012381"
+            },
+            "tool": "search_filing_sections",
+            "error": null
+          }
+        ],
+        "new_evidence_ids": [
+          "ev-a2d1b012f6",
+          "ev-86acaf55be"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.00977625",
+        "tool_calls": 5,
+        "input_tokens": 11259,
+        "sec_requests": 0,
+        "output_tokens": 296
+      },
+      "created_at": "2026-12-11T09:43:29.873455+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "verify",
+      "summary": {
+        "status": "confirmed_correction",
+        "stop_reason": "evidence_sufficient",
+        "status_changed_by": "agent_evidence",
+        "confirming_evidence_ids": [
+          "ev-a2d1b012f6",
+          "ev-86acaf55be"
+        ]
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.00977625",
+        "tool_calls": 5,
+        "input_tokens": 11259,
+        "sec_requests": 0,
+        "output_tokens": 296
+      },
+      "created_at": "2026-12-11T09:43:29.881593+00:00"
+    },
+    {
+      "seq": 9,
+      "node": "report",
+      "summary": {},
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01511700",
+        "tool_calls": 5,
+        "input_tokens": 16034,
+        "sec_requests": 0,
+        "output_tokens": 687
+      },
+      "created_at": "2026-12-11T09:43:32.730136+00:00"
+    },
+    {
+      "seq": 10,
+      "node": "final_gate",
+      "summary": {
+        "cause_label": "quoted",
+        "claims_kept": 3
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01511700",
+        "tool_calls": 5,
+        "input_tokens": 16034,
+        "sec_requests": 0,
+        "output_tokens": 687
+      },
+      "created_at": "2026-12-11T09:43:32.738151+00:00"
+    },
+    {
+      "seq": 11,
+      "node": "persist",
+      "summary": {
+        "status": "confirmed_correction",
+        "routing": "adaptive_agent",
+        "baseline_status": "insufficient_evidence"
+      },
+      "counters": {
+        "cycles": 2,
+        "cost_usd": "0.01511700",
+        "tool_calls": 5,
+        "input_tokens": 16034,
+        "sec_requests": 0,
+        "output_tokens": 687
+      },
+      "created_at": "2026-12-11T09:43:32.748016+00:00"
+    }
+  ]
+}
