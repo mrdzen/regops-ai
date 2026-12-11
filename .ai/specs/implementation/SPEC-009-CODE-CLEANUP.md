@@ -20,7 +20,7 @@ the same outcomes, and offline replay of `cases.json` must not move.
 - Q2 labels: keep the `<strategy>-run<N>` convention and the CLI flags `--baseline`, `--pre-rule`, `--candidate`;
   `summarize` takes them as required keyword arguments; no `runs.json` — product owner (2026-12-11).
 - Q3 tolerance: no code; the docstring states that `DELTA_TOLERANCE` is an absolute USD amount, and the `fresh-eval`
-  golden brief requires a non-USD case to carry its own tolerance (all 100 eval cases so far are USD) — product owner (2026-12-11).
+  skill requires the golden brief of a future eval to give a non-USD case its own tolerance (all 100 eval cases so far are USD) — product owner (2026-12-11).
 - Q4 golden confirmation with no delta: `load_eval_golden` refuses it; `case_outcome` no longer has a "golden delta
   missing" branch that counts as `wrong` (a missing system delta on a confirmation stays `wrong`) — product owner (2026-12-11).
 - Q5 cause scores: a duplicate `(case_id, claim)` is refused; coverage is reported as `scored` k of `claims` n per run
@@ -71,8 +71,8 @@ Only the eval tooling and one agent report field change; E1–E5, `decide`, the 
 - `src/evaluate.py`, legacy `--results` part: only the shared `_main_comparison` helper; its output is unchanged.
 - `src/agent/graph.py`: Q6. The report gains `resumed` (bool); `duration_s` keeps its meaning (wall time of the last
   invocation) with a correct comment; `Runtime.invoked_at` no longer grows.
-- Docs: scorer docstring (controls, tolerance, labels), `fresh-eval` skill and golden brief template (C prefix,
-  non-USD tolerance), PRODUCT.md §9 row.
+- Docs: scorer docstring (controls, tolerance, labels), `.ai/skills/fresh-eval/SKILL.md` (C prefix, non-USD
+  tolerance), PRODUCT.md §9 row.
 - The committed eval4 artifacts (`summary.json`, `RESULTS.md`, `score/`) are regenerated once at the end, so they
   match the new format; outcome counts must not change.
 
@@ -101,7 +101,8 @@ No behaviour change in the pipeline, so no E-case moves.
 | eval4 cause scores | b-run1 74, c-run1 66 claims | same, `scored` 74 of 74, 66 of 66 | no duplicates today |
 | Offline replay of `cases.json` | current statuses | unchanged | no pipeline change |
 
-If the Q4 check refuses eval3 or eval4 golden, stop and ask: the golden entry, not the code, is then the issue.
+Q4 cannot refuse the existing golden files: the stored scores show a golden delta for every expected confirmation
+(eval3 14 of 14, eval4 19 of 19 in every run), checked 2026-12-11.
 
 ## Phases
 
@@ -109,7 +110,7 @@ If the Q4 check refuses eval3 or eval4 golden, stop and ask: the golden entry, n
 - 1.1 Items 1, 2, 3, 5 (status set from `models.Status`, `_main_comparison`, `write_atomic`, unused view fields) —
   tests: existing `tests/test_eval_score.py` stays green; `test_both_report_shapes_read_the_same` drops the removed fields.
 - 1.2 Items 4, 8, Q2 (`Counter` for matches, `adr_threshold` from summary, small forms, `METRIC_KEYS`, required
-  keyword arguments) — tests: existing tests; a test that `summarize` without labels raises `TypeError`.
+  keyword arguments) — tests: existing tests; their `summarize` calls pass the labels through one test helper.
 - 1.3 Q4 — tests: golden `confirmed_correction` without delta is refused at load (negative); a system confirmation
   without delta is still `wrong`.
 - 1.4 Items 6, 7 — tests: deltas `-100` and `-100.00` are not spread; with runs `c-run1`, `c-run2`, `c-run10`, run 1
@@ -117,19 +118,26 @@ If the Q4 check refuses eval3 or eval4 golden, stop and ask: the golden entry, n
 - 1.5 Q5 — tests: duplicate `(case_id, claim)` refused; a partial score reports `scored` k of n; a full score n of n.
 - 1.6 Item 9 and docs (docstring for Q1–Q3) — tests: `RESULTS.md` header built from `DELTA_TOLERANCE`; Exact and
   Within show "k of n".
-- 1.7 Re-score check: eval3 via the existing regression test; eval4 re-scored into a scratch directory copy and
-  compared run by run with the committed `summary.json` (outcomes, case lists, criterion, ADR threshold).
+- 1.7 Re-score check: eval3 via the existing regression test (golden fields rebuilt from its `score.json`; nothing
+  is written under `spikes/`); eval4 re-scored in place with `--score benchmarks/eval4` and compared run by run with
+  the committed version (`git show HEAD:benchmarks/eval4/summary.json`): outcomes, case lists, criterion, ADR
+  threshold. The golden file is not copied anywhere. This check is repeated in 3.1 after Phase 2.
 
 ### Phase 2: agent duration (`src/agent/graph.py`)
-- 2.1 Q6 — tests: rename the duration test and fix its claim; a fresh run reports `resumed: false`; a run resumed
-  from a checkpoint (PostgreSQL test) reports `resumed: true`; `invoked_at` is empty after the run.
-- 2.2 `run_metrics` leaves resumed runs out of median and p95 and reports `n_resumed` — tests: one resumed and two
-  fresh durations give n=2, `n_resumed` 1.
+- 2.1 Q6 — tests: rename `test_duration_comes_from_the_injected_clock_outside_graph_state` and fix its claim; a
+  fresh run reports `resumed: false` and leaves `invoked_at` empty; the resumed run in
+  `tests/test_agent_recovery.py::test_a_run_interrupted_after_act_resumes_without_repeating_completed_nodes`
+  reports `resumed: true`.
+- 2.2 `result_view` reads `resumed` from an agent report (a report without the field, such as every committed eval4
+  report, counts as not resumed) and `METRIC_KEYS` carries it; `run_metrics` leaves resumed runs out of median and
+  p95 and reports `n_resumed` — tests: one resumed and two fresh durations give n=2, `n_resumed` 1; a report without
+  the field counts as fresh.
 
 ### Phase 3: regenerate and document
-- 3.1 Regenerate `benchmarks/eval4/score/`, `summary.json`, `RESULTS.md` with the new scorer; diff shows format
-  changes only (no outcome change).
-- 3.2 `fresh-eval` skill and golden brief: C prefix for controls, non-USD tolerance; PRODUCT.md §9 row; AGENTS.md
+- 3.1 Regenerate `benchmarks/eval4/score/`, `summary.json`, `RESULTS.md` with the new scorer; repeat the 1.7
+  comparison; the diff shows format changes only (no outcome change; `n_resumed` 0 in every run).
+- 3.2 `.ai/skills/fresh-eval/SKILL.md` (its golden-brief and selection steps; each eval's `GOLDEN_BRIEF.md` is a
+  frozen record and is not edited): C prefix for controls, non-USD tolerance; PRODUCT.md §9 row; AGENTS.md
   only if a command or path changed.
 - 3.3 Full validation: `pytest -q`, `ruff check`, `ruff format --check`, `mypy`, offline replay of `cases.json`.
 
@@ -138,9 +146,9 @@ If the Q4 check refuses eval3 or eval4 golden, stop and ask: the golden entry, n
 | Scenario | Severity | Wrong-answer type | Mitigation | Residual risk |
 |---|---|---|---|---|
 | A refactor changes an outcome rule unnoticed | High | wrong score (published accuracy) | eval3 and eval4 re-scored and compared case by case (1.7, 3.1) | low |
-| Q4 refuses an existing golden file | Medium | none (scoring stops) | caught in 1.7; stop and ask | none |
+| Q4 refuses a future golden file | Low | none (scoring stops) | the annotator adds the delta; existing files checked (all have it) | none |
 | Regenerated eval4 artifacts differ in counts | High | wrong published numbers | 3.1 diff reviewed; counts must equal the committed ones | low |
-| `resumed` detection wrong | Low | latency figure only | PostgreSQL resume test | low |
+| `resumed` detection wrong, or missing field miscounted | Low | latency figure only | PostgreSQL resume test; missing field = fresh, tested | low |
 
 No change can produce a false confirmation, a wrong delta or a false "no correction": the pipeline is not touched.
 
@@ -155,5 +163,8 @@ No change can produce a false confirmation, a wrong delta or a false "no correct
 ## Changelog
 
 ### 2026-12-11
+- Readiness audit: Ready; fixes applied (`resumed` through `result_view` and `METRIC_KEYS`, missing field = fresh;
+  eval4 re-scored in place against git, golden not copied; fresh-eval skill instead of a non-existent brief
+  template; named resume test; no `TypeError` test; Q4 risk closed by the stored scores)
 - Open questions resolved with the product owner (all proposed defaults); full design written; Status: Ready
 - Skeleton with open questions
