@@ -1,5 +1,6 @@
-"""Alembic environment (SPEC-005). Migrations cover only the API tables in `app.db.models`; the LangGraph checkpoint
-tables in the same database belong to `PostgresSaver.setup()` and are never compared, created or dropped here.
+"""Alembic environment (SPEC-005). Autogenerate and `alembic check` cover only the API tables in `app.db.models`. The
+LangGraph checkpoint tables are created by revision `c6d8cd65aa1e` through `PostgresSaver.setup()`, which versions
+their schema itself, so they are never compared here.
 
 The URL is `sqlalchemy.url` when a caller sets it (the tests do), else `DATABASE_URL` from the settings."""
 
@@ -22,7 +23,7 @@ target_metadata = Base.metadata
 
 
 def include_name(name: str | None, type_: str, parent_names: Any) -> bool:
-    """Only tables this metadata declares: the checkpoint tables are someone else's."""
+    """Only tables this metadata declares: the checkpoint tables have their schema from the library."""
     if type_ == "table":
         return name in target_metadata.tables
     return True

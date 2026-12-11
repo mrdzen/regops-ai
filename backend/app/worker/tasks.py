@@ -2,7 +2,8 @@
 
 `run_investigation` builds the worker once per process (`make_worker`; tests replace it) and calls
 `services.runs.execute`. `live_run` is the production run: live SEC through `SecClient` (cache first), the live model,
-the per-run limits of the agent, a PostgreSQL checkpointer keyed by the run id, and output under `worker_data_dir`.
+the per-run limits of the agent, a PostgreSQL checkpointer keyed by the run id (its tables come from the Alembic
+migrations) and output under `worker_data_dir`.
 """
 
 from __future__ import annotations
@@ -39,8 +40,7 @@ def live_run(case: Case, run_id: str, on_step: OnStep) -> dict[str, Any]:
         prices=Prices.from_env(),
         model_label="live",
     )
-    with PostgresSaver.from_conn_string(s.database_url) as saver:
-        saver.setup()
+    with PostgresSaver.from_conn_string(s.database_url) as saver:  # tables from `alembic upgrade head`
         return run_agent(case, rt, run_id=run_id, checkpointer=saver, on_step=on_step)
 
 
