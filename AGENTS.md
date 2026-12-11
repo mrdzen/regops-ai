@@ -87,7 +87,7 @@ Run `docker compose` from the repository root and every other command from `back
 such as `--cases-file`, `--out` and `--score` are resolved from the repository root, where the data folders stay.
 
 ```bash
-docker compose up -d --wait postgres                                      # PostgreSQL for the checkpoint tests
+docker compose up -d --wait postgres redis                                # PostgreSQL and Redis for the tests
 uv run pytest -q                                                          # all tests (~60 s); must stay green
 uv run ruff check .                                                       # lint; must stay clean
 uv run ruff format --check .                                              # formatting; `ruff format .` fixes it
@@ -99,8 +99,9 @@ uv run regops evaluate --results results/                                 # scor
 uv run regops evaluate --score benchmarks/eval4                           # scores every eval4 run (SPEC-004)
 ```
 
-- The PostgreSQL tests (agent checkpoints and recovery) need `DATABASE_URL` and the Docker service above. Without them
-  they **fail**, locally and in CI; they never skip.
+- The PostgreSQL tests (agent checkpoints and recovery, the API tables and migrations) need `DATABASE_URL`, and the
+  queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
+  in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
 
 - Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
   `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
@@ -157,7 +158,9 @@ Environment (`.env`, copied from `.env.example`):
 - `EDGAR_IDENTITY` is required for live SEC requests.
 - `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm` and `--model live`; `LLM_PRICE_IN_PER_MTOK` /
   `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
-- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints and their tests).
+- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints, the API tables, their tests);
+  `REDIS_URL` at its Redis (the Celery broker and rate limits). `uv run alembic upgrade head` (from `backend/`)
+  creates or updates the API tables.
 - `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
 - `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
 - All of these are read through one class, `Settings` in `backend/app/config.py` (environment first, then `.env`; an

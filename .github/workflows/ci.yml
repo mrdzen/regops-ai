@@ -30,6 +30,15 @@ jobs:
           --health-interval 2s
           --health-timeout 3s
           --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
     env:
       # No credentials on purpose: a test that reaches SEC or OpenAI must fail here, not pass silently.
       EDGAR_IDENTITY: ""
@@ -37,6 +46,8 @@ jobs:
       UV_PYTHON: "3.12"
       # PostgreSQL-backed tests fail (not skip) in CI when this is missing; see tests/conftest.py.
       DATABASE_URL: postgresql://regops:regops@localhost:5432/regops
+      # Redis-backed tests (queue, rate limits) fail, not skip, when this is missing.
+      REDIS_URL: redis://localhost:6379/0
     defaults:
       run:
         working-directory: backend

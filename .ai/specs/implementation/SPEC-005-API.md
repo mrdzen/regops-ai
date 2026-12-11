@@ -327,7 +327,8 @@ No fresh eval is run for this spec: it changes no answer.
 |---|---|
 | 1 | Done 2026-12-11: replay of 107 seen cases (`cases.json`, eval, eval2, eval3, eval4) for strategy A and the fake-model agent identical before and after (214 outputs; only `started`, `run_id`, `duration_s` differ); 798 tests passed, no skips (fixtures present) |
 | 2 | Done 2026-12-11: replay of the same 107 cases through `regops` identical to the Phase 1 recording; 819 tests passed, no skips |
-| 3–8 | Not started |
+| 3 | Done 2026-12-11: models, first migration, repository; 11 PostgreSQL tests (migration up/down, `alembic check`, checkpoint tables untouched, idempotency, ordering, status check, cascade); 830 tests passed, no skips |
+| 4–8 | Not started |
 
 ## Changelog
 
@@ -355,3 +356,12 @@ No fresh eval is run for this spec: it changes no answer.
   before the first case instead of at it.
 - `CASE = TypeAdapter(Case)` with ISO dates and unknown keys refused replaces the hand-written date checks; every
   public case file validates unchanged. `load_case` raises `UnknownCase` (a `LookupError`) instead of `SystemExit`.
+
+### 2026-12-11 (Phase 3)
+- Added `fastapi`, `uvicorn`, `sqlalchemy` (2.1), `alembic`, `celery`, `redis`. `app/db/`: typed models with
+  server-side defaults and a status check constraint, `clock_timestamp()` timestamps (rows of one transaction keep
+  their order), `sqlalchemy_url` (psycopg 3 driver), `InvestigationRepository.create` idempotent through
+  `INSERT ... ON CONFLICT DO NOTHING` on (`visitor_id`, `idempotency_key`). Alembic in `backend/alembic.ini` and
+  `app/alembic/`; `include_name` keeps the LangGraph checkpoint tables out. Tests migrate a scratch database created
+  per session. Redis in Docker Compose, CI and `.env.example` (`REDIS_URL`); `Settings` gains `redis_url`. The cookie
+  secret, limits and worker directories are added with the code that uses them (Phases 4 and 5).

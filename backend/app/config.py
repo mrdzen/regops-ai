@@ -39,8 +39,11 @@ class Settings(BaseSettings):
     xbrl_backend: str = "edgartools"
     xbrl_full: str = ""
 
-    # PostgreSQL (agent checkpoints).
+    # PostgreSQL: the API tables (Alembic) and the agent checkpoints.
     database_url: str = ""
+
+    # Redis: the Celery broker and the rate-limit counters.
+    redis_url: str = ""
 
 
 def get_settings() -> Settings:
