@@ -23,7 +23,8 @@ valid answer, a wrong number is not.
 1. **MUST read `.ai/lessons.md` at session start** and append a rule there after every user correction (format in the
    file).
 2. **MUST check the Task Router below** and read every matching guide before writing code. One task often matches
-   several rows.
+   several rows. The closest folder `AGENTS.md` (`backend/`, `backend/app/pipeline/`, `backend/app/agent/`,
+   `frontend/`, `.ai/specs/`) adds local rules and never loosens these.
 3. **MUST keep money as `Decimal`, never float** (`backend/app/pipeline/models.py`). With EdgarTools, build `Decimal` from the string
    field `value`, never from `numeric_value`, and always call `query(include_dimensions=True)`.
 4. **MUST route all SEC HTTP through `sec_client.SecClient`**, including any EdgarTools use and any eval tooling. It owns
@@ -146,6 +147,9 @@ runs it in the job `images`.
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
 | Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
+| Any Python change: API, services, database, worker, `regops` commands, settings, environment | `backend/AGENTS.md` |
+| Pipeline (baseline A): stages E1–E5, decision order, key files | `backend/app/pipeline/AGENTS.md` |
+| Agent (strategy C): tools, budgets, prompts, checkpoints, run events | `backend/app/agent/AGENTS.md` |
 | SEC fetching, budgets, cache, offline mode | `backend/app/pipeline/sec_client.py`, `backend/app/pipeline/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `backend/app/pipeline/xbrl_instance.py` |
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
@@ -163,83 +167,29 @@ runs it in the job `images`.
 
 ## Commands
 
-All from `backend/`:
-
-```bash
-uv sync                                                                   # Python >=3.12, deps pinned in uv.lock
-uv run pytest tests/test_compare.py::test_name -q                         # single test
-uv run regops investigate --case P01_FILED --mode live --no-llm           # one case, live SEC (cache-first)
-uv run regops investigate --case P02 --mode live --llm                    # + OpenAI explanation
-uv run regops investigate --case P02 --mode offline --stub-llm            # labeled stub, plumbing only
-uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
-uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
-uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
-uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
-uv run alembic upgrade head                                               # create or update the API and checkpoint tables
-uv run regops serve --reload                                              # HTTP API on 127.0.0.1:8000 (needs COOKIE_SECRET)
-uv run regops worker                                                      # Celery worker: runs queued live runs (Ask First: live SEC + OpenAI)
-uv run regops demo seed                                                   # load datasets/demo/runs/ as replay runs
-uv run regops demo export <run_id>                                        # record a completed run as a replay
-uv run regops openapi                                                     # write frontend/openapi.json (then `pnpm gen:api`)
-```
-
-Environment (`.env`, copied from `.env.example`):
-- `EDGAR_IDENTITY` is required for live SEC requests.
-- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm` and `--model live`; `LLM_PRICE_IN_PER_MTOK` /
-  `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
-- `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints, the API tables, their tests);
-  `REDIS_URL` at its Redis (the Celery broker and rate limits). `uv run alembic upgrade head` (from `backend/`)
-  creates or updates the API tables and the LangGraph checkpoint tables (the worker does not create them).
-- `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
-- `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
-- `COOKIE_SECRET` (required by `regops serve`), `COOKIE_SECURE`, `RATE_LIMIT_VISITOR_PER_HOUR` and
-  `RATE_LIMIT_IP_PER_HOUR` configure the HTTP API.
-- All of these are read through one class, `Settings` in `backend/app/config.py` (environment first, then `.env`; an
-  empty value counts as unset). `REGOPS_ROOT` overrides the repository root.
+The full command list (`regops investigate`, `agent`, `serve`, `worker`, `demo`, `openapi`, Alembic) and the
+environment variables are in `backend/AGENTS.md`. Configuration is read through one class, `Settings` in
+`backend/app/config.py`; copy `.env.example` to `.env`.
 
 ## Architecture
 
-Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `commands/` the
-`regops` command (Typer, one module per command, SPEC-011), `logs.py` the logging configuration of the API and the
-worker, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
-records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
-`src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
+Code lives in `backend/app/` (SPEC-005) and `frontend/`; tests are in `backend/tests/`. Frozen records (`spikes/`,
+ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and `src/agent/`, now
+`backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
 `spikes/001-sec-edgar/eval2/doc_tool.py` imports `app.pipeline` and runs from the root with
 `uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ...` (the eval2–eval4 briefs quote the older
 `uv run python ...` form).
 
-The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirror the spec.
+| Part | Where | What it does | Rules |
+|---|---|---|---|
+| Pipeline (strategy A) | `backend/app/pipeline/` | E1 fetch → E2 extract → E3 compare → E4 evidence → `investigate.decide` → E5 explanation | `backend/app/pipeline/AGENTS.md` |
+| Agent (strategy C) | `backend/app/agent/` | `baseline` → `route` → `plan` / `act` / `verify` → `report` → `final_gate` → `persist`, over read-only tools | `backend/app/agent/AGENTS.md` |
+| API and worker | `backend/app/api/`, `services/`, `db/`, `worker/` | FastAPI routes queue a catalog case for the Celery worker; run events over SSE; recorded replays | `backend/AGENTS.md` |
+| Commands and settings | `backend/app/commands/`, `config.py`, `logs.py` | The `regops` command (Typer), `Settings`, the repository root, logging | `backend/AGENTS.md` |
+| UI | `frontend/` | React over the API, types generated from `frontend/openapi.json`; derives no status, number or cause label | `frontend/AGENTS.md` |
+| Deployment | `compose.prod.yml`, `deploy/`, both Dockerfiles | nginx with the built UI, the API, one worker, a one-shot `migrate` (Alembic, then `regops demo seed`), PostgreSQL and Redis behind Cloudflare; the backend image mirrors the repository layout under `REGOPS_ROOT`, the SEC cache and the worker output are volumes | `docs/DEPLOYMENT.md` |
 
-1. **E1 fetch** (`fetch_filings.py`) via `SecClient`, the only owner of SEC HTTP.
-2. **E2 extract** (`extract_facts.py`) builds versioned `FinancialFact`s from Company Facts (quick first step only: it
-   drops dimensions) and filing-level XBRL (carries the restatement-axis roles `as_previously_reported` / `adjustment` /
-   `as_restated`). Backends: `xbrl_edgartools.py` (default), `xbrl_instance.py` (lxml fallback, also reads
-   `dei:EntityRegistrantName`). `CONCEPT_CANDIDATES` is a hand-mapped list (known restriction). `html_tables.py` is a
-   narrow fallback for correction tables and statement rows.
-3. **E3 compare** (`compare_facts.py`): pure; see Always 5.
-4. **E4 evidence** (`retrieve_evidence.py`) selects documents filed by the cutoff, splits them into blocks, scores them by
-   keyword and keeps an evidence registry with IDs.
-5. **Decision** (`investigate.decide`): deterministic; see Always 8.
-6. **E5 LLM** (`llm.py` on `chat_model.py`, LangChain structured output): explains only; see Always 9.
-7. **Agent** (`backend/app/agent/`, strategy C, SPEC-002): `baseline` (the same `investigate.baseline` as strategy A) ->
-   `route` by baseline status -> `plan` / `act` / `verify` loop over read-only tools -> `report` -> `final_gate`
-   (citation check) -> `persist`. Budgets are checked before every call; a LangGraph `PostgresSaver` checkpoints each
-   run by `run_id`. `no_correction_found` and `not_comparable` take the deterministic path with no model call.
-8. **API** (`backend/app/api/`, SPEC-005): FastAPI routes over `services/`, which use the repository in `db/`
-   (SQLAlchemy, Alembic; tables `investigations` and `run_events`). `api/` never imports the pipeline or the agent (a
-   test checks it). A `POST` queues a run of a catalog case (`datasets/demo/catalog.json`) for the Celery worker
-   (`worker/`, Redis broker), which runs `run_agent` live with a step callback: one `run_events` row per node, cancel
-   between nodes. The browser follows the run over SSE (`Last-Event-ID`). Replays are recorded runs
-   (`datasets/demo/runs/`) seeded as `is_replay` rows and read through the same routes. The visitor id lives in
-   Starlette's signed session cookie; each worker process holds its engine and a pooled checkpointer
-   (`WorkerResources`, SPEC-011). The report is typed at the boundary (`api/schemas.py`, SPEC-006); the schema is
-   exported to `frontend/openapi.json`, and a test fails while it differs from the app's.
-9. **UI** (`frontend/`, SPEC-006): React, Vite and TypeScript over the API, with types generated from
-   `frontend/openapi.json`. It shows what the API returns and derives no status, number or cause label.
-10. **Deployment** (SPEC-007): `compose.prod.yml` runs nginx with the built UI (`frontend/Dockerfile`,
-    `frontend/nginx.conf`), the API, one worker, a one-shot `migrate` (Alembic, then `regops demo seed`), PostgreSQL
-    and Redis on one server behind Cloudflare. The backend image (`backend/Dockerfile`) mirrors the repository
-    layout under `REGOPS_ROOT`; the SEC cache and the worker output are volumes.
+`CONCEPT_CANDIDATES` in `extract_facts.py` is a hand-mapped list (known restriction).
 
 ## Data and Leakage Separation
 
@@ -278,4 +228,6 @@ is still undetected. Renames stay blocked by the name check (safe misses).
   specs (numbers reserved in `PRODUCT.md` §9); `.ai/specs/spikes/SPIKE-NNN-<SLUG>.md` for spikes; `.ai/specs/implemented/` holds Done ones (moved with `git mv`).
 - `docs/adr/ADR-NNN-<SLUG>.md` for accepted architecture decisions (why, alternatives, review triggers); never edit an
   accepted ADR, supersede it with a new one.
+- Folder rules live in `<folder>/AGENTS.md` next to the code, each with a one-line `CLAUDE.md` (`@AGENTS.md`) beside
+  it so the file loads when work starts in that folder. Add both, plus a Task Router row, when a folder gets rules.
 - `.ai/lessons.md` for learned rules.

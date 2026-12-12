@@ -33,7 +33,11 @@ Minimums: small file (< 80 lines) 3 Always / 1 Ask First / 2 Never / 1 command; 
 - Folder-level files go next to the code (`backend/AGENTS.md`, `.ai/specs/AGENTS.md`) and must not contradict the root;
   report contradictions instead of resolving them silently.
 - Every path and command must exist; run the Validation Commands before finishing.
-- `CLAUDE.md` stays a one-line `@AGENTS.md` include.
+- `CLAUDE.md` stays a one-line `@AGENTS.md` include. Put one beside every folder-level `AGENTS.md` too, so the rules
+  load when work starts in that folder.
+- A folder gets its own file only when it has rules the root does not state (`backend/app/pipeline/`,
+  `backend/app/agent/`); a small folder is a row in its parent's Layout table. Safety invariants stay in the root.
+- Add a new file to `AGENTS_FILES` in `backend/tests/test_harness.py` and to the root Task Router.
 
 ## Validation
 
