@@ -2,6 +2,7 @@
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -27,11 +28,41 @@ def _frontmatter(path: Path) -> dict[str, str]:
     return fields
 
 
-def test_claude_md_includes_agents_md():
-    assert (ROOT / "CLAUDE.md").read_text(encoding="utf-8").strip() == "@AGENTS.md"
+AGENTS_FILES = [
+    "AGENTS.md",
+    ".ai/specs/AGENTS.md",
+    "backend/AGENTS.md",
+    "backend/app/pipeline/AGENTS.md",
+    "backend/app/agent/AGENTS.md",
+    "frontend/AGENTS.md",
+]
 
 
-@pytest.mark.parametrize("path", ["AGENTS.md", ".ai/specs/AGENTS.md"])
+def test_every_agents_md_is_listed():
+    """A new folder-level AGENTS.md joins `AGENTS_FILES`, so the checks below cover it."""
+    out = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", "AGENTS.md", "**/AGENTS.md"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert sorted(out.split()) == sorted(AGENTS_FILES)
+
+
+@pytest.mark.parametrize("path", AGENTS_FILES)
+def test_agents_md_has_a_claude_md_include_beside_it(path):
+    """Claude Code loads a folder's CLAUDE.md when work starts there; it must include the AGENTS.md and nothing else."""
+    assert (ROOT / path).with_name("CLAUDE.md").read_text(encoding="utf-8").strip() == "@AGENTS.md"
+
+
+@pytest.mark.parametrize("path", AGENTS_FILES[1:])
+def test_folder_agents_md_is_in_the_task_router(path):
+    router = (ROOT / "AGENTS.md").read_text(encoding="utf-8").split("## Task Router", 1)[1].split("\n## ", 1)[0]
+    assert f"`{path}`" in router
+
+
+@pytest.mark.parametrize("path", AGENTS_FILES)
 def test_agents_md_boundary_sections_in_order(path):
     headings = re.findall(r"^## (.+)$", (ROOT / path).read_text(encoding="utf-8"), re.M)
     required = ["Always", "Ask First", "Never", "Validation Commands"]
@@ -90,7 +121,7 @@ SPIKE_NAME_RE = re.compile(r"^SPIKE-\d{3}-[A-Z0-9]+(-[A-Z0-9]+)*\.md$")
 
 
 def test_specs_root_holds_only_product_and_rules():
-    assert {p.name for p in SPECS.glob("*.md")} == {"AGENTS.md", "PRODUCT.md"}
+    assert {p.name for p in SPECS.glob("*.md")} == {"AGENTS.md", "CLAUDE.md", "PRODUCT.md"}
 
 
 @pytest.mark.parametrize("folder,pattern", [("implementation", SPEC_NAME_RE), ("spikes", SPIKE_NAME_RE)])
