@@ -76,7 +76,7 @@ docker compose restart worker
 - **Check that SEC answers this server** (one case, no model; the output stays in the worker's volume):
 
   ```bash
-  docker compose run --rm worker regops investigate --case P01_FILED --mode live --no-llm \
+  docker compose run --rm worker regops investigate --case P01_FILED --mode live \
     --out var/check --results-dir var/check
   ```
 

@@ -435,3 +435,58 @@ def test_score_cli_writes_scores_summary_and_results(tmp_path: Path) -> None:
     summary = json.loads((e / "summary.json").read_text())
     assert summary["criterion"]["verdict"] == "not_shown"  # one run cannot confirm a case twice
     assert (e / "RESULTS.md").read_text() == ev.render_results(summary)
+
+
+# --- results mode: score_case (SPEC-000 3.7) -------------------------------------------------------------------------
+
+
+def _output(
+    status: str = "confirmed_correction",
+    delta: str = "-5",
+    orig_acc: str = "O",
+    rev_acc: str = "R",
+    evidence_acc: str = "R",
+) -> dict[str, Any]:
+    comp = {
+        "comparison_id": "T1:O->R",
+        "status": "candidate_discrepancy",
+        "original": {"value": "10", "source": {"accession": orig_acc}},
+        "revised": {"value": "5", "source": {"accession": rev_acc}},
+        "delta": delta,
+    }
+    return {
+        "report": {"case_id": "T1", "status": status, "comparison_id": "T1:O->R"},
+        "comparisons": [comp],
+        "facts": [{"source": {"accession": orig_acc}}, {"source": {"accession": rev_acc}}],
+        "evidence": [{"accession": evidence_acc}],
+    }
+
+
+GOLD = {
+    "status": "confirmed_correction",
+    "original": "10",
+    "revised": "5",
+    "delta": "-5",
+    "accessions": {"original": "O", "revised": "R"},
+}
+
+
+def test_score_case_passes_an_exact_match() -> None:
+    checks = ev.score_case(_output(), GOLD)
+    assert checks and all(checks.values())
+
+
+def test_score_case_fails_a_wrong_delta() -> None:
+    checks = ev.score_case(_output(delta="-6"), GOLD)
+    assert checks["delta"] is False and checks["status"] is True
+
+
+def test_score_case_accepts_any_listed_status() -> None:
+    assert ev.score_case(_output(status="insufficient_evidence"), {"status_any_of": ["insufficient_evidence"]}) == {
+        "status": True
+    }
+
+
+def test_score_case_flags_a_forbidden_future_accession() -> None:
+    checks = ev.score_case(_output(evidence_acc="FUTURE"), {"forbidden_accessions": ["FUTURE"]})
+    assert checks["no_future_filings_used"] is False

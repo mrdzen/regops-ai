@@ -7,7 +7,8 @@ valid answer, a wrong number is not.
 - Product specification (master): `.ai/specs/PRODUCT.md`. Every implementation spec MUST conform to it.
 - Closed spike: `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` (`Status: Done`; historical statement of the experiment; read only for history) and its results and
   GO WITH RESTRICTIONS decision, `spikes/001-sec-edgar/FINDINGS.md`. Do not edit either.
-- Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`.
+- Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`; its fallback-parser clause is superseded by
+  `docs/adr/ADR-003-EDGARTOOLS-ONLY.md` (EdgarTools is the only fact source).
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
   `.ai/specs/implemented/SPEC-001-DATA-LAYER.md`; the FINDINGS coverage package is deferred. The agent
   (SPEC-002/003) and the A/B/C evaluation (SPEC-004, eval4) are done. SPEC-003 added the value-based confirmation
@@ -16,7 +17,8 @@ valid answer, a wrong number is not.
   candidates are deferred (`benchmarks/eval4/EVAL4_FINDINGS.md`). The API (SPEC-005) is done: it moved the code
   to `backend/app/` and added the HTTP API, the Celery worker, run events and the demo catalog with recorded replays.
   The UI (SPEC-006) is done in `frontend/` (rules: `frontend/AGENTS.md`). The public demo (SPEC-007) runs at
-  `https://regops.mrdzen.com` and is redeployed on every push to `main` (`docs/DEPLOYMENT.md`).
+  `https://regops.mrdzen.com` and is redeployed on every push to `main` (`docs/DEPLOYMENT.md`). SPEC-012 removed the spike paths
+  the demo does not run (the strategy-A E5 model step, the own XBRL parser, committed fetch logs).
 
 ## Always
 
@@ -39,10 +41,10 @@ valid answer, a wrong number is not.
    `confirmed_correction` only with correction language, or a footing correction-table row under a before/after
    header (SPEC-003 value rule), in evidence from the revising filing or an Item 4.02 8-K. An Item 4.02 notice after
    the period blocks `no_correction_found` (deliberately kept).
-9. **MUST let a model only explain and choose what to read** (`llm.py`, `backend/app/agent/`). The E5 step gets the computed
-   comparison and evidence. The agent's model may only call the read-only tools in `backend/app/agent/tools.py`, which check
-   every argument against the visible filings (`as_of` inclusive) and fetch through `SecClient`. Neither may change
-   numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
+9. **MUST let a model only explain and choose what to read** (`backend/app/agent/`; strategy A calls no model). The
+   agent's model gets the computed comparison and evidence, and may only call the read-only tools in
+   `backend/app/agent/tools.py`, which check every argument against the visible filings (`as_of` inclusive) and fetch
+   through `SecClient`. It may not change numbers or status: the status comes only from `investigate.decide`, re-run unchanged on baseline plus registered
    evidence, and may only move from `insufficient_evidence` to `confirmed_correction`. Citations are validated against
    the evidence registry (the agent drops a claim with an invalid citation); on disagreement the deterministic status
    wins and the disagreement is logged in the limitations. A kept cause claim is `quoted` only when code finds its
@@ -65,7 +67,7 @@ valid answer, a wrong number is not.
   "two sources" rule: each one moves eval scores.
 - Ask before adding a dependency or changing `backend/pyproject.toml` / `backend/uv.lock`.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
-- Ask before any `--llm` run or agent run with `--model live` (each costs money and sends data to OpenAI); name the
+- Ask before any agent run with `--model live` (each costs money and sends data to OpenAI); name the
   cases and the `--batch-usd` ceiling.
 - Ask before editing anything under `spikes/001-sec-edgar/` (frozen spike records: `FINDINGS.md`, `eval/`, `eval2/`,
   `eval3/`) or `golden/`.
@@ -87,7 +89,7 @@ valid answer, a wrong number is not.
   key, the cookie secret, the database password) in GitHub: they live only in the server's `.env`.
 - Never add `pull_request_target` to a workflow, and never copy golden answers, eval results or `fixtures/raw/` into
   an image (`.dockerignore` is an allowlist; `deploy/smoke.sh` checks the image).
-- Never run `--mode offline --llm` or `regops agent --mode offline --model live` (both are refused by design).
+- Never run `regops agent --mode offline --model live` (refused by design).
 
 ## Validation Commands
 
@@ -102,7 +104,7 @@ uv run ruff format --check .                                              # form
 uv run mypy                                                               # type check of app/; must stay clean
 uv run pytest tests/test_compare.py -q                                    # fast: pure compare logic
 uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
-uv run regops investigate --all --mode offline --no-llm                   # replay from fixtures, no network
+uv run regops investigate --all --mode offline                            # replay from fixtures, no network
 uv run regops evaluate --results results/                                 # scores against golden/
 uv run regops evaluate --score benchmarks/eval4                           # scores every eval4 run (SPEC-004)
 ```
@@ -118,8 +120,8 @@ runs it in the job `images`.
   queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
   in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
 
-- Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
-  `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
+- Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_agent_replay.py`,
+  `test_value_rule_replay.py`) need `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
   passes. A live pass rebuilds the fixtures.
 - CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `ruff format --check .`,
   `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials and a PostgreSQL
@@ -147,10 +149,10 @@ runs it in the job `images`.
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
 | Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
 | SEC fetching, budgets, cache, offline mode | `backend/app/pipeline/sec_client.py`, `backend/app/pipeline/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
-| XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `backend/app/pipeline/xbrl_instance.py` |
+| XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `docs/adr/ADR-003-EDGARTOOLS-ONLY.md` |
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
 | Evidence retrieval, decision rules | `backend/app/pipeline/retrieve_evidence.py`, `backend/app/pipeline/investigate.py`, `backend/tests/test_decide_retrieval.py` |
-| LLM explanation step, chat model | `backend/app/pipeline/llm.py`, `backend/app/pipeline/chat_model.py` |
+| Chat model (prices, token usage) | `backend/app/pipeline/chat_model.py` |
 | `regops` commands, logging, worker process resources, session cookie | `.ai/specs/implemented/SPEC-011-PLATFORM-STANDARDS.md`, `backend/app/commands/`, `backend/app/logs.py`, `backend/tests/test_layout.py` |
 | UI: pages, typed client, SSE hook, run graph, browser tests | `frontend/AGENTS.md`, `.ai/specs/implemented/SPEC-006-UI.md` |
 | API response models, `frontend/openapi.json` | `backend/app/api/schemas.py`, `backend/app/api/openapi.py`, `backend/tests/test_api_contract.py` |
@@ -168,10 +170,8 @@ All from `backend/`:
 ```bash
 uv sync                                                                   # Python >=3.12, deps pinned in uv.lock
 uv run pytest tests/test_compare.py::test_name -q                         # single test
-uv run regops investigate --case P01_FILED --mode live --no-llm           # one case, live SEC (cache-first)
-uv run regops investigate --case P02 --mode live --llm                    # + OpenAI explanation
-uv run regops investigate --case P02 --mode offline --stub-llm            # labeled stub, plumbing only
-uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out spikes/001-sec-edgar/eval3/results --mode live --no-llm
+uv run regops investigate --case P01_FILED --mode live                    # one case, live SEC (cache-first)
+uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out <scratch>/cases --mode live
 uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
 uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
 uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
@@ -185,13 +185,13 @@ uv run regops openapi                                                     # writ
 
 Environment (`.env`, copied from `.env.example`):
 - `EDGAR_IDENTITY` is required for live SEC requests.
-- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--llm` and `--model live`; `LLM_PRICE_IN_PER_MTOK` /
+- `OPENAI_API_KEY` and `LLM_MODEL` are needed only for `--model live` and the worker; `LLM_PRICE_IN_PER_MTOK` /
   `LLM_PRICE_OUT_PER_MTOK` price the calls (a conservative ceiling is used when unset).
 - `DATABASE_URL` points at the PostgreSQL from `docker-compose.yml` (agent checkpoints, the API tables, their tests);
   `REDIS_URL` at its Redis (the Celery broker and rate limits). `uv run alembic upgrade head` (from `backend/`)
   creates or updates the API tables and the LangGraph checkpoint tables (the worker does not create them).
-- `XBRL_BACKEND=edgartools|own` selects the fact source. `XBRL_FULL=1` also fetches schema and linkbase files.
-- `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2).
+- `SEC_TOTAL_BUDGET` and `SEC_REQUESTS_PER_SECOND` set the request budget and rate (rate capped at 2). The SEC fetch
+  log and manifest go to `var/fetch/` (gitignored) unless `--results-dir` says otherwise.
 - `COOKIE_SECRET` (required by `regops serve`), `COOKIE_SECURE`, `RATE_LIMIT_VISITOR_PER_HOUR` and
   `RATE_LIMIT_IP_PER_HOUR` configure the HTTP API.
 - All of these are read through one class, `Settings` in `backend/app/config.py` (environment first, then `.env`; an
@@ -208,19 +208,20 @@ records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote t
 `uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ...` (the eval2–eval4 briefs quote the older
 `uv run python ...` form).
 
-The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirror the spec.
+The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and the decision mirror the spec.
 
 1. **E1 fetch** (`fetch_filings.py`) via `SecClient`, the only owner of SEC HTTP.
 2. **E2 extract** (`extract_facts.py`) builds versioned `FinancialFact`s from Company Facts (quick first step only: it
    drops dimensions) and filing-level XBRL (carries the restatement-axis roles `as_previously_reported` / `adjustment` /
-   `as_restated`). Backends: `xbrl_edgartools.py` (default), `xbrl_instance.py` (lxml fallback, also reads
-   `dei:EntityRegistrantName`). `CONCEPT_CANDIDATES` is a hand-mapped list (known restriction). `html_tables.py` is a
+   `as_restated`). Facts come from EdgarTools (`xbrl_edgartools.py`, ADR-003); `xbrl_instance.py` holds the
+   `RawFact` shape and reads `dei:EntityRegistrantName`. `CONCEPT_CANDIDATES` is a hand-mapped list (known restriction). `html_tables.py` is a
    narrow fallback for correction tables and statement rows.
 3. **E3 compare** (`compare_facts.py`): pure; see Always 5.
 4. **E4 evidence** (`retrieve_evidence.py`) selects documents filed by the cutoff, splits them into blocks, scores them by
    keyword and keeps an evidence registry with IDs.
 5. **Decision** (`investigate.decide`): deterministic; see Always 8.
-6. **E5 LLM** (`llm.py` on `chat_model.py`, LangChain structured output): explains only; see Always 9.
+6. **Chat model** (`chat_model.py`): the model behind the agent, with prices and token usage. Strategy A calls no
+   model (SPEC-012 removed its E5 explanation step).
 7. **Agent** (`backend/app/agent/`, strategy C, SPEC-002): `baseline` (the same `investigate.baseline` as strategy A) ->
    `route` by baseline status -> `plan` / `act` / `verify` loop over read-only tools -> `report` -> `final_gate`
    (citation check) -> `persist`. Budgets are checked before every call; a LangGraph `PostgresSaver` checkpoints each
@@ -247,7 +248,7 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E5 mirr
 - `golden/expected.json` is read **only** by `backend/app/pipeline/evaluate.py`.
 - `datasets/demo/catalog.json` holds public inputs copied verbatim from the cases files; `datasets/demo/runs/` holds
   recorded system output of seen cases. Neither holds golden answers.
-- Per-case output goes to `results/cases/<case_id>.<mode>[.<variant>].json`; `evaluate.py` aggregates into
+- Per-case output goes to `results/cases/<case_id>.<mode>.json`; `evaluate.py` aggregates into
   `results/*.json(l)`.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
   (2025-04-07).

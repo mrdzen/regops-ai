@@ -24,12 +24,12 @@ def _client(tmp_path: Path) -> SecClient:
 
 
 def test_env_file_is_read_and_the_environment_wins(env_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    env_file.write_text("LLM_MODEL=from-file\nXBRL_BACKEND=own\n", encoding="utf-8")
+    env_file.write_text("LLM_MODEL=from-file\nREDIS_KEY_PREFIX=from-file\n", encoding="utf-8")
     monkeypatch.delenv("LLM_MODEL", raising=False)
-    monkeypatch.setenv("XBRL_BACKEND", "edgartools")
+    monkeypatch.setenv("REDIS_KEY_PREFIX", "from-env")
     s = get_settings()
     assert s.llm_model == "from-file"
-    assert s.xbrl_backend == "edgartools"
+    assert s.redis_key_prefix == "from-env"
 
 
 def test_settings_follow_the_environment_at_call_time(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -75,6 +75,6 @@ def test_chat_model_gets_the_key_from_env_file(env_file: Path, monkeypatch: pyte
     assert chat.openai_api_key.get_secret_value() == "sk-from-file"
 
 
-def test_empty_xbrl_backend_means_the_default(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("XBRL_BACKEND", "")
-    assert get_settings().xbrl_backend == "edgartools"
+def test_empty_value_means_the_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("REDIS_KEY_PREFIX", "")
+    assert get_settings().redis_key_prefix == "regops"

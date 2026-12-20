@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from app.config import ROOT
 from app.pipeline import investigate
 from app.pipeline.batch import run_cases
-from app.pipeline.models import CASE
+from app.pipeline.models import CASE, Period, Source
 from app.pipeline.sec_client import OfflineMiss
 from tests.conftest import regops
 
@@ -85,3 +85,36 @@ def test_run_cases_records_a_failure_and_goes_on(tmp_path: Path, capsys: pytest.
     err = capsys.readouterr().err
     assert "BAD: ERROR RuntimeError: boom" in err
     assert "MISS: OFFLINE MISS" in err
+
+
+# --- ISO dates (SPEC-000 3.3) ----------------------------------------------------------------------------------------
+
+
+def _source(filed: str) -> Source:
+    return Source(accession="A", filed=filed, url="u", locator="l", sha256="s", method="filing_xbrl")
+
+
+def test_iso_date_accepted() -> None:
+    assert _source("2025-04-07").filed == "2025-04-07"
+    assert Period(kind="instant", end="2024-12-31").end == "2024-12-31"
+
+
+@pytest.mark.parametrize("bad", ["2025-4-7", "2025-04-07T00:00", "04/07/2025", ""])
+def test_non_iso_dates_refused(bad: str) -> None:
+    with pytest.raises(ValidationError):
+        _source(bad)
+    with pytest.raises(ValidationError):
+        Period(kind="instant", end=bad)
+
+
+def test_load_case_refuses_a_non_iso_as_of(tmp_path: Path) -> None:
+    cases = tmp_path / "cases.json"
+    cases.write_text(json.dumps({"cases": [{**GOOD, "as_of": "2025-4-30"}]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="as_of"):
+        investigate.load_case("T1", cases)
+
+
+def test_load_case_reads_a_given_cases_file(tmp_path: Path) -> None:
+    cases = tmp_path / "cases.json"
+    cases.write_text(json.dumps({"cases": [GOOD]}), encoding="utf-8")
+    assert investigate.load_case("T1", cases)["as_of"] == "2025-04-30"

@@ -32,7 +32,7 @@ def test_fixture_hashes():
 def test_offline_replay_matches_live(case_id, no_network, tmp_path):
     from app.pipeline import investigate
 
-    out = investigate.run(case_id, "offline", llm=False, out=tmp_path / "cases", results_dir=tmp_path / "results")
+    out = investigate.run(case_id, "offline", out=tmp_path / "cases", results_dir=tmp_path / "results")
     assert out["report"]["run_mode"] == "offline"
     assert out["report"]["as_of_convention"] == investigate.AS_OF_CONVENTION == "sec_filing_date_inclusive"
     live = ROOT / "results" / "cases" / f"{case_id}.live.json"
@@ -46,48 +46,24 @@ def test_offline_replay_matches_live(case_id, no_network, tmp_path):
 
 
 @needs_fixtures
-def test_offline_replay_leaves_tracked_results_untouched(no_network, tmp_path):
-    """SPEC-000 3.4: a run with its own results_dir writes its fetch log and manifest there, never into results/."""
-    from app.pipeline import investigate
-
-    tracked = [ROOT / "results" / "fetch_log.jsonl", ROOT / "results" / "fetch_manifest.json"]
-
-    def digest() -> list[str | None]:
-        return [hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in tracked]
-
-    before = digest()
-    investigate.run("P02", "offline", llm=False, out=tmp_path / "cases", results_dir=tmp_path / "results")
-    assert digest() == before
-    assert (tmp_path / "results" / "fetch_log.jsonl").exists()
-    assert (tmp_path / "results" / "fetch_manifest.json").exists()
-
-
-@needs_fixtures
-def test_cli_results_dir_keeps_tracked_results_untouched(no_network, tmp_path):
-    """`--results-dir` sends the CLI's fetch log and manifest to another directory, so a replay needs no cleanup."""
+def test_cli_results_dir_receives_the_fetch_log(no_network, tmp_path):
+    """`--results-dir` sends the CLI's fetch log and manifest to the given directory (default: gitignored var/fetch/)."""
     from tests.conftest import regops
 
-    tracked = [ROOT / "results" / "fetch_log.jsonl", ROOT / "results" / "fetch_manifest.json"]
-
-    def digest() -> list[str | None]:
-        return [hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in tracked]
-
-    before = digest()
-    argv = ["--case", "P02", "--mode", "offline", "--no-llm", "--out", str(tmp_path / "cases")]
+    argv = ["--case", "P02", "--mode", "offline", "--out", str(tmp_path / "cases")]
     r = regops("investigate", *argv, "--results-dir", str(tmp_path / "results"))
     assert r.exit_code == 0, r.output
-    assert digest() == before
     assert (tmp_path / "cases" / "P02.offline.json").exists()
     assert (tmp_path / "results" / "fetch_log.jsonl").exists()
     assert (tmp_path / "results" / "fetch_manifest.json").exists()
 
 
-def test_offline_llm_refused():
-    from tests.conftest import regops
+def test_default_fetch_log_is_gitignored():
+    """SPEC-012: the default fetch log lives under `var/`, which git ignores, so no run leaves noise in the tree."""
+    from app.pipeline.sec_client import RESULTS
 
-    r = regops("investigate", "--case", "P02", "--mode", "offline", "--llm")
-    assert r.exit_code == 2
-    assert "--mode offline never calls the model provider" in r.stderr
+    assert RESULTS.relative_to(ROOT).parts[0] == "var"
+    assert "/var/" in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
 
 
 def test_investigation_never_reads_golden():
@@ -137,10 +113,3 @@ def test_cases_json_has_no_answers():
         "0001829126-25",
     ):
         assert forbidden not in txt
-
-
-def test_llm_prompt_contains_no_golden_values():
-    from app.pipeline.llm import SYSTEM
-
-    for forbidden in ("359", "18,950", "304,929", "legal fees", "wrong sign"):
-        assert forbidden not in SYSTEM

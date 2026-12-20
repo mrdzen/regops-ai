@@ -29,7 +29,7 @@ ResultsDir = Annotated[
     str,
     typer.Option(
         "--results-dir",
-        help="Where the SEC fetch log and manifest go; point it away from results/ for a replay that needs no cleanup.",
+        help="Where the SEC fetch log and manifest go (gitignored by default).",
     ),
 ]
 

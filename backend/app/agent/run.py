@@ -4,7 +4,7 @@
         [--force-agent] [--run-id ID] [--batch-usd X]
 
 - `--mode offline` reads SEC documents from the cache only and never calls the model provider: `--model live` is
-  refused with it, as `--mode offline --llm` is in baseline A.
+  refused with it.
 - `--model fake` is the do-nothing scripted model (no network, no cost); its reports are labelled `fake`.
 - A live model batch is refused before anything runs when its worst case (cases x the per-run cost limit) exceeds
   `--batch-usd` (default: one run's limit). Each run's own limits are checked before every call.

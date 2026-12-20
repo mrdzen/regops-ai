@@ -31,7 +31,7 @@ Execute a spec one phase at a time. Stop after each phase unless `all` was given
    `SecClient`.
 4. **Validate.** `uv run pytest -q`. A phase is done only with no new failures against the baseline.
 5. **Replay check** when the phase changes pipeline behaviour and `fixtures/raw/` exists:
-   `uv run regops investigate --all --mode offline --no-llm`, then compare statuses with the spec's Eval
+   `uv run regops investigate --all --mode offline`, then compare statuses with the spec's Eval
    Predictions for `cases.json` cases. An unpredicted status change is a blocker: stop and report it.
 6. **Review.** Run the `review-gate` skill on the phase diff. Fix Critical and High findings before moving on.
 7. **Track.** Tick the phase's steps in the spec, add an `## Implementation Status` row and a Changelog line with the
@@ -46,7 +46,7 @@ the `fresh-eval` skill after the whole package is done.
 
 ## Rules
 
-- Never live-run SEC or `--llm` inside this skill without asking (AGENTS.md → Ask First).
+- Never live-run SEC or `--model live` inside this skill without asking (AGENTS.md → Ask First).
 - Never run old eval sets to "check the score"; they are regression checks only and are quoted as seen.
 - Never weaken a test or a golden expectation to make a phase pass.
 - Report blockers immediately instead of working around them.

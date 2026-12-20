@@ -1,9 +1,6 @@
-"""EdgarTools-backed alternative to `xbrl_instance.parse_instance` (same RawFact output).
-
-Select with XBRL_BACKEND=edgartools. Reads the cached instance offline via XBRL.from_files.
+"""The XBRL fact source (ADR-001, ADR-003): EdgarTools reads the cached instance offline via XBRL.from_files.
 Values come from the string `value` field into Decimal (never `numeric_value`, which is float).
-Units are resolved from the instance's unit definitions to measures (e.g. iso4217:USD), as the own
-parser does; the dataframe's `unit_ref` is only the filer-chosen unit id.
+Units are resolved from the instance's unit definitions to measures (e.g. iso4217:USD); the dataframe's `unit_ref` is only the filer-chosen unit id.
 """
 
 from __future__ import annotations

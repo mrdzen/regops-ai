@@ -10,7 +10,7 @@ How it works:
 - Retries: bounded (3) with exponential backoff; Retry-After is honored. Persistent 403/429
   raises `SecBlocked` and the caller must stop live requests.
 - Offline mode (`offline=True`) never touches the network: a cache miss raises `OfflineMiss`.
-- Every attempt (hit or miss) is appended to `results_dir`/fetch_log.jsonl (default results/).
+- Every attempt (hit or miss) is appended to `results_dir`/fetch_log.jsonl (default var/fetch/).
 - The cache index and the manifest are written atomically (`write_atomic`).
 """
 
@@ -30,7 +30,7 @@ import httpx
 from ..config import ROOT, get_settings
 
 RAW_DIR = ROOT / "fixtures" / "raw"  # default raw cache
-RESULTS = ROOT / "results"  # default run logs (fetch_log.jsonl, fetch_manifest.json)
+RESULTS = ROOT / "var" / "fetch"  # default run logs (fetch_log.jsonl, fetch_manifest.json); gitignored
 
 PER_CASE_BUDGET = 60
 DEFAULT_TOTAL_BUDGET = 200  # spike cap; SEC_TOTAL_BUDGET overrides it (eval follow-ups raised it)

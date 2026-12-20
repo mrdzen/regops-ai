@@ -10,7 +10,7 @@ APP = ROOT / "backend" / "app"
 
 
 def test_repo_root_holds_the_data_folders():
-    for name in ("AGENTS.md", "cases.json", "golden", "benchmarks", "spikes", "fixtures"):
+    for name in ("AGENTS.md", "cases.json", "golden", "benchmarks", "spikes"):
         assert (ROOT / name).exists(), name
 
 
@@ -40,7 +40,7 @@ def test_regops_rejects_an_unknown_command():
         (
             ["investigate", "--case", "P02", "--mode", "offline"],
             "app.pipeline.investigate.run_batch",
-            {"mode": "offline", "llm": False, "out": ROOT / "results" / "cases", "results_dir": ROOT / "results"},
+            {"mode": "offline", "out": ROOT / "results" / "cases", "results_dir": ROOT / "var" / "fetch"},
         ),
         (
             ["agent", "--case", "P02", "--no-checkpoint"],

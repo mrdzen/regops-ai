@@ -38,8 +38,8 @@ from pydantic import ValidationError
 
 from ..pipeline.chat_model import estimate_tokens, model_name, usage_tokens
 from ..pipeline.investigate import AS_OF_CONVENTION, baseline, confirming_sources, decide
-from ..pipeline.llm import invalid_citations
 from ..pipeline.models import Case, Evidence
+from ..pipeline.retrieve_evidence import invalid_citations
 from ..pipeline.sec_client import SecClient, write_atomic
 from .budget import (
     Counters,
@@ -243,7 +243,7 @@ def gate_claims(
     claims: list[dict[str, Any]], registry: list[Evidence], as_of: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """-> (kept, removed). A claim is kept only if it cites at least one id and every cited id is a registered block
-    filed <= as_of with a local block locator (`llm.invalid_citations`, the E5 rule). Each kept claim gets `support`:
+    filed <= as_of with a local block locator (`retrieve_evidence.invalid_citations`). Each kept claim gets `support`:
     `quoted` when its quote is found in one cited passage (`quote_check`), else `cited_unverified` with `quote` set
     to None, the reason in `quote_check` and the model's text kept in `rejected_quote` for review."""
     reg = {e.evidence_id: e for e in registry}

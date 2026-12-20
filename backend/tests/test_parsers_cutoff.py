@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from app.pipeline.extract_facts import discover_filings
 from app.pipeline.html_tables import correction_table_rows, parse_number, period_from_phrase, statement_row
+from app.pipeline.xbrl_edgartools import parse_instance
 
 HTML = """<html><body>
 <table>
@@ -118,28 +119,16 @@ def test_companyfacts_future_versions_dropped():
     assert got[0].dimensions is None and got[0].scope is None  # unknown, not empty
 
 
-def test_as_of_convention_matches_filter():
-    """SPEC-001 3.1: the recorded convention is what filter_as_of does (EDGAR filing date, inclusive)."""
-    from app.pipeline.compare_facts import filter_as_of
-    from app.pipeline.investigate import AS_OF_CONVENTION
-
-    assert AS_OF_CONVENTION == "sec_filing_date_inclusive"
-    rows = [{"filed": "2025-04-06"}, {"filed": "2025-04-07"}, {"filed": "2025-04-08"}]
-    assert [r["filed"] for r in filter_as_of(rows, "2025-04-07")] == ["2025-04-06", "2025-04-07"]
-
-
-def test_xbrl_context_without_period_names_the_context(tmp_path):
-    """SPEC-000 2.4: a malformed context fails with a clear ValueError, never yields a fact."""
-    import pytest
-
-    from app.pipeline.xbrl_instance import parse_instance
-
-    inst = tmp_path / "bad_htm.xml"
+def test_xbrl_non_numeric_fact_text_is_skipped(tmp_path):
+    inst = tmp_path / "x_htm.xml"
     inst.write_text(
-        '<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance">'
-        '<xbrli:context id="c-broken"><xbrli:entity/></xbrli:context>'
+        '<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:us-gaap="http://fasb.org/us-gaap/2024">'
+        '<xbrli:context id="c1"><xbrli:entity/><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant>'
+        "</xbrli:period></xbrli:context>"
+        '<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>'
+        '<us-gaap:Assets contextRef="c1" unitRef="usd" decimals="0">100</us-gaap:Assets>'
+        '<us-gaap:Liabilities contextRef="c1" unitRef="usd" decimals="0">n/a</us-gaap:Liabilities>'
         "</xbrli:xbrl>",
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match="c-broken"):
-        parse_instance(inst)
+    assert [(f.qname, f.value) for f in parse_instance(inst)] == [("us-gaap:Assets", Decimal(100))]

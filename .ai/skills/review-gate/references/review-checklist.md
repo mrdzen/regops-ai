@@ -30,11 +30,12 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] Only the six allowed statuses are produced.
 - [ ] Decision logic stays deterministic (no randomness, no LLM input, stable ordering).
 
-## 5. LLM (E5)
-- [ ] The LLM receives the computed comparison and evidence; it cannot change numbers or status.
+## 5. Model
+- [ ] Strategy A (`regops investigate`) calls no model.
+- [ ] The model receives the computed comparison and evidence; it cannot change numbers or status.
 - [ ] Citations are validated against the evidence registry; unknown IDs are rejected.
 - [ ] On status disagreement the deterministic status wins and the disagreement is logged in limitations.
-- [ ] `--mode offline --llm` is still refused.
+- [ ] `regops agent --mode offline --model live` is still refused.
 
 ## 5a. Agent (SPEC-002)
 - [ ] The status comes only from `investigate.decide`, re-run unchanged; the agent can only move

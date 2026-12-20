@@ -46,6 +46,10 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[tool.pytest.ini_options]
+# retrieve_evidence parses SEC XML exhibits with the HTML parser on purpose (blocks of text, not XBRL).
+filterwarnings = ["ignore::bs4.XMLParsedAsHTMLWarning"]
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"

@@ -49,7 +49,7 @@ was done and when.
    `evalN/results/<label>/` and its fetch log to `evalN/logs/<label>/` (labels `a`, `b-run1`, `c-run1`, ...; repeated
    runs of one strategy are `<strategy>-run<N>`); the spec freezes the exact commands. Strategy A, for example:
    ```bash
-   uv run regops investigate --all --cases-file evalN/cases_evalN.json --mode live --no-llm \
+   uv run regops investigate --all --cases-file evalN/cases_evalN.json --mode live \
      --out evalN/results/a --results-dir evalN/logs/a > evalN/logs/a.log 2>&1; echo "exit=$?"
    ls evalN/results/a | wc -l; ls evalN/results/a/*.error.json 2>/dev/null | wc -l
    ```

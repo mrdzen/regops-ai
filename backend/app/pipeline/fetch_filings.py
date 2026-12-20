@@ -5,7 +5,7 @@ How it works:
   `filings.recent` into a list of dicts (accession, form, filed, accepted, primary doc, report date).
 - `company_facts(client, cik)` loads the XBRL Company Facts JSON.
 - `filing_doc_url(cik, accession, doc)` builds an Archives URL from metadata (never from the golden file).
-- `record(client, res, ...)` adds a provenance row to the client's fetch_manifest.json (default results/), written
+- `record(client, res, ...)` adds a provenance row to the client's fetch_manifest.json (default var/fetch/), written
   atomically.
 Discovery mode selects filings purely from metadata (form type + filed date <= as_of).
 """
@@ -16,7 +16,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-from ..config import get_settings
 from .models import FilingRow
 from .sec_client import ROOT, FetchResult, SecClient, write_atomic
 
@@ -152,12 +151,7 @@ def filing_index(client: SecClient, cik: str, filing: FilingRow, case_id: str) -
     return json.loads(res.content)["directory"]["item"]
 
 
-def xbrl_suffixes() -> tuple[str, ...]:
-    """Only the instance is needed by our parser; linkbases are fetched only when XBRL_FULL=1 (e.g. for EdgarTools).
-    Read at call time."""
-    if get_settings().xbrl_full == "1":
-        return ("_htm.xml", ".xsd", "_cal.xml", "_def.xml", "_lab.xml", "_pre.xml")
-    return ("_htm.xml",)
+XBRL_SUFFIXES = ("_htm.xml",)  # the extracted instance is all EdgarTools needs here (ADR-003)
 
 
 def fetch_xbrl_files(client: SecClient, cik: str, filing: FilingRow, case_id: str) -> dict[str, FetchResult]:
@@ -167,7 +161,7 @@ def fetch_xbrl_files(client: SecClient, cik: str, filing: FilingRow, case_id: st
     out: dict[str, FetchResult] = {}
     for it in items:
         name = it["name"]
-        for suf in xbrl_suffixes():
+        for suf in XBRL_SUFFIXES:
             if name.endswith(suf) and suf not in out and not name.startswith("Financial_Report"):
                 res = fetch_doc(client, cik, filing, name, case_id, kind=f"xbrl{suf}")
                 if res.status == 200:

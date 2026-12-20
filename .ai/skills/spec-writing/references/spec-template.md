@@ -23,7 +23,7 @@ Product spec: `.ai/specs/PRODUCT.md` §<section>
 
 ## Approach
 
-<How it works. Which stage (E1–E5, decide) changes. Data flow for the new path.>
+<How it works. Which stage (E1–E4, decide) changes. Data flow for the new path.>
 
 **Rejected alternative:** <option> — <why>.
 

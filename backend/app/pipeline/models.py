@@ -133,17 +133,3 @@ class Evidence(BaseModel):
     locator: str
     text: str
     sha256: str
-
-
-class Claim(BaseModel):
-    statement: str
-    evidence_ids: list[str] = Field(default_factory=list)
-
-
-class LLMReport(BaseModel):
-    """Schema the LLM must fill. Values/deltas/sources stay owned by Python."""
-
-    status: Literal["confirmed_correction", "no_correction_found", "not_comparable", "insufficient_evidence"]
-    claims: list[Claim]
-    missing_evidence: list[str]
-    limitations: list[str]
