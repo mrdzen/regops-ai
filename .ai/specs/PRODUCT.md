@@ -1,10 +1,10 @@
-# RegOps AI — Product Specification v1.8
+# RegOps AI — Product Specification v1.9
 
 **Financial Restatement Investigation Agent**  
 *Investigate financial restatements with real SEC filings, adaptive AI workflows and verifiable evidence.*
 
 **Path:** `.ai/specs/PRODUCT.md`  
-**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026; SPEC-005 and SPEC-006 status notes, December 11, 2026.  
+**Status:** current product specification after SPIKE-001, December 9, 2026; status notes from SPEC-002 and SPEC-003, December 10, 2026; SPEC-004 results, December 11, 2026; SPEC-005 and SPEC-006 status notes, December 11, 2026; SPEC-014 status note, December 20, 2026.  
 **Spike decision:** CLOSED — GO WITH RESTRICTIONS.  
 **Previous revision:** `RegOps_AI_TZ_v1.0.md`. Keep further versions in Git; the document version is not the application version.
 
@@ -64,6 +64,13 @@ Demo outcomes: a confirmed correction; an ordinary non-comparable difference; no
 - Do not overwrite old values with a new version. The original and the corrected fact are linked to their respective accession numbers; difference = revised − original. A percentage only if original != 0, with an explicitly defined formula; the MVP may omit the percentage.
 - The as-of filter is applied to all sources before retrieval, including the cache, embeddings and benchmark. Use the EDGAR filing date (`filingDate`, the SEC calendar date in US Eastern), not the report date: a document is visible when `filingDate` ≤ as_of, inclusive. No UTC conversion and no use of `acceptanceDateTime` (the acceptance date is never later than the filing date, so the rule cannot leak). Store the convention in the results (SPEC-001). Do not use future publications. A single visible filing or an Item 4.02 without a confirmed adjustment does not prove the absence of a correction. Keep the conservative Item 4.02 rule: block `no_correction_found` when a post-period notice is available as of the as-of date, until a specific relaxation is approved and verified.
 - Fair access: an identifying User-Agent, a shared limit across all worker processes (design starting value 2 requests/s, never exceed 10 requests/s), a cache, limited retries with backoff, handling of 403/429 without circumventing restrictions. Verify access from the hosting IP.
+
+> **Status (SPEC-014, 2026-12-20):** the Item 4.02 rule is relaxed in one case only: `no_correction_found` stands
+> despite a post-period notice when the unchanged value comes from an amended filing (10-K/A, 10-Q/A, 10-KT/A,
+> 10-QT/A) for the asked period, filed on or after the latest notice (on a same-day tie, accepted no earlier) and on
+> or before `as_of`, compared with an earlier, different filing (never a table compared with itself); the report keeps the
+> notice in its limitations. Every other notice case stays `insufficient_evidence`. Replay of the 107 seen cases moved
+> only E30, E60 and E67; the honest measure is the next fresh eval, where one wrong answer from this rule reverts it.
 
 ### 3.1. Transition from the spike to the production data layer
 
@@ -290,6 +297,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `.ai/specs/implemented/SPEC-012-DEMO-CLEANUP.md` | Removal of spike paths the demo does not run (E5 step, own XBRL backend, committed fetch logs) |
 | `.ai/specs/implementation/SPEC-013-BENCHMARKS-LAYOUT.md` | Every eval set (dev cases, eval1–eval4) and the golden drafting tool under `benchmarks/` |
+| `.ai/specs/implemented/SPEC-014-ITEM-402-RELAXATION.md` | Narrow relaxation of the Item 4.02 rule: an amended filing for the period, filed after the latest notice, lets an unchanged value stand |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
 | `AGENTS.md` | Rules for Freehand/coding agents, the order for reading specifications, checks and approval of changes |
 
@@ -331,6 +339,7 @@ Keep the spike's Git history and the `spike-001-final` tag; before the SPEC-005 
 ### Changelog
 
 - v1.0: initial description of the financial AI agent, UI, evaluation and deployment.
+- v1.9 (2026-12-20): status note from SPEC-014 in §3 and a row in §9: the Item 4.02 rule relaxed for an unchanged value in an amended filing for the period filed after the latest notice (product-owner decision).
 - v1.8 (2026-12-11): status note from SPEC-006 in §5: three routes instead of five screens, catalog-only live runs, replay without simulated playback, plain-English labels beside the raw statuses, desktop-first light theme (product-owner decision).
 - v1.7 (2026-12-11): status notes from SPEC-005 in §5, §6 and §7: one status vocabulary with a separate execution status and no `partial`; live runs only from the catalog; Celery with Redis instead of a PostgreSQL queue; two tables; shareable run links; rate limit and idempotency, spend capped by the provider key (product-owner decision).
 - v1.6 (2026-12-11): status notes from SPEC-004 in §7 and §10: strategy B as a one-cycle agent, eval4 results (0 wrong in every strategy, C one case ahead, ADR-001 threshold not triggered), next candidate specs (product-owner decision).

@@ -8,7 +8,9 @@ How it works for one case:
    filed original whose value equals the table's "previously reported" cell.
 4. Retrieve evidence (retrieve_evidence.py) from cutoff-filtered candidate documents.
 5. Decide status deterministically: a candidate discrepancy becomes `confirmed_correction` only if
-   retrieved evidence from the revising filing or an Item 4.02 8-K contains correction language.
+   retrieved evidence from the revising filing or an Item 4.02 8-K contains correction language. A post-period
+   Item 4.02 notice blocks `no_correction_found` unless the unchanged value comes from an amended filing for the
+   period filed on or after the latest notice (SPEC-014).
 Output: benchmarks/dev/results/cases/<case_id>.<mode>.json, labeled with run mode (live|offline). The model step is the agent's
 (strategy C, `app/agent/`); this pipeline calls no model.
 
@@ -342,6 +344,36 @@ def post_period_402(filings: list[FilingRow], period_end: str, as_of: str) -> li
     return [f for f in filings if is_item_402(f) and period_end <= f["filed"] <= as_of]
 
 
+AMENDED_PERIODIC_FORMS = frozenset({"10-K/A", "10-Q/A", "10-KT/A", "10-QT/A"})
+
+
+def refiled_unchanged(
+    cmp: Comparison, notices: list[FilingRow], filings: list[FilingRow], case: Case
+) -> tuple[FilingRow, FilingRow] | None:
+    """SPEC-014: (the amended filing, the latest notice) when the amended filing lets an unchanged value stand despite
+    post-period Item 4.02 notices, else None.
+    The pair must come from two filings (`independent_sources`, never a table compared with itself), and the revised
+    fact from an amended periodic report (exact form set) for the asked period (`report_date` equals the period end)
+    filed on or after the latest notice and on or before `as_of`. On a same-day tie the amended filing must also be
+    accepted no earlier than every notice of that day; a missing acceptance time keeps the case blocked. Pure."""
+    if cmp.revised is None or not cmp.independent_sources or not notices:
+        return None
+    if cmp.revised.source.form not in AMENDED_PERIODIC_FORMS:
+        return None
+    row = next((f for f in filings if f["accession"] == cmp.revised.source.accession), None)
+    if row is None or row.get("report_date") != case["period"]["end"]:
+        return None
+    last = max(notices, key=lambda n: (n["filed"], n.get("accepted") or ""))
+    if not (last["filed"] <= row["filed"] <= case["as_of"]):
+        return None
+    if row["filed"] == last["filed"]:
+        mine = row.get("accepted")
+        same_day = [n.get("accepted") for n in notices if n["filed"] == last["filed"]]
+        if not mine or any(not a or mine < a for a in same_day):
+            return None
+    return row, last
+
+
 def confirming_sources(cmp: Comparison, filings: list[FilingRow], case: Case) -> set[str]:
     """Accessions whose passages can confirm a correction: the revising filing, the correction table's filing and
     every post-period Item 4.02 8-K."""
@@ -503,6 +535,15 @@ def decide(
         return "insufficient_evidence", lim, []
     notices = post_period_402(filings, case["period"]["end"], case["as_of"])
     if cmp.status == "no_correction_found" and notices:
+        refiled = refiled_unchanged(cmp, notices, filings, case)
+        if refiled:
+            row, last = refiled
+            lim.append(
+                f"an Item 4.02 non-reliance notice was filed after the period end ({last['accession']}, "
+                f"{last['filed']}); the amended filing for this period ({row['form']} {row['accession']}, "
+                f"{row['filed']}) reports the value unchanged"
+            )
+            return "no_correction_found", lim, []
         lim.append(
             f"an Item 4.02 non-reliance notice was filed after the period end ({notices[0]['accession']}, "
             f"{notices[0]['filed']}); unchanged values do not show that no correction applies"

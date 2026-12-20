@@ -40,7 +40,9 @@ valid answer, a wrong number is not.
 8. **MUST keep the decision deterministic** (`investigate.decide`). `candidate_discrepancy` becomes
    `confirmed_correction` only with correction language, or a footing correction-table row under a before/after
    header (SPEC-003 value rule), in evidence from the revising filing or an Item 4.02 8-K. An Item 4.02 notice after
-   the period blocks `no_correction_found` (deliberately kept).
+   the period blocks `no_correction_found` (deliberately kept), unless the unchanged value comes from an amended
+   filing (10-K/A, 10-Q/A) for the asked period filed on or after the latest notice (same day: accepted no earlier),
+   compared with a different, earlier filing (SPEC-014).
 9. **MUST let a model only explain and choose what to read** (`backend/app/agent/`; strategy A calls no model). The
    agent's model gets the computed comparison and evidence, and may only call the read-only tools in
    `backend/app/agent/tools.py`, which check every argument against the visible filings (`as_of` inclusive) and fetch
