@@ -91,11 +91,11 @@ out as the repository is:
 - `backend/` (the `app` package, `alembic.ini`),
 - `datasets/demo/` (the catalog and the recorded runs),
 - `benchmarks/eval4/summary.json` (the published scores the benchmarks page shows),
-- `cases.json` (public inputs; lets the SEC connectivity check run one case),
+- `benchmarks/dev/cases.json` (public inputs; lets the SEC connectivity check run one case),
 - `fixtures/raw/` and `var/` as named volumes that start empty: the SEC cache and the worker's output.
 
 The build context is the repository root with an allowlist `.dockerignore`: everything is ignored, then only the
-paths above and the frontend sources are allowed. So `golden/`, `benchmarks/eval4/golden.json`, eval results and
+paths above and the frontend sources are allowed. So `benchmarks/dev/golden/`, `benchmarks/eval4/golden.json`, eval results and
 logs, `spikes/`, `fixtures/raw/` and `.env` cannot enter an image even by a careless `COPY`.
 
 ### The web image (`frontend/Dockerfile`, `frontend/nginx.conf`)
@@ -195,7 +195,7 @@ No file under `backend/app/pipeline/` or `backend/app/agent/` changes, so no pas
   - the events route of a replay streams its recorded events and ends (that a live run's events pass one by one
     is a Phase 4 check: a finished run sends everything at once, so buffering cannot be seen here);
   - a second `migrate` run exits 0 and leaves the same number of replay rows;
-  - negative: the backend image has no `golden/`, no file named `golden*.json`, no `fixtures/raw/` content, no
+  - negative: the backend image has no `benchmarks/dev/golden/`, no file named `golden*.json`, no `fixtures/raw/` content, no
     `.env`, and its process does not run as root;
   - negative: `regops serve` in the image exits with "the API needs these settings: COOKIE_SECRET" when it is
     empty, and Compose refuses to start the stack without it.

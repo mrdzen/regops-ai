@@ -1,12 +1,12 @@
 ---
 name: fresh-eval
-description: Run a fresh unseen RegOps AI evaluation with the frozen protocol - freeze code hashes, select cases by rule from the seeded pool, have blind annotator agents write golden answers through spikes/001-sec-edgar/eval2/doc_tool.py, run the system without viewing output, score, and get a human spot-check. Use only for a spec-approved evaluation (next: SPEC-004 A/B/C) on frozen code. Triggers on "fresh eval", "unseen eval", "eval4", "blind eval".
+description: Run a fresh unseen RegOps AI evaluation with the frozen protocol - freeze code hashes, select cases by rule from the seeded pool, have blind annotator agents write golden answers through benchmarks/tools/doc_tool.py, run the system without viewing output, score, and get a human spot-check. Use only for a spec-approved evaluation (next: SPEC-004 A/B/C) on frozen code. Triggers on "fresh eval", "unseen eval", "eval4", "blind eval".
 ---
 
 # Fresh Eval
 
 Measure unseen accuracy once, honestly. The protocol is what makes the number quotable; a skipped step makes it a
-"seen" number. Reference runs: `spikes/001-sec-edgar/eval2/`, `spikes/001-sec-edgar/eval3/` (`EVAL3_FINDINGS.md`, `GOLDEN_BRIEF.md`, `freeze.json`).
+"seen" number. Reference runs: `benchmarks/eval2/`, `benchmarks/eval3/` (`EVAL3_FINDINGS.md`, `GOLDEN_BRIEF.md`, `freeze.json`).
 
 Work in a new directory `evalN/` (next free N) at the location the calling spec sets (SPEC-004: under `benchmarks/`). Write `evalN/EVALN_FINDINGS.md` in English as you go: each step below records what
 was done and when.
@@ -28,21 +28,21 @@ was done and when.
    the commit, the tag, and for agent strategies the dated model id, prompt and graph versions and limits. From here until scoring, no change to `backend/app/`. Re-check hashes right
    before the system run; a mismatch voids the run.
 2. **Select by rule.**
-   - Positives: next items of `spikes/001-sec-edgar/eval/candidate_pool.json` after the last index used (eval3 used 33–57, eval4 58–96; the latest set's `selection.json` lists its reserve, e.g. `benchmarks/eval4/selection.json` → `reserve`); skip only
+   - Positives: next items of `benchmarks/eval1/candidate_pool.json` after the last index used (eval3 used 33–57, eval4 58–96; the latest set's `selection.json` lists its reserve, e.g. `benchmarks/eval4/selection.json` → `reserve`); skip only
      companies already used in any eval, and log every skip with its rule. Period rule and `as_of` as in eval2/eval3
      (latest period the 4.02 notice names, year-to-date for quarters).
-   - Controls: seeded sample as in `spikes/001-sec-edgar/eval3/controls.json` (new seed = date as `YYYYMMDD`), same pick rule, log every
+   - Controls: seeded sample as in `benchmarks/eval3/controls.json` (new seed = date as `YYYYMMDD`), same pick rule, log every
      rejection. Control case ids start with `C`, positives with `E`: the scorer counts controls by this prefix.
-   - Write `evalN/cases_evalN.json` (public inputs only, same shape as `spikes/001-sec-edgar/eval3/cases_eval3.json`, `selection` block per
+   - Write `evalN/cases_evalN.json` (public inputs only, same shape as `benchmarks/eval3/cases_eval3.json`, `selection` block per
      case) and `evalN/selection.json`. Freeze the case list before any system run.
-3. **Blind golden.** Copy `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` to `evalN/`, update paths and the forbidden list (add `evalN/results/`,
-   `evalN/logs/`, `evalN/score/`, all earlier eval dirs, `results/`, `golden/`, `fixtures/`). Every golden
+3. **Blind golden.** Copy `benchmarks/eval3/GOLDEN_BRIEF.md` to `evalN/`, update paths and the forbidden list (add `evalN/results/`,
+   `evalN/logs/`, `evalN/score/`, all earlier eval dirs, `benchmarks/dev/results/`, `benchmarks/dev/golden/`, `fixtures/`). Every golden
    `confirmed_correction` carries a `delta` (the scorer refuses one without it). The scorer's tolerance
    (`DELTA_TOLERANCE`, $1) is an absolute USD amount: if a case is not in USD (e.g. EPS), the brief must state that
    case's tolerance, and the scorer is extended to read it before the set is scored (ask first). When the spec scores
    causes, each golden case also carries `cause`: `{"statement", "accession", "quote"}` or `null`. Split cases into 3 groups and launch 3 annotator agents in parallel, each
    with the brief and only its case list. They read SEC only via
-   `uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ... --case <ID>` from the repository root
+   `uv run --project backend python benchmarks/tools/doc_tool.py ... --case <ID>` from the repository root
    (write this command into the new brief; it enforces `AS_OF`; if the run's `as_of` differs from 2026-06-30, ask before changing the tool). Merge
    `golden_parts/*.json` into `evalN/golden.json`.
 4. **Run the system blind.** Re-verify the freeze hashes before every run. Each strategy run writes to its own

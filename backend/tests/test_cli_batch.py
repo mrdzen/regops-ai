@@ -15,8 +15,7 @@ from app.pipeline.sec_client import OfflineMiss
 from tests.conftest import regops
 
 CASE_FILES = [
-    ROOT / "cases.json",
-    *sorted((ROOT / "spikes" / "001-sec-edgar").glob("eval*/cases_eval*.json")),
+    ROOT / "benchmarks" / "dev" / "cases.json",
     *sorted((ROOT / "benchmarks").glob("*/cases_*.json")),
 ]
 GOOD = {

@@ -58,7 +58,7 @@ Product spec: `.ai/specs/PRODUCT.md` §<section>
 ## Done Criteria
 
 - `uv run pytest -q` green (state skips).
-- Offline replay of `cases.json` unchanged except where predicted.
+- Offline replay of `benchmarks/dev/cases.json` unchanged except where predicted.
 - <change-specific criterion>
 
 ## Changelog

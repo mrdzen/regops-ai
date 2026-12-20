@@ -1,7 +1,7 @@
-"""Investigation pipeline (E1-E4 and the decision); its command is `app/commands/investigate.py`. Never imports golden/expected.json.
+"""Investigation pipeline (E1-E4 and the decision); its command is `app/commands/investigate.py`. Never imports benchmarks/dev/golden/expected.json.
 
 How it works for one case:
-1. Load the public case from cases.json.
+1. Load the public case from benchmarks/dev/cases.json.
 2. Extract versioned facts (extract_facts.py): Company Facts + filing XBRL, cutoff-filtered.
 3. Compare (compare_facts.select_pairs). If XBRL gives no usable pair, try the narrow HTML
    correction-table fallback (html_tables.py) on discovered filings, and look for an independently
@@ -9,7 +9,7 @@ How it works for one case:
 4. Retrieve evidence (retrieve_evidence.py) from cutoff-filtered candidate documents.
 5. Decide status deterministically: a candidate discrepancy becomes `confirmed_correction` only if
    retrieved evidence from the revising filing or an Item 4.02 8-K contains correction language.
-Output: results/cases/<case_id>.<mode>.json, labeled with run mode (live|offline). The model step is the agent's
+Output: benchmarks/dev/results/cases/<case_id>.<mode>.json, labeled with run mode (live|offline). The model step is the agent's
 (strategy C, `app/agent/`); this pipeline calls no model.
 
 Usage:
@@ -52,7 +52,7 @@ from .models import (
 from .retrieve_evidence import retrieve
 from .sec_client import RESULTS, SecClient, write_atomic
 
-OUT = ROOT / "results" / "cases"
+OUT = ROOT / "benchmarks" / "dev" / "results" / "cases"
 ROW_LABELS = {
     "net loss": ["Net loss"],
     "net income (loss)": ["Net income (loss)", "Net loss"],
@@ -61,7 +61,7 @@ ROW_LABELS = {
 }
 
 
-CASES_FILE = ROOT / "cases.json"
+CASES_FILE = ROOT / "benchmarks" / "dev" / "cases.json"
 # A document is visible when its EDGAR filingDate (SEC calendar date, US Eastern) <= as_of, inclusive (SPEC-001).
 AS_OF_CONVENTION = "sec_filing_date_inclusive"
 

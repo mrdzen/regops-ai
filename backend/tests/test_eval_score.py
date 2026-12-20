@@ -15,7 +15,7 @@ from app.config import ROOT
 from app.pipeline import evaluate as ev
 from tests.conftest import regops
 
-EVAL3 = ROOT / "spikes" / "001-sec-edgar" / "eval3"
+EVAL3 = ROOT / "benchmarks" / "eval3"
 
 
 def base_out(cid: str, status: str, delta: str | None, limits: tuple[str, ...] = ()) -> dict[str, Any]:

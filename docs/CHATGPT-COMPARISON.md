@@ -251,7 +251,7 @@ Our case rests on the absence of wrong numbers; repeatability and the enforced c
 - **Prompt:** one fixed template for all six questions, filled only with public case fields: company name and CIK,
   concept, period, unit and `as_of`; for `N01_TRAP` also the second period. The case id, the project name, the
   catalog's title and description and the `selection` block of `E65` (it names the Item 4.02 filing) were not sent.
-- **Pilot:** the template was tried once on `P03` from `cases.json` (not one of the six) to check that the JSON
+- **Pilot:** the template was tried once on `P03` from `benchmarks/dev/cases.json` (not one of the six) to check that the JSON
   block could be read; the template was not changed afterwards.
 - **Collection:** each question was sent once, 65 to 90 seconds apart, and the first answer was kept. No question
   was repeated. The answer text below is verbatim; lines such as `sec.gov` and `+1` are the interface's citation

@@ -69,15 +69,15 @@ valid answer, a wrong number is not.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
 - Ask before any agent run with `--model live` (each costs money and sends data to OpenAI); name the
   cases and the `--batch-usd` ceiling.
-- Ask before editing anything under `spikes/001-sec-edgar/` (frozen spike records: `FINDINGS.md`, `eval/`, `eval2/`,
-  `eval3/`) or `golden/`.
+- Ask before editing anything under `spikes/001-sec-edgar/` (the frozen spike record `FINDINGS.md`), the frozen eval
+  records `benchmarks/eval1/` to `benchmarks/eval4/`, or `benchmarks/dev/golden/`.
 - Ask before changing anything on the production server or in the domain's Cloudflare settings, and before a
   deploy by hand. A merge to `main` deploys by itself, so say so when asking to merge.
 - Ask before committing; when committing, never add a `Co-Authored-By` trailer.
 
 ## Never
 
-- Never read or import `golden/expected.json` (or any eval `golden*.json`) outside `backend/app/pipeline/evaluate.py`.
+- Never read or import `benchmarks/dev/golden/expected.json` (or any eval `golden*.json`) outside `backend/app/pipeline/evaluate.py`.
 - Never call sec.gov, EDGAR full-text search or EdgarTools' own fetching outside `SecClient`.
 - Never set `SEC_REQUESTS_PER_SECOND` above 2.
 - Never use `float` for money, deltas or tolerances.
@@ -105,7 +105,7 @@ uv run mypy                                                               # type
 uv run pytest tests/test_compare.py -q                                    # fast: pure compare logic
 uv run pytest tests/test_harness.py -q                                    # harness structure (skills, AGENTS.md)
 uv run regops investigate --all --mode offline                            # replay from fixtures, no network
-uv run regops evaluate --results results/                                 # scores against golden/
+uv run regops evaluate --results benchmarks/dev/results/                 # scores the dev cases against their golden
 uv run regops evaluate --score benchmarks/eval4                           # scores every eval4 run (SPEC-004)
 ```
 
@@ -147,7 +147,7 @@ runs it in the job `images`.
 | Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
-| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `spikes/001-sec-edgar/eval3/EVAL3_FINDINGS.md`, `spikes/001-sec-edgar/eval3/GOLDEN_BRIEF.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `benchmarks/README.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `benchmarks/eval3/EVAL3_FINDINGS.md`, `benchmarks/eval3/GOLDEN_BRIEF.md` |
 | SEC fetching, budgets, cache, offline mode | `backend/app/pipeline/sec_client.py`, `backend/app/pipeline/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `docs/adr/ADR-003-EDGARTOOLS-ONLY.md` |
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
@@ -159,7 +159,7 @@ runs it in the job `images`.
 | Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
-| Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `spikes/001-sec-edgar/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
+| Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
 
@@ -171,7 +171,7 @@ All from `backend/`:
 uv sync                                                                   # Python >=3.12, deps pinned in uv.lock
 uv run pytest tests/test_compare.py::test_name -q                         # single test
 uv run regops investigate --case P01_FILED --mode live                    # one case, live SEC (cache-first)
-uv run regops investigate --all --cases-file spikes/001-sec-edgar/eval3/cases_eval3.json --out <scratch>/cases --mode live
+uv run regops investigate --all --cases-file benchmarks/eval3/cases_eval3.json --out <scratch>/cases --mode live
 uv run regops agent --case P02 --mode offline --model fake                # agent, cached SEC data, scripted model, free
 uv run regops agent --case P02 --mode live --model live                   # agent + OpenAI (Ask First)
 uv run regops agent --case P02 --mode live --model live --run-id P02-<id> # resume or replay a run
@@ -204,9 +204,19 @@ Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeli
 worker, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
 records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
 `src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
-`spikes/001-sec-edgar/eval2/doc_tool.py` imports `app.pipeline` and runs from the root with
-`uv run --project backend python spikes/001-sec-edgar/eval2/doc_tool.py ...` (the eval2–eval4 briefs quote the older
-`uv run python ...` form).
+`benchmarks/tools/doc_tool.py` imports `app.pipeline` and runs from the root with
+`uv run --project backend python benchmarks/tools/doc_tool.py ...` (the eval2–eval4 briefs quote the older
+`uv run python spikes/001-sec-edgar/eval2/doc_tool.py ...` form).
+
+Every eval set lives under `benchmarks/` (SPEC-013, map in `benchmarks/README.md`). Frozen records still quote the
+paths from before the move:
+
+| Quoted in frozen records | Now |
+|---|---|
+| `cases.json`, `golden/expected.json`, `results/` | `benchmarks/dev/cases.json`, `benchmarks/dev/golden/expected.json`, `benchmarks/dev/results/` |
+| `spikes/001-sec-edgar/eval/` (or `eval/` inside the spike records) | `benchmarks/eval1/` |
+| `spikes/001-sec-edgar/eval2/`, `eval3/` | `benchmarks/eval2/`, `benchmarks/eval3/` |
+| `spikes/001-sec-edgar/eval2/doc_tool.py` | `benchmarks/tools/doc_tool.py` |
 
 The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and the decision mirror the spec.
 
@@ -244,12 +254,12 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and 
 
 ## Data and Leakage Separation
 
-- `cases.json` and `spikes/001-sec-edgar/eval*/cases_eval*.json` hold **public inputs only**.
-- `golden/expected.json` is read **only** by `backend/app/pipeline/evaluate.py`.
+- `benchmarks/dev/cases.json` and `benchmarks/eval*/cases_eval*.json` hold **public inputs only**.
+- `benchmarks/dev/golden/expected.json` is read **only** by `backend/app/pipeline/evaluate.py`.
 - `datasets/demo/catalog.json` holds public inputs copied verbatim from the cases files; `datasets/demo/runs/` holds
   recorded system output of seen cases. Neither holds golden answers.
-- Per-case output goes to `results/cases/<case_id>.<mode>.json`; `evaluate.py` aggregates into
-  `results/*.json(l)`.
+- Per-case output goes to `benchmarks/dev/results/cases/<case_id>.<mode>.json`; `evaluate.py` aggregates into
+  `benchmarks/dev/results/*.json(l)`.
 - `P01_FILED` is a documented variant of P01: the spec's `as_of` (2025-04-04) falls before the correction's filing date
   (2025-04-07).
 - `N01_TRAP` mismatches periods on purpose and must come out `not_comparable`.
@@ -258,8 +268,9 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and 
   in `score/`, `summary.json` and the generated `RESULTS.md`. Until every run is scored, nothing under its `results/`
   or `logs/` is opened. The pool indexes it lists as the reserve in `selection.json` stay unused for the next fresh
   eval.
-- `spikes/001-sec-edgar/eval/`, `eval2/`, `eval3/` are frozen records of past unseen evals. Paths quoted inside
-  `FINDINGS.md`, the eval folders and ADR-001 are relative to `spikes/001-sec-edgar/`. The previous headline is eval3: 25 unseen cases,
+- `benchmarks/eval1/`, `eval2/`, `eval3/` are frozen records of past unseen evals, moved out of the spike by SPEC-013.
+  Paths quoted inside `spikes/001-sec-edgar/FINDINGS.md`, the eval folders and ADR-001 are relative to
+  `spikes/001-sec-edgar/` as it was before the move (see the map under Architecture). The previous headline is eval3: 25 unseen cases,
   0 wrong answers, 18 of 25 correct (see `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`).
 - The honest headline is eval4 (SPEC-004, `benchmarks/eval4/RESULTS.md`): 38 unseen cases, 0 wrong answers in every
   strategy and run; A 20 of 38 correct (12 of 19 expected corrections, all exact), C 21 of 38 in each of 3 runs (one

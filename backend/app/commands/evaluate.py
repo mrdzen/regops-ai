@@ -1,7 +1,7 @@
 """`regops evaluate`: score results against golden answers. The golden files are read only inside
 `app.pipeline.evaluate`; this command passes paths.
 
-    regops evaluate --results results/
+    regops evaluate --results benchmarks/dev/results/
     regops evaluate --score benchmarks/eval4
 """
 
@@ -15,7 +15,9 @@ from .cases import at_root
 
 
 def evaluate(
-    results: Annotated[str, typer.Option("--results", help="Results folder with cases/*.json.")] = "results/",
+    results: Annotated[
+        str, typer.Option("--results", help="Results folder with cases/*.json.")
+    ] = "benchmarks/dev/results/",
     score: Annotated[
         str | None,
         typer.Option("--score", metavar="EVAL_DIR", help="Score every run under EVAL_DIR/results/ (SPEC-004)."),

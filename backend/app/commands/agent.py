@@ -33,7 +33,7 @@ class Model(StrEnum):
 def agent(
     case: Cases = None,
     all_cases: AllCases = False,
-    cases_file: CasesFile = "cases.json",
+    cases_file: CasesFile = "benchmarks/dev/cases.json",
     mode: ModeOption = Mode.offline,
     results_dir: ResultsDir = "var/fetch",
     model: Annotated[
@@ -50,7 +50,7 @@ def agent(
         typer.Option("--batch-usd", parser=usd, help="Cost ceiling for the whole batch (live model only)."),
     ] = None,
     no_checkpoint: Annotated[bool, typer.Option("--no-checkpoint", help="Run without PostgreSQL checkpoints.")] = False,
-    out: Annotated[str, typer.Option("--out", help="Report folder.")] = "results/agent",
+    out: Annotated[str, typer.Option("--out", help="Report folder.")] = "benchmarks/dev/results/agent",
 ) -> None:
     """Strategy C: the LangGraph agent."""
     from ..agent.budget import Limits

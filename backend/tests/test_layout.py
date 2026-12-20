@@ -10,7 +10,7 @@ APP = ROOT / "backend" / "app"
 
 
 def test_repo_root_holds_the_data_folders():
-    for name in ("AGENTS.md", "cases.json", "golden", "benchmarks", "spikes"):
+    for name in ("AGENTS.md", "benchmarks/dev/cases.json", "benchmarks/dev/golden", "benchmarks/eval1", "spikes"):
         assert (ROOT / name).exists(), name
 
 
@@ -40,12 +40,21 @@ def test_regops_rejects_an_unknown_command():
         (
             ["investigate", "--case", "P02", "--mode", "offline"],
             "app.pipeline.investigate.run_batch",
-            {"mode": "offline", "out": ROOT / "results" / "cases", "results_dir": ROOT / "var" / "fetch"},
+            {
+                "mode": "offline",
+                "out": ROOT / "benchmarks" / "dev" / "results" / "cases",
+                "results_dir": ROOT / "var" / "fetch",
+            },
         ),
         (
             ["agent", "--case", "P02", "--no-checkpoint"],
             "app.agent.run.run_batch",
-            {"mode": "offline", "model": "fake", "database_url": "", "out": ROOT / "results" / "agent"},
+            {
+                "mode": "offline",
+                "model": "fake",
+                "database_url": "",
+                "out": ROOT / "benchmarks" / "dev" / "results" / "agent",
+            },
         ),
     ],
 )
@@ -57,7 +66,7 @@ def test_batch_commands_keep_their_defaults(monkeypatch, argv, target, expected)
     [(ids, kwargs)] = seen
     assert ids == ["P02"]
     assert {k: kwargs[k] for k in expected} == expected
-    assert kwargs["cases_file"] == ROOT / "cases.json"
+    assert kwargs["cases_file"] == ROOT / "benchmarks" / "dev" / "cases.json"
 
 
 def test_evaluate_scores_an_eval_dir_or_the_results(monkeypatch):
@@ -69,7 +78,7 @@ def test_evaluate_scores_an_eval_dir_or_the_results(monkeypatch):
     assert regops("evaluate").exit_code == 0
     assert regops("evaluate", "--score", "benchmarks/eval4").exit_code == 0
     assert calls == [
-        ROOT / "results",
+        ROOT / "benchmarks" / "dev" / "results",
         (ROOT / "benchmarks" / "eval4", {"baseline": "a", "pre_rule": "a-1.2", "candidate": "c"}),
     ]
 
@@ -107,13 +116,13 @@ def test_regops_demo_needs_an_action_and_a_run_id():
 
 
 def test_the_golden_drafting_tool_imports_the_current_pipeline():
-    """`spikes/001-sec-edgar/eval2/doc_tool.py` (blind golden drafting for fresh evals) loads from today's layout and
+    """`benchmarks/tools/doc_tool.py` (blind golden drafting for fresh evals) loads from today's layout and
     reaches SEC only through the pipeline's `SecClient`."""
     import importlib.util
 
     from app.pipeline import fetch_filings, sec_client
 
-    path = ROOT / "spikes" / "001-sec-edgar" / "eval2" / "doc_tool.py"
+    path = ROOT / "benchmarks" / "tools" / "doc_tool.py"
     spec = importlib.util.spec_from_file_location("doc_tool", path)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)

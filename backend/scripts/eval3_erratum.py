@@ -1,14 +1,14 @@
 """Recompute the eval3 aggregates from the frozen score artifact (read-only; SPEC-001 phase 3).
 
 Run: uv run python scripts/eval3_erratum.py
-Reads only spikes/001-sec-edgar/eval3/score.json (a seen, frozen eval record). Writes nothing.
+Reads only benchmarks/eval3/score.json (a seen, frozen eval record). Writes nothing.
 """
 
 import json
 from collections import Counter
 from pathlib import Path
 
-SCORE = Path(__file__).resolve().parents[2] / "spikes/001-sec-edgar/eval3/score.json"
+SCORE = Path(__file__).resolve().parents[2] / "benchmarks/eval3/score.json"
 
 
 def aggregates(cases: dict) -> dict:
