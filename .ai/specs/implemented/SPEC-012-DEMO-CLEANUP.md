@@ -35,7 +35,8 @@ and the committed SEC fetch logs that grow on every run. No decision rule, statu
 3. **Fetch logs.** `SecClient`'s default `results_dir` becomes `var/fetch/`. `evaluate_results` reads the manifest
    there and leaves `results/acquisition.json` unchanged when none exists.
 4. **Docs.** `AGENTS.md`, `docs/DEVELOPMENT.md`, `.env.example`, the two skill files that name `--llm`, and the
-   lesson about replay noise in `results/`.
+   lesson about replay noise in `results/`. `.git-blame-ignore-revs` (one SPEC-000 formatting commit, read only by
+   GitHub's blame view) is removed; SPEC-000 still names it as history.
 
 5. **Test audit.** Three tests that repeat others are removed: `test_the_report_model_accepts_real_agent_reports`
    (covered by the six scenarios of `test_api_contract.py`), `test_as_of_convention_matches_filter` (covered by
@@ -70,3 +71,4 @@ unchanged.
 
 - 2026-12-20: spec written and implemented.
 - 2026-12-20: phase 5, test audit.
+- 2026-12-20: `.git-blame-ignore-revs` removed.
