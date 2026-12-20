@@ -147,6 +147,113 @@ def test_non_reliance_notice_blocks_no_correction():
     assert decide(c, [], [], case)[0] == "no_correction_found"
 
 
+PERIOD_END = "2024-12-31"
+CASE_402 = {**CASE, "as_of": "2026-06-30", "period": {"kind": "instant", "start": None, "end": PERIOD_END}}
+
+
+def _unchanged(form, filed, orig_acc="ORIG"):
+    """An unchanged pair whose revised fact comes from `form` filed on `filed` (SPEC-014)."""
+    o = fact("100000", decimals=0, end=PERIOD_END, acc=orig_acc, filed="2025-03-01")
+    r = fact("100000", decimals=0, end=PERIOD_END, acc="AMD", filed=filed)
+    r.source.form = form
+    c = compare("X", o, r)
+    assert c.status == "no_correction_found"
+    return c
+
+
+def _notice(filed, acc="N", accepted=None):
+    accepted = accepted or f"{filed}T16:00:00.000Z"
+    return {"accession": acc, "form": "8-K", "filed": filed, "accepted": accepted, "items": "4.02", "report_date": None}
+
+
+def _row(form, filed, report_date=PERIOD_END, accepted=None):
+    accepted = accepted or f"{filed}T21:00:00.000Z"
+    return {
+        "accession": "AMD",
+        "form": form,
+        "filed": filed,
+        "accepted": accepted,
+        "items": "",
+        "report_date": report_date,
+    }
+
+
+def test_amended_filing_after_notice_allows_no_correction():
+    c = _unchanged("10-K/A", "2025-07-17")
+    status, lim, conf = decide(c, [], [_notice("2025-07-16"), _row("10-K/A", "2025-07-17")], CASE_402)
+    assert status == "no_correction_found" and conf == []
+    assert len(lim) == 1 and "N" in lim[0] and "2025-07-16" in lim[0] and "10-K/A AMD" in lim[0]
+
+
+def test_amended_filing_on_the_notice_date_allows_no_correction():
+    c = _unchanged("10-Q/A", "2025-08-18")
+    filings = [_notice("2025-08-18"), _row("10-Q/A", "2025-08-18")]
+    assert decide(c, [], filings, CASE_402)[0] == "no_correction_found"
+
+
+def test_amended_filing_before_notice_stays_blocked():
+    c = _unchanged("10-K/A", "2025-04-03")
+    filings = [_notice("2025-08-05"), _row("10-K/A", "2025-04-03")]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
+def test_plain_later_filing_stays_blocked():
+    c = _unchanged("10-Q", "2025-11-14")
+    filings = [_notice("2025-06-26"), _row("10-Q", "2025-11-14", report_date="2025-09-30")]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
+def test_amended_filing_for_a_later_period_stays_blocked():
+    c = _unchanged("10-K/A", "2025-06-11")
+    filings = [_notice("2025-06-11"), _row("10-K/A", "2025-06-11", report_date="2025-12-31")]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
+def test_notice_after_the_amended_filing_blocks_again():
+    c = _unchanged("10-K/A", "2025-07-17")
+    filings = [_notice("2025-07-16"), _row("10-K/A", "2025-07-17"), _notice("2025-09-01", acc="N2")]
+    status, lim, _ = decide(c, [], filings, CASE_402)
+    assert status == "insufficient_evidence" and "unchanged values do not show" in lim[0]
+
+
+def test_amended_filing_without_report_date_stays_blocked():
+    c = _unchanged("10-K/A", "2025-07-17")
+    filings = [_notice("2025-07-16"), _row("10-K/A", "2025-07-17", report_date="")]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
+def test_same_day_amended_filing_accepted_before_the_notice_stays_blocked():
+    c = _unchanged("10-Q/A", "2025-08-18")
+    filings = [
+        _notice("2025-08-18", accepted="2025-08-18T20:00:00.000Z"),
+        _row("10-Q/A", "2025-08-18", accepted="2025-08-18T13:00:00.000Z"),
+    ]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
+def test_same_day_tie_without_acceptance_times_stays_blocked():
+    c = _unchanged("10-Q/A", "2025-08-18")
+    notice, row = _notice("2025-08-18"), _row("10-Q/A", "2025-08-18")
+    notice["accepted"] = None
+    assert decide(c, [], [notice, row], CASE_402)[0] == "insufficient_evidence"
+    notice["accepted"], row["accepted"] = "2025-08-18T16:00:00.000Z", None
+    assert decide(c, [], [notice, row], CASE_402)[0] == "insufficient_evidence"
+
+
+def test_later_day_amended_filing_needs_no_acceptance_times():
+    c = _unchanged("10-K/A", "2025-07-17")
+    notice, row = _notice("2025-07-16"), _row("10-K/A", "2025-07-17")
+    notice["accepted"] = row["accepted"] = None
+    assert decide(c, [], [notice, row], CASE_402)[0] == "no_correction_found"
+
+
+def test_amended_filing_compared_with_itself_stays_blocked():
+    c = _unchanged("10-K/A", "2025-07-17", orig_acc="AMD")
+    assert not c.independent_sources
+    filings = [_notice("2025-07-16"), _row("10-K/A", "2025-07-17")]
+    assert decide(c, [], filings, CASE_402)[0] == "insufficient_evidence"
+
+
 def test_custom_restated_member_is_corrected_total():
     from app.pipeline.extract_facts import _role
 

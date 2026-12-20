@@ -26,7 +26,9 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] Every accepted number has two sources: a correction table that adds up, or a later filing.
 - [ ] `confirmed_correction` requires correction language, or a footing correction-table row under a before/after
   header (exact `Decimal` match, no tolerance), from the revising filing or an Item 4.02 8-K.
-- [ ] An Item 4.02 notice after the period still blocks `no_correction_found`.
+- [ ] An Item 4.02 notice after the period still blocks `no_correction_found`, except for an unchanged value from
+  an amended filing for the asked period filed on or after the latest notice (same day: by acceptance time), in an
+  independent pair (SPEC-014, `refiled_unchanged`).
 - [ ] Only the six allowed statuses are produced.
 - [ ] Decision logic stays deterministic (no randomness, no LLM input, stable ordering).
 
