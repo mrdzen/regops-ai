@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumenty SEC · Podręcznik RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/filings.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/filings.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/filings.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/filings.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Podręcznik">
+  <a class="brand" href="./">Podręcznik RegOps</a>
+  <a class="item" href="filings.html" aria-current="page">Dokumenty SEC</a>
+  <a class="item" href="logic.html">Logika potoku</a>
+  <a class="item" href="agent-graph.html">Graf agenta</a>
+  <a class="item" href="search.html">Wyszukiwanie i dowody</a>
+  <a class="item" href="prompts.html">Prompty modelu</a>
+  <a class="item" href="eval.html">Ewaluacja</a>
+  <span class="lang" role="group" aria-label="Język">
+    <a href="../filings.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="filings.html" hreflang="pl" lang="pl" aria-current="true" title="Polski">PL</a>
+    <a href="../ru/filings.html" hreflang="ru" lang="ru" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Podręcznik · strona 1 z 6</p>
+  <h1 class="wide">Tę samą liczbę można zgłosić więcej niż raz</h1>
+  <p class="lede">Amerykańska spółka publiczna przekazuje swoje dane finansowe do SEC przez EDGAR, publiczny system składania dokumentów SEC. Ta sama wartość, na przykład zysk netto za 2023 rok, pojawia się w raporcie za ten rok, a potem ponownie jako dane porównawcze w późniejszych raportach. Gdy późniejsza wartość różni się od wcześniejszej, spółka mogła ją skorygować. Ta strona opisuje dokumenty, w których to się dzieje.</p>
+</div>
+
+<section style="padding-top:20px">
+  <h2>Jak identyfikuje się dokument</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Pojęcie</th><th>Co to jest</th><th>Jak korzysta z tego RegOps</th></tr></thead>
+    <tbody>
+      <tr><td>CIK</td><td>Stały numer podmiotu składającego dokumenty, nadany przez SEC.</td><td>Identyfikuje spółkę w przypadku. Jeden CIK może przetrwać fuzję albo zmianę nazwy, dlatego sprawdzana jest też nazwa podmiotu sprawozdawczego.</td></tr>
+      <tr><td>Numer accession</td><td>Unikalny identyfikator jednego dokumentu, na przykład <code>0000320193-24-000123</code>.</td><td>Wskazuje źródło każdego faktu i każdego fragmentu dowodowego.</td></tr>
+      <tr><td>Formularz</td><td>Typ dokumentu: 10-K, 10-Q, 8-K i inne.</td><td>Rozstrzyga, czy dokument może dostarczyć fakty, dowody, czy ani jedno, ani drugie (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>discover_filings</code></a>).</td></tr>
+      <tr><td>Data złożenia</td><td>Dzień, w którym SEC otrzymała dokument.</td><td>Jedyna data porównywana z <code>as_of</code>. Dokument jest widoczny, gdy jego data złożenia przypada nie później niż <code>as_of</code>.</td></tr>
+      <tr><td>Data raportu</td><td>Koniec okresu, którego dotyczy dokument.</td><td>Wybiera dokumenty, które mogą zawierać okres z pytania.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Formularze</h2>
+  <p class="sub">Raporty okresowe zawierają sprawozdania finansowe. Raporty bieżące informują o zdarzeniach między nimi.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Formularz</th><th>Co to jest</th><th>Jak korzysta z tego RegOps</th></tr></thead>
+    <tbody>
+      <tr><td><code>10-K</code></td><td>Raport roczny ze zbadanym przez audytora sprawozdaniem finansowym za rok obrotowy oraz danymi porównawczymi za wcześniejsze lata.</td><td>Źródło faktów. Dla okresu całorocznego czytane są tylko 10-K i 10-K/A.</td></tr>
+      <tr><td><code>10-Q</code></td><td>Raport kwartalny z niezbadanym sprawozdaniem. Spółka składa trzy takie raporty w roku obrotowym; czwarty kwartał obejmuje 10-K.</td><td>Źródło faktów dla okresów kwartalnych i dat bilansowych.</td></tr>
+      <tr><td><code>10-K/A</code>, <code>10-Q/A</code></td><td>Poprawka, która zastępuje albo uzupełnia wcześniejszy 10-K lub 10-Q. Po istotnym błędzie spółka w ten sposób składa skorygowane sprawozdania ponownie.</td><td>Źródło faktów. Poprawiony dokument za okres z pytania, złożony po zawiadomieniu o braku możliwości polegania na sprawozdaniach, może pokazać, że wartość się nie zmieniła.</td></tr>
+      <tr><td><code>8-K</code></td><td>Raport bieżący o konkretnym zdarzeniu. Każdy typ zdarzenia ma numer punktu (Item).</td><td>Czytane są tylko dwa punkty: 4.02 i 5.06 (poniżej). Pozostałe 8-K są pomijane. Item 4.02 wykrywa <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>is_item_402</code></a>.</td></tr>
+      <tr><td><code>10-KT</code>, <code>10-QT</code></td><td>Raporty za okres przejściowy, składane, gdy spółka zmienia koniec roku obrotowego.</td><td>Nie są źródłem faktów. Ich poprawione wersje liczą się jako poprawione raporty okresowe w regule dotyczącej zawiadomień o braku możliwości polegania na sprawozdaniach.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="prose">
+    <h3>Dwa punkty 8-K, które mają znaczenie</h3>
+    <p><b>Item 4.02, brak możliwości polegania na wcześniej opublikowanych sprawozdaniach finansowych (non-reliance).</b> Spółka oświadcza, że na wcześniejszych sprawozdaniach nie należy już polegać, ponieważ zawierają istotny błąd. To najsilniejszy publiczny sygnał, że nadchodzi korekta. RegOps czyta te zawiadomienia jako dowody, a zawiadomienie złożone po okresie blokuje odpowiedź <code>no_correction_found</code> (szczegóły na <a href="logic.html">stronie o logice</a>).</p>
+    <p><b>Item 5.06, zmiana statusu spółki-wydmuszki (shell company).</b> Spółka-wydmuszka, zwykle SPAC, sfinalizowała połączenie z działającym przedsiębiorstwem. Od tej chwili dokumenty pod tym samym CIK mogą opisywać inną spółkę, więc faktów sprzed połączenia i po nim się nie porównuje.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Jak widać korektę</h2>
+  <p class="sub">Zasady rachunkowości dają spółce dwa sposoby skorygowania błędu w już opublikowanych sprawozdaniach. Od wybranego sposobu zależy, jakie dokumenty powstaną.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>Przekształcenie sprawozdania (restatement)</h3>
+      <p>Błąd jest istotny dla wcześniejszych sprawozdań.</p>
+      <ul>
+        <li>8-K z Item 4.02 ogłasza, że na sprawozdaniach nie należy polegać.</li>
+        <li>Spółka składa ponownie raporty, których dotyczy błąd, jako 10-K/A lub 10-Q/A, albo przekształca dane w następnym raporcie.</li>
+        <li>Noty pokazują tabelę: poprzednio wykazane, korekta, po przekształceniu.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3>Rewizja (revision)</h3>
+      <p>Błąd nie jest istotny dla wcześniejszych sprawozdań.</p>
+      <ul>
+        <li>Nie ma zawiadomienia z Item 4.02 ani poprawionego dokumentu.</li>
+        <li>Skorygowane zostają dane porównawcze w następnym 10-K lub 10-Q.</li>
+        <li>Nota opisuje korektę, często jako „immaterial error” (nieistotny błąd), zwykle z tabelą tego samego rodzaju.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>Zmieniona liczba to nie zawsze korekta</h3>
+    <p>Dane porównawcze zmieniają się też z powodów, które nie są błędami: nowy standard rachunkowości zastosowany retrospektywnie, reklasyfikacja między pozycjami, przeniesienie działalności do działalności zaniechanej. Dlatego różnica między dwoma dokumentami jest tylko kandydatem. RegOps zgłasza korektę tylko wtedy, gdy mówi o niej tekst samej spółki albo jej tabela korekt.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Fakty wewnątrz dokumentu: XBRL</h2>
+  <p class="sub">Spółki oznaczają liczby w swoich raportach w XBRL, formacie czytelnym dla maszyn. Każda oznaczona liczba to fakt z kontekstem.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Część faktu</th><th>Przykład</th><th>Dlaczego ma znaczenie</th></tr></thead>
+    <tbody>
+      <tr><td>Koncept</td><td><code>us-gaap:NetIncomeLoss</code></td><td>Nazywa pozycję. Spółki same wybierają znaczniki, więc pozycji z pytania odpowiada krótka, ręcznie sprawdzona lista konceptów.</td></tr>
+      <tr><td>Okres</td><td>przedział czasu (od 2023-01-01 do 2023-12-31) albo moment (2023-12-31)</td><td>Pozycje rachunku zysków i strat obejmują przedział czasu; pozycje bilansu obowiązują na dany moment. Granice muszą się zgadzać dokładnie.</td></tr>
+      <tr><td>Jednostka</td><td><code>USD</code></td><td>Faktów w różnych jednostkach nigdy się nie porównuje.</td></tr>
+      <tr><td>Decimals</td><td><code>-3</code> oznacza zaokrąglenie do tysięcy</td><td>Jedyne źródło tolerancji zaokrągleń przy porównywaniu dwóch wersji.</td></tr>
+      <tr><td>Wymiary</td><td>segment, podmiot prawny, składnik kapitału własnego</td><td>Fakt z wymiarem opisuje część spółki. Porównuje się tylko fakty o tych samych wymiarach, a „nieznane” nigdy nie równa się „brak”.</td></tr>
+      <tr><td>Oś przekształcenia</td><td><code>srt:RestatementAxis</code></td><td>Specjalny wymiar, który oznacza wartość jako poprzednio wykazaną albo jako korektę. Zamienia tabelę korekt w oznaczone dane.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Dwa miejsca, z których można czytać fakty</h3>
+    <p><b>Company Facts</b> to punkt dostępowy SEC ze wszystkimi historycznymi wersjami konceptu dla danej spółki. Jest szybki, ale gubi wymiary i konteksty, więc RegOps używa go tylko do kontroli krzyżowej; takiego faktu nigdy nie można porównywać samodzielnie.</p>
+    <p><b>XBRL na poziomie dokumentu</b> to oznaczone dane jednego dokumentu, z pełnymi kontekstami. To źródło faktów, które są porównywane. RegOps czyta je biblioteką EdgarTools (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py"><code>xbrl_edgartools.py</code></a>) i buduje każdą wartość z jej postaci tekstowej, jako dokładną liczbę dziesiętną.</p>
+    <p>Niektóre dokumenty pokazują tabelę korekt tylko w HTML, bez oznaczenia przekształcenia. Wąski mechanizm zapasowy (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py"><code>html_tables.py</code></a>) czyta takie tabele i odpowiadający im wiersz sprawozdania.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Co znaczy „as of”</h2>
+  <div class="prose">
+    <p>Każde pytanie ma datę, <code>as_of</code>. System odpowiada na podstawie tego, co było publiczne tego dnia: dokument się liczy, gdy jego data złożenia przypada nie później niż <code>as_of</code>. Korekta złożona dzień później jeszcze nie istnieje. To samo pytanie może więc mieć różne poprawne odpowiedzi w różnych dniach.</p>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Dalej: <a href="logic.html">Logika potoku</a>. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>backend/app/pipeline/extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py"><code>fetch_filings.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>models.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md"><code>docs/adr/ADR-001-SEC-DATA-LAYER.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-003-EDGARTOOLS-ONLY.md"><code>docs/adr/ADR-003-EDGARTOOLS-ONLY.md</code></a>.
+</footer>
+</div>
+</body>
+</html>

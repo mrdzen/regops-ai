@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы SEC · Справочник RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/filings.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/filings.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/filings.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/filings.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./">Справочник RegOps</a>
+  <a class="item" href="filings.html" aria-current="page">Документы SEC</a>
+  <a class="item" href="logic.html">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html">Граф агента</a>
+  <a class="item" href="search.html">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../filings.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/filings.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="filings.html" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Справочник · страница 1 из 6</p>
+  <h1 class="wide">Одно число может быть подано не один раз</h1>
+  <p class="lede">Публичная компания в США отчитывается о своих финансах перед SEC через EDGAR — открытую систему подачи документов SEC. Один и тот же показатель, например чистая прибыль за 2023 год, появляется в отчёте за этот год, а потом ещё раз — как сравнительный показатель в более поздних отчётах. Если более позднее значение отличается от раннего, возможно, компания его исправила. На этой странице описаны документы, в которых это происходит.</p>
+</div>
+
+<section style="padding-top:20px">
+  <h2>Как идентифицируется документ</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Термин</th><th>Что это</th><th>Как его использует RegOps</th></tr></thead>
+    <tbody>
+      <tr><td>CIK</td><td>Постоянный номер, который SEC присваивает подателю документов.</td><td>Определяет компанию в кейсе. Один CIK может пережить слияние или переименование, поэтому проверяется и название отчитывающейся организации.</td></tr>
+      <tr><td>Номер поступления (accession number)</td><td>Уникальный идентификатор одного документа, например <code>0000320193-24-000123</code>.</td><td>Указывает источник каждого факта и каждого фрагмента доказательств.</td></tr>
+      <tr><td>Форма</td><td>Тип документа: 10-K, 10-Q, 8-K и другие.</td><td>Определяет, может ли документ быть источником фактов, доказательств или ни того ни другого (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>discover_filings</code></a>).</td></tr>
+      <tr><td>Дата подачи</td><td>День, когда SEC получила документ.</td><td>Единственная дата, которая сравнивается с <code>as_of</code>. Документ виден, если его дата подачи не позже <code>as_of</code>.</td></tr>
+      <tr><td>Отчётная дата</td><td>Конец периода, за который отчитывается документ.</td><td>По ней отбираются документы, которые могут содержать запрошенный период.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Формы</h2>
+  <p class="sub">Периодические отчёты содержат финансовую отчётность. Текущие отчёты сообщают о событиях между ними.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Форма</th><th>Что это</th><th>Как её использует RegOps</th></tr></thead>
+    <tbody>
+      <tr><td><code>10-K</code></td><td>Годовой отчёт с аудированной финансовой отчётностью за финансовый год и сравнительными показателями за предыдущие годы.</td><td>Источник фактов. Для периода в полный год читаются только 10-K и 10-K/A.</td></tr>
+      <tr><td><code>10-Q</code></td><td>Квартальный отчёт с неаудированной отчётностью. Компания подаёт три таких отчёта за финансовый год; четвёртый квартал покрывает 10-K.</td><td>Источник фактов для квартальных периодов и балансовых дат.</td></tr>
+      <tr><td><code>10-K/A</code>, <code>10-Q/A</code></td><td>Поправка, которая заменяет или дополняет ранее поданный 10-K или 10-Q. После существенной ошибки компания именно так повторно подаёт исправленную отчётность.</td><td>Источник фактов. Исправленный документ за запрошенный период, поданный после уведомления о недостоверности, может показать, что значение не изменилось.</td></tr>
+      <tr><td><code>8-K</code></td><td>Текущий отчёт о конкретном событии. У каждого типа события свой номер пункта (item).</td><td>Читаются только два пункта: 4.02 и 5.06 (см. ниже). Остальные 8-K игнорируются. Item 4.02 распознаётся функцией <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>is_item_402</code></a>.</td></tr>
+      <tr><td><code>10-KT</code>, <code>10-QT</code></td><td>Отчёты за переходный период; подаются, когда компания меняет дату окончания финансового года.</td><td>Не источник фактов. Их исправленные формы считаются исправленными периодическими отчётами в правиле о недостоверности.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="prose">
+    <h3>Два пункта 8-K, которые важны</h3>
+    <p><b>Item 4.02, недостоверность ранее выпущенной финансовой отчётности (non-reliance).</b> Компания заявляет, что на более раннюю отчётность больше нельзя полагаться, потому что в ней есть существенная ошибка. Это самый сильный публичный сигнал о том, что готовится исправление. RegOps читает такие уведомления как доказательства, а уведомление, поданное после периода, блокирует ответ <code>no_correction_found</code> (подробности на <a href="logic.html">странице о логике</a>).</p>
+    <p><b>Item 5.06, изменение статуса компании-оболочки.</b> Компания-оболочка, обычно SPAC, завершила слияние с действующим бизнесом. После этого документы под тем же CIK могут описывать уже другую компанию, поэтому факты до и после слияния не сравниваются.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Как выглядит исправление</h2>
+  <p class="sub">Правила учёта дают компании два способа исправить ошибку в уже выпущенной отчётности. От выбранного способа зависит, какие документы появятся.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>Пересчёт отчётности (restatement)</h3>
+      <p>Ошибка существенна для более ранней отчётности.</p>
+      <ul>
+        <li>8-K с Item 4.02 объявляет о недостоверности отчётности.</li>
+        <li>Компания повторно подаёт затронутые отчёты как 10-K/A или 10-Q/A либо пересчитывает показатели в следующем отчёте.</li>
+        <li>В примечаниях приводится таблица: ранее отражено, корректировка, после пересчёта.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3>Уточнение (revision)</h3>
+      <p>Ошибка несущественна для более ранней отчётности.</p>
+      <ul>
+        <li>Нет ни уведомления по Item 4.02, ни исправленного документа.</li>
+        <li>Исправляются сравнительные показатели в следующем 10-K или 10-Q.</li>
+        <li>Исправление описано в примечании, часто как «несущественная ошибка» (immaterial error), обычно с такой же таблицей.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>Изменившееся число — не всегда исправление</h3>
+    <p>Сравнительные показатели меняются и по причинам, не связанным с ошибками: новый стандарт учёта применён ретроспективно, сумма перенесена из одной строки в другую, бизнес переведён в прекращённую деятельность. Поэтому расхождение между двумя документами — только кандидат. RegOps сообщает об исправлении, только если об этом говорит текст самой компании или её таблица исправлений.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Факты внутри документа: XBRL</h2>
+  <p class="sub">Компании размечают числа в отчётах в XBRL, машиночитаемом формате. Каждое размеченное число — это факт с контекстом.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Часть факта</th><th>Пример</th><th>Почему это важно</th></tr></thead>
+    <tbody>
+      <tr><td>Концепт</td><td><code>us-gaap:NetIncomeLoss</code></td><td>Называет строку. Компании сами выбирают теги, поэтому запрошенной строке соответствует короткий, проверенный вручную список концептов.</td></tr>
+      <tr><td>Период</td><td>интервал (с 2023-01-01 по 2023-12-31) или момент (2023-12-31)</td><td>Строки отчёта о прибылях и убытках охватывают интервал; строки баланса относятся к моменту. Границы должны совпадать точно.</td></tr>
+      <tr><td>Единица измерения</td><td><code>USD</code></td><td>Факты в разных единицах никогда не сравниваются.</td></tr>
+      <tr><td>Decimals</td><td><code>-3</code> означает округление до тысяч</td><td>Единственный источник допуска на округление при сравнении двух версий.</td></tr>
+      <tr><td>Измерения (dimensions)</td><td>сегмент, юридическое лицо, компонент капитала</td><td>Факт с измерением описывает часть компании. Сравниваются только факты с одинаковыми измерениями, а «неизвестно» никогда не равно «нет».</td></tr>
+      <tr><td>Ось пересчёта</td><td><code>srt:RestatementAxis</code></td><td>Особое измерение, которое помечает значение как ранее отражённое или как корректировку. Оно превращает таблицу исправлений в размеченные данные.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Два места, откуда читаются факты</h3>
+    <p><b>Company Facts</b> — это эндпоинт SEC со всеми историческими версиями концепта для компании. Он быстрый, но отбрасывает измерения и контексты, поэтому RegOps использует его только для перекрёстной проверки; такой факт сам по себе сравнивать нельзя.</p>
+    <p><b>XBRL на уровне документа</b> — это размеченные данные одного документа с полными контекстами. Именно отсюда берутся факты, которые сравниваются. RegOps читает их библиотекой EdgarTools (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py"><code>xbrl_edgartools.py</code></a>) и строит каждое значение из его строковой формы, как точное десятичное число.</p>
+    <p>В некоторых документах таблица исправлений есть только в HTML, без разметки пересчёта. Узкий запасной путь (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py"><code>html_tables.py</code></a>) читает такие таблицы и соответствующую строку отчётности.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Что значит «as of»</h2>
+  <div class="prose">
+    <p>У каждого вопроса есть дата, <code>as_of</code>. Система отвечает тем, что было публично на эту дату: документ учитывается, если его дата подачи не позже <code>as_of</code>. Исправление, поданное днём позже, ещё не существует. Поэтому у одного и того же вопроса на разные даты могут быть разные правильные ответы.</p>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Далее: <a href="logic.html">Логика пайплайна</a>. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>backend/app/pipeline/extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py"><code>fetch_filings.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>models.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md"><code>docs/adr/ADR-001-SEC-DATA-LAYER.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-003-EDGARTOOLS-ONLY.md"><code>docs/adr/ADR-003-EDGARTOOLS-ONLY.md</code></a>.
+</footer>
+</div>
+</body>
+</html>

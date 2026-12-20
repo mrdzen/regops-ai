@@ -57,8 +57,8 @@ valid answer, a wrong number is not.
 12. **MUST write a spec before non-trivial work** (`.ai/specs/AGENTS.md` says what counts) and keep it in sync.
 13. **MUST write every repo artifact in English**: specs, code comments, docstrings, commit messages, AGENTS.md files,
     skills (including trigger phrases), lessons, eval findings, golden briefs and docs, even when the task is given in
-    another language. No Russian text anywhere in the repo (a rule, not a test). Chat replies to the user may follow
-    the user's language.
+    another language. No Russian text anywhere in the repo (a rule, not a test). The one exception is the translated
+    handbook pages in `docs/site/pl/` and `docs/site/ru/`. Chat replies to the user may follow the user's language.
 14. **MUST run the Validation Commands** and report their real output before claiming anything is done.
 
 ## Ask First
@@ -161,7 +161,7 @@ runs it in the job `images`.
 | Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py`, `docs/site/agent-graph.html`, `docs/site/prompts.html` |
-| Handbook pages on GitHub Pages (SEC filings, pipeline logic, agent graph, search and evidence, model prompts, evaluation); update the matching page when a rule it describes changes | `docs/site/` (`index.html`, `filings.html`, `logic.html`, `agent-graph.html`, `search.html`, `prompts.html`, `eval.html`, shared `site.css`), `.github/workflows/pages.yml` |
+| Handbook pages on GitHub Pages (SEC filings, pipeline logic, agent graph, search and evidence, model prompts, evaluation); update the matching page when a rule it describes changes. English at the root is the source; `pl/` and `ru/` hold the same pages in Polish and Russian, so change all three together. `lang.js` sends a first visit to the browser's language and remembers the switcher's choice | `docs/site/` (`index.html`, `filings.html`, `logic.html`, `agent-graph.html`, `search.html`, `prompts.html`, `eval.html`, their copies in `pl/` and `ru/`, shared `site.css` and `lang.js`), `.github/workflows/pages.yml` |
 | Why a past case failed (E-numbers), spike scope | `docs/spikes/SPIKE-001-FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |

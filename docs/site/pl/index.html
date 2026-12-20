@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podręcznik RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Podręcznik">
+  <a class="brand" href="./" aria-current="page">Podręcznik RegOps</a>
+  <a class="item" href="filings.html">Dokumenty SEC</a>
+  <a class="item" href="logic.html">Logika potoku</a>
+  <a class="item" href="agent-graph.html">Graf agenta</a>
+  <a class="item" href="search.html">Wyszukiwanie i dowody</a>
+  <a class="item" href="prompts.html">Prompty modelu</a>
+  <a class="item" href="eval.html">Ewaluacja</a>
+  <span class="lang" role="group" aria-label="Język">
+    <a href="../" hreflang="en" lang="en" title="English">EN</a>
+    <a href="./" hreflang="pl" lang="pl" aria-current="true" title="Polski">PL</a>
+    <a href="../ru/" hreflang="ru" lang="ru" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">RegOps AI · strony referencyjne</p>
+  <h1 class="wide">Czy spółka <span class="m">skorygowała</span> tę liczbę?</h1>
+  <p class="lede">RegOps AI odpowiada na jedno pytanie: czy spółka X skorygowała wskaźnik Y za okres Z, według stanu wiedzy na dzień <code>as_of</code>? Jeśli tak, to z jakiej wartości na jaką i które dokumenty SEC to pokazują? Ten podręcznik wyjaśnia, jakie dokumenty system czyta, jakie reguły stosuje, jak działa zbudowany na nich agent i jak mierzony jest wynik.</p>
+  <ul class="facts">
+    <li><b>4</b>etapy potoku</li>
+    <li><b>6</b>możliwych statusów</li>
+    <li><b>0</b>liczb wziętych od modelu</li>
+  </ul>
+</div>
+
+<section style="padding-top:26px">
+  <h2>Czytaj w tej kolejności</h2>
+  <p class="sub">Każda strona opiera się na poprzedniej.</p>
+  <div class="cards">
+    <a class="card" href="filings.html">
+      <span class="num">1</span>
+      <h3>Dokumenty SEC</h3>
+      <p>Jakie raporty składa spółka publiczna, co oznaczają 10-K, 10-Q i 8-K, jak widać w nich korektę i czym jest fakt XBRL.</p>
+      <span class="go">filings.html →</span>
+    </a>
+    <a class="card" href="logic.html">
+      <span class="num">2</span>
+      <h3>Logika potoku</h3>
+      <p>Jak deterministyczny potok pobiera dokumenty, wyodrębnia wersje faktów, porównuje je i ustala status. Bez udziału modelu.</p>
+      <span class="go">logic.html →</span>
+    </a>
+    <a class="card model" href="agent-graph.html">
+      <span class="num">3</span>
+      <h3>Graf agenta</h3>
+      <p>Jak agent dokłada model do potoku: osiem węzłów, pętla, budżety i to, czego modelowi nie wolno.</p>
+      <span class="go">agent-graph.html →</span>
+    </a>
+    <a class="card model" href="search.html">
+      <span class="num">4</span>
+      <h3>Wyszukiwanie i dowody</h3>
+      <p>Jak system znajduje fragmenty i sprawdza cytaty, etap po etapie w zestawieniu z klasycznym potokiem RAG, z urywkami kodu.</p>
+      <span class="go">search.html →</span>
+    </a>
+    <a class="card model" href="prompts.html">
+      <span class="num">5</span>
+      <h3>Prompty modelu</h3>
+      <p>Każdy tekst, który agent wysyła do modelu, reguła po regule, z prawdziwymi wiadomościami z jednego przebiegu i z tym, co kod sprawdza w odpowiedzi.</p>
+      <span class="go">prompts.html →</span>
+    </a>
+    <a class="card" href="eval.html">
+      <span class="num">6</span>
+      <h3>Ewaluacja</h3>
+      <p>Jak mierzona jest dokładność: kod jest zamrożony, przypadki dobiera reguła, odpowiedzi wzorcowe powstają na ślepo, a każdy zbiór ocenia się raz.</p>
+      <span class="go">eval.html →</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>Sześć statusów</h2>
+  <p class="sub">Każda odpowiedź ma dokładnie jeden z nich. Niepewność jest poprawną odpowiedzią, błędna liczba nie.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Status</th><th>Znaczenie</th></tr></thead>
+    <tbody>
+      <tr><td><span class="st">confirmed_correction</span></td><td>Dwie wersje wartości różnią się, a ujawnienie z dokumentu wprowadzającego zmianę albo zawiadomienie z Item 4.02 potwierdza korektę tej pozycji za ten okres.</td></tr>
+      <tr><td><span class="st">no_correction_found</span></td><td>Dwie porównywalne wersje mają tę samą wartość (albo różnią się tylko zaokrągleniem) i nic nie blokuje takiego wniosku.</td></tr>
+      <tr><td><span class="st">insufficient_evidence</span></td><td>System nie potrafi tego rozstrzygnąć. Na przykład: wartości się różnią, ale żadne ujawnienie nie potwierdza korekty, albo widoczna jest tylko jedna wersja wartości.</td></tr>
+      <tr><td><span class="st">not_comparable</span></td><td>Dwa fakty nie opisują tego samego: inny podmiot, okres, jednostka, zakres albo zestaw wymiarów.</td></tr>
+      <tr><td><span class="st">candidate_discrepancy</span></td><td>Pośredni wynik porównania: wartości się różnią, przyczyna nie jest jeszcze znana. Decyzja zamienia go w <code>confirmed_correction</code> albo <code>insufficient_evidence</code>.</td></tr>
+      <tr><td><span class="st">error</span></td><td>Sam przebieg się nie powiódł. Nigdy nie jest przedstawiany jako odpowiedź na temat spółki.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Reguły obowiązujące na każdej stronie</h2>
+  <ul class="rules">
+    <li><b>Kwoty są dokładne</b>Wartości, różnice i tolerancje mają typ <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>Decimal</code></a>, nigdy zmiennoprzecinkowy.</li>
+    <li><b>Żadnych danych z przyszłości</b>Dokument jest widoczny tylko wtedy, gdy jego data złożenia przypada nie później niż <code>as_of</code>.</li>
+    <li><b>Jedno źródło to za mało</b>Liczba jest przyjmowana tylko z tabelą korekt, w której arytmetyka się zgadza, albo z późniejszym dokumentem.</li>
+    <li><b>Decyzja jest deterministyczna</b>Status pochodzi z kodu (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a>). Model może wybrać, co przeczytać, i wyjaśnić przyczynę, nic więcej.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/AGENTS.md"><code>AGENTS.md</code></a> z repozytorium oraz <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app"><code>backend/app/</code></a>. Demo: <a href="https://regops.mrdzen.com">regops.mrdzen.com</a>. Aktualizuj te strony, gdy zmieniają się opisane na nich reguły.
+</footer>
+</div>
+</body>
+</html>

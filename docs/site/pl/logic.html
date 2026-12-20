@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logika potoku · Podręcznik RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/logic.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/logic.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/logic.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/logic.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Podręcznik">
+  <a class="brand" href="./">Podręcznik RegOps</a>
+  <a class="item" href="filings.html">Dokumenty SEC</a>
+  <a class="item" href="logic.html" aria-current="page">Logika potoku</a>
+  <a class="item" href="agent-graph.html">Graf agenta</a>
+  <a class="item" href="search.html">Wyszukiwanie i dowody</a>
+  <a class="item" href="prompts.html">Prompty modelu</a>
+  <a class="item" href="eval.html">Ewaluacja</a>
+  <span class="lang" role="group" aria-label="Język">
+    <a href="../logic.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="logic.html" hreflang="pl" lang="pl" aria-current="true" title="Polski">PL</a>
+    <a href="../ru/logic.html" hreflang="ru" lang="ru" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Podręcznik · strona 2 z 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app/pipeline">backend/app/pipeline/</a></p>
+  <h1 class="wide">Dwie wersje, jedna <span class="c">reguła</span></h1>
+  <p class="lede">Potok znajduje dwie złożone wersje tej samej wartości, sprawdza, czy opisują to samo, odejmuje je dokładnie, a potem szuka własnych słów spółki o korekcie. Każdy krok to kod. Nigdzie na tej stronie nie jest wywoływany model.</p>
+
+  <div class="board">
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 970 92" role="img" aria-label="Potok: przypadek przechodzi przez E1 fetch, E2 extract, E3 compare, E4 evidence i decyzję, która daje status.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#e1"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">E1 fetch</text><text class="sb" x="85" y="60" text-anchor="middle">dokumenty z SEC</text></g></a>
+        <a href="#e2"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">E2 extract</text><text class="sb" x="285" y="60" text-anchor="middle">wersje faktów</text></g></a>
+        <a href="#e3"><g class="n"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">E3 compare</text><text class="sb" x="485" y="60" text-anchor="middle">to samo? różnica</text></g></a>
+        <a href="#e4"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">E4 evidence</text><text class="sb" x="685" y="60" text-anchor="middle">fragmenty z id</text></g></a>
+        <a href="#decide"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">decide</text><text class="sb" x="885" y="60" text-anchor="middle">jeden status</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>Wejściem jest przypadek:</b> spółka (CIK), pozycja (<code>concept_hint</code>, na przykład zysk netto), okres, jednostka i data <code>as_of</code>. Wyjściem jest jeden status, dwie wartości wraz ze źródłami, dowody i lista ograniczeń.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Etapy</h2>
+  <div class="nodes">
+    <article class="node" id="e1">
+      <header><span class="num">E1</span><h3>fetch</h3><span class="chip">kod</span></header>
+      <p>Pobiera listę dokumentów spółki, Company Facts i pliki wybranych dokumentów. Cały ruch do SEC przechodzi przez jedną klasę, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a>: ustawia ona User-Agent, utrzymuje tempo 2 żądań na sekundę, ponawia żądania zgodnie z <code>Retry-After</code>, pilnuje budżetu 60 żądań na przypadek i 200 łącznie oraz zapisuje każdą odpowiedź w pamięci podręcznej pod kluczem sha256. W trybie offline czyta wyłącznie pamięć podręczną.</p>
+      <dl><dt>Kod</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py">sec_client.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py">fetch_filings.py</a></dd></dl>
+    </article>
+    <article class="node" id="e2">
+      <header><span class="num">E2</span><h3>extract</h3><span class="chip">kod</span></header>
+      <p>Wybiera dokumenty, które mogą zawierać dany okres: raporty okresowe z XBRL, złożone nie później niż <code>as_of</code>, z datą raportu od końca okresu do około 15 miesięcy później; najwyżej osiem. Dla okresu całorocznego czytane są tylko 10-K i 10-K/A. Następnie czyta XBRL każdego dokumentu i nadaje każdemu faktowi rolę: wykazane, poprzednio wykazane albo korekta. Company Facts służy tylko do kontroli krzyżowej.</p>
+      <dl><dt>Kod</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py">extract_facts.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py">xbrl_edgartools.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py">html_tables.py</a></dd></dl>
+    </article>
+    <article class="node" id="e3">
+      <header><span class="num">E3</span><h3>compare</h3><span class="chip">kod</span></header>
+      <p>Wybiera parę wersji i sprawdza, czy są porównywalne (lista kontrolna poniżej). Jeśli tak, oblicza <code>revised − original</code> na dokładnych liczbach dziesiętnych. Różnica zerowa albo wynikająca tylko z zaokrąglenia daje <code>no_correction_found</code>; każda inna różnica daje <code>candidate_discrepancy</code>. Ten etap jest czysty: bez sieci, bez plików, bez modelu.</p>
+      <dl><dt>Kod</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py">compare_facts.py</a></dd></dl>
+    </article>
+    <article class="node" id="e4">
+      <header><span class="num">E4</span><h3>evidence</h3><span class="chip">kod</span></header>
+      <p>Czyta najwyżej osiem dokumentów złożonych między końcem okresu a <code>as_of</code>: 8-K z Item 4.02 oraz główne pliki dokumentów, z których pochodzą porównywane fakty. Każdy plik jest dzielony na bloki (tabela to jeden blok). Bloki są punktowane według słownictwa korekt i słów z nazwy szukanej pozycji; dwanaście najlepszych staje się dowodami, każdy ze stałym id. Dokument złożony po <code>as_of</code> powoduje błąd, zanim zostanie pobrany. Szczegóły: <a href="search.html#s-search">Wyszukiwanie i dowody</a>.</p>
+      <dl><dt>Kod</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py">retrieve_evidence.py</a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Które dwie wersje są porównywane</h2>
+  <div class="prose">
+    <p>Jeśli późniejszy dokument oznacza wartość jako poprzednio wykazaną, para zaczyna się właśnie tam: wartością zmienioną jest własna liczba tego dokumentu dla danej pozycji, a pierwotnej szuka się we wcześniejszych dokumentach. Gdy wcześniejszy dokument zawiera tę samą poprzednio wykazaną wartość, para dostaje etykietę <code>independent</code>: dwa dokumenty zgadzają się co do tego, jaka była stara liczba. Gdy takiego dokumentu nie ma, para pochodzi wyłącznie z tabeli korekt i dostaje etykietę <code>correction_table_only</code>.</p>
+    <p>Jeśli żaden dokument nie oznacza wartości poprzednio wykazanej, porównuje się najwcześniejszy i najpóźniejszy z wykazanych faktów o tym samym koncepcie i tych samych wymiarach.</p>
+    <p>Liczba nigdy nie jest przyjmowana z jednego źródła. Potrzebna jest tabela korekt, w której arytmetyka się zgadza (poprzednio wykazane + korekta = po przekształceniu), albo późniejszy dokument.</p>
+    <p>Kod: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>select_pairs</code></a>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Lista kontrolna porównywalności</h2>
+  <p class="sub">Oba fakty muszą się zgadzać w każdym wierszu, zanim zostanie obliczona różnica. Każda wątpliwość daje <code>not_comparable</code> z podaniem powodu. Kod: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Kontrola</th><th>Reguła</th></tr></thead>
+    <tbody>
+      <tr><td>Podmiot</td><td>Ten sam CIK i ta sama nazwa podmiotu sprawozdawczego. Nieznana nazwa oznacza niezaliczoną kontrolę.</td></tr>
+      <tr><td>Koncept</td><td>Ten sam koncept XBRL, chyba że odpowiedniość dwóch konceptów została zweryfikowana przez zgodność wartości.</td></tr>
+      <tr><td>Okres</td><td>Ten sam rodzaj (moment albo przedział czasu) oraz te same daty początku i końca.</td></tr>
+      <tr><td>Jednostka</td><td>Ta sama jednostka.</td></tr>
+      <tr><td>Wymiary</td><td>Znane dla obu faktów i identyczne. Nieznane wymiary to nie to samo co brak wymiarów.</td></tr>
+      <tr><td>Zakres</td><td>Znany dla obu i identyczny, na przykład skonsolidowany.</td></tr>
+      <tr><td>Podstawa rachunkowości</td><td>Ta sama podstawa.</td></tr>
+      <tr><td>Kolejność</td><td>Wersja pierwotna została złożona nie później niż wersja zmieniona.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Zaokrąglenia</h3>
+    <p>Dokumenty zaokrąglają do tysięcy albo milionów, więc dwie wersje jednej wartości mogą się różnić o krok zaokrąglenia. Tolerancja to połowa jednostki mniej dokładnej precyzji z dwóch faktów, odczytanej z ich <code>decimals</code>: przy wartościach zaokrąglonych do tysięcy różnica do 500 liczy się jako zaokrąglenie. Innej tolerancji nie ma.</p>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>Decyzja, reguła po regule</h2>
+  <p class="sub">Funkcja <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a> stosuje te reguły po kolei. Pierwsza pasująca daje status.</p>
+  <ol class="steps">
+    <li><div><b>Spółka stojąca za CIK zmieniła się po okresie.</b> Ta reguła obowiązuje, gdy para pochodzi z dwóch dokumentów. 8-K z Item 5.06 albo koniec używania dawnej nazwy typowej dla SPAC, z datą po końcu okresu i nie późniejszą niż <code>as_of</code>, oznacza, że dwa dokumenty mogą opisywać różne podmioty. Wynik: <span class="st">not_comparable</span></div></li>
+    <li><div><b>Porównywany dokument wskazuje na możliwy błąd oznaczenia XBRL.</b> Wartość może nie być pozycją z pytania. Wynik: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Wartości się różnią.</b> Jeśli znaleziony fragment potwierdza korektę tej pozycji za ten okres (następna sekcja), wynikiem jest <span class="st">confirmed_correction</span>. Bez takiego fragmentu: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Wartości są równe, ale po okresie złożono zawiadomienie z Item 4.02.</b> Niezmienione wartości nie dowodzą, że korekta nie ma zastosowania. Wynik: <span class="st">insufficient_evidence</span>. Jeden wyjątek: niezmieniona wartość pochodzi z poprawionego dokumentu za okres z pytania, złożonego w dniu ostatniego zawiadomienia lub później, i jest porównywana z innym, wcześniejszym dokumentem. Wtedy <span class="st">no_correction_found</span> zostaje utrzymany, a zawiadomienie jest wymienione w ograniczeniach.</div></li>
+    <li><div><b>Widoczna jest tylko jedna wersja wartości.</b> Jeden dokument nie może wykazać, że korekty nie było. Wynik: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Żadna z powyższych reguł nie pasuje.</b> Status porównania zostaje utrzymany: <span class="st">no_correction_found</span> albo <span class="st">not_comparable</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Co liczy się jako potwierdzenie</h2>
+  <p class="sub">Fragment może potwierdzać tylko wtedy, gdy pochodzi z dokumentu wprowadzającego zmianę, z dokumentu z tabelą korekt albo z 8-K z Item 4.02 złożonego po okresie, i został złożony nie później niż <code>as_of</code>. Musi wymieniać datę końca okresu. Potem musi być spełniona jedna z dwóch reguł. Kod: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>confirming_evidence</code></a> i <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>value_confirms</code></a>.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>Reguła słów</h3>
+      <p>Fragment zawiera język korekty: restated, previously reported, non-reliance, correction of an error, immaterial error i podobne.</p>
+      <p>Wymienia też pozycję z pytania albo jest wierszem tabeli korekt ze słowami „previously reported”.</p>
+      <p>Zwroty z prawa spółek, takie jak „amended and restated bylaws”, oraz szablonowe klauzule o zwrocie wynagrodzeń (clawback) są wcześniej odfiltrowywane.</p>
+    </div>
+    <div class="pane">
+      <h3>Reguła wartości</h3>
+      <p>Fragment jest tabelą z nagłówkiem „przed i po” (na przykład „as previously reported” i „as restated”) i nie jest tabelą non-GAAP.</p>
+      <p>Jeden wiersz zawiera trzy kolejne liczby, które po uwzględnieniu skali podanej w tabeli są równe wartości pierwotnej, różnicy i wartości zmienionej, w tej kolejności.</p>
+      <p>Arytmetyka jest dokładna, bez tolerancji, a obie wydrukowane wartości muszą mieć co najmniej cztery cyfry znaczące.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Znane ograniczenia</h2>
+  <ul class="rules">
+    <li><b>Krótka lista pozycji</b>Pozycji z pytania odpowiada ręcznie sprawdzona lista konceptów XBRL (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>CONCEPT_CANDIDATES</code></a>). Zweryfikowany jest tylko zysk (strata) netto; pozostałe wpisy zostały zachowane ze względu na wczesne przypadki.</li>
+    <li><b>Spółki-poprzedniczki</b>Fuzja ze SPAC albo zmiana nazwy pod jednym CIK może sprawić, że dokument poprzednika wygląda jak dokument nowej spółki. Zabezpieczenie wychwytuje 8-K z Item 5.06 i dawne nazwy typowe dla SPAC; poprzednik bez żadnego z tych sygnałów pozostaje niewykryty.</li>
+    <li><b>Bezpieczne pominięcia są akceptowane</b>Gdy reguły nie potrafią potwierdzić prawdziwej korekty, odpowiedzią jest <code>insufficient_evidence</code>. Projekt woli to od błędnej liczby.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Dalej: <a href="agent-graph.html">Graf agenta</a>. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>backend/app/pipeline/investigate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>sec_client.py</code></a>. Testy: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_compare.py"><code>test_compare.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>.
+</footer>
+</div>
+</body>
+</html>

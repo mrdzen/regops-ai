@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справочник RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./" aria-current="page">Справочник RegOps</a>
+  <a class="item" href="filings.html">Документы SEC</a>
+  <a class="item" href="logic.html">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html">Граф агента</a>
+  <a class="item" href="search.html">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="./" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">RegOps AI · справочные страницы</p>
+  <h1 class="wide">Компания <span class="m">исправила</span> это число?</h1>
+  <p class="lede">RegOps AI отвечает на один вопрос: исправила ли компания X показатель Y за период Z по состоянию на дату <code>as_of</code>? Если да, то с какого значения на какое и какие документы SEC это подтверждают? В этом справочнике описано, какие документы читает система, какие правила она применяет, как устроен работающий поверх них агент и как измеряется результат.</p>
+  <ul class="facts">
+    <li><b>4</b>этапа пайплайна</li>
+    <li><b>6</b>возможных статусов</li>
+    <li><b>0</b>чисел, взятых у модели</li>
+  </ul>
+</div>
+
+<section style="padding-top:26px">
+  <h2>Читайте в этом порядке</h2>
+  <p class="sub">Каждая страница опирается на предыдущую.</p>
+  <div class="cards">
+    <a class="card" href="filings.html">
+      <span class="num">1</span>
+      <h3>Документы SEC</h3>
+      <p>Какие отчёты подаёт публичная компания, что такое 10-K, 10-Q и 8-K, как в них выглядит исправление и что такое факт XBRL.</p>
+      <span class="go">filings.html →</span>
+    </a>
+    <a class="card" href="logic.html">
+      <span class="num">2</span>
+      <h3>Логика пайплайна</h3>
+      <p>Как детерминированный пайплайн загружает документы, извлекает версии фактов, сравнивает их и выбирает статус. Модель в этом не участвует.</p>
+      <span class="go">logic.html →</span>
+    </a>
+    <a class="card model" href="agent-graph.html">
+      <span class="num">3</span>
+      <h3>Граф агента</h3>
+      <p>Как агент добавляет модель поверх пайплайна: восемь узлов, цикл, бюджеты и то, чего модель делать не может.</p>
+      <span class="go">agent-graph.html →</span>
+    </a>
+    <a class="card model" href="search.html">
+      <span class="num">4</span>
+      <h3>Поиск и доказательства</h3>
+      <p>Как система находит фрагменты и проверяет цитаты: этап за этапом в сравнении с классическим RAG-пайплайном, с выдержками из кода.</p>
+      <span class="go">search.html →</span>
+    </a>
+    <a class="card model" href="prompts.html">
+      <span class="num">5</span>
+      <h3>Промпты модели</h3>
+      <p>Весь текст, который агент отправляет модели, правило за правилом, с реальными сообщениями одного запуска и с тем, что код проверяет в ответе.</p>
+      <span class="go">prompts.html →</span>
+    </a>
+    <a class="card" href="eval.html">
+      <span class="num">6</span>
+      <h3>Оценка</h3>
+      <p>Как измеряется точность: код замораживается, кейсы отбираются по правилу, эталонные ответы пишутся вслепую, а каждый набор оценивается один раз.</p>
+      <span class="go">eval.html →</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>Шесть статусов</h2>
+  <p class="sub">У каждого ответа ровно один из них. Неопределённость — допустимый ответ, неверное число — нет.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Статус</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td><span class="st">confirmed_correction</span></td><td>Две версии значения различаются, и раскрытие из пересматривающего документа или уведомление по Item 4.02 подтверждает исправление этой строки за этот период.</td></tr>
+      <tr><td><span class="st">no_correction_found</span></td><td>В двух сопоставимых версиях значение одинаково (или отличается только округлением), и ничто не мешает такому выводу.</td></tr>
+      <tr><td><span class="st">insufficient_evidence</span></td><td>Система не может определить. Например: значения различаются, но ни одно раскрытие не подтверждает исправление, или видна только одна версия значения.</td></tr>
+      <tr><td><span class="st">not_comparable</span></td><td>Два факта описывают не одно и то же: другая организация, период, единица измерения, охват или набор измерений (dimensions).</td></tr>
+      <tr><td><span class="st">candidate_discrepancy</span></td><td>Промежуточный результат сравнения: значения различаются, причина пока неизвестна. Решение превращает его в <code>confirmed_correction</code> или <code>insufficient_evidence</code>.</td></tr>
+      <tr><td><span class="st">error</span></td><td>Сбой самого запуска. Он никогда не выдаётся за ответ о компании.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Правила, которые действуют на всех страницах</h2>
+  <ul class="rules">
+    <li><b>Деньги считаются точно</b>Значения, разницы и допуски хранятся как <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>Decimal</code></a>, а не как числа с плавающей точкой.</li>
+    <li><b>Никаких данных из будущего</b>Документ виден, только если его дата подачи не позже <code>as_of</code>.</li>
+    <li><b>Одного источника мало</b>Число принимается только при наличии таблицы исправлений, в которой сходится арифметика, или более позднего документа.</li>
+    <li><b>Решение детерминировано</b>Статус определяет код (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a>). Модель может выбирать, что читать, и объяснять причину — и больше ничего.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Источник: файл <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/AGENTS.md"><code>AGENTS.md</code></a> в репозитории и <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app"><code>backend/app/</code></a>. Демо: <a href="https://regops.mrdzen.com">regops.mrdzen.com</a>. Обновляйте эти страницы, когда меняются описанные в них правила.
+</footer>
+</div>
+</body>
+</html>

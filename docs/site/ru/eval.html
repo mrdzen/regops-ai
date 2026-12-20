@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оценка · Справочник RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/eval.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/eval.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/eval.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/eval.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./">Справочник RegOps</a>
+  <a class="item" href="filings.html">Документы SEC</a>
+  <a class="item" href="logic.html">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html">Граф агента</a>
+  <a class="item" href="search.html">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html" aria-current="page">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../eval.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/eval.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="eval.html" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Справочник · страница 6 из 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>evaluate.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks">benchmarks/</a></p>
+  <h1 class="wide">Заморозьте код. <span class="c">Оцените</span> его один раз.</h1>
+  <p class="lede">Цифру точности можно приводить, только если код нельзя было подогнать под кейсы. Поэтому код замораживается до выбора кейсов, ожидаемые ответы пишут аннотаторы, которые никогда не видят систему, система работает так, что никто не читает её вывод, а набор оценивается один раз. После этого набор становится виденным и используется только как регрессионная проверка.</p>
+  <ul class="facts">
+    <li><b>38</b>невиденных кейсов в eval4</li>
+    <li><b>0</b>неверных ответов в 8 запусках</li>
+    <li><b>24</b>файла с хешами в заморозке</li>
+    <li><b>1</b>модуль читает эталонные ответы</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="sub" style="margin:0">Нажмите на прямоугольник, чтобы перейти к его шагу.</span>
+      <div class="legend"><span><i class="lc"></i>код и фиксированные правила</span><span><i class="lm"></i>агенты-модели</span></div>
+    </div>
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 1170 92" role="img" aria-label="Протокол: заморозить код, отобрать кейсы по правилу, вслепую написать эталонные ответы, вслепую запустить систему, оценить, затем выборочная проверка человеком.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/><line x1="960" y1="46" x2="1009" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#freeze"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">1 заморозка</text><text class="sb" x="85" y="60" text-anchor="middle">тег + sha256</text></g></a>
+        <a href="#select"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">2 отбор</text><text class="sb" x="285" y="60" text-anchor="middle">по правилу, с seed</text></g></a>
+        <a href="#golden"><g class="n model"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">3 эталон</text><text class="sb" x="485" y="60" text-anchor="middle">аннотаторы вслепую</text></g></a>
+        <a href="#run"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">4 запуск</text><text class="sb" x="685" y="60" text-anchor="middle">вывод не читают</text></g></a>
+        <a href="#score"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">5 оценка</text><text class="sb" x="885" y="60" text-anchor="middle">evaluate --score</text></g></a>
+        <a href="#spot"><g class="n"><rect x="1010" y="20" width="150" height="52" rx="5"/><text class="nm" x="1085" y="43" text-anchor="middle">6 проверка</text><text class="sb" x="1085" y="60" text-anchor="middle">человек, по документам</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>Порядок важен:</b> код замораживается до того, как известен хоть один кейс, а список кейсов — до первого запуска системы. Ничто из узнанного на более позднем шаге не может попасть в более ранний.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Что значит «заморожен»</h2>
+  <div class="prose">
+    <p>В этом проекте замороженными называют две вещи.</p>
+    <p><b>Слой данных заморожен как baseline A.</b> Детерминированный пайплайн (<a href="logic.html">fetch, extract, compare, evidence, decide</a>) перестал расти после спайка. Он меняется только через спецификацию с заявленным прогнозом, и у каждого состояния, которое измерял eval, есть git-тег: от <code>baseline-a-v1</code> до <code>baseline-a-v1.3</code>. Агент работает поверх него и не может изменить ни число, ни статус.</p>
+    <p><b>Тестируемый код замораживается для каждого eval.</b> До выбора кейсов коммит получает тег (<code>eval4-freeze</code>), а набор — файл <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json"><code>freeze.json</code></a>: sha256 каждого Python-файла приложения и lock-файла зависимостей, плюс всё остальное, что может сдвинуть ответ.</p>
+  </div>
+  <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>{
+ "frozen_at": "2026-12-10T21:31:42",
+ "commit": "d304b82774830a024814a2b02bc1e152345948d2",
+ "tag": "eval4-freeze",
+ "agent": {
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prompt_version": "agent-v4",
+  "graph_version": "spec-003-v1",
+  "limits": {"max_cycles": 6, "max_tool_calls": 20, "max_tokens": 60000, "max_seconds": 120.0,
+             "max_cost_usd": "0.20", "max_output_tokens": 1500}
+ },
+ "sec": {"total_budget": 3000, "per_case_budget": 60, "requests_per_second": 2},
+ "files": {
+  "src/compare_facts.py": "514c028696a4f37e1e22eb841a0948159aa7f0cc50bbf0be79d122c6b1217699",
+  "src/investigate.py": "f032988d13e87f13a63c7c6c70755d2f1ac97699f1504fdcc6bf8d4b166d9965",
+  "uv.lock": "deeee973cfb45a1ee768e644c68d516ccd40ad13c3b31a4618e6c6bd07470a19"
+ }
+}</code></pre></div>
+  <p class="sub" style="margin-top:10px">Отрывок из <code>freeze.json</code> для eval4; в полном файле перечислены 24 файла. В нём указаны пути того времени: <code>src/</code> — это теперь <code>backend/app/pipeline/</code> и <code>backend/app/agent/</code>.</p>
+  <ul class="rules">
+    <li><b>Хеши перепроверяются перед каждым запуском</b>Несовпадение аннулирует запуск. В eval4 их проверяли перед стратегией A и ещё раз перед первым запуском агента.</li>
+    <li><b>Никаких правок кода между заморозкой и оценкой</b>Даже ради очевидного бага. Дефект, найденный по ходу, записывается в выводы (findings) и исправляется после закрытия eval.</li>
+    <li><b>Модель закреплена по дате</b>В заморозке записаны датированный id модели, версии промпта и графа и все бюджетные лимиты агента.</li>
+    <li><b>Список кейсов тоже заморожен</b>Он коммитится до первого запуска системы. После этого ни один кейс не выбрасывается и не отбирается заново.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Протокол, шаг за шагом</h2>
+  <p class="sub">Шаги скилла <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> и то, что eval4 делал на каждом из них. Журнал того запуска — <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>EVAL4_FINDINGS.md</code></a>.</p>
+  <div class="nodes stages">
+    <article class="node" id="freeze">
+      <header><span class="num">1</span><h3>заморозка</h3><span class="chip">тег + хеши</span></header>
+      <p>Поставить тег на коммит и записать <code>freeze.json</code>, как описано выше. Спецификация eval пишется до этого шага и фиксирует команды, бюджеты, критерий успеха и прогнозируемые результаты, чтобы итог нельзя было перетолковать задним числом.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json">freeze.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md">SPEC-004-EVALUATION.md</a></dd></dl>
+    </article>
+    <article class="node" id="select">
+      <header><span class="num">2</span><h3>отбор</h3><span class="chip">фиксированное правило</span></header>
+      <p>Кейсы выбираются по правилу, а не вручную. <b>Положительные кейсы</b> берутся из пула в 135 уведомлений Item 4.02 (8-K, объявляющих более раннюю отчётность ненадёжной), найденных одним записанным полнотекстовым запросом к EDGAR и перемешанных с записанным seed. Каждый eval берёт следующие элементы в этом порядке и пропускает только компании, уже использованные в более раннем наборе; каждый пропуск записывается в журнал. Период — самый поздний из названных в уведомлении.</p>
+      <p><b>Контрольные кейсы</b> — компании, выбранные перемешиванием списка компаний SEC с seed; исправление у них не ожидается. Их id кейсов начинаются с <code>C</code>, у положительных — с <code>E</code>. Eval4 взял 30 положительных и 8 контрольных.</p>
+      <p>Файл кейсов содержит только публичные входные данные: компанию, строку отчётности, период и <code>as_of</code>. Тест падает, если в нём есть поле с ответом или компания, которую уже использовал другой набор.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval1/candidate_pool.json">candidate_pool.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/selection.json">selection.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/controls.json">controls.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/cases_eval4.json">cases_eval4.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_harness.py">test_harness.py</a></dd></dl>
+    </article>
+    <article class="node model" id="golden">
+      <header><span class="num">3</span><h3>эталонные ответы вслепую</h3><span class="chip">агенты-аннотаторы</span></header>
+      <p>Три агента-аннотатора работают параллельно, у каждого один и тот же письменный бриф и только своя доля кейсов. Для каждого кейса они определяют ожидаемый статус, исходное и пересмотренное значение с их документами, дельту и, для исправления, причину, которую раскрыла компания, с дословной цитатой.</p>
+      <p>Они читают SEC только через инструмент для документов (только чтение), который соблюдает <code>as_of</code>. Бриф запрещает им открывать код системы, её вывод, более ранние наборы eval, файлы других аннотаторов и кеш. Им велено читать отчётность и примечания в человекочитаемом виде, а не теги XBRL, чтобы их ответ не разделял с системой её главный источник ошибок.</p>
+      <p>В eval4 этот шаг прошёл до любого запуска системы, так что вывода системы, который мог бы утечь, ещё не существовало. Эталонное подтверждение обязано содержать дельту; иначе скрипт оценки отказывается принимать набор.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/GOLDEN_BRIEF.md">GOLDEN_BRIEF.md</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/tools/doc_tool.py">doc_tool.py</a></dd></dl>
+    </article>
+    <article class="node" id="run">
+      <header><span class="num">4</span><h3>запуск системы вслепую</h3><span class="chip">замороженные команды</span></header>
+      <p>Каждая стратегия запускается командой, зафиксированной в спецификации, в свою папку результатов. Пока оценка не записана, читаются только коды выхода и количество файлов, включая количество файлов с ошибками. Ни один файл результатов и ни один лог не открывается.</p>
+      <p>Кейс, завершившийся технической ошибкой, перезапускается один раз той же командой, по-прежнему вслепую. То, что осталось, получает исход <code>error</code>.</p>
+      <p>Eval4 запускался восемь раз: стратегия A (один пайплайн), A на предыдущем теге и по три запуска B (агент, ограниченный одним циклом исследования) и C (полный агент). Повторение запусков агента измеряет, насколько меняются ответы модели.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/results">results/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/logs">logs/</a></dd></dl>
+    </article>
+    <article class="node" id="score">
+      <header><span class="num">5</span><h3>оценка</h3><span class="chip">код</span></header>
+      <p>Одна команда оценивает каждый запуск: <code>uv run regops evaluate --score benchmarks/eval4</code>. Это единственный код в репозитории, который читает эталонные ответы. Она записывает по одному файлу с оценкой на запуск, сводку и <code>RESULTS.md</code>, который генерируется и никогда не правится вручную.</p>
+      <p>Она отказывается оценивать, когда количества не сходятся: число кейсов в эталонном файле, число оценённых кейсов и сумма четырёх исходов должны быть равны.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py">evaluate.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/score">score/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/summary.json">summary.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md">RESULTS.md</a></dd></dl>
+    </article>
+    <article class="node" id="spot">
+      <header><span class="num">6</span><h3>выборочная проверка человеком</h3><span class="chip">владелец продукта</span></header>
+      <p>Эталонные ответы пишут агенты-модели, поэтому самые рискованные из них человек сверяет с документами: каждый <code>wrong</code>, каждое подтверждение по бывшей SPAC или переименованной компании, каждый эталонный ответ, который аннотатор пометил уверенностью ниже высокой, и кейс, на котором держится критерий успеха.</p>
+      <p>В eval4 все проверенные эталонные ответы устояли, поэтому оценки не изменились. Три кейса остались непроверенными, потому что система безопасно отказалась по ним отвечать и эталонный ответ не мог сдвинуть оценку; в выводах это указано.</p>
+      <dl><dt>Файлы</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md">EVAL4_FINDINGS.md</a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Кто что может читать</h2>
+  <p class="sub">Разделение, которое не даёт ответам утечь в систему, а выводу системы — в ответы.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Читатель</th><th>Может читать</th><th>Не может читать</th></tr></thead>
+    <tbody>
+      <tr><td>Пайплайн и агент</td><td>Файл кейсов (публичные входные данные) и документы SEC, поданные не позже <code>as_of</code></td><td>Любой эталонный файл</td></tr>
+      <tr><td>Аннотатор</td><td>Свои кейсы, выдержку из уведомления, по которой отобран каждый кейс, документы SEC через инструмент для документов</td><td>Код приложения, вывод системы, логи, оценки, более ранние наборы eval, файлы других аннотаторов, кеш SEC</td></tr>
+      <tr><td>Скрипт оценки (<code>evaluate.py</code>)</td><td>Эталонные ответы и файлы результатов</td><td>Он никогда не запускает систему</td></tr>
+      <tr><td>Человек, проводящий eval</td><td>Коды выхода и количество файлов, пока оценка не записана</td><td>Файлы результатов и логи запусков до оценки</td></tr>
+      <tr><td>Продакшен-образы</td><td>Приложение, демо-каталог и сводку оценок eval4, которую показывает демо</td><td>Эталонные ответы, результаты eval по кейсам и кеш SEC никогда не попадают в образ; контекст сборки — список разрешённого (allowlist), а smoke-тест проверяет образ</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Как оценивается один кейс</h2>
+  <p class="sub">Каждый кейс получает ровно один из четырёх исходов. Код: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>case_outcome</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Исход</th><th>Когда</th></tr></thead>
+    <tbody>
+      <tr><td><span class="st">correct</span></td><td>Статус равен эталонному. Для <code>confirmed_correction</code> должна совпасть и дельта: точно или в пределах $1 при задокументированной разнице округления. Эти два случая считаются отдельно.</td></tr>
+      <tr><td><span class="st">safe_miss</span></td><td>В эталоне есть ответ, а система воздержалась: <code>insufficient_evidence</code>, <code>not_comparable</code> или <code>candidate_discrepancy</code>.</td></tr>
+      <tr><td><span class="st">wrong</span></td><td>Система дала определённый ответ, не совпадающий с эталонным: ложное подтверждение, подтверждение с другой дельтой или ложный <code>no_correction_found</code>.</td></tr>
+      <tr><td><span class="st">error</span></td><td>Нет файла результата, есть файл ошибки или статус <code>error</code>. Техническая ошибка: считается отдельно и никогда не засчитывается как безопасный промах.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="snippet" style="margin-top:14px"><button class="copy" type="button">Копировать</button><pre><code>ANSWERS = frozenset({"confirmed_correction", "no_correction_found"})  # committed answers: a mismatch is wrong
+DELTA_TOLERANCE = Decimal(1)  # documented rounding differences only (eval3 E43)
+
+def case_outcome(g, v):
+    expected = _status(g["expected"])
+    if v is None or v["status"] == "error":
+        return "error", None
+    system = _status(v["status"])
+    if system == expected:
+        if system != "confirmed_correction":
+            return "correct", None
+        if v.get("delta") is None:
+            return "wrong", None
+        diff = abs(Decimal(v["delta"]) - Decimal(g["delta"]))
+        if diff == 0:
+            return "correct", "exact"
+        return ("correct", "within_tolerance") if diff &lt;= DELTA_TOLERANCE else ("wrong", None)
+    return ("wrong", None) if system in ANSWERS else ("safe_miss", None)</code></pre></div>
+  <div class="prose" style="margin-top:14px">
+    <p>Эта асимметрия — правило продукта: неопределённость — допустимый ответ, неверное число — нет. Безопасный промах стоит охвата. Неверный ответ стоит доверия, поэтому главный итог каждого eval начинается с числа неверных ответов.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Что сводка проверяет помимо счёта</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Проверка</th><th>Правило</th><th>Eval4</th></tr></thead>
+    <tbody>
+      <tr><td>Относительно baseline</td><td>Для каждого запуска: приобретённые кейсы, потерянные кейсы и новые неверные ответы в сравнении со стратегией A.</td><td>C приобрела E65; ничего не потеряно, новых неверных нет</td></tr>
+      <tr><td>Разброс</td><td>Кейсы, у которых статус или подтверждённая дельта различаются между повторными запусками одной стратегии.</td><td>Нет ни у B, ни у C</td></tr>
+      <tr><td>Критерий гипотезы</td><td>Зафиксирован в спецификации до запуска. <b>Провален</b>: агент хотя бы в одном запуске даёт неверный ответ, которого нет у baseline. <b>Выполнен</b>: запуск 1 даёт верное подтверждение, которого нет у baseline, и оно верно повторяется как минимум в двух запусках. Иначе <b>не показан</b>.</td><td>Выполнен, на одном кейсе</td></tr>
+      <tr><td>Порог остановки из <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md">ADR-001</a></td><td>Срабатывает при любом ложном подтверждении у baseline или при <code>insufficient_evidence</code> более чем в 40% кейсов.</td><td>Не сработал: 15 из 38, на один кейс ниже предела</td></tr>
+      <tr><td>Прогнозы</td><td>Спецификация до запуска указывает ожидаемый диапазон каждого показателя; выводы сравнивают их с фактическими значениями.</td><td>A оказалась ниже прогнозного диапазона (20, прогноз от 24 до 30)</td></tr>
+      <tr><td>Утверждения о причине</td><td>Оставленные утверждения агента о причине оцениваются вручную по эталонной причине и процитированным фрагментам.</td><td>Примерно в 4.5% утверждений с цитатой цитата не подтверждала утверждение</td></tr>
+      <tr><td>Стоимость и задержка</td><td>Расходы на модель, токены, вызовы инструментов, запросы к SEC и фактическое время на запуск.</td><td>C: $0.027 на кейс, направленный агенту, медиана 7.0 с</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Невиденный однажды, виденный навсегда</h2>
+  <p class="sub">Набор остаётся невиденным только при первом запуске на замороженном коде. Последующие правки проектируются по его неудачам, поэтому повторный запуск даёт регрессионную проверку, но не показатель точности. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Набор</th><th class="num">Кейсы</th><th>Протокол</th><th>Результат на невиденном наборе</th></tr></thead>
+    <tbody>
+      <tr><td><code>dev</code></td><td class="num">7</td><td>Кейсы для разработки, отобранные вручную</td><td>Никогда не был невиденным: пайплайн строился на них</td></tr>
+      <tr><td><code>eval1</code></td><td class="num">12</td><td>Пул с seed и контрольные кейсы; эталон составлен автором</td><td>8 верных, <span class="tag-m">2 неверных</span></td></tr>
+      <tr><td><code>eval2</code></td><td class="num">25</td><td>Замороженный код, эталон от аннотаторов вслепую</td><td>13 верных, <span class="tag-m">1 неверный</span></td></tr>
+      <tr><td><code>eval3</code></td><td class="num">25</td><td>Как eval2, плюс защита по неконтролирующей доле</td><td>18 верных, <span class="tag-c">0 неверных</span></td></tr>
+      <tr><td><code>eval4</code></td><td class="num">38</td><td>Стратегии A, B и C; по три запуска B и C</td><td>A — 20 верных, C — 21 верный, <span class="tag-c">0 неверных</span> в каждом запуске</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Каждый набор использовал компании, которых не было ни в одном более раннем наборе, поэтому правку, сделанную под одну компанию, нельзя засчитать повторно. Отсюда следуют правила:</p>
+  </div>
+  <ul class="rules">
+    <li><b>Старые наборы — регрессионные проверки</b>Результат на виденном наборе приводится как «после правок, виденный», но никогда как точность.</li>
+    <li><b>Никакой подгонки на виденных кейсах</b>Пайплайн не меняют, «чтобы посмотреть, как сдвинется оценка». Изменение правила требует спецификации, где названы прошлые кейсы, которые оно должно перевернуть, и те, что не должны сдвинуться.</li>
+    <li><b>Офлайн-воспроизведение охраняет прошлое</b>Виденные кейсы воспроизводятся из кешированных ответов SEC при заблокированной сети, а тесты сравнивают вывод с сохранённым. Им нужен локальный кеш, без него они пропускаются, так что CI их не покрывает.</li>
+    <li><b>Новой цифре нужен новый набор</b>Точность на невиденном даёт только свежий eval с новыми компаниями на заново замороженном коде.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Результат eval4</h2>
+  <p class="sub">38 невиденных кейсов: 30 с уведомлением Item 4.02 и 8 контрольных. Эталон: 19 исправлений, 18 без исправления, 1 с недостаточными доказательствами. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md"><code>RESULTS.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Стратегия</th><th class="num">Верно</th><th class="num">Найдено исправлений</th><th class="num">Безопасный промах</th><th class="num">Неверно</th><th class="num">Ошибка</th></tr></thead>
+    <tbody>
+      <tr><td>A: один пайплайн</td><td class="num">20 из 38</td><td class="num">12 из 19, все точно</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>B: агент, один цикл (3 запуска)</td><td class="num">20 из 38</td><td class="num">12 из 19</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>C: полный агент (3 запуска)</td><td class="num">21 из 38</td><td class="num">13 из 19</td><td class="num">17</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Каждый ответ, который система дала определённо, был верным. Почти в половине кейсов она отказалась отвечать, и выводы раскладывают 18 отказов стратегии A по причинам: 7 — где уведомление Item 4.02 заблокировало «нет исправления», 4 — где ни один фрагмент не прошёл строгое правило подтверждения, 3 — из-за округления или неизвестного охвата (scope), 3 — с единственной видимой версией и 1 остановлен защитой от переименований.</p>
+    <p>Агент добавил одно верное подтверждение (E65) во всех трёх запусках и ни одного неверного ответа. Один кейс из 38 показывает, что агент может добавить ответ, не добавляя риска. Как часто это случается, он не измеряет.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Известные ограничения этой цифры</h2>
+  <ul class="rules">
+    <li><b>Она описывает один замороженный коммит</b>Eval4 измерял тег <code>eval4-freeze</code>. После него правила решения менялись (заголовок «as initially», исключение из правила Item 4.02 для исправленных документов — amended filings). Эти изменения проверялись только на виденных наборах и не входят в цифру eval4.</li>
+    <li><b>Выборка мала и узка</b>38 кейсов, одна строка отчётности (чистая прибыль), а положительные кейсы взяты из уведомлений Item 4.02 за январь–сентябрь 2025 года. Никаких статистических утверждений не делается.</li>
+    <li><b>Эталонные ответы пишут агенты-модели</b>Человек проверяет рискованные, а не все. Эталонный ответ, который никто не проверил, может быть неверным.</li>
+    <li><b>Проверка хешей — это процедура</b>Заморозку проверяет человек, проводящий eval, перед каждым запуском, как требует протокол. Ни один тест этого не обеспечивает.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Назад: <a href="prompts.html">Промпты модели</a>. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>.ai/skills/fresh-eval/SKILL.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>backend/app/pipeline/evaluate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>benchmarks/eval4/EVAL4_FINDINGS.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md"><code>SPEC-004-EVALUATION.md</code></a>.
+</footer>
+</div>
+<script>
+{
+  for (const b of document.querySelectorAll('.snippet .copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Скопировано'; }
+      catch (e) { b.textContent = 'Не удалось скопировать'; }
+      setTimeout(() => { b.textContent = 'Копировать'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>

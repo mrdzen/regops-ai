@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graf agenta RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/agent-graph.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/agent-graph.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/agent-graph.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/agent-graph.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Podręcznik">
+  <a class="brand" href="./">Podręcznik RegOps</a>
+  <a class="item" href="filings.html">Dokumenty SEC</a>
+  <a class="item" href="logic.html">Logika potoku</a>
+  <a class="item" href="agent-graph.html" aria-current="page">Graf agenta</a>
+  <a class="item" href="search.html">Wyszukiwanie i dowody</a>
+  <a class="item" href="prompts.html">Prompty modelu</a>
+  <a class="item" href="eval.html">Ewaluacja</a>
+  <span class="lang" role="group" aria-label="Język">
+    <a href="../agent-graph.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="agent-graph.html" hreflang="pl" lang="pl" aria-current="true" title="Polski">PL</a>
+    <a href="../ru/agent-graph.html" hreflang="ru" lang="ru" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Podręcznik · strona 3 z 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">backend/app/agent/graph.py</a> · strategia C · LangGraph</p>
+  <h1><span class="m">Model</span> wybiera, co czytać. O statusie decyduje <span class="c">kod</span>.</h1>
+  <p class="lede">Agent odpowiada na jedno pytanie: czy spółka skorygowała wskaźnik za dany okres? Uruchamia ten sam deterministyczny potok co strategia A i sięga po model tylko tam, gdzie potokowi zabrakło dowodów albo trzeba wyjaśnić przyczynę. Model szuka fragmentów w dokumentach SEC. Nie ma dostępu ani do liczb, ani do statusu.</p>
+  <ul class="facts">
+    <li><b>8</b>węzłów w grafie</li>
+    <li><b>2</b>węzły wywołują model</li>
+    <li><b>5</b>narzędzi tylko do odczytu</li>
+    <li><b>6</b>powodów zatrzymania</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <div class="switch" role="group" aria-label="Trasa według statusu bazowego">
+        <span>Status bazowy:</span>
+        <button type="button" data-route="all" aria-pressed="true">cały graf</button>
+        <button type="button" data-route="confirm" aria-pressed="false">insufficient_evidence</button>
+        <button type="button" data-route="explain" aria-pressed="false">confirmed_correction</button>
+        <button type="button" data-route="det" aria-pressed="false">każdy inny</button>
+      </div>
+      <div class="legend"><span><i class="lc"></i>kod</span><span><i class="lm"></i>wywołanie modelu</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1140 372" role="img" aria-label="Graf agenta: baseline, route, potem pętla plan, act, verify, a po niej report, final_gate i persist. Z route obejście prowadzi prosto do final_gate bez wywołania modelu.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+
+        <g class="e" data-e="start"><circle cx="20" cy="136" r="6" fill="currentColor"/><line x1="26" y1="136" x2="49" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="b-r"><line x1="170" y1="136" x2="209" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="r-p"><line x1="330" y1="136" x2="419" y2="136" marker-end="url(#arr)"/><text x="374" y="127" text-anchor="middle">do agenta</text></g>
+        <g class="e" data-e="p-a"><line x1="540" y1="136" x2="629" y2="136" marker-end="url(#arr)"/><text x="584" y="127" text-anchor="middle">tool_calls</text></g>
+        <g class="e" data-e="a-v"><line x1="750" y1="136" x2="799" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e loop" data-e="loop"><path d="M860,110 V52 H480 V109" marker-end="url(#arr)"/><text x="670" y="43" text-anchor="middle">brak stop_reason: następny cykl</text></g>
+        <g class="e" data-e="p-rep"><path d="M480,162 V276 H629" marker-end="url(#arr)"/><text x="490" y="226">stop_reason</text></g>
+        <g class="e" data-e="v-rep"><path d="M845,162 V206 H690 V249" marker-end="url(#arr)"/><text x="767" y="198" text-anchor="middle">stop_reason</text></g>
+        <g class="e" data-e="rep-g"><line x1="750" y1="276" x2="799" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="bypass"><path d="M270,162 V340 H860 V303" marker-end="url(#arr)"/><text x="565" y="358" text-anchor="middle">ścieżka deterministyczna: bez wywołania modelu</text></g>
+        <g class="e" data-e="g-per"><line x1="920" y1="276" x2="969" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="end"><line x1="1090" y1="276" x2="1110" y2="276" marker-end="url(#arr)"/><circle cx="1122" cy="276" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="1122" cy="276" r="5" fill="currentColor"/></g>
+
+        <a href="#n-baseline" data-n="baseline"><g class="n"><rect x="50" y="110" width="120" height="52" rx="5"/><text class="nm" x="110" y="133" text-anchor="middle">baseline</text><text class="sb" x="110" y="150" text-anchor="middle">potok A</text></g></a>
+        <a href="#n-route" data-n="route"><g class="n"><rect x="210" y="110" width="120" height="52" rx="5"/><text class="nm" x="270" y="133" text-anchor="middle">route</text><text class="sb" x="270" y="150" text-anchor="middle">wg statusu</text></g></a>
+        <a href="#n-plan" data-n="plan"><g class="n model"><rect x="420" y="110" width="120" height="52" rx="5"/><text class="nm" x="480" y="133" text-anchor="middle">plan</text><text class="sb" x="480" y="150" text-anchor="middle">model wybiera</text></g></a>
+        <a href="#n-act" data-n="act"><g class="n"><rect x="630" y="110" width="120" height="52" rx="5"/><text class="nm" x="690" y="133" text-anchor="middle">act</text><text class="sb" x="690" y="150" text-anchor="middle">narzędzia</text></g></a>
+        <a href="#n-verify" data-n="verify"><g class="n"><rect x="800" y="110" width="120" height="52" rx="5"/><text class="nm" x="860" y="133" text-anchor="middle">verify</text><text class="sb" x="860" y="150" text-anchor="middle">znów decide()</text></g></a>
+        <a href="#n-report" data-n="report"><g class="n model"><rect x="630" y="250" width="120" height="52" rx="5"/><text class="nm" x="690" y="273" text-anchor="middle">report</text><text class="sb" x="690" y="290" text-anchor="middle">model wyjaśnia</text></g></a>
+        <a href="#n-final_gate" data-n="final_gate"><g class="n"><rect x="800" y="250" width="120" height="52" rx="5"/><text class="nm" x="860" y="273" text-anchor="middle">final_gate</text><text class="sb" x="860" y="290" text-anchor="middle">kontrola cytowań</text></g></a>
+        <a href="#n-persist" data-n="persist"><g class="n"><rect x="970" y="250" width="120" height="52" rx="5"/><text class="nm" x="1030" y="273" text-anchor="middle">persist</text><text class="sb" x="1030" y="290" text-anchor="middle">raport na dysk</text></g></a>
+      </svg>
+      </div>
+      <figcaption id="cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Trzy trasy z jednego węzła</h2>
+  <p class="sub">Węzeł <code>route</code> patrzy tylko na status bazowy i decyduje, czy model jest potrzebny i w jakim celu.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Status bazowy</th><th>Cel</th><th>Co się dzieje</th></tr></thead>
+    <tbody>
+      <tr><td><code>insufficient_evidence</code></td><td><code>confirm_and_explain</code></td><td>Agent szuka fragmentu potwierdzającego. Po każdym cyklu <code>verify</code> ponownie wywołuje <code>decide</code>, a status może zmienić się na <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>confirmed_correction</code></td><td><code>explain_only</code></td><td>Status jest zablokowany. Agent szuka tylko fragmentów, które podają przyczynę korekty; <code>decide</code> nie jest wywoływane ponownie.</td></tr>
+      <tr><td>każdy inny, na przykład <code>no_correction_found</code> albo <code>not_comparable</code></td><td><code>none</code></td><td>Nowe fragmenty nie mogą zmienić statusu, więc graf idzie prosto do <code>final_gate</code>, a model nie jest wywoływany. Flaga <code>force_agent</code> kieruje do agenta także te przypadki, z celem <code>explain_only</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Osiem węzłów po kolei</h2>
+  <p class="sub">Każdy węzeł otrzymuje stan i zwraca słownik zmian. LangGraph zapisuje stan w PostgreSQL po każdym węźle.</p>
+  <div class="nodes">
+
+    <article class="node" id="n-baseline">
+      <header><span class="num">1</span><h3>baseline</h3><span class="chip">kod</span></header>
+      <p>Uruchamia <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.baseline</code></a>, tę samą funkcję, którą uruchamia strategia A: pobiera dokumenty, wyodrębnia fakty, porównuje je, zbiera pierwsze dowody i ustala status. Zeruje też liczniki budżetu i tworzy puste listy, z których korzysta pętla.</p>
+      <dl><dt>Zapisuje</dt><dd>facts, filings, comparison, baseline_evidence, baseline_status, status, counters</dd><dt>Dalej</dt><dd>route</dd></dl>
+    </article>
+
+    <article class="node" id="n-route">
+      <header><span class="num">2</span><h3>route</h3><span class="chip">kod</span></header>
+      <p>Wybiera trasę według statusu bazowego (tabela powyżej). Na ścieżce deterministycznej od razu ustawia powód zatrzymania <code>deterministic_path</code>.</p>
+      <dl><dt>Zapisuje</dt><dd>routing, goal, routing_reason</dd><dt>Dalej</dt><dd>plan albo final_gate</dd></dl>
+    </article>
+
+    <article class="node model" id="n-plan">
+      <header><span class="num">3</span><h3>plan</h3><span class="chip">model</span></header>
+      <p>Jedyny węzeł, w którym model wybiera działania. W pierwszym cyklu dostaje prompt systemowy i kontekst: przypadek, porównanie, widoczne dokumenty, dotychczas znalezione dowody i budżet. W kolejnych cyklach widzi całą rozmowę wraz z wynikami narzędzi. Limity są sprawdzane przed wywołaniem. Odpowiedź bez wywołań narzędzi zatrzymuje pętlę z powodem <code>model_stopped</code>.</p>
+      <dl><dt>Zapisuje</dt><dd>messages, counters, czasem stop_reason</dd><dt>Dalej</dt><dd>act albo report</dd></dl>
+    </article>
+
+    <article class="node" id="n-act">
+      <header><span class="num">4</span><h3>act</h3><span class="chip">kod</span></header>
+      <p>Wykonuje zażądane wywołania przez <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.call_tool</code></a>. Argumenty są walidowane względem schematu, a dostępne są tylko dokumenty mieszczące się w granicach przypadku. Bloki zarejestrowane przez <code>get_evidence</code> trafiają do rejestru dowodów. Węzeł liczy, ile nowych id dowodów przyniósł cykl. Jeśli limit wywołań narzędzi wyczerpie się w środku serii, pozostałe wywołania dostają błąd <code>budget_exhausted</code>.</p>
+      <dl><dt>Zapisuje</dt><dd>messages, agent_evidence, findings, tool_log, seen_ids, cycle_new_ids, counters</dd><dt>Dalej</dt><dd>verify</dd></dl>
+    </article>
+
+    <article class="node" id="n-verify">
+      <header><span class="num">5</span><h3>verify</h3><span class="chip">kod</span></header>
+      <p>Przy celu <code>confirm_and_explain</code> ponownie wywołuje niezmienione <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a> na dowodach bazowych powiększonych o dowody agenta. Wynikiem może być tylko poprzedni status albo <code>confirmed_correction</code>; wszystko inne jest traktowane jako błąd w kodzie i kończy przebieg niepowodzeniem. Jeśli status się zmienił, pętla kończy się z powodem <code>evidence_sufficient</code>. Dwa cykle z rzędu bez nowego id dowodu dają <code>no_progress</code>.</p>
+      <dl><dt>Zapisuje</dt><dd>status, limitations, confirming_evidence_ids, status_changed_by, empty_cycles</dd><dt>Dalej</dt><dd>plan albo report</dd></dl>
+    </article>
+
+    <article class="node model" id="n-report">
+      <header><span class="num">6</span><h3>report</h3><span class="chip">model</span></header>
+      <p>Drugie i ostatnie wywołanie modelu. Model dostaje ostateczne porównanie oraz teksty dowodów i musi wywołać funkcję <code>submit_report</code>. Jej argumenty są walidowane względem schematu <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>ReportDraft</code></a>: krótka przyczyna, do sześciu twierdzeń z id dowodów i dosłownym cytatem oraz to, czego zabrakło. Schemat nie ma pól na status ani na liczby. Jeśli budżet nie pozwala na wywołanie albo odpowiedź nie spełnia schematu, do szkicu trafia notatka, a raport powstaje bez wyjaśnienia.</p>
+      <dl><dt>Zapisuje</dt><dd>draft, counters</dd><dt>Dalej</dt><dd>final_gate</dd></dl>
+    </article>
+
+    <article class="node" id="n-final_gate">
+      <header><span class="num">7</span><h3>final_gate</h3><span class="chip">kod</span></header>
+      <p>Sprawdza każde twierdzenie modelu. Twierdzenie zostaje zachowane tylko wtedy, gdy wszystkie jego id są w rejestrze dowodów, a bloki zostały złożone nie później niż <code>as_of</code>. Następnie kod szuka cytatu w tekście cytowanego fragmentu: znaleziony daje etykietę <code>quoted</code>, nieznaleziony daje <code>cited_unverified</code>. Na ścieżce deterministycznej nie ma szkicu, a przyczyna dostaje etykietę <code>unknown</code>.</p>
+      <dl><dt>Zapisuje</dt><dd>cause (label, summary, claims, removed_claims)</dd><dt>Dalej</dt><dd>persist</dd></dl>
+    </article>
+
+    <article class="node" id="n-persist">
+      <header><span class="num">8</span><h3>persist</h3><span class="chip">kod</span></header>
+      <p>Buduje raport końcowy: status, porównanie, dowody, przyczyna, liczniki, dziennik narzędzi, wersje grafu i promptów, czas trwania. Zapisuje raport jako plik JSON w <code>out_dir</code> i przechowuje go w stanie, więc ponowne uruchomienie zakończonego przebiegu zwraca zapisany raport.</p>
+      <dl><dt>Zapisuje</dt><dd>report</dd><dt>Dalej</dt><dd>END</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Jak kończy się pętla</h2>
+  <p class="sub">Pętla <code>plan → act → verify</code> trwa, dopóki w stanie nie ma <code>stop_reason</code>. Powodów jest sześć, a raport zawsze pokazuje, który z nich zadziałał.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>stop_reason</th><th>Ustawia</th><th>Warunek</th></tr></thead>
+    <tbody>
+      <tr><td><code>evidence_sufficient</code></td><td>verify</td><td><code>decide</code> zmieniło status na <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>model_stopped</code></td><td>plan</td><td>Model odpowiedział tekstem i nie zażądał żadnego narzędzia.</td></tr>
+      <tr><td><code>no_progress</code></td><td>verify</td><td>Dwa cykle z rzędu nie przyniosły żadnego nowego id dowodu.</td></tr>
+      <tr><td><code>budget_exhausted</code></td><td>plan, act</td><td>Następne wywołanie nie mieści się w limicie cykli, wywołań narzędzi, tokenów albo kosztu.</td></tr>
+      <tr><td><code>timeout</code></td><td>plan, act</td><td>Czas przebiegu minął. Czas liczy się od startu, więc przebieg wznowiony po długiej przerwie zatrzymuje się przy pierwszej kontroli.</td></tr>
+      <tr><td><code>deterministic_path</code></td><td>route</td><td>Agent nie był potrzebny.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Budżet jednego przebiegu</h2>
+  <p class="sub">Limity są sprawdzane przed każdym wywołaniem modelu i każdym wywołaniem narzędzia. Na potrzeby kontroli wywołanie modelu jest wyceniane według najgorszego przypadku: szacowane wejście plus limit wyjścia. Po wywołaniu naliczane jest rzeczywiste zużycie. Wartości domyślne z <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.Limits</code></a>:</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Limit</th><th class="num">Domyślnie</th><th>Co liczy</th></tr></thead>
+    <tbody>
+      <tr><td><code>max_cycles</code></td><td class="num">6</td><td>Wywołania modelu w węźle <code>plan</code>.</td></tr>
+      <tr><td><code>max_tool_calls</code></td><td class="num">20</td><td>Wywołania narzędzi w całym przebiegu.</td></tr>
+      <tr><td><code>max_tokens</code></td><td class="num">60 000</td><td>Tokeny wejściowe i wyjściowe łącznie.</td></tr>
+      <tr><td><code>max_output_tokens</code></td><td class="num">1500</td><td>Limit odpowiedzi w jednym wywołaniu modelu.</td></tr>
+      <tr><td><code>max_seconds</code></td><td class="num">120</td><td>Czas od startu przebiegu.</td></tr>
+      <tr><td><code>max_cost_usd</code></td><td class="num">0.20</td><td>Koszt wywołań modelu, liczony w <code>Decimal</code>.</td></tr>
+      <tr><td><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>AGENT_SEC_REQUEST_LIMIT</code></a></td><td class="num">15</td><td>Żądania sieciowe do SEC ponad to, co zużył przebieg bazowy. Odczyt z pamięci podręcznej jest darmowy.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Czego model nie może zrobić</h2>
+  <p class="sub">Te ograniczenia wynikają ze struktury grafu i z kontroli w kodzie. Prompt tylko je powtarza.</p>
+  <ul class="rules">
+    <li><b>Zmienić statusu</b>Status zapisuje tylko <code>decide</code>. Dowody agenta mogą go przesunąć w jedną stronę: z <code>insufficient_evidence</code> na <code>confirmed_correction</code>. Każdą inną zmianę <code>verify</code> traktuje jako błąd w kodzie.</li>
+    <li><b>Zmienić liczby</b>Fakty i porównanie pochodzą z przebiegu bazowego. Narzędzia <code>get_financial_facts</code> i <code>compare_facts</code> tylko je pokazują, a wartości są przekazywane jako ciągi znaków.</li>
+    <li><b>Powołać się na dowód, który nie istnieje</b><code>final_gate</code> usuwa twierdzenie z id, którego nie ma w rejestrze, i zapisuje powód w <code>removed_claims</code>.</li>
+    <li><b>Przedstawić parafrazy jako cytatu</b>Kod szuka cytatu, o długości od 20 do 300 znaków, jako podciągu w tekście fragmentu. Etykieta <code>quoted</code> oznacza, że te słowa są w źródle. Nie gwarantuje, że potwierdzają twierdzenie.</li>
+    <li><b>Zajrzeć w przyszłość albo do innej spółki</b>Narzędzia widzą tylko dokumenty tego samego CIK złożone między końcem okresu a <code>as_of</code>. Nie przyjmują argumentu z adresem URL.</li>
+    <li><b>Dostać się do sieci z pominięciem SecClient</b>Każde żądanie przechodzi przez <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a> z jego limitem tempa, budżetami i pamięcią podręczną. Narzędzia tylko czytają.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Narzędzia węzła plan</h2>
+  <p class="sub">Model podaje nazwę narzędzia i jego argumenty; wykonuje je węzeł <code>act</code>. Spodziewane błędy wracają do modelu jako dane, a awaria transportu kończy przebieg niepowodzeniem. Kod: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>; opisy, które widzi model, są w <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>. Jak działają wyszukiwanie i rejestracja dowodów w porównaniu z klasycznym potokiem RAG: <a href="search.html">Wyszukiwanie i dowody</a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Narzędzie</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_filings</code></td><td>Wypisuje widoczne dokumenty spółki, z filtrami według formularza i dat.</td></tr>
+      <tr><td><code>get_financial_facts</code></td><td>Pokazuje fakty wyodrębnione przez potok, opcjonalnie dla jednego dokumentu.</td></tr>
+      <tr><td><code>compare_facts</code></td><td>Porównuje dwa wyodrębnione fakty tą samą deterministyczną regułą. Tylko informacyjnie: nie wpływa na decyzję.</td></tr>
+      <tr><td><code>search_filing_sections</code></td><td>Wyszukiwanie po słowach kluczowych w jednym pliku dokumentu. Zwraca numery bloków, punktacje i krótkie urywki.</td></tr>
+      <tr><td><code>get_evidence</code></td><td>Rejestruje do czterech bloków jako dowody i zwraca ich pełny tekst. Tylko te bloki liczą się przy decyzji i mogą być cytowane.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Stan, Runtime i wznawianie</h2>
+  <p class="sub">Dane i zależności są trzymane osobno, żeby przebieg mógł być kontynuowany w innym procesie.</p>
+  <div class="split">
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py">InvestigationState</a></h3>
+      <p>Tylko dane: przypadek, fakty, porównanie, dowody, rozmowa z modelem, liczniki, status, szkic i raport. Jest zapisywany w punkcie kontrolnym po każdym węźle.</p>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">Runtime</a></h3>
+      <p>Cała reszta: klient SEC, model, zegar, limity, ceny i folder raportów. Jest budowany od nowa w każdym procesie i nigdy nie trafia do punktu kontrolnego. Węzły dostają go przez domknięcie w <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>build_graph(rt)</code></a>.</p>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">run_agent(case, rt, run_id=…)</a></h3>
+      <p>Kompiluje graf z checkpointerem; <code>run_id</code> jest identyfikatorem wątku.</p>
+      <ul>
+        <li>Brak punktu kontrolnego: przebieg zaczyna się od początku.</li>
+        <li>Niedokończony przebieg: jest kontynuowany od ostatniego ukończonego węzła, a wywołania modelu nie są powtarzane.</li>
+        <li>Zakończony przebieg: zwracany jest zapisany raport i nic się nie uruchamia.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py">on_step</a></h3>
+      <p>Wywołanie zwrotne po każdym węźle. Worker API zapisuje nim zdarzenia przebiegu, które przeglądarka odbiera przez SSE. Jeśli wywołanie zwrotne zwróci <code>False</code>, przebieg zatrzymuje się między węzłami, a ukończone kroki zostają w punkcie kontrolnym.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Dalej: <a href="search.html">Wyszukiwanie i dowody</a>. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>backend/app/agent/graph.py</code></a> (graf jest składany w <code>build_graph</code>), <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py"><code>state.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py"><code>events.py</code></a>. Testy: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Wersja grafu <code>spec-003-v1</code>. Aktualizuj tę stronę, gdy zmienia się graf.
+</footer>
+</div>
+
+<script>
+(function () {
+  var agent = { e: ['start','b-r','r-p','p-a','a-v','loop','p-rep','v-rep','rep-g','g-per','end'],
+                n: ['baseline','route','plan','act','verify','report','final_gate','persist'] };
+  var routes = {
+    all: { e: null, n: null,
+      cap: '<b>Cały graf.</b> Od lewej do prawej: baseline oblicza deterministyczną odpowiedź, route decyduje, czy agent jest potrzebny. Pętla plan → act → verify powtarza się aż do powodu zatrzymania, potem report, final_gate i persist. Wybierz węzeł, aby przejść do jego opisu.' },
+    confirm: { e: agent.e, n: agent.n,
+      cap: '<b>insufficient_evidence → confirm_and_explain.</b> Potok znalazł rozbieżność, ale nie znalazł potwierdzenia. Agent szuka fragmentu o korekcie, a po każdym cyklu verify ponownie wywołuje decide. Status może zmienić się na confirmed_correction.' },
+    explain: { e: agent.e, n: agent.n,
+      cap: '<b>confirmed_correction → explain_only.</b> Droga przez graf jest ta sama, ale status jest już zablokowany: verify nie wywołuje decide i tylko śledzi postęp. Agent szuka przyczyny korekty.' },
+    det: { e: ['start','b-r','bypass','g-per','end'], n: ['baseline','route','final_gate','persist'],
+      cap: '<b>Każdy inny status → ścieżka deterministyczna.</b> Na przykład no_correction_found i not_comparable. Nowe fragmenty nie mogą zmienić takiego statusu, więc plan, act, verify i report są pomijane. Model nie jest wywoływany, a przyczyna w raporcie dostaje etykietę unknown.' }
+  };
+  var cap = document.getElementById('cap');
+  var buttons = document.querySelectorAll('.switch button');
+  function show(key) {
+    var r = routes[key];
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.e && r.e.indexOf(el.getAttribute('data-e')) < 0);
+    });
+    document.querySelectorAll('[data-n]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.n && r.n.indexOf(el.getAttribute('data-n')) < 0);
+    });
+    cap.innerHTML = r.cap;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route') === key)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-route')); }); });
+  show('all');
+})();
+</script>
+</body>
+</html>
