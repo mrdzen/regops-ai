@@ -1,0 +1,115 @@
+{
+ "seed": "20261220",
+ "source": "https://www.sec.gov/files/company_tickers.json",
+ "source_sha256": "9686b6800610bd6b4543eddc010a08b78dba37ee2ea87d6533e5ab3091e3f186",
+ "procedure": "unique CIKs of company_tickers.json sorted by cik_str; order = random.Random(seed).sample(list, len(list)); walk the order",
+ "rule": "first 8 companies not used in any earlier case set or among the eval5 positives, with a 10-K for a fiscal year ending in 2024 and a later 10-K filed by 2026-06-30; period start = previous 10-K end + 1 day when that gap is about one year (350-380 days), otherwise end minus one year plus one day",
+ "log": [
+  [
+   "CAMP",
+   "PICK"
+  ],
+  [
+   "FUNC",
+   "PICK"
+  ],
+  [
+   "NAVN",
+   "no FY2024 10-K"
+  ],
+  [
+   "KGBMY",
+   "no FY2024 10-K"
+  ],
+  [
+   "ITRI",
+   "PICK"
+  ],
+  [
+   "NCV",
+   "no FY2024 10-K"
+  ],
+  [
+   "BLNK",
+   "PICK"
+  ],
+  [
+   "APVO",
+   "PICK"
+  ],
+  [
+   "SA",
+   "no FY2024 10-K"
+  ],
+  [
+   "ALDA",
+   "PICK"
+  ],
+  [
+   "STTK",
+   "PICK"
+  ],
+  [
+   "NCMI",
+   "PICK"
+  ]
+ ],
+ "picked": [
+  {
+   "cik": "0001736730",
+   "ticker": "CAMP",
+   "title": "Camp4 Therapeutics Corp",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0000763907",
+   "ticker": "FUNC",
+   "title": "FIRST UNITED CORP/MD/",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0000780571",
+   "ticker": "ITRI",
+   "title": "ITRON, INC.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001429764",
+   "ticker": "BLNK",
+   "title": "Blink Charging Co.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001671584",
+   "ticker": "APVO",
+   "title": "Aptevo Therapeutics Inc.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001062506",
+   "ticker": "ALDA",
+   "title": "ATLANTICA INC",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001680367",
+   "ticker": "STTK",
+   "title": "Shattuck Labs, Inc.",
+   "fy_start": "2024-01-01",
+   "fy_end": "2024-12-31"
+  },
+  {
+   "cik": "0001377630",
+   "ticker": "NCMI",
+   "title": "National CineMedia, Inc.",
+   "fy_start": "2023-12-29",
+   "fy_end": "2024-12-26"
+  }
+ ]
+}

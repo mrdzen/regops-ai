@@ -1,0 +1,335 @@
+{
+ "case_id": "E93",
+ "run_id": "E93-b003b82e0bcd",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E93:0001477932-24-007130->0001477932-25-008185",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-9188549",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001477932-24-007130",
+   "form": "10-Q",
+   "filed": "2024-11-14"
+  },
+  "revised": {
+   "value": "-9459335",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001477932-25-008185",
+   "form": "10-Q",
+   "filed": "2025-11-13"
+  },
+  "delta": "-270786",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a relevant correction disclosure in 0001477932-25-002233, but it only explains the restatement generally and does not name the 2024 Q3 net income (loss) line or give a before/after correction table for that period. I also found the 2025 10-Q comparison table in 0001477932-25-008185 showing t",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The comparable prior-period nine-month 2024 net loss was later restated in a 2025 filing, indicating a correction to reported net income (loss) for that period.",
+    "evidence_ids": [
+     "ev-e02b5b597d",
+     "ev-e83aeac0d2"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss ( 9,188,549 ( 270,786 ( 9,459,335 | Net loss ( 2,433,124 ( 9,459,335",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The company disclosed a prior-period restatement tied to revenue recognition for a 2022 license agreement, including removal of revenue recognized in 2023 and 2024 and recognition of a financing component in interim periods.",
+    "evidence_ids": [
+     "ev-5fe757ca88",
+     "ev-1c5ddfbf4c"
+    ],
+    "quote": "certain revenue during the year ended December 31, 2022 was under-recognized in the previously reported financial statements",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 annual filing explains that net loss changed primarily because there was no income from legal claims in 2024 compared with 2023, alongside changes in gross profit and the loss on change in fair value of profit share.",
+    "evidence_ids": [
+     "ev-e92dbdccd8"
+    ],
+    "quote": "Such change was primarily due to no income from legal claims in 2024 compared to $27,608,000 in 2023, offset by an increase in gross profit in 2024 compared to 2023, and a decrease in the loss on change in fair value of profit share recognized in 2024 compared to 2023.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing that directly explains why the 2024 nine-month net loss changed between the earlier 2024 10-Q and the later 2025 10-Q, specifically for the revised comparable period.",
+   "Evidence directly linking the 2025 10-Q revised nine-month 2024 net loss to the disclosed revenue-restatement adjustments or any other specific line-item correction."
+  ],
+  "model_limitations": [
+   "The record shows restatement activity and a changed comparable net loss, but it does not expressly state the cause of the 2024 nine-month net loss revision in the later 10-Q."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e02b5b597d",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 541",
+   "locator": "meec_10k.htm#block=541;char=252966",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS | FOR THE THREE MONTHS ENDED SEPTEMBER 30, 2024 FOR THE NINE MONTHS ENDED SEPTMEER 30, 2024 | As previously reported Adjustment As restated As previously reported Adjustment As restated | Revenues 5,236,990 - 5,236,990 12,155,189 ( 315,000 11,840,189 | Gross profit 1,594,919 - 1,594,919 4,098,803 ( 315,000 3,783,803 | Operating loss ( 1,107,431 - ( 1,107,431 ( 6,764,433 ( 315,000 ( 7,079,433 | Interest income 67,966 12,690 80,656 213,269 44,214 257,483 | Total other income (expense) 342,992 12,690 355,682 ( 2,717,973 44,214 ( 2,673,759 | Net loss before provision for income taxes ( 764,439 12,690 ( 751,749 ( 9,482,406 ( 270,786 ( 9,753,192 | Net loss ( 470,236 12,690 ( 457,546 ( 9,188,549 ( 270,786 ( 9,459,335 | Net loss per common share - basic and diluted: ( 0.00 - ( 0.00 ( 0.10 - ( 0.10",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-e92dbdccd8",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 223",
+   "locator": "meec_10k.htm#block=223;char=124734",
+   "text": "Loss on change in fair value of profit share liability were approximately $3,959,000 and $11,210,000 for the years ended December 31, 2024 and 2023, respectively. The change is primarily attributed to the modification of the terms of the profit share liability (see Note 8 to the consolidated financial statements). Net Income (Loss) For the year ended December 31, 2024, we had a net loss of approximately $10,802,000 compared to net income of approximately $5,668,000 (as restated) for the year ended December 31, 2023. Such change was primarily due to no income from legal claims in 2024 compared to $27,608,000 in 2023, offset by an increase in gross profit in 2024 compared to 2023, and a decrease in the loss on change in fair value of profit share recognized in 2024 compared to 2023.",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-e83aeac0d2",
+   "accession": "0001477932-25-008185",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q table block 35",
+   "locator": "meec_10q.htm#block=35;char=5133",
+   "text": "For the Nine Months Ended September 30, 2025 For the Nine Months Ended September 30, 2024 | Cash flows from operating activities | Net loss ( 2,433,124 ( 9,459,335 | Adjustments to reconcile net loss to net cash (used in) operating activities: | Stock-based compensation 99,596 1,040,625 | Amortization of discount of notes payable - 241,444 | Amortization of right to use assets 34,064 23,380 | Amortization of patent rights 153,450 153,450 | Depreciation expense 94,281 8,159 | Non-cash interest income ( 26,280 ( 44,214 | Loss on change in fair value of profit share 766,667 2,672,252 | Changes in operating assets and liabilities | Accounts receivable ( 1,781,278 617,815 | Deferred offering costs ( 207,500 - | Income tax receivable - ( 144,465 | Inventory 123,645 ( 91,248 | Prepaid expenses and other assets 67,956 ( 51,881 | Accrued salaries ( 12,507 563,742 | Accounts payable and accrued liabilities 1,488,022 1,568,918 | Income tax payable - ( 350,087 | Operating lease liability ( 31,452 ( 23,340 | Net cash used in operating activities ( 1,664,460 ( 3,274,785 | Cash flows used in investing activities | Purchase of property and equipment ( 23,395 ( 702,024 | Net cash used in investing activities ( 23,395 ( 702,024 | Cash flows used in financing activities | Repayment of unsecured notes payable ( 12,314,895 | Repayment of secured notes payable - ( 271,686 | Proceeds from exercise of stock options - 17,500 | Net cash used in financing activities - ( 12,569,081 | Net decrease in cas",
+   "sha256": "d56e2b567f6d7c44f9cd2eaf178ec848c161ba40685b0e996d7591e16ec65085"
+  },
+  {
+   "evidence_id": "ev-5fe757ca88",
+   "accession": "0001477932-25-002233",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002233/meec_8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 11",
+   "locator": "meec_8k.htm#block=11;char=1231",
+   "text": "Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. In connection with the December 31, 2024 year-end audit of Birchtech Corp. (the \u201cCompany\u201d), the Company has concluded, in consultation with Rosenberg Rich Baker Berman, P.A., the Company\u2019s independent registered public accounting firm since September 2023 (\u201cRosenberg Rich\u201d), that certain revenue during the year ended December 31, 2022 was under-recognized in the previously reported financial statements for the year ended December 31, 2022 as audited by the Company\u2019s former auditors. Specifically, the Company entered into a license agreement in 2022 for which, in consultation with Rosenberg Rich, it should have recognized the entire proceeds receivable pursuant to the agreement as revenue during the year ended December 31, 2022.",
+   "sha256": "4a5b2604cf72c38071eab950956421604556b2352715726892e71231924f9dab"
+  },
+  {
+   "evidence_id": "ev-1c5ddfbf4c",
+   "accession": "0001477932-25-002233",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002233/meec_8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 14",
+   "locator": "meec_8k.htm#block=14;char=3011",
+   "text": "As a result, the Company\u2019s audited consolidated financial statements included in the Company\u2019s Annual Report on Form 10-K for the year ended December 31, 2024, filed on March 31, 2025, reflects the recognition of this revenue during the year ended December 31, 2022, removes the revenue recognized for the license agreement in 2023 and 2024, and records the financing component of the arrangement during annual and interim periods in the fiscal year ending December 31, 2023 and the interim periods in the fiscal year ending December 31, 2024. The foregoing changes have no impact on previously reported cash balances and cash flows. The Audit Committee and the Company\u2019s management have discussed the matters disclosed pursuant to this Item 4.02 with Rosenberg Rich. Item 9.01 Financial Statements and Exhibits.",
+   "sha256": "4a5b2604cf72c38071eab950956421604556b2352715726892e71231924f9dab"
+  },
+  {
+   "evidence_id": "ev-9c907e81f1",
+   "accession": "0001477932-25-008185",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q table block 79",
+   "locator": "meec_10q.htm#block=79;char=25129",
+   "text": "For the Three Months Ended September 30, 2025 For the Three Months Ended September 30, 2024 For the Nine Months Ended September 30, 2025 For the Nine Months Ended September 30, 2024 | Basic: | Net Income (Loss) 788,012 ( 457,546 ( 2,433,124 ( 9,459,549 | Weighted-average shares outstanding 96,866,109 96,125,797 96,449,742 94,992,520 | Basic 0.01 ( 0.00 ( 0.03 ( 0.10 | Diluted: | Net Income (Loss) 788,012 ( 457,546 ( 2,433,124 ( 9,459,549 | Weighted-average shares outstanding 96,866,109 96,125,797 96,449,742 94,992,520 | Effect of diluted securities \u2013 stock options 1,134,272 - - - | Weighted-average shares used in the calculation of diluted earnings per share 98,000,381 96,125,797 96,449,742 94,992,520 | Diluted earnings (loss) per share 0.01 ( 0.00 ( 0.03 ( 0.10",
+   "sha256": "d56e2b567f6d7c44f9cd2eaf178ec848c161ba40685b0e996d7591e16ec65085"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 0,
+  "input_tokens": 36933,
+  "output_tokens": 1129,
+  "cost_usd": "0.03278025",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-5fe757ca88",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-1c5ddfbf4c",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-9c907e81f1",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-002233",
+     "terms": [
+      "September 30, 2024",
+      "previously reported",
+      "as restated",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-008185",
+     "terms": [
+      "September 30, 2024",
+      "previously reported",
+      "as restated",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-002233",
+     "terms": [
+      "September 30, 2024",
+      "restated",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-008185",
+     "terms": [
+      "September 30, 2024",
+      "restated",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-002233",
+     "terms": [
+      "September 30, 2024",
+      "adjustment",
+      "previously reported"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-008185",
+     "terms": [
+      "September 30, 2024",
+      "adjustment",
+      "previously reported"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-002233",
+     "terms": [
+      "restatement",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-25-008185",
+     "terms": [
+      "restatement",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001477932-25-002233",
+       "document": "meec_8k.htm",
+       "block": 11
+      },
+      {
+       "accession": "0001477932-25-002233",
+       "document": "meec_8k.htm",
+       "block": 14
+      },
+      {
+       "accession": "0001477932-25-008185",
+       "document": "meec_10q.htm",
+       "block": 79
+      },
+      {
+       "accession": "0001477932-25-008185",
+       "document": "meec_10q.htm",
+       "block": 35
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.42,
+ "resumed": false
+}

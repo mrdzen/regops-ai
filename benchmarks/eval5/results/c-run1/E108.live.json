@@ -1,0 +1,307 @@
+{
+ "case_id": "E108",
+ "run_id": "E108-431beec77757",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E108:0001423869-25-000031->0001423869-26-000018",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "7735000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001423869-25-000031",
+   "form": "10-Q",
+   "filed": "2025-06-09"
+  },
+  "revised": {
+   "value": "7735000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001423869-26-000018",
+   "form": "10-Q",
+   "filed": "2026-05-07"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001423869-25-000036, 2025-07-24); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The later filing states the restatement was to correct the fair value recognition of a preferred stock purchase option, and it says the changes do not affect net income.",
+    "evidence_ids": [
+     "ev-aae20fb09c",
+     "ev-49b0093be1"
+    ],
+    "quote": "Restatement Background The purpose of this Amendment and the Restatement is to correct the recognition of the fair value of a preferred stock purchase option.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated March 31, 2025 financial statements still report net income of 7,735 and net income available to common shareholders of 7,695.",
+    "evidence_ids": [
+     "ev-f4035ad3ea",
+     "ev-f9d1e2264e"
+    ],
+    "quote": "Net income 7,735 4,685 | Preferred stock dividends 40 \u2014 | Net income available to common shareholders 7,695 4,685",
+    "support": "quoted"
+   },
+   {
+    "statement": "The original June 9, 2025 filing also reports net income of 7,735 for the three months ended March 31, 2025.",
+    "evidence_ids": [
+     "ev-75e8988e0e",
+     "ev-464ce115f3"
+    ],
+    "quote": "Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities | Net income 7,735 4,685",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing that explicitly explains why the same net income figure is unchanged across the original and restated comparable periods, beyond saying the restatement does not affect net income."
+  ],
+  "model_limitations": [
+   "The available evidence supports that the restatement was for a preferred stock purchase option valuation issue and that net income was unchanged, but it does not disclose a specific cause for the unchanged net income line itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-f4035ad3ea",
+   "accession": "0001423869-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000038/pcb-20250331.htm",
+   "filed": "2025-07-24",
+   "section": "10-Q/A table block 175",
+   "locator": "pcb-20250331.htm#block=175;char=68393",
+   "text": "As of or For the Three Months Ended March 31, | ($ in thousands, except per share data) 2025, As Restated 2024 | Selected balance sheet data: | Cash and cash equivalents 214,348 239,791 | Securities available-for-sale 148,190 138,170 | Loans held-for-sale 12,101 3,256 | Loans held-for-investment 2,727,610 2,397,964 | ACL on loans (31,942) (28,332) | Total assets 3,183,758 2,854,292 | Total deposits 2,714,399 2,402,840 | Shareholders\u2019 equity 370,864 350,005 | Selected income statement data: | Interest income 46,892 43,555 | Interest expense 22,609 22,556 | Net interest income 24,283 20,999 | Provision for credit losses 1,598 1,090 | Noninterest income 2,580 2,945 | Noninterest expense 14,474 16,352 | Income before income taxes 10,791 6,502 | Income tax expense 3,056 1,817 | Net income 7,735 4,685 | Preferred stock dividends 40 \u2014 | Net income available to common shareholders 7,695 4,685 | Per share data: | Earnings per common share, basic 0.53 0.33 | Earnings per common share, diluted 0.53 0.33 | Book value per common share (1) 25.78 24.54 | Tangible common equity per common share (9) 20.97 19.69 | Cash dividends declared per common share 0.20 0.18 | Outstanding share data: | Number of common shares outstanding 14,387,176 14,263,791 | Weighted-average common shares outstanding, basic 14,272,267 14,235,419 | Weighted-average common shares outstanding, diluted 14,403,769 14,330,204 | Selected performance ratios: | Return on average assets (2) 1.01 % 0.67 % | Return on average sha",
+   "sha256": "debb2f89d1837111377a263fbc7f16fc3992a4e23c6456257b3e7fe7a5beac53"
+  },
+  {
+   "evidence_id": "ev-f9d1e2264e",
+   "accession": "0001423869-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000038/pcb-20250331.htm",
+   "filed": "2025-07-24",
+   "section": "10-Q/A table block 30",
+   "locator": "pcb-20250331.htm#block=30;char=14291",
+   "text": "Three Months Ended | Shares Outstanding Shareholders\u2019 Equity | Preferred Stock Common Stock Preferred Stock Common Stock Retained Earnings Accumulated Other Comprehensive Loss Total | Balance at January 1, 2024 69,141 14,260,440 69,141 142,563 146,092 ( 8,924 ) 348,872 | Comprehensive income (loss) | Net income \u2014 \u2014 \u2014 \u2014 4,685 \u2014 4,685 | Other comprehensive loss, net of tax \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,155 ) ( 1,155 ) | Share-based compensation expense \u2014 \u2014 \u2014 136 \u2014 \u2014 136 | Stock options exercised \u2014 3,351 \u2014 35 \u2014 \u2014 35 | Cash dividends declared on common stock ($ 0.18 per share) \u2014 \u2014 \u2014 \u2014 ( 2,568 ) \u2014 ( 2,568 ) | Balance at March 31, 2024 69,141 14,263,791 69,141 142,734 148,209 ( 10,079 ) 350,005 | Balance at January 1, 2025 69,141 14,380,651 69,141 143,195 160,797 ( 9,319 ) 363,814 | Comprehensive income | Net income \u2014 \u2014 \u2014 \u2014 7,735 \u2014 7,735 | Other comprehensive income, net of tax \u2014 \u2014 \u2014 \u2014 \u2014 2,275 2,275 | Repurchase of common stock \u2014 ( 50,676 ) \u2014 ( 953 ) \u2014 \u2014 ( 953 ) | Share-based compensation expense \u2014 \u2014 \u2014 230 \u2014 \u2014 230 | Stock options exercised \u2014 57,201 \u2014 684 \u2014 \u2014 684 | Preferred stock dividends \u2014 \u2014 \u2014 \u2014 ( 40 ) \u2014 ( 40 ) | Cash dividends declared on common stock ($ 0.20 per share) \u2014 \u2014 \u2014 \u2014 ( 2,881 ) \u2014 ( 2,881 ) | Balance at March 31, 2025, as restated 69,141 14,387,176 69,141 143,156 165,611 ( 7,044 ) 370,864",
+   "sha256": "debb2f89d1837111377a263fbc7f16fc3992a4e23c6456257b3e7fe7a5beac53"
+  },
+  {
+   "evidence_id": "ev-49b0093be1",
+   "accession": "0001423869-25-000036",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000036/pcb-20250722.htm",
+   "filed": "2025-07-24",
+   "section": "8-K text block 18",
+   "locator": "pcb-20250722.htm#block=18;char=3461",
+   "text": "The Company has further evaluated the fair value of the purchase option under ASC 820, Fair Value Measurement, and concluded that the fair value is immaterial. As a result, the Company expects to restate the Affected Interim Financial Statements to reflect a decrease of $35,778,000 in total assets and total shareholders\u2019 equity at March 31, 2025 compared to that reported in the Affected Form 10-Q. The Company also plans to amend the Affected Form 10-Q to reflect the restated Affected Interim Financial Statements and related adjustments. The changes referenced do not affect the Consolidated Statements of Income originally reported in the Affected Form 10-Q. There was no effect on net interest income, net interest margin, net income available to shareholders, basic or diluted earnings per share, net income, or the efficiency ratio included in the Affected Financial Statements.",
+   "sha256": "097b6402de8b303db725ef7c20beed6594e4c8b748520fb464deddc42725ef3f"
+  },
+  {
+   "evidence_id": "ev-75e8988e0e",
+   "accession": "0001423869-25-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000031/pcb-20250331.htm",
+   "filed": "2025-06-09",
+   "section": "10-Q table block 26",
+   "locator": "pcb-20250331.htm#block=26;char=9599",
+   "text": "Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities | Net income 7,735 4,685 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation of premises and equipment 564 551 | Net amortization of premiums on securities 31 41 | Net accretion of discounts on loans ( 872 ) ( 573 ) | Net accretion of deferred loan fees ( 266 ) ( 334 ) | Amortization of servicing assets 549 374 | Provision for credit losses 1,598 1,090 | Bank-owned life insurance income ( 247 ) ( 228 ) | Deferred tax benefit ( 431 ) ( 138 ) | Stock-based compensation 230 136 | Gain on sale of loans ( 887 ) ( 1,078 ) | Originations of loans held-for-sale ( 22,458 ) ( 19,075 ) | Proceeds from sales of and principal collected on loans held-for-sale 17,593 22,400 | Change in accrued interest receivable and other assets 754 ( 2,117 ) | Change in accrued interest payable and other liabilities ( 1,545 ) 2,512 | Net cash provided by operating activities 2,348 8,246 | Cash flows from investing activities | Purchase of securities available-for-sale ( 2,971 ) \u2014 | Proceeds from maturities and paydowns of securities available-for-sale 4,318 3,485 | Net change in loans held-for-investment ( 97,762 ) ( 74,328 ) | Proceeds from sale of other real estate owned \u2014 2,571 | Purchases of premises and equipment ( 749 ) ( 2,220 ) | Net cash used in investing activities ( 97,164 ) ( 70,492 ) | Cash flows from financing activities | Net change in deposits 98,608 51,228 | Net c",
+   "sha256": "d53705d5be95a04ce65892c7bba1b3626fbbdd0705737497ff2d818199ae4bfc"
+  },
+  {
+   "evidence_id": "ev-464ce115f3",
+   "accession": "0001423869-25-000031",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000031/pcb-20250331.htm",
+   "filed": "2025-06-09",
+   "section": "10-Q text block 134",
+   "locator": "pcb-20250331.htm#block=134;char=45945",
+   "text": "Note 11 - Income Taxes Income tax expense was $ 3.1 million and $ 1.8 million, respectively, and the effective tax rate was 28.3 % and 27.9 %, respectively, for the three months ended March 31, 2025 and 2024. At March 31, 2025 and December 31, 2024, the Company had no unrecognized tax benefits or related accrued interest. The Company and its subsidiaries are subject to U.S. federal and various state jurisdictions income tax examinations. As of March 31, 2025, the Company is no longer subject to examination by taxing authorities for tax years before 2021 for federal taxes and before 2020 for various state jurisdictions. The statute of limitations vary by state, and state taxes other than California have been minimal and immaterial to the Company\u2019s financial results.",
+   "sha256": "d53705d5be95a04ce65892c7bba1b3626fbbdd0705737497ff2d818199ae4bfc"
+  },
+  {
+   "evidence_id": "ev-aae20fb09c",
+   "accession": "0001423869-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000038/pcb-20250331.htm",
+   "filed": "2025-07-24",
+   "section": "10-Q/A text block 8",
+   "locator": "pcb-20250331.htm#block=8;char=2669",
+   "text": "Securities and Exchange Commission (\u201cSEC\u201d) on June 9, 2025 to reflect the restatement of the Company\u2019s Consolidated Financial Statements as of and for the quarter ended March 31, 2025 contained in the Original Filing (the \u201cRestatement\u201d). Subsequent to the Original Filing, the management of the Company, after discussions with and among the Audit Committee of the Board of Directors and the Company\u2019s independent registered public accounting firm, Crowe LLP, concluded that the Company\u2019s unaudited consolidated financial statements included in the Original Filing should no longer be relied upon because of an error identified in such financial statements. Restatement Background The purpose of this Amendment and the Restatement is to correct the recognition of the fair value of a preferred stock purchase option.",
+   "sha256": "debb2f89d1837111377a263fbc7f16fc3992a4e23c6456257b3e7fe7a5beac53"
+  },
+  {
+   "evidence_id": "ev-55b7706ef1",
+   "accession": "0001423869-25-000036",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000036/pcb-20250722.htm",
+   "filed": "2025-07-24",
+   "section": "8-K text block 16",
+   "locator": "pcb-20250722.htm#block=16;char=1730",
+   "text": "Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On July 22, 2025, the management of PCB Bancorp (the \u201cCompany\u201d), after discussions with and among the Audit Committee of the Board of Directors and the Company\u2019s independent registered public accounting firm, Crowe LLP, concluded that the Company\u2019s unaudited consolidated financial statements as of and for the interim period ended March 31, 2025 (the \u201cAffected Interim Financial Statements\u201d) should no longer be relied upon because of an error identified in such financial statements, as described below. The error relates to the Company\u2019s accounting for the fair value of a preferred stock purchase option. On January 16, 2025, the Company entered into an Emergency Capital Investment Program Securities Purchase Option Agreement with the U.S.",
+   "sha256": "097b6402de8b303db725ef7c20beed6594e4c8b748520fb464deddc42725ef3f"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 8,
+  "sec_requests": 3,
+  "input_tokens": 25475,
+  "output_tokens": 835,
+  "cost_usd": "0.02286375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-55b7706ef1",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "Item 4.02",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "terms": [
+      "correction",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "restated",
+      "net income available",
+      "March 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "document": "pcb10qex311202603.htm",
+     "terms": [
+      "March 31, 2025",
+      "restated",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "document": "pcb10qex312202603.htm",
+     "terms": [
+      "March 31, 2025",
+      "restated",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001423869-25-000036",
+       "document": "pcb-20250722.htm",
+       "block": 16
+      },
+      {
+       "accession": "0001423869-25-000036",
+       "document": "pcb-20250722.htm",
+       "block": 18
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.431,
+ "resumed": false
+}

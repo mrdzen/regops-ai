@@ -1,0 +1,688 @@
+{
+ "report": {
+  "case_id": "E84",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:33:49+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E84:0001140361-24-046511->0001140361-25-042313",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "possible XBRL tagging error in a compared filing, so the value may not be the requested line: nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+  ]
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E84:0001140361-24-046511->0001140361-25-042313",
+   "case_id": "E84",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001829280",
+    "entity": "FORIAN INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3970781",
+    "raw_value": "-3970781",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001140361-24-046511",
+     "form": "10-Q",
+     "filed": "2024-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q_htm.xml",
+     "locator": "xbrl:ef20034538_10q_htm.xml#Fact_f7e29a757aed4181b6021eae5b1626c4",
+     "sha256": "3c1c8a5902ddfa6881c7f153a48f3c54524c7cb32287a93fee33f47fcd7093b4",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": [
+     "nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+    ]
+   },
+   "revised": {
+    "cik": "0001829280",
+    "entity": "FORIAN INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-3970781",
+    "raw_value": "-3970781",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001140361-25-042313",
+     "form": "10-Q",
+     "filed": "2025-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q_htm.xml",
+     "locator": "xbrl:ef20054987_10q_htm.xml#ixv-8776",
+     "sha256": "eaf17fedb44960997d7a60bda89616d107ca0cc59f506310d4f92516220f40e4",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001829280",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3970781",
+   "raw_value": "-3970781",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-24-046511",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001829280.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001140361-24-046511:None",
+    "sha256": "0da9124e8434580c91eae4c74cf7707b871e630e45ecc1c59bc6122f3d8660be",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001829280",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3970781",
+   "raw_value": "-3970781",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-042313",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001829280.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001140361-25-042313:None",
+    "sha256": "0da9124e8434580c91eae4c74cf7707b871e630e45ecc1c59bc6122f3d8660be",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001829280",
+   "entity": "FORIAN INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3970781",
+   "raw_value": "-3970781",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-24-046511",
+    "form": "10-Q",
+    "filed": "2024-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q_htm.xml",
+    "locator": "xbrl:ef20034538_10q_htm.xml#Fact_f7e29a757aed4181b6021eae5b1626c4",
+    "sha256": "3c1c8a5902ddfa6881c7f153a48f3c54524c7cb32287a93fee33f47fcd7093b4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+   ]
+  },
+  {
+   "cik": "0001829280",
+   "entity": "FORIAN INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3970781",
+   "raw_value": "-3970781",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001140361-25-042313",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q_htm.xml",
+    "locator": "xbrl:ef20054987_10q_htm.xml#ixv-8776",
+    "sha256": "eaf17fedb44960997d7a60bda89616d107ca0cc59f506310d4f92516220f40e4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-e24c986e37",
+   "accession": "0001140361-24-046511",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 19",
+   "locator": "ef20034538_10q.htm#block=19;char=2934",
+   "text": "For the Nine Months Ended September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss) income ( 3,970,781 9,717,744 | Less: Income from discontinued operations \u2014 7,603,300 | (Loss) Income from continuing operations ( 3,970,781 2,114,444 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Depreciation and amortization 23,405 64,285 | Amortization on right of use asset 16,296 16,750 | Amortization of debt issuance costs 3,999 3,999 | Amortization of discount - proceeds from sale of discontinued operations ( 20,712 ( 341,205 | Accrued interest on convertible notes 583,685 626,549 | Accretion of discounts on marketable securities ( 1,876,074 ( 1,318,083 | Gain on sale of investment ( 80,694 ( 5,805,858 | Gain on debt redemption ( 137,356 ( 111,151 | Allowance for credit losses 225,000 \u2014 | Stock-based compensation expense 4,873,593 4,920,572 | Change in fair value of warrant liability ( 563 ( 4,088 | Change in operating assets and liabilities: | Accounts receivable ( 1,198,651 ( 1,109,505 | Contract assets 251,681 983,499 | Prepaid expenses 379,453 ( 34,542 | Lease liabilities ( 27,505 ( 16,750 | Deposits and other assets 1,098,673 57,767 | Accounts payable 682,239 ( 56,313 | Accrued expenses ( 1,634,149 1,224,648 | Deferred revenues ( 169,832 172,332 | Other liabilities ( 488,791 \u2014 | Net cash (used in) provided by operating activities - continuing operations ( 1,467,084 1,387,350 | Net cash used in operating activities - disc",
+   "sha256": "3ad03bb78c364827bd0725b9af8134db9286d3e8be1e3cdb43ab54c08595808f"
+  },
+  {
+   "evidence_id": "ev-204db2d678",
+   "accession": "0001140361-24-046511",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 77",
+   "locator": "ef20034538_10q.htm#block=77;char=39495",
+   "text": "Marketable securities are stated at estimated fair value based upon current market quotes (level 1 inputs) and are classified as available-for-sale. Realized gains and losses are included in investment income. Unrealized gains and losses are immaterial and therefore the Company has presented such amounts within investment income in the condensed consolidated statements of operations . Marketable securities consists of U.S. Treasury Bills. As of September 30, 2024 and December 31, 2023, marketable securities consisted of the following:",
+   "sha256": "3ad03bb78c364827bd0725b9af8134db9286d3e8be1e3cdb43ab54c08595808f"
+  },
+  {
+   "evidence_id": "ev-94cea43036",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 78",
+   "locator": "ef20054987_10q.htm#block=78;char=42697",
+   "text": "Note 5 MARKETABLE SECURITIES Marketable securities are stated at estimated fair value based upon current market quotes for similar securities (level 2 inputs) and are classified as available-for-sale. Realized gains and losses are included in investment income. Unrealized gains and losses are immaterial and therefore the Company has presented such amounts within investment income in the condensed consolidated statements of operations. Marketable securities consists of U.S. Treasury Bills. 17 Table of Contents As of September 30, 2025 and December 31, 2024, marketable securities consisted of the following:",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-328d2a47dd",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 14",
+   "locator": "ef20046685_form8k.htm#block=14;char=2925",
+   "text": "This restatement is expected to result in an increase to previously reported revenues and net income for all periods since 2021. The Company will disclose in its Annual Report on Form 10-K for the year ended December 31, 2024 (the \u201c2024 Form 10-K\u201d), the restated financial statements for each of the Non-Reliance Periods (the \u201cRestatements\u201d), and is currently working to complete the filing of the 2024 Form 10-K as soon as practicable. The Company\u2019s management and the Board have discussed the matters disclosed in this Current Report on Form 8-K pursuant to this Item 4.02 with Marcum LLP, the Company\u2019s independent registered public accounting firm.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-5c1d020b18",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 17",
+   "locator": "ef20054987_10q.htm#block=17;char=3174",
+   "text": "Preferred Stock Common Stock | Shares Par Value @ $0.001 per share Shares Par Value @ $0.001 per share Additional Paid In Capital Accumulated Deficit Stockholders' Equity | Balance at January 1, 2024 (as restated) \u2014 \u2014 30,920,450 30,920 73,834,300 ( 46,144,040 27,721,180 | Vesting of Restricted Stock and Stock Awards, net of shares surrendered for taxes \u2014 \u2014 170,260 170 ( 81,533 \u2014 ( 81,363 | Issuance of Forian common stock upon exercise of stock options \u2014 \u2014 2,462 3 ( 3 \u2014 \u2014 | Stock-based compensation expense \u2014 \u2014 \u2014 \u2014 1,658,915 \u2014 1,658,915 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 1,212,615 ( 1,212,615 | Balance at March 31, 2024 \u2014 \u2014 31,093,172 31,093 75,411,679 ( 47,356,655 28,086,117 | Vesting of Restricted Stock and Stock Awards, net of shares surrendered for taxes \u2014 \u2014 17,127 17 ( 19,316 \u2014 ( 19,299 | Issuance of Forian common stock upon exercise of stock options \u2014 \u2014 ( 112 \u2014 \u2014 \u2014 | Stock-based compensation expense \u2014 \u2014 \u2014 \u2014 1,662,636 \u2014 1,662,636 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 2,553,259 ( 2,553,259 | Balance at June 30, 2024 \u2014 \u2014 31,110,187 31,110 77,054,999 ( 49,909,914 27,176,195 | Vesting of Restricted Stock and Stock Awards, net of shares surrendered for taxes \u2014 \u2014 12,508 13 ( 12,988 \u2014 ( 12,975 | Repurchase and retirement of common stock, inclusive of excise taxes \u2014 \u2014 ( 30,000 ( 30 ( 74,370 \u2014 ( 74,400 | Stock-based compensation expense \u2014 \u2014 \u2014 \u2014 1,552,042 \u2014 1,552,042 | Net loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 204,907 ( 204,907 | Balance at September 30, 2024 \u2014 \u2014 31,092,695 31,093 78,519,683 ( 50,114,821 28,435,955",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-42f4325dd9",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 19",
+   "locator": "ef20054987_10q.htm#block=19;char=3439",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,052,289 ( 3,970,781 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 155,586 23,405 | Amortization on right of use asset 17,463 16,296 | Amortization of debt issuance costs 3,555 3,999 | Amortization of discount - proceeds from sale of discontinued operations \u2014 ( 20,712 | Interest accrued on convertible notes 138,796 583,685 | Accretion of discounts on marketable securities ( 910,506 ( 1,876,074 | Gain on sale of investment \u2014 ( 80,694 | Gain on debt redemption \u2014 ( 137,356 | Provision for credit losses \u2014 225,000 | Stock-based compensation expense 2,672,104 4,873,593 | Change in fair value of warrant liability \u2014 ( 563 | Change in operating assets and liabilities: | Accounts receivable ( 1,453,486 ( 1,198,651 | Contract assets ( 158,010 251,681 | Prepaid expenses ( 305,308 379,453 | Lease liabilities ( 17,463 ( 27,505 | Deposits and other assets 801,552 1,098,673 | Accounts payable 1,131,674 682,239 | Accrued expenses ( 416,272 ( 1,634,149 | Deferred revenues ( 443,413 ( 169,832 | Other liabilities ( 500,000 ( 488,791 | Net cash used in operating activities ( 336,017 ( 1,467,084 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of marketable securities ( 73,977,822 ( 133,894,613 | Sale and maturity of marketable securities 81,816,000 131,417,076 | Proceeds from sale of investment \u2014 80,694 | Net cash from sale of ",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-fb41bfc810",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 177",
+   "locator": "ef20054987_10q.htm#block=177;char=95415",
+   "text": "Income Taxes The Company utilizes judgement and estimates in assessing the need for the valuation allowance related to deferred tax assets, including net operating loss carry-forwards. In the event the Company were to determine that it would not be able to realize all or part of its net deferred tax assets, an adjustment to the deferred tax assets would be charged to income in the period such determination was made. Business Combinations The Company allocates the fair value of the consideration transferred to the assets acquired and liabilities assumed, including trademarks and customer relationships based on their estimated fair values at the acquisition date. Any excess over the consideration transferred is recorded as gain on bargain purchase.",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-c5cc21a829",
+   "accession": "0001140361-24-046511",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q text block 64",
+   "locator": "ef20034538_10q.htm#block=64;char=32252",
+   "text": "Income taxes related to discontinued operations for the three months ended September 30, 2023 result from adjustments to estimates impacting intraperiod tax allocations. The Company files a consolidated U.S. income tax return and tax returns in certain state and local jurisdictions. As of September 30, 2024, the Company is not currently under any examination in any tax jurisdiction. Tax contingencies are recorded, if needed, to address potential exposure involving tax positions the Company has taken that could be challenged by tax authorities. These potential exposures could result from applications of various statutes, rules, regulations and interpretations. Any estimates of tax contingencies contain assumptions and judgments about potential actions by taxing jurisdictions.",
+   "sha256": "3ad03bb78c364827bd0725b9af8134db9286d3e8be1e3cdb43ab54c08595808f"
+  },
+  {
+   "evidence_id": "ev-85441a3731",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 53",
+   "locator": "ef20054987_10q.htm#block=53;char=26342",
+   "text": "An impairment loss would be recognized when the value of the undiscounted estimated future cash flows expected to result from the use of the asset and its eventual disposition is less than the carrying value. There were no impairment losses recognized during the three and nine months ended September 30, 2025 and 2024 . Contingencies Occasionally, the Company may be involved in claims and legal proceedings arising from the ordinary course of its business. The Company records a provision for a liability when it believes that it is both probable that a liability has been incurred and the amount can be reasonably estimated. If these estimates and assumptions change or prove to be incorrect, it could have a material impact on the Company\u2019s condensed consolidated financial statements.",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-a2bdf6256d",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 12",
+   "locator": "ef20046685_form8k.htm#block=12;char=1263",
+   "text": "On March 30, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of the Company (the \u201cBoard\u201d), based on the recommendation of, and after consultation with, the Company\u2019s management and independent auditors, determined that the Company\u2019s previously issued unaudited and audited consolidated financial statements as of and for each of the quarterly and year to date periods in 2023 and the quarterly period ended September 30, 2024 (the \u201cNon-Reliance Periods\u201d) should no longer be relied upon. Similarly, any previously issued or filed reports, press releases, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Periods should no longer be relied upon.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-1e764175d3",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 13",
+   "locator": "ef20046685_form8k.htm#block=13;char=2070",
+   "text": "During the course of the audit of the Company\u2019s 2024 financial statements, management of the Company, after discussion with its independent auditors, determined that under ASC 606 , Revenue from Contracts with Customers (\u201cASC 606\u201d), aggregate annual minimum payments for certain contracts should be recognized on a straight line basis over the life of the contract, as opposed to individually in the year in which the minimum fee applies under the terms of the contract. As a result, the Company will restate its previously reported financial statements for the periods that were affected. This restatement applied only to the technical application of ASC 606 to a limited number of contracts where the Company may earn variable fees based on customer sales over certain thresholds specified in the contract and had no impact on the Company\u2019s cash flows.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-83ed7e9a72",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 32",
+   "locator": "ef20054987_10q.htm#block=32;char=13223",
+   "text": "During the measurement period, which extends no later than one year from the acquisition date, the Company may record certain adjustments to the carrying value of the assets acquired and liabilities assumed. After the measurement period, all adjustments are recorded in the condensed consolidated statements of operations as operating expenses or income. Acquisition-related expenses are recognized separately from the business combinations and are expensed as incurred. Revenue Recognition The Company recognizes revenue in accordance with FASB Topic 606, Revenue from Contracts with Customers (\u201cASC 606\u201d). Under ASC 606, the Company recognizes revenue when (or as) customers obtain control of promised goods or services, in an amount that reflects the consideration which is expected to be received in exchange for those goods or services.",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 2
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001140361-24-046511 10-Q 2024-11-13",
+      "0001140361-25-013493 10-K 2025-04-11",
+      "0001140361-25-019222 10-Q 2025-05-15",
+      "0001140361-25-031104 10-Q 2025-08-14",
+      "0001140361-25-042313 10-Q 2025-11-14",
+      "0001140361-26-011752 10-K 2026-03-27",
+      "0001140361-26-018215 10-K/A 2026-04-30"
+     ],
+     "excluded_count": 16,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001140361-24-046511",
+     "10-Q",
+     "2024-11-13",
+     "source of compared fact"
+    ],
+    [
+     "0001140361-25-011363",
+     "8-K",
+     "2025-03-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001140361-25-042313",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-e24c986e37",
+     "score": 17,
+     "accession": "0001140361-24-046511",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-204db2d678",
+     "score": 9,
+     "accession": "0001140361-24-046511",
+     "block": 77,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-94cea43036",
+     "score": 9,
+     "accession": "0001140361-25-042313",
+     "block": 78,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-328d2a47dd",
+     "score": 8,
+     "accession": "0001140361-25-011363",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5c1d020b18",
+     "score": 7,
+     "accession": "0001140361-25-042313",
+     "block": 17,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-42f4325dd9",
+     "score": 7,
+     "accession": "0001140361-25-042313",
+     "block": 19,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fb41bfc810",
+     "score": 7,
+     "accession": "0001140361-25-042313",
+     "block": 177,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c5cc21a829",
+     "score": 5,
+     "accession": "0001140361-24-046511",
+     "block": 64,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-85441a3731",
+     "score": 5,
+     "accession": "0001140361-25-042313",
+     "block": 53,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a2bdf6256d",
+     "score": 4,
+     "accession": "0001140361-25-011363",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1e764175d3",
+     "score": 3,
+     "accession": "0001140361-25-011363",
+     "block": 13,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-83ed7e9a72",
+     "score": 3,
+     "accession": "0001140361-25-042313",
+     "block": 32,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E84": 15
+  },
+  "total": 1919
+ },
+ "sec_requests_this_run": {
+  "network": 15,
+  "cache_hit": 4
+ }
+}

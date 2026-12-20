@@ -1,0 +1,204 @@
+{
+ "case_id": "E87",
+ "run_id": "E87-7356acc77e0e",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E87:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-22869000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001104659-25-111378",
+   "form": "10-Q",
+   "filed": "2025-11-13"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found the corrective disclosure for the period in 0001171843-25-001319. It says the company\u2019s unaudited consolidated financial statements for the three and nine months ended September 30, 2024 \u201cshould no longer be relied upon\u201d and that \u201cThis correction reduces revenue previously presented \u2026 in the",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The filing evidence shows a restatement/non-reliance issue tied to revenue under IFRS-to-U.S. GAAP transition, but it does not disclose any cause for the net income (loss) line item itself.",
+    "evidence_ids": [
+     "ev-58346e8e5d",
+     "ev-20b067b863",
+     "ev-2716bd6dce"
+    ],
+    "quote": "In connection with the preparation of the Company\u2019s first annual financial statements under U.S. GAAP to be included in its Annual Report on Form 10-K for the year ended December 31, 2024, the Company identified an error which overstated revenue by $472,000 in the first quarter of 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The visible 2025 10-Q presents the nine-month net loss line, but it does not explain why that figure would need correction beyond the reported amount itself.",
+    "evidence_ids": [
+     "ev-4e4295500a"
+    ],
+    "quote": "Nine Months Ended September 30, | \u200b 2025 2024 | \u200b \u200b \u200b | Cash flows from operating activities | Net loss for the period ( 34,395 ) \u200b ( 22,869 ) | Adjustments to reconcile net loss to net cash provided by operating activities:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing or note that explicitly explains the reason for any correction to net income (loss) for the nine months ended September 30, 2024.",
+   "A restated income statement or reconciliation showing how the net income (loss) line was changed relative to the original filing."
+  ],
+  "model_limitations": [
+   "Only one filing version of the relevant net income (loss) fact is visible in the supplied evidence, so a causal correction cannot be established from the record provided."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-4e4295500a",
+   "accession": "0001104659-25-111378",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000110465925111378/prof-20250930x10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q table block 23",
+   "locator": "prof-20250930x10q.htm#block=23;char=3836",
+   "text": "\u200b \u200b \u200b \u200b \u200b | \u200b \u200b Nine Months Ended September 30, | \u200b 2025 2024 | \u200b \u200b \u200b | Cash flows from operating activities | Net loss for the period ( 34,395 ) \u200b ( 22,869 ) | Adjustments to reconcile net loss to net cash provided by operating activities: \u200b \u200b \u200b | Depreciation of property and equipment (note 5) 311 \u200b 547 | Amortization of intangible assets (note 6) 140 \u200b 151 | Non-cash lease expense adjustment ( 28 ) \u200b ( 34 ) | Share-based compensation (note 10) 4,109 \u200b 2,139 | Interest and accretion expense 58 \u200b 467 | Change in amortized cost of trade and other receivables \u2014 \u200b ( 238 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b | Trade and other receivables (note 3) ( 908 ) \u200b 781 | Inventory (note 4) ( 2,593 ) \u200b 176 | Prepaid expenses and deposits 1,158 \u200b 1,056 | Accounts payable, accrued expenses and other liabilities (note 7) 338 \u200b 169 | Deferred revenue 101 \u200b 67 | Income taxes payable 58 \u200b 14 | Deferred tax liabilities 10 \u200b \u2014 | Net cash used in operating activities ( 31,641 ) \u200b ( 17,574 ) | \u200b \u200b \u200b \u200b \u200b | Cash flows from financing activities \u200b \u200b \u200b | Repayments of long-term debt (note 8) \u200b ( 290 ) \u200b ( 1,819 ) | Issuance of commons shares (note 10) \u200b \u2014 \u200b 22,938 | Payments of financing costs (note 10) \u200b \u2014 \u200b ( 1,859 ) | Proceeds from the exercise of stock options (note 10) \u2014 1 | Net cash provided by (used in) financing activities \u200b ( 290 ) \u200b 19,261 | \u200b \u200b \u200b \u200b \u200b | Net increase (decrease) in cash \u200b ( 31,931 ) \u200b 1,687 | Effect of exchange rate changes on cash \u200b 1,845 \u200b ( 777 ) | Cash, begi",
+   "sha256": "ea50f40381c71b82d76b3fd277c11e94d2ae0d4f6a15c3b59f8600c9dbea7b2b"
+  },
+  {
+   "evidence_id": "ev-20b067b863",
+   "accession": "0001171843-25-001319",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000117184325001319/f8k_030725.htm",
+   "filed": "2025-03-07",
+   "section": "8-K text block 14",
+   "locator": "f8k_030725.htm#block=14;char=6678",
+   "text": "Similarly, any previously filed or furnished reports, related earnings releases, related management's discussion and analysis, investor presentations or other similar communications describing relevant portions of the Affected Financials should no longer be relied upon. This correction reduces revenue previously presented under IFRS Accounting Standards in the first quarter, and in the year-to-date figures in the second and third quarters of 2024. The Company intends to file restated interim financial statements for the 2024 fiscal year to reflect the Company\u2019s transition from IFRS to U.S. GAAP and correct the accounting error described in this Current Report on Form 8-K with the SEC as soon as practicable. Item 9.01. Financial Statements and Exhibits. (d) Exhibits",
+   "sha256": "3dcf5622a67135d57d87401be6c3f12ca0a45fad5da04f94c496198dc7bfd242"
+  },
+  {
+   "evidence_id": "ev-58346e8e5d",
+   "accession": "0001171843-25-001319",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000117184325001319/f8k_030725.htm",
+   "filed": "2025-03-07",
+   "section": "8-K text block 12",
+   "locator": "f8k_030725.htm#block=12;char=5261",
+   "text": "Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. In connection with the preparation of the Company\u2019s first annual financial statements under U.S. GAAP to be included in its Annual Report on Form 10-K for the year ended December 31, 2024, the Company identified an error which overstated revenue by $472,000 in the first quarter of 2024. This correction reduced revenue previously presented under IFRS Accounting Standards in the first quarter, and in the year-to-date figures in the second and third quarters of 2024.",
+   "sha256": "3dcf5622a67135d57d87401be6c3f12ca0a45fad5da04f94c496198dc7bfd242"
+  },
+  {
+   "evidence_id": "ev-2716bd6dce",
+   "accession": "0001171843-25-001319",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000117184325001319/f8k_030725.htm",
+   "filed": "2025-03-07",
+   "section": "8-K text block 13",
+   "locator": "f8k_030725.htm#block=13;char=5840",
+   "text": "On March 6, 2025, the Audit Committee of the Company\u2019s Board of Directors, upon the recommendation of the Company\u2019s management, and after discussion with the Company\u2019s independent registered public accounting firm, PricewaterhouseCoopers LLP, concluded that the Company\u2019s unaudited consolidated financial statements included in the Company\u2019s Reports of Foreign Private Issuer on Form 6-K for the three months ended March 31, 2024, the three and six months ended June 30, 2024 and the three and nine months ended September 30, 2024 filed with the Securities and Exchange Commission (the \u201cSEC\u201d) on May 9, 2024, August 8, 2024 and November 7, 2024, respectively (the \u201cReports\u201d and all financial statements included in the Reports, collectively, the \u201cAffected Financials\u201d), should no longer be relied upon as a result of the foregoing error.",
+   "sha256": "3dcf5622a67135d57d87401be6c3f12ca0a45fad5da04f94c496198dc7bfd242"
+  },
+  {
+   "evidence_id": "ev-1717897778",
+   "accession": "0001171843-25-001319",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000117184325001319/exh_991.htm",
+   "filed": "2025-03-07",
+   "section": "8-K exh_991.htm text block 0",
+   "locator": "exh_991.htm#block=0;char=0",
+   "text": "EX-99.1 2 exh_991.htm PRESS RELEASE EdgarFiling EXHIBIT 99.1 Profound Medical Announces Fourth Quarter and Full Year 2024 Financial Results TORONTO, March 06, 2025 (GLOBE NEWSWIRE) -- Profound Medical Corp. (NASDAQ:PROF; TSX:PRN) (\u201cProfound\u201d or the \u201cCompany\u201d), a commercial-stage medical device company that develops and markets customizable, incision-free therapies for the ablation of diseased tissue, today reported unaudited financial results for the fourth quarter and full year ended December 31, 2024. Unless specified otherwise, all amounts in this press release are expressed in U.S. dollars and are presented in accordance with U.S. generally accepted accounting principles (U.S. GAAP). Business Highlights Q4-2024 revenue growth of 108% over Q4-2023. During the fourth quarter, Profound made two key executive changes to further support growth;",
+   "sha256": "77da1e584a78651e02750b6dc4ed454c7e733611fa093a8b94953180c26d8167"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 3,
+  "sec_requests": 1,
+  "input_tokens": 24624,
+  "output_tokens": 687,
+  "cost_usd": "0.02155950",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-1717897778",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-001319",
+     "document": "f8k_030725.htm",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-001319",
+     "document": "f8k_030725.htm",
+     "terms": [
+      "September 30, 2024",
+      "revenue",
+      "previously reported"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001171843-25-001319",
+       "document": "f8k_030725.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001171843-25-001319",
+       "document": "f8k_030725.htm",
+       "block": 14
+      },
+      {
+       "accession": "0001171843-25-001319",
+       "document": "exh_991.htm",
+       "block": 0
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.598,
+ "resumed": false
+}

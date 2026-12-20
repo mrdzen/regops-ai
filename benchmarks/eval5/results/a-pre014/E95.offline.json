@@ -1,0 +1,1075 @@
+{
+ "report": {
+  "case_id": "E95",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:15+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E95:0001213900-25-032248->0001213900-25-032248",
+  "confirming_evidence_ids": [
+   "ev-54f4bc78fe",
+   "ev-086cc5491a",
+   "ev-ffdffd078d",
+   "ev-f0f7643bc0"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E95:0001213900-25-032248->0001213900-25-032248",
+   "case_id": "E95",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001842556",
+    "entity": "EON Resources, Inc",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "-9172468",
+    "raw_value": "-9172468",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_previously_reported",
+    "source": {
+     "accession": "0001213900-25-032248",
+     "form": "10-K",
+     "filed": "2025-04-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+     "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20645[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+     "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001842556",
+    "entity": "EON Resources, Inc",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {
+     "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+    },
+    "accounting_basis": "US-GAAP",
+    "value": "-3981837",
+    "raw_value": "-3981837",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001213900-25-032248",
+     "form": "10-K",
+     "filed": "2025-04-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+     "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20647",
+     "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "5190631",
+   "independent_sources": false,
+   "pair_label": "correction_table_only",
+   "notes": [],
+   "correction_source": "0001213900-25-032248"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001842556",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-099136",
+    "form": "10-Q",
+    "filed": "2024-11-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001842556.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-24-099136:None",
+    "sha256": "cf0309014bafb1f7db82a42966855a534048145fccc5c74f531ed2f67c64c331",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111207",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001842556.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001213900-25-111207:None",
+    "sha256": "cf0309014bafb1f7db82a42966855a534048145fccc5c74f531ed2f67c64c331",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-099136",
+    "form": "10-Q",
+    "filed": "2024-11-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001842556.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-24-099136:None",
+    "sha256": "cf0309014bafb1f7db82a42966855a534048145fccc5c74f531ed2f67c64c331",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111207",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001842556.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001213900-25-111207:None",
+    "sha256": "cf0309014bafb1f7db82a42966855a534048145fccc5c74f531ed2f67c64c331",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-099136",
+    "form": "10-Q",
+    "filed": "2024-11-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390024099136/ea0220611-10q_eonreso_htm.xml",
+    "locator": "xbrl:ea0220611-10q_eonreso_htm.xml#ixv-7775",
+    "sha256": "569d204ebe45fabf1f37504171dea3b7f865b29a8753b5595b5be0a112ece3e6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-24-099136",
+    "form": "10-Q",
+    "filed": "2024-11-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390024099136/ea0220611-10q_eonreso_htm.xml",
+    "locator": "xbrl:ea0220611-10q_eonreso_htm.xml#ixv-7771",
+    "sha256": "569d204ebe45fabf1f37504171dea3b7f865b29a8753b5595b5be0a112ece3e6",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20645[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "5190631",
+   "raw_value": "5190631",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20646[srt:RestatementAxis=eonr:MisstatementMember]",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20647",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9172468",
+   "raw_value": "-9172468",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20642[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "5190631",
+   "raw_value": "5190631",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20643[srt:RestatementAxis=eonr:MisstatementMember]",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FreshStartAdjustmentsTypeOfFreshStartAdjustmentAxis": "eonr:SuccessorMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-032248",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon_htm.xml",
+    "locator": "xbrl:ea0237742-10k_eon_htm.xml#ixv-20644",
+    "sha256": "f8234103ce7f5b22772b5d6410cb1a8ecfa0c10a166878ae6f378090f37525b1",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111207",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025111207/ea0264740-10q_eon_htm.xml",
+    "locator": "xbrl:ea0264740-10q_eon_htm.xml#ixv-12303",
+    "sha256": "8a497f72963f19615c3688f0da736b81def50e0276106877744b1300ecade4ac",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001842556",
+   "entity": "EON Resources, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-3981837",
+   "raw_value": "-3981837",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001213900-25-111207",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025111207/ea0264740-10q_eon_htm.xml",
+    "locator": "xbrl:ea0264740-10q_eon_htm.xml#ixv-12307",
+    "sha256": "8a497f72963f19615c3688f0da736b81def50e0276106877744b1300ecade4ac",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-54f4bc78fe",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 987",
+   "locator": "ea0237742-10k_eon.htm#block=987;char=480443",
+   "text": "Condensed Consolidated Statement of Operations Three Months Ended September 30, 2024 (Successor) | As Reported Adjustment As Restated | Change in fair value of FPA liability ( 4,209,294 5,190,631 981,337 | Total Other Income (expense) ( 6,681,902 5,190,631 ( 1,491,271 | Loss before income taxes ( 4,697,096 5,190,631 493,535 | Net income (loss) ( 3,841,171 5,190,631 1,349,460 | Net income (loss) attributable to EON Resources, Inc. ( 3,841,171 5,190,631 1,349,460 | Net income (loss) per share of common stock \u2013 basic and diluted ( 0.67 0.91 0.24",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-086cc5491a",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 988",
+   "locator": "ea0237742-10k_eon.htm#block=988;char=480456",
+   "text": "Condensed Consolidated Statement of Operations Nine Months Ended September 30, 2024 (Successor) | As Reported Adjustment As Restated | Change in fair value of FPA liability ( 4,534,766 5,190,631 655,865 | Total Other Income (expense) ( 10,969,550 5,190,631 ( 5,778,919 | Loss before income taxes ( 11,577,447 5,190,631 ( 6,386,816 | Net income (loss) ( 9,172,468 5,190,631 ( 3,981,837 | Net income (loss) attributable to EON Resources, Inc. ( 9,172,468 5,190,631 ( 3,981,837 | Net income (loss) per share of common stock \u2013 basic and diluted ( 1.67 0.95 ( 0.73",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-ffdffd078d",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K text block 986",
+   "locator": "ea0237742-10k_eon.htm#block=986;char=479665",
+   "text": "The misstatements were material to the previously issued condensed consolidated financial statements of the Company and as a result, the Company has restated its condensed consolidated balance sheet, condensed consolidated statements of operations, condensed consolidated statements of changes in stockholder's equity, and condensed consolidated statements of cash flows as of and for the three and nine months ended September 30, 2024 presented herein. The restatement includes adjustments to forward purchase agreement liability, change in fair value of forward purchase agreement, accumulated deficit, net loss before income taxes, net loss, net loss attributable to EON Resources, Inc., and net loss per share. The impact of the correction of the error is summarized below:",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-8bc8ff0211",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 766",
+   "locator": "ea0237742-10k_eon.htm#block=766;char=350067",
+   "text": "Successor Predecessor | Year Ended December 31, 2024 November 15, 2023 to December 31, 2023 January 1, 2023 to November 14, 2023 | Operating activities: | Net income (loss) ( 9,080,283 ( 9,001,202 4,970,863 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, depletion, and amortization expense 2,407,098 352,127 1,497,749 | Accretion of asset retirement obligations 144,988 11,062 843,865 | Equity-based compensation 2,778,991 3,445,965 - | Deferred income tax benefit ( 3,470,407 ( 2,365,632 - | Amortization of operating lease right-of-use assets - - ( 403 | Amortization of debt issuance costs 2,361,627 1,191,553 3,890 | Gain on extinguishment of liabilities ( 1,638,138 - - | Change in fair value of unsettled derivatives 361,290 ( 443,349 ( 1,215,693 | Change in fair value of convertible note liability 192,744 - - | Change in fair value of warrant liability 804,004 ( 187,704 - | Change in fair value of forward purchase agreement ( 561,099 ( 3,268,581 - | Change in other property, plant, and equipment, net - - 83,004 | Loss on sale of assets - - 816,011 | Changes in operating assets and liabilities: | Accounts receivable 411,240 1,793,055 ( 921,945 | Prepaid expenses and other assets 423,116 ( 258,431 26,833 | Related party note receivable interest income - - ( 313,401 | Accounts payable 3,024,413 8,091,598 1,480,138 | Accounts payable \u2013 related parties ( 316,651 ( 138,000 - | Accrued liabilities and other 3,018,930 1,251,677 753,59",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-cad20d48c5",
+   "accession": "0001213900-24-099136",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390024099136/ea0220611-10q_eonreso.htm",
+   "filed": "2024-11-15",
+   "section": "10-Q table block 21",
+   "locator": "ea0220611-10q_eonreso.htm#block=21;char=3161",
+   "text": "Successor Predecessor | September 30, 2024 September 30, 2023 | Operating activities: | Net income ( 9,172,468 3,934,479 | Adjustments to reconcile net income to net cash provided by operating activities: | Depreciation, depletion, and amortization expense 1,506,242 1,285,830 | Accretion of asset retirement obligations 83,926 809,423 | Equity-based compensation 1,516,963 - | Deferred income tax benefit ( 2,404,979 - | Amortization of operating lease right-of-use assets - ( 448 | Amortization of debt issuance costs 1,982,958 3,334 | Gain on extinguishment of liabilities ( 1,720,000 - | Change in fair value of unsettled derivatives ( 326,508 ( 226,338 | Change in fair value of warrant liability 484,799 - | Change in fair value of forward purchase agreement 4,534,766 - | Change in other property, plant, and equipment, net - 83,004 | Loss on sale of assets - 816,011 | Changes in operating assets and liabilities: | Accounts receivable 132,340 ( 198,571 | Prepaid expenses and other assets 177,793 ( 53,155 | Related party note receivable interest income - ( 266,771 | Accounts payable 1,787,285 626,309 | Accrued liabilities and other 3,028,687 325,992 | Royalties payable 1,510,124 364,404 | Royalties payable, related party 224,434 808,329 | Net cash provided by operating activities 3,346,362 8,311,832 | Investing activities: | Development of crude oil and gas properties ( 3,275,667 ( 4,867,872 | Purchases of other equipment ( 20,000 - | Trust Account withdrawals - - | Issuance of rel",
+   "sha256": "7914101e9f1d7b504a959be45ce8b3baf16a95c72bace3bbe92b6080e7feafea"
+  },
+  {
+   "evidence_id": "ev-5534012619",
+   "accession": "0001213900-25-111207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025111207/ea0264740-10q_eon.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 20",
+   "locator": "ea0264740-10q_eon.htm#block=20;char=2929",
+   "text": "Nine Months Ended September 30, 2025 Nine Months Ended September 30, 2024 | Operating activities: | Net income (loss) 2,987,753 ( 3,981,837 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation, depletion, and amortization expense 1,082,136 1,506,242 | Accretion of asset retirement obligations 44,893 83,926 | Equity-based compensation 1,025,447 1,516,963 | Deferred income tax provision (benefit) 4,374,512 ( 2,404,979 | Amortization of debt issuance costs 1,069,514 1,982,958 | Gain on extinguishment of liabilities ( 2,146,285 ( 1,720,000 | Gain on sale of oil and gas properties ( 13,414,100 - | Change in fair value of unsettled derivatives 85,836 ( 326,508 | Change in fair value of convertible note liability 131,677 - | Change in fair value of warrant liability 152,490 484,799 | Change in fair value of forward purchase agreement - ( 655,865 | Changes in operating assets and liabilities: | Accounts receivable ( 7,835 132,340 | Prepaid expenses and other assets ( 2,332,747 177,793 | Accounts payable ( 2,741,086 1,787,285 | Accounts payable related parties ( 144,285 - | Accrued liabilities and other ( 555,770 3,028,687 | Royalties payable 832,120 1,510,124 | Royalties payable, related party 35,350 224,434 | Net cash provided by (used in) operating activities ( 9,520,380 3,346,362 | Investing activities: | Development of crude oil and gas properties ( 3,612,074 ( 3,275,667 | Purchase of overriding royalty on oil and gas propertie",
+   "sha256": "1e21f536477e5f6aa79f33b646afaf9bacb586f1cb080c5c9cd4c699b72f6a80"
+  },
+  {
+   "evidence_id": "ev-1efcb82240",
+   "accession": "0001213900-26-021741",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390026021741/f8k022426_eonresorces.htm",
+   "filed": "2026-02-27",
+   "section": "8-K text block 12",
+   "locator": "f8k022426_eonresorces.htm#block=12;char=2955",
+   "text": "As a result, the Audit Committee also determined that the Company\u2019s financial statements for the years ended December 31, 2023 and 2024, and in each of the Company\u2019s quarterly reports on Form 10-Q filed with the SEC in 2024 and 2025 (collectively, the \u201cAffected Periods\u201d), should no longer be relied upon. The ending result is the Company expects: (1) to report no change in total income or loss for the Company (2) to allocate previously reported annual and quarterly income and losses to the NCI which will reduce the net annual losses allocated to the shareholders of EON Resources Inc.; (3) that the ending cumulative Company shareholder equity as reported in the third quarter of 2025 will remain unchanged; and (4) that there will be no financial impact going forward as the impact is to historical results only.",
+   "sha256": "b7fc3cd8278fd1e2a1370982818f648b1861c05ac0e074888c724b332b6ae55f"
+  },
+  {
+   "evidence_id": "ev-f0f7643bc0",
+   "accession": "0001213900-25-032130",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032130/ea0238037-8k_eonresour.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 11",
+   "locator": "ea0238037-8k_eonresour.htm#block=11;char=2296",
+   "text": "On April 14, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Company\u2019s Board of Directors, after discussion with senior management, concluded that the Company\u2019s previously issued unaudited condensed consolidated financial statements as of and for the three and nine months ended September 30, 2024, included in the Company\u2019s Quarterly Report on Form 10-Q for September 30, 2024, (collectively, the \u201cPrior Financial Statements\u201d) should no longer be relied upon due to the impact of the errors noted above and will be restated. The errors and corrective adjustments identified by the Company are non-cash in nature; and they do not impact key metrics used by the Company in managing operations, such as Oil and Natural Gas Sales, Total Revenue, and Operating Income (Loss).",
+   "sha256": "8be0b582e59672b72622e0616011695a031e5018f9593a7d862a85acb1056d25"
+  },
+  {
+   "evidence_id": "ev-0a36501e04",
+   "accession": "0001213900-25-111207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025111207/ea0264740-10q_eon.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 39",
+   "locator": "ea0264740-10q_eon.htm#block=39;char=9921",
+   "text": "Three Months Ended March 31, 2025 Adjustments Three Months Ended March 31, 2025 | As Reported As Revised | Operating activities: | Net income (loss) ( 1,752,231 328,779 ( 1,423,452 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Accretion of asset retirement obligations 335,771 ( 328,779 6,992 | Net cash provided by operating activities ( 1,827,335 - ( 1,827,335",
+   "sha256": "1e21f536477e5f6aa79f33b646afaf9bacb586f1cb080c5c9cd4c699b72f6a80"
+  },
+  {
+   "evidence_id": "ev-39fd37372d",
+   "accession": "0001213900-25-111207",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025111207/ea0264740-10q_eon.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 40",
+   "locator": "ea0264740-10q_eon.htm#block=40;char=9933",
+   "text": "Six Months Ended June 30, 2025 Adjustments Six Months Ended June 30, 2025 | As Reported As Revised | Operating activities: | Net income (loss) ( 2,873,155 236,033 ( 2,637,122 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Accretion of asset retirement obligations 251,538 ( 236,033 15,505 | Net cash provided by operating activities ( 1,796,949 - ( 1,796,949",
+   "sha256": "1e21f536477e5f6aa79f33b646afaf9bacb586f1cb080c5c9cd4c699b72f6a80"
+  },
+  {
+   "evidence_id": "ev-f9516a54ae",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 741",
+   "locator": "ea0237742-10k_eon.htm#block=741;char=344285",
+   "text": "Exhibit No. Description | 2.1\u2020 Amended and Restated Membership Interest Purchase Agreement, dated August 28, 2023, by and among Buyer, Seller, and Sponsor (incorporated by reference to Exhibit 2.1 to the Current Report on Form 8-K filed by the Registrant on August 30, 2023). | 2.2 Amendment No. 1 to the Amended and Restated Membership Interest Purchase Agreement, dated November 15, 2023, by and among Buyer, Seller, and Sponsor (incorporated by reference to Exhibit 2.2 to the Current Report on Form 8-K filed by the Registrant on November 21, 2023). | 2.3 Letter Agreement between Buyer and Seller Re: Settle Up between Parties, dated November 15, 2023 (incorporated by reference to Exhibit 2.3 to the Current Report on Form 8-K filed by the Registrant on November 21, 2023). | 2.4 Purchase, Sale, Termination and Exchange Agreement by and among Company, OpCo, SPAC Subsidiary, HNRA Royalties, Pogo Royalty, CIC, DenCo, Pogo Management, and 4400 Holdings LLC dated February 10, 2025 (incorporated by reference to Exhibit 2.1 to the Current Report on Form 8-K filed by the Registration on February 13, 2025). | 3.1 Second Amended and Restated Certificate of Incorporation (incorporated by reference to Exhibit 3.1 to the Current Report on Form 8-K filed by the Registrant on November 21, 2023). | 3.2 Certificate of Amendment to Certificate of Incorporation as filed with the Secretary of State of the State of Delaware on September 16, 2024 (incorporated by reference to Exhibit 3.1 to the Curren",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-8d0b3ca950",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K text block 985",
+   "locator": "ea0237742-10k_eon.htm#block=985;char=478896",
+   "text": "F- 41 NOTE 14 \u2014 RESTATEMENT OF PREVIOUSLY ISSUED INTERIM CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (UNAUDITED) In connection with the preparation of the Company's Consolidated Financial Statements as of and for the fiscal year ended December 31, 2024, the Company discovered that as of and for the three and nine months ended September 30, 2024 it had not appropriately accounted for the fair value of its forward purchase agreement. The error resulted in an overstatement of the loss on change in fair value of its forward purchase agreement of $ 5,190,631 for the three and nine months ended September 30, 2024 and an overstatement of the forward purchase agreement liability by this amount as of September 30, 2024. There was no deferred tax impact of the error.",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 10
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001213900-24-099136 10-Q 2024-11-15",
+      "0001213900-25-032248 10-K 2025-04-16",
+      "0001213900-25-044224 10-Q 2025-05-15",
+      "0001213900-25-076743 10-Q 2025-08-14",
+      "0001213900-25-111207 10-Q 2025-11-17",
+      "0001213900-26-047665 10-K/A 2026-04-27"
+     ],
+     "excluded_count": 18,
+     "excluded_sample": [
+      [
+       "0001437749-26-038029",
+       "10-Q",
+       "2026-11-23",
+       "filed after as_of"
+      ],
+      [
+       "0001437749-26-033277",
+       "10-Q",
+       "2026-10-22",
+       "filed after as_of"
+      ],
+      [
+       "0001437749-26-032510",
+       "10-Q",
+       "2026-10-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-108617",
+       "10-K/A",
+       "2026-10-13",
+       "filed after as_of"
+      ],
+      [
+       "0001213900-26-103762",
+       "10-K",
+       "2026-09-28",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001213900-24-099136",
+     "10-Q",
+     "2024-11-15",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-032130",
+     "8-K",
+     "2025-04-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001213900-25-032248",
+     "10-K",
+     "2025-04-16",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-25-111207",
+     "10-Q",
+     "2025-11-17",
+     "source of compared fact"
+    ],
+    [
+     "0001213900-26-021741",
+     "8-K",
+     "2026-02-27",
+     "8-K Item 4.02"
+    ]
+   ],
+   "excluded_docs": [
+    [
+     "0001213900-26-108614",
+     "8-K",
+     "2026-10-13",
+     "filed after as_of"
+    ]
+   ],
+   "scored": [
+    {
+     "evidence_id": "ev-54f4bc78fe",
+     "score": 19,
+     "accession": "0001213900-25-032248",
+     "block": 987,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-086cc5491a",
+     "score": 19,
+     "accession": "0001213900-25-032248",
+     "block": 988,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ffdffd078d",
+     "score": 16,
+     "accession": "0001213900-25-032248",
+     "block": 986,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8bc8ff0211",
+     "score": 15,
+     "accession": "0001213900-25-032248",
+     "block": 766,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cad20d48c5",
+     "score": 13,
+     "accession": "0001213900-24-099136",
+     "block": 21,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5534012619",
+     "score": 13,
+     "accession": "0001213900-25-111207",
+     "block": 20,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1efcb82240",
+     "score": 12,
+     "accession": "0001213900-26-021741",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f0f7643bc0",
+     "score": 9,
+     "accession": "0001213900-25-032130",
+     "block": 11,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-0a36501e04",
+     "score": 9,
+     "accession": "0001213900-25-111207",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-39fd37372d",
+     "score": 9,
+     "accession": "0001213900-25-111207",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f9516a54ae",
+     "score": 5,
+     "accession": "0001213900-25-032248",
+     "block": 741,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8d0b3ca950",
+     "score": 5,
+     "accession": "0001213900-25-032248",
+     "block": 985,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 19
+ }
+}

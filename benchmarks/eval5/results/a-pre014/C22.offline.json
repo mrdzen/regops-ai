@@ -1,0 +1,870 @@
+{
+ "report": {
+  "case_id": "C22",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:26+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "no_correction_found",
+  "comparison_id": "C22:0001736730-25-000022->0001736730-26-000016",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "C22:0001736730-25-000022->0001736730-26-000016",
+   "case_id": "C22",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0001736730",
+    "entity": "CAMP4 Therapeutics Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-51791000",
+    "raw_value": "-51791000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001736730-25-000022",
+     "form": "10-K",
+     "filed": "2025-03-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231_htm.xml",
+     "locator": "xbrl:camp-20241231_htm.xml#f-145",
+     "sha256": "1e9d220df76d021a3aecd655ab18f6d6ecb50eaf8cac0d5f1b4de75cba5be27b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001736730",
+    "entity": "CAMP4 Therapeutics Corporation",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-51791000",
+    "raw_value": "-51791000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001736730-26-000016",
+     "form": "10-K",
+     "filed": "2026-03-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231_htm.xml",
+     "locator": "xbrl:camp-20251231_htm.xml#f-137",
+     "sha256": "e7592a5256f16b1abb5743bdd70373d42ff1d6b639f3199e8a86dec86de21d86",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001736730",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-25-000022",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001736730.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001736730-25-000022:None",
+    "sha256": "42b69c7850f146f14b5c893ca58b0d466ba8d603c5ece0a230c67cc2ba7bae7e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001736730.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001736730-26-000016:CY2024",
+    "sha256": "42b69c7850f146f14b5c893ca58b0d466ba8d603c5ece0a230c67cc2ba7bae7e",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-25-000022",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231_htm.xml",
+    "locator": "xbrl:camp-20241231_htm.xml#f-194",
+    "sha256": "1e9d220df76d021a3aecd655ab18f6d6ecb50eaf8cac0d5f1b4de75cba5be27b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-25-000022",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231_htm.xml",
+    "locator": "xbrl:camp-20241231_htm.xml#f-145",
+    "sha256": "1e9d220df76d021a3aecd655ab18f6d6ecb50eaf8cac0d5f1b4de75cba5be27b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-51800000",
+   "raw_value": "-51800000",
+   "scale": 0,
+   "decimals": -5,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-25-000022",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231_htm.xml",
+    "locator": "xbrl:camp-20241231_htm.xml#f-276",
+    "sha256": "1e9d220df76d021a3aecd655ab18f6d6ecb50eaf8cac0d5f1b4de75cba5be27b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "camp:RDMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-25-000022",
+    "form": "10-K",
+    "filed": "2025-03-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231_htm.xml",
+    "locator": "xbrl:camp-20241231_htm.xml#f-674",
+    "sha256": "1e9d220df76d021a3aecd655ab18f6d6ecb50eaf8cac0d5f1b4de75cba5be27b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231_htm.xml",
+    "locator": "xbrl:camp-20251231_htm.xml#f-137",
+    "sha256": "e7592a5256f16b1abb5743bdd70373d42ff1d6b639f3199e8a86dec86de21d86",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231_htm.xml",
+    "locator": "xbrl:camp-20251231_htm.xml#f-175",
+    "sha256": "e7592a5256f16b1abb5743bdd70373d42ff1d6b639f3199e8a86dec86de21d86",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001736730",
+   "entity": "CAMP4 Therapeutics Corporation",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "camp:RDMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-51791000",
+   "raw_value": "-51791000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001736730-26-000016",
+    "form": "10-K",
+    "filed": "2026-03-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231_htm.xml",
+    "locator": "xbrl:camp-20251231_htm.xml#f-768",
+    "sha256": "e7592a5256f16b1abb5743bdd70373d42ff1d6b639f3199e8a86dec86de21d86",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-0050d892fb",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K table block 731",
+   "locator": "camp-20251231.htm#block=731;char=545295",
+   "text": "Year ended December 31, | 2025 2024 | Operating Activities | Net loss ( 80,403 ) ( 51,791 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 1,639 1,696 | Stock-based compensation expense 3,998 4,032 | Change in fair value of derivative tranche liability 29,830 \u2014 | Impairment of right-of-use asset 494 \u2014 | Loss on the sale of property and equipment 258 \u2014 | Non-cash gain on lease modification ( 316 ) \u2014 | Non-cash lease expense 1,923 1,749 | Non-cash interest expense 16 83 | Changes in operating assets and liabilities: | Prepaid expenses and other current assets ( 888 ) ( 711 ) | Accounts payable ( 1,028 ) 168 | Accrued expenses and other liabilities 805 1,531 | Operating lease assets and liabilities ( 2,996 ) ( 2,704 ) | Deferred revenue 17,115 385 | Net cash used in operating activities ( 29,553 ) ( 45,562 ) | Investing Activities | Purchases of property and equipment ( 279 ) ( 441 ) | Proceeds from the sale of property and equipment 36 \u2014 | Net cash used in investing activities ( 243 ) ( 441 ) | Financing Activities | Proceeds from issuance of common stock, net of issuance costs of $ 3,966 and $ 5,747 , respectively 57,516 76,353 | Proceeds from issuance of pre-funded warrants, net of issuance costs $ 258 3,601 \u2014 | Proceeds allocated to the derivative tranche liability 14,930 \u2014 | Proceeds from exercise of common stock options 51 113 | Principal payments on financing obligation ( 97 ) ( 460 ) | Principal payments on f",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  },
+  {
+   "evidence_id": "ev-edeaff3344",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 629",
+   "locator": "camp-20241231.htm#block=629;char=476080",
+   "text": "If we do not allocate and effectively manage the resources necessary to build and sustain the proper technology and cybersecurity infrastructure, we could suffer significant business disruption, including transaction errors, supply chain or manufacturing interruptions, processing inefficiencies, data loss or the loss of or damage to intellectual property or other proprietary information. With the evolving nature of cybersecurity threats, the scope and impact of any information security incident cannot be predicted. In addition, the global regulatory environment pertaining to information security and privacy is increasingly demanding, with new and changing requirements, such as the European Union\u2019s General Data Protection Regulation, The Personal Information Protection Law of the People\u2019s Republic of China, and Brazil\u2019s Lei Geral de Protecao de Dados.",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-8321797f99",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 795",
+   "locator": "camp-20241231.htm#block=795;char=594776",
+   "text": "Year ended December 31, | 2024 2023 | Operating Activities | Net loss ( 51,791 ) ( 49,291 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 1,696 1,678 | Stock-based compensation expense 4,032 2,907 | Non-cash lease expense 1,749 1,728 | Non-cash interest expense 83 92 | Changes in operating assets and liabilities: | Prepaid expenses and other current assets ( 711 ) ( 420 ) | Accounts payable 168 ( 1,115 ) | Accrued expenses and other liabilities 1,531 ( 136 ) | Operating lease assets and liabilities ( 2,704 ) 402 | Deferred revenue 385 \u2014 | Net cash used in operating activities ( 45,562 ) ( 44,155 ) | Investing Activities | Purchases of property and equipment ( 441 ) ( 678 ) | Net cash used in investing activities ( 441 ) ( 678 ) | Financing Activities | Proceeds from issuance of common stock, net of issuance costs 76,353 \u2014 | Proceeds from exercise of common stock options 113 185 | Proceeds from financing obligation, net of issuance costs \u2014 706 | Principal payments on financing obligation ( 460 ) ( 268 ) | Principal payments on finance leases ( 364 ) ( 322 ) | Payments of deferred offering costs ( 3,980 ) \u2014 | Net cash provided by financing activities 71,662 301 | Net increase (decrease) in cash, cash equivalents and restricted cash 25,659 ( 44,532 ) | Cash, cash equivalents and restricted cash at beginning of year 40,004 84,536 | Cash, cash equivalents and restricted cash at end of period 65,663 40,004 | Supplement",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-1a1588605b",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 938",
+   "locator": "camp-20241231.htm#block=938;char=679442",
+   "text": "Exhibit Number Description of Exhibit Form File Number Date of Filing Exhibit Number Filed/Furnished Herewith | 3.1 Fifth Amended and Restated Certif icat e of Incorporation of CAMP4 Therapeutics Corporation 8-K 001-423665 10/15/2024 3.1 | 3.2 Amended and Restated B yla ws of CAMP 4 Therapeutics Corporation 8-K 001-423665 10/15/2024 3.2 | 4.1 Description of Registered Securities X | 4.2 Third Amended and Restated Investors\u2019 Rights Agreement, by and among the Registrant and certain of its stockholders, dated June 3, 2022 S-1 333-282241 9/20/2024 4.1 | 4.3 Warrant to Purchase Stock, by and between Silicon Valley Bank and CAMP4 Therapeutics Corporation (f/k/a Marauder Therapeutics, Inc.), dated January 4, 2017 S-1 333-282241 9/20/2024 4.2 | 10.1+ Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of October 23, 2019 S-1 333-282241 9/20/2024 10.1 | 10.2+ First Amendment to Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of December 14, 2021 S-1 333-282241 9/20/2024 10.2 | 10.3+ Second Amendment to Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of November 7, 2023 S-1 333-282241 9/20/2024 10.3 | 10.4# CAMP4 Therapeutics Corporation Amended and Restated 2016 Stock Option and Grant Plan, as amended, and form of award agreements thereu",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-a49fe855f9",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K text block 562",
+   "locator": "camp-20251231.htm#block=562;char=425451",
+   "text": "Moreover, if the information technology systems of our vendors, collaborators, consultants, service providers and other contractors become subject to disruptions or security breaches, we may have insufficient recourse against such third parties and we may have to expend significant resources to mitigate the impact of such an event, and to develop and implement protections to prevent future events of this nature from occurring. If we do not allocate and effectively manage the resources necessary to build and sustain the proper technology and cybersecurity infrastructure, we could suffer significant business disruption, including transaction errors, supply chain or manufacturing interruptions, processing inefficiencies, data loss or the loss of or damage to intellectual property or other proprietary information.",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  },
+  {
+   "evidence_id": "ev-138ddb5fe0",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K table block 126",
+   "locator": "camp-20241231.htm#block=126;char=89148",
+   "text": "____________________________ Error bars represent standard error of the mean; NTC denotes non-targeting control. ____________________________ Vertical error bars represent standard deviation of fold change increase in mRNA; Horizontal error bars represent standard deviation of measured ASO concentration.",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-c97b007ad9",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 666",
+   "locator": "camp-20241231.htm#block=666;char=505085",
+   "text": "Our amended and restated certificate of incorporation (\u201cRestated Charter\u201d), our amended and restated bylaws (\u201cRestated Bylaws\u201d) and Delaware law contain provisions that may have the effect of discouraging, delaying or preventing a change in control of our company or changes in our management that stockholders may consider favorable, including transactions in which you might otherwise receive a premium for your shares. These include provisions that: \u2022 authorize \u201cblank check\u201d preferred stock, which could be issued by our board of directors without stockholder approval and may contain voting, liquidation, dividend and other rights superior to our common stock; \u2022 create a classified board of directors whose members serve staggered three-year terms; \u2022 specify that special meetings of our stockholders can be called only by our board of directors;",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-fede8570cf",
+   "accession": "0001736730-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673025000022/camp-20241231.htm",
+   "filed": "2025-03-27",
+   "section": "10-K text block 671",
+   "locator": "camp-20241231.htm#block=671;char=508666",
+   "text": "(i) any derivative claim brought in our right, (ii) any claim asserting a breach of a fiduciary duty to us or the our stockholders owed by any of our current or former directors, officers or other employees or stockholders, (iii) any claim against us arising pursuant to any provision of the DGCL, our Restated Charter or Restated Bylaws, (iv) any claim to interpret, apply, enforce or determine the validity of our Restated Charter or Restated Bylaws, (v) any claim against us governed by the internal affairs doctrine, and (vi) any other claim, not subject to exclusive federal jurisdiction and not asserting a cause of action arising under the Securities Act, brought in any action asserting one or more of the claims specified in clauses (a)(i) through (v) herein above (each, a \u201cCovered Claim\u201d).",
+   "sha256": "6b7665d836ef7efca8b1c9acf1b2d7ac55cc4ba567bd55e28f6e903790dc65a1"
+  },
+  {
+   "evidence_id": "ev-14bedf1d17",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K text block 600",
+   "locator": "camp-20251231.htm#block=600;char=454320",
+   "text": "Our amended and restated certificate of incorporation (\u201cRestated Charter\u201d), our amended and restated bylaws (\u201cRestated Bylaws\u201d) and Delaware law contain provisions that may have the effect of discouraging, delaying or preventing a change in control of our company or changes in our management that stockholders may consider favorable, including transactions in which you might otherwise receive a premium for your shares. These include provisions that: \u2022 authorize \u201cblank check\u201d preferred stock, which could be issued by our board of directors without stockholder approval and may contain voting, liquidation, dividend and other rights superior to our common stock; \u2022 create a classified board of directors whose members serve staggered three-year terms; \u2022 specify that special meetings of our stockholders can be called only by our board of directors;",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  },
+  {
+   "evidence_id": "ev-8cff73df64",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K text block 605",
+   "locator": "camp-20251231.htm#block=605;char=457900",
+   "text": "(i) any derivative claim brought in our right, (ii) any claim asserting a breach of a fiduciary duty to us or the our stockholders owed by any of our current or former directors, officers or other employees or stockholders, (iii) any claim against us arising pursuant to any provision of the DGCL, our Restated Charter or Restated Bylaws, (iv) any claim to interpret, apply, enforce or determine the validity of our Restated Charter or Restated Bylaws, (v) any claim against us governed by the internal affairs doctrine, and (vi) any other claim, not subject to exclusive federal jurisdiction and not asserting a cause of action arising under the Securities Act, brought in any action asserting one or more of the claims specified in clauses (a)(i) through (v) herein above (each, a \u201cCovered Claim\u201d).",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  },
+  {
+   "evidence_id": "ev-c63c70272f",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K text block 723",
+   "locator": "camp-20251231.htm#block=723;char=543035",
+   "text": "We conducted our audits in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether the financial statements are free of material misstatement, whether due to error or fraud. The Company is not required to have, nor were we engaged to perform, an audit of its internal control over financial reporting. As part of our audits we are required to obtain an understanding of internal control over financial reporting but not for the purpose of expressing an opinion on the effectiveness of the Company\u2019s internal control over financial reporting. Accordingly, we express no such opinion. Our audits included performing procedures to assess the risks of material misstatement of the financial statements, whether due to error or fraud, and performing procedures that respond to those risks.",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  },
+  {
+   "evidence_id": "ev-38b82d9acc",
+   "accession": "0001736730-26-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1736730/000173673026000016/camp-20251231.htm",
+   "filed": "2026-03-05",
+   "section": "10-K table block 890",
+   "locator": "camp-20251231.htm#block=890;char=641677",
+   "text": "Exhibit Number Description of Exhibit Form File Number Date of Filing Exhibit Number Filed/Furnished Herewith | 3.1 Fifth Amended and Restated Certificate of Incorporation of CAMP4 Therapeutics Corporation 8-K 001-423665 10/15/2024 3.1 | 3.2 Amended and Restated Bylaws of CAMP4 Therapeutics Corporation 8-K 001-423665 10/15/2024 3.2 | 4.1 Description of Registered Securities X | 4.2 Third Amended and Restated Investors\u2019 Rights Agreement, by and among the Registrant and certain of its stockholders, dated June 3, 2022 S-1 333-282241 9/20/2024 4.1 | 4.3 Warrant to Purchase Stock, by and between Silicon Valley Bank and CAMP4 Therapeutics Corporation (f/k/a Marauder Therapeutics, Inc.), dated January 4, 2017 S-1 333-282241 9/20/2024 4.2 | 4.4 F orm of Pre-Funded Warrant 8-K 001-423665 9/10/2025 4.1 | 10.1+ Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of October 23, 2019 S-1 333-282241 9/20/2024 10.1 | 10.2+ First Amendment to Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of December 14, 2021 S-1 333-282241 9/20/2024 10.2 | 10.3+ Second Amendment to Patent License Agreement by and between CAMP4 Therapeutics Corporation and the Whitehead Institute for Biomedical Research, dated as of November 7, 2023 S-1 333-282241 9/20/2024 10.3 | 10.4# CAMP4 Therapeutics Corporation Amended and Restated 2016 Stock Option and G",
+   "sha256": "6e4c3c909428018a348799c1f219d28aae1eb166cdd2768045502a3bcbd26c2d"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 7
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+     },
+     "selected": [
+      "0001736730-25-000022 10-K 2025-03-27",
+      "0001736730-26-000016 10-K 2026-03-05"
+     ],
+     "excluded_count": 7,
+     "excluded_sample": [
+      [
+       "0001628280-26-071054",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001628280-26-056760",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001736730-25-000022",
+     "10-K",
+     "2025-03-27",
+     "source of compared fact"
+    ],
+    [
+     "0001736730-26-000016",
+     "10-K",
+     "2026-03-05",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-0050d892fb",
+     "score": 7,
+     "accession": "0001736730-26-000016",
+     "block": 731,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-edeaff3344",
+     "score": 5,
+     "accession": "0001736730-25-000022",
+     "block": 629,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8321797f99",
+     "score": 5,
+     "accession": "0001736730-25-000022",
+     "block": 795,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1a1588605b",
+     "score": 5,
+     "accession": "0001736730-25-000022",
+     "block": 938,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a49fe855f9",
+     "score": 5,
+     "accession": "0001736730-26-000016",
+     "block": 562,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-138ddb5fe0",
+     "score": 4,
+     "accession": "0001736730-25-000022",
+     "block": 126,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c97b007ad9",
+     "score": 4,
+     "accession": "0001736730-25-000022",
+     "block": 666,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-fede8570cf",
+     "score": 4,
+     "accession": "0001736730-25-000022",
+     "block": 671,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-14bedf1d17",
+     "score": 4,
+     "accession": "0001736730-26-000016",
+     "block": 600,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-8cff73df64",
+     "score": 4,
+     "accession": "0001736730-26-000016",
+     "block": 605,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c63c70272f",
+     "score": 4,
+     "accession": "0001736730-26-000016",
+     "block": 723,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-38b82d9acc",
+     "score": 4,
+     "accession": "0001736730-26-000016",
+     "block": 890,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 8
+ }
+}

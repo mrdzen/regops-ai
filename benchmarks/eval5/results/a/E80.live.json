@@ -1,0 +1,1410 @@
+{
+ "report": {
+  "case_id": "E80",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:33:19+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E80:0001628280-25-023983->0001612630-25-000035",
+  "confirming_evidence_ids": [
+   "ev-c54dd06d9a",
+   "ev-0631bf4133"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E80:0001628280-25-023983->0001612630-25-000035",
+   "case_id": "E80",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001612630",
+    "entity": "Joint Corp",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "801430",
+    "raw_value": "801430",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001628280-25-023983",
+     "form": "10-Q",
+     "filed": "2025-05-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331_htm.xml",
+     "locator": "xbrl:jynt-20250331_htm.xml#f-169",
+     "sha256": "e98f0849e643e371a66e6a07588adc9469d5778b96f15686a15e7488ce918f6e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001612630",
+    "entity": "Joint Corp",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2025-01-01",
+     "end": "2025-03-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "967796",
+    "raw_value": "967796",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001612630-25-000035",
+     "form": "10-Q/A",
+     "filed": "2025-08-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+     "locator": "xbrl:jynt-20250331_htm.xml#f-170",
+     "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "166366",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001612630-25-000035"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-023983",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001628280-25-023983:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001612630-25-000035:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000037",
+    "form": "10-Q",
+    "filed": "2025-08-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001612630-25-000037:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000068",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001612630-25-000068:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000022",
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001612630-26-000022:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000051",
+    "form": "10-Q",
+    "filed": "2026-05-08",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001612630.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001612630-26-000051:None",
+    "sha256": "d3563baa571cb0bfbdcdc047f1fc66915e8c76ab2262a540d308d8f09b283321",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-023983",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-212",
+    "sha256": "e98f0849e643e371a66e6a07588adc9469d5778b96f15686a15e7488ce918f6e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-023983",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-213",
+    "sha256": "e98f0849e643e371a66e6a07588adc9469d5778b96f15686a15e7488ce918f6e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-023983",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-169",
+    "sha256": "e98f0849e643e371a66e6a07588adc9469d5778b96f15686a15e7488ce918f6e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "jynt:FranchiseOperationsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001628280-25-023983",
+    "form": "10-Q",
+    "filed": "2025-05-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-780",
+    "sha256": "e98f0849e643e371a66e6a07588adc9469d5778b96f15686a15e7488ce918f6e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000037",
+    "form": "10-Q",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000037/jynt-20250630_htm.xml",
+    "locator": "xbrl:jynt-20250630_htm.xml#f-298",
+    "sha256": "55ff9fbee77fa2cbd10df8f57990fcd014c4d22a04435e907d72c358efc37207",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000037",
+    "form": "10-Q",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000037/jynt-20250630_htm.xml",
+    "locator": "xbrl:jynt-20250630_htm.xml#f-299",
+    "sha256": "55ff9fbee77fa2cbd10df8f57990fcd014c4d22a04435e907d72c358efc37207",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000037",
+    "form": "10-Q",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000037/jynt-20250630_htm.xml",
+    "locator": "xbrl:jynt-20250630_htm.xml#f-300",
+    "sha256": "55ff9fbee77fa2cbd10df8f57990fcd014c4d22a04435e907d72c358efc37207",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-213",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-214",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-170",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "801430",
+   "raw_value": "801430",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-365[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "166366",
+   "raw_value": "166366",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-366[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "jynt:FranchiseOperationsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000035",
+    "form": "10-Q/A",
+    "filed": "2025-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331_htm.xml",
+    "locator": "xbrl:jynt-20250331_htm.xml#f-850",
+    "sha256": "5dd2c199e15a6b29a0cf842ef4c188d110da22b59f019bcaa32921d330849a9f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000068",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000068/jynt-20250930_htm.xml",
+    "locator": "xbrl:jynt-20250930_htm.xml#f-274",
+    "sha256": "def9ba6e960c50a4685bf55a4394be7b16b73b13526857497e5bc23103e52bc2",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000068",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000068/jynt-20250930_htm.xml",
+    "locator": "xbrl:jynt-20250930_htm.xml#f-275",
+    "sha256": "def9ba6e960c50a4685bf55a4394be7b16b73b13526857497e5bc23103e52bc2",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-25-000068",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000068/jynt-20250930_htm.xml",
+    "locator": "xbrl:jynt-20250930_htm.xml#f-276",
+    "sha256": "def9ba6e960c50a4685bf55a4394be7b16b73b13526857497e5bc23103e52bc2",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000022",
+    "form": "10-K",
+    "filed": "2026-03-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000022/jynt-20251231_htm.xml",
+    "locator": "xbrl:jynt-20251231_htm.xml#f-1251",
+    "sha256": "ab715836f24556bc824c44800aea2ab092804d2fe3a5749a09859b506083eb57",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000051",
+    "form": "10-Q",
+    "filed": "2026-05-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000051/jynt-20260331_htm.xml",
+    "locator": "xbrl:jynt-20260331_htm.xml#f-253",
+    "sha256": "84ccb86b967150a415b5c33b6b73ac2200901cc22c57981dc30f95062edd209c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:ParentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000051",
+    "form": "10-Q",
+    "filed": "2026-05-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000051/jynt-20260331_htm.xml",
+    "locator": "xbrl:jynt-20260331_htm.xml#f-254",
+    "sha256": "84ccb86b967150a415b5c33b6b73ac2200901cc22c57981dc30f95062edd209c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000051",
+    "form": "10-Q",
+    "filed": "2026-05-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000051/jynt-20260331_htm.xml",
+    "locator": "xbrl:jynt-20260331_htm.xml#f-170",
+    "sha256": "84ccb86b967150a415b5c33b6b73ac2200901cc22c57981dc30f95062edd209c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001612630",
+   "entity": "Joint Corp",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2025-01-01",
+    "end": "2025-03-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "jynt:FranchiseOperationsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "967796",
+   "raw_value": "967796",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001612630-26-000051",
+    "form": "10-Q",
+    "filed": "2026-05-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000051/jynt-20260331_htm.xml",
+    "locator": "xbrl:jynt-20260331_htm.xml#f-776",
+    "sha256": "84ccb86b967150a415b5c33b6b73ac2200901cc22c57981dc30f95062edd209c",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-cbc01e0984",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 41",
+   "locator": "jynt-20250331.htm#block=41;char=19371",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Revenues: | Royalty fees 8,070,985 7,587,547 | Franchise fees 828,519 655,874 | Advertising fund revenue 2,307,502 2,166,472 | Software fees 1,461,967 1,386,776 | Other revenues 408,617 388,047 | Total revenues 13,077,590 12,184,716 | Cost of revenues: | Franchise and regional development cost of revenues 2,551,235 2,341,765 | IT cost of revenues 420,891 362,747 | Total cost of revenues 2,972,126 2,704,512 | Selling and marketing expenses 3,505,150 2,237,583 | Depreciation and amortization 361,930 329,634 | General and administrative expenses 6,914,945 7,339,308 | Total selling, general and administrative expenses 10,782,025 9,906,525 | Net loss (gain) on disposition or impairment 1,973 275 | Loss from operations ( 678,534 ) ( 426,596 ) | Other income (expense), net 185,917 36,259 | Loss before income tax expense ( 492,617 ) ( 390,337 ) | Income tax (benefit) expense 13,404 8,582 | Net loss from continuing operations ( 506,021 ) ( 398,919 ) | Discontinued operations: | Income from discontinued operations before income tax expense 1,577,229 1,516,243 | Income tax expense from discontinued operations 103,412 170,345 | Net income from discontinued operations 1,473,817 1,345,898 | Net income 967,796 946,979 | Net loss from continuing operations per common share: | Basic ( 0.03 ) ( 0.03 ) | Diluted ( 0.03 ) ( 0.03 ) | Net income from discontinued operations per common share: | Basic 0.10 0.09 | Diluted 0.10 0.09 | Net inco",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-b7c298cb61",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 105",
+   "locator": "jynt-20250331.htm#block=105;char=48701",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Net loss from continuing operations ( 506,021 ) ( 398,919 ) | Net income from discontinued operations 1,473,817 1,345,898 | Net income 967,796 946,979 | Weighted average common shares outstanding - basic 15,186,420 14,801,354 | Effect of dilutive securities: | Unvested restricted stock and stock options 76,732 209,932 | Weighted average common shares outstanding - diluted 15,263,152 15,011,286 | (Loss) income earnings per share: | Basic (loss) income earnings per share: | Continuing operations ( 0.03 ) ( 0.03 ) | Discontinued operations 0.10 0.09 | Net income per share 0.06 0.06 | Diluted (loss) income earnings per share | Continuing operations ( 0.03 ) ( 0.03 ) | Discontinued operations 0.10 0.09 | Net income per share 0.06 0.06",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-c54dd06d9a",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 62",
+   "locator": "jynt-20250331.htm#block=62;char=26928",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Discontinued Operations: | Income from discontinued operations before income tax expense 1,410,863 166,366 1,577,229 | Net income from discontinued operations 1,307,451 166,366 1,473,817 | Net income 801,430 166,366 967,796 | Net income from discontinued operations per common share: | Basic 0.09 0.01 0.10 | Diluted 0.09 0.01 0.10 | Net income per common share: | Basic 0.05 0.01 0.06 | Diluted 0.05 0.01 0.06",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-b3df46402b",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 183",
+   "locator": "jynt-20250331.htm#block=183;char=87106",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Revenue 13,077,590 12,184,716 | Less: | Franchise and regional developer cost of revenues 2,551,235 2,341,765 | IT cost of revenues 420,891 362,747 | Selling and marketing expenses 3,505,150 2,237,583 | Adjusted General and administrative expenses 6,553,920 6,817,913 | Stock compensation expense 293,941 493,395 | Other segment items, net (a) ( 116,860 ) ( 7,984 ) | Depreciation and amortization expense 361,930 329,634 | Income tax expense 13,404 8,582 | Segment Loss ( 506,021 ) ( 398,919 ) | Reconciliation of loss | Consolidated Net loss from continuing operations ( 506,021 ) ( 398,919 ) | Net income from discontinued operations after income tax expense 1,473,817 1,345,898 | Net income 967,796 946,979",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-41c337db5d",
+   "accession": "0001612630-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000068/jynt-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q table block 41",
+   "locator": "jynt-20250930.htm#block=41;char=14631",
+   "text": "Nine Months Ended September 30, | 2025 2024 | Cash flows from operating activities: | Net income (loss) 1,916,168 ( 5,814,558 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 1,270,776 4,166,952 | Net loss on disposition or impairment (non-cash portion) 3,752,862 5,602,641 | Net franchise fees recognized upon termination of franchise agreements ( 257,797 ) ( 99,966 ) | Deferred income taxes \u2014 67,990 | Provision for credit losses 149,719 \u2014 | Stock-based compensation expense 971,138 1,475,710 | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 1,464,026 240,981 | Prepaid expenses and other current assets ( 424,897 ) ( 53,888 ) | Deferred franchise costs 382,986 456,894 | Deposits and other assets ( 19,280 ) 15,710 | Assets and liabilities held for sale, net \u2014 ( 2,147,354 ) | Accounts payable ( 649,903 ) 276,296 | Accrued expenses ( 3,475,804 ) 1,255,713 | Payroll liabilities ( 925,440 ) 2,621,327 | Operating leases ( 3,843,956 ) \u2014 | Deferred revenue ( 1,643,696 ) ( 1,504,305 ) | Upfront regional developer fees ( 215,524 ) ( 346,357 ) | Other liabilities 489,649 ( 928,850 ) | Net cash (used in) provided by operating activities ( 1,058,973 ) 5,284,936 | Cash flows from investing activities: | Proceeds from sale of clinics 7,778,287 374,100 | Purchase of property and equipment ( 1,154,385 ) ( 901,394 ) | Net cash provided by (used in) investing activities 6,623,902 ( 5",
+   "sha256": "d9c5626c4e7950840bd58184c8c325a94d2642ffb543ff869e87a434353c6807"
+  },
+  {
+   "evidence_id": "ev-4080c86e09",
+   "accession": "0001612630-26-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000022/jynt-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 314",
+   "locator": "jynt-20251231.htm#block=314;char=215434",
+   "text": "Year Ended December 31, | 2025 2024 | Cash flows from operating activities: | Net income (loss) 2,907,265 ( 5,796,893 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 1,713,719 4,722,137 | Net loss on disposition or impairment 5,448,908 7,780,574 | Net franchise fees recognized upon termination of franchise agreements ( 347,097 ) ( 239,335 ) | Deferred income taxes 93,066 ( 55,556 ) | Provision for credit losses 286,232 220,893 | Stock-based compensation expense 1,297,433 1,679,005 | Changes in operating assets and liabilities: | Accounts receivable 1,534,554 ( 1,645,078 ) | Prepaid expenses and other current assets ( 35,389 ) 101,167 | Deferred franchise costs 547,192 499,285 | Deposits and other assets ( 5,276 ) 8,827 | Accounts payable ( 391,127 ) 68,258 | Accrued expenses ( 2,994,297 ) 4,609,759 | Payroll liabilities ( 839,892 ) 2,398,765 | Operating leases ( 5,103,266 ) ( 3,796,648 ) | Deferred revenue ( 1,444,410 ) ( 597,489 ) | Upfront regional developer fees ( 285,443 ) ( 421,213 ) | Other liabilities ( 543,663 ) ( 121,408 ) | Net cash provided by operating activities 1,838,509 9,415,050 | Cash flows from investing activities: | Proceeds from sale of clinics 7,778,287 554,100 | Purchase of property and equipment ( 1,503,785 ) ( 1,185,647 ) | Net cash provided by (used in) investing activities 6,274,502 ( 631,547 ) | Cash flows from financing activities: | Payments of finance lease obligations ",
+   "sha256": "1ecccfdabc7a5e2dad32eb83c3ed462ee1c8d57b9ea59f9ab016c161853559a1"
+  },
+  {
+   "evidence_id": "ev-0631bf4133",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 66",
+   "locator": "jynt-20250331.htm#block=66;char=27285",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Cash flows from operating activities: | Net income 801,430 166,366 967,796 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Net loss on disposition or impairment (non-cash portion) 1,301,696 ( 166,366 ) 1,135,330 | Net cash (used in) provided by operating activities ( 3,700,654 ) \u2014 ( 3,700,654 ) | Decrease in cash ( 3,098,877 ) \u2014 ( 3,098,877 )",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-f1dd2a7641",
+   "accession": "0001612630-25-000037",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000037/jynt-20250630.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q table block 39",
+   "locator": "jynt-20250630.htm#block=39;char=14440",
+   "text": "Six Months Ended June 30, | 2025 2024 | Cash flows from operating activities: | Net income (loss) 1,061,159 ( 2,649,419 ) | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 807,730 2,927,718 | Net loss on disposition or impairment (non-cash portion) 2,892,265 1,797,422 | Net franchise fees recognized upon termination of franchise agreements ( 174,285 ) ( 73,526 ) | Deferred income taxes \u2014 124,629 | Stock-based compensation expense 624,929 1,045,460 | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 1,558,183 85,861 | Prepaid expenses and other current assets ( 1,743,981 ) ( 997,307 ) | Deferred franchise costs 183,839 385,256 | Deposits and other assets 18,332 5,196 | Assets and liabilities held for sale, net \u2014 ( 1,674,226 ) | Accounts payable ( 91,075 ) 14,284 | Accrued expenses ( 3,408,504 ) 1,198,248 | Payroll liabilities ( 1,446,598 ) 786,411 | Operating leases ( 2,719,624 ) \u2014 | Deferred revenue ( 508,565 ) ( 631,272 ) | Upfront regional developer fees ( 145,605 ) ( 268,513 ) | Other liabilities 259,795 ( 239,348 ) | Net cash (used in) provided by operating activities ( 2,832,005 ) 1,836,874 | Cash flows from investing activities: | Proceeds from sale of clinics 7,778,287 224,100 | Purchase of property and equipment ( 836,545 ) ( 657,450 ) | Net cash provided by (used in) investing activities 6,941,742 ( 433,350 ) | Cash flows from financing activities: | Payment",
+   "sha256": "54e9c79a096a30792d2ee795daf734d218978dd9a46d209cd7cd4a526b88f70b"
+  },
+  {
+   "evidence_id": "ev-55656070f4",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 134",
+   "locator": "jynt-20250331.htm#block=134;char=62014",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Revenues: | Revenues from company-owned or managed clinics 16,906,350 17,537,451 | Total revenues 16,906,350 17,537,451 | Cost of revenues: | IT cost of revenues 6,172 11,564 | Total cost of revenues 6,172 11,564 | Selling and marketing expenses 1,892,746 1,648,531 | Depreciation and amortization 26,386 1,074,272 | General and administrative expenses 12,270,222 12,924,385 | Total selling, general and administrative expenses 14,189,354 15,647,188 | Net loss on disposition or impairment from discontinued operations 1,133,357 361,828 | Income from discontinued operations 1,577,467 1,516,871 | Other expense, net 238 628 | Income before income tax expense 1,577,229 1,516,243 | Income tax expense from discontinued operations 103,412 170,345 | Net income from discontinued operations 1,473,817 1,345,898",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-4bd83ecb0b",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 46",
+   "locator": "jynt-20250331.htm#block=46;char=19875",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Cash flows from operating activities: | Net income 967,796 946,979 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 388,316 1,403,906 | Net loss on disposition or impairment (non-cash portion) 1,135,330 362,103 | Net franchise fees recognized upon termination of franchise agreements ( 100,118 ) ( 39,456 ) | Deferred income taxes \u2014 71,027 | Stock-based compensation expense 293,941 493,395 | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 1,462,554 453,124 | Prepaid expenses and other current assets ( 2,017,426 ) ( 487,954 ) | Deferred franchise costs 173,864 201,718 | Deposits and other assets 15,914 ( 7,349 ) | Assets and liabilities held for sale, net \u2014 ( 911,166 ) | Accounts payable ( 481,554 ) ( 348,824 ) | Accrued expenses ( 2,989,008 ) 996 | Payroll liabilities ( 1,075,561 ) 1,025,270 | Operating leases ( 1,278,637 ) \u2014 | Deferred revenue ( 245,129 ) ( 102,277 ) | Upfront regional developer fees ( 73,230 ) ( 100,940 ) | Other liabilities 122,294 ( 150,222 ) | Net cash (used in) provided by operating activities ( 3,700,654 ) 2,810,330 | Cash flows from investing activities: | Proceeds from sale of clinics 40,100 50,100 | Purchase of property and equipment ( 331,505 ) ( 395,046 ) | Net cash used in investing activities ( 291,405 ) ( 344,946 ) | Cash flows from financing activities: | Payments of finance ",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-4760195887",
+   "accession": "0001612630-26-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263026000022/jynt-20251231.htm",
+   "filed": "2026-03-13",
+   "section": "10-K table block 492",
+   "locator": "jynt-20251231.htm#block=492;char=311504",
+   "text": "Incorporated by Reference | Exhibit Number Description Form File No. Exhibit Filing Date Provided Herewith | 3.1 Amended and Restated Certificate of Incorporation of the Registrant. S-1 333-198860 3.2 9/19/2014 | 3.2 Fourth Amended and Restated Bylaws 10-Q 001-36724 3.2 9/26/2023 | 4.1 Description of the Registrant\u2019s Securities Registered Pursuant to Section 12 of the Securities Exchange Act of 1934 10-K 001-36724 4.1 3/6/2020 | 10.1# Form of Indemnification Agreement between the Registrant and each of its directors and officers and related schedule. S-1 333-198860 10.1 9/19/2014 | 10.2# Amended and Restated 2014 Incentive Stock Plan. 8-K 001-136724 10.1 5/25/2023 | 10.3# Amendment to Amended and Restated 2014 Incentive Stock Plan 10-K 001-36724 10.6 3/6/2020 | 10.4# Amendment to Amended and Restated 2014 Incentive Stock Plan 10-K 001-36724 10.5 3/14/2022 | 10.5# Form of Incentive Stock Option Agreement under 2014 Stock Plan. S-1 333-207632 10.4 10/27/2015 | 10.6# Form of Incentive Stock Option Agreement under Amended and Restated 2014 Stock Plan 8-K 333-207632 10.1 4/3/2019 | 10.7# 2020 Amended Form of Incentive Stock Option Agreement under Amended and Restated 2014 Stock Plan 10-K 001-36724 10.9 3/6/2020 | 10.8# Form of Nonstatutory Stock Option Agreement under 2014 Stock Plan. S-1 333-207632 10.5 10/27/2015 | 10.9# Form of Nonstatutory Stock Option Agreement under Amended and Restated 2014 Stock Plan 8-K 333-207632 10.2 4/3/2019 | 10.10# Amended Form of Nonstatutory Stock ",
+   "sha256": "1ecccfdabc7a5e2dad32eb83c3ed462ee1c8d57b9ea59f9ab016c161853559a1"
+  },
+  {
+   "evidence_id": "ev-939cf150d6",
+   "accession": "0001628280-25-023983",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 38",
+   "locator": "jynt-20250331.htm#block=38;char=13504",
+   "text": "Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities: | Net income 801,430 946,979 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 388,316 1,403,906 | Net loss on disposition or impairment (non-cash portion) 1,301,696 362,103 | Net franchise fees recognized upon termination of franchise agreements ( 100,118 ) ( 39,456 ) | Deferred income taxes \u2014 71,027 | Stock-based compensation expense 293,941 493,395 | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 1,462,554 453,124 | Prepaid expenses and other current assets ( 2,017,426 ) ( 487,954 ) | Deferred franchise costs 173,864 201,718 | Deposits and other assets 15,914 ( 7,349 ) | Assets and liabilities held for sale, net \u2014 ( 911,166 ) | Accounts payable ( 481,554 ) ( 348,824 ) | Accrued expenses ( 2,989,008 ) 996 | Payroll liabilities ( 1,075,561 ) 1,025,270 | Operating leases ( 1,278,637 ) \u2014 | Deferred revenue ( 245,129 ) ( 102,277 ) | Upfront regional developer fees ( 73,230 ) ( 100,940 ) | Other liabilities 122,294 ( 150,222 ) | Net cash (used in) provided by operating activities ( 3,700,654 ) 2,810,330 | Cash flows from investing activities: | Proceeds from sale of clinics 40,100 50,100 | Purchase of property and equipment ( 331,505 ) ( 395,046 ) | Net cash used in investing activities ( 291,405 ) ( 344,946 ) | Cash flows from financing activities: | Payments of finance lease obligation",
+   "sha256": "c47669413be20424708f8f2508ff1eb92c221cf257fca8dc7e5b9bd2e0b3b2c6"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 21
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2025-01-01",
+      "end": "2025-03-31"
+     },
+     "selected": [
+      "0001628280-25-023983 10-Q 2025-05-09",
+      "0001612630-25-000037 10-Q 2025-08-12",
+      "0001612630-25-000035 10-Q/A 2025-08-12",
+      "0001612630-25-000068 10-Q 2025-11-07",
+      "0001612630-26-000022 10-K 2026-03-13",
+      "0001612630-26-000051 10-Q 2026-05-08"
+     ],
+     "excluded_count": 47,
+     "excluded_sample": [
+      [
+       "0001612630-26-000079",
+       "10-Q",
+       "2026-11-06",
+       "filed after as_of"
+      ],
+      [
+       "0001612630-26-000066",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001628280-25-023983",
+     "10-Q",
+     "2025-05-09",
+     "source of compared fact"
+    ],
+    [
+     "0001612630-25-000015",
+     "8-K",
+     "2025-07-30",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001612630-25-000037",
+     "10-Q",
+     "2025-08-12",
+     "source of compared fact"
+    ],
+    [
+     "0001612630-25-000035",
+     "10-Q/A",
+     "2025-08-12",
+     "source of compared fact"
+    ],
+    [
+     "0001612630-25-000068",
+     "10-Q",
+     "2025-11-07",
+     "source of compared fact"
+    ],
+    [
+     "0001612630-26-000022",
+     "10-K",
+     "2026-03-13",
+     "source of compared fact"
+    ],
+    [
+     "0001612630-26-000051",
+     "10-Q",
+     "2026-05-08",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-cbc01e0984",
+     "score": 31,
+     "accession": "0001612630-25-000035",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b7c298cb61",
+     "score": 23,
+     "accession": "0001612630-25-000035",
+     "block": 105,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c54dd06d9a",
+     "score": 17,
+     "accession": "0001612630-25-000035",
+     "block": 62,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b3df46402b",
+     "score": 15,
+     "accession": "0001612630-25-000035",
+     "block": 183,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-41c337db5d",
+     "score": 15,
+     "accession": "0001612630-25-000068",
+     "block": 41,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4080c86e09",
+     "score": 15,
+     "accession": "0001612630-26-000022",
+     "block": 314,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0631bf4133",
+     "score": 14,
+     "accession": "0001612630-25-000035",
+     "block": 66,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f1dd2a7641",
+     "score": 13,
+     "accession": "0001612630-25-000037",
+     "block": 39,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-55656070f4",
+     "score": 13,
+     "accession": "0001612630-25-000035",
+     "block": 134,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4bd83ecb0b",
+     "score": 12,
+     "accession": "0001612630-25-000035",
+     "block": 46,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4760195887",
+     "score": 12,
+     "accession": "0001612630-26-000022",
+     "block": 492,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-939cf150d6",
+     "score": 11,
+     "accession": "0001628280-25-023983",
+     "block": 38,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E80": 16
+  },
+  "total": 1867
+ },
+ "sec_requests_this_run": {
+  "network": 16,
+  "cache_hit": 5
+ }
+}

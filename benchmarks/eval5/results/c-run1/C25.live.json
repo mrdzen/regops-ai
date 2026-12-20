@@ -1,0 +1,320 @@
+{
+ "case_id": "C25",
+ "run_id": "C25-5a8f7119a21b",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "C25:0001641172-25-003286->0001493152-26-014238",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-198132000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-003286",
+   "form": "10-K",
+   "filed": "2025-04-09"
+  },
+  "revised": {
+   "value": "-201318000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-26-014238",
+   "form": "10-K",
+   "filed": "2026-03-31"
+  },
+  "delta": "-3186000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the restatement passage in 0001493152-26-014238: the revision note says the company identified misstatements in previously issued financial statements for the year ended December 31, 2024, and the correction table shows Net Loss changing from 198,132 to 201,318 with a 3,186 adjustment.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The revision explains that the 2024 net loss changed because the company identified misstatements and recorded corrections across revenue, cost of revenues, depreciation, inventory, operating expenses, and income taxes, which together increased net loss. The filing summarizes the adjustments and shows the revised net loss amount.",
+  "claims": [
+   {
+    "statement": "The company says it identified misstatements in previously issued financial statements and corrected them in the 2024 revision.",
+    "evidence_ids": [
+     "ev-85fc46ecf5",
+     "ev-03fad673e6"
+    ],
+    "quote": "In connection with the preparation of the Company\u2019s consolidated financial statements for the year ended December 31, 2025, the Company identified a number of misstatements in the Company\u2019s previously issued financial statements as summarized below.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 revision includes multiple line-item corrections that changed revenue, cost of revenues, operating expenses, and taxes.",
+    "evidence_ids": [
+     "ev-93f348e4e3",
+     "ev-4bef9ac5aa"
+    ],
+    "quote": null,
+    "rejected_quote": "A summary of the corrections to the impacted financial statement line items in the Company\u2019s previously issued consolidated financial statements as of and for the year ended December 31, 2024 are as follows:",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The filing states that the revised 2024 net loss reflects a combined adjustment from the listed correction notes.",
+    "evidence_ids": [
+     "ev-4bef9ac5aa",
+     "ev-87c6910c77"
+    ],
+    "quote": "Net Loss ( 198,132 ( 3,186 ( 201,318 | Other Comprehensive Loss: | Cumulative translation adjustments ( 3,309 - ( 3,309",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "The filing does not separately attribute the entire net loss revision to a single root cause beyond the listed correction notes.",
+   "No evidence was provided that explicitly explains why the 2024 net loss differed from the prior filing in a narrative cause-and-effect statement."
+  ],
+  "model_limitations": [
+   "The cause is inferred from the revision table and note descriptions rather than stated as one single explanation.",
+   "Evidence supports the revised amount and correction categories, but not a standalone causal sentence for the full delta."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-93f348e4e3",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 732",
+   "locator": "form10-k.htm#block=732;char=313978",
+   "text": "(a) Reclassification of $ 656 of asset-related grant income from revenue to a reduction of depreciation expense to more appropriately reflect the nature of the grants as reimbursements of depreciable asset costs. No net impact on the balance sheet; this is an income statement reclassification between revenue and depreciation expense with no effect on net loss. | (b) Adjustments to the timing of recognition of network fee revenues of $ 764 and warranty revenues of $ 740 , totaling $ 1,504 , to correctly align revenue recognition with the satisfaction of the related performance obligations. A related $ 40 reduction in cost of product sales was also recorded. Impact on balance sheet: Accounts payable, accrued expenses and other current liabilities increased by $ 1,464 , representing deferred performance obligations. Net impact on income statement: $ 1,464 increase to net loss. Cash flow impact: The increase in net loss is offset by an increase in accounts payable, accrued expenses, and other current liabilities. | (c) Write-off of $ 1,672 related to certain installed charging units that were determined not to be performing to specifications. Impact on balance sheet: Inventory decreased by $ 1,672 , with an offsetting charge to cost of product sales. Cash flow impact: No net impact on operating cash flows. | (d) Write-off of $ 1,730 related to older, incomplete charger deployment projects for which the Company determined the related costs no longer met the criteria for capitaliza",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-4bef9ac5aa",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 738",
+   "locator": "form10-k.htm#block=738;char=314803",
+   "text": "As Previously Reported Revision Adjustments Notes As Revised | Revenues: | Network fees 8,716 ( 764 (b) 7,952 | Warranty 6,427 ( 740 (b) 5,687 | Grant and fees rebate 1,704 ( 656 (a) 1,048 | Total Revenues 126,197 ( 2,160 124,037 | Cost of Revenues: | Cost of product sales 54,164 1,632 (b), (c), (d), (e) 55,796 | Depreciation and amortization 6,299 ( 656 (a) 5,643 | Total Cost of Revenues 85,416 976 86,392 | Gross Profit 40,781 ( 3,136 37,645 | Operating Expenses: | General and administrative expenses 31,779 108 (d) 31,887 | Total Operating Expenses 240,729 108 240,837 | Loss From Operations ( 199,948 ( 3,244 ( 203,192 | Other Income (Expense): | Loss Before Income Taxes ( 197,418 ( 3,244 ( 200,662 | Provision for income taxes ( 714 58 (g) ( 656 | Net Loss ( 198,132 ( 3,186 ( 201,318 | Net Loss Per Share: | Basic ( 1.96 ( 0.03 ( 2.00 | Diluted ( 1.96 ( 0.03 ( 2.00 | Weighted Average Number of Common Shares Outstanding: | Basic 100,844,970 100,844,970 100,844,970 | Diluted 100,844,970 100,844,970 100,844,970",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-87c6910c77",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 740",
+   "locator": "form10-k.htm#block=740;char=314914",
+   "text": "As Previously Reported Revision Adjustments As Revised | Net Loss ( 198,132 ( 3,186 ( 201,318 | Other Comprehensive Loss: | Cumulative translation adjustments ( 3,309 - ( 3,309 | Total Comprehensive Loss ( 201,441 ( 3,186 ( 204,627",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-85fc46ecf5",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K text block 730",
+   "locator": "form10-k.htm#block=730;char=312566",
+   "text": "BLINK CHARGING CO. Notes to Consolidated Financial Statements (dollars in thousands, except for share and per share amounts) 19. REVISION OF PREVIOUSLY ISSUED CONSOLIDATED FINANCIAL STATEMENTS In connection with the preparation of the Company\u2019s consolidated financial statements for the year ended December 31, 2025, the Company identified a number of misstatements in the Company\u2019s previously issued financial statements as summarized below. The identified misstatements impacted certain components of the balance sheet, statement of operations, statement of comprehensive loss, statement of changes in stockholders\u2019 equity and statement of cash flows in the consolidated financial statements included in the Form 10-K for the year ended December 31, 2024.",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-03fad673e6",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K text block 734",
+   "locator": "form10-k.htm#block=734;char=314003",
+   "text": "BLINK CHARGING CO. Notes to Consolidated Financial Statements (dollars in thousands, except for share and per share amounts) 19. REVISION OF PREVIOUSLY ISSUED CONSOLIDATED FINANCIAL STATEMENTS - CONTINUED A summary of the corrections to the impacted financial statement line items in the Company\u2019s previously issued consolidated financial statements as of and for the year ended December 31, 2024 are as follows: Consolidated Balance Sheet (in thousands) As of December 31, 2024",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 0,
+  "input_tokens": 40223,
+  "output_tokens": 1017,
+  "cost_usd": "0.03474375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-85fc46ecf5",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-03fad673e6",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "restated",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "revision",
+      "previously reported",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "net income loss",
+      "2024",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "As Previously Reported",
+      "As Revised",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "revision of previously issued",
+      "as previously reported",
+      "as revised"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "net loss",
+      "as previously reported",
+      "as revised"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "restatement",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "net loss",
+      "revision adjustments",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 730
+      },
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 734
+      },
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 740
+      },
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 745
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.589,
+ "resumed": false
+}

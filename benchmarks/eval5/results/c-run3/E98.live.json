@@ -1,0 +1,247 @@
+{
+ "case_id": "E98",
+ "run_id": "E98-5a34b57b6297",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E98:0001410578-24-002034->0001104659-25-112722",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-1476000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001410578-24-002034",
+   "form": "10-Q",
+   "filed": "2024-11-19"
+  },
+  "revised": {
+   "value": "-2411000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001104659-25-112722",
+   "form": "10-Q",
+   "filed": "2025-11-14"
+  },
+  "delta": "-935000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found disclosure that the company restated its prior financial statements, including the quarter ended September 30, 2024, due to sales tax liability errors. However, I did not find a passage in the allowed filings that specifically ties this to a restatement table for the net income (loss) line a",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The later filing says the 2024 nine-month figures were restated because of sales tax liability errors affecting prior periods, including the period ended September 30, 2024.",
+    "evidence_ids": [
+     "ev-b7cf5e9f31",
+     "ev-78d9b6a801",
+     "ev-515b9e6e32"
+    ],
+    "quote": "The Company will effectuate the restatement of its 2024 unaudited interim financial statements in connection with the future filings of its Quarterly Reports on Form 10-Q in 2025.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 filing presents an adjusted nine-month 2024 net loss attributable to Moatable, Inc., showing a restated amount in the comparative table.",
+    "evidence_ids": [
+     "ev-b256a9c5d0"
+    ],
+    "quote": "Net loss attributable to Moatable, Inc. \u200b ( 1,476 ) \u200b ( 935 ) \u200b ( 2,411 )",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company disclosed that the relevant misstatement came from understated sales tax liability, but did not specifically state that this was the direct cause of the net income difference line item itself.",
+    "evidence_ids": [
+     "ev-515b9e6e32",
+     "ev-14d22a0f70"
+    ],
+    "quote": "These Errors led to an understatement of sales tax liability during the impacted periods.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct explanation tying the 2024 nine-month net income (loss) line item change specifically to the sales tax liability error, rather than only to the broader restatement.",
+   "A filing excerpt that shows the exact comparable net income (loss) line for the 2024 nine-month period in the original 2024 10-Q and in the restated 2025 10-Q side by side."
+  ],
+  "model_limitations": [
+   "The available evidence supports that the company restated prior interim periods due to sales tax liability errors, but it does not explicitly isolate the cause of the net income (loss) difference line item."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-b256a9c5d0",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 70",
+   "locator": "mtbl-20250930x10q.htm#block=70;char=17494",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b As \u200b \u200b \u200b \u200b | \u200b \u200b reported \u200b Adjustments \u200b As restated | Selling and marketing \u200b 12,991 \u200b 935 \u200b 13,926 | Total operating expenses \u200b 36,985 \u200b 935 \u200b 37,920 | Loss from operations \u200b ( 1,856 ) \u200b ( 935 ) \u200b ( 2,791 ) | Loss before provision of income tax and income (loss) in equity method investments and non-controlling interest, net of tax \u200b ( 1,753 ) \u200b ( 935 ) \u200b ( 2,688 ) | Loss before income (loss) in equity method investments and non-controlling interest, net of tax \u200b ( 1,385 ) \u200b ( 935 ) \u200b ( 2,320 ) | Net loss \u200b ( 1,518 ) \u200b ( 935 ) \u200b ( 2,453 ) | Net loss attributable to Moatable, Inc. \u200b ( 1,476 ) \u200b ( 935 ) \u200b ( 2,411 ) | Net loss \u200b ( 1,518 ) \u200b ( 935 ) \u200b ( 2,453 ) | Comprehensive loss \u200b ( 1,542 ) \u200b ( 935 ) \u200b ( 2,477 ) | Comprehensive loss attributable to Moatable Inc. \u200b ( 1,617 ) \u200b ( 935 ) \u200b ( 2,552 ) | Net loss per share attributable to Moatable Inc. shareholders: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Basic and Diluted \u200b \u200b ( 0.002 ) \u200b \u200b ( 0.001 ) \u200b \u200b ( 0.003 ) | Diluted \u200b ( 0.002 ) \u200b ( 0.001 ) \u200b ( 0.003 )",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-78d9b6a801",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 8",
+   "locator": "tm2511605d1_8k.htm#block=8;char=1647",
+   "text": "(the \u201c Company \u201d) , concluded that the Company\u2019s previously issued (i) audited financial statements included in the Company\u2019s audited consolidated financial statements for the year ended December 31, 2023 included in the Company\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2023 filed with the Securities and Exchange Commission (the \u201c SEC \u201d) on April 3, 2024, and (ii) unaudited condensed consolidated financial statements for the periods ended March 31, 2023, June 30, 2023, September 30, 2023, March 31, 2024, June 30, 2024, and September 30, 2024, included in the Company\u2019s Quarterly Reports on Form 10-Q filed with the SEC on May 18, 2023, August 14, 2023, November 17, 2023, May 15, 2024, August 14, 2024, and November 19, 2024, respectively (collectively, the \u201c Prior Financial Statements \u201d), should no longer be relied upon and should be restated due to errors in the accounting for sales tax liability (the \u201c Errors \u201d).",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  },
+  {
+   "evidence_id": "ev-14d22a0f70",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 61",
+   "locator": "mtbl-20250930x10q.htm#block=61;char=15088",
+   "text": "108, \u201cConsidering the Effects of Prior Year Misstatements when Quantifying Misstatements in Current Year Financial Statements,\u201d the Company evaluated the adjustments detailed above, and determined the related impact did not materially misstate its consolidated financial statements as of and for the year ended December 31, 2023 or its condensed consolidated financial statements for the periods ended March 31, 2023, June 30, 2023, September 30, 2023, March 31, 2024, June 30, 2024, and September 30, 2024. Although the Company concluded that the misstatement was not material to its previously issued financial statements, the Company has determined it was appropriate to present the impacts to its consolidated financial statements for the year ended December 31, 2023 on a prospective basis to provide appropriate context to stakeholders.",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-515b9e6e32",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 9",
+   "locator": "tm2511605d1_8k.htm#block=9;char=2599",
+   "text": "These Errors led to an understatement of sales tax liability during the impacted periods. In addition, investors should no longer rely upon earnings releases for these periods and other communications relating to these financial statements. The Errors resulted in an understatement of sales tax liability of approximately $3.6 million (tax plus interest) of which $2.3 million related to the prior years of 2021 through 2023, and $0.9 million related to the nine months ended September 30, 2024. In connection with the Errors, the Company\u2019s management has identified a material weakness in the Company\u2019s internal control over financial reporting and concluded that its internal control over financial reporting and disclosure controls and procedures were ineffective. Management has created a plan of remediation to address the material weakness.",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  },
+  {
+   "evidence_id": "ev-b7cf5e9f31",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 10",
+   "locator": "tm2511605d1_8k.htm#block=10;char=3446",
+   "text": "The Company is working to complete the filing of its Annual Report on Form 10-K for the fiscal year ended December 31, 2024 no later than the fifteenth calendar day following the prescribed filing date, which will include restated audited consolidated financial statements for the year ended December 31, 2023. Additionally, the Annual Report on Form 10-K for the fiscal year ended December 31, 2024 will include information that has been restated for the periods ended March 31, 2023, June 30, 2023, September 30, 2023, March 31, 2024, June 30, 2024, and September 30, 2024. The Company will effectuate the restatement of its 2024 unaudited interim financial statements in connection with the future filings of its Quarterly Reports on Form 10-Q in 2025.",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 30514,
+  "output_tokens": 840,
+  "cost_usd": "0.02666550",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-b7cf5e9f31",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-032241",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-112722",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-112722",
+     "terms": [
+      "previously reported",
+      "restated",
+      "September 30, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001104659-25-032241",
+     "terms": [
+      "previously reported",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001104659-25-032241",
+       "document": "tm2511605d1_8k.htm",
+       "block": 8
+      },
+      {
+       "accession": "0001104659-25-032241",
+       "document": "tm2511605d1_8k.htm",
+       "block": 9
+      },
+      {
+       "accession": "0001104659-25-032241",
+       "document": "tm2511605d1_8k.htm",
+       "block": 10
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.953,
+ "resumed": false
+}

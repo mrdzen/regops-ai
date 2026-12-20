@@ -1,0 +1,278 @@
+{
+ "case_id": "E84",
+ "run_id": "E84-c15e5964314f",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E84:0001140361-24-046511->0001140361-25-042313",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-24-046511",
+   "form": "10-Q",
+   "filed": "2024-11-13"
+  },
+  "revised": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-25-042313",
+   "form": "10-Q",
+   "filed": "2025-11-14"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "possible XBRL tagging error in a compared filing, so the value may not be the requested line: nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the company restated prior-period financials, but I did not find a passage in the allowed filings that specifically corrects the nine-month ended September 30, 2024 net income/loss line from the prior value to a new one.",
+ "cause": {
+  "label": "unknown",
+  "summary": null,
+  "claims": [],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [],
+  "note": "no explanation: max_tokens 60000"
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-10b53e08db",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 77",
+   "locator": "ef20054987_10q.htm#block=77;char=42686",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | Revenues 5,969,736 17,769,761 | Net loss ( 2,526,025 ( 9,176,108 | Basic and diluted net loss per share \u2013 on a pro forma basis ( 0.13 ( 0.30",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 11,
+  "sec_requests": 0,
+  "input_tokens": 54608,
+  "output_tokens": 804,
+  "cost_usd": "0.0445740",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-10b53e08db",
+    "cycle": 5,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "document": "ef20046685_form8k.htm",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "document": "ef20046685_form8k.htm",
+     "terms": [
+      "previously reported",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "document": "ef20046685_form8k.htm",
+     "terms": [
+      "correction",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20039000_10k.htm",
+     "terms": [
+      "restated",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "restated",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "restated",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "as restated",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "previously reported",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "restatement",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "restatement",
+      "revenue",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 12
+      },
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 14
+      },
+      {
+       "accession": "0001140361-25-042313",
+       "document": "ef20054987_10q.htm",
+       "block": 17
+      },
+      {
+       "accession": "0001140361-25-042313",
+       "document": "ef20054987_10q.htm",
+       "block": 77
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.731,
+ "resumed": false
+}

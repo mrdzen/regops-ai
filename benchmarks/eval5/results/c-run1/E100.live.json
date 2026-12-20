@@ -1,0 +1,281 @@
+{
+ "case_id": "E100",
+ "run_id": "E100-01980d9eefeb",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E100:0001628280-25-011664->0001628280-26-017369",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "7297000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-25-011664",
+   "form": "10-Q",
+   "filed": "2025-03-10"
+  },
+  "revised": {
+   "value": "7297000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-26-017369",
+   "form": "10-Q",
+   "filed": "2026-03-12"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001171843-25-004811, 2025-07-30); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a non-reliance notice, but no passage in the allowed filings that restates or corrects the specific net income (loss) line for the period ended January 31, 2025. The 8-K says the omission was in loan-modification footnote disclosures and \u201cdoes not expect\u201d material impact on the statements, w",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The later filing describes omitted loan-modification disclosures and says the company did not expect those additions to materially affect the earnings statement, which supports why the line could remain unchanged.",
+    "evidence_ids": [
+     "ev-028bfa98b0"
+    ],
+    "quote": "The Company does not expect these disclosure additions to result in any material impact on the Company's Consolidated Statements of Earnings, Consolidated Balance Sheets, Consolidated Statements of Cash Flow, or Consolidated Statements of Shareholders' Equity.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The later filing states that the issue was a disclosure omission under ASC 310-10-50-42 through 50-44, not a restatement of earnings amounts.",
+    "evidence_ids": [
+     "ev-363a2752e6"
+    ],
+    "quote": "management identified the need to include disclosures related to loan modifications for borrowers experiencing financial difficulty, in accordance with Financial Accounting Standards Board Accounting Standards Codification (\"ASC\") 310-10-50-42 through 50-44.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The comparable nine-month net income figure is shown as 7,297 in both the earlier and later filings, indicating no disclosed change to the reported amount in the comparable context.",
+    "evidence_ids": [
+     "ev-4ba3df1ac2",
+     "ev-26aee883da"
+    ],
+    "quote": "Net income (loss) 7,297 ( 31,819 )",
+    "support": "quoted"
+   },
+   {
+    "statement": "The later filing identifies the non-reliance periods and says the company plans to report the omitted disclosures in a future annual report rather than amend the earlier quarterly reports.",
+    "evidence_ids": [
+     "ev-f89a9bd323"
+    ],
+    "quote": "The Company plans to report the omitted loan modification disclosures for the Non-Reliance Periods in its Annual Report on Form 10-K for the fiscal year ended April 30, 2025",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence explains any actual numerical correction to net income (loss) for the specific period, because the filings indicate only disclosure omissions and no material earnings impact."
+  ],
+  "model_limitations": [
+   "The evidence supports a disclosure issue and unchanged comparable net income, but it does not disclose a specific cause for any numeric correction because no correction is evidenced."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-4ba3df1ac2",
+   "accession": "0001628280-26-017369",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000162828026017369/crmt-20260131.htm",
+   "filed": "2026-03-12",
+   "section": "10-Q table block 20",
+   "locator": "crmt-20260131.htm#block=20;char=2796",
+   "text": "Nine Months Ended January 31, | (In thousands) 2026 2025 | (Unaudited) | Operating activities: | Net (loss) income ( 104,911 ) 7,297 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Provision for credit losses 327,317 281,597 | Losses on claims for accident protection plan 27,765 25,013 | Depreciation and amortization 6,281 5,700 | Amortization of debt issuance costs 6,273 4,070 | Loss on disposal of property and equipment - 4 | Impairment of assets 4,634 - | Change in goodwill 28 120 | Stock based compensation 3,315 3,785 | Deferred income taxes 29,868 ( 8,346 ) | Loss on extinguishment of debt 2,726 - | Change in operating assets and liabilities: | Finance receivable originations ( 730,861 ) ( 779,013 ) | Loan origination costs - 16 | Finance receivable collections 351,754 338,736 | Accrued interest on finance receivables ( 46 ) ( 149 ) | Inventory 101,797 53,330 | Prepaid expenses and other assets 2,113 ( 6,411 ) | Accounts payable and accrued liabilities ( 12,149 ) 16,065 | Deferred accident protection plan revenue ( 4,319 ) ( 1,462 ) | Deferred service contract revenue ( 8,734 ) ( 11,818 ) | Income taxes, net ( 5,629 ) 3,484 | Net cash used in operating activities ( 2,778 ) ( 67,982 ) | Investing Activities: | Acquisition - ( 7,527 ) | Purchases of property and equipment ( 1,521 ) ( 3,089 ) | Proceeds from sale of property and equipment 154 24 | Net cash used in investing activities ( 1,367 ) ( 10,592 ) | Financing Activities: | Is",
+   "sha256": "4c9a90567745db2ca4cc03b4cb676b38126c707509d8a18eebdb69ceda309257"
+  },
+  {
+   "evidence_id": "ev-26aee883da",
+   "accession": "0001628280-25-011664",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000162828025011664/crmt-20250131.htm",
+   "filed": "2025-03-10",
+   "section": "10-Q table block 25",
+   "locator": "crmt-20250131.htm#block=25;char=2915",
+   "text": "(In thousands) Nine Months Ended January 31, | 2025 2024 | (Unaudited) | Operating Activities: | Net income (loss) 7,297 ( 31,819 ) | Adjustments to reconcile net income to net cash used in operating activities: | Provision for credit losses 281,597 321,300 | Losses on claims for accident protection plan 25,013 24,480 | Depreciation and amortization 5,700 5,101 | Amortization of debt issuance costs 4,070 3,988 | Loss on disposal of property and equipment 4 359 | Impairment of goodwill 120 212 | Stock based compensation 3,785 2,882 | Deferred income taxes ( 8,346 ) ( 18,967 ) | Excess tax benefit from share based compensation - 213 | Change in operating assets and liabilities: | Finance receivable originations ( 779,013 ) ( 794,477 ) | Loan origination costs 16 39 | Finance receivable collections 338,736 324,703 | Accrued interest on finance receivables ( 149 ) ( 1,255 ) | Inventory 53,330 103,451 | Prepaid expenses and other assets ( 6,411 ) ( 3,734 ) | Accounts payable and accrued liabilities 16,065 ( 5,824 ) | Deferred accident protection plan revenue ( 1,462 ) ( 1,926 ) | Deferred service contract revenue ( 11,818 ) ( 130 ) | Income taxes, net 3,484 8,232 | Net cash used in operating activities ( 67,982 ) ( 63,172 ) | Investing Activities: | Purchase of investments ( 7,527 ) ( 4,815 ) | Purchase of property and equipment ( 3,089 ) ( 4,864 ) | Proceeds from sale of property and equipment 24 350 | Net cash used in investing activities ( 10,592 ) ( 9,329 ) | Financing Activit",
+   "sha256": "cdef9c8485d963dd7d7822223b1e8d5f465973a91484a18808385c00f5a4d639"
+  },
+  {
+   "evidence_id": "ev-f89a9bd323",
+   "accession": "0001171843-25-004811",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184325004811/f8k_073025.htm",
+   "filed": "2025-07-30",
+   "section": "8-K text block 11",
+   "locator": "f8k_073025.htm#block=11;char=4448",
+   "text": "The financial statements that should no longer be relied upon include the Company's quarterly and annual financial statements included in the Quarterly Reports on Form 10-Q for each quarter during fiscal years 2024 and 2025 through January 31, 2025, and its Annual Report on Form 10-K for fiscal year 2024, each as filed with the SEC (collectively, \u201cNon-Reliance Periods\u201d). The Company plans to report the omitted loan modification disclosures for the Non-Reliance Periods in its Annual Report on Form 10-K for the fiscal year ended April 30, 2025 (the \"Annual Report\"). The Company has not filed and does not intend to file amendments to the Company's previously filed Quarterly Reports on Form 10-Q or its Annual Report on Form 10-K for the Non-Reliance Periods.",
+   "sha256": "f2fd53d559bb05d39cac4bb3dc55e3859d925ee4923beed9594b17e4ce135fbe"
+  },
+  {
+   "evidence_id": "ev-028bfa98b0",
+   "accession": "0001171843-25-004811",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184325004811/f8k_073025.htm",
+   "filed": "2025-07-30",
+   "section": "8-K text block 7",
+   "locator": "f8k_073025.htm#block=7;char=1707",
+   "text": "(the \u201cCompany\u201d) concluded that certain previously issued financial statements should no longer be relied upon because of omissions in footnote disclosure related to loan modifications made to borrowers experiencing financial difficulty. The Company does not expect these disclosure additions to result in any material impact on the Company's Consolidated Statements of Earnings, Consolidated Balance Sheets, Consolidated Statements of Cash Flow, or Consolidated Statements of Shareholders' Equity. The Company is working to complete the necessary disclosures as soon as reasonably practicable.",
+   "sha256": "f2fd53d559bb05d39cac4bb3dc55e3859d925ee4923beed9594b17e4ce135fbe"
+  },
+  {
+   "evidence_id": "ev-363a2752e6",
+   "accession": "0001171843-25-004811",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184325004811/f8k_073025.htm",
+   "filed": "2025-07-30",
+   "section": "8-K text block 8",
+   "locator": "f8k_073025.htm#block=8;char=2301",
+   "text": "As previously disclosed in the Company's Form 12b-25 filed on July 15, 2025, management identified the need to include disclosures related to loan modifications for borrowers experiencing financial difficulty, in accordance with Financial Accounting Standards Board Accounting Standards Codification (\"ASC\") 310-10-50-42 through 50-44. Following further analysis and review, the Company has determined that its previously issued financial statements contain material omissions of required disclosures under these ASC provisions. Specifically, the Company determined that it did not provide the following required disclosures by class of financing receivable:",
+   "sha256": "f2fd53d559bb05d39cac4bb3dc55e3859d925ee4923beed9594b17e4ce135fbe"
+  },
+  {
+   "evidence_id": "ev-5cd6c32772",
+   "accession": "0001628280-26-017369",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000162828026017369/crmt-20260131.htm",
+   "filed": "2026-03-12",
+   "section": "10-Q table block 111",
+   "locator": "crmt-20260131.htm#block=111;char=54329",
+   "text": "Type of Modification Three Months Ended January 31, 2026 Three Months Ended January 31, 2025 (Restated) Nine Months Ended January 31, 2026 Nine Months Ended January 31, 2025 (Restated) | Term extension Added a weighted average of 1.37 months to the life of contracts, which reduced monthly payment amounts to borrowers. Added a weighted average of 1.59 months to the life of contracts, which reduced monthly payment amounts to borrowers. Added a weighted average of 1.75 months to the life of contracts, which reduced monthly payment amounts to borrowers. Added a weighted average of 1.99 months to the life of contracts, which reduced monthly payment amounts to borrowers. | Combination Added a weighted average of 20.43 months to the life of contracts, which reduced monthly payment amounts to borrowers and/or reduced interest rates to a weighted average of 9.28%. Added a weighted average of 20.96 months to the life of contracts, which reduced monthly payment amounts to borrowers and/or reduced interest rates to a weighted average of 8.76%. Added a weighted average of 20.91 months to the life of contracts, which reduced monthly payment amounts to borrowers and/or reduced interest rates to a weighted average of 9.02% Added a weighted average of 21.26 months to the life of contracts, which reduced monthly payment amounts to borrowers and/or reduced interest rates to a weighted average of 8.43% .",
+   "sha256": "4c9a90567745db2ca4cc03b4cb676b38126c707509d8a18eebdb69ceda309257"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 5,
+  "sec_requests": 1,
+  "input_tokens": 38120,
+  "output_tokens": 935,
+  "cost_usd": "0.03279750",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-028bfa98b0",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-363a2752e6",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-5cd6c32772",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-004811",
+     "document": "f8k_073025.htm",
+     "terms": [
+      "restated",
+      "non-reliance",
+      "January 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "document": "crmt-20260131.htm",
+     "terms": [
+      "restated",
+      "January 31, 2026",
+      "January 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "document": "crmt-20260131.htm",
+     "terms": [
+      "Net income (loss)",
+      "January 31, 2025",
+      "Restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-004811",
+     "document": "f8k_073025.htm",
+     "terms": [
+      "January 31, 2025",
+      "restated",
+      "financial statements"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001171843-25-004811",
+       "document": "f8k_073025.htm",
+       "block": 7
+      },
+      {
+       "accession": "0001171843-25-004811",
+       "document": "f8k_073025.htm",
+       "block": 8
+      },
+      {
+       "accession": "0001171843-25-004811",
+       "document": "f8k_073025.htm",
+       "block": 11
+      },
+      {
+       "accession": "0001628280-26-017369",
+       "document": "crmt-20260131.htm",
+       "block": 111
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.629,
+ "resumed": false
+}

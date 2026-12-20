@@ -1,0 +1,225 @@
+{
+ "case_id": "E95",
+ "run_id": "E95-b86ac0deeafe",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E95:0001213900-25-032248->0001213900-25-032248",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-9172468",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-032248",
+   "form": "10-K",
+   "filed": "2025-04-16"
+  },
+  "revised": {
+   "value": "-3981837",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-032248",
+   "form": "10-K",
+   "filed": "2025-04-16"
+  },
+  "delta": "5190631",
+  "pair_label": "correction_table_only"
+ },
+ "confirming_evidence_ids": [
+  "ev-54f4bc78fe",
+  "ev-086cc5491a",
+  "ev-ffdffd078d",
+  "ev-f0f7643bc0"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the difference was caused by a restatement for an unrecorded fair value adjustment on the forward purchase agreement. The 10-K note says the company \u201chad not appropriately accounted for the fair value of its forward purchase agreement,\u201d causing an overstatement of the loss ",
+ "cause": {
+  "label": "quoted",
+  "summary": "The restatement was caused by an error in accounting for the fair value of the forward purchase agreement, which overstated the loss on change in fair value and was corrected in the restated financial statements. The filing does not separately disclose a different cause for the net income (loss) line itself.",
+  "claims": [
+   {
+    "statement": "The company restated its September 30, 2024 interim financial statements, including net loss, because previously reported amounts were materially misstated.",
+    "evidence_ids": [
+     "ev-ffdffd078d"
+    ],
+    "quote": "The restatement includes adjustments to forward purchase agreement liability, change in fair value of forward purchase agreement, accumulated deficit, net loss before income taxes, net loss, net loss attributable to EON Resources, Inc., and net loss per share.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The disclosed error was the failure to appropriately account for the fair value of the forward purchase agreement.",
+    "evidence_ids": [
+     "ev-8d0b3ca950"
+    ],
+    "quote": "the Company discovered that as of and for the three and nine months ended September 30, 2024 it had not appropriately accounted for the fair value of its forward purchase agreement.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing says the error overstated the loss on change in fair value of the forward purchase agreement by the restatement amount.",
+    "evidence_ids": [
+     "ev-8d0b3ca950"
+    ],
+    "quote": "The error resulted in an overstatement of the loss on change in fair value of its forward purchase agreement of $ 5,190,631 for the three and nine months ended September 30, 2024",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure directly linking the net income (loss) correction to the forward purchase agreement error, if a more specific causal explanation for the net income line is desired."
+  ],
+  "model_limitations": [
+   "The filing explicitly states the adjustment summary, but it does not isolate a separate narrative cause for the net income (loss) line beyond the forward purchase agreement restatement."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-54f4bc78fe",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 987",
+   "locator": "ea0237742-10k_eon.htm#block=987;char=480443",
+   "text": "Condensed Consolidated Statement of Operations Three Months Ended September 30, 2024 (Successor) | As Reported Adjustment As Restated | Change in fair value of FPA liability ( 4,209,294 5,190,631 981,337 | Total Other Income (expense) ( 6,681,902 5,190,631 ( 1,491,271 | Loss before income taxes ( 4,697,096 5,190,631 493,535 | Net income (loss) ( 3,841,171 5,190,631 1,349,460 | Net income (loss) attributable to EON Resources, Inc. ( 3,841,171 5,190,631 1,349,460 | Net income (loss) per share of common stock \u2013 basic and diluted ( 0.67 0.91 0.24",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-086cc5491a",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 988",
+   "locator": "ea0237742-10k_eon.htm#block=988;char=480456",
+   "text": "Condensed Consolidated Statement of Operations Nine Months Ended September 30, 2024 (Successor) | As Reported Adjustment As Restated | Change in fair value of FPA liability ( 4,534,766 5,190,631 655,865 | Total Other Income (expense) ( 10,969,550 5,190,631 ( 5,778,919 | Loss before income taxes ( 11,577,447 5,190,631 ( 6,386,816 | Net income (loss) ( 9,172,468 5,190,631 ( 3,981,837 | Net income (loss) attributable to EON Resources, Inc. ( 9,172,468 5,190,631 ( 3,981,837 | Net income (loss) per share of common stock \u2013 basic and diluted ( 1.67 0.95 ( 0.73",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-ffdffd078d",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K text block 986",
+   "locator": "ea0237742-10k_eon.htm#block=986;char=479665",
+   "text": "The misstatements were material to the previously issued condensed consolidated financial statements of the Company and as a result, the Company has restated its condensed consolidated balance sheet, condensed consolidated statements of operations, condensed consolidated statements of changes in stockholder's equity, and condensed consolidated statements of cash flows as of and for the three and nine months ended September 30, 2024 presented herein. The restatement includes adjustments to forward purchase agreement liability, change in fair value of forward purchase agreement, accumulated deficit, net loss before income taxes, net loss, net loss attributable to EON Resources, Inc., and net loss per share. The impact of the correction of the error is summarized below:",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  },
+  {
+   "evidence_id": "ev-f0f7643bc0",
+   "accession": "0001213900-25-032130",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032130/ea0238037-8k_eonresour.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 11",
+   "locator": "ea0238037-8k_eonresour.htm#block=11;char=2296",
+   "text": "On April 14, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Company\u2019s Board of Directors, after discussion with senior management, concluded that the Company\u2019s previously issued unaudited condensed consolidated financial statements as of and for the three and nine months ended September 30, 2024, included in the Company\u2019s Quarterly Report on Form 10-Q for September 30, 2024, (collectively, the \u201cPrior Financial Statements\u201d) should no longer be relied upon due to the impact of the errors noted above and will be restated. The errors and corrective adjustments identified by the Company are non-cash in nature; and they do not impact key metrics used by the Company in managing operations, such as Oil and Natural Gas Sales, Total Revenue, and Operating Income (Loss).",
+   "sha256": "8be0b582e59672b72622e0616011695a031e5018f9593a7d862a85acb1056d25"
+  },
+  {
+   "evidence_id": "ev-8d0b3ca950",
+   "accession": "0001213900-25-032248",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842556/000121390025032248/ea0237742-10k_eon.htm",
+   "filed": "2025-04-16",
+   "section": "10-K text block 985",
+   "locator": "ea0237742-10k_eon.htm#block=985;char=478896",
+   "text": "F- 41 NOTE 14 \u2014 RESTATEMENT OF PREVIOUSLY ISSUED INTERIM CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (UNAUDITED) In connection with the preparation of the Company's Consolidated Financial Statements as of and for the fiscal year ended December 31, 2024, the Company discovered that as of and for the three and nine months ended September 30, 2024 it had not appropriately accounted for the fair value of its forward purchase agreement. The error resulted in an overstatement of the loss on change in fair value of its forward purchase agreement of $ 5,190,631 for the three and nine months ended September 30, 2024 and an overstatement of the forward purchase agreement liability by this amount as of September 30, 2024. There was no deferred tax impact of the error.",
+   "sha256": "ba5a778aa08b06765f81b07515fbab77563d4cbe3ce260ff2c55b4d20c463e50"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 35268,
+  "output_tokens": 782,
+  "cost_usd": "0.02997000",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "list_filings",
+    "args": {
+     "forms": [
+      "10-K",
+      "10-Q",
+      "8-K"
+     ],
+     "filed_from": "2025-04-01",
+     "filed_to": "2025-06-30"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-032248",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-032248",
+     "terms": [
+      "Note 14",
+      "restatement",
+      "fair value of FPA liability"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-032248",
+       "document": "ea0237742-10k_eon.htm",
+       "block": 985
+      },
+      {
+       "accession": "0001213900-25-032248",
+       "document": "ea0237742-10k_eon.htm",
+       "block": 987
+      },
+      {
+       "accession": "0001213900-25-032248",
+       "document": "ea0237742-10k_eon.htm",
+       "block": 988
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.877,
+ "resumed": false
+}

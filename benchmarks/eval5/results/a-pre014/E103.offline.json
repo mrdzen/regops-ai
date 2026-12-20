@@ -1,0 +1,1907 @@
+{
+ "report": {
+  "case_id": "E103",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:20+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E103:0001393905-23-000404->0000772263-25-000003",
+  "confirming_evidence_ids": [
+   "ev-d90573c35a",
+   "ev-5ba7680962",
+   "ev-d0729b0533",
+   "ev-394fd8f98d"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E103:0001393905-23-000404->0000772263-25-000003",
+   "case_id": "E103",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000772263",
+    "entity": "NITCHES INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-09-01",
+     "end": "2023-08-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-827018",
+    "raw_value": "-827018",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001393905-23-000404",
+     "form": "10-K",
+     "filed": "2023-12-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+     "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[]",
+     "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000772263",
+    "entity": "NITCHES INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2022-09-01",
+     "end": "2023-08-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1710318",
+    "raw_value": "-1710318",
+    "scale": 0,
+    "decimals": null,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000772263-25-000003",
+     "form": "10-K",
+     "filed": "2025-09-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+     "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16368",
+     "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-883300",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001393905-23-000404:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001393905-24-000313:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001393905-25-000030:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001393905-25-000050:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1710318",
+   "raw_value": "-1710318",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000772263-25-000003:CY2023",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-23-000404:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000018",
+    "form": "10-Q",
+    "filed": "2024-01-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-24-000018:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827016",
+   "raw_value": "-827016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000147",
+    "form": "10-Q",
+    "filed": "2024-04-22",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-24-000147:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827016",
+   "raw_value": "-827016",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000251",
+    "form": "10-Q",
+    "filed": "2024-07-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-24-000251:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-24-000313:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-25-000030:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001393905-25-000050:None",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1710318",
+   "raw_value": "-1710318",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772263.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000772263-25-000003:CY2023",
+    "sha256": "42c6ea4b81a2a231c355a27b95b50a49eb48852b3d693ba847df6184ef93a141",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[('us-gaap:StatementEquityComponentsAxis', 'us-gaap:PreferredStockMember')]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[('us-gaap:StatementEquityComponentsAxis', 'us-gaap:CommonStockMember')]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[('us-gaap:StatementEquityComponentsAxis', 'us-gaap:AdditionalPaidInCapitalMember')]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[('us-gaap:StatementEquityComponentsAxis', 'us-gaap:RetainedEarningsMember')]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-23-000404",
+    "form": "10-K",
+    "filed": "2023-12-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#duration_2022-09-01_2023-08-31|[]",
+    "sha256": "8da26668b5af38d153c19b03411550bbb8d3835b0dfa5d591d30a161a1de4619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7002",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7067",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7069",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7071",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7072",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-24-000313",
+    "form": "10-K/A",
+    "filed": "2024-08-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7073",
+    "sha256": "f778439c212a77bc4b4bdb09d4d6e2ccfb4cd7cb932923d10eec7d07d521bc69",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7003",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7068",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7070",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7072",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7073",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000030",
+    "form": "10-K/A",
+    "filed": "2025-01-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000030/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7074",
+    "sha256": "e624ff6725dd207da75cc115227d1e4d65780d9cedeca4a3f3ab5013d9f19bc0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-6995",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7060",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7062",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7064",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7065",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-827018",
+   "raw_value": "-827018",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001393905-25-000050",
+    "form": "10-K/A",
+    "filed": "2025-02-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390525000050/nich-20230831_htm.xml",
+    "locator": "xbrl:nich-20230831_htm.xml#ixv-7066",
+    "sha256": "1ee709f81fcab9466fafb2fc6a2d18dabde4a32954c39c0876b3cab6d0fd0f85",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1710318",
+   "raw_value": "-1710318",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16368",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16400",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16402",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 128,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16404",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-1710318",
+   "raw_value": "-1710318",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16405",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000772263",
+   "entity": "NITCHES INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2022-09-01",
+    "end": "2023-08-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1710318",
+   "raw_value": "-1710318",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000772263-25-000003",
+    "form": "10-K",
+    "filed": "2025-09-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k_htm.xml",
+    "locator": "xbrl:nich-20240831_10k_htm.xml#ixv-16406",
+    "sha256": "dc4952ed24d42f35892d0bb3ff75cb0bc8b3c31c185b12a62dd46e63c4215c38",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d90573c35a",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 72",
+   "locator": "nich-20240831_10k.htm#block=72;char=47981",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As R e stated | Revenues 4,224 - 4,224 | Cost of goods sold 21,354 - 21,354 | Gross loss (17,130) - (17,130) | Operating expenses | Selling, general & administrative expenses 420,811 128 1(b) 420,939 | Depreciation & amortization 5,259 - 5,259 | Total operating expenses 426,070 128 426,198 | Net operating loss (443,200) (128) (443,328) | Other income (expenses) | Bank charges (1,555) - (1,555) | Bank/loan interest accrued (18,649) - (18,649) | Non-cash interest, convertible loan (457,801) 420,268 3(b) (37,533) | Amortization of debt discount (128,090) - (128,090) | Gain (loss) on revaluation of derivative liability 222,277 (303,440) 3(a) (81,163) | Preferred stock and warrants issued for services - (1,000,000) 2 (1,000,000) | Total other income (expenses) (383,818) (883,172) (1,266,990) | Net loss before income taxes (827,018) (883,300) (1,710,318) | Provision for corporation taxes - - - | Net loss (827,018) (883,300) (1,710,318) | Net loss per share (253.14) (327.27) (633.70) | Weighted average shares outstanding 3,267 2.699 2,699",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-5ba7680962",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 226",
+   "locator": "nich-20240831_10k.htm#block=226;char=130095",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As R e stated | Revenues 4,224 - 4,224 | Cost of goods sold 21,354 - 21,354 | Gross loss (17,130) - (17,130) | Operating expenses | Selling, general & administrative expenses 420,811 128 1(b) 420,939 | Depreciation & amortization 5,259 - 5,259 | Total operating expenses 426,070 128 426,198 | Net operating loss (443,200) (128) (443,328) | Other income (expenses) | Bank charges (1,555) - (1,555) | Bank/loan interest accrued (18,649) - (18,649) | Non-cash interest, convertible loan (457,801) 420,268 3(b) (37,533) | Amortization of debt discount (128,090) - (128,090) | Gain (loss) on revaluation of derivative liability 222,277 (303,440) 3(a) (81,163) | Preferred stock and warrants issued for services - (1,000,000) 2 (1,000,000) | Total other income (expenses) (383,818) (883,172) (1,266,990) | Net loss before income taxes (827,018) (883,300) (1,710,318) | Provision for corporation taxes - - - | Net loss (827,018) (883,300) (1,710,318) | Net loss per share (253.14) (327.27) (633.70) | Weighted average shares outstanding 3,267 2,699 2,699",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-27ca9ee9b6",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 95",
+   "locator": "nich-20240831_10k.htm#block=95;char=61127",
+   "text": "For the Year Ended August 31, | 2024 2023 | (Restated) | Revenues 4,830 4,224 | Cost of goods sold 16,544 21,354 | Inventory write-off 135,030 - | Gross loss ( 146,744 ) ( 17,130 ) | Operating expenses | Selling, general & administrative expenses 453,031 420,939 | Impairment of intangible assets 27,300 - | Depreciation & amortization 5,261 5,259 | Total operating expenses 485,592 426,198 | Net operating loss ( 632,336 ) ( 443,328 ) | Other income (expenses) | Bank charges ( 1,017 ) ( 1,555 ) | Bank/loan interest accrued ( 28,789 ) ( 18,649 ) | Non-cash expense ( 1,423,316 ) ( 37,533 ) | Amortization of debt discount ( 246,835 ) ( 128,090 ) | Gain (loss) on revaluation of derivative liability ( 497,284 ) ( 81,163 ) | Preferred stock and warrants issued for services ( 13,800 ) ( 1,000,000 ) | Total other income (expenses) ( 2,211,041 ) ( 1,266,990 ) | Net loss before income taxes ( 2,843,377 ) ( 1,710,318 ) | Provision for income taxes - - | Net loss ( 2,843,377 ) ( 1,710,318 ) | Net loss per share ( 7.01 ) ( 633.70 ) | Weighted average shares outstanding 405,713 2,699",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-d0729b0533",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 74",
+   "locator": "nich-20240831_10k.htm#block=74;char=47995",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As Restated | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss (827,018) (883,300) (1,710,318) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Depreciation and amortization 5,259 - 5,259 | Stock issued for services - 200,000 4 200,000 | Amortization of debt discount 128,090 - 128,090 | (Gain) loss on revaluation of derivative liability (222,277) 303,440 3(a) 81,163 | Non-cash interest, convertible loan 457,801 (420,268) 4(b) 37,533 | Preferred stock and warrants issued for services - 1,000,000 2 1,000,000 | Changes in operating assets and liabilities: | Accounts payable and other current liabilities (11,980) 68,649 1(b) 56,669 | Inventory (4,480) - (4,480) | Due to related party - (8,964) 1(a)4 (8,964) | Other current assets (8,500) - (8,500) | NET CASH (USED IN) OPERATING ACTIVITIES (483,105) 259,557 (223,548) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of intangible assets (24,500) - (24,500) | NET CASH PROVIDED BY INVESTING ACTIVITIES (24,500) - (24,500) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 (200,000) 4 87,000 | Proceeds from (repayment of) debt instruments 158,521 (68,521) 1(a)4 90,000 | Related party loans (8,964) 8,964 1(a)4 - | NET CASH PROVIDED BY FINANCING ACTIVITIES 436,557 (259,557) 177,000 | NET INCREASE (DECREASE) IN CASH (71,048) - (71,048) | Cash, beginning of year 71,392 - 71,392 ",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-394fd8f98d",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 228",
+   "locator": "nich-20240831_10k.htm#block=228;char=130178",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As Restated | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss (827,018) (883,300) (1,710,318) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Depreciation and amortization 5,259 - 5,259 | Stock issued for services - 200,000 4 200,000 | Amortization of debt discount 128,090 - 128,090 | (Gain) loss on revaluation of derivative liability (222,277) 303,440 3(a) 81,163 | Non-cash interest, convertible loan 457,801 (420,268) 3(b) 37,533 | Preferred stock and warrants issued for services - 1,000,000 2 1,000,000 | Changes in operating assets and liabilities: | Accounts payable and other current liabilities (11,980) 68,649 1(b) 56,669 | Inventory (4,480) - (4,480) | Due to related party - (8,964) 1(a)4 (8,964) | Other current assets (8,500) - (8,500) | NET CASH (USED IN) OPERATING ACTIVITIES (483,105) 259,557 (223,548) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of intangible assets (24,500) - (24,500) | NET CASH PROVIDED BY INVESTING ACTIVITIES (24,500) - (24,500) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 (200,000) 4 87,000 | Proceeds from (repayment of) debt instruments 158,521 (68,521) 1(a)4 90,000 | Related party loans (8,964) 8,964 1(a)4 - | NET CASH PROVIDED BY FINANCING ACTIVITIES 436,557 (259,557) 177,000 | NET INCREASE (DECREASE) IN CASH (71,048) - (71,048) | Cash, beginning of year 71,392 - 71,392 ",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-3f5672681e",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 99",
+   "locator": "nich-20240831_10k.htm#block=99;char=61365",
+   "text": "Year Ended August 31, | 2024 2023 | (Restated) | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss ( 2,843,377 ) ( 1,710,318 ) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Depreciation and amortization 5,261 5,259 | Stock issued for services 2,000 200,000 | Stock issued for reverse split 33,630 - | Amortization of debt discount 246,835 128,090 | (Gain) loss on revaluation of derivative liability 497,284 81,163 | Non-cash expense 752,330 37,533 | Loss on conversion of loans into common stock 670,986 - | Impairment of intangible assets 27,300 - | Inventory write-off 135,030 - | Preferred stock and warrants issued for services 13,800 1,000,000 | Changes in operating assets and liabilities: | Accounts payable and other current liabilities 82,068 56,669 | Due to related party - ( 8,964 ) | Inventory - ( 4,480 ) | Other current assets 6,500 ( 8,500 ) | NET CASH (USED IN) OPERATING ACTIVITIES ( 370,353 ) ( 223,548 ) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of intangible assets - ( 24,500 ) | NET CASH PROVIDED BY INVESTING ACTIVITIES - ( 24,500 ) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 11,000 87,000 | Proceeds from (repayment of) debt instruments 419,000 90,000 | NET CASH PROVIDED BY FINANCING ACTIVITIES 430,000 177,000 | NET INCREASE (DECREASE) IN CASH 59,647 ( 71,048 ) | Cash, beginning of year 344 71,392 | Cash, end of year 59,991 344 | Supplemental schedules of non-cash investing and financing ac",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-667e8559b3",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K text block 66",
+   "locator": "nich-20240831_10k.htm#block=66;char=45270",
+   "text": "The $944,051 increase in expense was caused by increases in (i) loan interest, (ii) non-cash interest, (iii) amortization of debt discount, and (iv) loss on the revaluation of derivative liabilities. For the year ended August 31, 2024, the Company reported a net loss of $(2,843,377) as compared to a net loss of $(1,710,318) for the year ended August 31, 2023. Restatement of the Year Ending August 31, 2023 Certain of the Company\u2019s previously filed annual audited financial statements should no longer be relied upon and a restatement is required for these previously issued financial statements. The Company has restated herein the financial statements as of and for the year ended August 31, 2023, previously issued on December 7, 2023.",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-ec4649384b",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K text block 69",
+   "locator": "nich-20240831_10k.htm#block=69;char=47402",
+   "text": "Description of Restatement Reconciliation Tables In the following tables, the Company has presented a reconciliation of the previously issued balance sheets from prior periods as previously reported to the restated amounts as of August 31, 2023, as well as the previously issued statements of operations and statements of cash flows from the prior periods as previously reported to the restated amounts for the year ended August 31, 2023. The statement of stockholders\u2019 equity for the year ended August 31, 2023 has been restated for the correction to net loss. 12",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-636aa7adfa",
+   "accession": "0001393905-23-000404",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831.htm",
+   "filed": "2023-12-07",
+   "section": "10-K table block 76",
+   "locator": "nich-20230831.htm#block=76;char=48009",
+   "text": "Year Ended August 31, | 2023 2022 | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss ( 827,018 ) ( 850,968 ) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Stock issued for services - 520,000 | Depreciation and amortization 5,259 1,560 | Amortization of debt discount 128,090 - | (Gain) loss on revaluation of derivative liability ( 222,277 ) - | Non-cash interest, convertible loan 476,450 - | Financing costs 1,555 1,807 | Changes in operating assets and liabilities: | Other current assets ( 8,500 ) - | Inventory ( 4,480 ) ( 130,550 ) | Accounts payable and other current liabilities ( 11,980 ) ( 24,800 ) | NET CASH (USED IN) OPERATING ACTIVITIES ( 462,901 ) ( 482,951 ) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of tangible assets - ( 8,400 ) | Sale (purchase) of intangible assets ( 24,500 ) ( 8,649 ) | NET CASH PROVIDED BY (USED IN) INVESTING ACTIVITIES ( 24,500 ) ( 17,049 ) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 701,400 | Proceeds from (repayment of) debt instruments 158,521 ( 141,555 ) | Related party loans ( 8,964 ) 12,000 | Financing costs ( 20,204 ) ( 1,807 ) | NET CASH PROVIDED BY FINANCING ACTIVITIES 416,353 570,038 | NET INCREASE (DECREASE) IN CASH ( 71,048 ) 70,038 | Cash, beginning of year 71,392 1,354 | Cash, end of year 344 71,392 | SUPPLEMENTAL DISCLOSURES | Supplemental schedules of non-cash investing and financing activities | Interest paid - 16,834",
+   "sha256": "ca4a5634a213e807635ff13fb8e9ee71b0906cad0d6342fff7ae78a507bf1648"
+  },
+  {
+   "evidence_id": "ev-2e6dd432f0",
+   "accession": "0001393905-23-000404",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390523000404/nich-20230831.htm",
+   "filed": "2023-12-07",
+   "section": "10-K text block 85",
+   "locator": "nich-20230831.htm#block=85;char=54623",
+   "text": "Until such time, we recognize this prepayment as deferred revenue. Contracts in progress are included in revenue recognition as unbilled revenues until delivery is made and billing occurs. On a quarterly basis, we examine all of our fixed-price contracts to determine if there are any losses to be recognized during the period. Any such loss is recorded in the quarter in which the loss first becomes apparent based upon costs incurred to date and the estimated costs to complete as determined by experience from similar contracts. Variations from estimated contract performance could result in adjustments to operating results.",
+   "sha256": "ca4a5634a213e807635ff13fb8e9ee71b0906cad0d6342fff7ae78a507bf1648"
+  },
+  {
+   "evidence_id": "ev-f2f3803ac3",
+   "accession": "0001393905-24-000313",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831.htm",
+   "filed": "2024-08-30",
+   "section": "10-K/A table block 76",
+   "locator": "nich-20230831.htm#block=76;char=48179",
+   "text": "Year Ended August 31, | 2023 2022 | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss ( 827,018 ) ( 850,968 ) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Stock issued for services - 520,000 | Depreciation and amortization 5,259 1,560 | Amortization of debt discount 128,090 - | (Gain) loss on revaluation of derivative liability ( 222,277 ) - | Non-cash interest, convertible loan 476,450 - | Financing costs 1,555 1,807 | Changes in operating assets and liabilities: | Other current assets ( 8,500 ) - | Inventory ( 4,480 ) ( 130,550 ) | Accounts payable and other current liabilities ( 11,980 ) ( 24,800 ) | NET CASH (USED IN) OPERATING ACTIVITIES ( 462,901 ) ( 482,951 ) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of tangible assets - ( 8,400 ) | Sale (purchase) of intangible assets ( 24,500 ) ( 8,649 ) | NET CASH PROVIDED BY (USED IN) INVESTING ACTIVITIES ( 24,500 ) ( 17,049 ) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 701,400 | Proceeds from (repayment of) debt instruments 158,521 ( 141,555 ) | Related party loans ( 8,964 ) 12,000 | Financing costs ( 20,204 ) ( 1,807 ) | NET CASH PROVIDED BY FINANCING ACTIVITIES 416,353 570,038 | NET INCREASE (DECREASE) IN CASH ( 71,048 ) 70,038 | Cash, beginning of year 71,392 1,354 | Cash, end of year 344 71,392 | SUPPLEMENTAL DISCLOSURES | Supplemental schedules of non-cash investing and financing activities | Interest paid - 16,834",
+   "sha256": "aa9db060b4cc78b97755ed2647c927c30a71b4c51b9cf6e6266ec87aaaf92292"
+  },
+  {
+   "evidence_id": "ev-fc5b826d0c",
+   "accession": "0001393905-24-000313",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000139390524000313/nich-20230831.htm",
+   "filed": "2024-08-30",
+   "section": "10-K/A text block 85",
+   "locator": "nich-20230831.htm#block=85;char=54793",
+   "text": "Until such time, we recognize this prepayment as deferred revenue. Contracts in progress are included in revenue recognition as unbilled revenues until delivery is made and billing occurs. On a quarterly basis, we examine all of our fixed-price contracts to determine if there are any losses to be recognized during the period. Any such loss is recorded in the quarter in which the loss first becomes apparent based upon costs incurred to date and the estimated costs to complete as determined by experience from similar contracts. Variations from estimated contract performance could result in adjustments to operating results.",
+   "sha256": "aa9db060b4cc78b97755ed2647c927c30a71b4c51b9cf6e6266ec87aaaf92292"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 13,
+    "filing_xbrl": 30
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2022-09-01",
+      "end": "2023-08-31"
+     },
+     "selected": [
+      "0001393905-23-000404 10-K 2023-12-07",
+      "0001393905-24-000313 10-K/A 2024-08-30",
+      "0001393905-25-000030 10-K/A 2025-01-24",
+      "0001393905-25-000050 10-K/A 2025-02-07",
+      "0000772263-25-000003 10-K 2025-09-16"
+     ],
+     "excluded_count": 77,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001393905-23-000404",
+     "10-K",
+     "2023-12-07",
+     "source of compared fact"
+    ],
+    [
+     "0001393905-24-000313",
+     "10-K/A",
+     "2024-08-30",
+     "source of compared fact"
+    ],
+    [
+     "0001393905-25-000030",
+     "10-K/A",
+     "2025-01-24",
+     "source of compared fact"
+    ],
+    [
+     "0001393905-25-000050",
+     "10-K/A",
+     "2025-02-07",
+     "source of compared fact"
+    ],
+    [
+     "0001139020-25-000225",
+     "8-K",
+     "2025-07-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000772263-25-000003",
+     "10-K",
+     "2025-09-16",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-d90573c35a",
+     "score": 24,
+     "accession": "0000772263-25-000003",
+     "block": 72,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5ba7680962",
+     "score": 24,
+     "accession": "0000772263-25-000003",
+     "block": 226,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-27ca9ee9b6",
+     "score": 21,
+     "accession": "0000772263-25-000003",
+     "block": 95,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d0729b0533",
+     "score": 16,
+     "accession": "0000772263-25-000003",
+     "block": 74,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-394fd8f98d",
+     "score": 16,
+     "accession": "0000772263-25-000003",
+     "block": 228,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3f5672681e",
+     "score": 12,
+     "accession": "0000772263-25-000003",
+     "block": 99,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-667e8559b3",
+     "score": 10,
+     "accession": "0000772263-25-000003",
+     "block": 66,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ec4649384b",
+     "score": 9,
+     "accession": "0000772263-25-000003",
+     "block": 69,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-636aa7adfa",
+     "score": 7,
+     "accession": "0001393905-23-000404",
+     "block": 76,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2e6dd432f0",
+     "score": 7,
+     "accession": "0001393905-23-000404",
+     "block": 85,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f2f3803ac3",
+     "score": 7,
+     "accession": "0001393905-24-000313",
+     "block": 76,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fc5b826d0c",
+     "score": 7,
+     "accession": "0001393905-24-000313",
+     "block": 85,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

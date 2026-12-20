@@ -1,0 +1,232 @@
+{
+ "case_id": "E84",
+ "run_id": "E84-4b223db77eea",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E84:0001140361-24-046511->0001140361-25-042313",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-24-046511",
+   "form": "10-Q",
+   "filed": "2024-11-13"
+  },
+  "revised": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-25-042313",
+   "form": "10-Q",
+   "filed": "2025-11-14"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "possible XBRL tagging error in a compared filing, so the value may not be the requested line: nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the company announced a restatement affecting prior periods, including the quarter ended September 30, 2024, and said it would increase previously reported net income. I did not find a filing passage in the allowed accessions that gives a period-specific correction table or",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The later filing shows the same net loss for the comparable nine-month period, so there is no disclosed correction to explain for this line.",
+    "evidence_ids": [
+     "ev-e24c986e37",
+     "ev-42f4325dd9"
+    ],
+    "quote": "For the Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,052,289 ( 3,970,781 | Adjustments to reconcile net loss to net cash used in operating activities:",
+    "support": "quoted"
+   },
+   {
+    "statement": "The prior filing presents the nine-month net (loss) income figure in the operating cash flow reconciliation, matching the same comparable amount used in the later filing.",
+    "evidence_ids": [
+     "ev-e24c986e37"
+    ],
+    "quote": "For the Nine Months Ended September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss) income ( 3,970,781 9,717,744 | Less: Income from discontinued operations \u2014 7,603,300",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing note or restatement disclosure explicitly connecting this specific net income (loss) line to a correction, if any exists.",
+   "Direct evidence identifying a change in the net income (loss) line itself beyond the comparable amount already shown."
+  ],
+  "model_limitations": [
+   "The provided evidence supports identical comparable figures, but it does not disclose a cause for any correction to this specific line.",
+   "Some evidence describes a broader restatement, but it does not specifically explain a change to net income (loss) for this line."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e24c986e37",
+   "accession": "0001140361-24-046511",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 19",
+   "locator": "ef20034538_10q.htm#block=19;char=2934",
+   "text": "For the Nine Months Ended September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss) income ( 3,970,781 9,717,744 | Less: Income from discontinued operations \u2014 7,603,300 | (Loss) Income from continuing operations ( 3,970,781 2,114,444 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Depreciation and amortization 23,405 64,285 | Amortization on right of use asset 16,296 16,750 | Amortization of debt issuance costs 3,999 3,999 | Amortization of discount - proceeds from sale of discontinued operations ( 20,712 ( 341,205 | Accrued interest on convertible notes 583,685 626,549 | Accretion of discounts on marketable securities ( 1,876,074 ( 1,318,083 | Gain on sale of investment ( 80,694 ( 5,805,858 | Gain on debt redemption ( 137,356 ( 111,151 | Allowance for credit losses 225,000 \u2014 | Stock-based compensation expense 4,873,593 4,920,572 | Change in fair value of warrant liability ( 563 ( 4,088 | Change in operating assets and liabilities: | Accounts receivable ( 1,198,651 ( 1,109,505 | Contract assets 251,681 983,499 | Prepaid expenses 379,453 ( 34,542 | Lease liabilities ( 27,505 ( 16,750 | Deposits and other assets 1,098,673 57,767 | Accounts payable 682,239 ( 56,313 | Accrued expenses ( 1,634,149 1,224,648 | Deferred revenues ( 169,832 172,332 | Other liabilities ( 488,791 \u2014 | Net cash (used in) provided by operating activities - continuing operations ( 1,467,084 1,387,350 | Net cash used in operating activities - disc",
+   "sha256": "3ad03bb78c364827bd0725b9af8134db9286d3e8be1e3cdb43ab54c08595808f"
+  },
+  {
+   "evidence_id": "ev-42f4325dd9",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 19",
+   "locator": "ef20054987_10q.htm#block=19;char=3439",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,052,289 ( 3,970,781 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 155,586 23,405 | Amortization on right of use asset 17,463 16,296 | Amortization of debt issuance costs 3,555 3,999 | Amortization of discount - proceeds from sale of discontinued operations \u2014 ( 20,712 | Interest accrued on convertible notes 138,796 583,685 | Accretion of discounts on marketable securities ( 910,506 ( 1,876,074 | Gain on sale of investment \u2014 ( 80,694 | Gain on debt redemption \u2014 ( 137,356 | Provision for credit losses \u2014 225,000 | Stock-based compensation expense 2,672,104 4,873,593 | Change in fair value of warrant liability \u2014 ( 563 | Change in operating assets and liabilities: | Accounts receivable ( 1,453,486 ( 1,198,651 | Contract assets ( 158,010 251,681 | Prepaid expenses ( 305,308 379,453 | Lease liabilities ( 17,463 ( 27,505 | Deposits and other assets 801,552 1,098,673 | Accounts payable 1,131,674 682,239 | Accrued expenses ( 416,272 ( 1,634,149 | Deferred revenues ( 443,413 ( 169,832 | Other liabilities ( 500,000 ( 488,791 | Net cash used in operating activities ( 336,017 ( 1,467,084 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of marketable securities ( 73,977,822 ( 133,894,613 | Sale and maturity of marketable securities 81,816,000 131,417,076 | Proceeds from sale of investment \u2014 80,694 | Net cash from sale of ",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 41492,
+  "output_tokens": 835,
+  "cost_usd": "0.03487650",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "terms": [
+      "restated",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "restated",
+      "net income",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "terms": [
+      "previously reported",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "previously reported",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "as restated",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "restatement",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 12
+      },
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 14
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.292,
+ "resumed": false
+}

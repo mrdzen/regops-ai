@@ -1,0 +1,330 @@
+{
+ "case_id": "E88",
+ "run_id": "E88-ddaaa8cf639b",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E88:0001641172-25-009968->0001641172-25-009968",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-809255",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-009968",
+   "form": "10-K",
+   "filed": "2025-05-13"
+  },
+  "revised": {
+   "value": "-668255",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-009968",
+   "form": "10-K",
+   "filed": "2025-05-13"
+  },
+  "delta": "141000",
+  "pair_label": "correction_table_only"
+ },
+ "confirming_evidence_ids": [
+  "ev-2279d9f1f1",
+  "ev-d2e3f39d3b",
+  "ev-9b3a6dcbf4",
+  "ev-8e41625fed"
+ ],
+ "limitations": [],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "quoted",
+  "summary": "The restated net income is explained by disclosed restatement adjustments to several line items, including a reduction in consulting and professional fees, a correction to interest expense attributable to amortization of discount, a reclassification of unrealized losses on investment securities to other comprehensive income, and a corrected derivative item. The filing states these revisions were required after the original issuance of the 2024 annual financial statements.",
+  "claims": [
+   {
+    "statement": "The filing says the 2024 annual financial statements were restated because specific revisions were required after original issuance.",
+    "evidence_ids": [
+     "ev-8e41625fed"
+    ],
+    "quote": "RESTATEMENT OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS Subsequent to the original issuance of Regen\u2019s annual unaudited financial statements for the year ended September 30, 2024 the Company determined that the following revisions are required",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restatement includes a correction to the value assigned to 249,915 common shares issued as nonemployee compensation.",
+    "evidence_ids": [
+     "ev-8e41625fed",
+     "ev-9b3a6dcbf4"
+    ],
+    "quote": "The value given to 249,915 common shares issued as nonemployee compensation has been adjusted to $ 0.1499 per share",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restatement includes a correction to the market price used in calculating derivative liability as of September 30, 2024.",
+    "evidence_ids": [
+     "ev-8e41625fed",
+     "ev-9b3a6dcbf4"
+    ],
+    "quote": "The market price utilized in calculating Derivative Liability as of September 30, 2024 has been corrected to $ 0.1027 per share.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing says $204,847 of unrealized losses on investment securities was reclassified to other comprehensive income.",
+    "evidence_ids": [
+     "ev-8e41625fed",
+     "ev-9b3a6dcbf4"
+    ],
+    "quote": "$ 204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated 2024 results show net income (loss) at the revised amount in the comparative statements.",
+    "evidence_ids": [
+     "ev-ba491789d0",
+     "ev-e5ad7a7aec",
+     "ev-d2e3f39d3b"
+    ],
+    "quote": "NET INCOME (LOSS) ( 809,255 198,995 ( 668,255",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explicitly tying the net income (loss) change to a single specific adjustment or to the exact line-item bridge from original to restated net income."
+  ],
+  "model_limitations": [
+   "The filing discloses multiple adjustments, but does not isolate one sole cause for the net income correction in the cited text."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e5ad7a7aec",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 247",
+   "locator": "form10-k.htm#block=247;char=97115",
+   "text": "Years Ended September 30 | 2024 2023 | (As Restated) | Net revenue: | Revenues 126,560 126,560 | Revenues, Related Party 110,000 110,000 | Net revenue 236,560 236,560 | Operating expenses: | Research and Development 153,685 212,297 | General and Administrative 58,920 44,975 | Consulting and Professional Fees 363,961 606,237 | Rent 77,215 60,000 | Total operating expenses 653,781 923,509 | Loss from operations ( 417,221 ( 686,950 | Other income (expense): | Interest Expense ( 72,445 ( 58,584 | Interest Expense attributable to Amortization of Discount ( 28,998 ( 864 | Derivative Income (Expense) ( 4,091 2,151,755 | Financing Fees ( 145,500 ( 250,000 | Gain (Loss) on Extinguishment Convertible Debt - 1,150 | Total other income (expense), net ( 251,034 1,843,456 | Net loss before income taxes ( 668,255 1,156,507 | Income tax provision - - | Net loss ( 668,255 1,156,507 | Net income (loss) attributable to common shareholders ( 668,255 1,023,508 | Per common share basic and diluted: | Net loss per common share attributable to Regen Biopharma shareholders, basic and diluted ( 0.16 0.29 | Number of weighted average shares - basic and diluted 4,110,265 3,536,963",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-2279d9f1f1",
+   "accession": "0001641172-25-009967",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009967/form8-k.htm",
+   "filed": "2025-05-13",
+   "section": "8-K table block 14",
+   "locator": "form8-k.htm#block=14;char=2274",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | REVENUES | Revenues 126,560 - 126,560 | Revenues, Related Party 110,000 - 110,000 | TOTAL REVENUES 236,560 - 236,560 | COST AND EXPENSES | Research and Development 153,685 - 153,685 | General and Administrative 58,920 - 58,920 | Consulting and Professional Fees 364,927 (966 363,961 | Rent 77,215 - 77,215 | Total Costs and Expenses 654,747 (966 653,781 | OPERATING INCOME (LOSS) (418,187 966 (417,221 | OTHER INCOME & (EXPENSES) | Interest Expense (72,445 - (72,445 | Interest Expense attributable to Amortization of Discount 28,998 (57,996 (28,998 | Unrealized Gain ( Loss) on sale of Investment Securities (204,847 204,847 - | Derivative Income (Expense) 2,726 (6,817 (4,091 | Financing Fees (145,500 - (145,500 | Gain (Loss) on Extinguishment Convertible Debt - - - | Adjustment 57,996 | TOTAL OTHER INCOME (EXPENSE) (391,068 198,030 (251,034 | NET INCOME (LOSS) (809,255 198,995 (668,255",
+   "sha256": "c5a5e5bb721e697df2e8249d75f110fb9edaf81945d54f0d4f4a29cf9bc0b511"
+  },
+  {
+   "evidence_id": "ev-d2e3f39d3b",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 401",
+   "locator": "form10-k.htm#block=401;char=143408",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | REVENUES | Revenues 126,560 - 126,560 | Revenues, Related Party 110,000 - 110,000 | TOTAL REVENUES 236,560 - 236,560 | COST AND EXPENSES | Research and Development 153,685 - 153,685 | General and Administrative 58,920 - 58,920 | Consulting and Professional Fees 364,927 ( 966 363,961 | Rent 77,215 - 77,215 | Total Costs and Expenses 654,747 ( 966 653,781 | OPERATING INCOME (LOSS) ( 418,187 966 ( 417,221 | OTHER INCOME & (EXPENSES) | Interest Expense ( 72,445 - ( 72,445 | Interest Expense attributable to Amortization of Discount 28,998 ( 57,996 ( 28,998 | Unrealized Gain ( Loss) on sale of Investment Securities ( 204,847 204,847 - | Derivative Income (Expense) 2,726 ( 6,817 ( 4,091 | Financing Fees ( 145,500 - ( 145,500 | Gain (Loss) on Extinguishment Convertible Debt - - - | Adjustment 57,996 | TOTAL OTHER INCOME (EXPENSE) ( 391,068 198,030 ( 251,034 | NET INCOME (LOSS) ( 809,255 198,995 ( 668,255",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-9b3a6dcbf4",
+   "accession": "0001641172-25-009967",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009967/form8-k.htm",
+   "filed": "2025-05-13",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1286",
+   "text": "ITEM 4.02 Non-Reliance on Previously Issued Financial Statements. On May 13, 2025 the Board of Directors of Regen Biopharma, Inc. (the \u201cCompany\u201d) concluded that the previously issued unaudited Balance Sheet, Statement of Operations, Statement of Shareholders Equity ( Deficit) and Statement of Cash Flow for the year ended September 30, 2024 filed with the Company\u2019s Form 8-k dated November 20, 2024 should not be relied upon. The Company determined that the following revisions are required The value given to 249,915 common shares issued as nonemployee compensation has been adjusted to $0.1499 per share The market price utilized in calculating Derivative Liability as of September 30, 2024 has been corrected to $0.1027 per share. $204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+   "sha256": "c5a5e5bb721e697df2e8249d75f110fb9edaf81945d54f0d4f4a29cf9bc0b511"
+  },
+  {
+   "evidence_id": "ev-8e41625fed",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K text block 393",
+   "locator": "form10-k.htm#block=393;char=142522",
+   "text": "RESTATEMENT OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS Subsequent to the original issuance of Regen\u2019s annual unaudited financial statements for the year ended September 30, 2024 the Company determined that the following revisions are required The value given to 249,915 common shares issued as nonemployee compensation has been adjusted to $ 0.1499 per share The market price utilized in calculating Derivative Liability as of September 30, 2024 has been corrected to $ 0.1027 per share. $ 204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-ba491789d0",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 252",
+   "locator": "form10-k.htm#block=252;char=97459",
+   "text": "Year ended September 30 | 2024 2023 | Net Income ( Loss) ( 668,255 1,156,507 | Other Comprehensive Loss: | Unrealized Loss Investment Securities ( 204,847 0 | Comprehensive Loss ( 873,102 1,156,507",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-94fd2c1a92",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K text block 129",
+   "locator": "form10-k.htm#block=129;char=61597",
+   "text": "Additionally, the Company recorded higher amortization of discount of $(28,998) related to debt instruments, compared to $(864) in the prior year. Interest expense also rose to $(72,445) due to increased borrowings, while financing fees decreased to $(145,500) as opposed to $(250,000) in 2023. Financing fees in both instances were attributable to Common Shares issued in conjunction with Promissory Notes. The reduction in financing fees partially offset the rise in interest expenses and derivative losses, but the net impact was a significant decline in other income, highlighting the volatility associated with fair value remeasurements and debt-related costs. Net Loss The Company recognized an Operating Loss of $ 417,221 during the twelve months ended September 30, 2024 whereas the Company recognized an Operating Loss of $ 686,950 for the same period ended 2023.",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 43301,
+  "output_tokens": 1005,
+  "cost_usd": "0.03699825",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-ba491789d0",
+    "cycle": 5,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-94fd2c1a92",
+    "cycle": 5,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "terms": [
+      "Net Income (loss)",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "terms": [
+      "restatement",
+      "Net income (loss)",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "terms": [
+      "previously presented",
+      "restated",
+      "Net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "document": "form10-k.htm",
+     "terms": [
+      "restated",
+      "Net income (loss)",
+      "adjustments"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "document": "form10-k.htm",
+     "terms": [
+      "restatement",
+      "loss",
+      "adjustments"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-009968",
+     "document": "form10-k.htm",
+     "terms": [
+      "restated",
+      "comprehensive loss",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001641172-25-009968",
+       "document": "form10-k.htm",
+       "block": 401
+      },
+      {
+       "accession": "0001641172-25-009968",
+       "document": "form10-k.htm",
+       "block": 252
+      },
+      {
+       "accession": "0001641172-25-009968",
+       "document": "form10-k.htm",
+       "block": 262
+      },
+      {
+       "accession": "0001641172-25-009968",
+       "document": "form10-k.htm",
+       "block": 129
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.916,
+ "resumed": false
+}

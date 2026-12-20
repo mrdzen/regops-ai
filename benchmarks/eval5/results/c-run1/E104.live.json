@@ -1,0 +1,258 @@
+{
+ "case_id": "E104",
+ "run_id": "E104-6748b2eacaaa",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E104:0001410578-24-002096->0001558370-25-010044",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-17050000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001410578-24-002096",
+   "form": "10-Q",
+   "filed": "2024-12-16"
+  },
+  "revised": {
+   "value": "-14736000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001558370-25-010044",
+   "form": "10-K",
+   "filed": "2025-08-04"
+  },
+  "delta": "2314000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-44f47d8ffd",
+  "ev-0f2abf2a4c",
+  "ev-2d27a4ea88",
+  "ev-afb1a5cb57"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered the restatement evidence showing the nine-month 2024 net loss changed by $2.314 million and the note explaining the prior quarterly statements were materially erroneous and restated.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The later filing states the prior interim financial statements were restated due to material errors, but it does not disclose the specific cause for the net income (loss) change. The available evidence shows the restated nine-month 2024 net loss in the amended filing, yet the reason for this particular line-item correction is not identified.",
+  "claims": [
+   {
+    "statement": "The company later concluded its previously issued interim financial statements for the quarterly period ended September 30, 2024 needed to be restated because material errors were identified during preparation of the 2024 annual financial statements.",
+    "evidence_ids": [
+     "ev-2d27a4ea88",
+     "ev-9c6e06b82e"
+    ],
+    "quote": null,
+    "rejected_quote": "Management of the Company determined on April 8, 2025, during the preparation of consolidated financial statements for the year ended December 31, 2024, that there were errors that were material to the Company\u2019s previously issued interim consolidated financial statements for the quarterly period ended September 30, 2024",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The amended 10-K presents the nine months ended September 30, 2024 net loss as restated in the comparative statement of operations.",
+    "evidence_ids": [
+     "ev-0f2abf2a4c"
+    ],
+    "quote": "Unaudited Consolidated Statement of Operations and Comprehensive Loss for the nine months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing also restates the nine months ended September 30, 2024 net loss in the cash flow reconciliation.",
+    "evidence_ids": [
+     "ev-afb1a5cb57",
+     "ev-93836cd06d"
+    ],
+    "quote": "Net loss \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 )",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explaining the specific reason or accounting error that caused the net income (loss) line to change for the nine months ended September 30, 2024."
+  ],
+  "model_limitations": [
+   "The available evidence supports the existence of a restatement and the restated net loss amount, but not the detailed cause for the line-item correction.",
+   "Only the cited excerpts were used; no external sources were consulted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-44f47d8ffd",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 883",
+   "locator": "cntm-20241231x10k.htm#block=883;char=412258",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Operations and Comprehensive Loss for the three months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Revenues \u200b 6,074 \u200b ( 77 ) \u200b 5,997 | Selling, general and administrative expenses \u200b 4,900 \u200b ( 570 ) \u200b 4,330 | Loss from operations \u200b ( 3,026 ) \u200b 493 \u200b ( 2,533 ) | Interest expense \u200b ( 667 ) \u200b ( 10 ) \u200b ( 677 ) | Loss on extinguishment of debt \u200b - \u200b ( 952 ) \u200b ( 952 ) | Gain on extinguishment of debt \u200b - \u200b 2,258 \u200b 2,258 | Change in fair value of forward purchase agreement \u200b ( 8,575 ) \u200b 452 \u200b ( 8,123 ) | Gain on forward purchase agreement modification \u200b 1,443 \u200b 104 \u200b 1,547 | Change in fair value on derivative liabilities \u200b - \u200b ( 31 ) \u200b ( 31 ) | Total other income (expense) \u200b ( 9,152 ) \u200b 1,821 \u200b ( 7,331 ) | Loss before income taxes \u200b ( 12,178 ) \u200b 2,314 \u200b ( 9,864 ) | Net loss \u200b ( 12,178 ) \u200b 2,314 \u200b ( 9,864 ) | Net loss attributable to shareholders \u200b ( 12,238 ) \u200b 2,314 \u200b ( 9,924 ) | Comprehensive loss \u200b ( 12,159 ) \u200b 2,314 \u200b ( 9,845 ) | Comprehensive loss attributable to shareholders \u200b ( 12,219 ) \u200b 2,314 \u200b ( 9,905 ) | Basic and diluted net loss per share, common stock \u200b ( 0.61 ) \u200b 0.14 \u200b ( 0.47 ) | Weighted average shares outstanding of common stock \u200b \u200b 20,171,922 \u200b \u200b \u200b \u200b \u200b 21,152,671",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-0f2abf2a4c",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 885",
+   "locator": "cntm-20241231x10k.htm#block=885;char=412326",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Operations and Comprehensive Loss for the nine months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Revenues \u200b 17,299 \u200b ( 918 ) \u200b 16,381 | Selling, general and administrative expenses \u200b 11,773 \u200b ( 1,411 ) \u200b 10,362 | Loss from operations \u200b ( 5,890 ) \u200b 493 \u200b ( 5,397 ) | Interest expense \u200b ( 1,820 ) \u200b ( 10 ) \u200b ( 1,830 ) | Loss on extinguishment of debt \u200b ( 592 ) \u200b ( 952 ) \u200b ( 1,544 ) | Gain on extinguishment of debt \u200b - \u200b 2,258 \u200b 2,258 | Change in fair value of forward purchase agreement \u200b ( 8,575 ) \u200b 452 \u200b ( 8,123 ) | Gain on forward purchase agreement modification \u200b 1,443 \u200b 104 \u200b 1,547 | Change in fair value on derivative liabilities \u200b - \u200b ( 31 ) \u200b ( 31 ) | Total other income (expense) \u200b ( 11,108 ) \u200b 1,821 \u200b ( 9,287 ) | Loss before income taxes \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Net loss \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Net loss attributable to shareholders \u200b ( 17,050 ) \u200b 2,314 \u200b ( 14,736 ) | Comprehensive loss \u200b ( 16,969 ) \u200b 2,314 \u200b ( 14,655 ) | Comprehensive loss attributable to shareholders \u200b \u200b ( 17,021 ) \u200b \u200b 2,314 \u200b \u200b ( 14,707 ) | Basic and diluted net loss per share, common stock \u200b ( 1.09 ) \u200b 0.17 \u200b ( 0.92 ) | Weighted average shares outstanding of common stock \u200b \u200b 15,643,799 \u200b \u200b \u200b \u200b \u200b 15,973,225",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-93836cd06d",
+   "accession": "0001104659-25-112914",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 32",
+   "locator": "cntm-20250930x10q.htm#block=32;char=6749",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Nine Months Ended September 30, | \u200b 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: \u200b \u200b \u200b Restated | Net loss \u200b ( 11,376,489 ) \u200b ( 14,684,800 ) | Adjustments to reconcile net loss to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b | Provision for expected credit loss \u200b \u200b 777,252 \u200b \u200b \u2014 | Depreciation and amortization expense \u200b \u200b 640,412 \u200b \u200b 506,848 | Amortization of debt discount \u200b \u200b 133,789 \u200b \u200b 59,937 | Stock-based compensation expense \u200b \u200b 536,948 \u200b \u200b 35,523 | ROU amortization on finance leases \u200b \u200b 60,964 \u200b \u200b 85,540 | ROU amortization on operating leases \u200b \u200b 49,488 \u200b \u200b 84,644 | (Gain) Loss on extinguishment of debt \u200b \u200b 1,714,405 \u200b \u200b ( 713,950 ) | Loss on impairment of intangible assets \u200b \u200b \u2014 \u200b \u200b 405,658 | Unrealized (gain) loss on fair value measurement of debt \u200b \u200b \u2014 \u200b \u200b 1,622,916 | Gain on settlement of accounts payable \u200b \u200b ( 194,524 ) \u200b \u200b \u2014 | Loss on reposessed vehicle \u200b \u200b 12,706 \u200b \u200b \u2014 | Bargain purchase gain \u200b \u200b ( 2,486,702 ) \u200b \u200b \u2014 | Loss on termination of lease \u200b \u200b 30,906 \u200b \u200b \u2014 | Gain on forward purchase agreement \u200b \u200b \u2014 \u200b \u200b ( 1,547,375 ) | Gain on disposal of property and equipment \u200b \u200b ( 23,500 ) \u200b \u200b \u2014 | Other income and expense \u200b \u200b 905,794 \u200b \u200b \u2014 | Change in fair value of convertible debt \u200b \u200b 1,893,893 \u200b \u200b \u2014 | Change in fair value of derivative liabilities \u200b \u200b 526,388 \u200b \u200b 30,919 | Change in fair value of forward purchase agreement \u200b \u200b 971,000 \u200b \u200b 8,123,473 | Change in fair value of 3(a)(10) Settlement Agreement (Note 4) \u200b \u200b ( 766,691 ) \u200b \u200b \u2014 | Chang",
+   "sha256": "45a1c1ca39480034aada53bc16f31ebde6989dca35ae3ec123412afdfad4aad3"
+  },
+  {
+   "evidence_id": "ev-2d27a4ea88",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K text block 874",
+   "locator": "cntm-20241231x10k.htm#block=874;char=410728",
+   "text": "The earnings or losses from the entity attributable to noncontrolling interests are reflected in net income attributable to noncontrolling interests on the accompanying consolidated statements of operations and comprehensive loss. All significant intercompany accounts, transactions, and profits and losses were eliminated in consolidation. NOTE 2. CORRECTION OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS Management of the Company determined on April 8, 2025, during the preparation of consolidated financial statements for the year ended December 31, 2024, that there were errors that were material to the Company\u2019s previously issued interim consolidated financial statements for the quarterly period ended September 30, 2024 (the \u201cRestated Period\u201d), as included in the Company\u2019s Quarterly Report on Form 10-Q for such period (the \u201cPrior Filing\u201d) and the Prior Filing needs to be restated.",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-afb1a5cb57",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 891",
+   "locator": "cntm-20241231x10k.htm#block=891;char=412377",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Cash Flows for the nine months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Net loss \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Loss on extinguishment of debt \u200b 592 \u200b 952 \u200b 1,544 | Gain on extinguishment of debt \u200b - \u200b ( 2,258 ) \u200b ( 2,258 ) | Change in fair value of forward purchase agreement \u200b 8,575 \u200b ( 452 ) \u200b 8,123 | Gain on modification of forward purchase agreement \u200b ( 1,443 ) \u200b ( 104 ) \u200b ( 1,547 ) | Change in fair value on derivative liabilities \u200b - \u200b 31 \u200b 31 | Net cash used in operating activities \u200b ( 3,251 ) \u200b 483 \u200b ( 2,768 )",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-9c6e06b82e",
+   "accession": "0001104659-25-034753",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925034753/tm2512306d1_8k.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 15",
+   "locator": "tm2512306d1_8k.htm#block=15;char=2128",
+   "text": "The Company will file an amended Quarterly Report on Form 10-Q for the Restated Period, which will restate the unaudited financial statements for the Restated Period. The restatement is expected to materially impact the previously reported financial results for the Restated Period. Investors are cautioned not to rely on the Company\u2019s previously issued financial statements for the Restated Period. The Company will provide updated financial information as soon as it becomes available. The Audit Committee and management of the Company have discussed the matters disclosed in this Item 4.02(a) with its independent registered public accounting firm, Adeptus Partners LLC. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, hereunto duly authorized. Dated: April 14, 2025",
+   "sha256": "bcfb5679841e5f84b16572aae0fbbc8db02fed28c5c66e4a99e63733f32e20d6"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 28812,
+  "output_tokens": 875,
+  "cost_usd": "0.02554650",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001558370-25-010044",
+     "document": "cntm-20240930x10k.htm",
+     "terms": [
+      "net income",
+      "restated",
+      "three months ended september 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001558370-25-010044",
+     "document": "cntm-20240930x10k.htm",
+     "terms": [
+      "as previously reported",
+      "adjustment",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001558370-25-010044",
+     "document": "cntm-20240930x10k.htm",
+     "terms": [
+      "nine months ended september 30, 2024",
+      "net income",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": false,
+    "error": "unknown_document"
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001558370-25-010044",
+     "terms": [
+      "restated",
+      "net income",
+      "nine months ended september 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001558370-25-010044",
+       "document": "cntm-20241231x10k.htm",
+       "block": 885
+      },
+      {
+       "accession": "0001558370-25-010044",
+       "document": "cntm-20241231x10k.htm",
+       "block": 891
+      },
+      {
+       "accession": "0001558370-25-010044",
+       "document": "cntm-20241231x10k.htm",
+       "block": 874
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.973,
+ "resumed": false
+}

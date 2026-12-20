@@ -1,0 +1,1182 @@
+{
+ "report": {
+  "case_id": "E107",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:23+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "not_comparable",
+  "comparison_id": "E107:0000950170-24-036394->0000950170-25-047560",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [
+   "original filing value 380000 differs from the corrected filing's 'previously reported' -4492000"
+  ],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E107:0000950170-24-036394->0000950170-25-047560",
+   "case_id": "E107",
+   "status": "not_comparable",
+   "reason": "reporting entity differs ('SCOTT\u2019S LIQUID GOLD-INC.' vs 'HORIZON KINETICS HOLDING CORPORATION'); e.g. predecessor/successor or pre-merger registrant; original != previously reported",
+   "original": {
+    "cik": "0000088000",
+    "entity": "SCOTT\u2019S LIQUID GOLD-INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "380000",
+    "raw_value": "380000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-24-036394",
+     "form": "10-K",
+     "filed": "2024-03-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231_htm.xml",
+     "locator": "xbrl:slgd-20231231_htm.xml#F_522cd35d-bfc6-436d-9d45-f4261accf361",
+     "sha256": "987a5d0eae3ada755b4101aba35366dd63111e904c3371fbd151d65d3253fbc7",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000088000",
+    "entity": "HORIZON KINETICS HOLDING CORPORATION",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-01-01",
+     "end": "2023-12-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-4492000",
+    "raw_value": "-4492000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-047560",
+     "form": "10-K",
+     "filed": "2025-03-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+     "locator": "xbrl:slgdd-20241231_htm.xml#F_a224c418-a1c8-411b-b79c-2987817fa281",
+     "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": null,
+   "independent_sources": false,
+   "pair_label": "n/a",
+   "notes": [
+    "original filing value 380000 differs from the corrected filing's 'previously reported' -4492000"
+   ],
+   "correction_source": "0000950170-25-047560"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000088000",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "380000",
+   "raw_value": "380000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-036394",
+    "form": "10-K",
+    "filed": "2024-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000088000.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-24-036394:None",
+    "sha256": "154466f997f7ee3e44d9739fed7249634c6391f304ed6f4bb10a7880cac69281",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000088000.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-047560:CY2023",
+    "sha256": "154466f997f7ee3e44d9739fed7249634c6391f304ed6f4bb10a7880cac69281",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "380000",
+   "raw_value": "380000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-036394",
+    "form": "10-K",
+    "filed": "2024-03-26",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000088000.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-24-036394:None",
+    "sha256": "154466f997f7ee3e44d9739fed7249634c6391f304ed6f4bb10a7880cac69281",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "89229000",
+   "raw_value": "89229000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000088000.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-047560:CY2023",
+    "sha256": "154466f997f7ee3e44d9739fed7249634c6391f304ed6f4bb10a7880cac69281",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "SCOTT\u2019S LIQUID GOLD-INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "380000",
+   "raw_value": "380000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-036394",
+    "form": "10-K",
+    "filed": "2024-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231_htm.xml",
+    "locator": "xbrl:slgd-20231231_htm.xml#F_f35c970e-2fd3-4155-8066-89b3c3edd404",
+    "sha256": "987a5d0eae3ada755b4101aba35366dd63111e904c3371fbd151d65d3253fbc7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "SCOTT\u2019S LIQUID GOLD-INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "380000",
+   "raw_value": "380000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-036394",
+    "form": "10-K",
+    "filed": "2024-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231_htm.xml",
+    "locator": "xbrl:slgd-20231231_htm.xml#F_522cd35d-bfc6-436d-9d45-f4261accf361",
+    "sha256": "987a5d0eae3ada755b4101aba35366dd63111e904c3371fbd151d65d3253fbc7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "SCOTT\u2019S LIQUID GOLD-INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "380000",
+   "raw_value": "380000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-036394",
+    "form": "10-K",
+    "filed": "2024-03-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231_htm.xml",
+    "locator": "xbrl:slgd-20231231_htm.xml#F_f054ab89-87ee-4dcf-a2a5-e950ab1cdd3b",
+    "sha256": "987a5d0eae3ada755b4101aba35366dd63111e904c3371fbd151d65d3253fbc7",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_39c3de52-a4d3-414e-b98c-a7d6330b28c0",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_a224c418-a1c8-411b-b79c-2987817fa281",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "89229000",
+   "raw_value": "89229000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_9b9b979c-f80b-4582-9197-82c86b644ec6",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_bf532e4c-bdb7-433d-b32f-459502b505e5[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "93721000",
+   "raw_value": "93721000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_d2c79f9c-8f5e-4ae7-b41f-aa92acc7cbcd[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_c54772ab-6937-439a-a768-c5ec1eacd5ab[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember",
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_e6e7eb3d-61cb-4bd6-9a79-54ed9082e026",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "slgdd:ConsolidatedInvestmentProductsMember",
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "101786000",
+   "raw_value": "101786000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_e54f8e1e-7c2d-4b67-b2e7-63fb2719fabc",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:IntersegmentEliminationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8065000",
+   "raw_value": "-8065000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_60733c5b-6b2a-4408-bf4a-4db925970c73",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "srt:ParentCompanyMember",
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-4492000",
+   "raw_value": "-4492000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_d33909fd-b0db-4d37-80ad-d579b50b035b",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "slgdd:ConsolidatedInvestmentProductsMember",
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "5514000",
+   "raw_value": "5514000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_5369b050-78ce-416a-a79d-98c36a8e69b9",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000088000",
+   "entity": "HORIZON KINETICS HOLDING CORPORATION",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:IntersegmentEliminationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-5514000",
+   "raw_value": "-5514000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-047560",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231_htm.xml",
+    "locator": "xbrl:slgdd-20241231_htm.xml#F_286f53cf-f8b9-4761-a54e-de78468932b6",
+    "sha256": "1e2de9e7754eabe58aaa2de43ea9a01b3cbc8affdc63c9f9bd72442a66bcd6c0",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-15aed72597",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 152",
+   "locator": "slgdd-20241231.htm#block=152;char=106110",
+   "text": "Year Ended December 31, | 2024 2023 | As Restated | Revenue: | Management and advisory fees 55,486 46,845 | Other income and fees 1,695 418 | Total revenue 57,181 47,263 | Operating expenses: | Compensation, related employee benefits, and cost of goods sold 38,579 26,851 | Sales, distribution and marketing 19,510 10,209 | Depreciation and amortization 1,919 1,828 | General and administrative expenses 10,383 8,493 | Expenses of consolidated investment products 2,319 1,664 | Total operating expenses 72,710 49,045 | Operating income (loss) ( 15,529 ( 1,782 | Other income (expense): | Equity earnings (losses), net 6,037 ( 2,448 | Interest and dividends 1,714 826 | Other income (expense) ( 2,985 ( 669 | Investment and other income (losses) of consolidated investment products, net 840,735 92,962 | Interest and dividend income of consolidated investment products 20,377 14,206 | Unrealized gain on digital assets, net 6,984 - | Realized gain on investments, net 432 1,388 | Unrealized gain (losses) on investments net 41,329 ( 15,376 | Total other income (expense), net 914,623 90,889 | Income before provision for income taxes 899,094 89,107 | Income tax (expense) benefit ( 104,283 122 | Net income 794,811 89,229 | Less: net income attributable to redeemable noncontrolling interests ( 702,339 ( 93,721 | Net income (loss) attributable to Horizon Kinetics Holding Corporation 92,472 ( 4,492 | Basic and diluted net income (loss) per common shares: | Net income (loss) 5.07 ( 0.25 | Weighted a",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-89ddb8dc29",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 165",
+   "locator": "slgdd-20241231.htm#block=165;char=113170",
+   "text": "As of and for the Year Ended December 31, 2023 | As Previously Presented Restatement Adjustments As Restated | Consolidated Statements of Financial Condition | Assets | Fees receivable, net 4,453 ( 1,149 3,304 | Assets of consolidated investment products | Cash and cash equivalents - 59,117 59,117 | Investments, at fair value - 903,435 903,435 | Other assets - 19,903 19,903 | Other Investments 103,962 ( 96,972 6,990 | Total assets 231,883 884,334 1,116,217 | Liabilities, Noncontrolling Interests, and Shareholders\u2019 Equity | Liabilities: | Liabilities of consolidated investment products | Accounts payable and accrued expenses - 5,840 5,840 | Other liabilities - 160 160 | Total liabilities 22,795 6,000 28,795 | Redeemable Noncontrolling Interests - 878,334 878,334 | Total liabilities, noncontrolling interests, and shareholders\u2019 equity 231,883 884,334 1,116,217 | Consolidated Statements of Operations | Revenue: | Management and advisory fees 50,563 ( 3,718 46,845 | Total revenue 50,981 ( 3,718 47,263 | Operating expenses: | Expenses of consolidated investment products - 1,664 1,664 | Total operating expenses 47,469 1,576 49,045 | Operating income (loss) 3,512 ( 5,294 ( 1,782 | Equity earnings (losses), net 5,705 ( 8,153 ( 2,448 | Investment and other income (losses) of consolidated investment products, net - 92,962 92,962 | Interest and dividend income of consolidated investment products - 14,206 14,206 | Total other income (expense), net ( 8,126 99,015 90,889 | Income (loss) bef",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-17c4921311",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 156",
+   "locator": "slgdd-20241231.htm#block=156;char=106506",
+   "text": "Year Ended December 31, | 2024 2023 | As Restated | Operating activities: | Net income 794,811 89,229 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 1,919 1,828 | Equity earnings (losses), net ( 6,037 2,448 | Non-cash reinvestment of management fees and performance allocation from affiliates - 152 | Net realized and unrealized (gains) losses on investments ( 41,761 13,988 | Deferred income tax provision (benefit) 92,148 ( 522 | Amortization of operating lease right-of-use assets ( 739 ( 661 | Net change in unrealized gain on digital assets ( 6,984 - | Allowance for current expected credit losses 3,069 700 | Other non-cash amounts ( 104 ( 124 | Adjustments to reconcile net income to net cash provided by operating activities allocable to non-controlling interests in Consolidated Funds | Net realized and unrealized gains on investments ( 840,735 ( 92,962 | Investments purchased ( 86,285 ( 48,110 | Proceeds from sale of securities 84,704 47,599 | Net change in operating assets and liabilities of consolidated investment products ( 2,215 6,578 | Cash flows due to changes in operating assets and liabilities: | Fees receivable ( 5,064 5,543 | Prepaid expenses and other assets, net ( 1,066 ( 458 | Due from affiliates ( 371 ( 61 | Accounts payable, accrued expenses and other liabilities 24,915 ( 72 | Due to affiliates 1,631 381 | Net cash provided by operating activities 11,836 25,476 | Investing activities: | ",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-d4500d4e51",
+   "accession": "0000950170-25-020010",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025020010/slgdd-20250207.htm",
+   "filed": "2025-02-13",
+   "section": "8-K table block 16",
+   "locator": "slgdd-20250207.htm#block=16;char=6738",
+   "text": "As of and for the Year Ended December 31, 2023 | As Previously Presented Restatement Adjustments As Restated | Unaudited Unaudited | Consolidated Statements of Financial Condition | Assets | Fees receivable 4,453 (1,146 3,307 | Assets of consolidated investment products | Cash and cash equivalents - 59,117 59,117 | Investments, at fair value - 903,699 903,699 | Other assets - 19,982 19,982 | Other investments 103,962 (96,972 6,990 | Total assets 231,883 884,680 1,116,563 | Liabilities, Noncontrolling Interests, and Shareholders\u2019 Equity | Liabilities: | Liabilities of consolidated investment products | Accounts payable and accrued expenses - 5,840 5,840 | Other liabilities - 506 506 | Total liabilities 22,795 6,346 29,141 | Redeemable noncontrolling interests - 878,334 878,334 | Total shareholders\u2019 equity attributable to Horizon Kinetics Holding Corporation 209,088 - 209,088 | Total liabilities, noncontrolling interests, and shareholders\u2019 equity 231,883 884,680 1,116,563 | Consolidated Statements of Operations | Revenue: | Management and advisory fees 50,563 (3,718 46,845 | Total revenue 50,981 (3,718 47,263 | Operating expenses: | Expenses of consolidated investment products - 1,664 1,664 | Total operating expenses 47,469 1,576 49,045 | Operating income 3,512 (5,294 (1,782 | Equity in earnings of proprietary funds, net 5,705 (8,153 (2,448 | Investment and other income of consolidated investment products, net - 92,962 92,962 | Interest and dividend income of consolidated inves",
+   "sha256": "5b7d03e5518149aeac0a1af637c18f5ca733fcb3a7a7b7dacae6133250d5c631"
+  },
+  {
+   "evidence_id": "ev-5bc268c526",
+   "accession": "0000950170-24-036394",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231.htm",
+   "filed": "2024-03-26",
+   "section": "10-K table block 105",
+   "locator": "slgd-20231231.htm#block=105;char=66688",
+   "text": "Year Ended | December 31, | 2023 2022 | Cash flows from operating activities: | Net income (loss) 380 ( 8,851 | Adjustments to reconcile net income (loss) to net cash used in operating activities: | Depreciation and amortization 326 622 | (Gain) loss on disposal of discontinued operations ( 4,565 155 | Stock-based compensation 65 130 | Impairment of inventories - 461 | Impairment of long-lived assets 1,471 5,172 | Change in operating assets and liabilities: | Accounts receivable 1,423 1,786 | Inventories 967 194 | Prepaid expenses and other assets 1 82 | Income taxes receivable 239 81 | Accounts payable, accrued expenses, and other liabilities ( 1,168 ( 1,681 | Total adjustments to net income (loss) ( 1,241 7,002 | Net cash used in operating activities ( 861 ( 1,849 | Cash flows from investing activities: | Purchase of software - ( 142 | Proceeds from sale of discontinued operations 8,243 480 | Net cash provided by investing activities 8,243 338 | Cash flows from financing activities: | Proceeds from term loans 250 - | Repayments on term loans ( 1,250 ( 2,000 | Proceeds from revolving credit facility 2,795 25,816 | Repayments of revolving credit facility ( 5,299 ( 23,526 | Net cash (used in) provided by financing activities ( 3,504 290 | Net increase (decrease) in cash and restricted cash 3,878 ( 1,221 | Cash and restricted cash, beginning of period 49 1,270 | Cash and restricted cash, end of period 3,927 49 | Supplemental disclosures: | Cash paid during the period for intere",
+   "sha256": "f73ca22d603605d7878b340b3f897c8f1294d7792ed7dfdf64c2b2bb06121f35"
+  },
+  {
+   "evidence_id": "ev-b626e5fce0",
+   "accession": "0000950170-25-020010",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025020010/slgdd-20250207.htm",
+   "filed": "2025-02-13",
+   "section": "8-K text block 12",
+   "locator": "slgdd-20250207.htm#block=12;char=3991",
+   "text": "With this restatement, the assets and liabilities of the consolidated funds will now be presented on the Company\u2019s consolidated statements of financial condition. Additionally, an amount that represents the Company\u2019s clients\u2019 interests in these consolidated proprietary funds will be presented as redeemable noncontrolling interests on the Company\u2019s consolidated statements of financial condition. The investment income (losses), other income (losses) and the expenses of the consolidated investment products will be presented within the Company\u2019s consolidated statements of operations. Additionally, an amount that represents the net income attributable to redeemable noncontrolling interests as well as the net income (loss) attributable to Horizon Kinetics Holding Corporation will be presented on the Company\u2019s consolidated statement of operations.",
+   "sha256": "5b7d03e5518149aeac0a1af637c18f5ca733fcb3a7a7b7dacae6133250d5c631"
+  },
+  {
+   "evidence_id": "ev-3b03dc417d",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 163",
+   "locator": "slgdd-20241231.htm#block=163;char=111512",
+   "text": "Restatement of Prior Period Financial Statements and Information The Company has determined certain proprietary funds should be consolidated pursuant to ASC 810, Consolidation , as a result of our evaluation of these funds following the variable interest entity (\u201cVIE\u201d) model. With this restatement, the assets and liabilities of the consolidated funds are now presented on the Company\u2019s consolidated balance sheet. Additionally, an amount that represents client interests in these consolidated funds is presented as the redeemable noncontrolling interests on the Company\u2019s consolidated balance sheet. The investment income (losses), other income (losses) and the expenses of the consolidated investment products are 29 now presented within the Company\u2019s statement of operations.",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-f7e77761bc",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 164",
+   "locator": "slgdd-20241231.htm#block=164;char=112292",
+   "text": "Additionally, an amount that represents the net income attributable to redeemable noncontrolling interests as well as the net income (loss) attributable to Horizon Kinetics Holding Corporation is also presented on the Company\u2019s statement of operations. The following presents a reconciliation of the impacted financial statement line items as previously presented as of December 31, 2023 and for the year then ended. The previously presented amounts were reflected in the financial statements of Horizon Kinetics LLC and Subsidiaries (a private company), which were included as Exhibit 99.1 within a Current Report on Form 8-K with the SEC on August 7, 2024. These amounts are labeled as \u201cAs previously presented\u201d in the tables below. The amounts labeled \u201cRestatement Adjustments\u201d represent the effects of this restatement due to the consolidation of certain proprietary funds.",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-dea5bcdcf3",
+   "accession": "0000950170-24-036394",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017024036394/slgd-20231231.htm",
+   "filed": "2024-03-26",
+   "section": "10-K text block 5",
+   "locator": "slgd-20231231.htm#block=5;char=1315",
+   "text": "Yes \u2612 No \u2610 Indicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files). Yes \u2612 No \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2610 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b).",
+   "sha256": "f73ca22d603605d7878b340b3f897c8f1294d7792ed7dfdf64c2b2bb06121f35"
+  },
+  {
+   "evidence_id": "ev-2d9f93e453",
+   "accession": "0000950170-25-020010",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025020010/slgdd-20250207.htm",
+   "filed": "2025-02-13",
+   "section": "8-K text block 10",
+   "locator": "slgdd-20250207.htm#block=10;char=2388",
+   "text": "However, the Company does not expect that this change will have any impact on the Company\u2019s cash and cash equivalents, total shareholders\u2019 equity, or the net income (loss) attributable to Horizon Kinetics Holding Corporation. Additionally the Company\u2019s previously issued unaudited consolidated financial statements as of and for the three, six and nine months ended, March 31, June 30 and September 30, 2024 and 2023, respectively, contained within Exhibit 99.2 to the Company\u2019s Current Report on Form 8-K filed on August 7, 2024, Exhibit 99.1 to the Company\u2019s Current Report on Form 8-K filed on August 28, 2024, and the Company\u2019s Quarterly Report on Form 10-Q filed on November 12, 2024 should no longer be relied upon.",
+   "sha256": "5b7d03e5518149aeac0a1af637c18f5ca733fcb3a7a7b7dacae6133250d5c631"
+  },
+  {
+   "evidence_id": "ev-5e60195de7",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 5",
+   "locator": "slgdd-20241231.htm#block=5;char=1328",
+   "text": "Yes \u2612 No \u2610 Indicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files). Yes \u2612 No \u2610 If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. \u2612 Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant\u2019s executive officers during the relevant recovery period pursuant to \u00a7240.10D-1(b).",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  },
+  {
+   "evidence_id": "ev-aac1faf36d",
+   "accession": "0000950170-25-047560",
+   "url": "https://www.sec.gov/Archives/edgar/data/88000/000095017025047560/slgdd-20241231.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 143",
+   "locator": "slgdd-20241231.htm#block=143;char=100481",
+   "text": "In our opinion, , the financial statements present fairly, in all material respects, the financial position of the Company as of December 31, 2024 and 2023, and the results of its operations and its cash flows for each of the two years in the period ended December 31, 2024, in conformity with accounting principles generally accepted in the United States of America. Explanatory Paragraph \u2013 Restatement of Previously Issued Financial Statements As discussed in Note 2 to the financial statements, the Company has restated its financial statements as of December 31, 2023 and for the year then ended to correct certain misstatements. Basis for Opinion These financial statements are the responsibility of the Company's management. Our responsibility is to express an opinion on the Company's financial statements based on our audits.",
+   "sha256": "222c0b2df57684881fa0b60bedf6a2f97381417fb7b6b77b40c555dee0e7818d"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 15
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-01-01",
+      "end": "2023-12-31"
+     },
+     "selected": [
+      "0000950170-24-036394 10-K 2024-03-26",
+      "0000950170-25-047560 10-K 2025-03-31"
+     ],
+     "excluded_count": 125,
+     "excluded_sample": [
+      [
+       "0001193125-26-458442",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-349320",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-24-036394",
+     "10-K",
+     "2024-03-26",
+     "source of compared fact"
+    ],
+    [
+     "0000950170-25-020010",
+     "8-K",
+     "2025-02-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-047560",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-15aed72597",
+     "score": 45,
+     "accession": "0000950170-25-047560",
+     "block": 152,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-89ddb8dc29",
+     "score": 30,
+     "accession": "0000950170-25-047560",
+     "block": 165,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-17c4921311",
+     "score": 21,
+     "accession": "0000950170-25-047560",
+     "block": 156,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d4500d4e51",
+     "score": 20,
+     "accession": "0000950170-25-020010",
+     "block": 16,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-5bc268c526",
+     "score": 18,
+     "accession": "0000950170-24-036394",
+     "block": 105,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b626e5fce0",
+     "score": 15,
+     "accession": "0000950170-25-020010",
+     "block": 12,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3b03dc417d",
+     "score": 10,
+     "accession": "0000950170-25-047560",
+     "block": 163,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f7e77761bc",
+     "score": 8,
+     "accession": "0000950170-25-047560",
+     "block": 164,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dea5bcdcf3",
+     "score": 5,
+     "accession": "0000950170-24-036394",
+     "block": 5,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2d9f93e453",
+     "score": 5,
+     "accession": "0000950170-25-020010",
+     "block": 10,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-5e60195de7",
+     "score": 5,
+     "accession": "0000950170-25-047560",
+     "block": 5,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-aac1faf36d",
+     "score": 4,
+     "accession": "0000950170-25-047560",
+     "block": 143,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 9
+ }
+}

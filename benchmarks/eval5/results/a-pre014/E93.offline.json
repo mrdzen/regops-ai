@@ -1,0 +1,915 @@
+{
+ "report": {
+  "case_id": "E93",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:13+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E93:0001477932-24-007130->0001477932-25-008185",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ]
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E93:0001477932-24-007130->0001477932-25-008185",
+   "case_id": "E93",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000728385",
+    "entity": "BIRCHTECH CORP.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-9188549",
+    "raw_value": "-9188549",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-24-007130",
+     "form": "10-Q",
+     "filed": "2024-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793224007130/meec_10q_htm.xml",
+     "locator": "xbrl:meec_10q_htm.xml#fid_1071",
+     "sha256": "c52aa8f9643686f646f5917f0e4f05786a3e5404708941bd602a1a23eb437619",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000728385",
+    "entity": "BIRCHTECH CORP.",
+    "concept": "us-gaap:ProfitLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-9459335",
+    "raw_value": "-9459335",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001477932-25-008185",
+     "form": "10-Q",
+     "filed": "2025-11-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q_htm.xml",
+     "locator": "xbrl:meec_10q_htm.xml#fid_3797",
+     "sha256": "188379098196256ea42face043c1f046f18b0e738e02f42fe8d96c55175e6979",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-270786",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000728385",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9188549",
+   "raw_value": "-9188549",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007130",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000728385.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-24-007130:None",
+    "sha256": "2958004bd428de8eedb8d714ab42a5f5cd14a243392b494942906ec0730a5198",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-9459335",
+   "raw_value": "-9459335",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008185",
+    "form": "10-Q",
+    "filed": "2025-11-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000728385.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001477932-25-008185:None",
+    "sha256": "2958004bd428de8eedb8d714ab42a5f5cd14a243392b494942906ec0730a5198",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9188549",
+   "raw_value": "-9188549",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-24-007130",
+    "form": "10-Q",
+    "filed": "2024-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793224007130/meec_10q_htm.xml",
+    "locator": "xbrl:meec_10q_htm.xml#fid_1071",
+    "sha256": "c52aa8f9643686f646f5917f0e4f05786a3e5404708941bd602a1a23eb437619",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9188549",
+   "raw_value": "-9188549",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-002237",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k_htm.xml",
+    "locator": "xbrl:meec_10k_htm.xml#fid_2787[srt:RestatementAxis=meec:ScenarioPreviouslyReportedQuarterlyMember]",
+    "sha256": "777cdc584d48d607b020d8ea18b4b366c68b57ffc1a99cdbedef4e86779fdd81",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-270786",
+   "raw_value": "-270786",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001477932-25-002237",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k_htm.xml",
+    "locator": "xbrl:meec_10k_htm.xml#fid_2757[srt:RestatementAxis=meec:RestatementAdjustmentQuarterlyMember]",
+    "sha256": "777cdc584d48d607b020d8ea18b4b366c68b57ffc1a99cdbedef4e86779fdd81",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9459335",
+   "raw_value": "-9459335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-002237",
+    "form": "10-K",
+    "filed": "2025-03-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k_htm.xml",
+    "locator": "xbrl:meec_10k_htm.xml#fid_2803[srt:RestatementAxis=meec:AsRestatedQuarterlyMember]",
+    "sha256": "777cdc584d48d607b020d8ea18b4b366c68b57ffc1a99cdbedef4e86779fdd81",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-9459335",
+   "raw_value": "-9459335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008185",
+    "form": "10-Q",
+    "filed": "2025-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q_htm.xml",
+    "locator": "xbrl:meec_10q_htm.xml#fid_3797",
+    "sha256": "188379098196256ea42face043c1f046f18b0e738e02f42fe8d96c55175e6979",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:PlanNameAxis": "meec:BasicMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9459549",
+   "raw_value": "-9459549",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008185",
+    "form": "10-Q",
+    "filed": "2025-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q_htm.xml",
+    "locator": "xbrl:meec_10q_htm.xml#fid_4089",
+    "sha256": "188379098196256ea42face043c1f046f18b0e738e02f42fe8d96c55175e6979",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:PlanNameAxis": "meec:DilutedMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9459549",
+   "raw_value": "-9459549",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008185",
+    "form": "10-Q",
+    "filed": "2025-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q_htm.xml",
+    "locator": "xbrl:meec_10q_htm.xml#fid_4091",
+    "sha256": "188379098196256ea42face043c1f046f18b0e738e02f42fe8d96c55175e6979",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000728385",
+   "entity": "BIRCHTECH CORP.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:FinancialInstrumentPerformanceStatusAxis": "meec:SegmentAndGeographicInformationMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-9459335",
+   "raw_value": "-9459335",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001477932-25-008185",
+    "form": "10-Q",
+    "filed": "2025-11-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q_htm.xml",
+    "locator": "xbrl:meec_10q_htm.xml#fid_1833",
+    "sha256": "188379098196256ea42face043c1f046f18b0e738e02f42fe8d96c55175e6979",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-a5fea5897d",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 286",
+   "locator": "meec_10k.htm#block=286;char=155532",
+   "text": "For the Year Ended December 31, 2024 For the Year Ended December 31, 2023 (as restated) | Product revenue 14,481,784 17,092,996 | License revenue 2,808,125 387,500 | Other revenue 116,276 144,874 | Revenues 17,406,185 17,625,370 | Cost of sales ( 10,305,076 ( 12,172,374 | Gross profit 7,101,109 5,452,996 | Operating expenses: | Impairment loss ( 43,000 ( 219,707 | Selling, general and administrative expenses (related party of $1,116,064 and $554,410) ( 14,216,377 ( 14,206,761 | Total operating expenses ( 14,259,377 ( 14,426,468 | Operating loss ( 7,158,268 ( 8,973,472 | Other income (expense) | Income from legal claims - 27,607,776 | Interest expense (related party of $245,724 and $1,360,623) ( 267,458 ( 1,362,401 | Loss on change in fair value of profit share and unsecured note ( 3,959,065 ( 11,209,677 | Interest income 293,524 79,301 | Total other (expense) income ( 3,932,999 15,114,999 | (Loss) income before provision for income taxes ( 11,091,267 6,141,527 | Income tax benefit (expense) 289,156 ( 473,213 | Net (loss) income ( 10,802,111 5,668,314 | Basic & Diluted (loss) income per share: | Basic net (loss) income per share ( 0.11 0.06 | Diluted net (loss) income per share ( 0.11 0.06 | Weighted average common shares outstanding: | Basic 95,290,548 94,171,695 | Diluted 95,290,548 97,452,397",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-3f1a0cac1f",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 309",
+   "locator": "meec_10k.htm#block=309;char=159841",
+   "text": "CONSOLIDATED STATEMENT OF OPERATIONS | FOR THE YEAR ENDED DECEMBER 31, 2023 | As previously reported Adjustment As restated | Revenue 17,940,370 ( 315,000 17,625,370 | Gross Profit 5,767,996 ( 315,000 5,452,996 | Operating (loss) income ( 8,658,472 ( 315,000 ( 8,973,472 | Interest income - 79,301 79,301 | Total other income 15,035,698 79,301 15,114,999 | Income (loss) before provision for income taxes 6,377,226 ( 235,699 6,141,527 | Net income (loss) 5,904,013 ( 235,699 5,668,314 | Net loss per common share - basic and diluted: 0.06 - 0.06",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-9578f11cb7",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 533",
+   "locator": "meec_10k.htm#block=533;char=252332",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS | FOR THE THREE MONTHS ENDED JUNE 30, 2024 FOR THE SIX MONTHS ENDED JUNE 30, 2024 | As previously reported Adjustment As restated As previously reported Adjustment As restated | Revenues 3,361,433 - 3,361,433 6,918,199 ( 315,000 6,603,199 | Gross profit 1,060,600 - 1,060,600 2,503,884 ( 315,000 2,188,884 | Operating loss ( 3,573,510 - ( 3,573,510 ( 5,657,002 ( 315,000 ( 5,972,002 | Interest income 109,787 12,408 122,195 145,303 31,524 176,827 | Total other income (expense) ( 2,585,466 12,408 ( 2,573,058 ( 3,060,965 31,524 ( 3,029,441 | Net loss before provision for income taxes ( 6,158,976 12,408 ( 6,146,568 ( 8,717,967 ( 283,476 ( 9,001,443 | Net loss ( 6,159,322 12,408 ( 6,146,914 ( 8,718,313 ( 283,476 ( 9,001,789 | Net loss per common share - basic and diluted: ( 0.07 - ( 0.07 ( 0.09 ( 0.01 ( 0.10",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-e02b5b597d",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 541",
+   "locator": "meec_10k.htm#block=541;char=252966",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS | FOR THE THREE MONTHS ENDED SEPTEMBER 30, 2024 FOR THE NINE MONTHS ENDED SEPTMEER 30, 2024 | As previously reported Adjustment As restated As previously reported Adjustment As restated | Revenues 5,236,990 - 5,236,990 12,155,189 ( 315,000 11,840,189 | Gross profit 1,594,919 - 1,594,919 4,098,803 ( 315,000 3,783,803 | Operating loss ( 1,107,431 - ( 1,107,431 ( 6,764,433 ( 315,000 ( 7,079,433 | Interest income 67,966 12,690 80,656 213,269 44,214 257,483 | Total other income (expense) 342,992 12,690 355,682 ( 2,717,973 44,214 ( 2,673,759 | Net loss before provision for income taxes ( 764,439 12,690 ( 751,749 ( 9,482,406 ( 270,786 ( 9,753,192 | Net loss ( 470,236 12,690 ( 457,546 ( 9,188,549 ( 270,786 ( 9,459,335 | Net loss per common share - basic and diluted: ( 0.00 - ( 0.00 ( 0.10 - ( 0.10",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-de21a8e113",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 526",
+   "locator": "meec_10k.htm#block=526;char=251719",
+   "text": "CONSOLIDATED STATEMENT OF OPERATIONS | FOR THE THREE MONTHS ENDED MARCH 31, 2024 | As previously reported Adjustment As restated | Revenue 3,556,766 ( 315,000 3,241,766 | Gross profit 1,443,284 ( 315,000 1,128,284 | Operating loss ( 2,083,492 ( 315,000 ( 2,398,492 | Other income 35,516 19,116 54,632 | Total other income (expense) ( 475,499 19,116 ( 456,383 | Loss before provision for income taxes ( 2,558,991 ( 295,884 ( 2,854,875 | Net loss ( 2,558,991 ( 295,884 ( 2,854,875 | Net loss per common share - basic and diluted: ( 0.03 - ( 0.03",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-7272bf0555",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 295",
+   "locator": "meec_10k.htm#block=295;char=155962",
+   "text": "For the year Ended December 31, 2024 For the year Ended December 31, 2023 (as restated) | Cash flows from operating activities | Net (loss) income ( 10,802,111 5,668,314 | Adjustments to reconcile net (loss) income to net cash provided by operating activities: | Stock-based compensation \u2013 amortization of prepaid services - 486,667 | Stock-based compensation 1,088,923 33,782 | Amortization of discount of notes payable 241,444 1,336,171 | Amortization of right to use assets 31,782 40,924 | Amortization of patent rights 204,600 205,534 | Depreciation expense 11,702 12,927 | Impairment loss 43,000 219,707 | Non-cash interest revenue ( 57,191 ( 79,301 | Loss on change in fair value of profit share 3,959,065 11,209,677 | Changes in operating assets and liabilities | Accounts receivable 1,310,421 859,396 | Inventory 173,351 195,967 | Prepaid expenses and other assets ( 16,004 88,772 | Accrued salaries 30,344 ( 58,542 | Accounts payable and accrued liabilities 144,547 ( 1,388,385 | Income tax payable ( 437,821 437,821 | Operating lease liability ( 31,219 ( 43,394 | Net cash (used in) provided by operating activities ( 4,105,167 19,226,037 | Cash flows used in investing activities | Purchase of property and equipment ( 809,432 - | Net cash used in investing activities ( 809,432 - | Cash flows from financing activities | Proceeds from exercise of stock options 17,500 209,500 | Repayment of secured notes payable ( 271,686 - | Repayment of unsecured notes payable ( 12,314,895 | Net cash ",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-212212b3a3",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 511",
+   "locator": "meec_10k.htm#block=511;char=250475",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS | FOR THE THREE MONTHS ENDED JUNE 30, 2023 FOR THE SIX MONTHS ENDED JUNE 30, 2023 | As previously reported Adjustment As restated As previously reported Adjustment As restated | Revenues 4,111,721 - 4,111,721 7,124,469 ( 315,000 6,809,469 | Interest income - 17,873 17,873 - 42,331 42,331 | Total costs and expenses 4,875,876 ( 17,873 4,858,003 9,315,819 ( 42,331 9,273,488 | Net loss before provision for income taxes ( 764,155 17,873 ( 746,282 ( 2,191,350 ( 272,669 ( 2,464,019 | Net loss ( 764,470 17,873 ( 746,597 ( 2,211,454 ( 272,669 ( 2,484,123 | Net loss per common share - basic and diluted: ( 0.01 - ( 0.01 ( 0.02 ( 0.01 ( 0.03",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-1a474479ef",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 518",
+   "locator": "meec_10k.htm#block=518;char=251096",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS | FOR THE THREE MONTHS ENDED SEPTEMBER 30, 2023 FOR THE NINE MONTHS ENDED SEPTEMBER 30, 2023 | As previously reported Adjustment As restated As previously reported Adjustment As restated | Revenues 6,747,256 - 6,747,256 13,871,725 ( 315,000 13,556,725 | Interest income - 18,278 18,278 - 60,609 60,609 | Total costs and expenses 7,574,758 ( 18,278 7,556,480 16,910,681 ( 60,609 16,850,072 | Net loss before provision for income taxes ( 827,502 18,278 ( 809,224 ( 3,038,956 ( 254,391 ( 3,293,347 | Net loss ( 827,502 18,278 ( 809,224 ( 3,038,956 ( 254,391 ( 3,293,347 | Net loss per common share - basic and diluted: ( 0.01 - ( 0.01 ( 0.03 - ( 0.03",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-e92dbdccd8",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K text block 223",
+   "locator": "meec_10k.htm#block=223;char=124734",
+   "text": "Loss on change in fair value of profit share liability were approximately $3,959,000 and $11,210,000 for the years ended December 31, 2024 and 2023, respectively. The change is primarily attributed to the modification of the terms of the profit share liability (see Note 8 to the consolidated financial statements). Net Income (Loss) For the year ended December 31, 2024, we had a net loss of approximately $10,802,000 compared to net income of approximately $5,668,000 (as restated) for the year ended December 31, 2023. Such change was primarily due to no income from legal claims in 2024 compared to $27,608,000 in 2023, offset by an increase in gross profit in 2024 compared to 2023, and a decrease in the loss on change in fair value of profit share recognized in 2024 compared to 2023.",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-d63a9e1c38",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 503",
+   "locator": "meec_10k.htm#block=503;char=249849",
+   "text": "CONSOLIDATED STATEMENT OF OPERATIONS | FOR THE THREE MONTHS ENDED MARCH 31, 2023 | As previously reported Adjustment As restated | Revenue 3,012,749 ( 315,000 2,697,749 | Interest income - 24,458 24,458 | Total costs and expenses 4,439,945 ( 24,458 4,415,487 | Loss before provision for income taxes ( 1,427,196 ( 290,542 ( 1,717,738 | Net loss ( 1,446,984 ( 290,542 ( 1,737,526 | Net loss per common share - basic and diluted: ( 0.02 - ( 0.02",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  },
+  {
+   "evidence_id": "ev-e83aeac0d2",
+   "accession": "0001477932-25-008185",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225008185/meec_10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q table block 35",
+   "locator": "meec_10q.htm#block=35;char=5133",
+   "text": "For the Nine Months Ended September 30, 2025 For the Nine Months Ended September 30, 2024 | Cash flows from operating activities | Net loss ( 2,433,124 ( 9,459,335 | Adjustments to reconcile net loss to net cash (used in) operating activities: | Stock-based compensation 99,596 1,040,625 | Amortization of discount of notes payable - 241,444 | Amortization of right to use assets 34,064 23,380 | Amortization of patent rights 153,450 153,450 | Depreciation expense 94,281 8,159 | Non-cash interest income ( 26,280 ( 44,214 | Loss on change in fair value of profit share 766,667 2,672,252 | Changes in operating assets and liabilities | Accounts receivable ( 1,781,278 617,815 | Deferred offering costs ( 207,500 - | Income tax receivable - ( 144,465 | Inventory 123,645 ( 91,248 | Prepaid expenses and other assets 67,956 ( 51,881 | Accrued salaries ( 12,507 563,742 | Accounts payable and accrued liabilities 1,488,022 1,568,918 | Income tax payable - ( 350,087 | Operating lease liability ( 31,452 ( 23,340 | Net cash used in operating activities ( 1,664,460 ( 3,274,785 | Cash flows used in investing activities | Purchase of property and equipment ( 23,395 ( 702,024 | Net cash used in investing activities ( 23,395 ( 702,024 | Cash flows used in financing activities | Repayment of unsecured notes payable ( 12,314,895 | Repayment of secured notes payable - ( 271,686 | Proceeds from exercise of stock options - 17,500 | Net cash used in financing activities - ( 12,569,081 | Net decrease in cas",
+   "sha256": "d56e2b567f6d7c44f9cd2eaf178ec848c161ba40685b0e996d7591e16ec65085"
+  },
+  {
+   "evidence_id": "ev-31943b793b",
+   "accession": "0001477932-25-002237",
+   "url": "https://www.sec.gov/Archives/edgar/data/728385/000147793225002237/meec_10k.htm",
+   "filed": "2025-03-31",
+   "section": "10-K table block 314",
+   "locator": "meec_10k.htm#block=314;char=160291",
+   "text": "CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS | FOR THE YEAR ENDED DECEMBER 31, 2023 | As previously reported Adjustment As restated | Cash flows from operating activities | Net income (loss) 5,904,013 ( 235,699 5,668,314 | Adjustments to reconcile net loss to net cash | Non-cash interest income - ( 79,301 ( 79,301 | Changes in operating assets and liabilities | Accounts receivable 544,396 315,000 859,396 | Net cash provided by operating activities 19,226,037 - 19,226,037",
+   "sha256": "9ebb692fa15d7c227f203a480efcb3e510f26df61878595c4e9e11cdf31efbd6"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 2,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001477932-24-007130 10-Q 2024-11-14",
+      "0001477932-25-002237 10-K 2025-03-31",
+      "0001477932-25-003808 10-Q 2025-05-15",
+      "0001477932-25-005905 10-Q 2025-08-14",
+      "0001477932-25-008185 10-Q 2025-11-13",
+      "0001477932-26-001835 10-K 2026-03-31"
+     ],
+     "excluded_count": 79,
+     "excluded_sample": [
+      [
+       "0001477932-26-006880",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001477932-26-004988",
+       "10-Q",
+       "2026-08-13",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001477932-24-007130",
+     "10-Q",
+     "2024-11-14",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-002237",
+     "10-K",
+     "2025-03-31",
+     "source of compared fact"
+    ],
+    [
+     "0001477932-25-002233",
+     "8-K",
+     "2025-03-31",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001477932-25-008185",
+     "10-Q",
+     "2025-11-13",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-a5fea5897d",
+     "score": 39,
+     "accession": "0001477932-25-002237",
+     "block": 286,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3f1a0cac1f",
+     "score": 25,
+     "accession": "0001477932-25-002237",
+     "block": 309,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9578f11cb7",
+     "score": 21,
+     "accession": "0001477932-25-002237",
+     "block": 533,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e02b5b597d",
+     "score": 21,
+     "accession": "0001477932-25-002237",
+     "block": 541,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-de21a8e113",
+     "score": 19,
+     "accession": "0001477932-25-002237",
+     "block": 526,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7272bf0555",
+     "score": 18,
+     "accession": "0001477932-25-002237",
+     "block": 295,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-212212b3a3",
+     "score": 17,
+     "accession": "0001477932-25-002237",
+     "block": 511,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1a474479ef",
+     "score": 17,
+     "accession": "0001477932-25-002237",
+     "block": 518,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e92dbdccd8",
+     "score": 15,
+     "accession": "0001477932-25-002237",
+     "block": 223,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d63a9e1c38",
+     "score": 15,
+     "accession": "0001477932-25-002237",
+     "block": 503,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e83aeac0d2",
+     "score": 15,
+     "accession": "0001477932-25-008185",
+     "block": 35,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-31943b793b",
+     "score": 14,
+     "accession": "0001477932-25-002237",
+     "block": 314,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

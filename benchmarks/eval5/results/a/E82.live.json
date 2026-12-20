@@ -1,0 +1,1183 @@
+{
+ "report": {
+  "case_id": "E82",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:33:33+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E82:0001823239-24-000118->0001823239-25-000034",
+  "confirming_evidence_ids": [
+   "ev-89b49e9651",
+   "ev-0638e8f5cc"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E82:0001823239-24-000118->0001823239-25-000034",
+   "case_id": "E82",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001823239",
+    "entity": "Maravai LifeSciences Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-118701000",
+    "raw_value": "-118701000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001823239-24-000118",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930_htm.xml",
+     "locator": "xbrl:mrvi-20240930_htm.xml#f-178",
+     "sha256": "31bb7dd0746b9058a15d7337e133bf4cae826b596f95f999c9579b23887ea035",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001823239",
+    "entity": "Maravai LifeSciences Holdings, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-118941000",
+    "raw_value": "-118941000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001823239-25-000034",
+     "form": "10-K",
+     "filed": "2025-03-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+     "locator": "xbrl:mrvi-20241231_htm.xml#f-2047",
+     "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-240000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001823239-25-000034"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-118701000",
+   "raw_value": "-118701000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001823239-24-000118:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-118941000",
+   "raw_value": "-118941000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001823239-25-000034:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-118941000",
+   "raw_value": "-118941000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001823239-25-000120:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-213127000",
+   "raw_value": "-213127000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001823239-24-000118:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-213555000",
+   "raw_value": "-213555000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001823239-25-000034:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-213555000",
+   "raw_value": "-213555000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001823239.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001823239-25-000120:None",
+    "sha256": "cc12d3891ab80d9f4c092feb1a27746ea170e6c052dd69eef1c0edc2132fac94",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-118701000",
+   "raw_value": "-118701000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930_htm.xml",
+    "locator": "xbrl:mrvi-20240930_htm.xml#f-178",
+    "sha256": "31bb7dd0746b9058a15d7337e133bf4cae826b596f95f999c9579b23887ea035",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-213127000",
+   "raw_value": "-213127000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930_htm.xml",
+    "locator": "xbrl:mrvi-20240930_htm.xml#f-170",
+    "sha256": "31bb7dd0746b9058a15d7337e133bf4cae826b596f95f999c9579b23887ea035",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -213127000 includes noncontrolling interest -94426000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-118701000",
+   "raw_value": "-118701000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930_htm.xml",
+    "locator": "xbrl:mrvi-20240930_htm.xml#f-264",
+    "sha256": "31bb7dd0746b9058a15d7337e133bf4cae826b596f95f999c9579b23887ea035",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-94426000",
+   "raw_value": "-94426000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-24-000118",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930_htm.xml",
+    "locator": "xbrl:mrvi-20240930_htm.xml#f-265",
+    "sha256": "31bb7dd0746b9058a15d7337e133bf4cae826b596f95f999c9579b23887ea035",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-118701000",
+   "raw_value": "-118701000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2045[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-240000",
+   "raw_value": "-240000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2046[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-118941000",
+   "raw_value": "-118941000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2047",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-213127000",
+   "raw_value": "-213127000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2039[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -213127000 includes noncontrolling interest -94426000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-428000",
+   "raw_value": "-428000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2040[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -428000 includes noncontrolling interest -188000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-213555000",
+   "raw_value": "-213555000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000034",
+    "form": "10-K",
+    "filed": "2025-03-18",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231_htm.xml",
+    "locator": "xbrl:mrvi-20241231_htm.xml#f-2041",
+    "sha256": "5c199f1b4664284a589eb10626d638ed0f083e3971f1054eafe533e379d2576f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -213555000 includes noncontrolling interest -94614000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-118941000",
+   "raw_value": "-118941000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930_htm.xml",
+    "locator": "xbrl:mrvi-20250930_htm.xml#f-179",
+    "sha256": "1f3ea6c4168408a2db590faac381553ae55f74ba76acc332b04abc8d77d3d543",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-213555000",
+   "raw_value": "-213555000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930_htm.xml",
+    "locator": "xbrl:mrvi-20250930_htm.xml#f-171",
+    "sha256": "1f3ea6c4168408a2db590faac381553ae55f74ba76acc332b04abc8d77d3d543",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -213555000 includes noncontrolling interest -94614000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-118941000",
+   "raw_value": "-118941000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930_htm.xml",
+    "locator": "xbrl:mrvi-20250930_htm.xml#f-340",
+    "sha256": "1f3ea6c4168408a2db590faac381553ae55f74ba76acc332b04abc8d77d3d543",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001823239",
+   "entity": "Maravai LifeSciences Holdings, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:NoncontrollingInterestMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-94614000",
+   "raw_value": "-94614000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001823239-25-000120",
+    "form": "10-Q",
+    "filed": "2025-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930_htm.xml",
+    "locator": "xbrl:mrvi-20250930_htm.xml#f-341",
+    "sha256": "1f3ea6c4168408a2db590faac381553ae55f74ba76acc332b04abc8d77d3d543",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-b40ba3ae9f",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 762",
+   "locator": "mrvi-20241231.htm#block=762;char=504226",
+   "text": "Three Months Ended June 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 73,400 ( 3,977 ) 69,423 | Operating expenses: | Cost of revenue 38,271 311 38,582 | Selling, general and administrative 40,556 \u2014 40,556 | Research and development 5,284 ( 360 ) 4,924 | Change in estimated fair value of contingent consideration ( 1,195 ) \u2014 ( 1,195 ) | Restructuring ( 4 ) \u2014 ( 4 ) | Total operating expenses 82,912 ( 49 ) 82,863 | Loss from operations ( 9,512 ) ( 3,928 ) ( 13,440 ) | Other income (expense): | Interest expense ( 11,939 ) \u2014 ( 11,939 ) | Interest income 7,086 \u2014 7,086 | Other expense ( 2,562 ) \u2014 ( 2,562 ) | Loss before income taxes ( 16,927 ) ( 3,928 ) ( 20,855 ) | Income tax benefit ( 2,435 ) \u2014 ( 2,435 ) | Net loss ( 14,492 ) ( 3,928 ) ( 18,420 ) | Net loss attributable to non-controlling interests ( 6,907 ) ( 1,724 ) ( 8,631 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 7,585 ) ( 2,204 ) ( 9,789 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.05 ) ( 0.02 ) ( 0.07 ) | Weighted average number of Class A common shares outstanding, basic and diluted 135,842 \u2014 135,842",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-6bc1fffcf9",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 764",
+   "locator": "mrvi-20241231.htm#block=764;char=504260",
+   "text": "Six Months Ended June 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 137,579 ( 3,977 ) 133,602 | Operating expenses: | Cost of revenue 76,606 311 76,917 | Selling, general and administrative 81,441 \u2014 81,441 | Research and development 10,316 ( 360 ) 9,956 | Change in estimated fair value of contingent consideration ( 1,195 ) \u2014 ( 1,195 ) | Restructuring ( 1,216 ) \u2014 ( 1,216 ) | Total operating expenses 165,952 ( 49 ) 165,903 | Loss from operations ( 28,373 ) ( 3,928 ) ( 32,301 ) | Other income (expense): | Interest expense ( 22,803 ) \u2014 ( 22,803 ) | Interest income 14,296 \u2014 14,296 | Other expense ( 2,456 ) \u2014 ( 2,456 ) | Loss before income taxes ( 39,336 ) ( 3,928 ) ( 43,264 ) | Income tax benefit ( 2,164 ) \u2014 ( 2,164 ) | Net loss ( 37,172 ) ( 3,928 ) ( 41,100 ) | Net loss attributable to non-controlling interests ( 17,509 ) ( 1,724 ) ( 19,233 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 19,663 ) ( 2,204 ) ( 21,867 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.15 ) ( 0.01 ) ( 0.16 ) | Weighted average number of Class A common shares outstanding, basic and diluted 134,088 \u2014 134,088",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-89b49e9651",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 770",
+   "locator": "mrvi-20241231.htm#block=770;char=505075",
+   "text": "Three Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 65,200 3,825 69,025 | Operating expenses: | Cost of revenue 36,826 ( 35 ) 36,791 | Selling, general and administrative 39,087 \u2014 39,087 | Research and development 4,344 360 4,704 | Change in estimated fair value of contingent consideration ( 178 ) \u2014 ( 178 ) | Goodwill impairment 154,239 \u2014 154,239 | Restructuring ( 4 ) \u2014 ( 4 ) | Total operating expenses 234,314 325 234,639 | Loss from operations ( 169,114 ) 3,500 ( 165,614 ) | Other income (expense): | Interest expense ( 13,634 ) \u2014 ( 13,634 ) | Interest income 7,071 \u2014 7,071 | Change in payable to related parties pursuant to the Tax Receivable Agreement ( 39 ) \u2014 ( 39 ) | Other expense 72 \u2014 72 | Loss before income taxes ( 175,644 ) 3,500 ( 172,144 ) | Income tax benefit 311 \u2014 311 | Net loss ( 175,955 ) 3,500 ( 172,455 ) | Net loss attributable to non-controlling interests ( 76,917 ) 1,536 ( 75,381 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 99,038 ) 1,964 ( 97,074 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.70 ) 0.02 ( 0.68 ) | Weighted average number of Class A common shares outstanding, basic and diluted 141,555 \u2014 141,555",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-0638e8f5cc",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 772",
+   "locator": "mrvi-20241231.htm#block=772;char=505109",
+   "text": "Nine Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 202,779 ( 152 ) 202,627 | Operating expenses: | Cost of revenue 113,432 276 113,708 | Selling, general and administrative 120,528 \u2014 120,528 | Research and development 14,660 \u2014 14,660 | Change in estimated fair value of contingent consideration ( 1,373 ) \u2014 ( 1,373 ) | Goodwill impairment 154,239 \u2014 154,239 | Restructuring ( 1,220 ) \u2014 ( 1,220 ) | Total operating expenses 400,266 276 400,542 | Loss from operations ( 197,487 ) ( 428 ) ( 197,915 ) | Other income (expense): | Interest expense ( 36,437 ) \u2014 ( 36,437 ) | Interest income 21,367 \u2014 21,367 | Change in payable to related parties pursuant to the Tax Receivable Agreement ( 39 ) \u2014 ( 39 ) | Other expense ( 2,384 ) \u2014 ( 2,384 ) | Loss before income taxes ( 214,980 ) ( 428 ) ( 215,408 ) | Income tax benefit ( 1,853 ) \u2014 ( 1,853 ) | Net loss ( 213,127 ) ( 428 ) ( 213,555 ) | Net loss attributable to non-controlling interests ( 94,426 ) ( 188 ) ( 94,614 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 118,701 ) ( 240 ) ( 118,941 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.87 ) \u2014 ( 0.87 ) | Weighted average number of Class A common shares outstanding, basic and diluted 136,595 \u2014 136,595",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-dcfdf4e269",
+   "accession": "0001823239-25-000120",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 217",
+   "locator": "mrvi-20250930.htm#block=217;char=111348",
+   "text": "Other Income (Expense) Other income (expense) primarily consists of adjustments to the indemnification asset recorded in connection with the acquisition of MyChem, LLC (\u201cMyChem\u201d), which was completed in January 2022, and realized and unrealized gains and losses on foreign exchange transactions. Income Tax Expense (Benefit) As a result of our ownership of LLC Units, we are subject to U.S. federal, state and local income taxes with respect to our allocable share of any taxable income of Topco LLC and will be taxed at the prevailing corporate tax rates. Non-Controlling Interests Non-controlling interests represent the portion of profit or loss, net assets and comprehensive income or loss of our consolidated subsidiaries that is not allocable to the Company based on our percentage of ownership of such entities.",
+   "sha256": "32375dc494d00736060dcb708fb03dafc1b55fb5b75727a93a9161b2cf18af3f"
+  },
+  {
+   "evidence_id": "ev-dd5d506224",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 521",
+   "locator": "mrvi-20241231.htm#block=521;char=371495",
+   "text": "Year Ended December 31, | 2024 2023 2022 | Operating activities: | Net (loss) income ( 259,622 ) ( 138,375 ) 490,663 | Adjustments to reconcile net (loss) income to net cash provided by operating activities: | Depreciation 20,852 12,898 7,566 | Amortization of intangible assets 27,531 27,356 24,269 | Amortization of operating lease right-of-use assets 8,482 8,527 6,268 | Amortization of deferred financing costs 2,896 2,929 2,788 | Stock-based compensation expense 49,415 34,588 18,670 | Loss on extinguishment of debt 3,187 \u2014 208 | Deferred income taxes 11 754,942 42,318 | Change in estimated fair value of contingent consideration ( 2,003 ) ( 3,286 ) ( 7,800 ) | Goodwill impairment 166,151 \u2014 \u2014 | Revaluation of liabilities under the Tax Receivable Agreement 40 ( 668,886 ) 4,102 | Acquisition related tax adjustment 2,306 1,293 349 | Other 833 ( 3,606 ) ( 8,342 ) | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 14,359 84,395 ( 22,272 ) | Inventory 377 649 9,459 | Prepaid expenses and other current and noncurrent assets 1,966 8,136 ( 35,900 ) | Accounts payable 723 5,284 ( 1,578 ) | Accrued expenses and other current liabilities ( 22,754 ) 15,108 8,503 | Deferred revenue ( 986 ) 250 ( 7,123 ) | Other long-term liabilities ( 6,299 ) ( 15,978 ) 3,829 | Net cash provided by operating activities 7,465 126,224 535,977 | Investing activities: | Cash paid for acquisition, net of cash acquired \u2014 ( 69,622 ) ( 238,969 ) | Acquisition deposit ( 300 ) \u2014",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-1d1a9df4aa",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K text block 422",
+   "locator": "mrvi-20241231.htm#block=422;char=314025",
+   "text": "There have been no changes to our position as of December 31, 2024. Other Income (Expense) Other income (expense) primarily consists of adjustments to the indemnification asset recorded in connection with the acquisition of MyChem, LLC, which was completed in January 2022. Income Tax Expense (Benefit) As a result of our ownership of LLC Units in Topco LLC, we are subject to U.S. federal, state and local income taxes with respect to our allocable share of any taxable income of Topco LLC and will be taxed at the prevailing corporate tax rates. In addition, we evaluate the realizability of our deferred tax assets on a quarterly basis and establish valuation allowances when it is more likely than not that all or a portion of a deferred tax asset may not be realized.",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-ed85429c4e",
+   "accession": "0001823239-25-000120",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000120/mrvi-20250930.htm",
+   "filed": "2025-11-07",
+   "section": "10-Q text block 164",
+   "locator": "mrvi-20250930.htm#block=164;char=76360",
+   "text": "As of September 30, 2025 and December 31, 2024, the Company had $ 0.4 million and $ 3.6 million, respectively, of unrecognized tax benefits, all of which would affect the effective tax rate if recognized. The Company does not expect to recognize a material change to unrecognized tax benefits in the next twelve months. The Company recognizes interest related to uncertain tax benefits as a component of income tax expense (benefit), which was immaterial during each of the three and nine months ended September 30, 2025 and 2024. Tax Distributions to Topco LLC\u2019s Owners The LLC Operating Agreement has numerous provisions related to allocations of income and loss, as well as timing and amounts of distributions to its unit holders. This agreement also includes a provision requiring cash distributions enabling its owners to pay their taxes on income passing through from Topco LLC.",
+   "sha256": "32375dc494d00736060dcb708fb03dafc1b55fb5b75727a93a9161b2cf18af3f"
+  },
+  {
+   "evidence_id": "ev-db6ea80ca7",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K text block 758",
+   "locator": "mrvi-20241231.htm#block=758;char=502746",
+   "text": "Quarterly Financial Information (Unaudited) The Company identified an error during the year-end financial close process with respect to revenue recognition associated with a single shipment that resulted in approximately $ 3.9 million in revenue being recorded in the final week of the second quarter of 2024 upon shipment when it should have been recorded in the first week of the third quarter of 2024 upon receipt by the customer. As a result, the Company has restated the interim financial statements for the second and third quarters of 2024 associated with the abovementioned shipment. Relevant restated financial information is included in this Annual Report on Form 10-K in the tables that follow. As part of the restatement, the Company also recorded other immaterial adjustments to correct the misstatements for the impacted periods.",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-b93ea62cd0",
+   "accession": "0001823239-24-000118",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 40",
+   "locator": "mrvi-20240930.htm#block=40;char=12221",
+   "text": "Nine Months Ended September 30, | 2024 2023 | Operating activities: | Net loss ( 213,127 ) ( 28,393 ) | Adjustments to reconcile net loss to net cash provided by operating activities: | Depreciation 15,386 8,966 | Amortization of intangible assets 20,629 20,487 | Amortization of operating lease right-of-use assets 6,324 6,348 | Amortization of deferred financing costs 2,238 2,186 | Stock-based compensation expense 38,870 25,246 | Deferred income taxes \u2014 ( 9,808 ) | Change in estimated fair value of contingent consideration ( 1,373 ) 69 | Goodwill impairment 154,239 \u2014 | Revaluation of liabilities under the Tax Receivable Agreement 39 2,342 | Other 1,478 ( 4,474 ) | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 25,704 93,180 | Inventory 50 2,833 | Prepaid expenses and other current and noncurrent assets 970 1,761 | Accounts payable ( 1,531 ) 3,625 | Accrued expenses and other current liabilities ( 21,118 ) 8,962 | Deferred revenue ( 1,526 ) ( 558 ) | Other long-term liabilities ( 5,149 ) ( 14,338 ) | Net cash provided by operating activities 22,103 118,434 | Investing activities: | Cash paid for acquisition of a business, net of cash acquired \u2014 ( 69,622 ) | Purchases of property and equipment ( 23,809 ) ( 48,754 ) | Proceeds from government assistance allocated to property and equipment 5,424 8,969 | Purchase of technology ( 1,000 ) \u2014 | Net cash used in investing activities ( 19,385 ) ( 109,407 ) | Financing activities: | Distributions ",
+   "sha256": "fb83b897a64096af88f6338e0e6342a699d392c6e94e12623008ab8b64eed146"
+  },
+  {
+   "evidence_id": "ev-6ab99ed2ff",
+   "accession": "0001823239-24-000118",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323924000118/mrvi-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q text block 224",
+   "locator": "mrvi-20240930.htm#block=224;char=116994",
+   "text": "The increase was further driven by a $1.0 million adjustment to the indemnification asset recorded in connection with the acquisition of MyChem. These increases were offset by the change in payable to related parties pursuant to the Tax Receivable Agreement of $2.3 million in the prior year as a result of changes in our estimated state income tax apportionment and a corresponding change in our estimated state income tax rate, and a $1.1 million increase in interest income earned on our cash and cash equivalent balances, which included short-term investments in money market funds.",
+   "sha256": "fb83b897a64096af88f6338e0e6342a699d392c6e94e12623008ab8b64eed146"
+  },
+  {
+   "evidence_id": "ev-d5d5d24106",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K text block 410",
+   "locator": "mrvi-20241231.htm#block=410;char=304519",
+   "text": "How We Assess Our Business We consider a variety of financial and operating measures in assessing the performance of our business. The key measures we use to determine how our business is performing are revenue and Adjusted EBITDA. Adjusted EBITDA is a non-GAAP financial performance measure that we define as net (loss) income adjusted for interest, provision for income taxes, depreciation, amortization and stock-based compensation expenses. Adjusted EBITDA reflects further adjustments to eliminate the impact of certain items, including certain non-cash and other items, that we do not consider representative of our ongoing operating performance. 62 Table of Contents Management uses Adjusted EBITDA to evaluate the financial performance of our business and the effectiveness of our business strategies.",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 14
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001823239-24-000118 10-Q 2024-11-12",
+      "0001823239-25-000034 10-K 2025-03-18",
+      "0001823239-25-000063 10-Q 2025-05-12",
+      "0001823239-25-000107 10-Q 2025-08-11",
+      "0001823239-25-000120 10-Q 2025-11-07",
+      "0001823239-26-000011 10-K 2026-02-26"
+     ],
+     "excluded_count": 18,
+     "excluded_sample": [
+      [
+       "0001823239-26-000068",
+       "10-Q",
+       "2026-11-05",
+       "filed after as_of"
+      ],
+      [
+       "0001823239-26-000059",
+       "10-Q",
+       "2026-08-07",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001823239-24-000118",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001823239-25-000034",
+     "10-K",
+     "2025-03-18",
+     "source of compared fact"
+    ],
+    [
+     "0001823239-25-000033",
+     "8-K",
+     "2025-03-18",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001823239-25-000120",
+     "10-Q",
+     "2025-11-07",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-b40ba3ae9f",
+     "score": 21,
+     "accession": "0001823239-25-000034",
+     "block": 762,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6bc1fffcf9",
+     "score": 21,
+     "accession": "0001823239-25-000034",
+     "block": 764,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-89b49e9651",
+     "score": 21,
+     "accession": "0001823239-25-000034",
+     "block": 770,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0638e8f5cc",
+     "score": 21,
+     "accession": "0001823239-25-000034",
+     "block": 772,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-dcfdf4e269",
+     "score": 19,
+     "accession": "0001823239-25-000120",
+     "block": 217,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-dd5d506224",
+     "score": 13,
+     "accession": "0001823239-25-000034",
+     "block": 521,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-1d1a9df4aa",
+     "score": 11,
+     "accession": "0001823239-25-000034",
+     "block": 422,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-ed85429c4e",
+     "score": 9,
+     "accession": "0001823239-25-000120",
+     "block": 164,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-db6ea80ca7",
+     "score": 8,
+     "accession": "0001823239-25-000034",
+     "block": 758,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-b93ea62cd0",
+     "score": 7,
+     "accession": "0001823239-24-000118",
+     "block": 40,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6ab99ed2ff",
+     "score": 7,
+     "accession": "0001823239-24-000118",
+     "block": 224,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d5d5d24106",
+     "score": 7,
+     "accession": "0001823239-25-000034",
+     "block": 410,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E82": 13
+  },
+  "total": 1889
+ },
+ "sec_requests_this_run": {
+  "network": 13,
+  "cache_hit": 5
+ }
+}

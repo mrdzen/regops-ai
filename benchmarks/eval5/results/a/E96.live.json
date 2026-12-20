@@ -1,0 +1,1221 @@
+{
+ "report": {
+  "case_id": "E96",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:35:25+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E96:0002001184-24-000035->0002001184-25-000070",
+  "confirming_evidence_ids": [
+   "ev-69f5e5185c",
+   "ev-85eba5d7a6",
+   "ev-1571ba8255"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E96:0002001184-24-000035->0002001184-25-000070",
+   "case_id": "E96",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0002001184",
+    "entity": "PACS Group, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "38228000",
+    "raw_value": "38228000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0002001184-24-000035",
+     "form": "10-Q",
+     "filed": "2024-08-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118424000035/pacs-20240630_htm.xml",
+     "locator": "xbrl:pacs-20240630_htm.xml#f-180",
+     "sha256": "5b5bbc43930244566d44165f9cd6c57a91ef8f2f604ec353a3c7905fd756b27f",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0002001184",
+    "entity": "PACS Group, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-06-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "2939000",
+    "raw_value": "2939000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0002001184-25-000070",
+     "form": "10-Q",
+     "filed": "2025-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+     "locator": "xbrl:pacs-20250630_htm.xml#f-177",
+     "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-35289000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0002001184-25-000070"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "38228000",
+   "raw_value": "38228000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-24-000035",
+    "form": "10-Q",
+    "filed": "2024-08-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0002001184-24-000035:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "2939000",
+   "raw_value": "2939000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0002001184-25-000068:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "2939000",
+   "raw_value": "2939000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0002001184-25-000070:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "38232000",
+   "raw_value": "38232000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-24-000035",
+    "form": "10-Q",
+    "filed": "2024-08-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0002001184-24-000035:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "2943000",
+   "raw_value": "2943000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0002001184-25-000068:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "2943000",
+   "raw_value": "2943000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001184.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0002001184-25-000070:None",
+    "sha256": "77597fed9b54196eeee5c1f44ae1f81d82f281002be93ea6dba96dedf54ebf2f",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38228000",
+   "raw_value": "38228000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-24-000035",
+    "form": "10-Q",
+    "filed": "2024-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118424000035/pacs-20240630_htm.xml",
+    "locator": "xbrl:pacs-20240630_htm.xml#f-180",
+    "sha256": "5b5bbc43930244566d44165f9cd6c57a91ef8f2f604ec353a3c7905fd756b27f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38232000",
+   "raw_value": "38232000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-24-000035",
+    "form": "10-Q",
+    "filed": "2024-08-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118424000035/pacs-20240630_htm.xml",
+    "locator": "xbrl:pacs-20240630_htm.xml#f-172",
+    "sha256": "5b5bbc43930244566d44165f9cd6c57a91ef8f2f604ec353a3c7905fd756b27f",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 38232000 includes noncontrolling interest 4000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2943000",
+   "raw_value": "2943000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-169",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 2943000 includes noncontrolling interest 4000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38228000",
+   "raw_value": "38228000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-656[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-35289000",
+   "raw_value": "-35289000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-657[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2939000",
+   "raw_value": "2939000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-177",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38232000",
+   "raw_value": "38232000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-650[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 38232000 includes noncontrolling interest 4000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-35289000",
+   "raw_value": "-35289000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-651[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementBusinessSegmentsAxis": "pacs:ReportableSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "2943000",
+   "raw_value": "2943000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000070",
+    "form": "10-Q",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630_htm.xml",
+    "locator": "xbrl:pacs-20250630_htm.xml#f-970",
+    "sha256": "ebf2e0989b34b5e1d51d2eef699f93bef73a003f1a6bcc208916a0f076642d6b",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38228000",
+   "raw_value": "38228000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1622[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-35289000",
+   "raw_value": "-35289000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1623[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2939000",
+   "raw_value": "2939000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1624",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "38232000",
+   "raw_value": "38232000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1616[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 38232000 includes noncontrolling interest 4000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-35289000",
+   "raw_value": "-35289000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1617[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0002001184",
+   "entity": "PACS Group, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-06-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2943000",
+   "raw_value": "2943000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0002001184-25-000068",
+    "form": "10-K",
+    "filed": "2025-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231_htm.xml",
+    "locator": "xbrl:pacs-20241231_htm.xml#f-1618",
+    "sha256": "6f7b8f328c789ee11b95f6d8eda0e7f0e82101a871933ee23dc626bbdf5600f9",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 2943000 includes noncontrolling interest 4000; it is not net income attributable to the parent"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c5788cc1c8",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 30",
+   "locator": "pacs-20250630.htm#block=30;char=9910",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | UNAUDITED CONDENSED CONSOLIDATED STATEMENTS OF INCOME (LOSS) AND COMPREHENSIVE INCOME (LOSS) | (dollars in thousands, except for share and per share values) | Three Months Ended June 30, Six Months Ended June 30, | 2025 2024 2025 2024 | (as restated) (as restated) | Revenue | Patient and resident service revenue 1,308,881 935,257 2,585,866 1,854,670 | Other revenues 355 448 520 871 | Total Revenue 1,309,236 935,705 2,586,386 1,855,541 | Operating Expenses | Cost of services 1,020,879 762,147 2,044,670 1,498,139 | Rent - cost of services 94,348 64,809 188,143 128,322 | General and administrative expense 100,332 136,674 199,051 183,580 | Depreciation and amortization 13,178 9,254 25,883 17,370 | Total Operating Expenses 1,228,737 972,884 2,457,747 1,827,411 | Operating income (loss) 80,499 ( 37,179 ) 128,639 28,130 | Other (Expense) Income | Interest expense ( 4,354 ) ( 9,915 ) ( 11,258 ) ( 26,011 ) | Gain on lease termination \u2014 \u2014 \u2014 8,046 | Other income (expense), net 2,467 ( 3,905 ) 3,961 ( 3,465 ) | Total Other Expense, Net ( 1,887 ) ( 13,820 ) ( 7,297 ) ( 21,430 ) | Income (loss) before provision for income taxes 78,612 ( 50,999 ) 121,342 6,700 | Provision (benefit) for income taxes 27,646 ( 19,123 ) 41,996 3,757 | Net Income (Loss) 50,966 ( 31,876 ) 79,346 2,943 | Less: | Net income (loss) attributable to noncontrolling interest 3 2 ( 89 ) 4 | Net Income (Loss) Attributable To PACS Group, Inc. 50,963 ( 31,878 ) 79,435 2,939 | Net Income (",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-69f5e5185c",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 45",
+   "locator": "pacs-20250630.htm#block=45;char=15432",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Three Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 981,398 ( 46,141 ) MPB 935,257 | Additional funding \u2014 \u2014 \u2014 | Other revenues 448 \u2014 448 | Total Revenue 981,846 ( 46,141 ) 935,705 | Operating Expenses | Cost of services 762,147 \u2014 762,147 | Rent - cost of services 65,833 ( 1,024 ) LEA 64,809 | General and administrative expense 144,380 ( 7,706 ) MPB 136,674 | Depreciation and amortization 8,776 478 LEA 9,254 | Total Operating Expenses 981,136 ( 8,252 ) 972,884 | Operating Income (Loss) 710 ( 37,889 ) ( 37,179 ) | Other (Expense) Income | Interest expense ( 9,187 ) ( 728 ) LEA ( 9,915 ) | Gain on lease termination \u2014 \u2014 \u2014 | Other expense, net ( 3,905 ) \u2014 ( 3,905 ) | Total Other Expense, net ( 13,092 ) ( 728 ) ( 13,820 ) | (Loss) income before provision for income taxes ( 12,382 ) ( 38,617 ) ( 50,999 ) | Benefit (provision) for income taxes 1,474 17,649 19,123 | Net (Loss) Income ( 10,908 ) ( 20,968 ) ( 31,876 ) | Less: | Net income attributable to noncontrolling interest 2 \u2014 2 | Net (loss) income attributable to PACS Group, Inc. ( 10,910 ) ( 20,968 ) ( 31,878 ) | Net (loss) income per share attributable to PACS Group, Inc. | Basic ( 0.07 ) ( 0.14 ) ( 0.21 ) | Dil",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-85eba5d7a6",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 47",
+   "locator": "pacs-20250630.htm#block=47;char=15624",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 1,915,696 ( 61,026 ) MPB 1,854,670 | Additional funding \u2014 \u2014 \u2014 | Other revenues 871 \u2014 871 | Total Revenue 1,916,567 ( 61,026 ) 1,855,541 | Operating Expenses | Cost of services 1,498,139 \u2014 1,498,139 | Rent - cost of services 129,794 ( 1,472 ) LEA 128,322 | General and administrative expense 191,286 ( 7,706 ) MPB 183,580 | Depreciation and amortization 16,678 692 LEA 17,370 | Total Operating Expenses 1,835,897 ( 8,486 ) 1,827,411 | Operating Income (Loss) 80,670 ( 52,540 ) 28,130 | Other (Expense) Income | Interest expense ( 24,578 ) ( 1,433 ) LEA ( 26,011 ) | Gain on lease termination 8,046 \u2014 8,046 | Other expense, net ( 3,465 ) \u2014 ( 3,465 ) | Total Other Expense, net ( 19,997 ) ( 1,433 ) ( 21,430 ) | (Loss) income before provision for income taxes 60,673 ( 53,973 ) 6,700 | Benefit (provision) for income taxes ( 22,441 ) 18,684 ( 3,757 ) | Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939 | Net (loss) income per share attributable to PACS Group, Inc. | Basic 0.27 ( 0.25 ) 0.02 |",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-44e33634bb",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 818",
+   "locator": "pacs-20241231.htm#block=818;char=571821",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Three Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 981,398 ( 46,141 ) MPB 935,257 | Additional funding \u2014 \u2014 \u2014 | Other revenues 448 \u2014 448 | Total Revenue 981,846 ( 46,141 ) 935,705 | Operating Expenses | Cost of services 762,147 \u2014 762,147 | Rent - cost of services 65,833 ( 1,024 ) LEA 64,809 | General and administrative expense 144,380 ( 7,706 ) MPB 136,674 | Depreciation and amortization 8,776 478 LEA 9,254 | Total Operating Expenses 981,136 ( 8,252 ) 972,884 | Operating Income (Loss) 710 ( 37,889 ) ( 37,179 ) | Other (Expense) Income | Interest expense ( 9,187 ) ( 728 ) LEA ( 9,915 ) | Gain on lease termination \u2014 \u2014 \u2014 | Other expense, net ( 3,905 ) \u2014 ( 3,905 ) | Total Other Expense, net ( 13,092 ) ( 728 ) ( 13,820 ) | (Loss) income before provision for income taxes ( 12,382 ) ( 38,617 ) ( 50,999 ) | Benefit (provision) for income taxes 1,474 17,649 19,123 | Net (Loss) Income ( 10,908 ) ( 20,968 ) ( 31,876 ) | Less: | Net income attributable to noncontrolling interest 2 \u2014 2 | Net (loss) income attributable to PACS Group, Inc. ( 10,910 ) ( 20,968 ) ( 31,878 ) | Net (loss) income per share attributable to PACS Group, Inc. | Basic ( 0.07 ) ( 0.14 ) ( 0.21 ) | Dil",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-c8b5494904",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 820",
+   "locator": "pacs-20241231.htm#block=820;char=572003",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 1,915,696 ( 61,026 ) MPB 1,854,670 | Additional funding \u2014 \u2014 \u2014 | Other revenues 871 \u2014 871 | Total Revenue 1,916,567 ( 61,026 ) 1,855,541 | Operating Expenses | Cost of services 1,498,139 \u2014 1,498,139 | Rent - cost of services 129,794 ( 1,472 ) LEA 128,322 | General and administrative expense 191,286 ( 7,706 ) MPB 183,580 | Depreciation and amortization 16,678 692 LEA 17,370 | Total Operating Expenses 1,835,897 ( 8,486 ) 1,827,411 | Operating Income (Loss) 80,670 ( 52,540 ) 28,130 | Other (Expense) Income | Interest expense ( 24,578 ) ( 1,433 ) LEA ( 26,011 ) | Gain on lease termination 8,046 \u2014 8,046 | Other expense, net ( 3,465 ) \u2014 ( 3,465 ) | Total Other Expense, net ( 19,997 ) ( 1,433 ) ( 21,430 ) | (Loss) income before provision for income taxes 60,673 ( 53,973 ) 6,700 | Benefit (provision) for income taxes ( 22,441 ) 18,684 ( 3,757 ) | Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939 | Net (loss) income per share attributable to PACS Group, Inc. | Basic 0.27 ( 0.25 ) 0.02 |",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-66cae0c4ca",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 816",
+   "locator": "pacs-20241231.htm#block=816;char=571639",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME | (dollars in thousands, except for share and per share values) | Three Months Ended March 31, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 934,298 ( 14,885 ) MPB 919,413 | Additional funding \u2014 \u2014 \u2014 | Other revenues 423 \u2014 423 | Total Revenue 934,721 ( 14,885 ) 919,836 | Operating Expenses | Cost of services 735,992 \u2014 735,992 | Rent - cost of services 63,961 ( 448 ) LEA 63,513 | General and administrative expense 46,906 \u2014 46,906 | Depreciation and amortization 7,902 214 LEA 8,116 | Total Operating Expenses 854,761 ( 234 ) 854,527 | Operating Income 79,960 ( 14,651 ) 65,309 | Other (Expense) Income | Interest expense ( 15,391 ) ( 705 ) LEA ( 16,096 ) | Gain on lease termination 8,046 \u2014 8,046 | Other income, net 440 \u2014 440 | Total Other Expense, net ( 6,905 ) ( 705 ) ( 7,610 ) | Income before provision for income taxes 73,055 ( 15,356 ) 57,699 | Provision for income taxes ( 23,915 ) 1,035 ( 22,880 ) | Net Income 49,140 ( 14,321 ) 34,819 | Less: | Net income attributable to noncontrolling interest 2 \u2014 2 | Net income attributable to PACS Group, Inc. 49,138 ( 14,321 ) 34,817 | Net income per common share attributable to PACS Group, Inc. | Basic and diluted 0.38 ( 0.11 ) 0.27 | Weighted-average shares outstanding | Basic and diluted 128,723,386 \u2014 128,723,386 | Other ",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-c212d070fe",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 49",
+   "locator": "pacs-20250630.htm#block=49;char=15816",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF STOCKHOLDERS' EQUITY | (dollars in thousands, except for share and per share values) | Common Stock Additional Paid-In Capital Retained Earnings Noncontrolling Interest Accumulated Other Comprehensive Income Total | Shares Amount | Balance January 1, 2024 128,723,386 129 \u2014 95,997 5,600 \u2014 101,726 | Dividends on common stock ($ 0.1358 per share) \u2014 \u2014 \u2014 ( 17,474 ) \u2014 \u2014 ( 17,474 ) | Other comprehensive income \u2014 \u2014 \u2014 \u2014 \u2014 201 201 | Net income attributable to noncontrolling interest \u2014 \u2014 \u2014 \u2014 2 \u2014 2 | Net income attributable to PACS Group, Inc. (1) \u2014 \u2014 \u2014 49,138 \u2014 \u2014 49,138 | Restatement Adjustments: | Net income attributable to PACS Group, Inc. (1) \u2014 \u2014 \u2014 ( 14,321 ) \u2014 \u2014 ( 14,321 ) | Balance March 31, 2024 (as restated) 128,723,386 129 \u2014 113,340 5,602 201 119,272 | Contributions \u2014 \u2014 \u2014 \u2014 502 \u2014 502 | Issuance of common stock 21,428,572 21 414,136 \u2014 \u2014 \u2014 414,157 | Employee stock-based compensation 3,847,652 4 90,932 \u2014 \u2014 \u2014 90,936 | Tax withholdings related to net share settlement of equity awards ( 1,599,877 ) ( 2 ) ( 33,596 ) \u2014 \u2014 \u2014 ( 33,598 ) | Dividends on common stock ($ 0.1066 per share) \u2014 \u2014 \u2014 ( 16,247 ) \u2014 \u2014 ( 16,247 ) | Other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 201 ) ( 201 ) | Net income attributable to noncontrolling interest \u2014 \u2014 \u2014 \u2014 2 \u2014 2 | Net loss attributable to PACS Group, Inc. (2) \u2014 \u2014 \u2014 ( 10,910 ) \u2014 \u2014 ( 10,910 ) | Restatement Adjustments: | Net loss attributable to PACS Group, Inc. (2) \u2014 \u2014 ",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-fcdbc3467f",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 822",
+   "locator": "pacs-20241231.htm#block=822;char=572185",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF STOCKHOLDERS' EQUITY | (dollars in thousands, except for share and per share values) | Common Stock Additional Paid-In Capital Retained Earnings Noncontrolling Interest Accumulated Other Comprehensive Income Total | Shares Amount | Balance January 1, 2024 128,723,386 129 \u2014 95,997 5,600 \u2014 101,726 | Dividends on common stock ($ 0.1358 per share) \u2014 \u2014 \u2014 ( 17,474 ) \u2014 \u2014 ( 17,474 ) | Other comprehensive income \u2014 \u2014 \u2014 \u2014 \u2014 201 201 | Net income attributable to noncontrolling interest \u2014 \u2014 \u2014 \u2014 2 \u2014 2 | Net income attributable to PACS Group, Inc. (1) \u2014 \u2014 \u2014 49,138 \u2014 \u2014 49,138 | Restatement Adjustments: | Net income attributable to PACS Group, Inc. (1) \u2014 \u2014 \u2014 ( 14,321 ) \u2014 \u2014 ( 14,321 ) | Balance March 31, 2024 (as restated) 128,723,386 129 \u2014 113,340 5,602 201 119,272 | Contributions \u2014 \u2014 \u2014 \u2014 502 \u2014 502 | Issuance of common stock 21,428,572 21 414,136 \u2014 \u2014 \u2014 414,157 | Employee stock-based compensation 3,847,652 4 90,932 \u2014 \u2014 \u2014 90,936 | Tax withholdings related to net share settlement of equity awards ( 1,599,877 ) ( 2 ) ( 33,596 ) \u2014 \u2014 \u2014 ( 33,598 ) | Dividends on common stock ($ 0.1066 per share) \u2014 \u2014 \u2014 ( 16,247 ) \u2014 \u2014 ( 16,247 ) | Other comprehensive loss \u2014 \u2014 \u2014 \u2014 \u2014 ( 201 ) ( 201 ) | Net income attributable to noncontrolling interest \u2014 \u2014 \u2014 \u2014 2 \u2014 2 | Net loss attributable to PACS Group, Inc. (2) \u2014 \u2014 \u2014 ( 10,910 ) \u2014 \u2014 ( 10,910 ) | Restatement Adjustments: | Net loss attributable to PACS Group, Inc. (2) \u2014 \u2014 ",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-cbce37c429",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 242",
+   "locator": "pacs-20250630.htm#block=242;char=133262",
+   "text": "Three Months Ended June 30, Change | 2025 2024 % | (as restated) | ( in thousands) | Revenue | Patient and resident service revenue 1,308,881 935,257 373,624 39.9 % | Other revenues 355 448 (93) (20.8) % | Total Revenue 1,309,236 935,705 373,531 39.9 % | Operating Expenses | Cost of services 1,020,879 762,147 258,732 33.9 % | Rent - cost of services 94,348 64,809 29,539 45.6 % | General and administrative expense 100,332 136,674 (36,342) (26.6) % | Depreciation and amortization 13,178 9,254 3,924 42.4 % | Total Operating Expenses 1,228,737 972,884 255,853 26.3 % | Operating income (loss) 80,499 (37,179) 117,678 316.5 % | Other (Expense) Income | Interest expense (4,354) (9,915) 5,561 (56.1) % | Other income (expense), net 2,467 (3,905) 6,372 163.2 % | Total Other Expense, Net (1,887) (13,820) 11,933 (86.3) % | Income (loss) before provision for income taxes 78,612 (50,999) 129,611 254.1 % | Provision (benefit) for income taxes 27,646 (19,123) 46,769 244.6 % | Net Income (Loss) 50,966 (31,876) 82,842 259.9 %",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-34b90b7879",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K text block 810",
+   "locator": "pacs-20241231.htm#block=810;char=570028",
+   "text": "The Company corrected this classification as part of the restatement. The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarters ended March 31, 2024 and June 30, 2024 and the unaudited statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as adjusted for the quarter and year to date periods ended March 31, 2024 and June 30, 2024. Restatement adjustments are reflected as follows:",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-1571ba8255",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 41",
+   "locator": "pacs-20250630.htm#block=41;char=13949",
+   "text": "The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarter ended June 30, 2024 and the unaudited statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as adjusted for the quarter and year to date periods ended June 30, 2024. 7 Table of Contents PACS GROUP, INC. AND SUBSIDIARIES NOTES TO UNAUDITED CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (dollars in thousands, except for share and per share values) Restatement adjustments are reflected as follows:",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-3fe4215ba7",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 550",
+   "locator": "pacs-20241231.htm#block=550;char=399799",
+   "text": "Three Months Ended June 30, Change | 2024 (restated) 2023 % | ( in thousands) | Revenue | Patient and resident service revenue 935,257 760,424 174,833 23.0 % | Other revenue 448 240 208 86.7 % | Total Revenue 935,705 760,664 175,041 23.0 % | Operating expenses | Cost of services 762,147 590,815 171,332 29.0 % | Rent - cost of services 64,809 51,456 13,353 26.0 % | General and administrative expense 136,674 62,695 73,979 118.0 % | Depreciation and amortization 9,254 6,159 3,095 50.3 % | Total Operating Expenses 972,884 711,125 261,759 36.8 % | Operating (loss) income (37,179) 49,539 (86,718) (175.0) % | Other (expense) income | Interest expense (9,915) (15,306) 5,391 (35.2) % | Other expense, net (3,905) (2,643) (1,262) 47.7 % | Total Other Expense, net (13,820) (17,949) 4,129 (23.0) % | (Loss) income before provision for income taxes (50,999) 31,590 (82,589) (261.4) % | Benefit (provision) for income taxes 19,123 (10,370) 29,493 (284.4) % | Net (Loss) Income (31,876) 21,220 (53,096) (250.2) %",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 15
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-06-30"
+     },
+     "selected": [
+      "0002001184-24-000035 10-Q 2024-08-12",
+      "0002001184-25-000071 10-Q 2025-11-19",
+      "0002001184-25-000070 10-Q 2025-11-19",
+      "0002001184-25-000069 10-Q 2025-11-19",
+      "0002001184-25-000068 10-K 2025-11-19",
+      "0002001184-25-000067 10-Q 2025-11-19"
+     ],
+     "excluded_count": 6,
+     "excluded_sample": [
+      [
+       "0002001184-26-000040",
+       "10-Q",
+       "2026-11-03",
+       "filed after as_of"
+      ],
+      [
+       "0002001184-26-000030",
+       "10-Q",
+       "2026-08-04",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0002001184-24-000035",
+     "10-Q",
+     "2024-08-12",
+     "source of compared fact"
+    ],
+    [
+     "0002001184-25-000031",
+     "8-K",
+     "2025-06-16",
+     "8-K Item 4.02"
+    ],
+    [
+     "0002001184-25-000070",
+     "10-Q",
+     "2025-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0002001184-25-000068",
+     "10-K",
+     "2025-11-19",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-c5788cc1c8",
+     "score": 60,
+     "accession": "0002001184-25-000070",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-69f5e5185c",
+     "score": 59,
+     "accession": "0002001184-25-000070",
+     "block": 45,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-85eba5d7a6",
+     "score": 59,
+     "accession": "0002001184-25-000070",
+     "block": 47,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-44e33634bb",
+     "score": 59,
+     "accession": "0002001184-25-000068",
+     "block": 818,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c8b5494904",
+     "score": 59,
+     "accession": "0002001184-25-000068",
+     "block": 820,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-66cae0c4ca",
+     "score": 41,
+     "accession": "0002001184-25-000068",
+     "block": 816,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c212d070fe",
+     "score": 23,
+     "accession": "0002001184-25-000070",
+     "block": 49,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fcdbc3467f",
+     "score": 23,
+     "accession": "0002001184-25-000068",
+     "block": 822,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-cbce37c429",
+     "score": 21,
+     "accession": "0002001184-25-000070",
+     "block": 242,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-34b90b7879",
+     "score": 21,
+     "accession": "0002001184-25-000068",
+     "block": 810,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-1571ba8255",
+     "score": 19,
+     "accession": "0002001184-25-000070",
+     "block": 41,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-3fe4215ba7",
+     "score": 19,
+     "accession": "0002001184-25-000068",
+     "block": 550,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E96": 14
+  },
+  "total": 2068
+ },
+ "sec_requests_this_run": {
+  "network": 14,
+  "cache_hit": 4
+ }
+}

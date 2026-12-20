@@ -1,0 +1,288 @@
+{
+ "case_id": "E92",
+ "run_id": "E92-f1935614e655",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E92:0000950170-24-133544->0000950170-25-054522",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "11662000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-24-133544",
+   "form": "10-Q",
+   "filed": "2024-12-05"
+  },
+  "revised": {
+   "value": "10311000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000950170-25-054522",
+   "form": "10-K",
+   "filed": "2025-04-16"
+  },
+  "delta": "-1351000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-c658992b28",
+  "ev-f0bd5af453",
+  "ev-b5cc0142d0",
+  "ev-7269c317cb",
+  "ev-98c5c63e7b"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered the restated 10-K passages showing the nine-month October 31, 2024 net income attributable to Movado Group, Inc. changed from 11,662 to 10,311, and the related table that traces the adjustment through revenue, expense, tax, and net income lines.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The restated nine-month net income line is shown in the 2025 10-K, and it is presented with an adjustment from the previously reported amount.",
+    "evidence_ids": [
+     "ev-98c5c63e7b"
+    ],
+    "quote": null,
+    "rejected_quote": "Net income/(loss) 12,357 ( 1,606 ) 10,751",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The 2025 10-Q repeats the same nine-month restated net income line for the comparable period.",
+    "evidence_ids": [
+     "ev-bcbbf2b953"
+    ],
+    "quote": null,
+    "rejected_quote": "Net income/(loss) 12,357 ( 1,606 10,751",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The filing also presents the corresponding restated net income attributable to Movado Group, Inc. for the nine-month period.",
+    "evidence_ids": [
+     "ev-98c5c63e7b"
+    ],
+    "quote": null,
+    "rejected_quote": "Net income/(loss) attributable to Movado Group, Inc. $ 11,662 $( 1,351 ) $ 10,311",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "The filing does not disclose the specific cause of the correction for the net income line in the evidence provided."
+  ],
+  "model_limitations": [
+   "Only the provided evidence was used; no external sources were consulted.",
+   "The evidence shows restated figures, but the underlying cause is not explicitly stated in the excerpts provided."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-c658992b28",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 541",
+   "locator": "mov-20250131.htm#block=541;char=322735",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net income/(loss) 3,063 ( 924 2,139 3,861 ( 295 3,566 5,433 ( 387 5,046 | Other comprehensive income/(loss): | Foreign currency translation adjustments ( 10,339 8 ( 10,331 5,826 ( 44 5,782 2,266 ( 25 2,241 | Total other comprehensive (loss)/income ( 10,262 8 ( 10,254 5,765 ( 44 5,721 2,485 ( 25 2,460 | Comprehensive income/(loss) attributable to noncontrolling interests: | Net income/(loss) 172 ( 48 124 140 ( 43 97 383 ( 164 219 | Foreign currency translation adjustments ( 23 - ( 23 11 - 11 ( 1 1 - | Total comprehensive income/(loss) attributable to noncontrolling interests 149 ( 48 101 151 ( 43 108 382 ( 163 219 | Total comprehensive income/(loss) attributable to Movado Group, Inc. ( 7,348 ( 868 ( 8,216 9,475 ( 296 9,179 7,536 ( 249 7,287 | For the Six Months Ended July 31, 2024 For the Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net income/(loss) 6,924 ( 1,219 5,705 12,357 ( 1,606 10,751 | Other comprehensive income/(loss): | Foreign currency translation adjustments ( 4,513 ( 36 ( 4,549 ( 2,247 ( 61 ( 2,308 | Total other comprehensive (loss)/income ( 4,497 ( 36 ( 4,533 ( 2,012 ( 61 ( 2,073 | Comprehensive income/(loss) attri",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-f0bd5af453",
+   "accession": "0000950142-25-001035",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095014225001035/eh250615018_8k.htm",
+   "filed": "2025-04-11",
+   "section": "8-K table block 30",
+   "locator": "eh250615018_8k.htm#block=30;char=7103",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | (In thousands, except per share data) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 136,669 (2,290 134,379 159,313 (2,313 157,000 182,727 (2,203 180,524 | Cost of sales 61,156 303 61,459 72,948 (1,200 71,748 84,331 (437 83,894 | Gross profit 75,513 (2,593 72,920 86,365 (1,113 85,252 98,396 (1,766 96,630 | Selling, general and administrative 72,202 (1,400 70,802 83,335 (725 82,610 91,846 (1,249 90,597 | Operating income 3,311 (1,193 2,118 3,030 (388 2,642 6,550 (517 6,033 | Non-operating income/(expense): | Other income, net 2,172 \u2014 2,172 1,877 \u2014 1,877 1,522 \u2014 1,522 | Interest expense (118 \u2014 (118 (110 \u2014 (110 (144 \u2014 (144 | Income/(loss) before income taxes 5,365 (1,193 4,172 4,797 (388 4,409 7,928 (517 7,411 | Provision/(benefit) for income taxes 2,302 (269 2,033 936 (93 843 2,495 (130 2,365 | Net income/(loss) 3,063 (924 2,139 3,861 (295 3,566 5,433 (387 5,046 | Less: Net income/(loss) attributable to noncontrolling interest 172 (48 124 140 (43 97 383 (164 219 | Net income/(loss) attributable to Movado Group, Inc. 2,891 (876 2,015 3,721 (252 3,469 5,050 (223 4,827 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,253 22,253 22,253 22,303 22,303 22,303 22,283 22,283 22,283 | Net income/(loss) per share attributable to M",
+   "sha256": "917df81d6e34fc5fe9b9051f441c16899d27bc29f5cb73b946c1563f187e3f94"
+  },
+  {
+   "evidence_id": "ev-b5cc0142d0",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 523",
+   "locator": "mov-20250131.htm#block=523;char=321465",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 For the Three Months Ended January 31, 2025 | (As Restated) (As Restated) (As Restated) | Net sales 134,379 157,000 180,524 181,475 | Gross profit 72,920 85,252 96,630 98,338 | Operating income 2,118 2,642 6,033 9,222 | Net income 2,139 3,566 5,046 8,458 | Net income attributable to Movado Group, Inc. 2,015 3,469 4,827 8,053 | Basic income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.09 0.16 0.22 0.36 | Diluted income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.09 0.15 0.21 0.36 | For the Three Months Ended April 30, 2023 For the Three Months Ended July 31, 2023 For the Three Months Ended October 31, 2023 For the Three Months Ended January 31, 2024 | (As Restated) (As Restated) (As Restated) (As Restated) | Net sales 146,544 158,020 184,072 175,753 | Gross profit 82,733 87,530 99,802 94,094 | Operating income 11,629 7,892 18,166 10,783 | Net income 9,903 6,676 15,497 10,099 | Net income attributable to Movado Group, Inc. 9,754 6,538 15,216 9,837 | Basic income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.44 0.29 0.69 0.44 | Diluted income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.43 0.29 0.67 0.43",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-7269c317cb",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 525",
+   "locator": "mov-20250131.htm#block=525;char=321578",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 136,669 $( 2,290 ) $ 134,379 $ 159,313 $( 2,313 ) $ 157,000 $ 182,727 $( 2,203 ) $ 180,524 | Cost of sales 61,156 303 61,459 72,948 ( 1,200 ) 71,748 84,331 ( 437 ) 83,894 | Gross profit 75,513 ( 2,593 ) 72,920 86,365 ( 1,113 ) 85,252 98,396 ( 1,766 ) 96,630 | Selling, general and administrative 72,202 ( 1,400 ) 70,802 83,335 ( 725 ) 82,610 91,846 ( 1,249 ) 90,597 | Operating income 3,311 ( 1,193 ) 2,118 3,030 ( 388 ) 2,642 6,550 ( 517 ) 6,033 | Non-operating income/(expense): | Other income, net 2,172 \u2014 2,172 1,877 \u2014 1,877 1,522 \u2014 1,522 | Interest expense ( 118 ) \u2014 ( 118 ) ( 110 ) \u2014 ( 110 ) ( 144 ) \u2014 ( 144 ) | Income/(loss) before income taxes 5,365 ( 1,193 ) 4,172 4,797 ( 388 ) 4,409 7,928 ( 517 ) 7,411 | Provision/(benefit) for income taxes 2,302 ( 269 ) 2,033 936 ( 93 ) 843 2,495 ( 130 ) 2,365 | Net income/(loss) 3,063 ( 924 ) 2,139 3,861 ( 295 ) 3,566 5,433 ( 387 ) 5,046 | Less: Net income/(loss) attributable to noncontrolling interest 172 ( 48 ) 124 140 ( 43 ) 97 383 ( 164 ) 219 | Net income/(loss) attributable to Movado Group, Inc. $ 2,891 $( 876 ) $ 2,015 $ 3,721 $( 252 ) $ 3,469 $ 5,050 $( 223 ) $ 4,827 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,253 \u2014 22,2",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-98c5c63e7b",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 527",
+   "locator": "mov-20250131.htm#block=527;char=321691",
+   "text": "For the Six Months Ended July 31, 2024 For the Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 295,982 $( 4,603 ) $ 291,379 $ 478,709 $( 6,806 ) $ 471,903 | Cost of sales 134,104 ( 897 ) 133,207 218,435 ( 1,334 ) 217,101 | Gross profit 161,878 ( 3,706 ) 158,172 260,274 ( 5,472 ) 254,802 | Selling, general and administrative 155,537 ( 2,125 ) 153,412 247,383 ( 3,374 ) 244,009 | Operating income 6,341 ( 1,581 ) 4,760 12,891 ( 2,098 ) 10,793 | Non-operating income/(expense): | Other income, net 4,049 \u2014 4,049 5,571 \u2014 5,571 | Interest expense ( 228 ) \u2014 ( 228 ) ( 372 ) \u2014 ( 372 ) | Income/(loss) before income taxes 10,162 ( 1,581 ) 8,581 18,090 ( 2,098 ) 15,992 | Provision/(benefit) for income taxes 3,238 ( 362 ) 2,876 5,733 ( 492 ) 5,241 | Net income/(loss) 6,924 ( 1,219 ) 5,705 12,357 ( 1,606 ) 10,751 | Less: Net income/(loss) attributable to noncontrolling interest 312 ( 91 ) 221 695 ( 255 ) 440 | Net income/(loss) attributable to Movado Group, Inc. $ 6,612 $( 1,128 ) $ 5,484 $ 11,662 $( 1,351 ) $ 10,311 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,278 \u2014 22,278 22,280 \u2014 22,280 | Net income/(loss) per share attributable to Movado Group, Inc. $ 0.30 $( 0.05 ) $ 0.25 $ 0.52 $( 0.06 ) $ 0.46 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,665 \u2014 22,665 22,627 \u2014 22,627 | Net income/(loss) per share attributable to Movado G",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-bcbbf2b953",
+   "accession": "0001193125-25-294766",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031.htm",
+   "filed": "2025-11-25",
+   "section": "10-Q table block 30",
+   "locator": "mov-20251031.htm#block=30;char=7971",
+   "text": "Three Months Ended October 31, 2024 Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 182,727 ( 2,203 180,524 478,709 ( 6,806 471,903 | Cost of sales 84,331 ( 437 83,894 218,435 ( 1,334 217,101 | Gross profit 98,396 ( 1,766 96,630 260,274 ( 5,472 254,802 | Selling, general and administrative 91,846 ( 1,249 90,597 247,383 ( 3,374 244,009 | Operating income 6,550 ( 517 6,033 12,891 ( 2,098 10,793 | Non-operating income/(expense): | Other income, net 1,522 \u2014 1,522 5,571 \u2014 5,571 | Interest expense ( 144 \u2014 ( 144 ( 372 \u2014 ( 372 | Income/(loss) before income taxes 7,928 ( 517 7,411 18,090 ( 2,098 15,992 | Provision/(benefit) for income taxes 2,495 ( 130 2,365 5,733 ( 492 5,241 | Net income/(loss) 5,433 ( 387 5,046 12,357 ( 1,606 10,751 | Less: Net income/(loss) attributable to noncontrolling interest 383 ( 164 219 695 ( 255 440 | Net income/(loss) attributable to Movado Group, Inc. 5,050 ( 223 4,827 11,662 ( 1,351 10,311 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,283 \u2014 22,283 22,280 \u2014 22,280 | Net income/(loss) per share attributable to Movado Group, Inc. 0.23 ( 0.01 0.22 0.52 ( 0.06 0.46 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,559 \u2014 22,559 22,627 \u2014 22,627 | Net income/(loss) per share attributable to Movado Group, Inc. 0.22 ( 0.01 0.21 0.52 ( 0.06 0.46",
+   "sha256": "13cd460686adfcc5b25cd6a5b6bc7ae34b2e07fcd2cebb2c3628b5fd9ad56585"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 41298,
+  "output_tokens": 778,
+  "cost_usd": "0.03447450",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "net income/(loss)",
+      "as previously reported",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "net income loss",
+      "restated",
+      "nine months ended october 31, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "previously reported",
+      "net income/(loss)",
+      "October 31, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000950170-25-054522",
+       "document": "mov-20250131.htm",
+       "block": 541
+      },
+      {
+       "accession": "0000950170-25-054522",
+       "document": "mov-20250131.htm",
+       "block": 527
+      },
+      {
+       "accession": "0000950170-25-054522",
+       "document": "mov-20250131.htm",
+       "block": 529
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "nine months ended october 31, 2024",
+      "net income/(loss)",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "restate",
+      "net income/(loss)",
+      "October 31, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000950170-25-054522",
+     "terms": [
+      "restatement",
+      "inventory",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.565,
+ "resumed": false
+}

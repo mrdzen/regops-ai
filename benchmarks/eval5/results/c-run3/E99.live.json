@@ -1,0 +1,199 @@
+{
+ "case_id": "E99",
+ "run_id": "E99-2e16b5265047",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E99:0001641172-25-011616->0001493152-26-023461",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-616458",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-011616",
+   "form": "10-Q",
+   "filed": "2025-05-20"
+  },
+  "revised": {
+   "value": "-616458",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-26-023461",
+   "form": "10-Q",
+   "filed": "2026-05-15"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001641172-25-024660, 2025-08-18); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found no passage in the two allowed filings that discloses a correction to net income (loss) for the quarter ended March 31, 2025. The accessible correction material only describes balance sheet, acquisition, payables, and cash flow changes, not this line.",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The restatement disclosed that the correction did not affect net loss or the statement of operations, so no cause for a changed net income figure is disclosed in the evidence.",
+    "evidence_ids": [
+     "ev-611cb998e7",
+     "ev-772a69438b"
+    ],
+    "quote": "The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The cited restatement items relate to balance sheet and acquisition-accounting entries, not net income, and the company identifies the adjustment as additional purchase price/goodwill and a payable.",
+    "evidence_ids": [
+     "ev-772a69438b",
+     "ev-f453978bb4",
+     "ev-7be6306308"
+    ],
+    "quote": "Based on the accounting guidance noted above, the Company is amending this Quarterly Report on Form 10-Q for the three months ended March 31, 2025 to record the portion of the provisional purchase price obligation that was settled as of March 31, 2025.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence explains any change to net income for the comparable period because the filings state the restatement did not impact net loss.",
+   "No evidence ties the revised 2026 filing\u2019s net loss line to a correction of the prior 2025 reported amount."
+  ],
+  "model_limitations": [
+   "The evidence only supports that the restatement was balance-sheet/acquisition related and did not affect net loss.",
+   "The comparable net income values are identical, and the cause of any line-item correction is not disclosed in the provided evidence."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-611cb998e7",
+   "accession": "0001641172-25-024660",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024660/form8-k.htm",
+   "filed": "2025-08-18",
+   "section": "8-K text block 18",
+   "locator": "form8-k.htm#block=18;char=5583",
+   "text": "The correction of the error impacted the unaudited condensed consolidated balance sheet, the acquisition footnote, the related parties\u2019 payables and accrued expenses footnote, the supplemental disclosure of cash flow information and the disclosure of working capital deficit in the footnotes and in Management Discussion and Analysis at March 31, 2025. The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss. The effect of the restatement on the Company\u2019s unaudited condensed consolidated balance sheet as of March 31, 2025 is as follows: Unaudited Condensed Consolidated Balance Sheets Data",
+   "sha256": "611d878c9bc76573de4d4677cdebc9d051ee6a9cc9b936becc78a9edc2f78a92"
+  },
+  {
+   "evidence_id": "ev-772a69438b",
+   "accession": "0001641172-25-024753",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024753/form10-qa.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q/A text block 15",
+   "locator": "form10-qa.htm#block=15;char=5617",
+   "text": "Based on the accounting guidance noted above, the Company is amending this Quarterly Report on Form 10-Q for the three months ended March 31, 2025 to record the portion of the provisional purchase price obligation that was settled as of March 31, 2025. The settlement amount of $5.1 million has been recorded at March 31, 2025 as an increase in goodwill and a payable to RHI for the purchase of RCHI. The correction of the error impacted the unaudited condensed consolidated balance sheet, the acquisition footnote, the related parties\u2019 payables and accrued expenses footnote, the supplemental disclosure of cash flow information and the disclosure of working capital deficit in the footnotes and in Management Discussion and Analysis at March 31, 2025. The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss.",
+   "sha256": "c5d529eeb9f22ffa4fc7cb130d9b3d19a6e04f4077a33de61217fb65e08fb6e0"
+  },
+  {
+   "evidence_id": "ev-f453978bb4",
+   "accession": "0001641172-25-024660",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024660/form8-k.htm",
+   "filed": "2025-08-18",
+   "section": "8-K table block 19",
+   "locator": "form8-k.htm#block=19;char=6264",
+   "text": "As Previously Reported March 31, 2025 Correction As Restated March 31, 2025 | Assets | Total current assets 3,194,691 - 3,194,691 | Goodwill 25,463,948 5,132,928 30,596,876 | Other long terms assets 13,219,813 13,219,813 | Total assets 41,878,452 5,132,928 47,011,380 | Liabilities and Stockholders\u2019 Equity | Current liabilities | Related parties\u2019 payables and accrued expenses 1,841,883 5,132,928 6,974,811 | Other current liabilities 26,815,782 - 26,815,782 | Total current liabilities 28,657,665 5,132,928 33,790,593 | Noncurrent liabilities 3,567,941 - 3,567,941 | Total liabilities 32,225,606 5,132,928 37,358,534 | Commitments and contingencies | Stockholders\u2019 equity | Total stockholders\u2019 equity 9,652,846 - 9,652,846 | Total liabilities and stockholders\u2019 equity 41,878,452 5,132,928 47,011,380",
+   "sha256": "611d878c9bc76573de4d4677cdebc9d051ee6a9cc9b936becc78a9edc2f78a92"
+  },
+  {
+   "evidence_id": "ev-7be6306308",
+   "accession": "0001641172-25-024660",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024660/form8-k.htm",
+   "filed": "2025-08-18",
+   "section": "8-K table block 24",
+   "locator": "form8-k.htm#block=24;char=6460",
+   "text": "As Previously Reported at March 31, 2025 Correction As Restated at March 31, 2025 | Payable to RHI for purchase of RCHI - 5,132,928 5,132,928 | Total other related parties\u2019 payable and accrued expenses 1,841,883 - 1,841,883 | Total related parties\u2019 payables and accrued expenses 1,841,883 5,132,928 6,974,811",
+   "sha256": "611d878c9bc76573de4d4677cdebc9d051ee6a9cc9b936becc78a9edc2f78a92"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 29133,
+  "output_tokens": 608,
+  "cost_usd": "0.02458575",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "terms": [
+      "net income loss",
+      "March 31 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-024660",
+     "terms": [
+      "net income loss",
+      "March 31 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "terms": [
+      "net income",
+      "restated",
+      "March 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-024660",
+     "terms": [
+      "net income loss",
+      "March 31 2025",
+      "correction"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.039,
+ "resumed": false
+}

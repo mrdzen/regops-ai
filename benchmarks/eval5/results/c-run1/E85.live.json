@@ -1,0 +1,415 @@
+{
+ "case_id": "E85",
+ "run_id": "E85-64870d8ac5f7",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E85:0001755672-24-000024->0001755672-25-000022",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "948000000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001755672-24-000024",
+   "form": "10-Q",
+   "filed": "2024-11-07"
+  },
+  "revised": {
+   "value": "948000000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001755672-25-000022",
+   "form": "10-Q",
+   "filed": "2025-11-05"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-021314, 2025-02-06); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found evidence of a restatement for the period, but it pertains to cash flow misclassification, not to net income (loss). No passage found that discloses a correction to this specific line for September 30, 2024.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 filing states that the restatement identified was a cash flow misclassification in EIDP, not a change to net income (loss).",
+    "evidence_ids": [
+     "ev-2c67fe291d",
+     "ev-f40f980c77",
+     "ev-4ce722d75e"
+    ],
+    "quote": "During management\u2019s review of the financial results for the fourth quarter of 2024, a material misclassification in the EIDP, Inc. Consolidated Statements of Cash Flows was identified.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing says there was no impact to the Consolidated Statements of Operations, which includes net income (loss).",
+    "evidence_ids": [
+     "ev-f40f980c77"
+    ],
+    "quote": "There was no impact to the Company\u2019s Consolidated Statements of Operations, Consolidated Balance Sheets, Consolidated Statements of Comprehensive Income (Loss) or Consolidated Statements of Equity in any of the Affected Periods noted above.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 and 2025 nine-month September 30 tables both present net income (loss) in the same comparable context, supporting the comparison\u2019s identical values.",
+    "evidence_ids": [
+     "ev-e4fafef3f3",
+     "ev-4ce35e8115"
+    ],
+    "quote": null,
+    "rejected_quote": "Nine Months Ended September 30, | (In millions) 2024 2023 | Operating activities | Net income (loss) 958 998 |",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The 2025 filing presents a restated 2024 nine-month net income (loss) figure, showing the restatement did not alter that line item.",
+    "evidence_ids": [
+     "ev-7efa61d7fb",
+     "ev-e2a65eb12d"
+    ],
+    "quote": null,
+    "rejected_quote": "Nine Months Ended September 30, | (In millions) 2025 2024 | Operating activities | Net income (loss) 1,654 958 |",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "Direct disclosure explaining any change, if any, to net income (loss) for the specific 2024-09-30 nine-month period comparison is not provided because the filing indicates no operations impact.",
+   "A side-by-side reconciliation specifically for the net income (loss) line item between the two accession numbers is not explicitly disclosed."
+  ],
+  "model_limitations": [
+   "The cited restatement disclosures address cash flow classification, not a net income restatement.",
+   "The comparison indicates identical values; therefore a corrective cause for net income (loss) is not disclosed in the evidence."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e4fafef3f3",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 33",
+   "locator": "ctva-20240930.htm#block=33;char=6591",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2024 2023 2024 2023 | Net income (loss) ( 521 ) ( 318 ) 958 998 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 424 ( 323 ) ( 206 ) ( 41 ) | Adjustments to pension benefit plans \u2014 3 1 6 | Adjustments to other benefit plans ( 2 ) ( 2 ) ( 7 ) ( 6 ) | Unrealized gain (loss) on investments 9 \u2014 ( 14 ) \u2014 | Derivative instruments 7 ( 2 ) 17 ( 154 ) | Total other comprehensive income (loss) 438 ( 324 ) ( 209 ) ( 195 ) | Comprehensive income (loss) ( 83 ) ( 642 ) 749 803 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax 3 3 10 10 | Comprehensive income (loss) attributable to Corteva ( 86 ) ( 645 ) 739 793",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-4ce35e8115",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 33",
+   "locator": "ctva-20250930.htm#block=33;char=6608",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2025 2024 2025 2024 | Net income (loss) ( 318 ) ( 521 ) 1,654 958 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 4 424 873 ( 206 ) | Adjustments to pension benefit plans ( 2 ) \u2014 \u2014 1 | Adjustments to other benefit plans ( 3 ) ( 2 ) ( 10 ) ( 7 ) | Unrealized gain (loss) on investments \u2014 9 5 ( 14 ) | Derivative instruments ( 16 ) 7 ( 60 ) 17 | Total other comprehensive income (loss) ( 17 ) 438 808 ( 209 ) | Comprehensive income (loss) ( 335 ) ( 83 ) 2,462 749 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax 2 3 8 10 | Comprehensive income (loss) attributable to Corteva ( 337 ) ( 86 ) 2,454 739",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-7efa61d7fb",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 388",
+   "locator": "ctva-20250930.htm#block=388;char=197574",
+   "text": "Nine Months Ended September 30, | (In millions) 2025 2024 (Restated) | Operating activities | Net income (loss) 1,654 987 | (Income) loss from discontinued operations after income taxes 87 ( 45 ) | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 897 925 | Provision for (benefit from) deferred income tax ( 72 ) ( 422 ) | Net periodic pension and OPEB (benefit) cost, net 27 121 | Pension and OPEB contributions ( 110 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies, and investments ( 17 ) ( 17 ) | Restructuring and asset related charges - net 131 199 | Other net loss 386 377 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,659 ) ( 1,450 ) | Inventories 331 1,060 | Accounts payable 123 ( 518 ) | Deferred revenue ( 2,824 ) ( 2,974 ) | Other assets and liabilities 105 ( 6 ) | Cash provided by (used for) operating activities - continuing operations ( 941 ) ( 1,886 ) | Cash provided by (used for) operating activities - discontinued operations ( 28 ) ( 157 ) | Cash provided by (used for) operating activities ( 969 ) ( 2,043 ) | Investing activities | Capital expenditures ( 369 ) ( 416 ) | Net payments from (advances to) Parent on in-house banking arrangement \u2014 ( 1,091 ) | Proceeds from sales of property, businesses, and consolidated companies - net of cash divested 26 2 | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 7 ) | Pur",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-e2a65eb12d",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 37",
+   "locator": "ctva-20250930.htm#block=37;char=6950",
+   "text": "(In millions) Nine Months Ended September 30, | 2025 2024 | Operating activities | Net income (loss) 1,654 958 | (Income) loss from discontinued operations after income taxes 87 ( 45 ) | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 897 925 | Provision for (benefit from) deferred income tax ( 72 ) ( 422 ) | Net periodic pension and OPEB (benefit) cost, net 27 121 | Pension and OPEB contributions ( 110 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies and investments ( 17 ) ( 17 ) | Restructuring and asset related charges - net 131 199 | Other net loss 386 377 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,659 ) ( 1,450 ) | Inventories 331 1,060 | Accounts payable 123 ( 518 ) | Deferred revenue ( 2,824 ) ( 2,974 ) | Other assets and liabilities 105 38 | Cash provided by (used for) operating activities - continuing operations ( 941 ) ( 1,871 ) | Cash provided by (used for) operating activities - discontinued operations ( 28 ) ( 157 ) | Cash provided by (used for) operating activities ( 969 ) ( 2,028 ) | Investing activities | Capital expenditures ( 369 ) ( 416 ) | Proceeds from sales of property, businesses and consolidated companies - net of cash divested 26 2 | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 7 ) | Purchases of investments \u2014 ( 137 ) | Proceeds from sales and maturities of investments 68 115 | Proceeds",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-f40f980c77",
+   "accession": "0001193125-25-021314",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000119312525021314/d926878d8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 14",
+   "locator": "d926878d8k.htm#block=14;char=2631",
+   "text": "Beginning in the fourth quarter of 2023, and continuing into each of the quarterly periods ended March 31, 2024, June 30, 2024, and September 30, 2024 (collectively, the \u201cAffected Periods\u201d), cash outflows covering loan activities with the Company\u2019s parent company were incorrectly reflected within \u201cCash provided by (used for) operating activities - continuing operations\u201d rather than \u201cCash provided by (used for) investing and financing activities.\u201d There was no impact to the Company\u2019s Consolidated Statements of Operations, Consolidated Balance Sheets, Consolidated Statements of Comprehensive Income (Loss) or Consolidated Statements of Equity in any of the Affected Periods noted above.",
+   "sha256": "23afb80a26d1a9689e3111dcebbb0e7a73fac85c077758efc36a70f688233650"
+  },
+  {
+   "evidence_id": "ev-4ce722d75e",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 405",
+   "locator": "ctva-20250930.htm#block=405;char=204311",
+   "text": "At that time, based on management\u2019s assessment of the materiality of these errors on EIDP's prior period consolidated financial statements under the applicable guidance prescribed by the Securities and Exchange Commission, a conclusion was reached that the errors were material to previously issued EIDP interim and annual Consolidated Statements of Cash Flows. The restatement to the September 30, 2024 interim Consolidated Statements of Cash Flows is as follows: Restated Interim Consolidated Statements of Cash Flows",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-2c67fe291d",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 403",
+   "locator": "ctva-20250930.htm#block=403;char=202997",
+   "text": "refer to EIDP Note 4 - Segment Information, of the EIDP interim Consolidated Financial Statements, below. Restatement of Previously Issued Financial Statements Background As disclosed in EIDP Note 2 \u2013 Related Party Transactions, to the EIDP interim Consolidated Financial Statements, EIDP and Corteva, including certain consolidated subsidiaries, are party to a Master In-House Banking Agreement (\u201cIHB Arrangement\u201d). During management\u2019s review of the financial results for the fourth quarter of 2024, a material misclassification in the EIDP, Inc. Consolidated Statements of Cash Flows was identified.",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-ed754ce9b8",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 401",
+   "locator": "ctva-20250930.htm#block=401;char=201324",
+   "text": "refer to EIDP Note 2 - Related Party Transactions, of the EIDP interim Consolidated Financial Statements, below. \u2022 Note 6 - Income Taxes - Differences exist between Corteva, Inc. and EIDP; refer to EIDP Note 3 - Income Taxes, of the EIDP interim Consolidated Financial Statements, below \u2022 Note 7 - Earnings Per Share of Common Stock - Not applicable for EIDP \u2022 Note 8 - Accounts and Notes Receivable - Net - refer to page 17 of the Corteva, Inc. interim Consolidated Financial Statements \u2022 Note 9 - Inventories - refer to page 18 of the Corteva, Inc. interim Consolidated Financial Statements \u2022 Note 10 - Other Intangible Assets - refer to page 18 of the Corteva, Inc. interim Consolidated Financial Statements \u2022 Note 11 - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities - refer to page 19 of the Corteva, Inc. interim Consolidated Financial Statements.",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-f4e6b28543",
+   "accession": "0001193125-25-021314",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000119312525021314/d926878d8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 13",
+   "locator": "d926878d8k.htm#block=13;char=1801",
+   "text": "Also, as a result of this material misclassification, the Company\u2019s management and Board of Directors also concluded that the unaudited consolidated financial statements included in the quarterly reports on Form 10-Q for the periods ended March 31, 2024, June 30, 2024, and September 30, 2024 should no longer be relied upon. Corteva, Inc. (\u201cCorteva\u201d) is the parent company of the Company. The misclassification described below is specific to intercompany transactions between Corteva and the Company, which are eliminated in Corteva\u2019s consolidated financial statements and thus the misclassification has no impact on the Corteva consolidated financial statements. The misclassification, which began in the fourth quarter of 2023, was identified during management\u2019s review of the financial results for the fourth quarter of 2024.",
+   "sha256": "23afb80a26d1a9689e3111dcebbb0e7a73fac85c077758efc36a70f688233650"
+  },
+  {
+   "evidence_id": "ev-423cae5e6a",
+   "accession": "0001193125-25-021314",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000119312525021314/d926878d8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 15",
+   "locator": "d926878d8k.htm#block=15;char=3323",
+   "text": "The preliminary effect of the restatement on the Company\u2019s Consolidated Statements of Cash Flows results in an improvement to \u201cCash provided by (used for) operating activities\u2014continuing operations\u201d of approximately $400 million, $400 million, $700 million, $1,100 million for the year ended December 31, 2023, and each of the year-to-date periods ended March 31, 2024, June 30, 2024 and September 30, 2024, respectively, with a corresponding decline to \u201cCash provided by (used for) investing and financing activities.\u201d The Company will restate its consolidated financial statements for each of the Affected Periods. The Company will present the annual restated financial statements in its Annual Report on Form 10-K for the year ended December 31, 2024 along with the unaudited impacts of the quarterly misclassifications.",
+   "sha256": "23afb80a26d1a9689e3111dcebbb0e7a73fac85c077758efc36a70f688233650"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 10,
+  "sec_requests": 1,
+  "input_tokens": 45046,
+  "output_tokens": 1266,
+  "cost_usd": "0.03948150",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-2c67fe291d",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-ed754ce9b8",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-f4e6b28543",
+    "cycle": 4,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-423cae5e6a",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-021314",
+     "document": "d926878d8k.htm",
+     "terms": [
+      "restated",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "restated",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "previously reported",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-021314",
+     "document": "d926878d8k.htm",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "financial statements"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "September 30, 2024",
+      "restated",
+      "financial statements"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "net income (loss)"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "EIDP",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001755672-25-000022",
+     "document": "ctva-20250930.htm",
+     "terms": [
+      "prior period",
+      "restated",
+      "EIDP"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001193125-25-021314",
+     "document": "d926878d8k.htm",
+     "terms": [
+      "affected periods",
+      "restated",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001755672-25-000022",
+       "document": "ctva-20250930.htm",
+       "block": 403
+      },
+      {
+       "accession": "0001755672-25-000022",
+       "document": "ctva-20250930.htm",
+       "block": 401
+      },
+      {
+       "accession": "0001193125-25-021314",
+       "document": "d926878d8k.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001193125-25-021314",
+       "document": "d926878d8k.htm",
+       "block": 15
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 13.07,
+ "resumed": false
+}

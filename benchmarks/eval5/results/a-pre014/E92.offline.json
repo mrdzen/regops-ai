@@ -1,0 +1,1217 @@
+{
+ "report": {
+  "case_id": "E92",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:11+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E92:0000950170-24-133544->0000950170-25-054522",
+  "confirming_evidence_ids": [
+   "ev-c658992b28",
+   "ev-f0bd5af453",
+   "ev-b5cc0142d0",
+   "ev-7269c317cb",
+   "ev-98c5c63e7b"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E92:0000950170-24-133544->0000950170-25-054522",
+   "case_id": "E92",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0000072573",
+    "entity": "MOVADO GROUP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-02-01",
+     "end": "2024-10-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "11662000",
+    "raw_value": "11662000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-24-133544",
+     "form": "10-Q",
+     "filed": "2024-12-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017024133544/mov-20241031_htm.xml",
+     "locator": "xbrl:mov-20241031_htm.xml#F_df372a59-2597-4edb-86dc-a2e568738d91",
+     "sha256": "cc21cb3c2e6bcf78d39e8b7a2493291456bf6600696639bd4a66a191dedcbe18",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000072573",
+    "entity": "MOVADO GROUP, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-02-01",
+     "end": "2024-10-31"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "10311000",
+    "raw_value": "10311000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0000950170-25-054522",
+     "form": "10-K",
+     "filed": "2025-04-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+     "locator": "xbrl:mov-20250131_htm.xml#F_299c421b-2dda-4be5-b513-e60a2db79130",
+     "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-1351000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0000950170-25-054522"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "11662000",
+   "raw_value": "11662000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-133544",
+    "form": "10-Q",
+    "filed": "2024-12-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-24-133544:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "10311000",
+   "raw_value": "10311000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0000950170-25-054522:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "10311000",
+   "raw_value": "10311000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001193125-25-294766:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "12357000",
+   "raw_value": "12357000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-133544",
+    "form": "10-Q",
+    "filed": "2024-12-05",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-24-133544:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "10751000",
+   "raw_value": "10751000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0000950170-25-054522:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "10751000",
+   "raw_value": "10751000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072573.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001193125-25-294766:None",
+    "sha256": "9592808d14798dd28fc09a17c117a108fba0c57aa0bb2696f524103b63435444",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11662000",
+   "raw_value": "11662000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-133544",
+    "form": "10-Q",
+    "filed": "2024-12-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017024133544/mov-20241031_htm.xml",
+    "locator": "xbrl:mov-20241031_htm.xml#F_df372a59-2597-4edb-86dc-a2e568738d91",
+    "sha256": "cc21cb3c2e6bcf78d39e8b7a2493291456bf6600696639bd4a66a191dedcbe18",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12357000",
+   "raw_value": "12357000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-24-133544",
+    "form": "10-Q",
+    "filed": "2024-12-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017024133544/mov-20241031_htm.xml",
+    "locator": "xbrl:mov-20241031_htm.xml#F_c214b9fa-8a17-4926-9912-c77d52d44e76",
+    "sha256": "cc21cb3c2e6bcf78d39e8b7a2493291456bf6600696639bd4a66a191dedcbe18",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 12357000 includes noncontrolling interest 695000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11662000",
+   "raw_value": "11662000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_ca6387de-1257-4116-94f7-161971cc87e9[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1351000",
+   "raw_value": "-1351000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_81f65b9f-2acf-41cc-9984-aadda1c2f511[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "10311000",
+   "raw_value": "10311000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_299c421b-2dda-4be5-b513-e60a2db79130",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12357000",
+   "raw_value": "12357000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_5359dc42-a25e-49bb-9dc0-04cb493a57ae[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 12357000 includes noncontrolling interest 695000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1606000",
+   "raw_value": "-1606000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_39f0d51c-f9a5-4a0a-8736-834ee03a8202[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1606000 includes noncontrolling interest -255000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "10751000",
+   "raw_value": "10751000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0000950170-25-054522",
+    "form": "10-K",
+    "filed": "2025-04-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131_htm.xml",
+    "locator": "xbrl:mov-20250131_htm.xml#F_36a61429-be2c-4b85-87f8-70b060c9512a",
+    "sha256": "05b2754ba261672d6600f4a8600f36e24b827fbcb279334ead9a6c7204322e43",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 10751000 includes noncontrolling interest 440000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "10751000",
+   "raw_value": "10751000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_e02b9b78-ca94-4984-b0f4-418abbb6d2d3",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 10751000 includes noncontrolling interest 440000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "11662000",
+   "raw_value": "11662000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_8bbfba1a-ca35-4cfb-a24e-436f09ea73b3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1351000",
+   "raw_value": "-1351000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_5d041491-2a8c-4be6-8caf-bf5b0b1a15b2[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "10311000",
+   "raw_value": "10311000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_c0f52899-02a6-4104-91ff-1809b41e8993",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "12357000",
+   "raw_value": "12357000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_d78b4af2-f8ec-4be9-80c4-903c49e88efe[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 12357000 includes noncontrolling interest 695000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000072573",
+   "entity": "MOVADO GROUP, INC.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-02-01",
+    "end": "2024-10-31"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1606000",
+   "raw_value": "-1606000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001193125-25-294766",
+    "form": "10-Q",
+    "filed": "2025-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031_htm.xml",
+    "locator": "xbrl:mov-20251031_htm.xml#F_f6562f9b-2d8e-49c2-83bc-fefc6649f685[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "a98c2ea21a754fec0582d4b9398d88c8cc3d092a7d536e2163521bd964e8dd21",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1606000 includes noncontrolling interest -255000; it is not net income attributable to the parent"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-c658992b28",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 541",
+   "locator": "mov-20250131.htm#block=541;char=322735",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net income/(loss) 3,063 ( 924 2,139 3,861 ( 295 3,566 5,433 ( 387 5,046 | Other comprehensive income/(loss): | Foreign currency translation adjustments ( 10,339 8 ( 10,331 5,826 ( 44 5,782 2,266 ( 25 2,241 | Total other comprehensive (loss)/income ( 10,262 8 ( 10,254 5,765 ( 44 5,721 2,485 ( 25 2,460 | Comprehensive income/(loss) attributable to noncontrolling interests: | Net income/(loss) 172 ( 48 124 140 ( 43 97 383 ( 164 219 | Foreign currency translation adjustments ( 23 - ( 23 11 - 11 ( 1 1 - | Total comprehensive income/(loss) attributable to noncontrolling interests 149 ( 48 101 151 ( 43 108 382 ( 163 219 | Total comprehensive income/(loss) attributable to Movado Group, Inc. ( 7,348 ( 868 ( 8,216 9,475 ( 296 9,179 7,536 ( 249 7,287 | For the Six Months Ended July 31, 2024 For the Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net income/(loss) 6,924 ( 1,219 5,705 12,357 ( 1,606 10,751 | Other comprehensive income/(loss): | Foreign currency translation adjustments ( 4,513 ( 36 ( 4,549 ( 2,247 ( 61 ( 2,308 | Total other comprehensive (loss)/income ( 4,497 ( 36 ( 4,533 ( 2,012 ( 61 ( 2,073 | Comprehensive income/(loss) attri",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-6b38380674",
+   "accession": "0001193125-25-294766",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031.htm",
+   "filed": "2025-11-25",
+   "section": "10-Q table block 34",
+   "locator": "mov-20251031.htm#block=34;char=8336",
+   "text": "For the Three Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated | Net income/(loss) 5,433 ( 387 5,046 | Other comprehensive income/(loss): | Foreign currency translation adjustments 2,266 ( 25 2,241 | Total other comprehensive income/(loss) 2,485 ( 25 2,460 | Comprehensive income/(loss) attributable to noncontrolling interests: | Net income/(loss) 383 ( 164 219 | Foreign currency translation adjustments ( 1 1 - | Total comprehensive income/(loss) attributable to noncontrolling interests 382 ( 163 219 | Total comprehensive income/(loss) attributable to Movado Group, Inc. 7,536 ( 249 7,287 | For the Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated | Net income/(loss) 12,357 ( 1,606 10,751 | Other comprehensive income/(loss): | Foreign currency translation adjustments ( 2,247 ( 61 ( 2,308 | Total other comprehensive (loss)/income ( 2,012 ( 61 ( 2,073 | Comprehensive income/(loss) attributable to noncontrolling interests: | Net income/(loss) 695 ( 255 440 | Foreign currency translation adjustments ( 13 1 ( 12 | Total comprehensive income/(loss) attributable to noncontrolling interests 682 ( 254 428 | Total comprehensive income/(loss) attributable to Movado Group, Inc. 9,663 ( 1,413 8,250",
+   "sha256": "13cd460686adfcc5b25cd6a5b6bc7ae34b2e07fcd2cebb2c3628b5fd9ad56585"
+  },
+  {
+   "evidence_id": "ev-6e1b90d502",
+   "accession": "0000950142-25-001035",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095014225001035/eh250615018_8k.htm",
+   "filed": "2025-04-11",
+   "section": "8-K table block 28",
+   "locator": "eh250615018_8k.htm#block=28;char=7079",
+   "text": "For the Three Months Ended April 30, 2023 For the Three Months Ended July 31, 2023 For the Three Months Ended October 31, 2023 For the Three Months Ended January 31, 2024 | (In thousands, except per share data) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 144,905 1,639 146,544 160,390 (2,370 158,020 187,686 (3,614 184,072 179,620 (3,867 175,753 | Cost of sales 62,902 909 63,811 71,104 (614 70,490 85,358 (1,088 84,270 82,843 (1,184 81,659 | Gross profit 82,003 730 82,733 89,286 (1,756 87,530 102,328 (2,526 99,802 96,777 (2,683 94,094 | Selling, general and administrative 71,104 \u2014 71,104 79,638 \u2014 79,638 81,636 \u2014 81,636 83,311 \u2014 83,311 | Operating income 10,899 730 11,629 9,648 (1,756 7,892 20,692 (2,526 18,166 13,466 (2,683 10,783 | Non-operating income/(expense): | Other income, net 1,025 \u2014 1,025 1,537 \u2014 1,537 1,632 \u2014 1,632 1,800 \u2014 1,800 | Interest expense (113 \u2014 (113 (113 \u2014 (113 (135 \u2014 (135 (136 \u2014 (136 | Income/(loss) before income taxes 11,811 730 12,541 11,072 (1,756 9,316 22,189 (2,526 19,663 15,130 (2,683 12,447 | Provision/(benefit) for income taxes 2,534 104 2,638 2,885 (245 2,640 4,519 (353 4,166 2,723 (375 2,348 | Net income/(loss) 9,277 626 9,903 8,187 (1,511 6,676 17,670 (2,173 15,497 12,407 (2,308 10,099 | Less: Net income/(loss) attributable to noncontrolling interest 149 \u2014 149 138 \u2014 138 281 \u2014 281 262 \u2014 262 | Net in",
+   "sha256": "917df81d6e34fc5fe9b9051f441c16899d27bc29f5cb73b946c1563f187e3f94"
+  },
+  {
+   "evidence_id": "ev-9438aaff7d",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 529",
+   "locator": "mov-20250131.htm#block=529;char=321804",
+   "text": "For the Three Months Ended April 30, 2023 For the Three Months Ended July 31, 2023 For the Three Months Ended October 31, 2023 For the Three Months Ended January 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 144,905 $ 1,639 $ 146,544 $ 160,390 $( 2,370 ) $ 158,020 $ 187,686 $( 3,614 ) $ 184,072 $ 179,620 $( 3,867 ) $ 175,753 | Cost of sales 62,902 909 63,811 71,104 ( 614 ) 70,490 85,358 ( 1,088 ) 84,270 82,843 ( 1,184 ) 81,659 | Gross profit 82,003 730 82,733 89,286 ( 1,756 ) 87,530 102,328 ( 2,526 ) 99,802 96,777 ( 2,683 ) 94,094 | Selling, general and administrative 71,104 \u2014 71,104 79,638 \u2014 79,638 81,636 \u2014 81,636 83,311 \u2014 83,311 | Operating income 10,899 730 11,629 9,648 ( 1,756 ) 7,892 20,692 ( 2,526 ) 18,166 13,466 ( 2,683 ) 10,783 | Non-operating income/(expense): | Other income, net 1,025 \u2014 1,025 1,537 \u2014 1,537 1,632 \u2014 1,632 1,800 \u2014 1,800 | Interest expense ( 113 ) \u2014 ( 113 ) ( 113 ) \u2014 ( 113 ) ( 135 ) \u2014 ( 135 ) ( 136 ) \u2014 ( 136 ) | Income/(loss) before income taxes 11,811 730 12,541 11,072 ( 1,756 ) 9,316 22,189 ( 2,526 ) 19,663 15,130 ( 2,683 ) 12,447 | Provision/(benefit) for income taxes 2,534 104 2,638 2,885 ( 245 ) 2,640 4,519 ( 353 ) 4,166 2,723 ( 375 ) 2,348 | Net income/(loss) 9,277 626 9,903 8,187 ( 1,511 ) 6,676 17,670 ( 2,173 ) 15,497 12,407 ( 2,308 ) 10,099 | Less: Net income/(loss) attributable to no",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-f0bd5af453",
+   "accession": "0000950142-25-001035",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095014225001035/eh250615018_8k.htm",
+   "filed": "2025-04-11",
+   "section": "8-K table block 30",
+   "locator": "eh250615018_8k.htm#block=30;char=7103",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | (In thousands, except per share data) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 136,669 (2,290 134,379 159,313 (2,313 157,000 182,727 (2,203 180,524 | Cost of sales 61,156 303 61,459 72,948 (1,200 71,748 84,331 (437 83,894 | Gross profit 75,513 (2,593 72,920 86,365 (1,113 85,252 98,396 (1,766 96,630 | Selling, general and administrative 72,202 (1,400 70,802 83,335 (725 82,610 91,846 (1,249 90,597 | Operating income 3,311 (1,193 2,118 3,030 (388 2,642 6,550 (517 6,033 | Non-operating income/(expense): | Other income, net 2,172 \u2014 2,172 1,877 \u2014 1,877 1,522 \u2014 1,522 | Interest expense (118 \u2014 (118 (110 \u2014 (110 (144 \u2014 (144 | Income/(loss) before income taxes 5,365 (1,193 4,172 4,797 (388 4,409 7,928 (517 7,411 | Provision/(benefit) for income taxes 2,302 (269 2,033 936 (93 843 2,495 (130 2,365 | Net income/(loss) 3,063 (924 2,139 3,861 (295 3,566 5,433 (387 5,046 | Less: Net income/(loss) attributable to noncontrolling interest 172 (48 124 140 (43 97 383 (164 219 | Net income/(loss) attributable to Movado Group, Inc. 2,891 (876 2,015 3,721 (252 3,469 5,050 (223 4,827 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,253 22,253 22,253 22,303 22,303 22,303 22,283 22,283 22,283 | Net income/(loss) per share attributable to M",
+   "sha256": "917df81d6e34fc5fe9b9051f441c16899d27bc29f5cb73b946c1563f187e3f94"
+  },
+  {
+   "evidence_id": "ev-b5cc0142d0",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 523",
+   "locator": "mov-20250131.htm#block=523;char=321465",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 For the Three Months Ended January 31, 2025 | (As Restated) (As Restated) (As Restated) | Net sales 134,379 157,000 180,524 181,475 | Gross profit 72,920 85,252 96,630 98,338 | Operating income 2,118 2,642 6,033 9,222 | Net income 2,139 3,566 5,046 8,458 | Net income attributable to Movado Group, Inc. 2,015 3,469 4,827 8,053 | Basic income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.09 0.16 0.22 0.36 | Diluted income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.09 0.15 0.21 0.36 | For the Three Months Ended April 30, 2023 For the Three Months Ended July 31, 2023 For the Three Months Ended October 31, 2023 For the Three Months Ended January 31, 2024 | (As Restated) (As Restated) (As Restated) (As Restated) | Net sales 146,544 158,020 184,072 175,753 | Gross profit 82,733 87,530 99,802 94,094 | Operating income 11,629 7,892 18,166 10,783 | Net income 9,903 6,676 15,497 10,099 | Net income attributable to Movado Group, Inc. 9,754 6,538 15,216 9,837 | Basic income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.44 0.29 0.69 0.44 | Diluted income/(loss) per share: | Net income/(loss) per share attributable to Movado Group, Inc. 0.43 0.29 0.67 0.43",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-7269c317cb",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 525",
+   "locator": "mov-20250131.htm#block=525;char=321578",
+   "text": "For the Three Months Ended April 30, 2024 For the Three Months Ended July 31, 2024 For the Three Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 136,669 $( 2,290 ) $ 134,379 $ 159,313 $( 2,313 ) $ 157,000 $ 182,727 $( 2,203 ) $ 180,524 | Cost of sales 61,156 303 61,459 72,948 ( 1,200 ) 71,748 84,331 ( 437 ) 83,894 | Gross profit 75,513 ( 2,593 ) 72,920 86,365 ( 1,113 ) 85,252 98,396 ( 1,766 ) 96,630 | Selling, general and administrative 72,202 ( 1,400 ) 70,802 83,335 ( 725 ) 82,610 91,846 ( 1,249 ) 90,597 | Operating income 3,311 ( 1,193 ) 2,118 3,030 ( 388 ) 2,642 6,550 ( 517 ) 6,033 | Non-operating income/(expense): | Other income, net 2,172 \u2014 2,172 1,877 \u2014 1,877 1,522 \u2014 1,522 | Interest expense ( 118 ) \u2014 ( 118 ) ( 110 ) \u2014 ( 110 ) ( 144 ) \u2014 ( 144 ) | Income/(loss) before income taxes 5,365 ( 1,193 ) 4,172 4,797 ( 388 ) 4,409 7,928 ( 517 ) 7,411 | Provision/(benefit) for income taxes 2,302 ( 269 ) 2,033 936 ( 93 ) 843 2,495 ( 130 ) 2,365 | Net income/(loss) 3,063 ( 924 ) 2,139 3,861 ( 295 ) 3,566 5,433 ( 387 ) 5,046 | Less: Net income/(loss) attributable to noncontrolling interest 172 ( 48 ) 124 140 ( 43 ) 97 383 ( 164 ) 219 | Net income/(loss) attributable to Movado Group, Inc. $ 2,891 $( 876 ) $ 2,015 $ 3,721 $( 252 ) $ 3,469 $ 5,050 $( 223 ) $ 4,827 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,253 \u2014 22,2",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-a45758cfc0",
+   "accession": "0000950142-25-001035",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095014225001035/eh250615018_8k.htm",
+   "filed": "2025-04-11",
+   "section": "8-K table block 26",
+   "locator": "eh250615018_8k.htm#block=26;char=7055",
+   "text": "Fiscal Year Ended January 31, 2024 Fiscal Year Ended January 31, 2023 Fiscal Year Ended January 31, 2022 | (In thousands, except per share data) As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 672,601 (8,212 664,389 751,898 (7,689 744,209 732,393 (2,527 729,866 | Cost of sales 302,207 (1,977 300,230 318,003 (2,922 315,081 313,328 (960 312,368 | Gross profit 370,394 (6,235 364,159 433,895 (4,767 429,128 419,065 (1,567 417,498 | Selling, general and administrative 315,689 \u2014 315,689 313,541 \u2014 313,541 301,574 \u2014 301,574 | Operating income 54,705 (6,235 48,470 120,354 (4,767 115,587 117,491 (1,567 115,924 | Non-operating income/(expense): | Other income, net 5,994 \u2014 5,994 2,069 \u2014 2,069 530 \u2014 530 | Interest expense (497 \u2014 (497 (518 \u2014 (518 (688 \u2014 (688 | Income/(loss) before income taxes 60,202 (6,235 53,967 121,905 (4,767 117,138 117,333 (1,567 115,766 | Provision/(benefit) for income taxes 12,661 (869 11,792 24,882 (622 24,260 24,774 (170 24,604 | Net income/(loss) 47,541 (5,366 42,175 97,023 (4,145 92,878 92,559 (1,397 91,162 | Less: Net income attributable to noncontrolling interest 830 \u2014 830 2,495 \u2014 2,495 960 \u2014 960 | Net income/(loss) attributable to Movado Group, Inc. 46,711 (5,366 41,345 94,528 (4,145 90,383 91,599 (1,397 90,202 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,221 22,221 22,221 22,504 22,504 22,504 23,190 23,190 23,190 | Net incom",
+   "sha256": "917df81d6e34fc5fe9b9051f441c16899d27bc29f5cb73b946c1563f187e3f94"
+  },
+  {
+   "evidence_id": "ev-98c5c63e7b",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 527",
+   "locator": "mov-20250131.htm#block=527;char=321691",
+   "text": "For the Six Months Ended July 31, 2024 For the Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 295,982 $( 4,603 ) $ 291,379 $ 478,709 $( 6,806 ) $ 471,903 | Cost of sales 134,104 ( 897 ) 133,207 218,435 ( 1,334 ) 217,101 | Gross profit 161,878 ( 3,706 ) 158,172 260,274 ( 5,472 ) 254,802 | Selling, general and administrative 155,537 ( 2,125 ) 153,412 247,383 ( 3,374 ) 244,009 | Operating income 6,341 ( 1,581 ) 4,760 12,891 ( 2,098 ) 10,793 | Non-operating income/(expense): | Other income, net 4,049 \u2014 4,049 5,571 \u2014 5,571 | Interest expense ( 228 ) \u2014 ( 228 ) ( 372 ) \u2014 ( 372 ) | Income/(loss) before income taxes 10,162 ( 1,581 ) 8,581 18,090 ( 2,098 ) 15,992 | Provision/(benefit) for income taxes 3,238 ( 362 ) 2,876 5,733 ( 492 ) 5,241 | Net income/(loss) 6,924 ( 1,219 ) 5,705 12,357 ( 1,606 ) 10,751 | Less: Net income/(loss) attributable to noncontrolling interest 312 ( 91 ) 221 695 ( 255 ) 440 | Net income/(loss) attributable to Movado Group, Inc. $ 6,612 $( 1,128 ) $ 5,484 $ 11,662 $( 1,351 ) $ 10,311 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,278 \u2014 22,278 22,280 \u2014 22,280 | Net income/(loss) per share attributable to Movado Group, Inc. $ 0.30 $( 0.05 ) $ 0.25 $ 0.52 $( 0.06 ) $ 0.46 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,665 \u2014 22,665 22,627 \u2014 22,627 | Net income/(loss) per share attributable to Movado G",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-0a34c97bcd",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 531",
+   "locator": "mov-20250131.htm#block=531;char=321917",
+   "text": "For the Six Months Ended July 31, 2023 For the Nine Months Ended October 31, 2023 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales $ 305,295 $( 731 ) $ 304,564 $ 492,981 $( 4,345 ) $ 488,636 | Cost of sales 134,006 295 134,301 219,364 ( 793 ) 218,571 | Gross profit 171,289 ( 1,026 ) 170,263 273,617 ( 3,552 ) 270,065 | Selling, general and administrative 150,742 \u2014 150,742 232,378 \u2014 232,378 | Operating income 20,547 ( 1,026 ) 19,521 41,239 ( 3,552 ) 37,687 | Non-operating income/(expense): | Other income, net 2,562 \u2014 2,562 4,194 \u2014 4,194 | Interest expense ( 226 ) \u2014 ( 226 ) ( 361 ) \u2014 ( 361 ) | Income/(loss) before income taxes 22,883 ( 1,026 ) 21,857 45,072 ( 3,552 ) 41,520 | Provision/(benefit) for income taxes 5,419 ( 141 ) 5,278 9,938 ( 494 ) 9,444 | Net income/(loss) 17,464 ( 885 ) 16,579 35,134 ( 3,058 ) 32,076 | Less: Net income/(loss) attributable to noncontrolling interest 287 \u2014 287 568 \u2014 568 | Net income/(loss) attributable to Movado Group, Inc. $ 17,177 $( 885 ) $ 16,292 $ 34,566 $( 3,058 ) $ 31,508 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,229 \u2014 22,229 22,222 \u2014 22,222 | Net income/(loss) per share attributable to Movado Group, Inc. $ 0.77 $( 0.04 ) $ 0.73 $ 1.56 $( 0.14 ) $ 1.42 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,642 \u2014 22,642 22,641 \u2014 22,641 | Net income/(loss) per share attributable to Movado Group, Inc. $ 0.76 $( 0.04 ) $ 0.",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  },
+  {
+   "evidence_id": "ev-bcbbf2b953",
+   "accession": "0001193125-25-294766",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000119312525294766/mov-20251031.htm",
+   "filed": "2025-11-25",
+   "section": "10-Q table block 30",
+   "locator": "mov-20251031.htm#block=30;char=7971",
+   "text": "Three Months Ended October 31, 2024 Nine Months Ended October 31, 2024 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 182,727 ( 2,203 180,524 478,709 ( 6,806 471,903 | Cost of sales 84,331 ( 437 83,894 218,435 ( 1,334 217,101 | Gross profit 98,396 ( 1,766 96,630 260,274 ( 5,472 254,802 | Selling, general and administrative 91,846 ( 1,249 90,597 247,383 ( 3,374 244,009 | Operating income 6,550 ( 517 6,033 12,891 ( 2,098 10,793 | Non-operating income/(expense): | Other income, net 1,522 \u2014 1,522 5,571 \u2014 5,571 | Interest expense ( 144 \u2014 ( 144 ( 372 \u2014 ( 372 | Income/(loss) before income taxes 7,928 ( 517 7,411 18,090 ( 2,098 15,992 | Provision/(benefit) for income taxes 2,495 ( 130 2,365 5,733 ( 492 5,241 | Net income/(loss) 5,433 ( 387 5,046 12,357 ( 1,606 10,751 | Less: Net income/(loss) attributable to noncontrolling interest 383 ( 164 219 695 ( 255 440 | Net income/(loss) attributable to Movado Group, Inc. 5,050 ( 223 4,827 11,662 ( 1,351 10,311 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,283 \u2014 22,283 22,280 \u2014 22,280 | Net income/(loss) per share attributable to Movado Group, Inc. 0.23 ( 0.01 0.22 0.52 ( 0.06 0.46 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,559 \u2014 22,559 22,627 \u2014 22,627 | Net income/(loss) per share attributable to Movado Group, Inc. 0.22 ( 0.01 0.21 0.52 ( 0.06 0.46",
+   "sha256": "13cd460686adfcc5b25cd6a5b6bc7ae34b2e07fcd2cebb2c3628b5fd9ad56585"
+  },
+  {
+   "evidence_id": "ev-6ec9d327a8",
+   "accession": "0000950170-25-054522",
+   "url": "https://www.sec.gov/Archives/edgar/data/72573/000095017025054522/mov-20250131.htm",
+   "filed": "2025-04-16",
+   "section": "10-K table block 394",
+   "locator": "mov-20250131.htm#block=394;char=265849",
+   "text": "Fiscal Year Ended January 31, 2024 Fiscal Year Ended January 31, 2023 | As Previously Reported Adjustment As Restated As Previously Reported Adjustment As Restated | Net sales 672,601 ( 8,212 664,389 751,898 ( 7,689 744,209 | Cost of sales 302,207 ( 1,977 300,230 318,003 ( 2,922 315,081 | Gross profit 370,394 ( 6,235 364,159 433,895 ( 4,767 429,128 | Selling, general and administrative 315,689 \u2014 315,689 313,541 \u2014 313,541 | Operating income 54,705 ( 6,235 48,470 120,354 ( 4,767 115,587 | Non-operating income/(expense): | Other income, net 5,994 \u2014 5,994 2,069 \u2014 2,069 | Interest expense ( 497 \u2014 ( 497 ( 518 \u2014 ( 518 | Income/(loss) before income taxes 60,202 ( 6,235 53,967 121,905 ( 4,767 117,138 | Provision/(benefit) for income taxes 12,661 ( 869 11,792 24,882 ( 622 24,260 | Net income/(loss) 47,541 ( 5,366 42,175 97,023 ( 4,145 92,878 | Less: Net income attributable to noncontrolling interest 830 \u2014 830 2,495 \u2014 2,495 | Net income/(loss) attributable to Movado Group, Inc. 46,711 ( 5,366 41,345 94,528 ( 4,145 90,383 | Basic income/(loss) per share: | Weighted basic average shares outstanding 22,221 \u2014 22,221 22,504 \u2014 22,504 | Net income/(loss) per share attributable to Movado Group, Inc. 2.10 ( 0.24 1.86 4.20 ( 0.18 4.02 | Diluted income/(loss) per share: | Weighted diluted average shares outstanding 22,641 \u2014 22,641 22,955 \u2014 22,955 | Net income/(loss) per share attributable to Movado Group, Inc. 2.06 ( 0.23 1.83 4.12 ( 0.18 3.94",
+   "sha256": "293b737a4fe28735bae6ce1470d641df5b6ad51e46527b99af0a30c38a275908"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 14
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-02-01",
+      "end": "2024-10-31"
+     },
+     "selected": [
+      "0000950170-24-133544 10-Q 2024-12-05",
+      "0000950170-25-054522 10-K 2025-04-16",
+      "0000950170-25-078622 10-Q 2025-05-29",
+      "0001193125-25-190723 10-Q 2025-08-28",
+      "0001193125-25-294766 10-Q 2025-11-25",
+      "0001193125-26-115298 10-K 2026-03-19"
+     ],
+     "excluded_count": 45,
+     "excluded_sample": [
+      [
+       "0001193125-26-473574",
+       "10-Q",
+       "2026-11-24",
+       "filed after as_of"
+      ],
+      [
+       "0001193125-26-366101",
+       "10-Q",
+       "2026-08-26",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0000950170-24-133544",
+     "10-Q",
+     "2024-12-05",
+     "source of compared fact"
+    ],
+    [
+     "0000950142-25-001035",
+     "8-K",
+     "2025-04-11",
+     "8-K Item 4.02"
+    ],
+    [
+     "0000950170-25-054522",
+     "10-K",
+     "2025-04-16",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-294766",
+     "10-Q",
+     "2025-11-25",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-c658992b28",
+     "score": 69,
+     "accession": "0000950170-25-054522",
+     "block": 541,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6b38380674",
+     "score": 63,
+     "accession": "0001193125-25-294766",
+     "block": 34,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6e1b90d502",
+     "score": 53,
+     "accession": "0000950142-25-001035",
+     "block": 28,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9438aaff7d",
+     "score": 53,
+     "accession": "0000950170-25-054522",
+     "block": 529,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f0bd5af453",
+     "score": 51,
+     "accession": "0000950142-25-001035",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b5cc0142d0",
+     "score": 51,
+     "accession": "0000950170-25-054522",
+     "block": 523,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7269c317cb",
+     "score": 51,
+     "accession": "0000950170-25-054522",
+     "block": 525,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-a45758cfc0",
+     "score": 49,
+     "accession": "0000950142-25-001035",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-98c5c63e7b",
+     "score": 49,
+     "accession": "0000950170-25-054522",
+     "block": 527,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0a34c97bcd",
+     "score": 49,
+     "accession": "0000950170-25-054522",
+     "block": 531,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-bcbbf2b953",
+     "score": 49,
+     "accession": "0001193125-25-294766",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6ec9d327a8",
+     "score": 47,
+     "accession": "0000950170-25-054522",
+     "block": 394,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

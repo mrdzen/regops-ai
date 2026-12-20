@@ -1,0 +1,324 @@
+{
+ "case_id": "E102",
+ "run_id": "E102-1323aa9b84a9",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E102:0001171520-25-000236->0001477932-26-004080",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-130834",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001171520-25-000236",
+   "form": "10-K",
+   "filed": "2025-07-16"
+  },
+  "revised": {
+   "value": "-130834",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001477932-26-004080",
+   "form": "10-K",
+   "filed": "2026-06-29"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001171520-25-000269, 2025-08-19); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found no SEC passage in the allowed filings that discloses a correction/restatement for net income (loss) for the March 31, 2025 period. The 2025 8-K only says the original report should not be relied upon because the auditor consent was missing, and the 2026 10-K describes the current and prior-y",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 annual report and its amendments state that the fiscal 2025 net loss was not changed by the later amendment, so the comparable net income/loss line remains the same.",
+    "evidence_ids": [
+     "ev-ef0cc28924",
+     "ev-79b335f21c",
+     "ev-7aaa8530c6"
+    ],
+    "quote": "These revisions have no impact on the previously published financial results of Groove Botanicals Inc. No other changes have been made to the Form 10-K.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2026 filing explicitly compares fiscal 2026 net loss to fiscal 2025 net loss and repeats the fiscal 2025 amount.",
+    "evidence_ids": [
+     "ev-1c12282903",
+     "ev-7b2a5f773f"
+    ],
+    "quote": "We reported a net loss of $139,917 for the fiscal year ended March 31, 2026, as compared to a net loss of $130,834 in the fiscal year ended March 31, 2025.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence explains any substantive reason for a correction to the net income (loss) line itself; the available filings indicate no change to the prior-year reported amount.",
+   "No evidence shows a revised fiscal 2025 net loss amount differing from the original reported amount."
+  ],
+  "model_limitations": [
+   "The record available here supports that the amounts are identical and that later filings report no impact on previously published financial results, but it does not disclose a cause for any correction to net income (loss)."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-7b2a5f773f",
+   "accession": "0001477932-26-004080",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000147793226004080/grve_10k.htm",
+   "filed": "2026-06-29",
+   "section": "10-K table block 161",
+   "locator": "grve_10k.htm#block=161;char=63840",
+   "text": "For the Years Ended March 31, | 2026 2025 | Cash Flow From Operating Activities | Net Loss ( 139,917 ( 130,834 | Adjustments to reconcile net loss to net cash used in operating activities: | Accrued Payroll 48,000 48,000 | Changes in working capital | Decrease (Increase) in Prepaid Expenses ( 452 ( 2,024 | Increase (Decrease) in Accounts Payable and Accrued Liabilities 701 ( 22,564 | Net Cash Used in Operating Activities ( 91,668 ( 107,422 | Cash Flow From Financing Activities | Funds received from Related Party 95,320 107,776 | Funds distributed to Related Party ( 4,192 - | Net Cash From Financing Activities 91,128 107,776 | Net Change in Cash ( 540 354 | Cash at Beginning of Year 2,042 1,688 | Cash at End of Period 1,502 2,042 | Supplemental disclosure of non-cash items: | Accrued dividends on preferred stock 218,470 218,470 | Net cash paid for: | Interest \u2014 \u2014 | Income Taxes \u2014 \u2014",
+   "sha256": "86047f2a3410184ff02e3d5eae52a7b9cab72078bbc4568fcc5fb8c14617a3a4"
+  },
+  {
+   "evidence_id": "ev-ef0cc28924",
+   "accession": "0001171520-25-000264",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000117152025000264/eps12001_grve.htm",
+   "filed": "2025-08-15",
+   "section": "10-K/A text block 12",
+   "locator": "eps12001_grve.htm#block=12;char=4147",
+   "text": "1 to the Annual Report on Form 10-K (the \u201cForm 10-K\u201d) of Groove Botanicals Inc., for the annual period ended March 31, 2025, filed with the Securities and Exchange Commission on July 16, 2025, is to correct certain typographical errors subsequently identified in the statement of cash flows and statement of stockholders\u2019 equity, as well as related notes to the financial statements. These typographical errors include corrections to dates for the reporting period and corrections to certain numerical values which were inadvertently not updated in the originally filed Form 10-K for the fiscal year ended March 31, 2025. These revisions have no impact on the previously published financial results of Groove Botanicals Inc. No other changes have been made to the Form 10-K. This Amendment No.",
+   "sha256": "aa0914dd49ec9af2bad225a7aa9c25fbbabf3287f4c698a98697c68fa2229264"
+  },
+  {
+   "evidence_id": "ev-79b335f21c",
+   "accession": "0001171520-25-000278",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000117152025000278/eps12148_grve.htm",
+   "filed": "2025-08-25",
+   "section": "10-K/A text block 12",
+   "locator": "eps12148_grve.htm#block=12;char=4147",
+   "text": "2 to the Annual Report on Form 10-K/A (the \u201cForm 10-K/A\u201d) of Groove Botanicals Inc., for the annual period ended March 31, 2025, originally filed with the Securities and Exchange Commission on July 16, 2025, as amended August 15, 2025, is to correct certain typographical errors contained in the Report of Independent Registered Public Accounting firm including punctuation and an inaccurate line of text below the signature line. These revisions have no impact on the previously published financial results of Groove Botanicals Inc. No other changes have been made to the Form 10-K/A. This Amendment No. 2 to the Form 10-K/A speaks as of the original filing date of the Form 10-K/A, does not reflect events that may have occurred subsequent to the original filing date, and does not modify or update in any way disclosures made in the original Form 10-K/A.",
+   "sha256": "ea22d1015de6d3c1c88ba6e53696675bfc33a72414f49a47bc28f4279b94d3ac"
+  },
+  {
+   "evidence_id": "ev-7aaa8530c6",
+   "accession": "0001477932-26-004080",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000147793226004080/grve_10k.htm",
+   "filed": "2026-06-29",
+   "section": "10-K text block 173",
+   "locator": "grve_10k.htm#block=173;char=69637",
+   "text": "Reclassifications Certain prior-year amounts have been reclassified to conform to the current-year presentation. These reclassifications had no effect on previously reported net loss, total stockholders\u2019 equity, or accumulated deficit. Financial Instruments The Company\u2019s financial instruments primarily consist of cash and cash equivalents, accounts payable and accrued liabilities, related party payables, dividends payable and other debt. The carrying values of the Company\u2019s financial instruments approximate fair value. FASB ASC 820, Fair Value Measurements and Disclosures (\u201cASC 820\u201d) establishes a framework for all fair value measurements and expands disclosures related to fair value measurement and developments.",
+   "sha256": "86047f2a3410184ff02e3d5eae52a7b9cab72078bbc4568fcc5fb8c14617a3a4"
+  },
+  {
+   "evidence_id": "ev-ffd39e4b7f",
+   "accession": "0001171520-25-000269",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000117152025000269/eps12136.htm",
+   "filed": "2025-08-19",
+   "section": "8-K text block 6",
+   "locator": "eps12136.htm#block=6;char=1839",
+   "text": "We filed the Original Report without the written consent of our auditors and therefore the Original Report should not be relied upon. On August 15, 2025, we filed an amendment to our annual report on Form 10-K/A for the fiscal year ended March 31, 2025, upon receipt of the written consent of our auditors to publish their report contained therein. The Company\u2019s board of directors, acting as audit committee, provided a copy of this Current Report on Form 8-K and discussed the disclosed matters with its independent registered public accounting firm, M.S. Madhava Rao, Chartered Accountant, prior to its filing with the Securities and Exchange Commission. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.",
+   "sha256": "325d98886cc5d65334c22fc246c0a807c1d09f7cbaf5554d5e57077f7e41b397"
+  },
+  {
+   "evidence_id": "ev-1c12282903",
+   "accession": "0001477932-26-004080",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000147793226004080/grve_10k.htm",
+   "filed": "2026-06-29",
+   "section": "10-K text block 63",
+   "locator": "grve_10k.htm#block=63;char=26351",
+   "text": "We reported a net loss of $139,917 for the fiscal year ended March 31, 2026, as compared to a net loss of $130,834 in the fiscal year ended March 31, 2025. Dividends on Preferred Stock Dividends on Preferred Stock remained constant at $218,470 for each of the fiscal years ended March 31, 2026, and 2025. These dividends on preferred stock are required subject to the designation of the preferred stock and contribute to the net loss attributable to our common stockholders. Operating Activities The following table summarizes our operating activities for the period presented:",
+   "sha256": "86047f2a3410184ff02e3d5eae52a7b9cab72078bbc4568fcc5fb8c14617a3a4"
+  },
+  {
+   "evidence_id": "ev-eda8e1bfd4",
+   "accession": "0001477932-26-004080",
+   "url": "https://www.sec.gov/Archives/edgar/data/918573/000147793226004080/grve_10k.htm",
+   "filed": "2026-06-29",
+   "section": "10-K text block 65",
+   "locator": "grve_10k.htm#block=65;char=26941",
+   "text": "Cash Used in Operating Activities Cash used in operating activities for the year ended March 31, 2026 was $91,668 as compared to $107,422 used in the year ended March 31, 2025. Net cash used in operating activities for the fiscal year ended March 31, 2026, was primarily the result of a net loss of $91,668, offset by non-cash items including accrued payroll of $48,000, an increase in prepaid expenses of $452 and a increase in accounts payable and accrued liabilities of $701.",
+   "sha256": "86047f2a3410184ff02e3d5eae52a7b9cab72078bbc4568fcc5fb8c14617a3a4"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 1,
+  "input_tokens": 28831,
+  "output_tokens": 917,
+  "cost_usd": "0.02574975",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-ffd39e4b7f",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-1c12282903",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-eda8e1bfd4",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171520-25-000269",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-26-004080",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-26-004080",
+     "terms": [
+      "error correction",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171520-25-000269",
+     "terms": [
+      "non-reliance",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171520-25-000269",
+     "terms": [
+      "Original Report should not be relied upon",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-26-004080",
+     "terms": [
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-26-004080",
+     "terms": [
+      "March 31, 2025",
+      "restate",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001477932-26-004080",
+     "terms": [
+      "error correction",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001171520-25-000269",
+       "document": "eps12136.htm",
+       "block": 6
+      },
+      {
+       "accession": "0001477932-26-004080",
+       "document": "grve_10k.htm",
+       "block": 63
+      },
+      {
+       "accession": "0001477932-26-004080",
+       "document": "grve_10k.htm",
+       "block": 65
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.354,
+ "resumed": false
+}

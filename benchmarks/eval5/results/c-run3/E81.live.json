@@ -1,0 +1,207 @@
+{
+ "case_id": "E81",
+ "run_id": "E81-b2b8ea88a1b6",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E81:0001213900-24-022235->0001213900-25-032118",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-10910288",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001213900-24-022235",
+   "form": "10-K",
+   "filed": "2024-03-13"
+  },
+  "revised": {
+   "value": "-8280844",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001213900-25-032118",
+   "form": "10-K",
+   "filed": "2025-04-15"
+  },
+  "delta": "2629444",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "possible XBRL tagging error in a compared filing, so the value may not be the requested line: profitloss_includes_nci: ProfitLoss -10910288 includes noncontrolling interest -394632; it is not net income attributable to the parent; profitloss_includes_nci: ProfitLoss -8280844 includes noncontrolling interest -492794; it is not net income attributable to the parent"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the restatement passage for the 2023 period in 0001213900-25-032118. It states the company restated its 2023 financial statements and the table shows net income (loss) changing from (10,910,288) to (8,280,844), with a 2,629,444 adjustment.",
+ "cause": {
+  "label": "quoted",
+  "summary": "The 2025 filing states the 2023 financial statements were restated to correct misstatements, including improperly applying accounting guidance on share-based payments and incorrectly recognizing interest expense upon conversion of convertible debt. It also presents the 2023 net loss as restated.",
+  "claims": [
+   {
+    "statement": "The 2025 10-K says the 2023 statements were restated because prior-period misstatements were corrected.",
+    "evidence_ids": [
+     "ev-6612a506d8"
+    ],
+    "quote": "The Company has restated its financial statements as of and for the year ended December 31, 2023, to correct misstatements in those prior periods",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing identifies share-based payments as one of the areas corrected in the restatement.",
+    "evidence_ids": [
+     "ev-6612a506d8"
+    ],
+    "quote": "related to improperly applying accounting guidance on the share-based payments, incorrectly recognizing interest expenses upon the conversion of convertible debts",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing identifies interest expense recognition on convertible debt conversion as another corrected item.",
+    "evidence_ids": [
+     "ev-6612a506d8"
+    ],
+    "quote": "improperly applying accounting guidance on the share-based payments, incorrectly recognizing interest expenses upon the conversion of convertible debts",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated 2023 net loss is shown in the 2025 operations table.",
+    "evidence_ids": [
+     "ev-ecf93a4c65"
+    ],
+    "quote": "Net loss ( 5,259,037 ( 8,280,844 | Net loss attributable to noncontrolling interests ( 356,159 ( 492,794",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A reconciliation or narrative explicitly linking the net loss change to the exact line-item correction causing the difference in net income/loss.",
+   "A note that specifically explains the net income/loss restatement adjustment for 2023 in isolation."
+  ],
+  "model_limitations": [
+   "The evidence supports that the 2023 figure was restated and gives general causes, but it does not isolate one single cause for the net income/loss difference."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-ecf93a4c65",
+   "accession": "0001213900-25-032118",
+   "url": "https://www.sec.gov/Archives/edgar/data/1173313/000121390025032118/ea0232540-10k_abvcbio.htm",
+   "filed": "2025-04-15",
+   "section": "10-K table block 617",
+   "locator": "ea0232540-10k_abvcbio.htm#block=617;char=311099",
+   "text": "2024 2023 (Restated) | Revenue 509,589 152,430 | Cost of revenue 763 302,037 | Gross profit (loss) 508,826 ( 149,607 | Operating expenses | Selling, general and administrative expenses 2,261,336 5,368,278 | Research and development expenses 179,272 1,062,916 | Stock-based compensation 2,773,460 185,933 | Total operating expenses 5,214,068 6,617,127 | Loss from operations ( 4,705,242 ( 6,766,734 | Other income (expense) | Interest income 87,358 185,481 | Interest expense ( 825,899 ( 1,313,671 | Operating sublease income 48,478 65,900 | Gain (loss) on foreign exchange changes ( 25,135 22,690 | Loss on investment in equity securities ( 339,171 ( 221,888 | Write off unclaimed accrued liabilities 255,592 - | Other income, net 134,443 3,384 | Total other income (expenses) ( 664,334 ( 1,258,104 | Loss before provision for income tax ( 5,369,576 ( 8,024,838 | Provision for income tax expense ( 110,539 256,006 | Net loss ( 5,259,037 ( 8,280,844 | Net loss attributable to noncontrolling interests ( 356,159 ( 492,794 | Net loss attributed to ABVC and subsidiaries ( 4,902,878 ( 7,788,050 | Foreign currency translation adjustment ( 70,722 ( 741 | Comprehensive loss ( 4,973,600 ( 7,788,791 | Net loss per share: | Basic and diluted ( 0.42 ( 1.80 | Weighted average number of common shares outstanding (1): | Basic and diluted 11,673,980 4,335,650",
+   "sha256": "ba9b7561215b4f6b4fcc240e2cf7d8692cd2a94c4d7f10c9ebe1a3a6f7768298"
+  },
+  {
+   "evidence_id": "ev-6612a506d8",
+   "accession": "0001213900-25-032118",
+   "url": "https://www.sec.gov/Archives/edgar/data/1173313/000121390025032118/ea0232540-10k_abvcbio.htm",
+   "filed": "2025-04-15",
+   "section": "10-K text block 509",
+   "locator": "ea0232540-10k_abvcbio.htm#block=509;char=253841",
+   "text": "Restatement of Consolidated Financial Statements The Company has restated its financial statements as of and for the year ended December 31, 2023, to correct misstatements in those prior periods related to improperly applying accounting guidance on the share-based payments, incorrectly recognizing interest expenses upon the conversion of convertible debts, and misidentifying the existence of non-controlling interest of our subsidiary. As disclosed in Note 5, the Company entered into a cooperation agreement on August 14, 2023 with Zhong Hui Lian He Ji Tuan, Ltd. (the \u201cZhonghui\u201d) to acquire 20% of the ownership of certain property and a parcel of the land. According to the agreement, the Company issued 370,000 shares of its common stock as the consideration, and used $20 dollar per share to recognize the right as construction in progress on the balance sheet.",
+   "sha256": "ba9b7561215b4f6b4fcc240e2cf7d8692cd2a94c4d7f10c9ebe1a3a6f7768298"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 25436,
+  "output_tokens": 767,
+  "cost_usd": "0.02252850",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-6612a506d8",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-032118",
+     "terms": [
+      "net income (loss)",
+      "December 31, 2023",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-032118",
+     "terms": [
+      "Net income (loss)",
+      "As Reported",
+      "As Restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-032118",
+     "terms": [
+      "2023",
+      "restated",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-032118",
+       "document": "ea0232540-10k_abvcbio.htm",
+       "block": 516
+      },
+      {
+       "accession": "0001213900-25-032118",
+       "document": "ea0232540-10k_abvcbio.htm",
+       "block": 517
+      },
+      {
+       "accession": "0001213900-25-032118",
+       "document": "ea0232540-10k_abvcbio.htm",
+       "block": 509
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.53,
+ "resumed": false
+}

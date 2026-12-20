@@ -1,0 +1,291 @@
+{
+ "case_id": "E90",
+ "run_id": "E90-1a0ca3f9a5ed",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E90:0001849820-24-000264->0001849820-25-000106",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-16316664",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001849820-24-000264",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-50366134",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001849820-25-000106",
+   "form": "10-Q/A",
+   "filed": "2025-04-15"
+  },
+  "delta": "-34049470",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-00784f24db"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the restatement note and the adjusted operations table showing the nine-month net loss changed from $(16,316,664) to $(50,366,134), with the note stating the company corrected an error in accounting for a Q1 2024 debt transaction that was incorrectly treated as a modification rather than an ex",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restatement was caused by a correction in accounting for a Q1 2024 debt transaction; management says it was incorrectly treated as a modification rather than an extinguishment. The filing also shows the revised nine-month net loss includes a loss on extinguishment of debt and related new convertible debenture fair value changes.",
+  "claims": [
+   {
+    "statement": "Management states the restatement was triggered by an error in accounting for a Q1 2024 debt transaction that was previously treated as a modification instead of an extinguishment.",
+    "evidence_ids": [
+     "ev-497ff13ce7"
+    ],
+    "quote": "Correction of an error in accounting for a debt transaction that occurred in Q1 2024. The transaction was incorrectly treated like a modification rather than an extinguishment.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The revised nine-month 2024 results include a loss on extinguishment of debt and change in fair value of new convertible debentures, which are part of the restated operating results.",
+    "evidence_ids": [
+     "ev-03bd16c3ab",
+     "ev-16b0d0a1af",
+     "ev-0b4c4d692d"
+    ],
+    "quote": "Loss on extinguishment of debt - 78,734,949 78,734,949 | Change in fair value of new convertible debentures - ( 36,113,800 ) ( 36,113,800 )",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated filing identifies the nine-month net loss as restated and shows the related balance-sheet effect on accumulated deficit at September 30, 2024.",
+    "evidence_ids": [
+     "ev-03bd16c3ab",
+     "ev-6c387ba838",
+     "ev-00784f24db"
+    ],
+    "quote": null,
+    "rejected_quote": "Net (loss) ( 16,316,664 ) ( 34,049,470 ) ( 50,366,134 ) | Balance at September 30, 2024 (as restated) 5,634,942 563 102,635,276 ( 26,983 ) ( 169,157,837 ) ( 66,548,981 )",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "The filing does not explicitly tie the net income (loss) correction to a single line-item narrative explaining why the nine-month net loss changed from the original filing to the amended filing.",
+   "No evidence item explicitly states the full reconciliation from the original net loss to the revised net loss line item in narrative form."
+  ],
+  "model_limitations": [
+   "All support is from the amended filing and the prior filing line item; no external corroboration used."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-16b0d0a1af",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 25",
+   "locator": "kitt-20240930.htm#block=25;char=8994",
+   "text": "Three months ended September 30, Nine months ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Revenue: | Service 370,187 1,593,854 1,336,249 5,542,249 | Service - related party - - - 500 | Total revenue 370,187 1,593,854 1,336,249 5,542,749 | Costs and expenses: | Cost of revenue (exclusive of items shown separately below) 2,648,019 2,651,380 7,617,368 7,484,249 | Depreciation 446,087 160,744 1,283,858 487,052 | Research and development - 275,154 63,534 984,882 | General and administrative 2,845,956 6,704,890 9,503,254 17,478,099 | Total costs and expenses 5,940,062 9,792,168 18,468,014 26,434,282 | Operating loss ( 5,569,875 ) ( 8,198,314 ) ( 17,131,765 ) ( 20,891,533 ) | Other (income) expense: | Other (income) expense, net 143,573 ( 133,311 ) 165,374 1,015,908 | Gain on lease termination - - ( 23,897 ) - | Foreign currency transaction loss 11,833 83,654 21,276 56,061 | Loss on extinguishment of debt - - 78,734,949 - | Loss on exchange of warrants - - - 590,266 | Change in fair value of warrant liabilities ( 615,505 ) 8,656,392 ( 13,347,829 ) ( 18,775,158 ) | Change in fair value of new convertible debentures ( 24,199,071 ) - ( 36,113,800 ) - | Interest expense, net 1,157,468 873,738 3,798,296 7,365,402 | Total other (income) expense, net ( 23,501,702 ) 9,480,473 33,234,369 ( 9,747,521 ) | Net income (loss) 17,931,827 ( 17,678,787 ) ( 50,366,134 ) ( 11,144,012 ) | Basic loss per share (As adjusted, see Note 17) 6.70 ( 15.46 ) ( 26.36 ) ( 9.92 ) | Di",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-0b4c4d692d",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 33",
+   "locator": "kitt-20240930.htm#block=33;char=9537",
+   "text": "Nine months ended September 30, | 2024 2023 | (As Restated) | Cash flows from operating activities: | Net loss ( 50,366,134 ) ( 11,144,012 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 1,283,858 487,052 | Amortization of debt discount 401,610 2,924,820 | Amortization of debt issuance cost 486,758 - | Capitalized paid-in-kind (PIK) interest 833,119 - | Accretion of RCB Equities #1, LLC exit fee 73,058 3,183 | Stock-based compensation 1,872,504 3,995,020 | Loss on exchange of warrants - 590,266 | Change in fair value of warrant liabilities ( 13,347,829 ) ( 18,775,158 ) | Change in fair value of new convertible debentures ( 36,113,800 ) - | Loss on extinguishment of debt 78,734,949 - | Non-cash lease expense 314,859 332,787 | Gain on disposal of assets ( 1,695 ) - | Write off of property and equipment 32,636 - | Gain on lease termination ( 23,897 ) - | Settlement of liquidated damages with common stock - 3,685,629 | Gain on short-term investments - ( 40,737 ) | Interest expense assumed into Convertible Senior Secured Term Loan - 378,116 | Changes in operating assets and liabilities: | Accounts receivable ( 185,298 ) 625,034 | Inventories ( 30,712 ) ( 7,293,478 ) | Contract assets - 547,183 | Other assets 1,542,915 ( 206,702 ) | Accounts payable and accrued liabilities ( 4,256,864 ) 7,470,351 | Contract liabilities ( 2,070,095 ) 152,000 | Operating lease liabilities ( 203,486 ) ( 357,985 ) | Other liabilities 895,117 - | Net cash u",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-00784f24db",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 29",
+   "locator": "kitt-20240930.htm#block=29;char=9327",
+   "text": "Common Stock Additional Paid-in Capital Accumulated Other Comprehensive Loss Accumulated Deficit Total Stockholders\u2019 Equity Deficit | Shares Amount | (As adjusted, see Note 12) | Balance at June 30, 2024 4,131,426 413 95,639,166 - ( 187,089,664 ) ( 91,450,085 ) | Foreign currency translation adjustment - - - ( 26,983 ) - ( 26,983 ) | Stock-based compensation - - 532,539 - - 532,539 | Reverse stock split round up 133,975 13 ( 13 ) - - - | Vesting of RSUs 8,707 1 ( 1 ) - - - | Exercise of warrants 38,230 4 184,090 - - 184,094 | Conversion of convertible secured debentures (as restated) 1,322,604 132 6,279,495 - - 6,279,627 | Net income (as restated) - - - - 17,931,827 17,931,827 | Balance at September 30, 2024 (as restated) 5,634,942 563 102,635,276 ( 26,983 ) ( 169,157,837 ) ( 66,548,981 ) | Balance at June 30, 2023 1,330,396 133 71,890,449 - ( 61,570,327 ) 10,320,255 | Stock-based compensation - - 917,993 - - 917,993 | Settlement of liquidated damages 52,502 5 3,685,624 - - 3,685,629 | Exercise of stock options 1,351 - 78,596 - - 78,596 | Vesting of RSUs 703 - - - - - | Net loss - - - - ( 17,678,787 ) ( 17,678,787 ) | Balance at September 30, 2023 1,384,952 138 76,572,662 - ( 79,249,114 ) ( 2,676,314 )",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-6c387ba838",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 31",
+   "locator": "kitt-20240930.htm#block=31;char=9341",
+   "text": "Common Stock Additional Paid-in Capital Accumulated Other Comprehensive Loss Accumulated Deficit Total Stockholders\u2019 Equity Deficit | Shares Amount | (As adjusted, see Note 12) | Balance at December 31, 2023 1,389,884 139 77,004,714 - ( 118,791,703 ) ( 41,786,850 ) | Foreign currency translation adjustment - - - ( 26,983 ) - ( 26,983 ) | Stock-based compensation - - 1,872,504 - - 1,872,504 | Reverse stock split round up 133,975 13 ( 13 ) - - - | Vesting of RSUs 99,294 10 ( 10 ) - - - | Exercise of warrants 653,819 65 4,635,191 - - 4,635,256 | Conversion of convertible secured debentures (as restated) 1,951,546 195 9,765,077 - - 9,765,272 | At the Market (ATM) share offering 1,406,424 141 9,357,813 - - 9,357,954 | Net loss (as restated) - - - - ( 50,366,134 ) ( 50,366,134 ) | Balance at September 30, 2024 (as restated) 5,634,942 563 102,635,276 ( 26,983 ) ( 169,157,837 ) ( 66,548,981 ) | Balance at December 31, 2022 1,312,521 131 68,132,790 - ( 68,105,102 ) 27,819 | Stock-based compensation - - 3,995,020 - - 3,995,020 | Settlement of liquidated damages 52,502 5 3,685,624 - - 3,685,629 | Exercise of stock options 6,329 1 421,174 - - 421,175 | Vesting of RSUs 8,997 1 ( 1 ) - - - | Exercise of warrants 4,603 - 338,055 - - 338,055 | Net loss - - - - ( 11,144,012 ) ( 11,144,012 ) | Balance at September 30, 2023 1,384,952 138 76,572,662 - ( 79,249,114 ) ( 2,676,314 )",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-497ff13ce7",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A text block 39",
+   "locator": "kitt-20240930.htm#block=39;char=11904",
+   "text": "Restatement of Previously Issued Financial Statements In connection with the Company's audit of the condensed consolidated financial statements, the Company's management identified the following misstatements in the Company's previously reported interim financial statements included in the Company's original report: \u2022 Correction of an error in accounting for a debt transaction that occurred in Q1 2024. The transaction was incorrectly treated like a modification rather than an extinguishment. Impact of the Restatement The restatement has resulted in the following adjustments:",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-03bd16c3ab",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 42",
+   "locator": "kitt-20240930.htm#block=42;char=12607",
+   "text": "Total Stockholders\u2019 Deficit ( 36,505,856 ) ( 30,043,125 ) ( 66,548,981 ) | Condensed Consolidated Statements of Operations: | Three Months ended September 30, 2024 | Other (income) expense, net 2,278,909 ( 2,135,336 ) 143,573 | Change in fair value of new convertible debentures - ( 24,199,071 ) ( 24,199,071 ) | Interest expense, net 4,111,844 ( 2,954,376 ) 1,157,468 | Total other (income) expense, net ( 5,787,081 ) ( 17,714,621 ) ( 23,501,702 ) | Net income (loss) ( 11,356,956 ) 29,288,783 17,931,827 | Basic earnings (loss) per share ( 4.24 ) 10.94 6.70 | Diluted earnings (loss) per share ( 4.24 ) 3.88 ( 0.36 ) | Diluted weighted average shares outstanding 2,676,003 12,613,160 15,289,163 | Nine Months ended September 30, 2024 | Other (income) expense, net 2,300,710 ( 2,135,336 ) 165,374 | Loss on extinguishment of debt - 78,734,949 78,734,949 | Change in fair value of new convertible debentures - ( 36,113,800 ) ( 36,113,800 ) | Interest expense, net 10,234,639 ( 6,436,343 ) 3,798,296 | Total other (income) expense, net ( 815,101 ) 34,049,470 33,234,369 | Net (loss) ( 16,316,664 ) ( 34,049,470 ) ( 50,366,134 ) | Basic earnings (loss) per share ( 8.54 ) ( 17.82 ) ( 26.36 ) | Diluted earnings (loss) per share ( 8.54 ) ( 17.82 ) ( 26.36 ) | Condensed Consolidated Statements of Comprehensive Income: | Three Months ended September 30, 2024 | Net income (loss) ( 11,356,956 ) 29,288,783 17,931,827 | Comprehensive income (loss) ( 11,383,939 ) 29,288,783 17,904,844 | Nine Months ended ",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-eed05cbc00",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A text block 199",
+   "locator": "kitt-20240930.htm#block=199;char=113345",
+   "text": "For the three and nine months ended September 30, 2024, general and administrative costs decreased $3,858,934 and $7,974,845, or 58% and 46%, respectively, compared to the three and nine months ended September 30, 2023, driven by headcount reductions and a concerted effort to reduce costs. Other (income) expense, net. For the three and nine months ended September 30, 2024, other expense is attributable to tax liabilities incurred in relation to activity in Brazil. For the nine months ended September 30, 2023, other expense related primarily to a state sales tax assessment of $1.2 million from the Texas Comptroller of Public Accounts for which the audit is currently ongoing. Gain on lease termination. For the nine months ended September 30, 2024, a gain on lease termination of $23,897 was reported, primarily due to the reduction in leased office space in Norway.",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 6,
+  "sec_requests": 0,
+  "input_tokens": 28307,
+  "output_tokens": 968,
+  "cost_usd": "0.02558625",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-03bd16c3ab",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-eed05cbc00",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001849820-25-000106",
+     "terms": [
+      "restated",
+      "net income (loss)",
+      "September 30",
+      "Note"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001849820-25-000106",
+     "terms": [
+      "restatement",
+      "previously issued financial statements",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001849820-25-000106",
+     "terms": [
+      "Net income (loss)",
+      "As Restated",
+      "nine months ended September 30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001849820-25-000106",
+       "document": "kitt-20240930.htm",
+       "block": 39
+      },
+      {
+       "accession": "0001849820-25-000106",
+       "document": "kitt-20240930.htm",
+       "block": 42
+      },
+      {
+       "accession": "0001849820-25-000106",
+       "document": "kitt-20240930.htm",
+       "block": 199
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001849820-25-000106",
+     "terms": [
+      "misstatements",
+      "previously reported interim financial statements",
+      "audit committee"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001849820-25-000106",
+     "terms": [
+      "third quarter",
+      "incremental debt",
+      "conversion price"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.0,
+ "resumed": false
+}

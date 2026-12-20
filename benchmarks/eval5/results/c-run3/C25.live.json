@@ -1,0 +1,234 @@
+{
+ "case_id": "C25",
+ "run_id": "C25-7289e65b4c02",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "C25:0001641172-25-003286->0001493152-26-014238",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-198132000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-003286",
+   "form": "10-K",
+   "filed": "2025-04-09"
+  },
+  "revised": {
+   "value": "-201318000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-26-014238",
+   "form": "10-K",
+   "filed": "2026-03-31"
+  },
+  "delta": "-3186000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "values differ but no retrieved disclosure names this line, period and a correction"
+ ],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The 2026 filing attributes the net loss revision to a set of revenue, expense, and tax adjustments, but the evidence does not isolate a single confirmed cause for the line-item difference versus the prior filing.",
+  "claims": [
+   {
+    "statement": "The 2026 filing presents a revised net loss for 2024 in its comparative financial statement table.",
+    "evidence_ids": [
+     "ev-4bef9ac5aa"
+    ],
+    "quote": "Net Loss ( 198,132 ( 3,186 ( 201,318 | Net Loss Per Share: | Basic ( 1.96 ( 0.03 ( 2.00",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2026 filing also shows the same revised net loss in the cash flow reconciliation for 2024.",
+    "evidence_ids": [
+     "ev-2ddf187f4f"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss ( 198,132 ( 3,186 (a)-(g) ( 201,318 | Adjustments to reconcile net loss to net cash used in operating activities:",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The filing discloses several revision adjustments, including reclassification of grant income, revenue timing changes, inventory write-offs, and a tax provision adjustment.",
+    "evidence_ids": [
+     "ev-93f348e4e3",
+     "ev-4bef9ac5aa"
+    ],
+    "quote": "(a) Reclassification of $ 656 of asset-related grant income from revenue to a reduction of depreciation expense",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing states that certain prior year balances were reclassified, but says these reclassifications had no effect on previously reported results of operations or loss per share.",
+    "evidence_ids": [
+     "ev-d8b381c588"
+    ],
+    "quote": "RECLASSIFICATIONS Certain prior year balances have been reclassified to conform to current year presentation. These reclassifications have no effect on previously reported results of operations or loss per share.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explicitly identifying the single driver of the net income (loss) line-item change between the two filings.",
+   "A direct reconciliation that ties the net loss revision to the specific underlying items that fully explain the difference versus the prior filing."
+  ],
+  "model_limitations": [
+   "The evidence supports that the revised filing contains multiple adjustments, but it does not confirm which adjustment(s) specifically caused the comparable net loss difference on their own."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-93f348e4e3",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 732",
+   "locator": "form10-k.htm#block=732;char=313978",
+   "text": "(a) Reclassification of $ 656 of asset-related grant income from revenue to a reduction of depreciation expense to more appropriately reflect the nature of the grants as reimbursements of depreciable asset costs. No net impact on the balance sheet; this is an income statement reclassification between revenue and depreciation expense with no effect on net loss. | (b) Adjustments to the timing of recognition of network fee revenues of $ 764 and warranty revenues of $ 740 , totaling $ 1,504 , to correctly align revenue recognition with the satisfaction of the related performance obligations. A related $ 40 reduction in cost of product sales was also recorded. Impact on balance sheet: Accounts payable, accrued expenses and other current liabilities increased by $ 1,464 , representing deferred performance obligations. Net impact on income statement: $ 1,464 increase to net loss. Cash flow impact: The increase in net loss is offset by an increase in accounts payable, accrued expenses, and other current liabilities. | (c) Write-off of $ 1,672 related to certain installed charging units that were determined not to be performing to specifications. Impact on balance sheet: Inventory decreased by $ 1,672 , with an offsetting charge to cost of product sales. Cash flow impact: No net impact on operating cash flows. | (d) Write-off of $ 1,730 related to older, incomplete charger deployment projects for which the Company determined the related costs no longer met the criteria for capitaliza",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-4bef9ac5aa",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 738",
+   "locator": "form10-k.htm#block=738;char=314803",
+   "text": "As Previously Reported Revision Adjustments Notes As Revised | Revenues: | Network fees 8,716 ( 764 (b) 7,952 | Warranty 6,427 ( 740 (b) 5,687 | Grant and fees rebate 1,704 ( 656 (a) 1,048 | Total Revenues 126,197 ( 2,160 124,037 | Cost of Revenues: | Cost of product sales 54,164 1,632 (b), (c), (d), (e) 55,796 | Depreciation and amortization 6,299 ( 656 (a) 5,643 | Total Cost of Revenues 85,416 976 86,392 | Gross Profit 40,781 ( 3,136 37,645 | Operating Expenses: | General and administrative expenses 31,779 108 (d) 31,887 | Total Operating Expenses 240,729 108 240,837 | Loss From Operations ( 199,948 ( 3,244 ( 203,192 | Other Income (Expense): | Loss Before Income Taxes ( 197,418 ( 3,244 ( 200,662 | Provision for income taxes ( 714 58 (g) ( 656 | Net Loss ( 198,132 ( 3,186 ( 201,318 | Net Loss Per Share: | Basic ( 1.96 ( 0.03 ( 2.00 | Diluted ( 1.96 ( 0.03 ( 2.00 | Weighted Average Number of Common Shares Outstanding: | Basic 100,844,970 100,844,970 100,844,970 | Diluted 100,844,970 100,844,970 100,844,970",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-2ddf187f4f",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K table block 443",
+   "locator": "form10-k.htm#block=443;char=188703",
+   "text": "For the Years Ended | December 31, | 2025 2024 2023 | Cash Flows From Operating Activities: | Net loss ( 83,385 ( 201,318 ( 203,693 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 9,596 12,751 12,441 | Non-cash lease expense 4,352 3,666 2,128 | Non-cash gain on lease termination ( 72 - - | Impairment of goodwill 17,897 126,984 89,087 | Impairment of intangible assets 762 - 5,143 | Change in fair value of contingent consideration - - ( 1,375 | Change in fair value of derivative and other accrued liabilities 8 10 8 | Provision for credit losses 3,894 1,720 2,555 | (Gain) loss on extinguishment of notes payable - ( 36 1,000 | Loss (gain) on disposal of property and equipment 3,112 1,969 ( 11 | Provision for slow moving and obsolete inventory 6,619 4,024 527 | Change in fair value of consideration payable ( 9,238 2,910 - | Gain on settlement of accounts payable, net - - 24 | Stock-based compensation 2,764 3,525 22,039 | Changes in operating assets and liabilities: | Accounts receivable 11,932 ( 906 ( 23,677 | Inventory 14,840 500 ( 15,362 | Prepaid expenses and other current assets ( 2,121 ( 29 ( 2,134 | Other assets ( 27 68 941 | Accounts payable, accrued expenses, and other current liabilities 6,564 ( 3,768 6,977 | Other liabilities ( 4,281 6,358 ( 307 | Operating lease liabilities ( 4,285 ( 3,222 ( 3,672 | Deferred revenue ( 9,788 ( 3,497 9,791 | Total Adjustments 52,528 153,027 106,123 | Net Cash Used In Operating ",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  },
+  {
+   "evidence_id": "ev-d8b381c588",
+   "accession": "0001493152-26-014238",
+   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226014238/form10-k.htm",
+   "filed": "2026-03-31",
+   "section": "10-K text block 526",
+   "locator": "form10-k.htm#block=526;char=230278",
+   "text": "In addition, 1,932,682 and 1,150,152 warrants for the years ended December 31, 2025 and 2024, respectively, and 496,600 and 986,165 options for the years ended December 31, 2025 and 2024, respectively, were excluded from the above table because their exercise prices exceeded the average market price of the Company\u2019s common stock during the respective periods, and would have been anti-dilutive regardless of the Company\u2019s net loss position. RECLASSIFICATIONS Certain prior year balances have been reclassified to conform to current year presentation. These reclassifications have no effect on previously reported results of operations or loss per share.",
+   "sha256": "90efdf061962de2faa6d537db2d89d17c8af6e9521b2176764cd0a82ff9efa7b"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 21207,
+  "output_tokens": 732,
+  "cost_usd": "0.01919925",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "restated",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "revision",
+      "previously reported",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "as previously reported",
+      "as revised",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-014238",
+     "terms": [
+      "net loss",
+      "revision of previously",
+      "2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 738
+      },
+      {
+       "accession": "0001493152-26-014238",
+       "document": "form10-k.htm",
+       "block": 745
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.24,
+ "resumed": false
+}

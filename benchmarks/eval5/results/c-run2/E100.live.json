@@ -1,0 +1,218 @@
+{
+ "case_id": "E100",
+ "run_id": "E100-d69854bc34b4",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E100:0001628280-25-011664->0001628280-26-017369",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "7297000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-25-011664",
+   "form": "10-Q",
+   "filed": "2025-03-10"
+  },
+  "revised": {
+   "value": "7297000",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-26-017369",
+   "form": "10-Q",
+   "filed": "2026-03-12"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001171843-25-004811, 2025-07-30); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_cycles 6",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2026 filing presents the same net income amount in the comparable nine-month January 31 context as the 2025 filing, so the line does not appear to have changed in substance.",
+    "evidence_ids": [
+     "ev-4ba3df1ac2",
+     "ev-26aee883da"
+    ],
+    "quote": "Net (loss) income ( 104,911 ) 7,297 | Adjustments to reconcile net (loss) income to net cash used in operating activities:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence explains a correction or restatement for the net income line itself.",
+   "No evidence identifies a revised calculation or reporting error affecting this line."
+  ],
+  "model_limitations": [
+   "The available evidence shows matching comparable amounts but does not disclose any cause for a change or correction.",
+   "Because the cause is not disclosed, no causal explanation can be provided from the record."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-4ba3df1ac2",
+   "accession": "0001628280-26-017369",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000162828026017369/crmt-20260131.htm",
+   "filed": "2026-03-12",
+   "section": "10-Q table block 20",
+   "locator": "crmt-20260131.htm#block=20;char=2796",
+   "text": "Nine Months Ended January 31, | (In thousands) 2026 2025 | (Unaudited) | Operating activities: | Net (loss) income ( 104,911 ) 7,297 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Provision for credit losses 327,317 281,597 | Losses on claims for accident protection plan 27,765 25,013 | Depreciation and amortization 6,281 5,700 | Amortization of debt issuance costs 6,273 4,070 | Loss on disposal of property and equipment - 4 | Impairment of assets 4,634 - | Change in goodwill 28 120 | Stock based compensation 3,315 3,785 | Deferred income taxes 29,868 ( 8,346 ) | Loss on extinguishment of debt 2,726 - | Change in operating assets and liabilities: | Finance receivable originations ( 730,861 ) ( 779,013 ) | Loan origination costs - 16 | Finance receivable collections 351,754 338,736 | Accrued interest on finance receivables ( 46 ) ( 149 ) | Inventory 101,797 53,330 | Prepaid expenses and other assets 2,113 ( 6,411 ) | Accounts payable and accrued liabilities ( 12,149 ) 16,065 | Deferred accident protection plan revenue ( 4,319 ) ( 1,462 ) | Deferred service contract revenue ( 8,734 ) ( 11,818 ) | Income taxes, net ( 5,629 ) 3,484 | Net cash used in operating activities ( 2,778 ) ( 67,982 ) | Investing Activities: | Acquisition - ( 7,527 ) | Purchases of property and equipment ( 1,521 ) ( 3,089 ) | Proceeds from sale of property and equipment 154 24 | Net cash used in investing activities ( 1,367 ) ( 10,592 ) | Financing Activities: | Is",
+   "sha256": "4c9a90567745db2ca4cc03b4cb676b38126c707509d8a18eebdb69ceda309257"
+  },
+  {
+   "evidence_id": "ev-26aee883da",
+   "accession": "0001628280-25-011664",
+   "url": "https://www.sec.gov/Archives/edgar/data/799850/000162828025011664/crmt-20250131.htm",
+   "filed": "2025-03-10",
+   "section": "10-Q table block 25",
+   "locator": "crmt-20250131.htm#block=25;char=2915",
+   "text": "(In thousands) Nine Months Ended January 31, | 2025 2024 | (Unaudited) | Operating Activities: | Net income (loss) 7,297 ( 31,819 ) | Adjustments to reconcile net income to net cash used in operating activities: | Provision for credit losses 281,597 321,300 | Losses on claims for accident protection plan 25,013 24,480 | Depreciation and amortization 5,700 5,101 | Amortization of debt issuance costs 4,070 3,988 | Loss on disposal of property and equipment 4 359 | Impairment of goodwill 120 212 | Stock based compensation 3,785 2,882 | Deferred income taxes ( 8,346 ) ( 18,967 ) | Excess tax benefit from share based compensation - 213 | Change in operating assets and liabilities: | Finance receivable originations ( 779,013 ) ( 794,477 ) | Loan origination costs 16 39 | Finance receivable collections 338,736 324,703 | Accrued interest on finance receivables ( 149 ) ( 1,255 ) | Inventory 53,330 103,451 | Prepaid expenses and other assets ( 6,411 ) ( 3,734 ) | Accounts payable and accrued liabilities 16,065 ( 5,824 ) | Deferred accident protection plan revenue ( 1,462 ) ( 1,926 ) | Deferred service contract revenue ( 11,818 ) ( 130 ) | Income taxes, net 3,484 8,232 | Net cash used in operating activities ( 67,982 ) ( 63,172 ) | Investing Activities: | Purchase of investments ( 7,527 ) ( 4,815 ) | Purchase of property and equipment ( 3,089 ) ( 4,864 ) | Proceeds from sale of property and equipment 24 350 | Net cash used in investing activities ( 10,592 ) ( 9,329 ) | Financing Activit",
+   "sha256": "cdef9c8485d963dd7d7822223b1e8d5f465973a91484a18808385c00f5a4d639"
+  }
+ ],
+ "agent": {
+  "cycles": 6,
+  "tool_calls": 7,
+  "sec_requests": 1,
+  "input_tokens": 41982,
+  "output_tokens": 595,
+  "cost_usd": "0.03416400",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-004811",
+     "terms": [
+      "restated",
+      "2025-01-31",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "terms": [
+      "restated",
+      "2025-01-31",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-004811",
+     "document": "exh_991.htm",
+     "terms": [
+      "non-reliance",
+      "2025-01-31",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-004811",
+     "document": "exh_991.htm",
+     "terms": [
+      "loan modification",
+      "2025-01-31",
+      "quarterly reports"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "terms": [
+      "restated",
+      "previously reported",
+      "2026-03-12"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "document": "crmt-20260131.htm",
+     "terms": [
+      "net income",
+      "restated",
+      "January 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 6,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001628280-26-017369",
+     "document": "crmt-20260131.htm",
+     "terms": [
+      "January 31, 2025 (Restated)",
+      "net loss",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.27,
+ "resumed": false
+}
