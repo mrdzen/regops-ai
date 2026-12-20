@@ -17,10 +17,11 @@
   <a class="item" href="logic.html">Pipeline logic</a>
   <a class="item" href="agent-graph.html">Agent graph</a>
   <a class="item" href="search.html" aria-current="page">Search and evidence</a>
+  <a class="item" href="prompts.html">Model prompts</a>
 </nav>
 
 <div class="hero">
-  <p class="kicker">Handbook · page 4 of 4 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a></p>
+  <p class="kicker">Handbook · page 4 of 5 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a></p>
   <h1 class="wide"><span class="m">Words</span> find the passage. <span class="c">Code</span> decides what it proves.</h1>
   <p class="lede">RegOps has no vector database, yet every stage of a retrieval-augmented generation (RAG) pipeline is there. Documents are selected by metadata (company, dates, <code>as_of</code>) and searched by keywords. The model only chooses what to read and explains the cause; the number, the status and the quote check are code.</p>
   <ul class="facts">
@@ -281,7 +282,7 @@ score = sum(len(p.findall(text)) for p in pats)</code></pre></div>
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Previous: <a href="agent-graph.html">Agent graph</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>backend/app/pipeline/retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>agent/search.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Update this page when retrieval, the tools or the quote check change.
+  Next: <a href="prompts.html">Model prompts</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>backend/app/pipeline/retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>agent/search.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Update this page when retrieval, the tools or the quote check change.
 </footer>
 </div>
 <script>
