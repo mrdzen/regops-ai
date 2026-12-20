@@ -8,7 +8,7 @@ How it works (per case):
    exact period; used as a cross-check. Company Facts carries no dimensions/contexts, so these facts
    get `dimensions=None` (unknown) and `scope=None` and can never be compared on their own.
 3. Filing XBRL (method=filing_xbrl): each candidate filing's instance is fetched through our limiter
-   and parsed (xbrl_instance.py). Facts with `srt:RestatementAxis` are classified as
+   and parsed with EdgarTools (xbrl_edgartools.py; ADR-003). Facts with `srt:RestatementAxis` are classified as
    as_previously_reported / adjustment; facts without it are as_reported (in a filing that also
    reports previously-reported values, as_reported == as restated).
    Scope is "consolidated" only when no segment/consolidation-items axis is present.
@@ -22,25 +22,13 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
 from typing import Any
 
-from ..config import get_settings
 from .fetch_filings import company_facts, fetch_xbrl_files, submissions
 from .models import Case, CasePeriod, FilingRow, FinancialFact, Period, Role, Source
 from .sec_client import SecClient
-from .xbrl_instance import RawFact, registrant_name
-from .xbrl_instance import parse_instance as _own_parse_instance
-
-
-def parse_instance(path: Path) -> list[RawFact]:
-    """XBRL fact source; default EdgarTools adapter; XBRL_BACKEND=own uses the lxml parser (same RawFact output)."""
-    if get_settings().xbrl_backend.lower() == "edgartools":
-        from .xbrl_edgartools import parse_instance as et
-
-        return et(path)
-    return _own_parse_instance(path)
-
+from .xbrl_edgartools import parse_instance
+from .xbrl_instance import registrant_name
 
 # MVP support matrix (SPEC-001): only net income (loss) is verified (NetIncomeLoss, with the ProfitLoss fallback
 # guarded by `nci_flags`). The other entries are UNVERIFIED: kept for the spike cases, not offered in a catalog.

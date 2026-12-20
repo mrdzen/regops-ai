@@ -30,7 +30,7 @@ from typing import Any, get_args
 
 from ..config import ROOT
 from .models import Status
-from .sec_client import write_atomic
+from .sec_client import RESULTS, write_atomic
 
 
 def _load(p: Path) -> Any:
@@ -583,8 +583,6 @@ def evaluate_results(res: Path) -> None:
             )
         for e in o["evidence"]:
             evid.append({"run": run, **e})
-        if ".llm" in run or ".withheld" in run:
-            continue
         main_c = _main_comparison(o)
         matrix[run] = {
             "methods": Counter(f["source"]["method"] for f in o["facts"]),
@@ -607,42 +605,28 @@ def evaluate_results(res: Path) -> None:
             "status": r["status"],
             "run_mode": r["run_mode"],
         }
-    # LLM runs: status agreement + citation validity (semantic support is a manual review in FINDINGS.md)
-    llm_eval = {}
-    for p in case_files:
-        if ".llm" not in p.name:
-            continue
-        r = _load(p)["report"]
-        llm_eval[p.name[:-5]] = {
-            "llm_label": r.get("llm_label"),
-            "deterministic_status": r["status"],
-            "llm_status": r.get("llm_status"),
-            "citation_check": r.get("citation_check"),
-            "metrics": r.get("metrics"),
-            "withheld": r.get("evidence_withheld"),
-        }
     (res / "facts.jsonl").write_text("\n".join(json.dumps(f) for f in facts) + "\n", encoding="utf-8")
     (res / "comparisons.json").write_text(json.dumps(comps, indent=1), encoding="utf-8")
     (res / "evidence.jsonl").write_text("\n".join(json.dumps(e) for e in evid) + "\n", encoding="utf-8")
     (res / "reports.jsonl").write_text("\n".join(json.dumps(x) for x in reps) + "\n", encoding="utf-8")
     (res / "extraction_matrix.json").write_text(json.dumps(matrix, indent=1), encoding="utf-8")
-    manifest = _load(res / "fetch_manifest.json") if (res / "fetch_manifest.json").exists() else []
-    acq = Counter((m["case_id"], m["kind"].split(".")[0], m["acquisition"]) for m in manifest)
-    (res / "acquisition.json").write_text(
-        json.dumps(
-            {
-                "note": "All documents were located from SEC metadata (submissions, filing index.json, FilingSummary.xml) at run time; "
-                "no URL from the spec reference section is used by the code. No manual/seeded document list.",
-                "mode": "discovery",
-                "counts": [{"case": c, "kind": k, "method": m, "n": n} for (c, k, m), n in sorted(acq.items())],
-            },
-            indent=1,
-        ),
-        encoding="utf-8",
-    )
+    manifest_path = RESULTS / "fetch_manifest.json"  # the default fetch log of `regops investigate`
+    if manifest_path.exists():  # without a manifest, keep the committed acquisition.json
+        acq = Counter((m["case_id"], m["kind"].split(".")[0], m["acquisition"]) for m in _load(manifest_path))
+        (res / "acquisition.json").write_text(
+            json.dumps(
+                {
+                    "note": "All documents were located from SEC metadata (submissions, filing index.json, FilingSummary.xml) at run time; "
+                    "no URL from the spec reference section is used by the code. No manual/seeded document list.",
+                    "mode": "discovery",
+                    "counts": [{"case": c, "kind": k, "method": m, "n": n} for (c, k, m), n in sorted(acq.items())],
+                },
+                indent=1,
+            ),
+            encoding="utf-8",
+        )
     out = {
         "cases": evaluation,
-        "llm_runs": llm_eval,
         "summary": {
             "deterministic_pass": sum(v["pass"] for v in evaluation.values()),
             "deterministic_total": len(evaluation),

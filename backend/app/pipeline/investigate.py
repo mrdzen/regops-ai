@@ -1,4 +1,4 @@
-"""Investigation pipeline (E1-E5); its command is `app/commands/investigate.py`. Never imports golden/expected.json.
+"""Investigation pipeline (E1-E4 and the decision); its command is `app/commands/investigate.py`. Never imports golden/expected.json.
 
 How it works for one case:
 1. Load the public case from cases.json.
@@ -9,14 +9,13 @@ How it works for one case:
 4. Retrieve evidence (retrieve_evidence.py) from cutoff-filtered candidate documents.
 5. Decide status deterministically: a candidate discrepancy becomes `confirmed_correction` only if
    retrieved evidence from the revising filing or an Item 4.02 8-K contains correction language.
-6. Optional LLM explanation (llm.py), validated against the evidence registry.
-Output: results/cases/<case_id>.<mode>[.<variant>].json, labeled with run mode (live|offline) and llm label.
+Output: results/cases/<case_id>.<mode>.json, labeled with run mode (live|offline). The model step is the agent's
+(strategy C, `app/agent/`); this pipeline calls no model.
 
 Usage:
-  uv run regops investigate --case P01 --mode live --no-llm
-  uv run regops investigate --all --mode offline --no-llm
-  uv run regops investigate --all --mode offline --no-llm --out /tmp/x/cases --results-dir /tmp/x/results
-  uv run regops investigate --case P01_FILED --mode live --llm [--withhold-evidence]
+  uv run regops investigate --case P01 --mode live
+  uv run regops investigate --all --mode offline
+  uv run regops investigate --all --mode offline --out /tmp/x/cases --results-dir /tmp/x/results
 """
 
 from __future__ import annotations
@@ -526,7 +525,7 @@ def _dump(o: object) -> Any:
     raise TypeError(type(o))
 
 
-def baseline(case: Case, client: SecClient, withhold: bool = False) -> dict[str, Any]:
+def baseline(case: Case, client: SecClient) -> dict[str, Any]:
     """Strategy A for one case, without writing anything: extraction, pair selection with the baseline's own
     fallbacks, retrieval and the deterministic decision. `run()` and the agent's `baseline` node (SPEC-002) both call
     this, so the two strategies cannot drift apart."""
@@ -556,7 +555,7 @@ def baseline(case: Case, client: SecClient, withhold: bool = False) -> dict[str,
             comps.append(trap)
             cmp = trap
     fact_accs = {f.source.accession for f in facts if f.source.method != "companyfacts"}
-    evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs, withhold=withhold)
+    evidence, rtrace = retrieve(client, case["cik"], case, filings, fact_accs)
     status, limitations, confirming = decide(cmp, evidence, filings, case, ex["former_names"])
     return {
         "facts": facts,
@@ -575,15 +574,12 @@ def baseline(case: Case, client: SecClient, withhold: bool = False) -> dict[str,
 def run(
     case_id: str,
     mode: str,
-    llm: bool,
-    withhold: bool = False,
-    stub: bool = False,
     *,
     cases_file: Path = CASES_FILE,
     out: Path = OUT,
     results_dir: Path = RESULTS,
 ) -> dict[str, Any]:
-    """Investigate one case and write `out`/<case_id>.<mode>[.<variant>].json. `results_dir` receives the SEC fetch log
+    """Investigate one case and write `out`/<case_id>.<mode>.json. `results_dir` receives the SEC fetch log
     and manifest (tests point it at a temporary directory)."""
     case = load_case(case_id, cases_file)
     client = SecClient(
@@ -593,7 +589,7 @@ def run(
         results_dir=results_dir,
     )
     started = datetime.now(UTC).isoformat(timespec="seconds")
-    base = baseline(case, client, withhold=withhold)
+    base = baseline(case, client)
     cmp, evidence, status = base["comparison"], base["evidence"], base["status"]
     limitations, confirming = base["limitations"], base["confirming_evidence_ids"]
     report: dict[str, Any] = {
@@ -608,34 +604,7 @@ def run(
         "confirming_evidence_ids": confirming,
         "comparison_notes": cmp.notes,
         "limitations": limitations,
-        "claims": [],
-        "missing_evidence": [],
-        "llm_label": None,
-        "metrics": None,
-        "evidence_withheld": withhold,
     }
-    if llm:
-        from .llm import OpenAILLM, StubLLM, validate_citations
-
-        model = StubLLM() if stub else OpenAILLM()
-        rep, meta = model.explain(case, cmp, evidence)
-        report["llm_label"] = model.label
-        report["metrics"] = {
-            k: meta.get(k)
-            for k in ("model", "input_tokens", "output_tokens", "latency_ms", "estimated_cost_usd", "prompt_hash")
-        }
-        if rep is not None:
-            report["llm_status"] = rep.status
-            report["claims"] = [c.model_dump() for c in rep.claims]
-            report["missing_evidence"] = rep.missing_evidence
-            report["limitations"] += rep.limitations
-            report["citation_check"] = validate_citations(rep, evidence, case["as_of"])
-            if rep.status != status:
-                report["limitations"].append(
-                    f"LLM status '{rep.status}' differs from deterministic status '{status}'; deterministic status kept"
-                )
-        else:
-            report["llm_error"] = meta.get("error")
     result = {
         "report": report,
         "comparisons": base["comparisons"],
@@ -646,8 +615,7 @@ def run(
         "sec_requests_this_run": dict(client.stats),
     }
     out.mkdir(parents=True, exist_ok=True)
-    variant = ("" if not llm else ".llm") + (".withheld" if withhold else "") + (".stub" if stub else "")
-    write_atomic(out / f"{case_id}.{mode}{variant}.json", json.dumps(result, default=_dump, indent=1))
+    write_atomic(out / f"{case_id}.{mode}.json", json.dumps(result, default=_dump, indent=1))
     return result
 
 
@@ -655,9 +623,6 @@ def run_batch(
     ids: list[str],
     *,
     mode: str,
-    llm: bool,
-    stub_llm: bool,
-    withhold_evidence: bool,
     cases_file: Path,
     out: Path,
     results_dir: Path,
@@ -666,26 +631,13 @@ def run_batch(
     `app/commands/investigate.py`)."""
 
     def one(cid: str) -> None:
-        o = run(
-            cid,
-            mode,
-            llm or stub_llm,
-            withhold_evidence,
-            stub_llm,
-            cases_file=cases_file,
-            out=out,
-            results_dir=results_dir,
-        )
+        o = run(cid, mode, cases_file=cases_file, out=out, results_dir=results_dir)
         r, c = o["report"], o["comparisons"][-1] if o["comparisons"] else None
         main_c = next((x for x in o["comparisons"] if x.comparison_id == r["comparison_id"]), c)
         print(
             f"{cid} [{mode}] status={r['status']} delta={main_c.delta if main_c else None} "
-            f"pair={main_c.pair_label if main_c else None} evidence={len(o['evidence'])} llm={r['llm_label']} "
+            f"pair={main_c.pair_label if main_c else None} evidence={len(o['evidence'])} "
             f"budget={o['sec_budget']['total']}"
         )
-        if r.get("llm_status"):
-            print(
-                f"   llm_status={r['llm_status']} citations_ok={r['citation_check']['ok']} cost={r['metrics']['estimated_cost_usd']}"
-            )
 
     run_cases(ids, one, lambda cid: out / f"{cid}.{mode}.error.json")

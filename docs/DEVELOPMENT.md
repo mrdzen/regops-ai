@@ -14,7 +14,7 @@ cd backend && uv sync      # Python >=3.12 (resolved: 3.15.2), deps pinned in ba
 cd ..
 cp .env.example .env       # then fill in:
 #   EDGAR_IDENTITY="Name contact@example.com"   (required for live SEC requests)
-#   OPENAI_API_KEY=... LLM_MODEL=...            (only for --llm)
+#   OPENAI_API_KEY=... LLM_MODEL=...            (only for the agent with --model live and the worker)
 #   LLM_PRICE_IN_PER_MTOK / LLM_PRICE_OUT_PER_MTOK  (USD per 1M tokens, for cost estimates)
 ```
 
@@ -25,12 +25,10 @@ cp .env.example .env       # then fill in:
 From `backend/`; path arguments are resolved from the repository root.
 
 ```bash
-uv run regops investigate --case P01_FILED --mode live --no-llm           # live SEC (cache-first, 2 req/s, budgets)
-uv run regops investigate --all --mode live --no-llm
-uv run regops investigate --all --mode offline --no-llm                   # replay from fixtures; network never used
-uv run regops investigate --case P02 --mode live --llm                    # + OpenAI explanation (<=2 calls, budget-guarded)
-uv run regops investigate --case P01_FILED --mode live --llm --withhold-evidence   # abstention test
-uv run regops investigate --case P02 --mode offline --stub-llm            # labeled stub, plumbing only
+uv run regops investigate --case P01_FILED --mode live                    # live SEC (cache-first, 2 req/s, budgets)
+uv run regops investigate --all --mode live
+uv run regops investigate --all --mode offline                            # replay from fixtures; network never used
+uv run regops agent --case P02 --mode offline --model fake                # the agent, scripted model, free
 uv run regops evaluate --results results/                                 # only module that reads golden/
 uv run regops evaluate --score benchmarks/eval4                           # score every eval4 run: score/, summary.json, RESULTS.md
 uv run pytest -q
@@ -52,8 +50,9 @@ pnpm install && pnpm dev                                  # http://127.0.0.1:517
 pnpm lint && pnpm typecheck && pnpm test && pnpm e2e      # checks; the API is mocked in tests
 ```
 
-`--mode offline --llm` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A live pass rebuilds it,
-and `results/fetch_manifest.json` lists every URL with its sha256.
+`regops agent --mode offline --model live` is refused. Offline replay needs `fixtures/raw/` (about 1.3 GB, gitignored). A
+live pass rebuilds it, and `var/fetch/fetch_manifest.json` (gitignored; `--results-dir` moves it) lists every URL with
+its sha256.
 
 ## Cases
 
@@ -83,13 +82,13 @@ say. Eval4 is now a seen set and is never re-scored as unseen.
 |---|---|
 | `backend/app/pipeline/sec_client.py` | One SEC HTTP owner: User-Agent, 2 req/s limiter, cache + sha256, retries/Retry-After, 60/case and 200 total budgets, offline mode, fetch log |
 | `backend/app/pipeline/fetch_filings.py` | E1: submissions, Company Facts, filing index, XBRL files, provenance manifest |
-| `backend/app/pipeline/xbrl_edgartools.py` | Default XBRL fact source: EdgarTools adapter (offline `XBRL.from_files`, Decimal from `value`) |
-| `backend/app/pipeline/xbrl_instance.py` | Fallback lxml XBRL parser (`XBRL_BACKEND=own`); also reads `dei:EntityRegistrantName` |
+| `backend/app/pipeline/xbrl_edgartools.py` | The XBRL fact source: EdgarTools adapter (offline `XBRL.from_files`, Decimal from `value`; ADR-003) |
+| `backend/app/pipeline/xbrl_instance.py` | The `RawFact` shape; reads `dei:EntityRegistrantName` (lxml) |
 | `backend/app/pipeline/extract_facts.py` | E2: metadata-based discovery, Company Facts versions, filing-XBRL facts with restatement roles |
 | `backend/app/pipeline/html_tables.py` | E2 fallback: narrow correction-table / statement-row HTML parser |
 | `backend/app/pipeline/compare_facts.py` | E3: pure comparison (context checks, Decimal delta, rounding flag), as-of filter, pair selection |
-| `backend/app/pipeline/retrieve_evidence.py` | E4: cutoff-filtered candidate docs, block splitter, keyword scoring, evidence registry |
-| `backend/app/pipeline/llm.py` | E5: OpenAI structured output, untrusted-data prompt, budget guard, citation validation, labeled stub |
+| `backend/app/pipeline/retrieve_evidence.py` | E4: cutoff-filtered candidate docs, block splitter, keyword scoring, evidence registry, citation check |
+| `backend/app/pipeline/chat_model.py` | The agent's chat model: provider setup, prices, token usage |
 | `backend/app/pipeline/investigate.py` | Pipeline/CLI, HTML fallback, deterministic status decision |
 | `backend/app/pipeline/evaluate.py` | Scores results against golden answers, writes aggregate artifacts |
 | `backend/app/agent/` | Strategy C: the LangGraph agent (graph, read-only tools, budgets, checkpoints) |

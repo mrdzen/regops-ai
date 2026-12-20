@@ -35,10 +35,6 @@ class Settings(BaseSettings):
     llm_price_in_per_mtok: str = ""
     llm_price_out_per_mtok: str = ""
 
-    # XBRL fact source: `edgartools` (default) or `own`; `xbrl_full == "1"` also fetches schema and linkbase files.
-    xbrl_backend: str = "edgartools"
-    xbrl_full: str = ""
-
     # PostgreSQL: the API tables (Alembic) and the agent checkpoints.
     database_url: str = ""
 

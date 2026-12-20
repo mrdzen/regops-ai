@@ -18,7 +18,6 @@ def _run(case_id, cases_file, tmp_path):
     return investigate.run(
         case_id,
         "offline",
-        llm=False,
         cases_file=cases_file,
         out=tmp_path / "cases",
         results_dir=tmp_path / "results",

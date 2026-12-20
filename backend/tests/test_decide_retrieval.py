@@ -7,9 +7,8 @@ import pytest
 from app.pipeline.compare_facts import compare
 from app.pipeline.html_tables import correction_table_rows
 from app.pipeline.investigate import confirming_sources, decide, post_period_402
-from app.pipeline.llm import validate_citations
-from app.pipeline.models import Claim, Evidence, LLMReport
-from app.pipeline.retrieve_evidence import block_evidence, candidate_documents
+from app.pipeline.models import Evidence
+from app.pipeline.retrieve_evidence import block_evidence, candidate_documents, invalid_citations
 from tests.test_compare import fact
 
 CASE = {
@@ -116,23 +115,9 @@ def test_candidate_documents_cutoff_and_old_402():
     assert [f["accession"] for f in sel] == ["Q", "NEW402"]
 
 
-def test_validate_citations_rejects_unknown_and_future():
-    reg = [ev("x", eid="ev-ok"), ev("y", filed="2026-01-01", eid="ev-future")]
-    rep = LLMReport(
-        status="confirmed_correction",
-        claims=[
-            Claim(statement="a", evidence_ids=["ev-ok"]),
-            Claim(statement="b", evidence_ids=["ev-made-up"]),
-            Claim(statement="c", evidence_ids=["ev-future"]),
-            Claim(statement="d", evidence_ids=[]),
-        ],
-        missing_evidence=[],
-        limitations=[],
-    )
-    chk = validate_citations(rep, reg, "2025-11-01")
-    assert not chk["ok"]
-    assert {b["evidence_id"] for b in chk["unknown_or_invalid_citations"]} == {"ev-made-up", "ev-future"}
-    assert chk["uncited_claims"] == [3]
+def test_invalid_citations_rejects_unknown_and_future():
+    reg = {e.evidence_id: e for e in [ev("x", eid="ev-ok"), ev("y", filed="2026-01-01", eid="ev-future")]}
+    assert invalid_citations(["ev-ok", "ev-made-up", "ev-future"], reg, "2025-11-01") == ["ev-made-up", "ev-future"]
 
 
 def test_table_columns_follow_header_order_and_scale():

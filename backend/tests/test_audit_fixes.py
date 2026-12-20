@@ -4,12 +4,10 @@ import json
 import os
 from decimal import Decimal
 
-import httpx
-import openai
 import pytest
 from pydantic import ValidationError
 
-from app.pipeline.models import Comparison, Period, Source
+from app.pipeline.models import Period, Source
 
 CASE = {
     "case_id": "T1",
@@ -37,7 +35,7 @@ def test_retrieve_refuses_a_document_filed_after_as_of(monkeypatch):
 
 
 def test_xbrl_non_numeric_fact_text_is_skipped(tmp_path):
-    from app.pipeline.xbrl_instance import parse_instance
+    from app.pipeline.xbrl_edgartools import parse_instance
 
     inst = tmp_path / "x_htm.xml"
     inst.write_text(
@@ -51,39 +49,6 @@ def test_xbrl_non_numeric_fact_text_is_skipped(tmp_path):
         encoding="utf-8",
     )
     assert [(f.qname, f.value) for f in parse_instance(inst)] == [("us-gaap:Assets", Decimal(100))]
-
-
-def _fake_llm(tmp_path, monkeypatch, exc):
-    from app.agent.fake import ScriptedChatModel
-    from app.pipeline import llm
-
-    monkeypatch.setattr(llm, "RUNS", tmp_path / "llm_runs.jsonl")
-    calls = []
-
-    def fail(messages):
-        calls.append(messages)
-        raise exc
-
-    # a scripted chat model whose every call raises: no API key, no network
-    return llm.OpenAILLM(chat=ScriptedChatModel(script=[fail, fail, fail])), calls
-
-
-CMP = Comparison(comparison_id="T1:x", case_id="T1", status="candidate_discrepancy", reason="r")
-
-
-def test_llm_api_error_is_retried_once(tmp_path, monkeypatch):
-    err = openai.APIConnectionError(request=httpx.Request("POST", "https://api.openai.com/v1/responses"))
-    model, calls = _fake_llm(tmp_path, monkeypatch, err)
-    report, meta = model.explain(CASE, CMP, [])
-    assert report is None and len(calls) == 2
-    assert meta["error"].startswith("APIConnectionError")
-
-
-def test_llm_programming_error_propagates_without_a_second_call(tmp_path, monkeypatch):
-    model, calls = _fake_llm(tmp_path, monkeypatch, TypeError("bug"))
-    with pytest.raises(TypeError, match="bug"):
-        model.explain(CASE, CMP, [])
-    assert len(calls) == 1
 
 
 # --- 3.3 ISO dates -----------------------------------------------------------------------------------------------
@@ -144,15 +109,6 @@ def test_total_budget_is_read_when_the_client_is_built(tmp_path, monkeypatch):
     assert client.total_budget == 5
 
 
-def test_xbrl_suffixes_follow_the_environment_at_call_time(monkeypatch):
-    from app.pipeline.fetch_filings import xbrl_suffixes
-
-    monkeypatch.delenv("XBRL_FULL", raising=False)
-    assert xbrl_suffixes() == ("_htm.xml",)
-    monkeypatch.setenv("XBRL_FULL", "1")
-    assert ".xsd" in xbrl_suffixes()
-
-
 # --- 3.5 atomic writes -------------------------------------------------------------------------------------------
 
 
@@ -180,19 +136,6 @@ def test_atomic_write_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypa
         sec_client.write_atomic(p, "new")
     assert p.read_text(encoding="utf-8") == "old"
     assert os.listdir(tmp_path) == ["index.json"]  # no temporary file left behind
-
-
-# --- 3.6 LLM cost as Decimal -------------------------------------------------------------------------------------
-
-
-def test_spent_so_far_sums_old_float_and_new_string_costs_exactly(tmp_path, monkeypatch):
-    from app.pipeline import llm
-
-    runs = tmp_path / "llm_runs.jsonl"
-    rows = [{"estimated_cost_usd": 0.1}, {"estimated_cost_usd": "0.2"}, {"estimated_cost_usd": None}, {}]
-    runs.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
-    monkeypatch.setattr(llm, "RUNS", runs)
-    assert llm.spent_so_far() == Decimal("0.3")
 
 
 # --- 3.7 evaluate split ------------------------------------------------------------------------------------------

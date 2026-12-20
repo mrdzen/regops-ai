@@ -11,7 +11,7 @@ How it works:
   at least one correction keyword. Top MAX_CHUNKS are returned.
 - Each evidence item has a stable id derived from accession + block index (sha1-based), the document URL,
   filing date, document sha256, block index and character offset: these are the local locators.
-- `withhold=True` returns an empty registry (abstention test).
+- `invalid_citations` checks cited ids against this registry (the agent's final gate).
 - A candidate filed after `as_of` raises `LeakageError` before it is fetched (point-in-time guard).
 """
 
@@ -144,17 +144,13 @@ def retrieve(
     case: Case,
     filings: list[FilingRow],
     fact_accessions: set[str],
-    withhold: bool = False,
 ) -> tuple[list[Evidence], dict[str, Any]]:
     docs, excluded = candidate_documents(filings, fact_accessions, case["period"]["end"], case["as_of"])
     trace: dict[str, Any] = {
         "candidate_docs": [(d["accession"], d["form"], d["filed"], d["why"]) for d in docs],
         "excluded_docs": [(d["accession"], d["form"], d["filed"], d["excluded_reason"]) for d in excluded],
-        "withheld": withhold,
         "scored": [],
     }
-    if withhold:
-        return [], trace
     concept_terms = [w for w in re.findall(r"[a-z]+", case["concept_hint"].lower()) if len(w) > 3]
     scored = []
     for d in docs:
@@ -178,3 +174,8 @@ def retrieve(
             {"evidence_id": e.evidence_id, "score": score, "accession": d["accession"], "block": bi, "kind": kind}
         )
     return ev, trace
+
+
+def invalid_citations(ids: list[str], registry: dict[str, Evidence], as_of: str) -> list[str]:
+    """Cited ids that are not a registered block filed <= as_of with a local block locator."""
+    return [i for i in ids if i not in registry or registry[i].filed > as_of or "#block=" not in registry[i].locator]

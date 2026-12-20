@@ -29,15 +29,13 @@ because the fixes were designed from those very failures.
 accuracy comes only from a fresh eval run with `fresh-eval`.
 **Applies to**: `spikes/001-sec-edgar/eval*/`, `spikes/001-sec-edgar/FINDINGS.md`, any accuracy claim.
 
-## Replay with `--results-dir` outside `results/`, or restore the run logs
+## Keep run logs out of tracked folders
 
-**Context**: A `regops investigate` run, live or offline and whatever `--out` is, appends to `fetch_log.jsonl` and
-rewrites `fetch_manifest.json` in `--results-dir` (default `results/`, both files tracked). Tests pass their own
-`results_dir` and never touch them (`test_offline_replay_leaves_tracked_results_untouched`).
-**Rule**: For a replay that is not a deliberate live pass, pass `--results-dir` to a scratch directory together with
-`--out`. If a run wrote to `results/` anyway, `git checkout -- results/fetch_log.jsonl results/fetch_manifest.json`;
-never commit replay noise in them. In tests, always pass `results_dir=tmp_path`.
-**Applies to**: `check-and-commit`, `implement-spec`, `review-gate`, any offline replay.
+**Context**: Until SPEC-012, every `regops investigate` run appended to the tracked `results/fetch_log.jsonl` and
+rewrote `results/fetch_manifest.json`, so replays left noise in the tree that had to be reverted by hand.
+**Rule**: Send SEC fetch logs and other per-run logs to a gitignored folder (default `var/fetch/`); never add a
+default that writes a run log under a tracked folder. In tests, always pass `results_dir=tmp_path`.
+**Applies to**: `sec_client.py`, the `regops` commands, `check-and-commit`, `implement-spec`, `review-gate`.
 
 ## Do not enforce the English-only rule with a test
 

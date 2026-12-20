@@ -11,7 +11,7 @@ rules a generic reviewer does not know.
 ## Workflow
 
 1. **Scope.** Default target: `git diff HEAD` plus untracked files. Otherwise the branch or range the user gives.
-   List changed files and classify each: pipeline stage (E1–E5, decide), models, evaluate, eval tooling, tests, docs,
+   List changed files and classify each: pipeline stage (E1–E4, decide), models, evaluate, eval tooling, tests, docs,
    harness.
 2. **Context.** Read `AGENTS.md`, `.ai/lessons.md`, and the active spec in `.ai/specs/` if one covers the change.
 3. **Gate commands** (run; report real results):

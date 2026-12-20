@@ -35,7 +35,7 @@ def agent(
     all_cases: AllCases = False,
     cases_file: CasesFile = "cases.json",
     mode: ModeOption = Mode.offline,
-    results_dir: ResultsDir = "results",
+    results_dir: ResultsDir = "var/fetch",
     model: Annotated[
         Model, typer.Option("--model", help="live: the provider (costs money); fake: scripted, free.")
     ] = Model.fake,
