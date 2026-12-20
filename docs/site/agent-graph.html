@@ -16,10 +16,11 @@
   <a class="item" href="filings.html">SEC filings</a>
   <a class="item" href="logic.html">Pipeline logic</a>
   <a class="item" href="agent-graph.html" aria-current="page">Agent graph</a>
+  <a class="item" href="search.html">Search and evidence</a>
 </nav>
 
 <div class="hero">
-  <p class="kicker"><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">backend/app/agent/graph.py</a> · strategy C · LangGraph</p>
+  <p class="kicker">Handbook · page 3 of 4 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">backend/app/agent/graph.py</a> · strategy C · LangGraph</p>
   <h1>The <span class="m">model</span> chooses what to read. <span class="c">Code</span> decides the status.</h1>
   <p class="lede">The agent answers one question: did a company correct a metric for a period? It runs the same deterministic pipeline as strategy A and brings in a model only where the pipeline lacked evidence or the cause needs explaining. The model searches SEC filings for passages. It has no access to the numbers or the status.</p>
   <ul class="facts">
@@ -197,7 +198,7 @@
 
 <section>
   <h2>The tools of the plan node</h2>
-  <p class="sub">The model names a tool and its arguments; the <code>act</code> node runs them. Expected errors come back to the model as data, and a transport failure fails the run. Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>; the descriptions the model sees are in <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>.</p>
+  <p class="sub">The model names a tool and its arguments; the <code>act</code> node runs them. Expected errors come back to the model as data, and a transport failure fails the run. Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>; the descriptions the model sees are in <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>. How search and evidence registration work, compared with a classic RAG pipeline: <a href="search.html">Search and evidence</a>.</p>
   <div class="tablebox">
   <table>
     <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
@@ -241,7 +242,7 @@
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>backend/app/agent/graph.py</code></a> (the graph is assembled in <code>build_graph</code>), <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py"><code>state.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py"><code>events.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Graph version <code>spec-003-v1</code>. Update this page when the graph changes.
+  Next: <a href="search.html">Search and evidence</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>backend/app/agent/graph.py</code></a> (the graph is assembled in <code>build_graph</code>), <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py"><code>state.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py"><code>events.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Graph version <code>spec-003-v1</code>. Update this page when the graph changes.
 </footer>
 </div>
 

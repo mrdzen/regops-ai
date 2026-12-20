@@ -193,3 +193,16 @@ h1.wide { max-width: 22ch; }
 /* links to the source code on GitHub */
 a.src { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 a.src:hover { text-decoration: underline solid currentColor; }
+
+/* search page: RAG stage cards with code excerpts */
+.nodes.stages { grid-template-columns: 1fr; }
+.node.both { border-left-color: var(--model); border-left-style: dashed; }
+.node.both .chip { background: var(--model-soft); color: var(--model); }
+.node .vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; }
+.node .vs p b { font-weight: 600; }
+.snippet { position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; }
+.snippet pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; }
+.snippet pre code { font-size: inherit; background: none; padding: 0; }
+.snippet .copy { position: absolute; top: 6px; right: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.snippet .copy:hover { color: var(--ink); border-color: var(--ink); }
+.nodes.stages .node { min-width: 0; }

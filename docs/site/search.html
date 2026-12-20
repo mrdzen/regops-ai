@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search and evidence · RegOps handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Handbook">
+  <a class="brand" href="./">RegOps handbook</a>
+  <a class="item" href="filings.html">SEC filings</a>
+  <a class="item" href="logic.html">Pipeline logic</a>
+  <a class="item" href="agent-graph.html">Agent graph</a>
+  <a class="item" href="search.html" aria-current="page">Search and evidence</a>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Handbook · page 4 of 4 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a></p>
+  <h1 class="wide"><span class="m">Words</span> find the passage. <span class="c">Code</span> decides what it proves.</h1>
+  <p class="lede">RegOps has no vector database, yet every stage of a retrieval-augmented generation (RAG) pipeline is there. Documents are selected by metadata (company, dates, <code>as_of</code>) and searched by keywords. The model only chooses what to read and explains the cause; the number, the status and the quote check are code.</p>
+  <ul class="facts">
+    <li><b>8</b>documents at most</li>
+    <li><b>12</b>baseline evidence blocks</li>
+    <li><b>0</b>embeddings</li>
+    <li><b>2</b>places the model acts</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="sub" style="margin:0">Click a box to jump to its stage.</span>
+      <div class="legend"><span><i class="lc"></i>code</span><span><i class="lm"></i>model call</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 440" role="img" aria-label="Documents from SEC EDGAR pass a metadata filter, are cut into blocks and searched by keywords; the top blocks form the evidence registry that decide reads. The agent loop adds blocks to the registry. The model's report passes a quote check in code.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e">
+          <text x="10" y="22">documents and search</text>
+          <text x="160" y="150">facts</text>
+          <text x="300" y="262">agent loop</text>
+          <text x="300" y="376">explanation</text>
+        </g>
+        <g class="e">
+          <line x1="130" y1="62" x2="157" y2="62" marker-end="url(#arr)"/>
+          <line x1="306" y1="62" x2="333" y2="62" marker-end="url(#arr)"/>
+          <line x1="466" y1="62" x2="493" y2="62" marker-end="url(#arr)"/>
+          <line x1="646" y1="62" x2="673" y2="62" marker-end="url(#arr)"/>
+          <line x1="836" y1="62" x2="863" y2="62" marker-end="url(#arr)"/>
+          <path d="M70,90 V190 H157" marker-end="url(#arr)"/>
+          <line x1="306" y1="190" x2="333" y2="190" marker-end="url(#arr)"/>
+          <path d="M466,190 H925 V99" marker-end="url(#arr)"/>
+          <path d="M965,96 V379" marker-end="url(#arr)"/>
+          <line x1="450" y1="300" x2="477" y2="300" marker-end="url(#arr)"/>
+          <line x1="630" y1="300" x2="657" y2="300" marker-end="url(#arr)"/>
+          <path d="M750,272 V93" marker-end="url(#arr)"/>
+          <text x="758" y="150">registers</text>
+          <path d="M720,90 V240 H645 V365 H600 V379" marker-end="url(#arr)"/>
+          <text x="652" y="236">evidence</text>
+          <line x1="450" y1="410" x2="477" y2="410" marker-end="url(#arr)"/>
+          <line x1="630" y1="410" x2="657" y2="410" marker-end="url(#arr)"/>
+          <line x1="810" y1="410" x2="837" y2="410" marker-end="url(#arr)"/>
+        </g>
+        <g class="e loop"><path d="M555,328 C555,352 375,352 375,331" marker-end="url(#arr)"/><text x="455" y="358">2 cycles, no new id: stop</text></g>
+
+        <a href="#s-corpus"><g class="n"><rect x="10" y="34" width="120" height="56" rx="5"/><text class="nm" x="70" y="58" text-anchor="middle">SEC EDGAR</text><text class="sb" x="70" y="76" text-anchor="middle">via SecClient</text></g></a>
+        <a href="#s-filter"><g class="n"><rect x="160" y="34" width="146" height="56" rx="5"/><text class="nm" x="233" y="58" text-anchor="middle">filter</text><text class="sb" x="233" y="76" text-anchor="middle">CIK · filed ≤ as_of · ≤ 8</text></g></a>
+        <a href="#s-chunk"><g class="n"><rect x="336" y="34" width="130" height="56" rx="5"/><text class="nm" x="401" y="58" text-anchor="middle">blocks</text><text class="sb" x="401" y="76" text-anchor="middle">table · ~900 chars</text></g></a>
+        <a href="#s-search"><g class="n"><rect x="496" y="34" width="150" height="56" rx="5"/><text class="nm" x="571" y="58" text-anchor="middle">keyword search</text><text class="sb" x="571" y="76" text-anchor="middle">correction words · top 12</text></g></a>
+        <a href="#s-index"><g class="n"><rect x="676" y="34" width="160" height="56" rx="5"/><text class="nm" x="756" y="58" text-anchor="middle">evidence registry</text><text class="sb" x="756" y="76" text-anchor="middle">ev-… · sha256</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="866" y="34" width="124" height="62" rx="5"/><text class="nm" x="928" y="58" text-anchor="middle">decide</text><text class="sb" x="928" y="76" text-anchor="middle">status + number</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="160" y="162" width="146" height="56" rx="5"/><text class="nm" x="233" y="186" text-anchor="middle">XBRL facts</text><text class="sb" x="233" y="204" text-anchor="middle">EdgarTools</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="336" y="162" width="130" height="56" rx="5"/><text class="nm" x="401" y="186" text-anchor="middle">compare</text><text class="sb" x="401" y="204" text-anchor="middle">Decimal · pure</text></g></a>
+        <a href="#s-query"><g class="n model"><rect x="300" y="272" width="150" height="56" rx="5"/><text class="nm" x="375" y="296" text-anchor="middle">plan</text><text class="sb" x="375" y="314" text-anchor="middle">model picks terms</text></g></a>
+        <a href="#s-search"><g class="n"><rect x="480" y="272" width="150" height="56" rx="5"/><text class="nm" x="555" y="296" text-anchor="middle">search</text><text class="sb" x="555" y="314" text-anchor="middle">5 excerpts</text></g></a>
+        <a href="#s-rerank"><g class="n"><rect x="660" y="272" width="150" height="56" rx="5"/><text class="nm" x="735" y="296" text-anchor="middle">get_evidence</text><text class="sb" x="735" y="314" text-anchor="middle">≤ 4 blocks</text></g></a>
+        <a href="#s-generate"><g class="n model"><rect x="300" y="382" width="150" height="56" rx="5"/><text class="nm" x="375" y="406" text-anchor="middle">report</text><text class="sb" x="375" y="424" text-anchor="middle">model writes the cause</text></g></a>
+        <a href="#s-ground"><g class="n"><rect x="480" y="382" width="150" height="56" rx="5"/><text class="nm" x="555" y="406" text-anchor="middle">final_gate</text><text class="sb" x="555" y="424" text-anchor="middle">quote verbatim?</text></g></a>
+        <a href="#s-ground"><g class="n"><rect x="660" y="382" width="150" height="56" rx="5"/><text class="nm" x="735" y="406" text-anchor="middle">cause</text><text class="sb" x="735" y="424" text-anchor="middle">quoted / unverified</text></g></a>
+        <g class="n"><rect x="840" y="382" width="150" height="56" rx="5"/><text class="nm" x="915" y="406" text-anchor="middle">report</text><text class="sb" x="915" y="424" text-anchor="middle">status · number · cause</text></g>
+      </svg>
+      </div>
+      <figcaption><b>The model acts in two places only:</b> <code>plan</code> chooses what to search and which blocks to register, <code>report</code> writes the explanation. Code checks both: every tool argument against the visible filings, every quote against the cited passage.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Eleven stages of RAG, and where each one lives</h2>
+  <p class="sub">Each card compares the usual RAG approach with this system and shows a short excerpt of the code. Excerpts are shortened (<code>...</code> marks skipped lines); the linked file is the current version.</p>
+  <div class="nodes stages">
+    <article class="node stage" id="s-corpus">
+      <header><span class="num">1</span><h3>corpus</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Every document is loaded and indexed ahead of time.</p><p><b>Here.</b> There is no store. For each question the pipeline downloads the company&#x27;s filing list and the documents it needs from SEC EDGAR, through one client that owns the rate cap, the request budgets, the sha256 cache and the offline mode.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>class SecClient:
+    ...
+    def get(self, url: str) -&gt; FetchResult:
+        # cache by sha256 in fixtures/raw/, 2 requests per second, Retry-After,
+        # budgets: 60 per case and SEC_TOTAL_BUDGET in total; OfflineMiss when offline</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py"><code>fetch_doc</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-filter">
+      <header><span class="num">2</span><h3>metadata filter</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Often optional: a &quot;where company = X&quot; clause on top of vector search.</p><p><b>Here.</b> The main stage. Only filings of this CIK filed between the period end and as_of are kept, and of those only the sources of the compared facts and the Item 4.02 8-Ks, at most eight. The filter gives relevance and keeps future filings out before anything is read.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def candidate_documents(filings, fact_accessions, period_end, as_of):
+    for f in filings:
+        if f[&quot;filed&quot;] &lt; period_end:
+            continue
+        is402 = is_item_402(f)
+        if not (is402 or f[&quot;accession&quot;] in fact_accessions):
+            continue
+        if f[&quot;filed&quot;] &gt; as_of:
+            exc.append({**f, &quot;excluded_reason&quot;: &quot;filed after as_of&quot;})
+            continue
+        sel.append({**f, &quot;why&quot;: &quot;8-K Item 4.02&quot; if is402 else &quot;source of compared fact&quot;})
+    ...
+    sel = sel[-MAX_DOCS:]  # MAX_DOCS = 8</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>candidate_documents</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-chunk">
+      <header><span class="num">3</span><h3>chunking</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Chunks of N tokens with overlap, cut once at load time.</p><p><b>Here.</b> A table becomes one block, its rows joined by &quot;|&quot;. Text is cut into blocks of about 900 characters at sentence ends. Blocks are cut on the fly, and the baseline and the agent use the same function, so block 814 means the same passage everywhere.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def _blocks(html: bytes) -&gt; list[tuple[str, str, int]]:
+    &quot;&quot;&quot;-&gt; [(kind, text, char_offset)]&quot;&quot;&quot;
+    soup = BeautifulSoup(html, &quot;lxml&quot;)
+    ...                                   # drop scripts, styles and the hidden XBRL header
+    for t in soup.find_all(&quot;table&quot;):      # one table -&gt; one line &quot;row | row | row&quot;
+        ...
+    for sent in re.split(r&quot;(?&lt;=[.;:])\s+&quot;, part):
+        if len(buf) + len(sent) &gt; 900 and buf:
+            out.append((&quot;text&quot;, buf.strip(), start))</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>_blocks</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-index">
+      <header><span class="num">4</span><h3>index</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Embeddings in a vector database (pgvector, FAISS and the like).</p><p><b>Here.</b> No index. Scanning every block of eight documents takes a fraction of a second. Each block gets a stable id from the accession and the block number, so the baseline and the agent name a passage the same way.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def evidence_id(accession: str, document: str, primary_doc: str, block: int) -&gt; str:
+    key = f&quot;{accession}:{block}&quot; if document == primary_doc else f&quot;{accession}:{document}:{block}&quot;
+    return &quot;ev-&quot; + hashlib.sha1(key.encode()).hexdigest()[:10]</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>evidence_id</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-query">
+      <header><span class="num">5</span><h3>query</h3><span class="chip">model + code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> The user&#x27;s question is embedded; sometimes a model rewrites it first.</p><p><b>Here.</b> The baseline uses a fixed list of correction words plus the words of the asked line. The agent&#x27;s model writes its own short terms from the case, the comparison and the passages found so far: that is query rewriting.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>CORRECTION_TERMS = [
+    r&quot;restat\w*&quot;, r&quot;correct(ion|ed|ing)?&quot;, r&quot;\berrors?\b&quot;, r&quot;previously reported&quot;,
+    r&quot;non-reliance&quot;, r&quot;should no longer be relied&quot;, r&quot;item 4\.02&quot;, r&quot;immaterial&quot;,
+    r&quot;misstat\w*&quot;, r&quot;as corrected&quot;, r&quot;revision&quot;, r&quot;adjustments? to&quot;,
+]
+
+# PLAN_SYSTEM, the instruction the model gets:
+# - Search with short, specific terms (for example &quot;previously reported&quot;, &quot;restated&quot;,
+#   the line name, the period end date): 1 to 8 terms ... Phrases, not sentences.</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>CORRECTION_TERMS</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>PLAN_SYSTEM</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>plan_context</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-search">
+      <header><span class="num">6</span><h3>search and scoring</h3><span class="chip">model + code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Cosine similarity of vectors, top k.</p><p><b>Here.</b> Counting word matches. The baseline weights them: a word of the asked line counts twice, a table with &quot;previously reported&quot; gets 3 more, and the top 12 blocks become evidence. The agent&#x27;s tool searches one document and returns the top 5 excerpts of 300 characters.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code># baseline (retrieve):
+corr = sum(len(re.findall(t, low)) for t in CORRECTION_TERMS)
+if corr == 0:
+    continue
+conc = sum(low.count(t) for t in concept_terms)
+score = corr + 2 * conc + (3 if kind == &quot;table&quot; and &quot;previously reported&quot; in low else 0)
+
+# agent (score_blocks):
+pats = [re.compile(re.escape(t.strip()), re.IGNORECASE) for t in terms if t.strip()]
+score = sum(len(p.findall(text)) for p in pats)</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>score_blocks</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>search_filing_sections</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-rerank">
+      <header><span class="num">7</span><h3>reranking</h3><span class="chip">model + code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> A cross-encoder or a model reorders the hits.</p><p><b>Here.</b> The model plays the reranker: it reads the excerpts and picks up to four blocks for get_evidence. Code checks every reference (a visible filing, a document from its index, an existing block number) before the block joins the evidence registry.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def get_evidence(ctx, a: GetEvidenceArgs):          # 1 to 4 blocks
+    for ref in a.blocks:
+        filing = _filing(ctx, ref.accession)         # visible filings only, else unknown_accession
+        doc = _resolve_document(ctx, filing, ref.document)
+        res, blocks = _doc_blocks(ctx, filing, doc)  # the same _blocks, through SecClient
+        if ref.block &gt;= len(blocks):
+            raise ToolError(&quot;unknown_block&quot;, ...)
+        kind, text, off = blocks[ref.block]
+        evidence.append(block_evidence(..., res.sha256))  # id, url, locator, text[:1500], sha256</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>get_evidence</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>block_evidence</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-loop">
+      <header><span class="num">8</span><h3>iterative search</h3><span class="chip">model + code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Absent in plain RAG; an agentic RAG searches several times.</p><p><b>Here.</b> The plan → act → verify loop. Budgets are checked before every call. Two cycles with no new evidence id stop the loop with no_progress. With the goal confirm_and_explain, verify runs decide again on the grown registry.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def n_verify(state):
+    empty = 0 if state[&quot;cycle_new_ids&quot;] else state[&quot;empty_cycles&quot;] + 1
+    if state[&quot;goal&quot;] == &quot;confirm_and_explain&quot;:
+        st, lim, conf = decide(state[&quot;comparison&quot;], _registry(state), ...)
+        if st not in (base, &quot;confirmed_correction&quot;):
+            raise AssertionError(&quot;the agent may only add evidence&quot;)
+        ...
+    if not stopped and empty &gt;= NO_PROGRESS_CYCLES:  # 2
+        upd.update(stop(&quot;no_progress&quot;, ...))</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>build_graph</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-answer">
+      <header><span class="num">9</span><h3>number and status</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> The model writes the answer and takes numbers from the retrieved text.</p><p><b>Here.</b> The model writes neither. The pure compare subtracts in Decimal, and only when both facts match on entity, concept, period, unit and dimensions. The deterministic decide sets the status; confirmation needs correction language or a footing before / adjustment / after table row.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def decide(cmp, evidence, filings, case, former_names=()):
+    &quot;&quot;&quot;-&gt; (status, limitations, confirming evidence ids). Deterministic; no LLM.&quot;&quot;&quot;
+    ...
+    if cmp.status == &quot;candidate_discrepancy&quot;:
+        conf = confirming_evidence(cmp, evidence, filings, case)
+        if conf:
+            return &quot;confirmed_correction&quot;, lim, [e.evidence_id for e in conf]
+        return &quot;insufficient_evidence&quot;, lim, []</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>decide</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>confirming_evidence</code></a></dd></dl>
+    </article>
+    <article class="node stage model" id="s-generate">
+      <header><span class="num">10</span><h3>generation</h3><span class="chip">model</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> The model&#x27;s main job: it writes the whole answer.</p><p><b>Here.</b> The model writes only claims about the cause, each with evidence ids and a verbatim quote. The reply schema has no field for a status or a number.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>class ReportDraft(BaseModel):
+    &quot;&quot;&quot;What the report call may return: claims and gaps. No status, no numbers fields.&quot;&quot;&quot;
+    model_config = ConfigDict(extra=&quot;forbid&quot;)
+    cause_summary: str | None = Field(default=None, max_length=600)
+    claims: list[ReportClaim] = Field(default_factory=list, max_length=6)  # statement, evidence_ids, quote
+    missing_evidence: list[str] = ...
+    limitations: list[str] = ...</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>ReportDraft</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-ground">
+      <header><span class="num">11</span><h3>grounding</h3><span class="chip">code</span></header>
+      <div class="vs"><p><b>Classic RAG.</b> Often none, or a model acting as judge.</p><p><b>Here.</b> Deterministic. Every cited id must be in the registry, filed on or before as_of; the quote must be a substring of a cited passage (label quoted, else cited_unverified). A claim with no citation or a foreign one is removed. There is no supported label: whether the claim follows from the quote is for a person to judge.</p></div>
+      <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>def gate_claims(claims, registry, as_of):
+    for c in claims:
+        ids = c.get(&quot;evidence_ids&quot;) or []
+        bad = invalid_citations(ids, reg, as_of)  # not registered / filed &gt; as_of / not a block
+        if not ids:
+            removed.append({**c, &quot;removed_because&quot;: &quot;no citation&quot;})
+        elif bad:
+            removed.append({**c, &quot;removed_because&quot;: f&quot;invalid citations {bad}&quot;})
+        else:
+            check = quote_check(c.get(&quot;quote&quot;), [reg[i] for i in ids])  # verbatim substring
+            kept.append({**c, &quot;support&quot;: &quot;quoted&quot;} if check == &quot;quoted&quot;
+                        else {**c, &quot;quote&quot;: None, &quot;support&quot;: &quot;cited_unverified&quot;})</code></pre></div>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>gate_claims</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>quote_check</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>invalid_citations</code></a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Stronger and weaker than a typical RAG</h2>
+  <div class="split">
+    <div class="pane">
+      <h3 class="tag-c">Stronger</h3>
+      <ul>
+        <li><b>No invented number.</b> Values come from XBRL facts and tables; the model has no field to write one into.</li>
+        <li><b>No data from the future.</b> The <code>as_of</code> filter runs before search and again when a citation is checked (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>invalid_citations</code></a>).</li>
+        <li><b>Every claim is traceable.</b> A passage carries its id, its locator <code>doc#block=N;char=M</code> and the sha256 of the file.</li>
+        <li><b>Uncertainty is an answer.</b> With too little evidence the status is <code>insufficient_evidence</code>, not a guess.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3 class="tag-m">Weaker</h3>
+      <ul>
+        <li><b>No semantic match.</b> <code>restatement</code> does not find <code>restated</code>; "error" does not find "misstatement". Regex stems and the model's own terms cover part of it.</li>
+        <li><b>Plain scoring.</b> Raw match counts, no BM25: common words weigh as much as rare ones, and long blocks have an edge.</li>
+        <li><b>Coverage.</b> The baseline reads only the primary document of at most eight filings. Exhibits are reached only by the agent, and only if it asks for them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>When keyword search would be replaced</h2>
+  <p class="sub">SPEC-003 set the rule (PRODUCT.md §4): vector search is designed only if a fresh eval shows a passage in a visible filing that keyword search could not reach. No such miss is recorded yet; the misses in eval4 and eval5 come from a missing second version of the value or from the rules of <code>decide</code>. The signature of <code>search_filing_sections</code> stays fixed, so the engine can change without touching the agent.</p>
+  <ol class="steps">
+    <li><div><b>Now: match counts.</b> <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>score_blocks</code></a> counts literal, case-insensitive occurrences of the terms.</div></li>
+    <li><div><b>Cheap next step: BM25.</b> One module, no new service: rare words weigh more and block length is normalised.</div></li>
+    <li><div><b>After a proven miss: hybrid search.</b> BM25 plus embeddings for synonyms. Needs an embedding model, a store and a new fresh eval.</div></li>
+  </ol>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Previous: <a href="agent-graph.html">Agent graph</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>backend/app/pipeline/retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>agent/search.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Update this page when retrieval, the tools or the quote check change.
+</footer>
+</div>
+<script>
+{
+  for (const b of document.querySelectorAll('.snippet .copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Copy failed'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>
