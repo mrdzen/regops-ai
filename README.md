@@ -54,7 +54,7 @@ audit tool.
 | Run it locally, run the checks | `docs/DEVELOPMENT.md` |
 | See how the demo is hosted and deployed | `docs/DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | Understand the product and its rules | `.ai/specs/PRODUCT.md` |
-| See how the agent's graph works, node by node | <https://mrdzen.github.io/regops-ai/> (source: `docs/site/index.html`) |
+| Read the handbook: SEC filings, the pipeline's rules, the agent's graph | <https://mrdzen.github.io/regops-ai/> (source: `docs/site/`) |
 | See why the SEC data is read the way it is | `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | Work on the code with an AI agent | `AGENTS.md` |
 

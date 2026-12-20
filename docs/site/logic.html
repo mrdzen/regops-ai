@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline logic · RegOps handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Handbook">
+  <a class="brand" href="./">RegOps handbook</a>
+  <a class="item" href="filings.html">SEC filings</a>
+  <a class="item" href="logic.html" aria-current="page">Pipeline logic</a>
+  <a class="item" href="agent-graph.html">Agent graph</a>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Handbook · page 2 of 3 · backend/app/pipeline/</p>
+  <h1 class="wide">Two versions, one <span class="c">rule</span></h1>
+  <p class="lede">The pipeline finds two filed versions of the same value, checks that they describe the same thing, subtracts them exactly and then looks for the company's own words about a correction. Every step is code. No model is called anywhere on this page.</p>
+
+  <div class="board">
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 970 92" role="img" aria-label="The pipeline: a case goes through E1 fetch, E2 extract, E3 compare, E4 evidence and the decision, which gives a status.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#e1"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">E1 fetch</text><text class="sb" x="85" y="60" text-anchor="middle">filings from the SEC</text></g></a>
+        <a href="#e2"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">E2 extract</text><text class="sb" x="285" y="60" text-anchor="middle">fact versions</text></g></a>
+        <a href="#e3"><g class="n"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">E3 compare</text><text class="sb" x="485" y="60" text-anchor="middle">same thing? delta</text></g></a>
+        <a href="#e4"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">E4 evidence</text><text class="sb" x="685" y="60" text-anchor="middle">passages with ids</text></g></a>
+        <a href="#decide"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">decide</text><text class="sb" x="885" y="60" text-anchor="middle">one status</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>The input is a case:</b> a company (CIK), a line (<code>concept_hint</code>, for example net income), a period, a unit and the date <code>as_of</code>. The output is one status, the two values with their sources, the evidence and a list of limitations.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>The stages</h2>
+  <div class="nodes">
+    <article class="node" id="e1">
+      <header><span class="num">E1</span><h3>fetch</h3><span class="chip">code</span></header>
+      <p>Downloads the company's filing list, Company Facts and the documents of selected filings. All SEC traffic goes through one class, <code>SecClient</code>: it sets the User-Agent, keeps the rate at 2 requests per second, retries on <code>Retry-After</code>, enforces a budget of 60 requests per case and 200 in total, and caches every response by sha256. In offline mode it reads only the cache.</p>
+      <dl><dt>Code</dt><dd>sec_client.py, fetch_filings.py</dd></dl>
+    </article>
+    <article class="node" id="e2">
+      <header><span class="num">E2</span><h3>extract</h3><span class="chip">code</span></header>
+      <p>Picks the filings that can contain the period: periodic reports with XBRL, filed on or before <code>as_of</code>, with a report date from the period end up to about 15 months later; at most eight. A full-year period reads only 10-K and 10-K/A. It then reads each filing's XBRL and labels every fact with a role: as reported, as previously reported or adjustment. Company Facts is read as a cross-check only.</p>
+      <dl><dt>Code</dt><dd>extract_facts.py, xbrl_edgartools.py, html_tables.py</dd></dl>
+    </article>
+    <article class="node" id="e3">
+      <header><span class="num">E3</span><h3>compare</h3><span class="chip">code</span></header>
+      <p>Chooses a pair of versions and checks that they are comparable (the checklist below). If they are, it computes <code>revised − original</code> in exact decimals. A zero or rounding-only difference gives <code>no_correction_found</code>; any other difference gives <code>candidate_discrepancy</code>. This stage is pure: no network, no files, no model.</p>
+      <dl><dt>Code</dt><dd>compare_facts.py</dd></dl>
+    </article>
+    <article class="node" id="e4">
+      <header><span class="num">E4</span><h3>evidence</h3><span class="chip">code</span></header>
+      <p>Reads at most eight documents filed between the period end and <code>as_of</code>: Item 4.02 8-Ks and the main documents of the filings that supplied the compared facts. Each document is split into blocks (a table is one block). Blocks are scored by correction vocabulary and the words of the asked line; the top twelve become evidence, each with a stable id. A document filed after <code>as_of</code> raises an error before it is fetched.</p>
+      <dl><dt>Code</dt><dd>retrieve_evidence.py</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Which two versions are compared</h2>
+  <div class="prose">
+    <p>If a later filing tags a value as previously reported, the pair starts there: the revised value is that filing's own figure for the line, and the original is searched in earlier filings. When an earlier filing holds the same previously reported value, the pair is labelled <code>independent</code>: two filings agree on what the old number was. When none is found, the pair comes from the correction table alone and is labelled <code>correction_table_only</code>.</p>
+    <p>If no filing tags a previously reported value, the earliest and the latest as-reported facts with the same concept and dimensions are compared.</p>
+    <p>A number is never accepted from a single source. It needs a correction table whose arithmetic adds up (previous + adjustment = restated) or a later filing.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The comparability checklist</h2>
+  <p class="sub">Both facts must match on every line before a difference is computed. Any doubt gives <code>not_comparable</code> with the reason.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Check</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Entity</td><td>The same CIK and the same reporting entity name. An unknown name fails the check.</td></tr>
+      <tr><td>Concept</td><td>The same XBRL concept, unless a mapping between two concepts was verified by matching values.</td></tr>
+      <tr><td>Period</td><td>The same kind (instant or duration) and the same start and end dates.</td></tr>
+      <tr><td>Unit</td><td>The same unit.</td></tr>
+      <tr><td>Dimensions</td><td>Known for both facts and identical. Unknown dimensions are not the same as no dimensions.</td></tr>
+      <tr><td>Scope</td><td>Known for both and identical, for example consolidated.</td></tr>
+      <tr><td>Accounting basis</td><td>The same basis.</td></tr>
+      <tr><td>Order</td><td>The original was filed no later than the revised version.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Rounding</h3>
+    <p>Filings round to thousands or millions, so two versions of one value can differ by a rounding step. The tolerance is half a unit of the coarser precision of the two facts, taken from their <code>decimals</code>: with values rounded to thousands, a difference of up to 500 counts as rounding. No other tolerance exists.</p>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>The decision, rule by rule</h2>
+  <p class="sub">The function <code>investigate.decide</code> applies these rules in order. The first one that matches gives the status.</p>
+  <ol class="steps">
+    <li><div><b>The company behind the CIK changed after the period.</b> This rule applies when the pair comes from two filings. An Item 5.06 8-K or the end of a SPAC-like former name, dated after the period end and by <code>as_of</code>, means the two filings may describe different entities. Result: <span class="st">not_comparable</span></div></li>
+    <li><div><b>A compared filing shows a possible XBRL tagging error.</b> The value may not be the asked line. Result: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>The values differ.</b> If a retrieved passage confirms a correction of this line for this period (next section), the result is <span class="st">confirmed_correction</span>. Without such a passage: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>The values are equal, but an Item 4.02 notice was filed after the period.</b> Unchanged values do not show that no correction applies. Result: <span class="st">insufficient_evidence</span>. One exception: the unchanged value comes from an amended filing for the asked period, filed on or after the latest notice, compared with a different, earlier filing. Then <span class="st">no_correction_found</span> stands, with the notice named in the limitations.</div></li>
+    <li><div><b>Only one version of the value is visible.</b> A single filing cannot establish that no correction occurred. Result: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Nothing above applies.</b> The status of the comparison stands: <span class="st">no_correction_found</span> or <span class="st">not_comparable</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What counts as confirmation</h2>
+  <p class="sub">A passage can confirm only if it comes from the revising filing, the filing of the correction table or a post-period Item 4.02 8-K, filed on or before <code>as_of</code>. It must name the period end date. Then one of two rules must hold.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>The word rule</h3>
+      <p>The passage contains correction language: restated, previously reported, non-reliance, correction of an error, immaterial error and similar.</p>
+      <p>It also names the asked line, or it is a correction-table row with "previously reported".</p>
+      <p>Corporate-law phrases such as "amended and restated bylaws" and clawback boilerplate are filtered out first.</p>
+    </div>
+    <div class="pane">
+      <h3>The value rule</h3>
+      <p>The passage is a table with a before-and-after header (for example "as previously reported" and "as restated"), and it is not a non-GAAP table.</p>
+      <p>One row holds three consecutive numbers that equal, after the table's stated scale, the original value, the difference and the revised value, in that order.</p>
+      <p>The arithmetic is exact, with no tolerance, and both printed values need at least four significant digits.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Known limits</h2>
+  <ul class="rules">
+    <li><b>A short list of lines</b>The asked line maps to a hand-checked list of XBRL concepts. Only net income (loss) is verified; the other entries are kept for the early cases.</li>
+    <li><b>Predecessor companies</b>A SPAC merger or a rename under one CIK can make a predecessor's filing look like the new company's. The guard catches an Item 5.06 8-K and SPAC-like former names; a predecessor with neither signal goes undetected.</li>
+    <li><b>Safe misses are accepted</b>When the rules cannot confirm a real correction, the answer is <code>insufficient_evidence</code>. The design prefers this to a wrong number.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Next: <a href="agent-graph.html">Agent graph</a>. Source: <code>backend/app/pipeline/investigate.py</code>, <code>compare_facts.py</code>, <code>extract_facts.py</code>, <code>retrieve_evidence.py</code>, <code>sec_client.py</code>.
+</footer>
+</div>
+</body>
+</html>
