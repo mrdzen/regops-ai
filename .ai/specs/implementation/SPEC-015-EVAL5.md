@@ -212,6 +212,7 @@ scoring. Aggregate expectations, from the seen sets:
 | Phase | Status | Evidence |
 |---|---|---|
 | 1 | Done | tag `eval5-freeze` on `ca03fb7` pushed; `benchmarks/eval5/freeze.json` (63 hashes, equal to the tag); 462 passed, 0 skipped |
+| 2 | Done | 30 positives E80–E109 from the reserve (8 skipped, 1 beyond 30; pool exhausted), 8 controls C22–C29, seed 20261220; 72 SEC requests, counter 1,740 |
 
 ## Changelog
 
@@ -221,3 +222,4 @@ scoring. Aggregate expectations, from the seen sets:
 - pre-implement-spec: Ready; applied its fixes (no log lines read before scoring, selection tooling through
   `SecClient`, the hash re-check command, neutral cause heading, the stale PRODUCT.md line in Phase 6).
 - Phase 1 done: tag `eval5-freeze` pushed, `freeze.json` written, suite green; status In progress.
+- Phase 2 done: `cases_eval5.json` (38 cases), `selection.json`, `controls.json`.
