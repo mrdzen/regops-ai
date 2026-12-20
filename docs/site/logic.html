@@ -16,10 +16,11 @@
   <a class="item" href="filings.html">SEC filings</a>
   <a class="item" href="logic.html" aria-current="page">Pipeline logic</a>
   <a class="item" href="agent-graph.html">Agent graph</a>
+  <a class="item" href="search.html">Search and evidence</a>
 </nav>
 
 <div class="hero">
-  <p class="kicker">Handbook · page 2 of 3 · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app/pipeline">backend/app/pipeline/</a></p>
+  <p class="kicker">Handbook · page 2 of 4 · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app/pipeline">backend/app/pipeline/</a></p>
   <h1 class="wide">Two versions, one <span class="c">rule</span></h1>
   <p class="lede">The pipeline finds two filed versions of the same value, checks that they describe the same thing, subtracts them exactly and then looks for the company's own words about a correction. Every step is code. No model is called anywhere on this page.</p>
 
@@ -63,7 +64,7 @@
     </article>
     <article class="node" id="e4">
       <header><span class="num">E4</span><h3>evidence</h3><span class="chip">code</span></header>
-      <p>Reads at most eight documents filed between the period end and <code>as_of</code>: Item 4.02 8-Ks and the main documents of the filings that supplied the compared facts. Each document is split into blocks (a table is one block). Blocks are scored by correction vocabulary and the words of the asked line; the top twelve become evidence, each with a stable id. A document filed after <code>as_of</code> raises an error before it is fetched.</p>
+      <p>Reads at most eight documents filed between the period end and <code>as_of</code>: Item 4.02 8-Ks and the main documents of the filings that supplied the compared facts. Each document is split into blocks (a table is one block). Blocks are scored by correction vocabulary and the words of the asked line; the top twelve become evidence, each with a stable id. A document filed after <code>as_of</code> raises an error before it is fetched. Details: <a href="search.html#s-search">Search and evidence</a>.</p>
       <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py">retrieve_evidence.py</a></dd></dl>
     </article>
   </div>
