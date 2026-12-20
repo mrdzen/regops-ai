@@ -18,12 +18,13 @@
   <a class="item" href="agent-graph.html">Agent graph</a>
   <a class="item" href="search.html">Search and evidence</a>
   <a class="item" href="prompts.html">Model prompts</a>
+  <a class="item" href="eval.html">Evaluation</a>
 </nav>
 
 <div class="hero">
   <p class="kicker">RegOps AI · reference pages</p>
   <h1 class="wide">Did the company <span class="m">correct</span> the number?</h1>
-  <p class="lede">RegOps AI answers one question: did company X correct metric Y for period Z, as known on the date <code>as_of</code>? If so, from what value to what value, and which SEC documents show it? This handbook explains the documents the system reads, the rules it applies and the agent that runs on top of them.</p>
+  <p class="lede">RegOps AI answers one question: did company X correct metric Y for period Z, as known on the date <code>as_of</code>? If so, from what value to what value, and which SEC documents show it? This handbook explains the documents the system reads, the rules it applies, the agent that runs on top of them and how the result is measured.</p>
   <ul class="facts">
     <li><b>4</b>pipeline stages</li>
     <li><b>6</b>possible statuses</li>
@@ -64,6 +65,12 @@
       <h3>Model prompts</h3>
       <p>Every piece of text the agent sends to the model, rule by rule, with real messages from one run and what code checks in the answer.</p>
       <span class="go">prompts.html →</span>
+    </a>
+    <a class="card" href="eval.html">
+      <span class="num">6</span>
+      <h3>Evaluation</h3>
+      <p>How accuracy is measured: the code is frozen, cases are picked by rule, golden answers are written blind, and each set is scored once.</p>
+      <span class="go">eval.html →</span>
     </a>
   </div>
 </section>

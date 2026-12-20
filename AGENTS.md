@@ -149,7 +149,7 @@ runs it in the job `images`.
 | Implement a spec phase by phase | `.ai/skills/implement-spec/SKILL.md` |
 | Review a diff against project invariants | `.ai/skills/review-gate/SKILL.md` |
 | Verify and commit | `.ai/skills/check-and-commit/SKILL.md` |
-| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `benchmarks/README.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `benchmarks/eval3/EVAL3_FINDINGS.md`, `benchmarks/eval3/GOLDEN_BRIEF.md` |
+| Run a fresh blind eval (freeze, select, golden, score) | `.ai/skills/fresh-eval/SKILL.md`, `benchmarks/README.md`, `.ai/specs/implemented/SPEC-004-EVALUATION.md`, `benchmarks/eval3/EVAL3_FINDINGS.md`, `benchmarks/eval3/GOLDEN_BRIEF.md`, `docs/site/eval.html` |
 | SEC fetching, budgets, cache, offline mode | `backend/app/pipeline/sec_client.py`, `backend/app/pipeline/fetch_filings.py`, `docs/adr/ADR-001-SEC-DATA-LAYER.md` |
 | XBRL facts, concepts, restatement axis | `backend/app/pipeline/extract_facts.py`, `backend/app/pipeline/xbrl_edgartools.py`, `docs/adr/ADR-003-EDGARTOOLS-ONLY.md` |
 | Comparing facts, tolerance, `not_comparable` | `backend/app/pipeline/compare_facts.py`, `backend/tests/test_compare.py` |
@@ -161,7 +161,7 @@ runs it in the job `images`.
 | Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py`, `docs/site/agent-graph.html`, `docs/site/prompts.html` |
-| Handbook pages on GitHub Pages (SEC filings, pipeline logic, agent graph, search and evidence, model prompts); update the matching page when a rule it describes changes | `docs/site/` (`index.html`, `filings.html`, `logic.html`, `agent-graph.html`, `search.html`, `prompts.html`, shared `site.css`), `.github/workflows/pages.yml` |
+| Handbook pages on GitHub Pages (SEC filings, pipeline logic, agent graph, search and evidence, model prompts, evaluation); update the matching page when a rule it describes changes | `docs/site/` (`index.html`, `filings.html`, `logic.html`, `agent-graph.html`, `search.html`, `prompts.html`, `eval.html`, shared `site.css`), `.github/workflows/pages.yml` |
 | Why a past case failed (E-numbers), spike scope | `docs/spikes/SPIKE-001-FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation · RegOps handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Handbook">
+  <a class="brand" href="./">RegOps handbook</a>
+  <a class="item" href="filings.html">SEC filings</a>
+  <a class="item" href="logic.html">Pipeline logic</a>
+  <a class="item" href="agent-graph.html">Agent graph</a>
+  <a class="item" href="search.html">Search and evidence</a>
+  <a class="item" href="prompts.html">Model prompts</a>
+  <a class="item" href="eval.html" aria-current="page">Evaluation</a>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Handbook · page 6 of 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>evaluate.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks">benchmarks/</a></p>
+  <h1 class="wide">Freeze the code. <span class="c">Score</span> it once.</h1>
+  <p class="lede">An accuracy number is quotable only when the code could not have been fitted to the cases. So the code is frozen before the cases are chosen, the expected answers are written by annotators who never see the system, the system runs without anyone reading its output, and the set is scored once. After that the set is a seen set and is used only as a regression check.</p>
+  <ul class="facts">
+    <li><b>38</b>unseen cases in eval4</li>
+    <li><b>0</b>wrong answers in 8 runs</li>
+    <li><b>24</b>files hashed in the freeze</li>
+    <li><b>1</b>module reads golden answers</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="sub" style="margin:0">Click a box to jump to its step.</span>
+      <div class="legend"><span><i class="lc"></i>code and fixed rules</span><span><i class="lm"></i>model agents</span></div>
+    </div>
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 1170 92" role="img" aria-label="The protocol: freeze the code, select cases by rule, write blind golden answers, run the system blind, score, then a human spot-check.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/><line x1="960" y1="46" x2="1009" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#freeze"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">1 freeze</text><text class="sb" x="85" y="60" text-anchor="middle">tag + sha256</text></g></a>
+        <a href="#select"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">2 select</text><text class="sb" x="285" y="60" text-anchor="middle">by rule, seeded</text></g></a>
+        <a href="#golden"><g class="n model"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">3 golden</text><text class="sb" x="485" y="60" text-anchor="middle">blind annotators</text></g></a>
+        <a href="#run"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">4 run</text><text class="sb" x="685" y="60" text-anchor="middle">output unread</text></g></a>
+        <a href="#score"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">5 score</text><text class="sb" x="885" y="60" text-anchor="middle">evaluate --score</text></g></a>
+        <a href="#spot"><g class="n"><rect x="1010" y="20" width="150" height="52" rx="5"/><text class="nm" x="1085" y="43" text-anchor="middle">6 spot-check</text><text class="sb" x="1085" y="60" text-anchor="middle">a person, in filings</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>The order matters:</b> the code is frozen before any case is known, and the case list is frozen before any system run. Nothing learned in a later step can reach an earlier one.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>What "frozen" means</h2>
+  <div class="prose">
+    <p>Two things are called frozen in this project.</p>
+    <p><b>The data layer is frozen as baseline A.</b> The deterministic pipeline (<a href="logic.html">fetch, extract, compare, evidence, decide</a>) stopped growing after the spike. It changes only through a spec with a stated prediction, and each state that an eval measured has a git tag: <code>baseline-a-v1</code> to <code>baseline-a-v1.3</code>. The agent runs on top of it and cannot change a number or a status.</p>
+    <p><b>The code under test is frozen for each eval.</b> Before the cases are chosen, the commit gets a tag (<code>eval4-freeze</code>) and the set gets a <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json"><code>freeze.json</code></a>: the sha256 of every Python file of the application and of the dependency lock file, plus everything else that can move an answer.</p>
+  </div>
+  <div class="snippet"><button class="copy" type="button">Copy</button><pre><code>{
+ "frozen_at": "2026-12-10T21:31:42",
+ "commit": "d304b82774830a024814a2b02bc1e152345948d2",
+ "tag": "eval4-freeze",
+ "agent": {
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prompt_version": "agent-v4",
+  "graph_version": "spec-003-v1",
+  "limits": {"max_cycles": 6, "max_tool_calls": 20, "max_tokens": 60000, "max_seconds": 120.0,
+             "max_cost_usd": "0.20", "max_output_tokens": 1500}
+ },
+ "sec": {"total_budget": 3000, "per_case_budget": 60, "requests_per_second": 2},
+ "files": {
+  "src/compare_facts.py": "514c028696a4f37e1e22eb841a0948159aa7f0cc50bbf0be79d122c6b1217699",
+  "src/investigate.py": "f032988d13e87f13a63c7c6c70755d2f1ac97699f1504fdcc6bf8d4b166d9965",
+  "uv.lock": "deeee973cfb45a1ee768e644c68d516ccd40ad13c3b31a4618e6c6bd07470a19"
+ }
+}</code></pre></div>
+  <p class="sub" style="margin-top:10px">An excerpt of eval4's <code>freeze.json</code>; the full file lists 24 files. It quotes the paths of that time: <code>src/</code> is now <code>backend/app/pipeline/</code> and <code>backend/app/agent/</code>.</p>
+  <ul class="rules">
+    <li><b>Hashes are re-checked before every run</b>A mismatch voids the run. In eval4 they were checked before strategy A and again before the first agent run.</li>
+    <li><b>No fix between freeze and scoring</b>Not even for an obvious bug. A defect found on the way is written into the findings and fixed after the eval is closed.</li>
+    <li><b>The model is pinned by date</b>The freeze records the dated model id, the prompt and graph versions and every budget limit of the agent.</li>
+    <li><b>The case list is frozen too</b>It is committed before the first system run. No case is dropped or re-selected afterwards.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The protocol, step by step</h2>
+  <p class="sub">The steps of the <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> skill, with what eval4 did at each one. The log of that run is <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>EVAL4_FINDINGS.md</code></a>.</p>
+  <div class="nodes stages">
+    <article class="node" id="freeze">
+      <header><span class="num">1</span><h3>freeze</h3><span class="chip">tag + hashes</span></header>
+      <p>Tag the commit and write <code>freeze.json</code>, as above. The spec of the eval is written before this step and fixes the commands, the budgets, the success criterion and the predicted results, so the outcome cannot be reinterpreted afterwards.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json">freeze.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md">SPEC-004-EVALUATION.md</a></dd></dl>
+    </article>
+    <article class="node" id="select">
+      <header><span class="num">2</span><h3>select</h3><span class="chip">fixed rule</span></header>
+      <p>Cases are picked by a rule, not by hand. <b>Positives</b> come from a pool of 135 Item 4.02 notices (8-Ks that declare earlier statements unreliable), found by one recorded EDGAR full-text query and shuffled with a recorded seed. Each eval takes the next items in that order and skips only companies already used in an earlier set; every skip is logged. The period is the latest one the notice names.</p>
+      <p><b>Controls</b> are companies drawn by a seeded shuffle of the SEC's company list, where no correction is expected. Their case ids start with <code>C</code>, positives with <code>E</code>. Eval4 took 30 positives and 8 controls.</p>
+      <p>The cases file holds public inputs only: company, line, period and <code>as_of</code>. A test fails if it contains an answer field or a company that another set already used.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval1/candidate_pool.json">candidate_pool.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/selection.json">selection.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/controls.json">controls.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/cases_eval4.json">cases_eval4.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_harness.py">test_harness.py</a></dd></dl>
+    </article>
+    <article class="node model" id="golden">
+      <header><span class="num">3</span><h3>blind golden answers</h3><span class="chip">annotator agents</span></header>
+      <p>Three annotator agents work in parallel, each with the same written brief and only its own share of the cases. For every case they decide the expected status, the original and the revised value with their filings, the delta and, for a correction, the cause the company disclosed with a verbatim quote.</p>
+      <p>They read the SEC only through a read-only document tool that enforces <code>as_of</code>. The brief forbids them to open the system's code, its output, earlier eval sets, other annotators' files and the cache. They are told to read the human-readable statements and notes, not XBRL tags, so their answer does not share the system's main source of error.</p>
+      <p>In eval4 this step ran before any system run, so no system output existed to leak. A golden confirmation must carry a delta; the scorer refuses the set otherwise.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/GOLDEN_BRIEF.md">GOLDEN_BRIEF.md</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/tools/doc_tool.py">doc_tool.py</a></dd></dl>
+    </article>
+    <article class="node" id="run">
+      <header><span class="num">4</span><h3>blind system run</h3><span class="chip">frozen commands</span></header>
+      <p>Each strategy runs with the command the spec fixed, into its own results folder. Until the score is written, only exit codes and file counts are read, including the count of error files. No result file and no log is opened.</p>
+      <p>A case that ends in a technical error is re-run once with the same command, still blind. What remains is scored <code>error</code>.</p>
+      <p>Eval4 ran eight times: strategy A (the pipeline alone), A at the previous tag, and three runs each of B (the agent limited to one research cycle) and C (the full agent). Repeating the agent runs measures how much the model's answers vary.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/results">results/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/logs">logs/</a></dd></dl>
+    </article>
+    <article class="node" id="score">
+      <header><span class="num">5</span><h3>score</h3><span class="chip">code</span></header>
+      <p>One command scores every run: <code>uv run regops evaluate --score benchmarks/eval4</code>. It is the only code in the repository that reads golden answers. It writes one score file per run, a summary and <code>RESULTS.md</code>, which is generated and never edited by hand.</p>
+      <p>It refuses to score when the counts do not add up: the cases in the golden file, the cases scored and the sum of the four outcomes must be equal.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py">evaluate.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/score">score/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/summary.json">summary.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md">RESULTS.md</a></dd></dl>
+    </article>
+    <article class="node" id="spot">
+      <header><span class="num">6</span><h3>human spot-check</h3><span class="chip">product owner</span></header>
+      <p>The golden answers come from model agents, so a person checks the riskiest ones against the filings: every <code>wrong</code>, every confirmation on a former SPAC or a renamed company, every golden answer the annotator marked below high confidence, and the case the success criterion rests on.</p>
+      <p>In eval4 every checked golden answer stood, so the scores did not change. Three cases were left unchecked because the system had refused them safely and the golden answer could not move a score; the findings say so.</p>
+      <dl><dt>Files</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md">EVAL4_FINDINGS.md</a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Who may read what</h2>
+  <p class="sub">The separation that keeps answers from leaking into the system, and system output from leaking into the answers.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Reader</th><th>May read</th><th>May not read</th></tr></thead>
+    <tbody>
+      <tr><td>The pipeline and the agent</td><td>The cases file (public inputs) and SEC filings filed on or before <code>as_of</code></td><td>Any golden file</td></tr>
+      <tr><td>An annotator</td><td>Its own cases, the notice excerpt that selected each case, SEC filings through the document tool</td><td>The application code, system output, logs, scores, earlier eval sets, other annotators' files, the SEC cache</td></tr>
+      <tr><td>The scorer (<code>evaluate.py</code>)</td><td>Golden answers and result files</td><td>It never runs the system</td></tr>
+      <tr><td>The person running the eval</td><td>Exit codes and file counts, until the score is written</td><td>Result files and run logs before scoring</td></tr>
+      <tr><td>The production images</td><td>The application, the demo catalog and the eval4 score summary the demo shows</td><td>Golden answers, per-case eval results and the SEC cache never enter an image; the build context is an allowlist and a smoke test checks the image</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>How one case is scored</h2>
+  <p class="sub">Each case gets exactly one of four outcomes. Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>case_outcome</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Outcome</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><span class="st">correct</span></td><td>The status equals the golden status. For <code>confirmed_correction</code> the delta must also match: exactly, or within $1 for a documented rounding difference. The two are counted apart.</td></tr>
+      <tr><td><span class="st">safe_miss</span></td><td>Golden has an answer and the system abstained: <code>insufficient_evidence</code>, <code>not_comparable</code> or <code>candidate_discrepancy</code>.</td></tr>
+      <tr><td><span class="st">wrong</span></td><td>The system committed to an answer that is not the golden one: a false confirmation, a confirmation with a different delta, or a false <code>no_correction_found</code>.</td></tr>
+      <tr><td><span class="st">error</span></td><td>No result file, an error file or the status <code>error</code>. Technical, counted apart, never a safe miss.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="snippet" style="margin-top:14px"><button class="copy" type="button">Copy</button><pre><code>ANSWERS = frozenset({"confirmed_correction", "no_correction_found"})  # committed answers: a mismatch is wrong
+DELTA_TOLERANCE = Decimal(1)  # documented rounding differences only (eval3 E43)
+
+def case_outcome(g, v):
+    expected = _status(g["expected"])
+    if v is None or v["status"] == "error":
+        return "error", None
+    system = _status(v["status"])
+    if system == expected:
+        if system != "confirmed_correction":
+            return "correct", None
+        if v.get("delta") is None:
+            return "wrong", None
+        diff = abs(Decimal(v["delta"]) - Decimal(g["delta"]))
+        if diff == 0:
+            return "correct", "exact"
+        return ("correct", "within_tolerance") if diff &lt;= DELTA_TOLERANCE else ("wrong", None)
+    return ("wrong", None) if system in ANSWERS else ("safe_miss", None)</code></pre></div>
+  <div class="prose" style="margin-top:14px">
+    <p>The asymmetry is the product rule: uncertainty is a valid answer, a wrong number is not. A safe miss costs coverage. A wrong answer costs trust, so the headline of every eval gives the wrong count first.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What the summary checks beyond the count</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Check</th><th>Rule</th><th>Eval4</th></tr></thead>
+    <tbody>
+      <tr><td>Against the baseline</td><td>For each run: cases gained, cases lost and new wrong answers compared with strategy A.</td><td>C gained E65; nothing lost, no new wrong</td></tr>
+      <tr><td>Spread</td><td>Cases whose status or confirmed delta differs between repeated runs of one strategy.</td><td>None, for B and for C</td></tr>
+      <tr><td>Hypothesis criterion</td><td>Fixed in the spec before the run. <b>Failed</b>: the agent gives a wrong answer the baseline does not, in any run. <b>Held</b>: run 1 gives a correct confirmation the baseline does not, repeated correctly in at least two runs. Otherwise <b>not shown</b>.</td><td>Held, on one case</td></tr>
+      <tr><td>Stop threshold of <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md">ADR-001</a></td><td>Triggered by any false confirmation of the baseline, or by <code>insufficient_evidence</code> in more than 40% of the cases.</td><td>Not triggered: 15 of 38, one case under the limit</td></tr>
+      <tr><td>Predictions</td><td>The spec states the expected range of every measure before the run; the findings compare them with the actuals.</td><td>A scored below its predicted range (20, predicted 24 to 30)</td></tr>
+      <tr><td>Cause claims</td><td>The agent's kept cause claims are scored by hand against the golden cause and the cited passages.</td><td>About 4.5% of quoted claims did not support their claim</td></tr>
+      <tr><td>Cost and latency</td><td>Model spend, tokens, tool calls, SEC requests and wall time per run.</td><td>C: $0.027 per routed case, median 7.0 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Unseen once, seen forever</h2>
+  <p class="sub">A set is unseen only on its first run against frozen code. The fixes that follow are designed from its failures, so running it again gives a regression check, never an accuracy figure. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Set</th><th class="num">Cases</th><th>Protocol</th><th>Result when unseen</th></tr></thead>
+    <tbody>
+      <tr><td><code>dev</code></td><td class="num">7</td><td>Hand-picked development cases</td><td>Never unseen: the pipeline was built on them</td></tr>
+      <tr><td><code>eval1</code></td><td class="num">12</td><td>Seeded pool and controls; golden drafted by the author</td><td>8 correct, <span class="tag-m">2 wrong</span></td></tr>
+      <tr><td><code>eval2</code></td><td class="num">25</td><td>Frozen code, blind annotator golden</td><td>13 correct, <span class="tag-m">1 wrong</span></td></tr>
+      <tr><td><code>eval3</code></td><td class="num">25</td><td>As eval2, plus the noncontrolling-interest guard</td><td>18 correct, <span class="tag-c">0 wrong</span></td></tr>
+      <tr><td><code>eval4</code></td><td class="num">38</td><td>Strategies A, B and C; three runs each of B and C</td><td>A 20 correct, C 21 correct, <span class="tag-c">0 wrong</span> in every run</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Each set used companies that no earlier set had used, so a fix made for one company cannot be credited again. The rules that follow from this:</p>
+  </div>
+  <ul class="rules">
+    <li><b>Old sets are regression checks</b>A result on a seen set is quoted as "post-fix, seen", never as accuracy.</li>
+    <li><b>No tuning on seen cases</b>The pipeline is not changed "to see the score move". A rule change needs a spec that names the past cases it should flip and the ones that must not move.</li>
+    <li><b>Offline replay guards the past</b>Seen cases replay from the cached SEC responses with the network blocked, and tests compare the output with the saved one. They need the local cache and skip without it, so CI does not cover them.</li>
+    <li><b>A new number needs a new set</b>Unseen accuracy comes only from a fresh eval with new companies on newly frozen code.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The eval4 result</h2>
+  <p class="sub">38 unseen cases: 30 with an Item 4.02 notice and 8 controls. Golden: 19 corrections, 18 without a correction, 1 with insufficient evidence. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md"><code>RESULTS.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Strategy</th><th class="num">Correct</th><th class="num">Corrections found</th><th class="num">Safe miss</th><th class="num">Wrong</th><th class="num">Error</th></tr></thead>
+    <tbody>
+      <tr><td>A: pipeline alone</td><td class="num">20 of 38</td><td class="num">12 of 19, all exact</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>B: agent, one cycle (3 runs)</td><td class="num">20 of 38</td><td class="num">12 of 19</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>C: full agent (3 runs)</td><td class="num">21 of 38</td><td class="num">13 of 19</td><td class="num">17</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Every answer the system committed to was right. Nearly half of the cases were refused, and the findings sort the 18 refusals of strategy A by cause: 7 where an Item 4.02 notice blocked "no correction", 4 where no passage passed the strict confirmation rule, 3 on rounding or unknown scope, 3 with a single visible version and 1 stopped by the rename guard.</p>
+    <p>The agent added one correct confirmation (E65) in all three runs and no wrong answer. One case out of 38 shows that the agent can add an answer without adding risk. It does not measure how often.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Known limits of the number</h2>
+  <ul class="rules">
+    <li><b>It describes one frozen commit</b>Eval4 measured the tag <code>eval4-freeze</code>. Decision rules changed after it (the "as initially" header, the amended-filing exception to the Item 4.02 rule). Those changes were checked on seen sets only and are not part of the eval4 number.</li>
+    <li><b>The sample is small and narrow</b>38 cases, one line (net income), and positives drawn from Item 4.02 notices of January to September 2025. No statistical claim is made.</li>
+    <li><b>Golden answers come from model agents</b>A person checks the risky ones, not all of them. A golden answer nobody checked can be wrong.</li>
+    <li><b>The hash check is a procedure</b>The freeze is verified by the person running the eval before each run, as the protocol requires. No test enforces it.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Previous: <a href="prompts.html">Model prompts</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>.ai/skills/fresh-eval/SKILL.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>backend/app/pipeline/evaluate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>benchmarks/eval4/EVAL4_FINDINGS.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md"><code>SPEC-004-EVALUATION.md</code></a>.
+</footer>
+</div>
+<script>
+{
+  for (const b of document.querySelectorAll('.snippet .copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Copy failed'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>
