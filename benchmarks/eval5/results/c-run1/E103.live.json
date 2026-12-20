@@ -1,0 +1,247 @@
+{
+ "case_id": "E103",
+ "run_id": "E103-4e021d66733f",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E103:0001393905-23-000404->0000772263-25-000003",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-827018",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001393905-23-000404",
+   "form": "10-K",
+   "filed": "2023-12-07"
+  },
+  "revised": {
+   "value": "-1710318",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0000772263-25-000003",
+   "form": "10-K",
+   "filed": "2025-09-16"
+  },
+  "delta": "-883300",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-d90573c35a",
+  "ev-5ba7680962",
+  "ev-d0729b0533",
+  "ev-394fd8f98d"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the change is due to a restatement in the 2025 10-K, which explicitly says the 2023 statements of operations and cash flows were restated for a correction to net loss, and the reconciliation table shows net loss changing from $(827,018) to $(1,710,318) with a $(883,300) res",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restated filing states that the company restated the year ended August 31, 2023 and that the statement of operations was reconciled to a new net loss amount, but it does not disclose a more specific cause for the net income (loss) correction beyond the general restatement and listed line-item impacts.",
+  "claims": [
+   {
+    "statement": "The 2025 filing presents a restated net loss for the year ended August 31, 2023, showing the updated amount in the reconciliation table.",
+    "evidence_ids": [
+     "ev-d90573c35a",
+     "ev-5ba7680962"
+    ],
+    "quote": "Net loss (827,018) (883,300) (1,710,318)",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing explicitly says the company restated its previously issued financial statements for the year ended August 31, 2023.",
+    "evidence_ids": [
+     "ev-667e8559b3",
+     "ev-ec4649384b"
+    ],
+    "quote": "Certain of the Company\u2019s previously filed annual audited financial statements should no longer be relied upon and a restatement is required for these previously issued financial statements.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restatement disclosure says the statement of stockholders\u2019 equity was also restated for the correction to net loss.",
+    "evidence_ids": [
+     "ev-ec4649384b"
+    ],
+    "quote": "The statement of stockholders\u2019 equity for the year ended August 31, 2023 has been restated for the correction to net loss.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The reconciliation table shows several line items contributing to the restatement, including SG&A, non-cash interest, derivative liability revaluation, and preferred stock and warrants issued for services.",
+    "evidence_ids": [
+     "ev-d90573c35a"
+    ],
+    "quote": null,
+    "rejected_quote": "Selling, general & administrative expenses 420,811 128 1(b) 420,939 | Non-cash interest, convertible loan (457,801) 420,268 3(b) (37,533) | Gain (loss) on revaluation of derivative liability 222,277 (303,440) 3(a) (81,163) | Preferred stock and warrants issued for services - (1,000,000) 2 (1,000,000)",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A specific narrative explanation identifying the root cause of the net loss correction beyond the reconciliation impacts."
+  ],
+  "model_limitations": [
+   "The evidence supports that the figure was restated, but it does not provide a single explicit causal explanation for the net income (loss) line itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-d90573c35a",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 72",
+   "locator": "nich-20240831_10k.htm#block=72;char=47981",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As R e stated | Revenues 4,224 - 4,224 | Cost of goods sold 21,354 - 21,354 | Gross loss (17,130) - (17,130) | Operating expenses | Selling, general & administrative expenses 420,811 128 1(b) 420,939 | Depreciation & amortization 5,259 - 5,259 | Total operating expenses 426,070 128 426,198 | Net operating loss (443,200) (128) (443,328) | Other income (expenses) | Bank charges (1,555) - (1,555) | Bank/loan interest accrued (18,649) - (18,649) | Non-cash interest, convertible loan (457,801) 420,268 3(b) (37,533) | Amortization of debt discount (128,090) - (128,090) | Gain (loss) on revaluation of derivative liability 222,277 (303,440) 3(a) (81,163) | Preferred stock and warrants issued for services - (1,000,000) 2 (1,000,000) | Total other income (expenses) (383,818) (883,172) (1,266,990) | Net loss before income taxes (827,018) (883,300) (1,710,318) | Provision for corporation taxes - - - | Net loss (827,018) (883,300) (1,710,318) | Net loss per share (253.14) (327.27) (633.70) | Weighted average shares outstanding 3,267 2.699 2,699",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-5ba7680962",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 226",
+   "locator": "nich-20240831_10k.htm#block=226;char=130095",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As R e stated | Revenues 4,224 - 4,224 | Cost of goods sold 21,354 - 21,354 | Gross loss (17,130) - (17,130) | Operating expenses | Selling, general & administrative expenses 420,811 128 1(b) 420,939 | Depreciation & amortization 5,259 - 5,259 | Total operating expenses 426,070 128 426,198 | Net operating loss (443,200) (128) (443,328) | Other income (expenses) | Bank charges (1,555) - (1,555) | Bank/loan interest accrued (18,649) - (18,649) | Non-cash interest, convertible loan (457,801) 420,268 3(b) (37,533) | Amortization of debt discount (128,090) - (128,090) | Gain (loss) on revaluation of derivative liability 222,277 (303,440) 3(a) (81,163) | Preferred stock and warrants issued for services - (1,000,000) 2 (1,000,000) | Total other income (expenses) (383,818) (883,172) (1,266,990) | Net loss before income taxes (827,018) (883,300) (1,710,318) | Provision for corporation taxes - - - | Net loss (827,018) (883,300) (1,710,318) | Net loss per share (253.14) (327.27) (633.70) | Weighted average shares outstanding 3,267 2,699 2,699",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-d0729b0533",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 74",
+   "locator": "nich-20240831_10k.htm#block=74;char=47995",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As Restated | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss (827,018) (883,300) (1,710,318) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Depreciation and amortization 5,259 - 5,259 | Stock issued for services - 200,000 4 200,000 | Amortization of debt discount 128,090 - 128,090 | (Gain) loss on revaluation of derivative liability (222,277) 303,440 3(a) 81,163 | Non-cash interest, convertible loan 457,801 (420,268) 4(b) 37,533 | Preferred stock and warrants issued for services - 1,000,000 2 1,000,000 | Changes in operating assets and liabilities: | Accounts payable and other current liabilities (11,980) 68,649 1(b) 56,669 | Inventory (4,480) - (4,480) | Due to related party - (8,964) 1(a)4 (8,964) | Other current assets (8,500) - (8,500) | NET CASH (USED IN) OPERATING ACTIVITIES (483,105) 259,557 (223,548) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of intangible assets (24,500) - (24,500) | NET CASH PROVIDED BY INVESTING ACTIVITIES (24,500) - (24,500) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 (200,000) 4 87,000 | Proceeds from (repayment of) debt instruments 158,521 (68,521) 1(a)4 90,000 | Related party loans (8,964) 8,964 1(a)4 - | NET CASH PROVIDED BY FINANCING ACTIVITIES 436,557 (259,557) 177,000 | NET INCREASE (DECREASE) IN CASH (71,048) - (71,048) | Cash, beginning of year 71,392 - 71,392 ",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-394fd8f98d",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K table block 228",
+   "locator": "nich-20240831_10k.htm#block=228;char=130178",
+   "text": "For the year ended August 31, 2023 | Previously Reported Restated Impacts Restated Reference As Restated | CASH FLOWS FROM OPERATING ACTIVITIES | Net loss (827,018) (883,300) (1,710,318) | Adjustments to reconcile net loss to net cash (used in) operating activities: | Depreciation and amortization 5,259 - 5,259 | Stock issued for services - 200,000 4 200,000 | Amortization of debt discount 128,090 - 128,090 | (Gain) loss on revaluation of derivative liability (222,277) 303,440 3(a) 81,163 | Non-cash interest, convertible loan 457,801 (420,268) 3(b) 37,533 | Preferred stock and warrants issued for services - 1,000,000 2 1,000,000 | Changes in operating assets and liabilities: | Accounts payable and other current liabilities (11,980) 68,649 1(b) 56,669 | Inventory (4,480) - (4,480) | Due to related party - (8,964) 1(a)4 (8,964) | Other current assets (8,500) - (8,500) | NET CASH (USED IN) OPERATING ACTIVITIES (483,105) 259,557 (223,548) | CASH FLOWS FROM INVESTING ACTIVITIES | Sale (purchase) of intangible assets (24,500) - (24,500) | NET CASH PROVIDED BY INVESTING ACTIVITIES (24,500) - (24,500) | CASH FLOWS FROM FINANCING ACTIVITIES | Proceeds from issuance of equity 287,000 (200,000) 4 87,000 | Proceeds from (repayment of) debt instruments 158,521 (68,521) 1(a)4 90,000 | Related party loans (8,964) 8,964 1(a)4 - | NET CASH PROVIDED BY FINANCING ACTIVITIES 436,557 (259,557) 177,000 | NET INCREASE (DECREASE) IN CASH (71,048) - (71,048) | Cash, beginning of year 71,392 - 71,392 ",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-667e8559b3",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K text block 66",
+   "locator": "nich-20240831_10k.htm#block=66;char=45270",
+   "text": "The $944,051 increase in expense was caused by increases in (i) loan interest, (ii) non-cash interest, (iii) amortization of debt discount, and (iv) loss on the revaluation of derivative liabilities. For the year ended August 31, 2024, the Company reported a net loss of $(2,843,377) as compared to a net loss of $(1,710,318) for the year ended August 31, 2023. Restatement of the Year Ending August 31, 2023 Certain of the Company\u2019s previously filed annual audited financial statements should no longer be relied upon and a restatement is required for these previously issued financial statements. The Company has restated herein the financial statements as of and for the year ended August 31, 2023, previously issued on December 7, 2023.",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  },
+  {
+   "evidence_id": "ev-ec4649384b",
+   "accession": "0000772263-25-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/772263/000077226325000003/nich-20240831_10k.htm",
+   "filed": "2025-09-16",
+   "section": "10-K text block 69",
+   "locator": "nich-20240831_10k.htm#block=69;char=47402",
+   "text": "Description of Restatement Reconciliation Tables In the following tables, the Company has presented a reconciliation of the previously issued balance sheets from prior periods as previously reported to the restated amounts as of August 31, 2023, as well as the previously issued statements of operations and statements of cash flows from the prior periods as previously reported to the restated amounts for the year ended August 31, 2023. The statement of stockholders\u2019 equity for the year ended August 31, 2023 has been restated for the correction to net loss. 12",
+   "sha256": "322772f57805452837b4557c53bc79a335a39d1b4e1159c1748e06c7e5516d77"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 22662,
+  "output_tokens": 859,
+  "cost_usd": "0.02086200",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000772263-25-000003",
+     "terms": [
+      "restated",
+      "net loss",
+      "August 31, 2023"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000772263-25-000003",
+     "terms": [
+      "previously reported",
+      "restated",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0000772263-25-000003",
+     "terms": [
+      "reconciliation",
+      "net loss",
+      "2023"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0000772263-25-000003",
+       "document": "nich-20240831_10k.htm",
+       "block": 69
+      },
+      {
+       "accession": "0000772263-25-000003",
+       "document": "nich-20240831_10k.htm",
+       "block": 72
+      },
+      {
+       "accession": "0000772263-25-000003",
+       "document": "nich-20240831_10k.htm",
+       "block": 74
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 9.62,
+ "resumed": false
+}

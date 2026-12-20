@@ -61,3 +61,60 @@ protocol of `.ai/skills/fresh-eval/SKILL.md`. Each step below is recorded when i
   - **E88:** the user checks it by hand in the spot-check. If the user agrees that the original value comes from the
     first 10-K for the period, as the brief says (both 10-Ks show −668,255), the expected status is
     `no_correction_found` and the case is re-marked by hand; otherwise the annotator's answer stands.
+
+### 2026-12-20: blind system runs (Phase 4)
+- The freeze hashes were re-checked before `a`; they matched. Every run used the frozen command of the spec;
+  stdout and stderr went to `logs/<label>.log`. Only exit codes, file counts and the count of error files were read;
+  no result file or log line was opened.
+
+| Order | Run | Mode | Exit | Files | Error files | Model cost USD | Cumulative SEC counter |
+|---|---|---|---|---|---|---|---|
+| 1 | a | live, no model | 0 | 38 | 0 | 0 | 2,267 (+416) |
+| 2 | a-pre014 | offline, worktree of `f8282cb`, `REGOPS_ROOT` of this checkout | 0 | 38 | 0 | 0 | 2,267 (+0) |
+| 3 | c-run1 | live model, `--batch-usd 8` | 0 | 38 | 0 | 0.713 | 2,282 (+15) |
+| 4 | c-run2 | live model, `--batch-usd 8` | 0 | 38 | 0 | 0.697 | 2,284 (+2) |
+| 5 | c-run3 | live model, `--batch-usd 8` | 0 | 38 | 0 | 0.720 | 2,284 (+0) |
+
+- `a-pre014` logged no `OfflineMiss` (`grep -c` gave 0): it read the same document snapshot as `a`. The worktree was
+  removed afterwards.
+- **Deviation: `--batch-usd 8` instead of 3** — user (2026-12-20). The first `c-run1` attempt exited 2 before any
+  case ran (`worst case 7.60 USD exceeds --batch-usd 3.00`): the agent refuses a ceiling below cases × the per-run
+  limit (38 × $0.20). No model call, no SEC request, no output file. The C runs use `--batch-usd 8`, as eval4; the $5
+  hand cap for all three runs is unchanged. `freeze.json` keeps the value recorded at the freeze; the code is not
+  affected.
+- For the C runs only the last log line (`batch cost`) was read in addition. The freeze hashes were re-checked before
+  each C run; they matched. The $5 cap rule was applied before `c-run2` ($2.14) and `c-run3` ($2.84) and never stopped
+  a run. Model spend for the three C runs: $2.131. No case produced an error file, so no blind re-run was needed.
+- SEC requests for the system runs: 433 (`a` 416, the C runs 17); the cumulative counter is 2,284 of 3,000.
+
+### 2026-12-20: scoring (Phase 5.1–5.2)
+- `uv run regops evaluate --score benchmarks/eval5 --baseline a --candidate c` wrote `score/<label>.json` for all
+  five runs, `summary.json` and `RESULTS.md`; the denominators check passed (38 golden cases, 38 scored).
+
+| Run | Correct | Exact delta | Safe miss | Wrong | Error | `insufficient_evidence` | Controls |
+|---|---|---|---|---|---|---|---|
+| a | 22 of 38 | 11 of 17 | 15 | 1 (E88) | 0 | 14 | 7 of 8 |
+| a-pre014 | 20 of 38 | 11 of 17 | 17 | 1 (E88) | 0 | 16 | 7 of 8 |
+| c-run1, c-run2, c-run3 | 22 of 38 each | 11 of 17 | 15 | 1 (E88) | 0 | 14 | 7 of 8 |
+
+- **Criterion (a), SPEC-014: held.** `a` and `a-pre014` differ in two cases only, E101 and E109, both
+  `insufficient_evidence` to `no_correction_found`, both scored `correct` (golden `no_correction_found`). No
+  SPEC-014 flip is wrong; the rule stays. It adds two correct answers on this set.
+- **Criterion (b), C against A: not_shown.** All three C runs equal `a` on every case (status and delta); no new
+  wrong. Spread across C runs: none.
+- **Criterion (c), ADR-001 threshold for A: triggered by E88** (counted as a false confirmation);
+  `insufficient_evidence` 14 of 38 (37%), under the 40% limit.
+- **E104:** the system's delta equals golden (2,314,000); the pre-fixed rounding rule was not needed.
+- **E88, the only wrong answer, in every run including `a-pre014`** (so not caused by SPEC-014). The system confirmed
+  a correction of +141,000 from the company's own restatement table in the first FY2024 10-K
+  (`0001641172-25-009968`, "Originally Presented" −809,255, restated −668,255; `correction_table_only`). Golden
+  (low confidence) is +198,997, from the unaudited −867,252 in the November 2024 8-K. The brief's literal reading
+  (original value from the first 10-K, which already shows −668,255) gives `no_correction_found`. The case has three
+  readings; under the pre-fixed rule the system's answer is wrong under both golden and the literal reading.
+
+### 2026-12-20: closed without spot-check — user
+- The user stopped the work on this branch after scoring. Not done: the human spot-check (Phase 5.4, including E88),
+  cause scoring of `c-run1` (Phase 5.3), and the documents of Phase 6 (`benchmarks/README.md`, `AGENTS.md`,
+  `PRODUCT.md`). The numbers above are the scorer's, unreviewed; E88 stays `wrong` as scored.
+- Spend: model $2.131 (three C runs); SEC 616 uncached requests in this eval (selection 72, golden 111, runs 433);
+  the cumulative counter is 2,284 of 3,000.

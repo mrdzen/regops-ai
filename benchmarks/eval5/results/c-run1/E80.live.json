@@ -1,0 +1,247 @@
+{
+ "case_id": "E80",
+ "run_id": "E80-eab195360b57",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E80:0001628280-25-023983->0001612630-25-000035",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "801430",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-25-023983",
+   "form": "10-Q",
+   "filed": "2025-05-09"
+  },
+  "revised": {
+   "value": "967796",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001612630-25-000035",
+   "form": "10-Q/A",
+   "filed": "2025-08-12"
+  },
+  "delta": "166366",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-c54dd06d9a",
+  "ev-0631bf4133"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found the correction passages in the 10-Q/A explaining the net income change for Q1 2025:\n\n- **10-Q/A table block 62**: shows the restatement from **Net income 801,430** to **967,796**, with a **166,366** adjustment, and ties it to **discontinued operations**.\n- **10-Q/A table block 66**: shows th",
+ "cause": {
+  "label": "quoted",
+  "summary": "The amended filing states that the prior quarter figures were adjusted for a cumulative error correction, and the reconciliation shows the increase flowed through discontinued operations. The filing does not describe the underlying cause of the original misstatement in more detail.",
+  "claims": [
+   {
+    "statement": "The amended 10-Q/A says the March 31, 2025 figures were changed as part of a cumulative error correction.",
+    "evidence_ids": [
+     "ev-d914aaafe6"
+    ],
+    "quote": "Adjustment due to cumulative error correction 2,899,316 2,899,316 2,899,316",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated quarter includes a higher net income amount than previously reported in the reconciliation table.",
+    "evidence_ids": [
+     "ev-c54dd06d9a"
+    ],
+    "quote": "Net income 801,430 166,366 967,796",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amendment attributes the net income increase to discontinued operations, where both pre-tax income and net income were adjusted upward.",
+    "evidence_ids": [
+     "ev-c54dd06d9a"
+    ],
+    "quote": "Income from discontinued operations before income tax expense 1,410,863 166,366 1,577,229",
+    "support": "quoted"
+   },
+   {
+    "statement": "The cash flow statement was also revised to reflect the same net income adjustment and a corresponding offset in non-cash disposition or impairment loss.",
+    "evidence_ids": [
+     "ev-0631bf4133"
+    ],
+    "quote": "Net income 801,430 166,366 967,796 | Adjustments to reconcile net income (loss) to net cash provided by operating activities:",
+    "support": "quoted"
+   },
+   {
+    "statement": "The original filing reported the lower net income amount for the same March 31, 2025 quarter.",
+    "evidence_ids": [
+     "ev-939cf150d6"
+    ],
+    "quote": "Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities: | Net income 801,430 946,979",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A narrative explanation in the filing describing the specific accounting error or operational event that caused the restatement."
+  ],
+  "model_limitations": [
+   "The evidence supports that the quarter was restated and identifies the affected line items, but it does not disclose the precise root cause beyond a cumulative error correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-c54dd06d9a",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 62",
+   "locator": "jynt-20250331.htm#block=62;char=26928",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Discontinued Operations: | Income from discontinued operations before income tax expense 1,410,863 166,366 1,577,229 | Net income from discontinued operations 1,307,451 166,366 1,473,817 | Net income 801,430 166,366 967,796 | Net income from discontinued operations per common share: | Basic 0.09 0.01 0.10 | Diluted 0.09 0.01 0.10 | Net income per common share: | Basic 0.05 0.01 0.06 | Diluted 0.05 0.01 0.06",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-0631bf4133",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 66",
+   "locator": "jynt-20250331.htm#block=66;char=27285",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Cash flows from operating activities: | Net income 801,430 166,366 967,796 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Net loss on disposition or impairment (non-cash portion) 1,301,696 ( 166,366 ) 1,135,330 | Net cash (used in) provided by operating activities ( 3,700,654 ) \u2014 ( 3,700,654 ) | Decrease in cash ( 3,098,877 ) \u2014 ( 3,098,877 )",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-939cf150d6",
+   "accession": "0001628280-25-023983",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000162828025023983/jynt-20250331.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 38",
+   "locator": "jynt-20250331.htm#block=38;char=13504",
+   "text": "Three Months Ended March 31, | 2025 2024 | Cash flows from operating activities: | Net income 801,430 946,979 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Depreciation and amortization 388,316 1,403,906 | Net loss on disposition or impairment (non-cash portion) 1,301,696 362,103 | Net franchise fees recognized upon termination of franchise agreements ( 100,118 ) ( 39,456 ) | Deferred income taxes \u2014 71,027 | Stock-based compensation expense 293,941 493,395 | Changes in operating assets and liabilities, net of acquisitions: | Accounts receivable 1,462,554 453,124 | Prepaid expenses and other current assets ( 2,017,426 ) ( 487,954 ) | Deferred franchise costs 173,864 201,718 | Deposits and other assets 15,914 ( 7,349 ) | Assets and liabilities held for sale, net \u2014 ( 911,166 ) | Accounts payable ( 481,554 ) ( 348,824 ) | Accrued expenses ( 2,989,008 ) 996 | Payroll liabilities ( 1,075,561 ) 1,025,270 | Operating leases ( 1,278,637 ) \u2014 | Deferred revenue ( 245,129 ) ( 102,277 ) | Upfront regional developer fees ( 73,230 ) ( 100,940 ) | Other liabilities 122,294 ( 150,222 ) | Net cash (used in) provided by operating activities ( 3,700,654 ) 2,810,330 | Cash flows from investing activities: | Proceeds from sale of clinics 40,100 50,100 | Purchase of property and equipment ( 331,505 ) ( 395,046 ) | Net cash used in investing activities ( 291,405 ) ( 344,946 ) | Cash flows from financing activities: | Payments of finance lease obligation",
+   "sha256": "c47669413be20424708f8f2508ff1eb92c221cf257fca8dc7e5b9bd2e0b3b2c6"
+  },
+  {
+   "evidence_id": "ev-d914aaafe6",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 64",
+   "locator": "jynt-20250331.htm#block=64;char=27111",
+   "text": "Accumulated Deficit Total The Joint Corp. stockholder's equity Total Equity | Balances, March 31, 2025 (as previously reported) ( 29,633,990 ) 19,913,076 19,938,076 | Adjustment due to cumulative error correction 2,899,316 2,899,316 2,899,316 | Balances, March 31, 2025 (as restated) ( 26,734,674 ) 22,812,392 22,837,392",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 33210,
+  "output_tokens": 942,
+  "cost_usd": "0.02914650",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-d914aaafe6",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001612630-25-000035"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "net income 801,430",
+      "as previously reported",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "restated",
+      "adjustments",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "income from discontinued operations",
+      "net income",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 62
+      },
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 66
+      },
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 64
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 12.807,
+ "resumed": false
+}

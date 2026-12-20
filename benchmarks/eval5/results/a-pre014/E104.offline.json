@@ -1,0 +1,1277 @@
+{
+ "report": {
+  "case_id": "E104",
+  "run_mode": "offline",
+  "seeded": false,
+  "started": "2026-12-20T13:38:21+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E104:0001410578-24-002096->0001558370-25-010044",
+  "confirming_evidence_ids": [
+   "ev-44f47d8ffd",
+   "ev-0f2abf2a4c",
+   "ev-2d27a4ea88",
+   "ev-afb1a5cb57"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E104:0001410578-24-002096->0001558370-25-010044",
+   "case_id": "E104",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001895249",
+    "entity": "ConnectM Technology Solutions, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-17050000",
+    "raw_value": "-17050000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001410578-24-002096",
+     "form": "10-Q",
+     "filed": "2024-12-16",
+     "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q_htm.xml",
+     "locator": "xbrl:cntm-20240930x10q_htm.xml#Tc_Wz0bWgGcpU65wI7ZLqTWdQ_25_9",
+     "sha256": "e4136fdbbdb034ef0c8a38e799f6fa8de26d86085bcb010c195876c4cb7b3e0e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001895249",
+    "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-14736000",
+    "raw_value": "-14736000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001558370-25-010044",
+     "form": "10-K",
+     "filed": "2025-08-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+     "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_a-XZr7XsFEqCDMjop8E6OQ_14_9",
+     "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "2314000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001558370-25-010044"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-17050000",
+   "raw_value": "-17050000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001410578-24-002096:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14736000",
+   "raw_value": "-14736000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001558370-25-010044:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14736503",
+   "raw_value": "-14736503",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001104659-25-112914:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16998000",
+   "raw_value": "-16998000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001410578-24-002096:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14684000",
+   "raw_value": "-14684000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001558370-25-010044:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-14684800",
+   "raw_value": "-14684800",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001895249.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001104659-25-112914:None",
+    "sha256": "c8a7fe3f484d003eecb6884b7b5afb9d837d998f520ce462ffd307cb5aa3d376",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-17000000",
+   "raw_value": "-17000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q_htm.xml",
+    "locator": "xbrl:cntm-20240930x10q_htm.xml#Hidden_2fwnBhu0MUmG-v_VKz8tLA",
+    "sha256": "e4136fdbbdb034ef0c8a38e799f6fa8de26d86085bcb010c195876c4cb7b3e0e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-17050000",
+   "raw_value": "-17050000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q_htm.xml",
+    "locator": "xbrl:cntm-20240930x10q_htm.xml#Tc_Wz0bWgGcpU65wI7ZLqTWdQ_25_9",
+    "sha256": "e4136fdbbdb034ef0c8a38e799f6fa8de26d86085bcb010c195876c4cb7b3e0e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16998000",
+   "raw_value": "-16998000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q_htm.xml",
+    "locator": "xbrl:cntm-20240930x10q_htm.xml#Tc_Q0SOWFxnc0qo-dKAHqshJA_22_9",
+    "sha256": "e4136fdbbdb034ef0c8a38e799f6fa8de26d86085bcb010c195876c4cb7b3e0e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -16998000 includes noncontrolling interest 52000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "us-gaap:BusinessAcquisitionAxis": "cntm:DeliverycircleLlcMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16869000",
+   "raw_value": "-16869000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002096",
+    "form": "10-Q",
+    "filed": "2024-12-16",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q_htm.xml",
+    "locator": "xbrl:cntm-20240930x10q_htm.xml#Tc_qz217SHIzESfrHaAf8TCMA_5_9",
+    "sha256": "e4136fdbbdb034ef0c8a38e799f6fa8de26d86085bcb010c195876c4cb7b3e0e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-17050000",
+   "raw_value": "-17050000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_CQ8g0ZyIO0W_kiAWEHBTBA_14_3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2314000",
+   "raw_value": "2314000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc__2PKkLXufk6m2KSgCzkZuQ_14_6[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14736000",
+   "raw_value": "-14736000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_a-XZr7XsFEqCDMjop8E6OQ_14_9",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16998000",
+   "raw_value": "-16998000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_G3GTAXf7y0SyZEV8DIFW8Q_13_3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "2314000",
+   "raw_value": "2314000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_QKEgRekoj0CJ57Kc26wilg_13_6[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14684000",
+   "raw_value": "-14684000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001558370-25-010044",
+    "form": "10-K",
+    "filed": "2025-08-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k_htm.xml",
+    "locator": "xbrl:cntm-20241231x10k_htm.xml#Tc_Ykqb52gElEqxaSHtIZ5zsg_13_9",
+    "sha256": "192098f824e96d8467161b6a128704294c649e03d403f8135656bb15754e6b94",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14736503",
+   "raw_value": "-14736503",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_IDFPr4hqRUmSsAj-8N_CHA_25_12",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-14684800",
+   "raw_value": "-14684800",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_sT0THftKaU-6XYVo99p-pw_23_12",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -14684800 includes noncontrolling interest 51703; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "cntm:OwnedServiceNetworkSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-468186",
+   "raw_value": "-468186",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_C6R7QmKsD0WAmZ7ja8UXTA_19_3",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "cntm:ManagedSolutionsSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "664937",
+   "raw_value": "664937",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_k6SKONXuc06VEjjmTo5RQQ_19_6",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+    "us-gaap:StatementBusinessSegmentsAxis": "cntm:TransportationSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-328168",
+   "raw_value": "-328168",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_kIXqyGkxvkazz02nJB2BeQ_19_12",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001895249",
+   "entity": "ConnectM Technology Solutions, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "srt:ConsolidationItemsAxis": "us-gaap:CorporateNonSegmentMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-14553384",
+   "raw_value": "-14553384",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112914",
+    "form": "10-Q",
+    "filed": "2025-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q_htm.xml",
+    "locator": "xbrl:cntm-20250930x10q_htm.xml#Tc_LoXs464s2EmmHblZA8Bunw_19_15",
+    "sha256": "61cd86038baa1c2c1a056fe0f5784b66e322fcae6c2cc39b727904318ac7cf29",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-5897cca2c7",
+   "accession": "0001104659-25-112914",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 26",
+   "locator": "cntm-20250930x10q.htm#block=26;char=6157",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Three Months Ended September 30, \u200b Nine Months Ended September 30, | \u200b 2025 2024 \u200b 2025 2024 | \u200b \u200b \u200b \u200b \u200b \u200b Restated \u200b \u200b \u200b \u200b \u200b Restated | Revenues \u200b 8,707,042 \u200b 5,997,703 \u200b 26,206,876 \u200b 16,380,734 | Cost of revenues \u200b \u200b 5,832,429 \u200b 4,200,351 \u200b \u200b 17,345,653 \u200b \u200b 11,009,940 | Gross profit \u200b \u200b 2,874,613 \u200b \u200b 1,797,352 \u200b \u200b 8,861,223 \u200b \u200b 5,370,794 | Selling, general and administrative expenses \u200b \u200b 5,691,338 \u200b 4,330,687 \u200b \u200b 18,270,674 \u200b \u200b 10,362,504 | Loss on impairment of intangible assets \u200b \u200b \u2014 \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 405,658 | Loss from operations \u200b \u200b ( 2,816,725 ) \u200b \u200b ( 2,533,335 ) \u200b \u200b ( 9,409,451 ) \u200b \u200b ( 5,397,368 ) | Other income (expense): \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Interest expense \u200b \u200b ( 153,654 ) \u200b \u200b ( 676,192 ) \u200b \u200b ( 749,289 ) \u200b \u200b ( 1,829,309 ) | Gain (loss) on extinguishment of debt and vendor payable \u200b \u200b 2,391,287 \u200b \u200b ( 951,991 ) \u200b \u200b ( 1,714,405 ) \u200b \u200b ( 1,543,855 ) | Change in fair value of convertible debt \u200b \u200b ( 1,063,621 ) \u200b \u200b ( 1,622,916 ) \u200b \u200b ( 1,893,893 ) \u200b \u200b ( 1,622,916 ) | Change in fair value of forward purchase agreement \u200b \u200b \u2014 \u200b \u200b ( 8,123,887 ) \u200b \u200b ( 971,000 ) \u200b \u200b ( 8,123,887 ) | Gain on Extinguishment of debt \u200b \u200b \u2014 \u200b \u200b 2,257,814 \u200b \u200b \u2014 \u200b \u200b 2,257,814 | Change in fair value of derivative liabilities \u200b \u200b 17,821 \u200b \u200b ( 30,919 ) \u200b \u200b ( 526,388 ) \u200b \u200b ( 30,919 ) | Gain on forward purchase agreement \u200b \u200b \u2014 \u200b \u200b 1,547,236 \u200b \u200b \u2014 \u200b \u200b 1,547,236 | Gain on modification of liabilities \u200b \u200b 194,523 \u200b \u200b \u2014 \u200b \u200b 194,523 \u200b \u200b \u2014 | Bargain purchase gain \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 2,",
+   "sha256": "45a1c1ca39480034aada53bc16f31ebde6989dca35ae3ec123412afdfad4aad3"
+  },
+  {
+   "evidence_id": "ev-44f47d8ffd",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 883",
+   "locator": "cntm-20241231x10k.htm#block=883;char=412258",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Operations and Comprehensive Loss for the three months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Revenues \u200b 6,074 \u200b ( 77 ) \u200b 5,997 | Selling, general and administrative expenses \u200b 4,900 \u200b ( 570 ) \u200b 4,330 | Loss from operations \u200b ( 3,026 ) \u200b 493 \u200b ( 2,533 ) | Interest expense \u200b ( 667 ) \u200b ( 10 ) \u200b ( 677 ) | Loss on extinguishment of debt \u200b - \u200b ( 952 ) \u200b ( 952 ) | Gain on extinguishment of debt \u200b - \u200b 2,258 \u200b 2,258 | Change in fair value of forward purchase agreement \u200b ( 8,575 ) \u200b 452 \u200b ( 8,123 ) | Gain on forward purchase agreement modification \u200b 1,443 \u200b 104 \u200b 1,547 | Change in fair value on derivative liabilities \u200b - \u200b ( 31 ) \u200b ( 31 ) | Total other income (expense) \u200b ( 9,152 ) \u200b 1,821 \u200b ( 7,331 ) | Loss before income taxes \u200b ( 12,178 ) \u200b 2,314 \u200b ( 9,864 ) | Net loss \u200b ( 12,178 ) \u200b 2,314 \u200b ( 9,864 ) | Net loss attributable to shareholders \u200b ( 12,238 ) \u200b 2,314 \u200b ( 9,924 ) | Comprehensive loss \u200b ( 12,159 ) \u200b 2,314 \u200b ( 9,845 ) | Comprehensive loss attributable to shareholders \u200b ( 12,219 ) \u200b 2,314 \u200b ( 9,905 ) | Basic and diluted net loss per share, common stock \u200b ( 0.61 ) \u200b 0.14 \u200b ( 0.47 ) | Weighted average shares outstanding of common stock \u200b \u200b 20,171,922 \u200b \u200b \u200b \u200b \u200b 21,152,671",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-0f2abf2a4c",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 885",
+   "locator": "cntm-20241231x10k.htm#block=885;char=412326",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Operations and Comprehensive Loss for the nine months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Revenues \u200b 17,299 \u200b ( 918 ) \u200b 16,381 | Selling, general and administrative expenses \u200b 11,773 \u200b ( 1,411 ) \u200b 10,362 | Loss from operations \u200b ( 5,890 ) \u200b 493 \u200b ( 5,397 ) | Interest expense \u200b ( 1,820 ) \u200b ( 10 ) \u200b ( 1,830 ) | Loss on extinguishment of debt \u200b ( 592 ) \u200b ( 952 ) \u200b ( 1,544 ) | Gain on extinguishment of debt \u200b - \u200b 2,258 \u200b 2,258 | Change in fair value of forward purchase agreement \u200b ( 8,575 ) \u200b 452 \u200b ( 8,123 ) | Gain on forward purchase agreement modification \u200b 1,443 \u200b 104 \u200b 1,547 | Change in fair value on derivative liabilities \u200b - \u200b ( 31 ) \u200b ( 31 ) | Total other income (expense) \u200b ( 11,108 ) \u200b 1,821 \u200b ( 9,287 ) | Loss before income taxes \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Net loss \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Net loss attributable to shareholders \u200b ( 17,050 ) \u200b 2,314 \u200b ( 14,736 ) | Comprehensive loss \u200b ( 16,969 ) \u200b 2,314 \u200b ( 14,655 ) | Comprehensive loss attributable to shareholders \u200b \u200b ( 17,021 ) \u200b \u200b 2,314 \u200b \u200b ( 14,707 ) | Basic and diluted net loss per share, common stock \u200b ( 1.09 ) \u200b 0.17 \u200b ( 0.92 ) | Weighted average shares outstanding of common stock \u200b \u200b 15,643,799 \u200b \u200b \u200b \u200b \u200b 15,973,225",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-93836cd06d",
+   "accession": "0001104659-25-112914",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 32",
+   "locator": "cntm-20250930x10q.htm#block=32;char=6749",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b Nine Months Ended September 30, | \u200b 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: \u200b \u200b \u200b Restated | Net loss \u200b ( 11,376,489 ) \u200b ( 14,684,800 ) | Adjustments to reconcile net loss to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b | Provision for expected credit loss \u200b \u200b 777,252 \u200b \u200b \u2014 | Depreciation and amortization expense \u200b \u200b 640,412 \u200b \u200b 506,848 | Amortization of debt discount \u200b \u200b 133,789 \u200b \u200b 59,937 | Stock-based compensation expense \u200b \u200b 536,948 \u200b \u200b 35,523 | ROU amortization on finance leases \u200b \u200b 60,964 \u200b \u200b 85,540 | ROU amortization on operating leases \u200b \u200b 49,488 \u200b \u200b 84,644 | (Gain) Loss on extinguishment of debt \u200b \u200b 1,714,405 \u200b \u200b ( 713,950 ) | Loss on impairment of intangible assets \u200b \u200b \u2014 \u200b \u200b 405,658 | Unrealized (gain) loss on fair value measurement of debt \u200b \u200b \u2014 \u200b \u200b 1,622,916 | Gain on settlement of accounts payable \u200b \u200b ( 194,524 ) \u200b \u200b \u2014 | Loss on reposessed vehicle \u200b \u200b 12,706 \u200b \u200b \u2014 | Bargain purchase gain \u200b \u200b ( 2,486,702 ) \u200b \u200b \u2014 | Loss on termination of lease \u200b \u200b 30,906 \u200b \u200b \u2014 | Gain on forward purchase agreement \u200b \u200b \u2014 \u200b \u200b ( 1,547,375 ) | Gain on disposal of property and equipment \u200b \u200b ( 23,500 ) \u200b \u200b \u2014 | Other income and expense \u200b \u200b 905,794 \u200b \u200b \u2014 | Change in fair value of convertible debt \u200b \u200b 1,893,893 \u200b \u200b \u2014 | Change in fair value of derivative liabilities \u200b \u200b 526,388 \u200b \u200b 30,919 | Change in fair value of forward purchase agreement \u200b \u200b 971,000 \u200b \u200b 8,123,473 | Change in fair value of 3(a)(10) Settlement Agreement (Note 4) \u200b \u200b ( 766,691 ) \u200b \u200b \u2014 | Chang",
+   "sha256": "45a1c1ca39480034aada53bc16f31ebde6989dca35ae3ec123412afdfad4aad3"
+  },
+  {
+   "evidence_id": "ev-e9e4628512",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 865",
+   "locator": "cntm-20241231x10k.htm#block=865;char=404565",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b Years Ended December 31, | \u200b \u200b 2024 \u200b 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: \u200b \u200b | Net Loss \u200b ( 22,508,208 ) \u200b ( 9,198,854 ) | Adjustments to reconcile net loss to net cash used in operating activities: \u200b \u200b \u200b | Depreciation and amortization expense \u200b 745,741 \u200b \u200b 776,397 | Amortization of debt discount \u200b 137,615 \u200b 346,557 | Stock-based compensation expense \u200b 525 \u200b 407 | Shares issued for service \u200b 837,473 \u200b \u200b \u2014 | Share issued for SEPA \u200b 187,500 \u200b \u200b \u2014 | Share issues for settlement of expenses \u200b 133,750 \u200b \u2014 | Stock-based compensation to employees \u200b 35,000 \u200b \u2014 | ROU amortization on finance leases \u200b 121,457 \u200b 118,851 | ROU amortization on operating leases \u200b 172,974 \u200b 168,995 | Provision for inventory shrinkage \u200b 23,926 \u200b 187,098 | Bad debt expense \u200b \u200b 187,633 \u200b \u200b 71,173 | Impairment loss \u200b 2,403,628 \u200b 181,853 | Loss (gain) on disposal of property, plant and equipment \u200b \u200b ( 843 ) \u200b \u200b ( 22,008 ) | Loss on extinguishment of debt \u200b \u200b 1,645,443 \u200b \u200b 370,320 | Gain on extinguishment of debt \u200b \u200b ( 2,257,638 ) \u200b \u200b \u2014 | Change in fair value of convertible debt \u200b \u200b 1,707,747 \u200b \u200b ( 25,446 ) | Change in fair value of forward purchase agreement \u200b \u200b 8,254,390 \u200b \u200b \u2014 | Gain on modification of forward purchase agreement \u200b \u200b ( 1,572,236 ) \u200b \u200b \u2014 | Day one gain on issuance of SEPA and convertible note \u200b ( 134,886 ) \u200b \u200b \u2014 | Change in fair value of contingent consideration \u200b 59,723 \u200b \u2014 | Change in fair value of derivative liabilities \u200b 187,428 \u200b \u2014 | Loss on modification of forward",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-2971fac469",
+   "accession": "0001104659-25-112914",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925112914/cntm-20250930x10q.htm",
+   "filed": "2025-11-17",
+   "section": "10-Q table block 30",
+   "locator": "cntm-20250930x10q.htm#block=30;char=6488",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b For the Nine Months Ended September 30, 2024 (restated) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b Accumulated \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b \u200b \u200b \u200b \u200b \u200b Additional \u200b \u200b \u200b \u200b Other \u200b \u200b \u200b \u200b \u200b \u200b Total | \u200b \u200b Common Stock \u200b Paid-In \u200b Accumulated \u200b Comprehensive \u200b Stockholders\u2019 \u200b Noncontrolling \u200b Stockholders\u2019 | \u200b Shares Amount Capital Deficit Income (Loss) Deficit interests Deficit | Balances, as of - December 31, 2023 \u200b \u200b 1,588,141 \u200b \u200b 159 \u200b \u200b 1,307,065 \u200b \u200b ( 22,860,351 ) \u200b \u200b 114,624 \u200b \u200b ( 21,438,503 ) \u200b \u200b ( 26,345 ) \u200b \u200b ( 21,464,848 ) | Retroactive application of recapitalization \u200b \u200b 11,750,296 \u200b \u200b 1,175 \u200b \u200b 11,981,109 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 11,982,284 \u200b \u200b \u2014 \u200b \u200b 11,982,284 | Balances, as of - December 31, 2023 \u200b \u200b 13,338,437 \u200b 1,334 \u200b 13,288,174 \u200b ( 22,860,351 ) \u200b 114,624 \u200b ( 9,456,219 ) \u200b ( 26,345 ) \u200b ( 9,482,564 ) | Stock-based compensation expense \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 41 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 41 \u200b \u200b \u2014 \u200b \u200b 41 | Other comprehensive income \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 10,518 \u200b \u200b 10,518 \u200b \u200b \u2014 \u200b \u200b 10,518 | Net loss \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b ( 2,605,710 ) \u200b \u200b \u2014 \u200b \u200b ( 2,605,710 ) \u200b \u200b 2,337 \u200b \u200b ( 2,603,373 ) | Balances, as of March 31, 2024 \u200b \u200b 13,338,437 \u200b 1,334 \u200b 13,288,215 \u200b ( 25,466,061 ) \u200b 125,142 \u200b ( 12,051,370 ) \u200b ( 24,008 ) \u200b ( 12,075,378 ) | Stock-based compensation expense \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 322 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 322 \u200b \u200b \u2014 \u200b \u200b 322 | Noncontrolling interest ownership change \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 50,931 \u200b \u200b \u2014 \u200b \u200b \u2014 \u200b \u200b 50,931 \u200b \u200b ( 759 ) \u200b \u200b 50,172 | Issuance of common stock \u200b",
+   "sha256": "45a1c1ca39480034aada53bc16f31ebde6989dca35ae3ec123412afdfad4aad3"
+  },
+  {
+   "evidence_id": "ev-2d27a4ea88",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K text block 874",
+   "locator": "cntm-20241231x10k.htm#block=874;char=410728",
+   "text": "The earnings or losses from the entity attributable to noncontrolling interests are reflected in net income attributable to noncontrolling interests on the accompanying consolidated statements of operations and comprehensive loss. All significant intercompany accounts, transactions, and profits and losses were eliminated in consolidation. NOTE 2. CORRECTION OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS Management of the Company determined on April 8, 2025, during the preparation of consolidated financial statements for the year ended December 31, 2024, that there were errors that were material to the Company\u2019s previously issued interim consolidated financial statements for the quarterly period ended September 30, 2024 (the \u201cRestated Period\u201d), as included in the Company\u2019s Quarterly Report on Form 10-Q for such period (the \u201cPrior Filing\u201d) and the Prior Filing needs to be restated.",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-f4307b169a",
+   "accession": "0001410578-24-002096",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000141057824002096/cntm-20240930x10q.htm",
+   "filed": "2024-12-16",
+   "section": "10-Q table block 27",
+   "locator": "cntm-20240930x10q.htm#block=27;char=7089",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b For the Nine Months Ended September 30, | \u200b 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: \u200b \u200b \u200b \u200b \u200b \u200b | Net Loss \u200b ( 16,998 ) \u200b ( 5,032 ) | Adjustments to reconcile net loss to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b \u200b | Depreciation expense \u200b \u200b 188 \u200b \u200b 201 | Amortization of intangible assets \u200b \u200b 319 \u200b \u200b 377 | Amortization of debt discount \u200b \u200b 60 \u200b \u200b 250 | Stock-based compensation expense \u200b \u200b 36 \u200b \u200b \u2014 | ROU amortization on finance leases \u200b 86 \u200b 134 | ROU amortization on operating leases \u200b \u200b 85 \u200b \u200b 135 | Gain on disposal of property and equipment \u200b \u200b \u2014 \u200b \u200b ( 22 ) | Loss on impairment of intangible assets \u200b \u200b 406 \u200b \u200b \u2014 | Loss on extinguishment of debt \u200b \u200b 592 \u200b \u200b \u2014 | Unrealized loss (gain) on fair value measurement of debt \u200b \u200b 1,623 \u200b \u200b ( 182 ) | Change in fair value of forward purchase agreement \u200b \u200b 8,575 \u200b \u200b \u2014 | Gain on modification of forward purchase agreement \u200b \u200b ( 1,443 ) \u200b \u200b \u2014 | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable \u200b \u200b ( 559 ) \u200b \u200b ( 52 ) | Contract asset \u200b \u200b 344 \u200b \u200b \u2014 | Inventory \u200b \u200b ( 42 ) \u200b \u200b ( 178 ) | Prepaid expenses \u200b \u200b ( 26 ) \u200b \u200b ( 68 ) | Accounts payable \u200b \u200b 2,722 \u200b \u200b 531 | Accrued expenses \u200b \u200b 1,296 \u200b \u200b 386 | Operating lease liabilities \u200b \u200b ( 56 ) \u200b \u200b ( 133 ) | Contract liabilities \u200b \u200b ( 459 ) \u200b \u200b 130 | Net cash used in operating activities \u200b ( 3,251 ) \u200b ( 3,523 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | CASH FLOWS FROM INVESTING ACTIVITIES: \u200b \u200b \u200b \u200b \u200b \u200b | Purchase of property and equipment \u200b \u200b ( 59 ) \u200b \u200b ( 49 ) ",
+   "sha256": "4b629a42f33fb9d17f95c9c653682072d060e9e3eed47421bf0a4c38d0f4739e"
+  },
+  {
+   "evidence_id": "ev-6af37338e1",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K text block 512",
+   "locator": "cntm-20241231x10k.htm#block=512;char=199455",
+   "text": "Changes include, but are not limited to, a permanent reduction to the corporate income tax rate, limiting interest deductions, a reduction to the maximum deduction allowed for net operating losses generated in tax years after December 31, 2017, the elimination of carrybacks of net operating losses, adopting elements of a territorial tax system, assessing a repatriation tax or \u201ctoll-charge\u201d on undistributed earnings and profits of U.S.-owned foreign corporations, and introducing certain anti-base erosion provisions, including a new minimum tax on global intangible low-taxed income and base erosion and anti-abuse tax. The Tax Act could be subject to potential amendments and technical corrections and is subject to interpretations and implementing regulations by the U.S.",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-afb1a5cb57",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K table block 891",
+   "locator": "cntm-20241231x10k.htm#block=891;char=412377",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Unaudited Consolidated Statement of Cash Flows for the nine months ended September 30, 2024 (in thousands) \u200b As Previously Reported \u200b Adjustment \u200b As Restated | Net loss \u200b ( 16,998 ) \u200b 2,314 \u200b ( 14,684 ) | Loss on extinguishment of debt \u200b 592 \u200b 952 \u200b 1,544 | Gain on extinguishment of debt \u200b - \u200b ( 2,258 ) \u200b ( 2,258 ) | Change in fair value of forward purchase agreement \u200b 8,575 \u200b ( 452 ) \u200b 8,123 | Gain on modification of forward purchase agreement \u200b ( 1,443 ) \u200b ( 104 ) \u200b ( 1,547 ) | Change in fair value on derivative liabilities \u200b - \u200b 31 \u200b 31 | Net cash used in operating activities \u200b ( 3,251 ) \u200b 483 \u200b ( 2,768 )",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  },
+  {
+   "evidence_id": "ev-9c6e06b82e",
+   "accession": "0001104659-25-034753",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000110465925034753/tm2512306d1_8k.htm",
+   "filed": "2025-04-15",
+   "section": "8-K text block 15",
+   "locator": "tm2512306d1_8k.htm#block=15;char=2128",
+   "text": "The Company will file an amended Quarterly Report on Form 10-Q for the Restated Period, which will restate the unaudited financial statements for the Restated Period. The restatement is expected to materially impact the previously reported financial results for the Restated Period. Investors are cautioned not to rely on the Company\u2019s previously issued financial statements for the Restated Period. The Company will provide updated financial information as soon as it becomes available. The Audit Committee and management of the Company have discussed the matters disclosed in this Item 4.02(a) with its independent registered public accounting firm, Adeptus Partners LLC. SIGNATURE Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, hereunto duly authorized. Dated: April 14, 2025",
+   "sha256": "bcfb5679841e5f84b16572aae0fbbc8db02fed28c5c66e4a99e63733f32e20d6"
+  },
+  {
+   "evidence_id": "ev-c66edb32ba",
+   "accession": "0001558370-25-010044",
+   "url": "https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/cntm-20241231x10k.htm",
+   "filed": "2025-08-04",
+   "section": "10-K text block 132",
+   "locator": "cntm-20241231x10k.htm#block=132;char=50261",
+   "text": "Additional risks and uncertainties not presently known to us or that we currently believe to be immaterial also may materially and adversely affect our business, prospects, operating results and financial condition. Unless the context otherwise requires, all references in this section to \u201cwe,\u201d \u201cus,\u201d or \u201cour\u201d refers to the Company and its subsidiaries. Risks Related to Our Securities We need to raise additional capital to support our operations. We have incurred substantial losses since our inception. Net losses and negative cash flows have had, and will continue to have, an adverse effect on our stockholders\u2019 equity and working capital. We expect to continue to incur significant losses for the foreseeable future.",
+   "sha256": "961213f0d3ca66af0e3d043f19cfa13e79e87b704de2a4278205001a187248bb"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 6,
+    "filing_xbrl": 16
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001410578-24-002096 10-Q 2024-12-16",
+      "0001558370-25-010044 10-K 2025-08-04",
+      "0001558370-25-011742 10-Q 2025-08-25",
+      "0001104659-25-090312 10-Q 2025-09-16",
+      "0001104659-25-112914 10-Q 2025-11-17",
+      "0001104659-26-044467 10-K 2026-04-16"
+     ],
+     "excluded_count": 13,
+     "excluded_sample": [
+      [
+       "0001104659-26-128584",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001104659-26-099803",
+       "10-Q",
+       "2026-08-24",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001410578-24-002096",
+     "10-Q",
+     "2024-12-16",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-034753",
+     "8-K",
+     "2025-04-15",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001558370-25-010044",
+     "10-K",
+     "2025-08-04",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-112914",
+     "10-Q",
+     "2025-11-17",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-5897cca2c7",
+     "score": 40,
+     "accession": "0001104659-25-112914",
+     "block": 26,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-44f47d8ffd",
+     "score": 27,
+     "accession": "0001558370-25-010044",
+     "block": 883,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0f2abf2a4c",
+     "score": 27,
+     "accession": "0001558370-25-010044",
+     "block": 885,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-93836cd06d",
+     "score": 20,
+     "accession": "0001104659-25-112914",
+     "block": 32,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e9e4628512",
+     "score": 13,
+     "accession": "0001558370-25-010044",
+     "block": 865,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2971fac469",
+     "score": 13,
+     "accession": "0001104659-25-112914",
+     "block": 30,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2d27a4ea88",
+     "score": 12,
+     "accession": "0001558370-25-010044",
+     "block": 874,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f4307b169a",
+     "score": 11,
+     "accession": "0001410578-24-002096",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6af37338e1",
+     "score": 9,
+     "accession": "0001558370-25-010044",
+     "block": 512,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-afb1a5cb57",
+     "score": 9,
+     "accession": "0001558370-25-010044",
+     "block": 891,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9c6e06b82e",
+     "score": 8,
+     "accession": "0001104659-25-034753",
+     "block": 15,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-c66edb32ba",
+     "score": 7,
+     "accession": "0001558370-25-010044",
+     "block": 132,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "C22": 5,
+   "C23": 5,
+   "C24": 5,
+   "C25": 11,
+   "C26": 5,
+   "C27": 5,
+   "C28": 9,
+   "C29": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E100": 11,
+   "E101": 7,
+   "E102": 9,
+   "E103": 11,
+   "E104": 13,
+   "E105": 15,
+   "E106": 18,
+   "E107": 5,
+   "E108": 14,
+   "E109": 5,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "E98": 11,
+   "E99": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47
+  },
+  "total": 2267
+ },
+ "sec_requests_this_run": {
+  "network": 0,
+  "cache_hit": 18
+ }
+}

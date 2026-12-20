@@ -1,0 +1,361 @@
+{
+ "case_id": "E96",
+ "run_id": "E96-4a40d52a04cc",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E96:0002001184-24-000035->0002001184-25-000070",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "38228000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0002001184-24-000035",
+   "form": "10-Q",
+   "filed": "2024-08-12"
+  },
+  "revised": {
+   "value": "2939000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0002001184-25-000070",
+   "form": "10-Q",
+   "filed": "2025-11-19"
+  },
+  "delta": "-35289000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-69f5e5185c",
+  "ev-85eba5d7a6",
+  "ev-1571ba8255"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the cause in the company\u2019s restatement notes. The 2025 10-Q explicitly says the company restated the June 30, 2024 financial statements, and the note explains the revenue-recognition issue: certain respiratory services and some therapy services billed under Medicare Part B \u201cshould not have bee",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restated June 30, 2024 period is explained as a restatement, with the filing stating the Company restated its quarterly financial statements and that certain revenue was improperly recognized under ASC 606. The evidence does not isolate a single cause for the net income line itself beyond these broader restatement adjustments.",
+  "claims": [
+   {
+    "statement": "The 2024 six-month net income line was restated in the later filing, which presents the June 30, 2024 periods as adjusted for the restatement.",
+    "evidence_ids": [
+     "ev-f640259ff4",
+     "ev-85eba5d7a6",
+     "ev-c8b5494904",
+     "ev-1571ba8255"
+    ],
+    "quote": null,
+    "rejected_quote": "The Company restated its condensed combined/consolidated financial statements as of and for the three months ended March 31, 2024, and as of and for the three and six months ended June 30, 2024 (the \u201cRestatement\u201d).",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The filing says management reconsidered ASC 606 revenue recognition, especially variable consideration related to billings for services.",
+    "evidence_ids": [
+     "ev-624533acfe"
+    ],
+    "quote": null,
+    "rejected_quote": "Management also determined that it is appropriate to reconsider the application of certain aspects of revenue recognition guidance under Financial Accounting Standards Board (FASB) Accounting Standards Codification (ASC) Topic 606, Revenue from Contracts With Customers (\u201cASC 606\u201d), including with respect to estimating variable consideration and constraining estimated variable consideration related to revenue from billings for such services.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The filing identifies a specific revenue-recognition issue for respiratory services and certain other therapy services billed under Medicare Part B.",
+    "evidence_ids": [
+     "ev-624533acfe"
+    ],
+    "quote": "As a result, the Company determined that the revenue associated with the provision of respiratory services and certain other therapy services billed under Medicare Part B should not have been recognized as revenue in accordance with ASC 606 in the periods discussed below.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated statements show a restatement adjustment to net income attributable to PACS Group, Inc. for the six months ended June 30, 2024.",
+    "evidence_ids": [
+     "ev-85eba5d7a6",
+     "ev-c8b5494904"
+    ],
+    "quote": null,
+    "rejected_quote": "Net loss attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The restatement tables show the comparable six-month period is presented as 'as restated' in the later filing.",
+    "evidence_ids": [
+     "ev-85eba5d7a6",
+     "ev-c8b5494904",
+     "ev-1571ba8255"
+    ],
+    "quote": "Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct note tying the specific net income line change to one discrete restatement driver rather than to the overall restatement.",
+   "A dedicated explanation for why the six-month net income line differs between the two comparable filings, beyond the broader revenue-recognition restatement."
+  ],
+  "model_limitations": [
+   "The evidence supports that the period was restated and that revenue recognition was implicated, but it does not explicitly isolate the net income line cause.",
+   "Only the supplied evidence was used; no external filings or assumptions were consulted."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-69f5e5185c",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 45",
+   "locator": "pacs-20250630.htm#block=45;char=15432",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Three Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 981,398 ( 46,141 ) MPB 935,257 | Additional funding \u2014 \u2014 \u2014 | Other revenues 448 \u2014 448 | Total Revenue 981,846 ( 46,141 ) 935,705 | Operating Expenses | Cost of services 762,147 \u2014 762,147 | Rent - cost of services 65,833 ( 1,024 ) LEA 64,809 | General and administrative expense 144,380 ( 7,706 ) MPB 136,674 | Depreciation and amortization 8,776 478 LEA 9,254 | Total Operating Expenses 981,136 ( 8,252 ) 972,884 | Operating Income (Loss) 710 ( 37,889 ) ( 37,179 ) | Other (Expense) Income | Interest expense ( 9,187 ) ( 728 ) LEA ( 9,915 ) | Gain on lease termination \u2014 \u2014 \u2014 | Other expense, net ( 3,905 ) \u2014 ( 3,905 ) | Total Other Expense, net ( 13,092 ) ( 728 ) ( 13,820 ) | (Loss) income before provision for income taxes ( 12,382 ) ( 38,617 ) ( 50,999 ) | Benefit (provision) for income taxes 1,474 17,649 19,123 | Net (Loss) Income ( 10,908 ) ( 20,968 ) ( 31,876 ) | Less: | Net income attributable to noncontrolling interest 2 \u2014 2 | Net (loss) income attributable to PACS Group, Inc. ( 10,910 ) ( 20,968 ) ( 31,878 ) | Net (loss) income per share attributable to PACS Group, Inc. | Basic ( 0.07 ) ( 0.14 ) ( 0.21 ) | Dil",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-85eba5d7a6",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 47",
+   "locator": "pacs-20250630.htm#block=47;char=15624",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 1,915,696 ( 61,026 ) MPB 1,854,670 | Additional funding \u2014 \u2014 \u2014 | Other revenues 871 \u2014 871 | Total Revenue 1,916,567 ( 61,026 ) 1,855,541 | Operating Expenses | Cost of services 1,498,139 \u2014 1,498,139 | Rent - cost of services 129,794 ( 1,472 ) LEA 128,322 | General and administrative expense 191,286 ( 7,706 ) MPB 183,580 | Depreciation and amortization 16,678 692 LEA 17,370 | Total Operating Expenses 1,835,897 ( 8,486 ) 1,827,411 | Operating Income (Loss) 80,670 ( 52,540 ) 28,130 | Other (Expense) Income | Interest expense ( 24,578 ) ( 1,433 ) LEA ( 26,011 ) | Gain on lease termination 8,046 \u2014 8,046 | Other expense, net ( 3,465 ) \u2014 ( 3,465 ) | Total Other Expense, net ( 19,997 ) ( 1,433 ) ( 21,430 ) | (Loss) income before provision for income taxes 60,673 ( 53,973 ) 6,700 | Benefit (provision) for income taxes ( 22,441 ) 18,684 ( 3,757 ) | Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939 | Net (loss) income per share attributable to PACS Group, Inc. | Basic 0.27 ( 0.25 ) 0.02 |",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-c8b5494904",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K table block 820",
+   "locator": "pacs-20241231.htm#block=820;char=572003",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 1,915,696 ( 61,026 ) MPB 1,854,670 | Additional funding \u2014 \u2014 \u2014 | Other revenues 871 \u2014 871 | Total Revenue 1,916,567 ( 61,026 ) 1,855,541 | Operating Expenses | Cost of services 1,498,139 \u2014 1,498,139 | Rent - cost of services 129,794 ( 1,472 ) LEA 128,322 | General and administrative expense 191,286 ( 7,706 ) MPB 183,580 | Depreciation and amortization 16,678 692 LEA 17,370 | Total Operating Expenses 1,835,897 ( 8,486 ) 1,827,411 | Operating Income (Loss) 80,670 ( 52,540 ) 28,130 | Other (Expense) Income | Interest expense ( 24,578 ) ( 1,433 ) LEA ( 26,011 ) | Gain on lease termination 8,046 \u2014 8,046 | Other expense, net ( 3,465 ) \u2014 ( 3,465 ) | Total Other Expense, net ( 19,997 ) ( 1,433 ) ( 21,430 ) | (Loss) income before provision for income taxes 60,673 ( 53,973 ) 6,700 | Benefit (provision) for income taxes ( 22,441 ) 18,684 ( 3,757 ) | Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939 | Net (loss) income per share attributable to PACS Group, Inc. | Basic 0.27 ( 0.25 ) 0.02 |",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-1571ba8255",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 41",
+   "locator": "pacs-20250630.htm#block=41;char=13949",
+   "text": "The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarter ended June 30, 2024 and the unaudited statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as adjusted for the quarter and year to date periods ended June 30, 2024. 7 Table of Contents PACS GROUP, INC. AND SUBSIDIARIES NOTES TO UNAUDITED CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (dollars in thousands, except for share and per share values) Restatement adjustments are reflected as follows:",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-f640259ff4",
+   "accession": "0002001184-25-000067",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000067/pacs-20240930.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 56",
+   "locator": "pacs-20240930.htm#block=56;char=26470",
+   "text": "RESTATEMENT OF PREVIOUSLY ISSUED QUARTERLY FINANCIAL STATEMENTS As described in the Annual Report on Form 10-K for the year ended December 31, 2024 filed concurrently with this Quarterly Report on Form 10-Q (the \u201cQuarterly Report\u201d), the Company restated its condensed combined/consolidated financial statements as of and for the three months ended March 31, 2024, and as of and for the three and six months ended June 30, 2024 (the \u201cRestatement\u201d). The condensed consolidated financial statements as of September 30, 2024, and for the nine months then ended, included in this Quarterly Report are being disclosed for the first time herein and reflect the Restatement. Impacted quarterly financial information in the accompanying condensed combined/consolidated statements of shareholders\u2019 equity is labeled as restated. NOTE 3.",
+   "sha256": "04e8c8ca969382ef0d57e91339e5cec848c24e3d707c8ea3399539d06397887c"
+  },
+  {
+   "evidence_id": "ev-624533acfe",
+   "accession": "0002001184-25-000067",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000067/pacs-20240930.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 18",
+   "locator": "pacs-20240930.htm#block=18;char=4234",
+   "text": "Management also determined that it is appropriate to reconsider the application of certain aspects of revenue recognition guidance under Financial Accounting Standards Board (FASB) Accounting Standards Codification (ASC) Topic 606, Revenue from Contracts With Customers (\u201cASC 606\u201d), including with respect to estimating variable consideration and constraining estimated variable consideration related to revenue from billings for such services. As a result, the Company determined that the revenue associated with the provision of respiratory services and certain other therapy services billed under Medicare Part B should not have been recognized as revenue in accordance with ASC 606 in the periods discussed below.",
+   "sha256": "04e8c8ca969382ef0d57e91339e5cec848c24e3d707c8ea3399539d06397887c"
+  },
+  {
+   "evidence_id": "ev-3eb54054dd",
+   "accession": "0002001184-25-000067",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000067/pacs-20240930.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 259",
+   "locator": "pacs-20240930.htm#block=259;char=154403",
+   "text": "43 Table of Contents Components of Results of Operations Revenue Patient and Resident Service Revenue Patient and resident service revenue typically represents over 99% of our total revenue. Patient and resident service revenue comprises skilled nursing services revenue, revenue generated from our senior assisted living services and revenue generated from certain ancillary services provided outside of routine contractual agreements. For the three and nine months ended September 30, 2024 and 2023, skilled nursing services revenue represented over 98% of patient and resident service revenue. We derive patient and resident service revenue from services rendered, under short-term contracts, to patients for skilled and intermediate nursing, rehabilitation therapy, and assisted living services.",
+   "sha256": "04e8c8ca969382ef0d57e91339e5cec848c24e3d707c8ea3399539d06397887c"
+  },
+  {
+   "evidence_id": "ev-8e5e374afa",
+   "accession": "0002001184-24-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118424000035/pacs-20240630.htm",
+   "filed": "2024-08-12",
+   "section": "10-Q table block 36",
+   "locator": "pacs-20240630.htm#block=36;char=11524",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF CASH FLOWS | (dollars in thousands) | Six Months Ended June 30, | 2024 2023 | Cash flows from operating activities | Net income 38,232 58,818 | Adjustments to reconcile net income to net cash provided by operating activities | Depreciation and amortization 16,678 11,988 | Amortization and write-off of deferred financing fees 1,551 4,279 | Stock-based compensation 90,936 \u2014 | Loss on disposition of property and equipment 343 516 | Loss on investment in partnership 4,288 \u2014 | Gain on other investments ( 476 ) \u2014 | Deferred taxes ( 15,969 ) ( 7,253 ) | Noncash lease expense 15,185 9,093 | Change in operating assets and liabilities | Accounts receivable, net ( 62,770 ) ( 76,563 ) | Other receivables 1,863 ( 9,925 ) | Prepaid expenses and other current assets ( 18,286 ) 378 | Other assets ( 1,021 ) ( 12,009 ) | Escrow funds ( 3,882 ) 2,130 | Operating lease obligations ( 9,859 ) ( 1,320 ) | Accounts payable ( 17,203 ) 33,467 | Accrued payroll and benefits 14,843 7,092 | Accrued self-insurance liabilities 29,660 40,413 | Other accrued expenses 5,492 ( 36,367 ) | Other liabilities 3,995 33,475 | NET CASH PROVIDED BY OPERATING ACTIVITIES 93,600 58,212 | Cash flows from investing activities | Investment in partnership ( 5,081 ) \u2014 | Non-operating distributions from investment in partnership 1,190 945 | Purchase of investments ( 35,000 ) \u2014 | Acquisition of facilities ( 174,650 ) ( 52,365 ) | Purchas",
+   "sha256": "b61ecaef2a9bdfa6b9c0e8ad6a11104f3f39058c2587c1dbfe338ff4a0936abd"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 41166,
+  "output_tokens": 1259,
+  "cost_usd": "0.03654000",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-f640259ff4",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-624533acfe",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-3eb54054dd",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-8e5e374afa",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "net income",
+      "restated",
+      "2024-06-30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-24-000035",
+     "document": "pacs-20240630.htm",
+     "terms": [
+      "net income",
+      "restated",
+      "2024-06-30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "correction",
+      "net income",
+      "June 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-24-000035",
+     "document": "pacs-20240630.htm",
+     "terms": [
+      "restatement",
+      "misclassification",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "restatement",
+      "misclassification",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "operating expenses",
+      "revenue",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0002001184-25-000067",
+       "document": "pacs-20240930.htm",
+       "block": 56
+      },
+      {
+       "accession": "0002001184-25-000067",
+       "document": "pacs-20240930.htm",
+       "block": 18
+      },
+      {
+       "accession": "0002001184-25-000067",
+       "document": "pacs-20240930.htm",
+       "block": 259
+      },
+      {
+       "accession": "0002001184-24-000035",
+       "document": "pacs-20240630.htm",
+       "block": 36
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.829,
+ "resumed": false
+}

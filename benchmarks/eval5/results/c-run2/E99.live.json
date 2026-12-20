@@ -1,0 +1,270 @@
+{
+ "case_id": "E99",
+ "run_id": "E99-7a19d2e1c93c",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E99:0001641172-25-011616->0001493152-26-023461",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-616458",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001641172-25-011616",
+   "form": "10-Q",
+   "filed": "2025-05-20"
+  },
+  "revised": {
+   "value": "-616458",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-26-023461",
+   "form": "10-Q",
+   "filed": "2026-05-15"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001641172-25-024660, 2025-08-18); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found a correction passage for the March 31, 2025 period in the 2025 8-K amendment:\n\n- It says the company \u201cintends to amend\u201d the March 31, 2025 Form 10-Q and that the $5.1 million settlement \u201cwill be recorded at March 31, 2025 as an increase in goodwill and a payable,\u201d with the before/after table s",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The filing states that the correction did not affect net loss or comprehensive loss, so there is no disclosed basis for changing net income (loss) in the comparable period.",
+    "evidence_ids": [
+     "ev-611cb998e7",
+     "ev-772a69438b"
+    ],
+    "quote": "The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The later 10-Q presents the three months ended March 31, 2025 net loss as unchanged in the comparative discussion, matching the prior-period amount shown in the filing.",
+    "evidence_ids": [
+     "ev-d2961c6c8d"
+    ],
+    "quote": "Net loss attributable to FOXO was $1.5 million for the three months ended March 31, 2026 compared to a net loss attributable to FOXO of $0.6 million for the three months ended March 31, 2025.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing that explicitly explains any change to us-gaap:NetIncomeLoss between the two accessions, if one exists.",
+   "Any restatement note stating that net income (loss) was revised for the three months ended March 31, 2025."
+  ],
+  "model_limitations": [
+   "The available evidence indicates the restatement affected balance sheet and acquisition-related disclosures, not net income (loss)."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-611cb998e7",
+   "accession": "0001641172-25-024660",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024660/form8-k.htm",
+   "filed": "2025-08-18",
+   "section": "8-K text block 18",
+   "locator": "form8-k.htm#block=18;char=5583",
+   "text": "The correction of the error impacted the unaudited condensed consolidated balance sheet, the acquisition footnote, the related parties\u2019 payables and accrued expenses footnote, the supplemental disclosure of cash flow information and the disclosure of working capital deficit in the footnotes and in Management Discussion and Analysis at March 31, 2025. The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss. The effect of the restatement on the Company\u2019s unaudited condensed consolidated balance sheet as of March 31, 2025 is as follows: Unaudited Condensed Consolidated Balance Sheets Data",
+   "sha256": "611d878c9bc76573de4d4677cdebc9d051ee6a9cc9b936becc78a9edc2f78a92"
+  },
+  {
+   "evidence_id": "ev-772a69438b",
+   "accession": "0001641172-25-024753",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024753/form10-qa.htm",
+   "filed": "2025-08-19",
+   "section": "10-Q/A text block 15",
+   "locator": "form10-qa.htm#block=15;char=5617",
+   "text": "Based on the accounting guidance noted above, the Company is amending this Quarterly Report on Form 10-Q for the three months ended March 31, 2025 to record the portion of the provisional purchase price obligation that was settled as of March 31, 2025. The settlement amount of $5.1 million has been recorded at March 31, 2025 as an increase in goodwill and a payable to RHI for the purchase of RCHI. The correction of the error impacted the unaudited condensed consolidated balance sheet, the acquisition footnote, the related parties\u2019 payables and accrued expenses footnote, the supplemental disclosure of cash flow information and the disclosure of working capital deficit in the footnotes and in Management Discussion and Analysis at March 31, 2025. The correction of the error did not impact the statement of operations, stockholders\u2019 equity, total cash flows, net loss or comprehensive loss.",
+   "sha256": "c5d529eeb9f22ffa4fc7cb130d9b3d19a6e04f4077a33de61217fb65e08fb6e0"
+  },
+  {
+   "evidence_id": "ev-da4e4a826f",
+   "accession": "0001641172-25-024660",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000164117225024660/form8-k.htm",
+   "filed": "2025-08-18",
+   "section": "8-K text block 16",
+   "locator": "form8-k.htm#block=16;char=5168",
+   "text": "Based on the accounting guidance noted above, the Company intends to amend its Quarterly Report on Form 10-Q for the three months ended March 31, 2025 to record the portion of the provisional purchase price obligation that was settled as of March 31, 2025. The settlement amount of $5.1 million will be recorded at March 31, 2025 as an increase in goodwill and a payable to RHI for the purchase of RCHI.",
+   "sha256": "611d878c9bc76573de4d4677cdebc9d051ee6a9cc9b936becc78a9edc2f78a92"
+  },
+  {
+   "evidence_id": "ev-d2961c6c8d",
+   "accession": "0001493152-26-023461",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000149315226023461/form10-q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q text block 345",
+   "locator": "form10-q.htm#block=345;char=151444",
+   "text": "Net loss attributable to FOXO was $1.5 million for the three months ended March 31, 2026 compared to a net loss attributable to FOXO of $0.6 million for the three months ended March 31, 2025. The loss from operations was $0.3 million and $1.5 million for the three months ended March 31, 2026 and 2025, respectively, or a decrease in the loss of $1.2 million due primarily to the improvement in the operating results of our Healthcare segment. The $0.9 million increase in the net loss attributable to FOXO in the three months ended March 31, 2026 compared to the 2025 period was primarily due to the $1.9 million gain from extinguishment of Senior PIK Notes in the three months ended March 31, 2025. Excluding the one-time gain, the net loss attributable to FOXO improved by approximately $1.0 million in the 2026 period. We did not incur deemed dividends in the three months ended March 31, 2026.",
+   "sha256": "7e21b60889cb765125e88c57987062fb7cdbc803632f9515c346c590a95ae2ac"
+  },
+  {
+   "evidence_id": "ev-fe3b795163",
+   "accession": "0001493152-26-023461",
+   "url": "https://www.sec.gov/Archives/edgar/data/1812360/000149315226023461/form10-q.htm",
+   "filed": "2026-05-15",
+   "section": "10-Q text block 346",
+   "locator": "form10-q.htm#block=346;char=152343",
+   "text": "We recorded deemed dividends in the three months ended March 31, 2025 of $0.2 million from the issuances of preferred stock and the triggers of the down-round provisions of the Assumed Warrants. Including these deemed dividends, the net loss to common stockholders was $1.5 million and $0.8 million for the three months ended March 31, 2026 and 2025, respectively. Analysis of Segment Results: The following is an analysis of our results by reportable segment for the three months ended March 31, 2026 compared to the three months ended March 31, 2025. The primary earnings/loss measure used for assessing reportable segment performance is segment income/loss defined as earnings/loss before interest, income taxes, and depreciation and amortization not associated with a specific segment.",
+   "sha256": "7e21b60889cb765125e88c57987062fb7cdbc803632f9515c346c590a95ae2ac"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 6,
+  "sec_requests": 0,
+  "input_tokens": 34211,
+  "output_tokens": 841,
+  "cost_usd": "0.02944275",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-da4e4a826f",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-d2961c6c8d",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-fe3b795163",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001641172-25-024660",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "document": "form10-q.htm",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "document": "form10-q.htm",
+     "terms": [
+      "previously reported",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-26-023461",
+     "document": "form10-q.htm",
+     "terms": [
+      "net income (loss)",
+      "correction",
+      "March 31, 2025"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001641172-25-024660",
+       "document": "form8-k.htm",
+       "block": 16
+      },
+      {
+       "accession": "0001641172-25-024660",
+       "document": "form8-k.htm",
+       "block": 19
+      },
+      {
+       "accession": "0001493152-26-023461",
+       "document": "form10-q.htm",
+       "block": 345
+      },
+      {
+       "accession": "0001493152-26-023461",
+       "document": "form10-q.htm",
+       "block": 346
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.274,
+ "resumed": false
+}

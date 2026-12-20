@@ -1,0 +1,223 @@
+{
+ "case_id": "E80",
+ "run_id": "E80-cbcbd8d0fb18",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E80:0001628280-25-023983->0001612630-25-000035",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "801430",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001628280-25-023983",
+   "form": "10-Q",
+   "filed": "2025-05-09"
+  },
+  "revised": {
+   "value": "967796",
+   "concept": "us-gaap:ProfitLoss",
+   "accession": "0001612630-25-000035",
+   "form": "10-Q/A",
+   "filed": "2025-08-12"
+  },
+  "delta": "166366",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-c54dd06d9a",
+  "ev-0631bf4133"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence shows the change was caused by a 166,366 restatement adjustment in discontinued operations, which flowed through net income for the quarter.",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The amendment shows the correction is tied to discontinued operations in the three months ended March 31, 2025, but the specific underlying cause is not disclosed in the provided evidence.",
+  "claims": [
+   {
+    "statement": "The amended filing restates 2025 net income for the three months ended March 31 from previously reported to restated amounts.",
+    "evidence_ids": [
+     "ev-c54dd06d9a",
+     "ev-0631bf4133"
+    ],
+    "quote": null,
+    "rejected_quote": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | ... | Net income 801,430 166,366 967,796",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The adjustment is presented within discontinued operations and increases income from discontinued operations before income tax expense.",
+    "evidence_ids": [
+     "ev-c54dd06d9a"
+    ],
+    "quote": "Discontinued Operations: | Income from discontinued operations before income tax expense 1,410,863 166,366 1,577,229 | Net income from discontinued operations 1,307,451 166,366 1,473,817",
+    "support": "quoted"
+   },
+   {
+    "statement": "The amended filing also shows the restated net income in the comparative quarterly income statement.",
+    "evidence_ids": [
+     "ev-cbc01e0984",
+     "ev-b7c298cb61"
+    ],
+    "quote": null,
+    "rejected_quote": "Three Months Ended March 31, | 2025 2024 | (As Restated) | ... | Net income 967,796 946,979",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure explaining why the discontinued operations figures were increased by the adjustment.",
+   "A narrative footnote describing the specific transaction, reclassification, or error that caused the restatement."
+  ],
+  "model_limitations": [
+   "Only the restated financial statements and reconciliation tables are provided; no explanatory restatement note is included."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-cbc01e0984",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 41",
+   "locator": "jynt-20250331.htm#block=41;char=19371",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Revenues: | Royalty fees 8,070,985 7,587,547 | Franchise fees 828,519 655,874 | Advertising fund revenue 2,307,502 2,166,472 | Software fees 1,461,967 1,386,776 | Other revenues 408,617 388,047 | Total revenues 13,077,590 12,184,716 | Cost of revenues: | Franchise and regional development cost of revenues 2,551,235 2,341,765 | IT cost of revenues 420,891 362,747 | Total cost of revenues 2,972,126 2,704,512 | Selling and marketing expenses 3,505,150 2,237,583 | Depreciation and amortization 361,930 329,634 | General and administrative expenses 6,914,945 7,339,308 | Total selling, general and administrative expenses 10,782,025 9,906,525 | Net loss (gain) on disposition or impairment 1,973 275 | Loss from operations ( 678,534 ) ( 426,596 ) | Other income (expense), net 185,917 36,259 | Loss before income tax expense ( 492,617 ) ( 390,337 ) | Income tax (benefit) expense 13,404 8,582 | Net loss from continuing operations ( 506,021 ) ( 398,919 ) | Discontinued operations: | Income from discontinued operations before income tax expense 1,577,229 1,516,243 | Income tax expense from discontinued operations 103,412 170,345 | Net income from discontinued operations 1,473,817 1,345,898 | Net income 967,796 946,979 | Net loss from continuing operations per common share: | Basic ( 0.03 ) ( 0.03 ) | Diluted ( 0.03 ) ( 0.03 ) | Net income from discontinued operations per common share: | Basic 0.10 0.09 | Diluted 0.10 0.09 | Net inco",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-b7c298cb61",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 105",
+   "locator": "jynt-20250331.htm#block=105;char=48701",
+   "text": "Three Months Ended March 31, | 2025 2024 | (As Restated) | Net loss from continuing operations ( 506,021 ) ( 398,919 ) | Net income from discontinued operations 1,473,817 1,345,898 | Net income 967,796 946,979 | Weighted average common shares outstanding - basic 15,186,420 14,801,354 | Effect of dilutive securities: | Unvested restricted stock and stock options 76,732 209,932 | Weighted average common shares outstanding - diluted 15,263,152 15,011,286 | (Loss) income earnings per share: | Basic (loss) income earnings per share: | Continuing operations ( 0.03 ) ( 0.03 ) | Discontinued operations 0.10 0.09 | Net income per share 0.06 0.06 | Diluted (loss) income earnings per share | Continuing operations ( 0.03 ) ( 0.03 ) | Discontinued operations 0.10 0.09 | Net income per share 0.06 0.06",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-c54dd06d9a",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 62",
+   "locator": "jynt-20250331.htm#block=62;char=26928",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Discontinued Operations: | Income from discontinued operations before income tax expense 1,410,863 166,366 1,577,229 | Net income from discontinued operations 1,307,451 166,366 1,473,817 | Net income 801,430 166,366 967,796 | Net income from discontinued operations per common share: | Basic 0.09 0.01 0.10 | Diluted 0.09 0.01 0.10 | Net income per common share: | Basic 0.05 0.01 0.06 | Diluted 0.05 0.01 0.06",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  },
+  {
+   "evidence_id": "ev-0631bf4133",
+   "accession": "0001612630-25-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/1612630/000161263025000035/jynt-20250331.htm",
+   "filed": "2025-08-12",
+   "section": "10-Q/A table block 66",
+   "locator": "jynt-20250331.htm#block=66;char=27285",
+   "text": "Three Months Ended March 31, 2025 Three Months Ended March 31, 2025 | As Previously Reported Adjustments As Restated | Cash flows from operating activities: | Net income 801,430 166,366 967,796 | Adjustments to reconcile net income (loss) to net cash provided by operating activities: | Net loss on disposition or impairment (non-cash portion) 1,301,696 ( 166,366 ) 1,135,330 | Net cash (used in) provided by operating activities ( 3,700,654 ) \u2014 ( 3,700,654 ) | Decrease in cash ( 3,098,877 ) \u2014 ( 3,098,877 )",
+   "sha256": "96156d4629b5a9604aea6d0209e92938d71e276bd11d161386fb22e68c249d4e"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 25162,
+  "output_tokens": 692,
+  "cost_usd": "0.02198550",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "restated",
+      "net income",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "as previously reported",
+      "adjustments",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001612630-25-000035",
+     "document": "jynt-20250331.htm",
+     "terms": [
+      "reclassified",
+      "net income",
+      "quarter"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 62
+      },
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 66
+      },
+      {
+       "accession": "0001612630-25-000035",
+       "document": "jynt-20250331.htm",
+       "block": 105
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.543,
+ "resumed": false
+}

@@ -1,0 +1,277 @@
+{
+ "case_id": "E83",
+ "run_id": "E83-c2fc72c9ecd1",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E83:0001683168-25-003325->0001683168-26-003791",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-450777",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001683168-25-003325",
+   "form": "10-Q",
+   "filed": "2025-05-09"
+  },
+  "revised": {
+   "value": "-450777",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001683168-26-003791",
+   "form": "10-Q",
+   "filed": "2026-05-13"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001683168-25-006130, 2025-08-14); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found only a cash-flow correction tied to March 31, 2025, not a correction of net income (loss). The 2026 filing explicitly says the restatement had \u201cno impact\u201d on the statements of operations, and the 8-K describes only reclassification of non-cash interest expense in cash flows.",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The later filing says the restatement was a presentation correction in cash flows and had no impact on net income or the statements of operations.",
+    "evidence_ids": [
+     "ev-9bf7d178b1"
+    ],
+    "quote": "This change in presentation has no impact on the Company\u2019s condensed consolidated balance sheets, condensed consolidated statements of operations, or total cash flows for any related period.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The earlier filing reports consolidated loss before taxes for the three months ended March 31, 2025, matching the net income/loss concept used in the comparison context.",
+    "evidence_ids": [
+     "ev-9a7c91362b",
+     "ev-98f578911a"
+    ],
+    "quote": "Consolidated loss before taxes ( 450,777 ( 171,792",
+    "support": "quoted"
+   },
+   {
+    "statement": "The later filing also shows net loss for the three months ended March 31, 2025 as restated in the comparative cash flow table, with the same amount appearing as previously reported and as restated.",
+    "evidence_ids": [
+     "ev-9bf7d178b1",
+     "ev-d77881d08f"
+    ],
+    "quote": "This was reclassified to correct the presentation of $ 1,137,308 of non-cash interest accrual adjustments related to the Company\u2019s line of credit as of March 31, 2025.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing explicitly explaining any cause for a change to net income/loss itself between the two 10-Q filings.",
+   "Evidence of any revised 2026 comparative income statement line showing a different net income/loss amount for the same period."
+  ],
+  "model_limitations": [
+   "The provided evidence supports a restatement in cash flow presentation, not a change in net income/loss.",
+   "The comparison indicates identical values for the comparable period, so no substantive correction to net income/loss is disclosed."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-9a7c91362b",
+   "accession": "0001683168-25-003325",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316825003325/cardiff_i10q-033125.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 291",
+   "locator": "cardiff_i10q-033125.htm#block=291;char=123485",
+   "text": "Three Months Ended March 31, | 2025 2024 (Restated) | Revenues: | Healthcare 2,915,567 2,322,132 | Real Estate \u2013 \u2013 | Consolidated revenues 2,915,567 2,322,132 | Cost of sales: | Healthcare 1,075,034 948,154 | Real Estate \u2013 \u2013 | Consolidated cost of sales 1,075,034 948,154 | Operating Expenses: | Healthcare | Depreciation expense 3,365 3,365 | Loss on disposal of fixed assets 12,593 \u2013 | Selling, general and administrative 370,236 219,329 | Total Healthcare 386,194 222,694 | Real Estate 10,768 874 | Corporate, administration and other expenses (a) 899,637 931,418 | Consolidated operating expenses 1,296,599 1,154,986 | Income (loss) from operations from subsidiaries: | Healthcare 1,454,339 1,151,284 | Real Estate ( 10,768 ( 874 | Income from operations from subsidiaries 1,443,571 1,150,410 | Loss from operations from Cardiff Lexington ( 899,637 ( 931,418 | Total income from operations 543,934 218,992 | Income (loss) before taxes | Healthcare 1,452,742 1,151,284 | Real Estate ( 10,768 ( 874 | Corporate, administration and other non-operating expenses (b) ( 1,892,751 ( 1,322,202 | Consolidated loss before taxes ( 450,777 ( 171,792",
+   "sha256": "42c218fb295714d54044b28225d6fdff096caf09161178ac7f401fba0a068bd2"
+  },
+  {
+   "evidence_id": "ev-98f578911a",
+   "accession": "0001683168-25-003325",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316825003325/cardiff_i10q-033125.htm",
+   "filed": "2025-05-09",
+   "section": "10-Q table block 28",
+   "locator": "cardiff_i10q-033125.htm#block=28;char=2648",
+   "text": "Three Months Ended March 31, | 2025 2024 (Restated) | REVENUE 2,915,567 2,322,132 | COST OF SALES 1,075,034 948,154 | GROSS PROFIT 1,840,533 1,373,978 | OPERATING EXPENSES | Depreciation expense 3,365 3,365 | Loss on disposal of fixed assets 12,593 \u2013 | Share based compensation \u2013 300,225 | Selling, general and administrative 1,280,641 851,396 | Total operating expenses 1,296,599 1,154,986 | INCOME FROM OPERATIONS 543,934 218,992 | OTHER (EXPENSE) INCOME | Other expense ( 1,597 \u2013 | Penalties and fees \u2013 ( 1,000 | Interest expense ( 993,114 ( 376,269 | Amortization of debt discounts \u2013 ( 13,515 | Total other expense ( 994,711 ( 390,784 | LOSS FROM CONTINUING OPERATIONS ( 450,777 ( 171,792 | LOSS FROM DISCONTINUED OPERATIONS \u2013 ( 111,312 | NET LOSS FOR THE PERIOD ( 450,777 ( 283,104 | PREFERRED STOCK DIVIDENDS ( 245,445 ( 151,634 | NET LOSS ATTRIBUTABLE TO COMMON SHAREHOLDERS ( 696,222 ( 434,738 | BASIC AND DILUTED LOSS PER SHARE | CONTINUING OPERATIONS ( 0.05 ( 0.11 | DISCONTINUED OPERATIONS \u2013 ( 0.03 | WEIGHTED AVERAGE SHARES OUTSTANDING \u2013 BASIC AND DILUTED 15,315,657 3,818,218",
+   "sha256": "42c218fb295714d54044b28225d6fdff096caf09161178ac7f401fba0a068bd2"
+  },
+  {
+   "evidence_id": "ev-54e9b40fc3",
+   "accession": "0001683168-25-006130",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316825006130/cardiff_8k.htm",
+   "filed": "2025-08-14",
+   "section": "8-K text block 24",
+   "locator": "cardiff_8k.htm#block=24;char=3194",
+   "text": "Each amendment will reclassify: (a) non-cash interest expense from \u201cnet proceeds (repayments) under line of credit\u201d within financing activities to \u201cadjustments to reconcile net income (loss) to net cash (used in) provided by operating activities\u201d within operating activities; and, where applicable, (b) credit loss expense from selling, general and administrative expenses to a reduction of revenue. The Audit Committee has discussed the matters disclosed in this filing with GBQ, the Company\u2019s independent registered public accounting firm, and the Company\u2019s former independent registered public accounting firm.",
+   "sha256": "df78d30473c52a2d35335a1f521876f76b462ad8e6abc76ae787294442ac838d"
+  },
+  {
+   "evidence_id": "ev-9bf7d178b1",
+   "accession": "0001683168-26-003791",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316826003791/cardiff_i10q-033126.htm",
+   "filed": "2026-05-13",
+   "section": "10-Q text block 97",
+   "locator": "cardiff_i10q-033126.htm#block=97;char=33075",
+   "text": "During the second quarter of 2025, as part of the Company\u2019s ongoing enhancements to internal controls over financial reporting, a detailed review of its interest expense-related cash flow classification was performed. As a result, the Company restated certain amounts within the condensed consolidated statement of cash flows for the three months ended March 31, 2025. This was reclassified to correct the presentation of $ 1,137,308 of non-cash interest accrual adjustments related to the Company\u2019s line of credit as of March 31, 2025. These amounts, previously presented within net proceeds from the line of credit in financing activities, are now presented within operating activities. This change in presentation has no impact on the Company\u2019s condensed consolidated balance sheets, condensed consolidated statements of operations, or total cash flows for any related period.",
+   "sha256": "d61bda1f13b129e62736cabdf286220b4a3325defd694215dfc51717db409bab"
+  },
+  {
+   "evidence_id": "ev-d77881d08f",
+   "accession": "0001683168-26-003791",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316826003791/cardiff_i10q-033126.htm",
+   "filed": "2026-05-13",
+   "section": "10-Q table block 99",
+   "locator": "cardiff_i10q-033126.htm#block=99;char=34118",
+   "text": "Impact of correction of error | Three months ended March 31, 2025 (Unaudited) As previously reported Adjustments As restated | Net cash used in operating activities of continuing operations ( 1,628,728 1,137,308 ( 491,420 | Net cash provided by financing activities of continuing operations 1,437,301 ( 1,137,308 299,993",
+   "sha256": "d61bda1f13b129e62736cabdf286220b4a3325defd694215dfc51717db409bab"
+  },
+  {
+   "evidence_id": "ev-b8ea131ee5",
+   "accession": "0001683168-26-003791",
+   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316826003791/cardiff_i10q-033126.htm",
+   "filed": "2026-05-13",
+   "section": "10-Q text block 279",
+   "locator": "cardiff_i10q-033126.htm#block=279;char=103198",
+   "text": "Net loss . As a result of the cumulative effect of the factors described above, our net loss was $3,092,074 for the three months ended March 31, 2026, as compared to $450,777 for the three months ended March 31, 2025, an increase in loss of $2,641,297, or 585.94%. Liquidity and Capital Resources As of March 31, 2026, we had $683,507 in cash. To date, we have financed our operations primarily through revenue generated from operations, sales of securities, advances from stockholders and third-party and related party debt. We believe, based on our operating plan, that current working capital and current and expected additional financing should be sufficient to fund operations and satisfy our obligations as they come due for at least one year from the financial statement issuance date.",
+   "sha256": "d61bda1f13b129e62736cabdf286220b4a3325defd694215dfc51717db409bab"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 26215,
+  "output_tokens": 806,
+  "cost_usd": "0.02328825",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-54e9b40fc3",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-9bf7d178b1",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-d77881d08f",
+    "cycle": 2,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-b8ea131ee5",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001683168-25-006130",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001683168-26-003791",
+     "terms": [
+      "net income (loss)",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001683168-25-006130",
+     "terms": [
+      "correction of error",
+      "March 31, 2025",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001683168-26-003791",
+     "terms": [
+      "correction of error",
+      "March 31, 2025",
+      "net loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001683168-25-006130",
+       "document": "cardiff_8k.htm",
+       "block": 24
+      },
+      {
+       "accession": "0001683168-26-003791",
+       "document": "cardiff_i10q-033126.htm",
+       "block": 97
+      },
+      {
+       "accession": "0001683168-26-003791",
+       "document": "cardiff_i10q-033126.htm",
+       "block": 99
+      },
+      {
+       "accession": "0001683168-26-003791",
+       "document": "cardiff_i10q-033126.htm",
+       "block": 279
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.588,
+ "resumed": false
+}

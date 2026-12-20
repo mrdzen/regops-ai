@@ -1,0 +1,258 @@
+{
+ "case_id": "E94",
+ "run_id": "E94-6b7433ae8ad6",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E94:0001493152-24-043192->0001493152-25-005637",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "12541000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-24-043192",
+   "form": "10-Q",
+   "filed": "2024-10-31"
+  },
+  "revised": {
+   "value": "19727000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-25-005637",
+   "form": "10-Q/A",
+   "filed": "2025-02-10"
+  },
+  "delta": "7186000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-63706486ca",
+  "ev-412d0341c8"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the restatement cause: the company says warrants issued with common stock in private placements were incorrectly classified as equity rather than liability instruments measured at fair value, which changed \u201cgain on change in fair value of warrant liability,\u201d \u201closs on warrants,\u201d and therefore n",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The restated filing says the June 30, 2024 net income was misstated because warrants issued in private placements were incorrectly classified as equity rather than liability instruments measured at fair value, which affected gain/loss on warrant valuation and net income.",
+  "claims": [
+   {
+    "statement": "The amended filing states the June 30, 2024 interim financial statements should no longer be relied upon because misstatements were identified during later preparation and review.",
+    "evidence_ids": [
+     "ev-f3e29d30ba"
+    ],
+    "quote": null,
+    "rejected_quote": "On February 10, 2025, the audit committee of the board of directors of the Company, after discussion with the Company\u2019s management, concluded that the Company\u2019s unaudited condensed consolidated interim financial statements as of and for the three and six months ended June 30, 2024 included in the Quarterly Report on Form 10-Q as filed with the SEC on October 31, 2024 should no longer be relied upon due to the misstatements described below.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The filing says warrants issued with common stock during private placements were incorrectly classified as equity instruments, and they should have been liability instruments measured at fair value with changes recognized in earnings.",
+    "evidence_ids": [
+     "ev-be5f1e7c67"
+    ],
+    "quote": null,
+    "rejected_quote": "During the three and six months ended June 30, 2024, warrants issued with common stocks during private placements were incorrectly classified as equity instruments, while the warrants should be classified as liability instruments measured at fair value, with changes in fair value reported each period in earnings.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The restatement specifically says this error caused misstatements in gain on change in fair value of warrant liability, loss on warrants, and net income for the three and six months ended June 30, 2024.",
+    "evidence_ids": [
+     "ev-be5f1e7c67",
+     "ev-a75448cfc0"
+    ],
+    "quote": null,
+    "rejected_quote": "Such error has resulted in the misstatements of \u201cwarrant liability\u201d, \u201cadditional paid-in capital\u201d and \u201caccumulated deficit\u201d as of June 30, 2024, and the misstatements of \u201cgain on change in fair value of warrant liability\u201d, \u201closs on warrants\u201d, and \u201cnet income\u201d for the three and six months ended June 30, 2024.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The amended financial statements present the restated six-month net income for June 30, 2024 and show it on the face of the income statement.",
+    "evidence_ids": [
+     "ev-63706486ca"
+    ],
+    "quote": null,
+    "rejected_quote": "Six Months Ended | June 30, 2024 June 30, 2023 | (As Restated) (As Restated) | Revenues 12,032 1,158 21,452 2,939 | Cost of revenues 10,203 1,219 17,118 2,827 | Gross profit (loss) 1,829 ( 61 4,334 112 |",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [
+   "The filings disclose the accounting error category, but they do not isolate a single line-item-only causal explanation for the net income change beyond the warrant classification error."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-63706486ca",
+   "accession": "0001493152-25-005637",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879848/000149315225005637/form10-qa.htm",
+   "filed": "2025-02-10",
+   "section": "10-Q/A table block 31",
+   "locator": "form10-qa.htm#block=31;char=6922",
+   "text": "Three Months Ended Six Months Ended | June 30, 2024 June 30, 2023 June 30, 2024 June 30, 2023 | (As Restated) (As Restated) | Revenues 12,032 1,158 21,452 2,939 | Cost of revenues 10,203 1,219 17,118 2,827 | Gross profit (loss) 1,829 ( 61 4,334 112 | Operating expenses: | Selling, general and administrative 8,929 3,100 17,578 6,946 | Impairment of goodwill - - 4,271 - | Operating loss ( 7,100 ( 3,161 ( 17,515 ( 6,834 | Other income (expense): | Interest expense, net ( 642 ( 2 ( 3,337 ( 1 | Gain on sales-type leases - - - 99 | Loss on warrants issued during private placement - - ( 7,432 - | Gain on change in fair value of warrant liability 5,211 - 14,618 - | Change in fair value of derivative liability 647 - 589 - | (Reversal of) Bargain purchase gain ( 836 - 32,072 - | Others ( 2 8 - 803 | Total other income, net 4,378 6 36,510 901 | (Loss) income before income taxes ( 2,722 ( 3,155 18,995 ( 5,933 | Income tax benefits (expenses) 5,675 ( 22 732 ( 22 | Net income (loss) 2,953 ( 3,177 19,727 ( 5,955 | Earnings (loss) per share of common stock: | Basic 0.08 ( 0.15 0.60 ( 0.28 | Diluted 0.06 ( 0.15 0.52 ( 0.28 | Weighted average shares outstanding | Basic 34,821,273 21,261,704 32,638,754 21,038,874 | Diluted 39,064,787 21,261,704 36,882,268 21,038,874",
+   "sha256": "c0833043603a454514ec2c7f93578578265aaeddcef5d9606c9d2841a1b147da"
+  },
+  {
+   "evidence_id": "ev-412d0341c8",
+   "accession": "0001493152-25-005637",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879848/000149315225005637/form10-qa.htm",
+   "filed": "2025-02-10",
+   "section": "10-Q/A table block 185",
+   "locator": "form10-qa.htm#block=185;char=68289",
+   "text": "Three Months Ended Six Months Ended | June 30, 2024 June 30, 2023 June 30, 2024 June 30, 2023 | (As Restated) (As Restated) | Basic earnings (loss): | Net (loss) income 2,953 ( 3,177 19,727 ( 5,955 | Diluted earnings (loss): | Net income (loss) 2,953 ( 3,177 19,727 ( 5,955 | Chang in fair value of derivative liability ( 647 \u2014 ( 590 \u2014 | Interest expense from Convertible Notes 112 \u2014 215 \u2014 | Adjusted net (loss) income 2,418 ( 3,177 19,352 ( 5,955 | Weighted average number of shares-basic 34,821,273 21,261,704 32,638,754 21,038,874 | Potentially dilutive shares 4,243,514 \u2014 4,243,514 \u2014 | Weighted average number of shares-Diluted 39,064,787 21,261,704 36,882,268 21,038,874 | Earnings per share | Basic 0.08 ( 0.15 0.60 ( 0.28 | Diluted 0.06 ( 0.15 0.52 ( 0.28",
+   "sha256": "c0833043603a454514ec2c7f93578578265aaeddcef5d9606c9d2841a1b147da"
+  },
+  {
+   "evidence_id": "ev-a75448cfc0",
+   "accession": "0001493152-25-005637",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879848/000149315225005637/form10-qa.htm",
+   "filed": "2025-02-10",
+   "section": "10-Q/A text block 16",
+   "locator": "form10-qa.htm#block=16;char=3373",
+   "text": "Such error has resulted in the misstatements of \u201cwarrant liability\u201d, \u201cadditional paid-in capital\u201d and \u201caccumulated deficit\u201d as of June 30, 2024, and the misstatements of \u201cgain on change in fair value of warrant liability\u201d, \u201closs on warrants\u201d, and \u201cnet income\u201d for the three and six months ended June 30, 2024. Adjustments have been made to the statements of operations as well as the balance sheet, statement of changes in stockholders\u2019 equity and statement of cash flows. The amount recorded reflects warrants as liability instruments measured at fair value and resulted in increase in other income, increase in warrant liability, and a reduction to additional paid-in capital.",
+   "sha256": "c0833043603a454514ec2c7f93578578265aaeddcef5d9606c9d2841a1b147da"
+  },
+  {
+   "evidence_id": "ev-be5f1e7c67",
+   "accession": "0001493152-25-005637",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879848/000149315225005637/form10-qa.htm",
+   "filed": "2025-02-10",
+   "section": "10-Q/A text block 54",
+   "locator": "form10-qa.htm#block=54;char=13188",
+   "text": "During the three and six months ended June 30, 2024, warrants issued with common stocks during private placements were incorrectly classified as equity instruments, while the warrants should be classified as liability instruments measured at fair value, with changes in fair value reported each period in earnings. Such error has resulted in the misstatements of \u201cwarrant liability\u201d, \u201cadditional paid-in capital\u201d and \u201caccumulated deficit\u201d as of June 30, 2024, and the misstatements of \u201cgain on change in fair value of warrant liability\u201d, \u201closs on warrants\u201d, and \u201cnet income\u201d for the three and six months ended June 30, 2024. Adjustments have been made to the statements of operations as well as the balance sheet, statement of changes in stockholders\u2019 equity and statement of cash flows.",
+   "sha256": "c0833043603a454514ec2c7f93578578265aaeddcef5d9606c9d2841a1b147da"
+  },
+  {
+   "evidence_id": "ev-f3e29d30ba",
+   "accession": "0001493152-25-005637",
+   "url": "https://www.sec.gov/Archives/edgar/data/1879848/000149315225005637/form10-qa.htm",
+   "filed": "2025-02-10",
+   "section": "10-Q/A text block 53",
+   "locator": "form10-qa.htm#block=53;char=12407",
+   "text": "(b) Restatement to Previously Reported Financial Statements On February 10, 2025, the audit committee of the board of directors of the Company, after discussion with the Company\u2019s management, concluded that the Company\u2019s unaudited condensed consolidated interim financial statements as of and for the three and six months ended June 30, 2024 included in the Quarterly Report on Form 10-Q as filed with the SEC on October 31, 2024 should no longer be relied upon due to the misstatements described below. During the preparation of the Company\u2019s consolidated interim financial statements for the quarter ended September 30, 2024, management identified the following misstatements to the Company\u2019s financial statements for as of and for the three and six months ended June 30, 2024:",
+   "sha256": "c0833043603a454514ec2c7f93578578265aaeddcef5d9606c9d2841a1b147da"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 5,
+  "sec_requests": 0,
+  "input_tokens": 30905,
+  "output_tokens": 1060,
+  "cost_usd": "0.02794875",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-f3e29d30ba",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "get_financial_facts",
+    "args": {
+     "accession": "0001493152-25-005637"
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-005637",
+     "terms": [
+      "Net income (loss)",
+      "As restated",
+      "June 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-005637",
+     "terms": [
+      "restated",
+      "Net income",
+      "warrant liability"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-005637",
+     "terms": [
+      "error",
+      "misstatements",
+      "June 30, 2024"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001493152-25-005637",
+       "document": "form10-qa.htm",
+       "block": 16
+      },
+      {
+       "accession": "0001493152-25-005637",
+       "document": "form10-qa.htm",
+       "block": 53
+      },
+      {
+       "accession": "0001493152-25-005637",
+       "document": "form10-qa.htm",
+       "block": 54
+      },
+      {
+       "accession": "0001493152-25-005637",
+       "document": "form10-qa.htm",
+       "block": 60
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.515,
+ "resumed": false
+}

@@ -1,0 +1,295 @@
+{
+ "case_id": "E84",
+ "run_id": "E84-88899ca16171",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E84:0001140361-24-046511->0001140361-25-042313",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-24-046511",
+   "form": "10-Q",
+   "filed": "2024-11-13"
+  },
+  "revised": {
+   "value": "-3970781",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001140361-25-042313",
+   "form": "10-Q",
+   "filed": "2025-11-14"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "possible XBRL tagging error in a compared filing, so the value may not be the requested line: nci_unverifiable: noncontrolling interest is -3970781 but ProfitLoss is not tagged, so NetIncomeLoss -3970781 cannot be checked against the group total"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found evidence of a restatement affecting net income, but not a passage that directly restates the specific 2024 nine-month net income line to a new value. The clearest relevant evidence is the March 31, 2025 8-K stating the restatement will increase previously reported net income, and the later 1",
+ "cause": {
+  "label": "quoted",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The later filing indicates the 2024 quarterly financial statements were subject to a restatement, so a correction may reflect reissued comparative amounts rather than a new economic change.",
+    "evidence_ids": [
+     "ev-328d2a47dd",
+     "ev-a2bdf6256d",
+     "ev-1e764175d3"
+    ],
+    "quote": "This restatement is expected to result in an increase to previously reported revenues and net income for all periods since 2021. The Company will disclose in its Annual Report on Form 10-K for the year ended December 31, 2024",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 filing presents the nine-month 2024 net loss amount in a comparative table, but the evidence does not disclose any specific reason for a change to the net income (loss) line itself between the two accession numbers.",
+    "evidence_ids": [
+     "ev-e24c986e37",
+     "ev-42f4325dd9",
+     "ev-83ed7e9a72"
+    ],
+    "quote": "For the Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,052,289 ( 3,970,781 | Adjustments to reconcile net loss to net cash used in operating activities:",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A direct note or reconciliation explaining why the 2025 filing would change the 2024 nine-month net income (loss) line specifically.",
+   "A restated comparative statement showing the revised 2024 nine-month net income (loss) amount in the 2025 filing."
+  ],
+  "model_limitations": [
+   "The supplied evidence shows a restatement announcement and comparative financial tables, but no explicit disclosure tying the identified line item change to a specific accounting adjustment."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e24c986e37",
+   "accession": "0001140361-24-046511",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036124046511/ef20034538_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 19",
+   "locator": "ef20034538_10q.htm#block=19;char=2934",
+   "text": "For the Nine Months Ended September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net (loss) income ( 3,970,781 9,717,744 | Less: Income from discontinued operations \u2014 7,603,300 | (Loss) Income from continuing operations ( 3,970,781 2,114,444 | Adjustments to reconcile net (loss) income to net cash used in operating activities: | Depreciation and amortization 23,405 64,285 | Amortization on right of use asset 16,296 16,750 | Amortization of debt issuance costs 3,999 3,999 | Amortization of discount - proceeds from sale of discontinued operations ( 20,712 ( 341,205 | Accrued interest on convertible notes 583,685 626,549 | Accretion of discounts on marketable securities ( 1,876,074 ( 1,318,083 | Gain on sale of investment ( 80,694 ( 5,805,858 | Gain on debt redemption ( 137,356 ( 111,151 | Allowance for credit losses 225,000 \u2014 | Stock-based compensation expense 4,873,593 4,920,572 | Change in fair value of warrant liability ( 563 ( 4,088 | Change in operating assets and liabilities: | Accounts receivable ( 1,198,651 ( 1,109,505 | Contract assets 251,681 983,499 | Prepaid expenses 379,453 ( 34,542 | Lease liabilities ( 27,505 ( 16,750 | Deposits and other assets 1,098,673 57,767 | Accounts payable 682,239 ( 56,313 | Accrued expenses ( 1,634,149 1,224,648 | Deferred revenues ( 169,832 172,332 | Other liabilities ( 488,791 \u2014 | Net cash (used in) provided by operating activities - continuing operations ( 1,467,084 1,387,350 | Net cash used in operating activities - disc",
+   "sha256": "3ad03bb78c364827bd0725b9af8134db9286d3e8be1e3cdb43ab54c08595808f"
+  },
+  {
+   "evidence_id": "ev-328d2a47dd",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 14",
+   "locator": "ef20046685_form8k.htm#block=14;char=2925",
+   "text": "This restatement is expected to result in an increase to previously reported revenues and net income for all periods since 2021. The Company will disclose in its Annual Report on Form 10-K for the year ended December 31, 2024 (the \u201c2024 Form 10-K\u201d), the restated financial statements for each of the Non-Reliance Periods (the \u201cRestatements\u201d), and is currently working to complete the filing of the 2024 Form 10-K as soon as practicable. The Company\u2019s management and the Board have discussed the matters disclosed in this Current Report on Form 8-K pursuant to this Item 4.02 with Marcum LLP, the Company\u2019s independent registered public accounting firm.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-42f4325dd9",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 19",
+   "locator": "ef20054987_10q.htm#block=19;char=3439",
+   "text": "For the Nine Months Ended September 30, | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net loss ( 1,052,289 ( 3,970,781 | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation and amortization 155,586 23,405 | Amortization on right of use asset 17,463 16,296 | Amortization of debt issuance costs 3,555 3,999 | Amortization of discount - proceeds from sale of discontinued operations \u2014 ( 20,712 | Interest accrued on convertible notes 138,796 583,685 | Accretion of discounts on marketable securities ( 910,506 ( 1,876,074 | Gain on sale of investment \u2014 ( 80,694 | Gain on debt redemption \u2014 ( 137,356 | Provision for credit losses \u2014 225,000 | Stock-based compensation expense 2,672,104 4,873,593 | Change in fair value of warrant liability \u2014 ( 563 | Change in operating assets and liabilities: | Accounts receivable ( 1,453,486 ( 1,198,651 | Contract assets ( 158,010 251,681 | Prepaid expenses ( 305,308 379,453 | Lease liabilities ( 17,463 ( 27,505 | Deposits and other assets 801,552 1,098,673 | Accounts payable 1,131,674 682,239 | Accrued expenses ( 416,272 ( 1,634,149 | Deferred revenues ( 443,413 ( 169,832 | Other liabilities ( 500,000 ( 488,791 | Net cash used in operating activities ( 336,017 ( 1,467,084 | CASH FLOWS FROM INVESTING ACTIVITIES: | Purchase of marketable securities ( 73,977,822 ( 133,894,613 | Sale and maturity of marketable securities 81,816,000 131,417,076 | Proceeds from sale of investment \u2014 80,694 | Net cash from sale of ",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-a2bdf6256d",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 12",
+   "locator": "ef20046685_form8k.htm#block=12;char=1263",
+   "text": "On March 30, 2025, the Audit Committee (the \u201cAudit Committee\u201d) of the Board of Directors of the Company (the \u201cBoard\u201d), based on the recommendation of, and after consultation with, the Company\u2019s management and independent auditors, determined that the Company\u2019s previously issued unaudited and audited consolidated financial statements as of and for each of the quarterly and year to date periods in 2023 and the quarterly period ended September 30, 2024 (the \u201cNon-Reliance Periods\u201d) should no longer be relied upon. Similarly, any previously issued or filed reports, press releases, earnings releases, and investor presentations or other communications describing the Company\u2019s financial statements and other related financial information covering the Non-Reliance Periods should no longer be relied upon.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-1e764175d3",
+   "accession": "0001140361-25-011363",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125011363/ef20046685_form8k.htm",
+   "filed": "2025-03-31",
+   "section": "8-K text block 13",
+   "locator": "ef20046685_form8k.htm#block=13;char=2070",
+   "text": "During the course of the audit of the Company\u2019s 2024 financial statements, management of the Company, after discussion with its independent auditors, determined that under ASC 606 , Revenue from Contracts with Customers (\u201cASC 606\u201d), aggregate annual minimum payments for certain contracts should be recognized on a straight line basis over the life of the contract, as opposed to individually in the year in which the minimum fee applies under the terms of the contract. As a result, the Company will restate its previously reported financial statements for the periods that were affected. This restatement applied only to the technical application of ASC 606 to a limited number of contracts where the Company may earn variable fees based on customer sales over certain thresholds specified in the contract and had no impact on the Company\u2019s cash flows.",
+   "sha256": "20920bb7908dbefad16f2dd8a7dedc2797f33bbe3a1a115928af269f43283138"
+  },
+  {
+   "evidence_id": "ev-83ed7e9a72",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 32",
+   "locator": "ef20054987_10q.htm#block=32;char=13223",
+   "text": "During the measurement period, which extends no later than one year from the acquisition date, the Company may record certain adjustments to the carrying value of the assets acquired and liabilities assumed. After the measurement period, all adjustments are recorded in the condensed consolidated statements of operations as operating expenses or income. Acquisition-related expenses are recognized separately from the business combinations and are expensed as incurred. Revenue Recognition The Company recognizes revenue in accordance with FASB Topic 606, Revenue from Contracts with Customers (\u201cASC 606\u201d). Under ASC 606, the Company recognizes revenue when (or as) customers obtain control of promised goods or services, in an amount that reflects the consideration which is expected to be received in exchange for those goods or services.",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  },
+  {
+   "evidence_id": "ev-10b53e08db",
+   "accession": "0001140361-25-042313",
+   "url": "https://www.sec.gov/Archives/edgar/data/1829280/000114036125042313/ef20054987_10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 77",
+   "locator": "ef20054987_10q.htm#block=77;char=42686",
+   "text": "Three Months Ended September 30, 2024 Nine Months Ended September 30, 2024 | Revenues 5,969,736 17,769,761 | Net loss ( 2,526,025 ( 9,176,108 | Basic and diluted net loss per share \u2013 on a pro forma basis ( 0.13 ( 0.30",
+   "sha256": "9321319f0832504d18e07a0951e59aaeb86f9924cfa4aecfdd721be3d18f1020"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 7,
+  "sec_requests": 1,
+  "input_tokens": 44628,
+  "output_tokens": 943,
+  "cost_usd": "0.03771450",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-10b53e08db",
+    "cycle": 4,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-011363",
+     "document": "ef20046685_form8k.htm",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "terms": [
+      "net income",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "restated",
+      "net loss",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "as restated",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "September 30, 2024",
+      "correction",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001140361-25-042313",
+     "document": "ef20054987_10q.htm",
+     "terms": [
+      "restated financial statements",
+      "net loss",
+      "2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001140361-25-042313",
+       "document": "ef20054987_10q.htm",
+       "block": 17
+      },
+      {
+       "accession": "0001140361-25-042313",
+       "document": "ef20054987_10q.htm",
+       "block": 77
+      },
+      {
+       "accession": "0001140361-25-011363",
+       "document": "ef20046685_form8k.htm",
+       "block": 14
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.154,
+ "resumed": false
+}

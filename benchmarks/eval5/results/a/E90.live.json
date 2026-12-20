@@ -1,0 +1,919 @@
+{
+ "report": {
+  "case_id": "E90",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:34:33+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E90:0001849820-24-000264->0001849820-25-000106",
+  "confirming_evidence_ids": [
+   "ev-00784f24db"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E90:0001849820-24-000264->0001849820-25-000106",
+   "case_id": "E90",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001849820",
+    "entity": "NAUTICUS ROBOTICS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-16316664",
+    "raw_value": "-16316664",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001849820-24-000264",
+     "form": "10-Q",
+     "filed": "2024-11-12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982024000264/kitt-20240930_htm.xml",
+     "locator": "xbrl:kitt-20240930_htm.xml#f-173",
+     "sha256": "36168ef0ec92713649a802af206cfcde930c833c465f107a6748163e23ee36b4",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001849820",
+    "entity": "NAUTICUS ROBOTICS, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-50366134",
+    "raw_value": "-50366134",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001849820-25-000106",
+     "form": "10-Q/A",
+     "filed": "2025-04-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930_htm.xml",
+     "locator": "xbrl:kitt-20240930_htm.xml#f-205",
+     "sha256": "46b3426b639ad0d3f8541c1576c4f0012910c4301f44af29688d12c473935023",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-34049470",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001849820-25-000106"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001849820",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-16316664",
+   "raw_value": "-16316664",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-24-000264",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001849820.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001849820-24-000264:None",
+    "sha256": "3ea4e81f8f989d5f3f46488f090a18f56104f7c32c849e713ef9cb909bc87b15",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000106",
+    "form": "10-Q/A",
+    "filed": "2025-04-15",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001849820.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001849820-25-000106:None",
+    "sha256": "3ea4e81f8f989d5f3f46488f090a18f56104f7c32c849e713ef9cb909bc87b15",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000278",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001849820.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001849820-25-000278:None",
+    "sha256": "3ea4e81f8f989d5f3f46488f090a18f56104f7c32c849e713ef9cb909bc87b15",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16316664",
+   "raw_value": "-16316664",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-24-000264",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982024000264/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-173",
+    "sha256": "36168ef0ec92713649a802af206cfcde930c833c465f107a6748163e23ee36b4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-16316664",
+   "raw_value": "-16316664",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-24-000264",
+    "form": "10-Q",
+    "filed": "2024-11-12",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982024000264/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-291",
+    "sha256": "36168ef0ec92713649a802af206cfcde930c833c465f107a6748163e23ee36b4",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000106",
+    "form": "10-Q/A",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-205",
+    "sha256": "46b3426b639ad0d3f8541c1576c4f0012910c4301f44af29688d12c473935023",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000106",
+    "form": "10-Q/A",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-342",
+    "sha256": "46b3426b639ad0d3f8541c1576c4f0012910c4301f44af29688d12c473935023",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-16316664",
+   "raw_value": "-16316664",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001849820-25-000106",
+    "form": "10-Q/A",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-581[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "46b3426b639ad0d3f8541c1576c4f0012910c4301f44af29688d12c473935023",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-34049470",
+   "raw_value": "-34049470",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001849820-25-000106",
+    "form": "10-Q/A",
+    "filed": "2025-04-15",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930_htm.xml",
+    "locator": "xbrl:kitt-20240930_htm.xml#f-582[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "46b3426b639ad0d3f8541c1576c4f0012910c4301f44af29688d12c473935023",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000278",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000278/kitt-20250930_htm.xml",
+    "locator": "xbrl:kitt-20250930_htm.xml#f-352",
+    "sha256": "4ca940de1b20c7e1c6adcb83d30a4f79c28d63e79c86374e4d9979b966146172",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001849820",
+   "entity": "NAUTICUS ROBOTICS, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-50366134",
+   "raw_value": "-50366134",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001849820-25-000278",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000278/kitt-20250930_htm.xml",
+    "locator": "xbrl:kitt-20250930_htm.xml#f-214",
+    "sha256": "4ca940de1b20c7e1c6adcb83d30a4f79c28d63e79c86374e4d9979b966146172",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-16b0d0a1af",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 25",
+   "locator": "kitt-20240930.htm#block=25;char=8994",
+   "text": "Three months ended September 30, Nine months ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Revenue: | Service 370,187 1,593,854 1,336,249 5,542,249 | Service - related party - - - 500 | Total revenue 370,187 1,593,854 1,336,249 5,542,749 | Costs and expenses: | Cost of revenue (exclusive of items shown separately below) 2,648,019 2,651,380 7,617,368 7,484,249 | Depreciation 446,087 160,744 1,283,858 487,052 | Research and development - 275,154 63,534 984,882 | General and administrative 2,845,956 6,704,890 9,503,254 17,478,099 | Total costs and expenses 5,940,062 9,792,168 18,468,014 26,434,282 | Operating loss ( 5,569,875 ) ( 8,198,314 ) ( 17,131,765 ) ( 20,891,533 ) | Other (income) expense: | Other (income) expense, net 143,573 ( 133,311 ) 165,374 1,015,908 | Gain on lease termination - - ( 23,897 ) - | Foreign currency transaction loss 11,833 83,654 21,276 56,061 | Loss on extinguishment of debt - - 78,734,949 - | Loss on exchange of warrants - - - 590,266 | Change in fair value of warrant liabilities ( 615,505 ) 8,656,392 ( 13,347,829 ) ( 18,775,158 ) | Change in fair value of new convertible debentures ( 24,199,071 ) - ( 36,113,800 ) - | Interest expense, net 1,157,468 873,738 3,798,296 7,365,402 | Total other (income) expense, net ( 23,501,702 ) 9,480,473 33,234,369 ( 9,747,521 ) | Net income (loss) 17,931,827 ( 17,678,787 ) ( 50,366,134 ) ( 11,144,012 ) | Basic loss per share (As adjusted, see Note 17) 6.70 ( 15.46 ) ( 26.36 ) ( 9.92 ) | Di",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-eaa1fa78c9",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 196",
+   "locator": "kitt-20240930.htm#block=196;char=111885",
+   "text": "Three months ended September 30, Nine months ended September 30, | Change Change | 2024 2023 % 2024 2023 % | (As Restated) (As Restated) | Revenue | Service 370,187 1,593,854 (1,223,667) -77 % 1,336,249 5,542,249 (4,206,000) -76 % | Service - related party - - - - - 500 (500) -100 % | Total revenue 370,187 1,593,854 (1,223,667) -77 % 1,336,249 5,542,749 (4,206,500) -76 % | Costs and Expenses | Cost of revenue 2,648,019 2,651,380 (3,361) 0 % 7,617,368 7,484,249 133,119 2 % | Depreciation 446,087 160,744 285,343 178 % 1,283,858 487,052 796,806 164 % | Research and development - 275,154 (275,154) -100 % 63,534 984,882 (921,348) -94 % | General and administrative 2,845,956 6,704,890 (3,858,934) -58 % 9,503,254 17,478,099 (7,974,845) -46 % | Total costs and expenses 5,940,062 9,792,168 (3,852,106) -39 % 18,468,014 26,434,282 (7,966,268) -30 % | Operating loss (5,569,875) (8,198,314) (2,628,439) -32 % (17,131,765) (20,891,533) (3,759,768) -18 % | Other (income) expense: | Other (income) expense, net 143,573 (133,311) (276,884) -208 % 165,374 1,015,908 (850,534) -84 % | Gain on lease termination - - - 0 % (23,897) - (23,897) -100 % | Foreign currency transaction loss 11,833 83,654 (71,821) (86) % 21,276 56,061 (34,785) -62 % | Loss on extinguishment of debt - - - 0 % 78,734,949 - 78,734,949 100 % | Loss on exchange of warrants - - - - % - 590,266 (590,266) -100 % | Change in fair value of warrant liabilities (615,505) 8,656,392 (9,271,897) -107 % (13,347,829) (18,775,158) (5,427,329",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-9b553f8d9d",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 167",
+   "locator": "kitt-20240930.htm#block=167;char=94727",
+   "text": "Three months ended September 30, Nine months ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Numerator: | Net income (loss) for basic earnings per share 17,931,827 ( 17,678,787 ) ( 50,366,134 ) ( 11,144,012 ) | Adjustments to net income (loss) available to shareholders | Change in fair value of SPA warrant liabilities ( 374,796 ) - - - | New convertible debentures interest and change in fair value ( 24,199,071 ) - - - | Convertible secured debentures interest and amortization 1,151,356 - - - | Adjusted net loss for diluted earnings per share ( 5,490,684 ) ( 17,678,787 ) ( 50,366,134 ) ( 11,144,012 ) | Denominator: | Weighted average shares used to compute basic EPS 2,676,003 1,143,198 1,910,761 1,123,695 | Dilutive effect of: | Restricted and performance stock units 1,197 | SPA Warrants 106,530 \u2014 | Convertible debt 12,505,433 - | Weighted average shares used to compute diluted EPS 15,289,163 1,143,198 1,910,761 1,123,695 | Basic earnings (loss) per share 6.70 ( 15.46 ) ( 26.36 ) ( 9.92 ) | Diluted loss per share ( 0.36 ) ( 15.46 ) ( 26.36 ) ( 9.92 ) | Anti-dilutive securities excluded from shares outstanding: | Stock options 25,023 85,683 25,023 85,683 | Restricted and performance stock units 333,168 66,989 333,178 66,989 | Warrants 438,889 530,808 545,419 530,808 | Earnout shares 208,333 208,333 208,333 208,333 | Convertible debt - 134,882 12,505,433 134,882 | Total 1,005,413 1,026,695 13,617,386 1,026,695",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-651adcbd77",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 27",
+   "locator": "kitt-20240930.htm#block=27;char=9199",
+   "text": "Three months ended September 30, Nine months ended September 30, | 2024 2023 2024 2023 | (As Restated) (As Restated) | Net income (loss) 17,931,827 ( 17,678,787 ) ( 50,366,134 ) ( 11,144,012 ) | Other comprehensive loss: | Foreign currency translation adjustment ( 26,983 ) - ( 26,983 ) - | Comprehensive income (loss) 17,904,844 ( 17,678,787 ) ( 50,393,117 ) ( 11,144,012 )",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-0b4c4d692d",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 33",
+   "locator": "kitt-20240930.htm#block=33;char=9537",
+   "text": "Nine months ended September 30, | 2024 2023 | (As Restated) | Cash flows from operating activities: | Net loss ( 50,366,134 ) ( 11,144,012 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 1,283,858 487,052 | Amortization of debt discount 401,610 2,924,820 | Amortization of debt issuance cost 486,758 - | Capitalized paid-in-kind (PIK) interest 833,119 - | Accretion of RCB Equities #1, LLC exit fee 73,058 3,183 | Stock-based compensation 1,872,504 3,995,020 | Loss on exchange of warrants - 590,266 | Change in fair value of warrant liabilities ( 13,347,829 ) ( 18,775,158 ) | Change in fair value of new convertible debentures ( 36,113,800 ) - | Loss on extinguishment of debt 78,734,949 - | Non-cash lease expense 314,859 332,787 | Gain on disposal of assets ( 1,695 ) - | Write off of property and equipment 32,636 - | Gain on lease termination ( 23,897 ) - | Settlement of liquidated damages with common stock - 3,685,629 | Gain on short-term investments - ( 40,737 ) | Interest expense assumed into Convertible Senior Secured Term Loan - 378,116 | Changes in operating assets and liabilities: | Accounts receivable ( 185,298 ) 625,034 | Inventories ( 30,712 ) ( 7,293,478 ) | Contract assets - 547,183 | Other assets 1,542,915 ( 206,702 ) | Accounts payable and accrued liabilities ( 4,256,864 ) 7,470,351 | Contract liabilities ( 2,070,095 ) 152,000 | Operating lease liabilities ( 203,486 ) ( 357,985 ) | Other liabilities 895,117 - | Net cash u",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-00784f24db",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 29",
+   "locator": "kitt-20240930.htm#block=29;char=9327",
+   "text": "Common Stock Additional Paid-in Capital Accumulated Other Comprehensive Loss Accumulated Deficit Total Stockholders\u2019 Equity Deficit | Shares Amount | (As adjusted, see Note 12) | Balance at June 30, 2024 4,131,426 413 95,639,166 - ( 187,089,664 ) ( 91,450,085 ) | Foreign currency translation adjustment - - - ( 26,983 ) - ( 26,983 ) | Stock-based compensation - - 532,539 - - 532,539 | Reverse stock split round up 133,975 13 ( 13 ) - - - | Vesting of RSUs 8,707 1 ( 1 ) - - - | Exercise of warrants 38,230 4 184,090 - - 184,094 | Conversion of convertible secured debentures (as restated) 1,322,604 132 6,279,495 - - 6,279,627 | Net income (as restated) - - - - 17,931,827 17,931,827 | Balance at September 30, 2024 (as restated) 5,634,942 563 102,635,276 ( 26,983 ) ( 169,157,837 ) ( 66,548,981 ) | Balance at June 30, 2023 1,330,396 133 71,890,449 - ( 61,570,327 ) 10,320,255 | Stock-based compensation - - 917,993 - - 917,993 | Settlement of liquidated damages 52,502 5 3,685,624 - - 3,685,629 | Exercise of stock options 1,351 - 78,596 - - 78,596 | Vesting of RSUs 703 - - - - - | Net loss - - - - ( 17,678,787 ) ( 17,678,787 ) | Balance at September 30, 2023 1,384,952 138 76,572,662 - ( 79,249,114 ) ( 2,676,314 )",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-6c387ba838",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A table block 31",
+   "locator": "kitt-20240930.htm#block=31;char=9341",
+   "text": "Common Stock Additional Paid-in Capital Accumulated Other Comprehensive Loss Accumulated Deficit Total Stockholders\u2019 Equity Deficit | Shares Amount | (As adjusted, see Note 12) | Balance at December 31, 2023 1,389,884 139 77,004,714 - ( 118,791,703 ) ( 41,786,850 ) | Foreign currency translation adjustment - - - ( 26,983 ) - ( 26,983 ) | Stock-based compensation - - 1,872,504 - - 1,872,504 | Reverse stock split round up 133,975 13 ( 13 ) - - - | Vesting of RSUs 99,294 10 ( 10 ) - - - | Exercise of warrants 653,819 65 4,635,191 - - 4,635,256 | Conversion of convertible secured debentures (as restated) 1,951,546 195 9,765,077 - - 9,765,272 | At the Market (ATM) share offering 1,406,424 141 9,357,813 - - 9,357,954 | Net loss (as restated) - - - - ( 50,366,134 ) ( 50,366,134 ) | Balance at September 30, 2024 (as restated) 5,634,942 563 102,635,276 ( 26,983 ) ( 169,157,837 ) ( 66,548,981 ) | Balance at December 31, 2022 1,312,521 131 68,132,790 - ( 68,105,102 ) 27,819 | Stock-based compensation - - 3,995,020 - - 3,995,020 | Settlement of liquidated damages 52,502 5 3,685,624 - - 3,685,629 | Exercise of stock options 6,329 1 421,174 - - 421,175 | Vesting of RSUs 8,997 1 ( 1 ) - - - | Exercise of warrants 4,603 - 338,055 - - 338,055 | Net loss - - - - ( 11,144,012 ) ( 11,144,012 ) | Balance at September 30, 2023 1,384,952 138 76,572,662 - ( 79,249,114 ) ( 2,676,314 )",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-497ff13ce7",
+   "accession": "0001849820-25-000106",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000106/kitt-20240930.htm",
+   "filed": "2025-04-15",
+   "section": "10-Q/A text block 39",
+   "locator": "kitt-20240930.htm#block=39;char=11904",
+   "text": "Restatement of Previously Issued Financial Statements In connection with the Company's audit of the condensed consolidated financial statements, the Company's management identified the following misstatements in the Company's previously reported interim financial statements included in the Company's original report: \u2022 Correction of an error in accounting for a debt transaction that occurred in Q1 2024. The transaction was incorrectly treated like a modification rather than an extinguishment. Impact of the Restatement The restatement has resulted in the following adjustments:",
+   "sha256": "4209410bb9bce9339fedc02f79f06d6285462eb8bd2fd3e1dc61b03024dead99"
+  },
+  {
+   "evidence_id": "ev-29902cbc7b",
+   "accession": "0001849820-24-000264",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982024000264/kitt-20240930.htm",
+   "filed": "2024-11-12",
+   "section": "10-Q table block 29",
+   "locator": "kitt-20240930.htm#block=29;char=6536",
+   "text": "Nine months ended September 30, | 2024 2023 | Cash flows from operating activities: | Net loss ( 16,316,664 ) ( 11,144,012 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 1,283,858 487,052 | Amortization of debt discount 5,694,378 2,924,820 | Amortization of debt issuance cost 486,758 - | Capitalized paid-in-kind (PIK) interest 927,485 - | Accretion of RCB Equities #1, LLC exit fee 73,058 3,183 | Stock-based compensation 1,872,504 3,995,020 | Loss on exchange of warrants - 590,266 | Change in fair value of warrant liabilities ( 13,347,829 ) ( 18,775,158 ) | Non-cash impact of lease accounting 314,859 332,787 | Gain on disposal of assets ( 1,695 ) - | Write off of property and equipment 32,636 - | Gain on lease termination ( 23,897 ) - | Settlement of liquidated damages with common stock - 3,685,629 | Gain on short-term investments - ( 40,737 ) | Interest expense assumed into Convertible Senior Secured Term Loan - 378,116 | Changes in operating assets and liabilities: | Accounts receivable ( 185,298 ) 625,034 | Inventories ( 30,714 ) ( 7,293,478 ) | Contract assets - 547,183 | Other assets 1,542,915 ( 206,702 ) | Accounts payable and accrued liabilities ( 1,072,317 ) 7,470,351 | Contract liabilities ( 2,070,095 ) 152,000 | Operating lease liabilities ( 203,486 ) ( 357,985 ) | Other liabilities 895,117 - | Net cash used in operating activities ( 20,128,427 ) ( 16,626,631 ) | Cash flows from investing activities: | Capital expenditu",
+   "sha256": "cbec292addd460acf7c6209432ce23470cea4cc81792161295cf7170f8bd987c"
+  },
+  {
+   "evidence_id": "ev-25e009d2ff",
+   "accession": "0001849820-25-000278",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000278/kitt-20250930.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 28",
+   "locator": "kitt-20250930.htm#block=28;char=6407",
+   "text": "Nine months ended September 30, | 2025 2024 | Cash flows from operating activities: | Net loss ( 21,661,311 ) ( 50,366,134 ) | Adjustments to reconcile net loss to net cash used in operating activities: | Depreciation 1,645,759 1,283,858 | Accretion of debt discount 30,076 401,610 | Amortization of debt issuance cost 530,645 486,758 | Capitalized paid-in-kind (PIK) interest 514,756 833,119 | Accretion of RCB Equities #1, LLC exit fee 73,418 73,058 | Stock-based compensation 968,240 1,872,504 | Change in fair value of warrant liabilities ( 145,738 ) ( 13,347,829 ) | Change in fair value of November 2024 Debentures 128,122 - | Change in fair value of New Convertible Debentures - ( 36,113,800 ) | Loss on extinguishment of debt - 78,734,949 | Non-cash lease expense 294,324 314,859 | Gain on disposal of assets - ( 1,695 ) | Write-off of property and equipment - 32,636 | Gain on lease termination - ( 23,897 ) | Changes in operating assets and liabilities: | Accounts receivable ( 1,003,549 ) ( 185,298 ) | Inventories 41,146 ( 30,712 ) | Other assets 307,486 1,542,915 | Accounts payable and accrued liabilities ( 342,258 ) ( 4,256,864 ) | Contract liabilities ( 2,786 ) ( 2,070,095 ) | Operating lease liabilities ( 322,265 ) ( 203,486 ) | Other liabilities - 895,117 | Net cash used in operating activities ( 18,943,935 ) ( 20,128,427 ) | Cash flows from investing activities: | Capital expenditures ( 48,358 ) ( 466,712 ) | Acquisition of business, net of cash acquired ( 3,871,992 ) - | P",
+   "sha256": "025d65884aefca4dbe680591143e2f26409d764941964be9df80bffadc03e453"
+  },
+  {
+   "evidence_id": "ev-c14225aabe",
+   "accession": "0001849820-25-000278",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000278/kitt-20250930.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 242",
+   "locator": "kitt-20250930.htm#block=242;char=148618",
+   "text": "Incorporated by Reference | Exhibit Description Schedule/ Form File Number Exhibits Filing Date | 3.1 Second Amended and Restated Certificate of Incorporation of Nauticus Robotics, Inc. Form 8-K 001-40611 3.1 September 15, 2022 | 3.2 Certificate of Amendment to the Second Amended and Restated Certificate of Incorporation of Nauticus Robotics, Inc. Form 8-K 001-40611 3.2 July 18, 2024 | 3.3 Certificate of Designations of Rights and Preferences of Series A Convertible Preferred Stock of Nauticus Robotics, Inc. Form 8-K 001-40611 3.3 December 27, 2024 | 3.4 Amended and Restated Bylaws of Nauticus Robotics, Inc (as of May 11, 2023). Form 8-K 001-40611 3.4 May 15, 2023 | 3.5 Certificate of Amendment to the Second Amended and Restated Certificate of Incorporation of Nauticus Robotics, Inc. Form 8-K 001-40611 3.5 August 15, 2025 | 3.6 Certificate of Amendment to the Second Amended and Restated Certificate of Incorporation of Nauticus Robotics, Inc . Form 8-K 001-40611 3.6 September 2, 2025 | 3.7 Certificate of Designations of Rights and Preferences of Series B Convertible Preferred Stock of Nauticus Robotics, Inc. Form 8-K 001-40611 3.7 August 7, 2025 | 3.8 Amendment No. 1 to the Amended and Restated By-laws of Nauticus Robotics, Inc. Form 8-K 001-40611 3.8 August 19, 2025 | 10.1 S ecurities Purchase Agreement dated August 6, 2025 by and among Nauticus Robotics, Inc. and each investor listed therein Form 8-K 001-40611 10.1 August 7, 2025 | 10.2 Equity Purchase Facility Agreement, da",
+   "sha256": "025d65884aefca4dbe680591143e2f26409d764941964be9df80bffadc03e453"
+  },
+  {
+   "evidence_id": "ev-66115bb0a3",
+   "accession": "0001849820-25-000067",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982025000067/kitt-20250313.htm",
+   "filed": "2025-03-19",
+   "section": "8-K table block 15",
+   "locator": "kitt-20250313.htm#block=15;char=4959",
+   "text": "Previously Reported | Q4 2023 Q1 2024 Q2 2024 Q3 2024 Q4 2024 | Debenture Value 36,530,320 36,530,320 34,336,089 30,911,089 \u2014 | Debt Discount (16,593,357) (15,443,684) (13,457,428) (11,005,493) \u2014 | As Restated | Q4 2023 Q1 2024 Q2 2024 Q3 2024 Q4 2024 | Original Debenture Value $36,530,320 \u2014 \u2014 \u2014 \u2014 | New Debenture Value * \u2014 [Fair Value] [Fair Value] [Fair Value] \u2014 | Debt Discount $(16,593,357) \u2014 \u2014 \u2014 \u2014",
+   "sha256": "8b3f08da97df0f8a45127c8912e820a678a05717dce3e62e8f557e2652062708"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001849820-24-000264 10-Q 2024-11-12",
+      "0001849820-25-000108 10-K 2025-04-15",
+      "0001849820-25-000106 10-Q/A 2025-04-15",
+      "0001849820-25-000128 10-Q 2025-05-14",
+      "0001849820-25-000211 10-Q 2025-08-11",
+      "0001849820-25-000278 10-Q 2025-11-14",
+      "0001849820-26-000051 10-K 2026-04-15",
+      "0001849820-26-000070 10-K/A 2026-04-21"
+     ],
+     "excluded_count": 21,
+     "excluded_sample": [
+      [
+       "0001849820-26-000174",
+       "10-Q",
+       "2026-11-16",
+       "filed after as_of"
+      ],
+      [
+       "0001849820-26-000125",
+       "10-Q",
+       "2026-08-12",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001849820-24-000264",
+     "10-Q",
+     "2024-11-12",
+     "source of compared fact"
+    ],
+    [
+     "0001849820-25-000067",
+     "8-K",
+     "2025-03-19",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001849820-25-000106",
+     "10-Q/A",
+     "2025-04-15",
+     "source of compared fact"
+    ],
+    [
+     "0001849820-25-000278",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-16b0d0a1af",
+     "score": 24,
+     "accession": "0001849820-25-000106",
+     "block": 25,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-eaa1fa78c9",
+     "score": 18,
+     "accession": "0001849820-25-000106",
+     "block": 196,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9b553f8d9d",
+     "score": 17,
+     "accession": "0001849820-25-000106",
+     "block": 167,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-651adcbd77",
+     "score": 12,
+     "accession": "0001849820-25-000106",
+     "block": 27,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-0b4c4d692d",
+     "score": 10,
+     "accession": "0001849820-25-000106",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-00784f24db",
+     "score": 9,
+     "accession": "0001849820-25-000106",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6c387ba838",
+     "score": 9,
+     "accession": "0001849820-25-000106",
+     "block": 31,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-497ff13ce7",
+     "score": 8,
+     "accession": "0001849820-25-000106",
+     "block": 39,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-29902cbc7b",
+     "score": 7,
+     "accession": "0001849820-24-000264",
+     "block": 29,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-25e009d2ff",
+     "score": 7,
+     "accession": "0001849820-25-000278",
+     "block": 28,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c14225aabe",
+     "score": 6,
+     "accession": "0001849820-25-000278",
+     "block": 242,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-66115bb0a3",
+     "score": 5,
+     "accession": "0001849820-25-000067",
+     "block": 15,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E90": 17
+  },
+  "total": 1992
+ },
+ "sec_requests_this_run": {
+  "network": 17,
+  "cache_hit": 5
+ }
+}

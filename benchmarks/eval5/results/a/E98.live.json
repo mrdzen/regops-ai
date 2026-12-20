@@ -1,0 +1,1031 @@
+{
+ "report": {
+  "case_id": "E98",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:35:45+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E98:0001410578-24-002034->0001104659-25-112722",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "values differ but no retrieved disclosure names this line, period and a correction"
+  ]
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E98:0001410578-24-002034->0001104659-25-112722",
+   "case_id": "E98",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001509223",
+    "entity": "Moatable,\u00a0Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-1476000",
+    "raw_value": "-1476000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001410578-24-002034",
+     "form": "10-Q",
+     "filed": "2024-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q_htm.xml",
+     "locator": "xbrl:mtbl-20240930x10q_htm.xml#Tc_SVGnjgOu9k2PyVHdq7-dCQ_31_12",
+     "sha256": "88245c242fe9702a93690d6e5fdb35c8276e555b7a2309fdb4c4627a55e9cdbb",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001509223",
+    "entity": "Moatable,\u00a0Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-2411000",
+    "raw_value": "-2411000",
+    "scale": 0,
+    "decimals": -3,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001104659-25-112722",
+     "form": "10-Q",
+     "filed": "2025-11-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+     "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_NDBm--Cx-kGaQncj2beAjA_30_9",
+     "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "-935000",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": "0001104659-25-112722"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001509223",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1476000",
+   "raw_value": "-1476000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002034",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001509223.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001410578-24-002034:None",
+    "sha256": "9496755e2af01cf4b1f73bacd2a46da448725503fdad6f9507048cc7819fc1b8",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2411000",
+   "raw_value": "-2411000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001509223.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001104659-25-112722:None",
+    "sha256": "9496755e2af01cf4b1f73bacd2a46da448725503fdad6f9507048cc7819fc1b8",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-1518000",
+   "raw_value": "-1518000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002034",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001509223.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001410578-24-002034:None",
+    "sha256": "9496755e2af01cf4b1f73bacd2a46da448725503fdad6f9507048cc7819fc1b8",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": null,
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-2453000",
+   "raw_value": "-2453000",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001509223.json",
+    "locator": "companyfacts:us-gaap:ProfitLoss:USD:0001104659-25-112722:None",
+    "sha256": "9496755e2af01cf4b1f73bacd2a46da448725503fdad6f9507048cc7819fc1b8",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1476000",
+   "raw_value": "-1476000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002034",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20240930x10q_htm.xml#Tc_SVGnjgOu9k2PyVHdq7-dCQ_31_12",
+    "sha256": "88245c242fe9702a93690d6e5fdb35c8276e555b7a2309fdb4c4627a55e9cdbb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1518000",
+   "raw_value": "-1518000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002034",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20240930x10q_htm.xml#Tc_--W1SBIpOE2xkyV3Nl112Q_29_12",
+    "sha256": "88245c242fe9702a93690d6e5fdb35c8276e555b7a2309fdb4c4627a55e9cdbb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1518000 includes noncontrolling interest -42000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "us-gaap:VariableInterestEntityPrimaryBeneficiaryMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8808000",
+   "raw_value": "-8808000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001410578-24-002034",
+    "form": "10-Q",
+    "filed": "2024-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20240930x10q_htm.xml#Tc_AJ4USTVbzUusRmgYCzQmlg_4_12",
+    "sha256": "88245c242fe9702a93690d6e5fdb35c8276e555b7a2309fdb4c4627a55e9cdbb",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2453000",
+   "raw_value": "-2453000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_6j59plRNpk2kh33-aiAtAQ_28_9",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -2453000 includes noncontrolling interest -42000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {
+    "srt:ConsolidatedEntitiesAxis": "us-gaap:VariableInterestEntityPrimaryBeneficiaryMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-8808000",
+   "raw_value": "-8808000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_o6RVmNMOEEmdFWUQqPK7ZQ_4_9",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1476000",
+   "raw_value": "-1476000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_qfAVh2ixQkqfqghQIyygYA_9_3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-935000",
+   "raw_value": "-935000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_3d8FQbb0rUqjhUfB2NSoqQ_9_6[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "nci_tag_conflict: NetIncomeLoss -935000 equals consolidated ProfitLoss while noncontrolling interest is -42000; the tagged value likely includes the noncontrolling interest"
+   ]
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-2411000",
+   "raw_value": "-2411000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_NDBm--Cx-kGaQncj2beAjA_30_9",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-1518000",
+   "raw_value": "-1518000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_es6aT-g4ikSSNvs359TUhg_8_3[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -1518000 includes noncontrolling interest -42000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-935000",
+   "raw_value": "-935000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Tc_rm_2fgJp2kKEl-5pR0pX0g_8_6[srt:RestatementAxis=srt:RevisionOfPriorPeriodErrorCorrectionAdjustmentMember]",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss -935000 includes noncontrolling interest -42000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0001509223",
+   "entity": "Moatable,\u00a0Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "mtbl:FundriseLpMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "464000",
+   "raw_value": "464000",
+   "scale": 0,
+   "decimals": -3,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001104659-25-112722",
+    "form": "10-Q",
+    "filed": "2025-11-14",
+    "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q_htm.xml",
+    "locator": "xbrl:mtbl-20250930x10q_htm.xml#Narr_HOTyLirgXk6dFPfmWvLsvQ",
+    "sha256": "053ac1779a529c9f609853730fc658301ea2a888dddc1711f64c2dd64e9ce8df",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-d8e074cf81",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 68",
+   "locator": "mtbl-20250930x10q.htm#block=68;char=17352",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b As \u200b \u200b \u200b \u200b \u200b \u200b | \u200b reported Adjustments As restated | Selling and marketing \u200b 4,628 \u200b 336 \u200b 4,964 | Total operating expenses \u200b 12,868 \u200b \u200b 336 \u200b \u200b 13,204 | Loss from operations \u200b ( 235 ) \u200b \u200b ( 336 ) \u200b \u200b ( 571 ) | Income before provision of income tax and income (loss) in equity method investments and non-controlling interest, net of tax \u200b 736 \u200b \u200b ( 336 ) \u200b \u200b 400 | Income before income (loss) in equity method investments and non-controlling interest, net of tax \u200b 1,340 \u200b \u200b ( 336 ) \u200b \u200b 1,004 | Net income \u200b 1,505 \u200b \u200b ( 336 ) \u200b \u200b 1,169 | Net income attributable to Moatable, Inc. \u200b 1,500 \u200b \u200b ( 336 ) \u200b \u200b 1,164 | Net loss \u200b 1,505 \u200b \u200b ( 336 ) \u200b \u200b 1,169 | Comprehensive income \u200b 1,523 \u200b \u200b ( 336 ) \u200b \u200b 1,187 | Comprehensive income attributable to Moatable Inc. \u200b 1,517 \u200b \u200b ( 336 ) \u200b \u200b 1,181 | Net income per share attributable to Moatable Inc. shareholders: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Basic and Diluted \u200b \u200b 0.002 \u200b \u200b ( 0.001 ) \u200b \u200b 0.001 | Diluted \u200b 0.002 \u200b \u200b ( 0.001 ) \u200b \u200b 0.001",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-b256a9c5d0",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 70",
+   "locator": "mtbl-20250930x10q.htm#block=70;char=17494",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b As \u200b \u200b \u200b \u200b | \u200b \u200b reported \u200b Adjustments \u200b As restated | Selling and marketing \u200b 12,991 \u200b 935 \u200b 13,926 | Total operating expenses \u200b 36,985 \u200b 935 \u200b 37,920 | Loss from operations \u200b ( 1,856 ) \u200b ( 935 ) \u200b ( 2,791 ) | Loss before provision of income tax and income (loss) in equity method investments and non-controlling interest, net of tax \u200b ( 1,753 ) \u200b ( 935 ) \u200b ( 2,688 ) | Loss before income (loss) in equity method investments and non-controlling interest, net of tax \u200b ( 1,385 ) \u200b ( 935 ) \u200b ( 2,320 ) | Net loss \u200b ( 1,518 ) \u200b ( 935 ) \u200b ( 2,453 ) | Net loss attributable to Moatable, Inc. \u200b ( 1,476 ) \u200b ( 935 ) \u200b ( 2,411 ) | Net loss \u200b ( 1,518 ) \u200b ( 935 ) \u200b ( 2,453 ) | Comprehensive loss \u200b ( 1,542 ) \u200b ( 935 ) \u200b ( 2,477 ) | Comprehensive loss attributable to Moatable Inc. \u200b ( 1,617 ) \u200b ( 935 ) \u200b ( 2,552 ) | Net loss per share attributable to Moatable Inc. shareholders: \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Basic and Diluted \u200b \u200b ( 0.002 ) \u200b \u200b ( 0.001 ) \u200b \u200b ( 0.003 ) | Diluted \u200b ( 0.002 ) \u200b ( 0.001 ) \u200b ( 0.003 )",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-b1df531cf1",
+   "accession": "0001410578-24-002034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q table block 44",
+   "locator": "mtbl-20240930x10q.htm#block=44;char=7825",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b For the nine months ended September 30, | \u200b 2023 2024 | Cash flows from operating activities: \u200b \u200b | Net loss \u200b ( 10,385 ) \u200b ( 1,518 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Adjustments to reconcile net loss to net cash (used in) provided by operating activities: \u200b \u200b \u200b \u200b \u200b \u200b | Share-based compensation expense \u200b 2,265 \u200b \u200b 1,599 | Impairment on and (income) loss in equity method investments \u200b ( 446 ) \u200b \u200b 133 | Amortization of the right-of-use assets \u200b 391 \u200b \u200b 341 | Depreciation and amortization \u200b \u200b 325 \u200b \u200b 297 | Release of tax liabilities \u200b \u200b ( 1,291 ) \u200b \u200b ( 726 ) | Impairment on intangible asset \u200b \u200b \u2014 \u200b \u200b 207 | Fair value change on long - term investment \u200b \u200b 5,989 \u200b \u200b 1,474 | Loss from disposal of subsidiaries \u200b \u200b 308 \u200b \u200b \u2014 | Provision for credit losses \u200b \u200b 186 \u200b \u200b 1,053 | Reversal of aged other payables \u200b \u200b \u2014 \u200b \u200b ( 1,711 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable \u200b ( 781 ) \u200b \u200b ( 1,130 ) | Prepaid expenses and other current assets \u200b ( 234 ) \u200b \u200b ( 410 ) | Other non-current assets \u200b \u200b \u2014 \u200b \u200b ( 55 ) | Accounts payable \u200b \u200b 92 \u200b \u200b 152 | Amounts due from/to related parties \u200b \u200b ( 2 ) \u200b \u200b \u2014 | Accrued expenses and other current liabilities \u200b ( 802 ) \u200b \u200b 1,787 | Deferred revenue \u200b ( 18 ) \u200b \u200b 253 | Operating lease liabilities \u200b ( 368 ) \u200b \u200b ( 388 ) | Income tax payable \u200b 192 \u200b \u200b 346 | Net cash (used in) provided by operating activities \u200b ( 4,579 ) \u200b \u200b 1,704 | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from investing activities: \u200b \u200b \u200b \u200b \u200b \u200b | Payment for acquisition of",
+   "sha256": "1c5d9b6a6238bdde375f4f02abcb33c810998f0d14fb0a8affc0506fa58b08da"
+  },
+  {
+   "evidence_id": "ev-29b956eb83",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q table block 45",
+   "locator": "mtbl-20250930x10q.htm#block=45;char=8216",
+   "text": "\u200b \u200b \u200b \u200b \u200b \u200b \u200b | \u200b \u200b For the nine months ended September 30, | \u200b 2024 2025 | Cash flows from operating activities: \u200b \u200b | Net loss \u200b ( 2,453 ) \u200b ( 2,189 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Adjustments to reconcile net loss to net cash used in operating activities: \u200b \u200b \u200b \u200b \u200b \u200b | Share-based compensation expense \u200b 1,599 \u200b \u200b 539 | Impairment on and loss (income) in equity method investments \u200b 133 \u200b \u200b ( 500 ) | Amortization of the right-of-use assets \u200b 341 \u200b \u200b 537 | Depreciation and amortization \u200b \u200b 297 \u200b \u200b 525 | Release of tax liabilities \u200b \u200b ( 726 ) \u200b \u200b \u2014 | Reversal of aged other payables \u200b \u200b ( 1,711 ) \u200b \u200b \u2014 | Impairment on intangible asset \u200b \u200b 207 \u200b \u200b \u2014 | Fair value change on long-term investment \u200b \u200b 1,474 \u200b \u200b 30 | Provision for credit losses \u200b \u200b 1,053 \u200b \u200b 55 | Changes in operating assets and liabilities: \u200b \u200b \u200b \u200b \u200b \u200b | Accounts receivable \u200b ( 1,130 ) \u200b \u200b ( 1,578 ) | Prepaid expenses and other current assets \u200b ( 410 ) \u200b \u200b ( 282 ) | Other non-current assets \u200b \u200b ( 55 ) \u200b \u200b ( 96 ) | Accounts payable \u200b \u200b 152 \u200b \u200b ( 742 ) | Accrued expenses and other current liabilities \u200b 2,722 \u200b \u200b 2,297 | Deferred revenue \u200b 253 \u200b \u200b 327 | Operating lease liabilities \u200b ( 388 ) \u200b \u200b ( 564 ) | Income tax payable \u200b 346 \u200b \u200b ( 391 ) | Net cash provided by (used in) operating activities \u200b 1,704 \u200b \u200b ( 2,032 ) | \u200b \u200b \u200b \u200b \u200b \u200b \u200b | Cash flows from investing activities: \u200b \u200b \u200b \u200b \u200b \u200b | Payment for acquisition of a subsidiary, net of cash acquired \u200b \u200b ( 2,658 ) \u200b \u200b ( 994 ) | Redemption of short-term investments \u200b \u200b \u2014 \u200b \u200b 4,980 | Purcha",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-b1c750ccef",
+   "accession": "0001410578-24-002034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 59",
+   "locator": "mtbl-20240930x10q.htm#block=59;char=13910",
+   "text": "Prior to the issuance of the Company\u2019s Form 10-Q for the quarter ended September 30, 2024, management discovered that it incorrectly classified a foreign subsidiary as a VIE starting in the period ended June 30, 2023. Accordingly, total liabilities of $ 7,802 was incorrectly reported as $ 11,877 and net loss of $ 15,871 was incorrectly reported as $ 10,339 . The error as of December 31, 2023 is revised in this condensed consolidated financial statements. And the error related to the year ended December 31, 2023 will be revised when the Company files its annual report on Form 10-K for the year ended December 31, 2024. There were similar errors relating to total liabilities attributable to the VIEs in Form 10-Qs filed for the period of March 31, 2024 and June 30, 2024 that will be revised when the Company files Form 10-Qs for the first and second quarters in 2025.",
+   "sha256": "1c5d9b6a6238bdde375f4f02abcb33c810998f0d14fb0a8affc0506fa58b08da"
+  },
+  {
+   "evidence_id": "ev-f66df56554",
+   "accession": "0001410578-24-002034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000141057824002034/mtbl-20240930x10q.htm",
+   "filed": "2024-11-19",
+   "section": "10-Q text block 172",
+   "locator": "mtbl-20240930x10q.htm#block=172;char=61487",
+   "text": "\u200b Net cash provided by operating activities was $1.7 million for the nine months ended September 30, 2024, compared to net cash used in $4.6 million for the same period in 2023. The principal adjustments to reconcile our net loss to our net cash used in operating activities were share-based compensation expense, fair value change on long-term investment and provision for credit losses, and partially offset by reversal of aged other payables and release of tax liabilities. The principal change in operating assets and liabilities accounting for the difference between our net loss and our net cash provided by operating activities for the nine months ended September 30, 2024 was an increase in accrued expenses and other current liabilities of $1.8 million, and partially offset by an increase in account receivable of $1.1 million.",
+   "sha256": "1c5d9b6a6238bdde375f4f02abcb33c810998f0d14fb0a8affc0506fa58b08da"
+  },
+  {
+   "evidence_id": "ev-d80a4695e0",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 219",
+   "locator": "mtbl-20250930x10q.htm#block=219;char=81455",
+   "text": "The principal adjustments to reconcile our net loss to our net cash used in operating activities were share-based compensation expense, fair value change on long-term investment and provision for credit losses, and partially offset by reversal of aged other payables and release of tax liabilities. The principal change in operating assets and liabilities accounting for the difference between our net loss and our net cash provided by operating activities for the nine months ended September 30, 2024 was an increase in accrued expenses and other current liabilities of $2.7 million, and partially offset by an increase in account receivable of $1.1 million. Net cash provided by investing activities was $3.2 million for the nine months ended September 30, 2025, compared to net cash used in $3.0 million for the same period in 2024.",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-2ac1b36991",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 130",
+   "locator": "mtbl-20250930x10q.htm#block=130;char=49462",
+   "text": "True-up adjustment of the Class A ordinary shares and Treasury stock The number of the Class A ordinary shares issued and outstanding and Treasury stock has been adjusted to reflect the true-up provisions based on the shares number recorded by the third-party transfer agent. The true-up adjustment resulted in an increase of 15,418,167 Class A ordinary shares and a decrease of 7,816,005 shares of Treasury stock, bringing the total number of Class A ordinary shares issued and outstanding to 726,595,513 and 653,561,413 as of September 30, 2025. This adjustment is immaterial to the financial statement presentation of the Company\u2019s basic and diluted net income (loss) per share calculations. \u200b 9 . SHARE-BASED COMPENSATION Moatable, Inc. Stock options The following table summarizes information with respect to share options outstanding as of September 30, 2025: \u200b",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-78d9b6a801",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 8",
+   "locator": "tm2511605d1_8k.htm#block=8;char=1647",
+   "text": "(the \u201c Company \u201d) , concluded that the Company\u2019s previously issued (i) audited financial statements included in the Company\u2019s audited consolidated financial statements for the year ended December 31, 2023 included in the Company\u2019s Annual Report on Form 10-K for the fiscal year ended December 31, 2023 filed with the Securities and Exchange Commission (the \u201c SEC \u201d) on April 3, 2024, and (ii) unaudited condensed consolidated financial statements for the periods ended March 31, 2023, June 30, 2023, September 30, 2023, March 31, 2024, June 30, 2024, and September 30, 2024, included in the Company\u2019s Quarterly Reports on Form 10-Q filed with the SEC on May 18, 2023, August 14, 2023, November 17, 2023, May 15, 2024, August 14, 2024, and November 19, 2024, respectively (collectively, the \u201c Prior Financial Statements \u201d), should no longer be relied upon and should be restated due to errors in the accounting for sales tax liability (the \u201c Errors \u201d).",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  },
+  {
+   "evidence_id": "ev-14d22a0f70",
+   "accession": "0001104659-25-112722",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925112722/mtbl-20250930x10q.htm",
+   "filed": "2025-11-14",
+   "section": "10-Q text block 61",
+   "locator": "mtbl-20250930x10q.htm#block=61;char=15088",
+   "text": "108, \u201cConsidering the Effects of Prior Year Misstatements when Quantifying Misstatements in Current Year Financial Statements,\u201d the Company evaluated the adjustments detailed above, and determined the related impact did not materially misstate its consolidated financial statements as of and for the year ended December 31, 2023 or its condensed consolidated financial statements for the periods ended March 31, 2023, June 30, 2023, September 30, 2023, March 31, 2024, June 30, 2024, and September 30, 2024. Although the Company concluded that the misstatement was not material to its previously issued financial statements, the Company has determined it was appropriate to present the impacts to its consolidated financial statements for the year ended December 31, 2023 on a prospective basis to provide appropriate context to stakeholders.",
+   "sha256": "d96c0db0d84ab63ca47efe075275e83056d99c725698b097caf9880a44969de9"
+  },
+  {
+   "evidence_id": "ev-7f965f048c",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 6",
+   "locator": "tm2511605d1_8k.htm#block=6;char=637",
+   "text": "* Not for trading, but only in connection with the listing and trading of American depositary shares on OTC Pink. Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (\u00a7230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (\u00a7240.12b-2 of this chapter). Emerging growth company \u00a8 If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. \u00a8 Item 2.02 Results of Operations and Financial Condition. The information included in Item 4.02 below is incorporated herein by reference. Item 4.02 Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review.",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  },
+  {
+   "evidence_id": "ev-515b9e6e32",
+   "accession": "0001104659-25-032241",
+   "url": "https://www.sec.gov/Archives/edgar/data/1509223/000110465925032241/tm2511605d1_8k.htm",
+   "filed": "2025-04-04",
+   "section": "8-K text block 9",
+   "locator": "tm2511605d1_8k.htm#block=9;char=2599",
+   "text": "These Errors led to an understatement of sales tax liability during the impacted periods. In addition, investors should no longer rely upon earnings releases for these periods and other communications relating to these financial statements. The Errors resulted in an understatement of sales tax liability of approximately $3.6 million (tax plus interest) of which $2.3 million related to the prior years of 2021 through 2023, and $0.9 million related to the nine months ended September 30, 2024. In connection with the Errors, the Company\u2019s management has identified a material weakness in the Company\u2019s internal control over financial reporting and concluded that its internal control over financial reporting and disclosure controls and procedures were ineffective. Management has created a plan of remediation to address the material weakness.",
+   "sha256": "cc7008e8787ec043d26c2d58449d953f230ca6049554f1f842b5a3a68379392f"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 4,
+    "filing_xbrl": 11
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001410578-24-002034 10-Q 2024-11-19",
+      "0001410578-25-000746 10-K 2025-04-15",
+      "0001410578-25-001334 10-Q 2025-05-15",
+      "0001410578-25-001838 10-Q 2025-08-15",
+      "0001104659-25-112722 10-Q 2025-11-14"
+     ],
+     "excluded_count": 7,
+     "excluded_sample": []
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001410578-24-002034",
+     "10-Q",
+     "2024-11-19",
+     "source of compared fact"
+    ],
+    [
+     "0001104659-25-032241",
+     "8-K",
+     "2025-04-04",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001104659-25-112722",
+     "10-Q",
+     "2025-11-14",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-d8e074cf81",
+     "score": 29,
+     "accession": "0001104659-25-112722",
+     "block": 68,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b256a9c5d0",
+     "score": 29,
+     "accession": "0001104659-25-112722",
+     "block": 70,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b1df531cf1",
+     "score": 15,
+     "accession": "0001410578-24-002034",
+     "block": 44,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-29b956eb83",
+     "score": 15,
+     "accession": "0001104659-25-112722",
+     "block": 45,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-b1c750ccef",
+     "score": 8,
+     "accession": "0001410578-24-002034",
+     "block": 59,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f66df56554",
+     "score": 7,
+     "accession": "0001410578-24-002034",
+     "block": 172,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-d80a4695e0",
+     "score": 7,
+     "accession": "0001104659-25-112722",
+     "block": 219,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-2ac1b36991",
+     "score": 5,
+     "accession": "0001104659-25-112722",
+     "block": 130,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-78d9b6a801",
+     "score": 4,
+     "accession": "0001104659-25-032241",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-14d22a0f70",
+     "score": 4,
+     "accession": "0001104659-25-112722",
+     "block": 61,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7f965f048c",
+     "score": 3,
+     "accession": "0001104659-25-032241",
+     "block": 6,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-515b9e6e32",
+     "score": 3,
+     "accession": "0001104659-25-032241",
+     "block": 9,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "E88": 5,
+   "E89": 13,
+   "E90": 17,
+   "E91": 6,
+   "E92": 13,
+   "E93": 13,
+   "E94": 16,
+   "E95": 14,
+   "E96": 14,
+   "E97": 17,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E98": 11
+  },
+  "total": 2096
+ },
+ "sec_requests_this_run": {
+  "network": 11,
+  "cache_hit": 4
+ }
+}

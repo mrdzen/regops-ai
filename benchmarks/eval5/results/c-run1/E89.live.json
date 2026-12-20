@@ -1,0 +1,252 @@
+{
+ "case_id": "E89",
+ "run_id": "E89-9475c8f7fd79",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E89:0001437749-24-034837->0001437749-25-033182",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "6345000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437749-24-034837",
+   "form": "10-Q",
+   "filed": "2024-11-13"
+  },
+  "revised": {
+   "value": "6345000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001437749-25-033182",
+   "form": "10-Q",
+   "filed": "2025-11-05"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001437749-25-007746, 2025-03-14); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a relevant correction passage in the 8-K, but it only restates the cash flows line items for the nine months ended September 30, 2024; it does not disclose a correction to net income (loss) itself. The 2025 10-Q repeats the 2024 net income as a comparative figure and discusses 2025 vs. 2024 ",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 filing states net income for the nine months ended September 30, 2025 was $10.11 million versus $6.35 million for the prior-year comparable period, and attributes the change to higher net interest income after provision for credit losses, partly offset by higher noninterest expense and income taxes.",
+    "evidence_ids": [
+     "ev-fdcb546be9"
+    ],
+    "quote": "Net Income. Eag le\u2019s net income for the nine months ended September 30, 2025 was $10.11 million compared to $6.35 million for the nine months ended September 30, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 filing reports net income of 6,345 for the nine months ended September 30, 2024 in the cash flows from operating activities table.",
+    "evidence_ids": [
+     "ev-287c8193af"
+    ],
+    "quote": "Nine Months Ended | September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net income 6,345 7,892 |",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A source that explicitly discusses why the reported net income line itself would need correction or restatement between the two filings.",
+   "A filing note indicating any restatement or non-reliance affecting the net income line for the nine months ended September 30, 2024."
+  ],
+  "model_limitations": [
+   "The available evidence supports the same comparable net income amount in both filings, but does not disclose a correction cause for this line.",
+   "The evidence includes an 8-K non-reliance notice for cash flows, not for net income."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-287c8193af",
+   "accession": "0001437749-24-034837",
+   "url": "https://www.sec.gov/Archives/edgar/data/1478454/000143774924034837/ebmt20240930_10q.htm",
+   "filed": "2024-11-13",
+   "section": "10-Q table block 51",
+   "locator": "ebmt20240930_10q.htm#block=51;char=7162",
+   "text": "Nine Months Ended | September 30, | 2024 2023 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net income 6,345 7,892 | Adjustments to reconcile net income to net cash provided by (used in) operating activities: | Provision for credit losses 554 1,186 | Depreciation 3,886 2,854 | Net amortization of investment securities premiums and discounts 788 807 | Amortization of mortgage servicing rights 1,351 1,330 | Amortization of right-of-use assets 380 512 | Amortization of core deposit intangibles 1,054 1,201 | Compensation expense related to restricted stock awards 405 432 | ESOP compensation expense for allocated shares 245 255 | Net gain on sale of loans ( 4,705 ( 8,551 | Originations of loans held-for-sale ( 150,244 ( 265,496 | Proceeds from sales of loans held-for-sale 152,011 264,418 | Net gain on sale/disposal of premises and equipment (17) (83 | Net realized loss on sales of available-for-sale securities - 222 | Net appreciation in cash surrender value of life insurance ( 922 ( 1,165 | Net change in: | Accrued interest and dividends receivable ( 2,359 ( 2,373 | Other assets ( 1,566 ( 7,143 | Accrued expenses and other liabilities 5,771 851 | Net cash provided by (used in) operating activities 12,977 ( 2,851 | CASH FLOWS FROM INVESTING ACTIVITIES: | Activity in available-for-sale securities: | Sales - 34,020 | Maturities, principal payments and calls 17,125 27,340 | Purchases - ( 28,126 | FHLB stock purchased ( 2,027 ( 5,349 | Loan origination and principal collection, net ( 50,1",
+   "sha256": "7b1a67054d006c2b4a1dfbb6a8d54045eec4a5e0ed84a1b594224d8544132b6f"
+  },
+  {
+   "evidence_id": "ev-fdcb546be9",
+   "accession": "0001437749-25-033182",
+   "url": "https://www.sec.gov/Archives/edgar/data/1478454/000143774925033182/ebmt20250930_10q.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 196",
+   "locator": "ebmt20250930_10q.htm#block=196;char=64305",
+   "text": "Net Income. Eag le\u2019s net income for the nine months ended September 30, 2025 was $10.11 million compared to $6.35 million for the nine months ended September 30, 2024. The increase of $3.76 million was due to an increase in net interest income after provision for credit losses of $6.50 million, partially offset by an increase in noninterest expense of $1.71 million and an increase in provision for income taxes of $1.37 million. For the current period, basic earnings per common share was $1.30 and diluted earnings per common share was $1.29. Basic and diluted earnings per common share were both $0.81 for the nine months ended September 30, 2024. Net Interest Income. Net interest income increased to $53.74 million for the nine months ended September 30, 2025, from $46.65 million for the nine months ended September 30, 2024.",
+   "sha256": "5f6c00840db61a16471e57c5642175199f3d259598f6937d19c778819339cd90"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 8,
+  "sec_requests": 1,
+  "input_tokens": 33754,
+  "output_tokens": 928,
+  "cost_usd": "0.02949150",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-fdcb546be9",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-007746",
+     "terms": [
+      "net income loss",
+      "September 30 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-033182",
+     "terms": [
+      "net income loss",
+      "September 30 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-007746",
+     "terms": [
+      "net income",
+      "September 30 2024",
+      "previously issued"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-033182",
+     "terms": [
+      "net income",
+      "September 30 2024",
+      "as restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-007746",
+     "terms": [
+      "September 30, 2024",
+      "net income",
+      "non-reliance"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-033182",
+     "terms": [
+      "September 30, 2024",
+      "net income",
+      "as restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001437749-25-033182",
+     "terms": [
+      "restated",
+      "September 30, 2024",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001437749-25-007746",
+       "document": "ebmt20250314_8k.htm",
+       "block": 12
+      },
+      {
+       "accession": "0001437749-25-033182",
+       "document": "ebmt20250930_10q.htm",
+       "block": 48
+      },
+      {
+       "accession": "0001437749-25-033182",
+       "document": "ebmt20250930_10q.htm",
+       "block": 196
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 10.205,
+ "resumed": false
+}

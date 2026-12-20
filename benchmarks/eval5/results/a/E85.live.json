@@ -1,0 +1,829 @@
+{
+ "report": {
+  "case_id": "E85",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:33:56+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "insufficient_evidence",
+  "comparison_id": "E85:0001755672-24-000024->0001755672-25-000022",
+  "confirming_evidence_ids": [],
+  "comparison_notes": [],
+  "limitations": [
+   "an Item 4.02 non-reliance notice was filed after the period end (0001193125-25-021314, 2025-02-06); unchanged values do not show that no correction applies"
+  ]
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E85:0001755672-24-000024->0001755672-25-000022",
+   "case_id": "E85",
+   "status": "no_correction_found",
+   "reason": "values identical for comparable context",
+   "original": {
+    "cik": "0000030554",
+    "entity": "Corteva, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "948000000",
+    "raw_value": "948000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001755672-24-000024",
+     "form": "10-Q",
+     "filed": "2024-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930_htm.xml",
+     "locator": "xbrl:ctva-20240930_htm.xml#f-134",
+     "sha256": "6da34cd1e768bf50817ec247b60857e273ad034000b85d86f7c1d30b9a74b96e",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0000030554",
+    "entity": "Corteva, Inc.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2024-01-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "948000000",
+    "raw_value": "948000000",
+    "scale": 0,
+    "decimals": -6,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001755672-25-000022",
+     "form": "10-Q",
+     "filed": "2025-11-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930_htm.xml",
+     "locator": "xbrl:ctva-20250930_htm.xml#f-141",
+     "sha256": "4a9cfed5871657f1447596df436f1c1beb0c8c1f5fcdad4ed1eb4cc421a5e8ba",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "0",
+   "independent_sources": true,
+   "pair_label": "independent",
+   "notes": [],
+   "correction_source": null
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "948000000",
+   "raw_value": "948000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-24-000024",
+    "form": "10-Q",
+    "filed": "2024-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930_htm.xml",
+    "locator": "xbrl:ctva-20240930_htm.xml#f-134",
+    "sha256": "6da34cd1e768bf50817ec247b60857e273ad034000b85d86f7c1d30b9a74b96e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "958000000",
+   "raw_value": "958000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-24-000024",
+    "form": "10-Q",
+    "filed": "2024-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930_htm.xml",
+    "locator": "xbrl:ctva-20240930_htm.xml#f-126",
+    "sha256": "6da34cd1e768bf50817ec247b60857e273ad034000b85d86f7c1d30b9a74b96e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 958000000 includes noncontrolling interest 10000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "ctva:EIDPMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "984000000",
+   "raw_value": "984000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-24-000024",
+    "form": "10-Q",
+    "filed": "2024-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930_htm.xml",
+    "locator": "xbrl:ctva-20240930_htm.xml#f-1997",
+    "sha256": "6da34cd1e768bf50817ec247b60857e273ad034000b85d86f7c1d30b9a74b96e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "ctva:EIDPMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "987000000",
+   "raw_value": "987000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-24-000024",
+    "form": "10-Q",
+    "filed": "2024-11-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930_htm.xml",
+    "locator": "xbrl:ctva-20240930_htm.xml#f-1989",
+    "sha256": "6da34cd1e768bf50817ec247b60857e273ad034000b85d86f7c1d30b9a74b96e",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 987000000 includes noncontrolling interest 3000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "948000000",
+   "raw_value": "948000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-25-000022",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930_htm.xml",
+    "locator": "xbrl:ctva-20250930_htm.xml#f-141",
+    "sha256": "4a9cfed5871657f1447596df436f1c1beb0c8c1f5fcdad4ed1eb4cc421a5e8ba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "958000000",
+   "raw_value": "958000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-25-000022",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930_htm.xml",
+    "locator": "xbrl:ctva-20250930_htm.xml#f-133",
+    "sha256": "4a9cfed5871657f1447596df436f1c1beb0c8c1f5fcdad4ed1eb4cc421a5e8ba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 958000000 includes noncontrolling interest 10000000; it is not net income attributable to the parent"
+   ]
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "ctva:EIDPMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "984000000",
+   "raw_value": "984000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-25-000022",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930_htm.xml",
+    "locator": "xbrl:ctva-20250930_htm.xml#f-2048",
+    "sha256": "4a9cfed5871657f1447596df436f1c1beb0c8c1f5fcdad4ed1eb4cc421a5e8ba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0000030554",
+   "entity": "Corteva, Inc.",
+   "concept": "us-gaap:ProfitLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2024-01-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "dei:LegalEntityAxis": "ctva:EIDPMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "987000000",
+   "raw_value": "987000000",
+   "scale": 0,
+   "decimals": -6,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001755672-25-000022",
+    "form": "10-Q",
+    "filed": "2025-11-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930_htm.xml",
+    "locator": "xbrl:ctva-20250930_htm.xml#f-2040",
+    "sha256": "4a9cfed5871657f1447596df436f1c1beb0c8c1f5fcdad4ed1eb4cc421a5e8ba",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": [
+    "profitloss_includes_nci: ProfitLoss 987000000 includes noncontrolling interest 3000000; it is not net income attributable to the parent"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-e4fafef3f3",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 33",
+   "locator": "ctva-20240930.htm#block=33;char=6591",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2024 2023 2024 2023 | Net income (loss) ( 521 ) ( 318 ) 958 998 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 424 ( 323 ) ( 206 ) ( 41 ) | Adjustments to pension benefit plans \u2014 3 1 6 | Adjustments to other benefit plans ( 2 ) ( 2 ) ( 7 ) ( 6 ) | Unrealized gain (loss) on investments 9 \u2014 ( 14 ) \u2014 | Derivative instruments 7 ( 2 ) 17 ( 154 ) | Total other comprehensive income (loss) 438 ( 324 ) ( 209 ) ( 195 ) | Comprehensive income (loss) ( 83 ) ( 642 ) 749 803 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax 3 3 10 10 | Comprehensive income (loss) attributable to Corteva ( 86 ) ( 645 ) 739 793",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-652847066e",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 376",
+   "locator": "ctva-20240930.htm#block=376;char=191486",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2024 2023 2024 2023 | Net income (loss) ( 507 ) ( 320 ) 987 981 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 424 ( 323 ) ( 206 ) ( 41 ) | Adjustments to pension benefit plans \u2014 3 1 6 | Adjustments to other benefit plans ( 2 ) ( 2 ) ( 7 ) ( 6 ) | Unrealized gain (loss) on investments 9 \u2014 ( 14 ) \u2014 | Derivative instruments 7 ( 2 ) 17 ( 154 ) | Total other comprehensive income (loss) 438 ( 324 ) ( 209 ) ( 195 ) | Comprehensive income (loss) ( 69 ) ( 644 ) 778 786 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax 1 \u2014 3 2 | Comprehensive income (loss) attributable to EIDP, Inc. ( 70 ) ( 644 ) 775 784",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-4ce35e8115",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 33",
+   "locator": "ctva-20250930.htm#block=33;char=6608",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2025 2024 2025 2024 | Net income (loss) ( 318 ) ( 521 ) 1,654 958 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 4 424 873 ( 206 ) | Adjustments to pension benefit plans ( 2 ) \u2014 \u2014 1 | Adjustments to other benefit plans ( 3 ) ( 2 ) ( 10 ) ( 7 ) | Unrealized gain (loss) on investments \u2014 9 5 ( 14 ) | Derivative instruments ( 16 ) 7 ( 60 ) 17 | Total other comprehensive income (loss) ( 17 ) 438 808 ( 209 ) | Comprehensive income (loss) ( 335 ) ( 83 ) 2,462 749 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax 2 3 8 10 | Comprehensive income (loss) attributable to Corteva ( 337 ) ( 86 ) 2,454 739",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-fcdfd54cd9",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 384",
+   "locator": "ctva-20250930.htm#block=384;char=197234",
+   "text": "Three Months Ended September 30, Nine Months Ended September 30, | (In millions) 2025 2024 2025 2024 | Net income (loss) ( 318 ) ( 507 ) 1,654 987 | Other comprehensive income (loss) - net of tax: | Cumulative translation adjustments 4 424 873 ( 206 ) | Adjustments to pension benefit plans ( 2 ) \u2014 \u2014 1 | Adjustments to other benefit plans ( 3 ) ( 2 ) ( 10 ) ( 7 ) | Unrealized gain (loss) on investments \u2014 9 5 ( 14 ) | Derivative instruments ( 16 ) 7 ( 60 ) 17 | Total other comprehensive income (loss) ( 17 ) 438 808 ( 209 ) | Comprehensive income (loss) ( 335 ) ( 69 ) 2,462 778 | Comprehensive income (loss) attributable to noncontrolling interests - net of tax \u2014 1 1 3 | Comprehensive income (loss) attributable to EIDP, Inc. ( 335 ) ( 70 ) 2,461 775",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-7efa61d7fb",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 388",
+   "locator": "ctva-20250930.htm#block=388;char=197574",
+   "text": "Nine Months Ended September 30, | (In millions) 2025 2024 (Restated) | Operating activities | Net income (loss) 1,654 987 | (Income) loss from discontinued operations after income taxes 87 ( 45 ) | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 897 925 | Provision for (benefit from) deferred income tax ( 72 ) ( 422 ) | Net periodic pension and OPEB (benefit) cost, net 27 121 | Pension and OPEB contributions ( 110 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies, and investments ( 17 ) ( 17 ) | Restructuring and asset related charges - net 131 199 | Other net loss 386 377 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,659 ) ( 1,450 ) | Inventories 331 1,060 | Accounts payable 123 ( 518 ) | Deferred revenue ( 2,824 ) ( 2,974 ) | Other assets and liabilities 105 ( 6 ) | Cash provided by (used for) operating activities - continuing operations ( 941 ) ( 1,886 ) | Cash provided by (used for) operating activities - discontinued operations ( 28 ) ( 157 ) | Cash provided by (used for) operating activities ( 969 ) ( 2,043 ) | Investing activities | Capital expenditures ( 369 ) ( 416 ) | Net payments from (advances to) Parent on in-house banking arrangement \u2014 ( 1,091 ) | Proceeds from sales of property, businesses, and consolidated companies - net of cash divested 26 2 | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 7 ) | Pur",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-6154bfe224",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 37",
+   "locator": "ctva-20240930.htm#block=37;char=6933",
+   "text": "(In millions) Nine Months Ended September 30, | 2024 2023 | Operating activities | Net income (loss) 958 998 | (Income) loss from discontinued operations after income taxes ( 45 ) 174 | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 925 899 | Provision for (benefit from) deferred income tax ( 422 ) ( 268 ) | Net periodic pension and OPEB (credits) costs 121 105 | Pension and OPEB contributions ( 123 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies and investments ( 17 ) ( 12 ) | Restructuring and asset related charges - net 199 95 | Other net loss 377 342 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,450 ) ( 773 ) | Inventories 1,060 492 | Accounts payable ( 518 ) ( 1,218 ) | Deferred revenue ( 2,974 ) ( 2,840 ) | Other assets and liabilities 38 ( 445 ) | Cash provided by (used for) operating activities - continuing operations ( 1,871 ) ( 2,574 ) | Cash provided by (used for) operating activities - discontinued operations ( 157 ) ( 30 ) | Cash provided by (used for) operating activities ( 2,028 ) ( 2,604 ) | Investing activities | Capital expenditures ( 416 ) ( 412 ) | Proceeds from sales of property, businesses and consolidated companies - net of cash divested 2 42 | Acquisitions of businesses - net of cash acquired \u2014 ( 1,456 ) | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 31 ) | Purchases of investments ( 137 ",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-ae0b282fd9",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 380",
+   "locator": "ctva-20240930.htm#block=380;char=191826",
+   "text": "Nine Months Ended September 30, | (In millions) 2024 2023 | Operating activities | Net income (loss) 987 981 | (Income) loss from discontinued operations after income taxes ( 45 ) 174 | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 925 899 | Provision for (benefit from) deferred income tax ( 422 ) ( 268 ) | Net periodic pension and OPEB (credits) costs 121 105 | Pension and OPEB contributions ( 123 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies, and investments ( 17 ) ( 12 ) | Restructuring and asset related charges - net 199 95 | Other net loss 377 342 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,450 ) ( 773 ) | Inventories 1,060 492 | Accounts payable ( 518 ) ( 1,218 ) | Deferred revenue ( 2,974 ) ( 2,840 ) | Other assets and liabilities ( 1,097 ) ( 439 ) | Cash provided by (used for) operating activities - continuing operations ( 2,977 ) ( 2,585 ) | Cash provided by (used for) operating activities - discontinued operations ( 157 ) ( 30 ) | Cash provided by (used for) operating activities ( 3,134 ) ( 2,615 ) | Investing activities | Capital expenditures ( 416 ) ( 412 ) | Proceeds from sales of property, businesses, and consolidated companies - net of cash divested 2 42 | Acquisitions of businesses - net of cash acquired \u2014 ( 1,456 ) | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 31 ) | Purchases of investmen",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-e2a65eb12d",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 37",
+   "locator": "ctva-20250930.htm#block=37;char=6950",
+   "text": "(In millions) Nine Months Ended September 30, | 2025 2024 | Operating activities | Net income (loss) 1,654 958 | (Income) loss from discontinued operations after income taxes 87 ( 45 ) | Adjustments to reconcile net income (loss) to cash provided by (used for) operating activities: | Depreciation and amortization 897 925 | Provision for (benefit from) deferred income tax ( 72 ) ( 422 ) | Net periodic pension and OPEB (benefit) cost, net 27 121 | Pension and OPEB contributions ( 110 ) ( 123 ) | Net (gain) loss on sales of property, businesses, consolidated companies and investments ( 17 ) ( 17 ) | Restructuring and asset related charges - net 131 199 | Other net loss 386 377 | Changes in assets and liabilities, net | Accounts and notes receivable ( 1,659 ) ( 1,450 ) | Inventories 331 1,060 | Accounts payable 123 ( 518 ) | Deferred revenue ( 2,824 ) ( 2,974 ) | Other assets and liabilities 105 38 | Cash provided by (used for) operating activities - continuing operations ( 941 ) ( 1,871 ) | Cash provided by (used for) operating activities - discontinued operations ( 28 ) ( 157 ) | Cash provided by (used for) operating activities ( 969 ) ( 2,028 ) | Investing activities | Capital expenditures ( 369 ) ( 416 ) | Proceeds from sales of property, businesses and consolidated companies - net of cash divested 26 2 | Investments in and loans to nonconsolidated affiliates ( 7 ) ( 7 ) | Purchases of investments \u2014 ( 137 ) | Proceeds from sales and maturities of investments 68 115 | Proceeds",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-f40f980c77",
+   "accession": "0001193125-25-021314",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000119312525021314/d926878d8k.htm",
+   "filed": "2025-02-06",
+   "section": "8-K text block 14",
+   "locator": "d926878d8k.htm#block=14;char=2631",
+   "text": "Beginning in the fourth quarter of 2023, and continuing into each of the quarterly periods ended March 31, 2024, June 30, 2024, and September 30, 2024 (collectively, the \u201cAffected Periods\u201d), cash outflows covering loan activities with the Company\u2019s parent company were incorrectly reflected within \u201cCash provided by (used for) operating activities - continuing operations\u201d rather than \u201cCash provided by (used for) investing and financing activities.\u201d There was no impact to the Company\u2019s Consolidated Statements of Operations, Consolidated Balance Sheets, Consolidated Statements of Comprehensive Income (Loss) or Consolidated Statements of Equity in any of the Affected Periods noted above.",
+   "sha256": "23afb80a26d1a9689e3111dcebbb0e7a73fac85c077758efc36a70f688233650"
+  },
+  {
+   "evidence_id": "ev-f738411dde",
+   "accession": "0001755672-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567224000024/ctva-20240930.htm",
+   "filed": "2024-11-07",
+   "section": "10-Q table block 366",
+   "locator": "ctva-20240930.htm#block=366;char=190609",
+   "text": "Exhibit Number Description | 2.1 Separation and Distribution Agreement by and among DowDuPont Inc., Dow Inc. and Corteva, Inc. (incorporated by reference to Exhibit No. 2.1 to Amendment 3 to Corteva\u2019s Registration Statement on Form 10 (Commission file number 001-38710), filed on April 16, 2019). | 3.1 Amended and Restated Certificate of Incorporation of Corteva, Inc. (incorporated by reference to Exhibit No. 3.1 to Corteva\u2019s Current Report on Form 8-K (Commission file number 001-38710), filed on May 2, 2024). | 3.2 Amended and Restated Bylaws of Corteva, Inc. (incorporated by reference to Exhibit No. 3.1 to Corteva\u2019s Current Report on Form 8-K (Commission file number 001-38710), filed on October 10, 2019). | 3.3 Amended and Restated Certificate of Incorporation of EIDP, Inc. (incorporated by reference to Exhibit No. 3.3 to Corteva\u2019s and EIDP\u2019s Quarterly Report on Form 10-Q (Commission file numbers 001-38710 and 001-00815), filed on May 4, 2023). | 3.4 Amended and Restated Bylaws of EIDP, Inc. (incorporated by reference to Exhibit 3.2 to EIDP's Current Report on Form 8-K (Commission file number 001-00815) dated September 1, 2017). | 4 Corteva agrees to provide the Commission, on request, copies of instruments defining the rights of holders of long-term debt of Corteva and its subsidiaries. | 31.1 Rule 13a-14(a)/15d-14(a) Certification of the company\u2019s and EIDP\u2019s Principal Executive Officer. | 31.2 Rule 13a-14(a)/15d-14(a) Certification of the company\u2019s and EIDP\u2019s Principal Fin",
+   "sha256": "7067a5d7f110020f7bcfd2a6c2f2be28fc4d47dfe3a1b47709db314df6b1bb0b"
+  },
+  {
+   "evidence_id": "ev-fd344cd959",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q table block 374",
+   "locator": "ctva-20250930.htm#block=374;char=196357",
+   "text": "Exhibit Number Description | 2.1 Separation and Distribution Agreement by and among DowDuPont Inc., Dow Inc. and Corteva, Inc. (incorporated by reference to Exhibit No. 2.1 to Amendment 3 to Corteva\u2019s Registration Statement on Form 10 (Commission file number 001-38710), filed on April 16, 2019). | 3.1 Amended and Restated Certificate of Incorporation of Corteva, Inc. (incorporated by reference to Exhibit No. 3.1 to Corteva\u2019s Current Report on Form 8-K (Commission file number 001-38710), filed on May 2, 2024). | 3.2 Amended and Restated Bylaws of Corteva, Inc. (incorporated by reference to Exhibit No. 3.1 to Corteva\u2019s Current Report on Form 8-K (Commission file number 001-38710), filed on December 21, 2022). | 3.3 Amended and Restated Certificate of Incorporation of EIDP, Inc. (incorporated by reference to Exhibit No. 3.3 to Corteva\u2019s and EIDP\u2019s Quarterly Report on Form 10-Q (Commission file numbers 001-38710 and 001-00815), filed on May 4, 2023). | 3.4 Amended and Restated Bylaws of EIDP, Inc. (incorporated by reference to Exhibit 3.2 to EIDP's Current Report on Form 8-K (Commission file number 001-00815) dated September 1, 2017). | 4 Corteva agrees to provide the Commission, on request, copies of instruments defining the rights of holders of long-term debt of Corteva and its subsidiaries. | 10.1 Judicial Consent Order between The State of New Jersey and The Chemours Company, DuPont de Nemours, Inc., together with Corteva, Inc. and EIDP, Inc. | 31.1 Rule 13a-14(a)/15d-14(a) C",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  },
+  {
+   "evidence_id": "ev-4ce722d75e",
+   "accession": "0001755672-25-000022",
+   "url": "https://www.sec.gov/Archives/edgar/data/30554/000175567225000022/ctva-20250930.htm",
+   "filed": "2025-11-05",
+   "section": "10-Q text block 405",
+   "locator": "ctva-20250930.htm#block=405;char=204311",
+   "text": "At that time, based on management\u2019s assessment of the materiality of these errors on EIDP's prior period consolidated financial statements under the applicable guidance prescribed by the Securities and Exchange Commission, a conclusion was reached that the errors were material to previously issued EIDP interim and annual Consolidated Statements of Cash Flows. The restatement to the September 30, 2024 interim Consolidated Statements of Cash Flows is as follows: Restated Interim Consolidated Statements of Cash Flows",
+   "sha256": "3231545c615f8e15ab5703c71fd18296fb288eb8801c56d4aa6bb0d2e6c10011"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 0,
+    "filing_xbrl": 8
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2024-01-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001755672-24-000024 10-Q 2024-11-07",
+      "0001755672-25-000005 10-K 2025-02-14",
+      "0001755672-25-000011 10-Q 2025-05-08",
+      "0001755672-25-000017 10-Q 2025-08-07",
+      "0001755672-25-000022 10-Q 2025-11-05",
+      "0001755672-26-000004 10-K 2026-02-12"
+     ],
+     "excluded_count": 47,
+     "excluded_sample": [
+      [
+       "0001755672-26-000035",
+       "10-Q",
+       "2026-11-12",
+       "filed after as_of"
+      ],
+      [
+       "0001755672-26-000025",
+       "10-Q",
+       "2026-07-31",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001755672-24-000024",
+     "10-Q",
+     "2024-11-07",
+     "source of compared fact"
+    ],
+    [
+     "0001193125-25-021314",
+     "8-K",
+     "2025-02-06",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001755672-25-000022",
+     "10-Q",
+     "2025-11-05",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-e4fafef3f3",
+     "score": 28,
+     "accession": "0001755672-24-000024",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-652847066e",
+     "score": 28,
+     "accession": "0001755672-24-000024",
+     "block": 376,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4ce35e8115",
+     "score": 28,
+     "accession": "0001755672-25-000022",
+     "block": 33,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fcdfd54cd9",
+     "score": 28,
+     "accession": "0001755672-25-000022",
+     "block": 384,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-7efa61d7fb",
+     "score": 22,
+     "accession": "0001755672-25-000022",
+     "block": 388,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-6154bfe224",
+     "score": 21,
+     "accession": "0001755672-24-000024",
+     "block": 37,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-ae0b282fd9",
+     "score": 21,
+     "accession": "0001755672-24-000024",
+     "block": 380,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-e2a65eb12d",
+     "score": 21,
+     "accession": "0001755672-25-000022",
+     "block": 37,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-f40f980c77",
+     "score": 5,
+     "accession": "0001193125-25-021314",
+     "block": 14,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-f738411dde",
+     "score": 4,
+     "accession": "0001755672-24-000024",
+     "block": 366,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-fd344cd959",
+     "score": 4,
+     "accession": "0001755672-25-000022",
+     "block": 374,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4ce722d75e",
+     "score": 4,
+     "accession": "0001755672-25-000022",
+     "block": 405,
+     "kind": "text"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E85": 13
+  },
+  "total": 1932
+ },
+ "sec_requests_this_run": {
+  "network": 13,
+  "cache_hit": 4
+ }
+}

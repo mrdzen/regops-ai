@@ -41,8 +41,8 @@ No change to `backend/app/` is planned; the work is selection, blind golden answ
   default).
 - **Budgets** — user (2026-12-20, defaults): `SEC_TOTAL_BUDGET=3000` kept (the counter in `fixtures/raw/index.json`
   is 1,668; eval4 spent 590 for 38 cases: selection 67, golden 117, A 390, agent 15), 60 per case, 2 requests/s.
-  Agent limits as on `main` (per-run $0.20, 6 cycles, 20 tool calls, 60,000 tokens, 120 s); `--batch-usd 3` per C
-  run and a $5 hand cap for all three runs (eval4: $0.72–$0.76 per C run).
+  Agent limits as on `main` (per-run $0.20, 6 cycles, 20 tool calls, 60,000 tokens, 120 s); `--batch-usd 8` per C
+  run (3 at first; the agent refuses a ceiling below 38 × $0.20 = $7.60, user 2026-12-20) and a $5 hand cap for all three runs (eval4: $0.72–$0.76 per C run).
 - Model: `gpt-5.4-mini-2026-03-17` (the current `LLM_MODEL`, as eval4), prompt and graph versions as on `main`, all
   recorded in `freeze.json` — user (2026-12-20, default).
 - Cause scoring as eval4: every golden case carries `cause`; the kept cause claims of `c-run1` are hand scored into
@@ -89,7 +89,7 @@ cd <scratch>/pre014/backend && REGOPS_ROOT=<repo> uv run regops investigate --al
   --out $E/results/a-pre014 --results-dir $E/logs/a-pre014 > <repo>/$E/logs/a-pre014.log 2>&1; echo "exit=$?"
 
 # c-runN, N = 1..3: the agent, live model
-uv run regops agent --all --cases-file $CF --mode live --model live --batch-usd 3 \
+uv run regops agent --all --cases-file $CF --mode live --model live --batch-usd 8 \
   --out $E/results/c-runN --results-dir $E/logs/c-runN > ../$E/logs/c-runN.log 2>&1; echo "exit=$?"
 
 # score (the only reader of golden.json)
@@ -169,7 +169,7 @@ scoring. Aggregate expectations, from the seen sets:
 - 4.2 `a-pre014` (worktree, offline). Check: 0 error files and `grep -c OfflineMiss` on its log gives 0 (the count
   only; no log line is read). Worktree removed.
 - 4.3 `c-run1`, `c-run2`, `c-run3`, each after a hash re-check and the cap rule (asked first, with the cases and
-  `--batch-usd 3`).
+  `--batch-usd 8`).
 - 4.4 Findings: a table of runs (exit, files, error files, model cost, SEC counter), nothing else.
 
 ### Phase 5: score and report
@@ -213,6 +213,10 @@ scoring. Aggregate expectations, from the seen sets:
 |---|---|---|
 | 1 | Done | tag `eval5-freeze` on `ca03fb7` pushed; `benchmarks/eval5/freeze.json` (63 hashes, equal to the tag); 462 passed, 0 skipped |
 | 2 | Done | 30 positives E80–E109 from the reserve (8 skipped, 1 beyond 30; pool exhausted), 8 controls C22–C29, seed 20261220; 72 SEC requests, counter 1,740 |
+| 3 | Done | three blind annotators, `golden.json` (38 cases); rules for E104 and E88 fixed before any run; 111 SEC requests |
+| 4 | Done | `a`, `a-pre014`, `c-run1`–`c-run3`: exit 0, 38 files, 0 errors each; `--batch-usd 8` (deviation); model $2.131; SEC 433 |
+| 5 | Partly done | 5.1–5.2 done (A 22 of 38, 1 wrong E88; SPEC-014 criterion held: E101, E109 correct; C equals A); 5.3 cause scoring and 5.4 spot-check not done |
+| 6 | Not done | stopped by the user (2026-12-20) |
 
 ## Changelog
 
@@ -223,3 +227,5 @@ scoring. Aggregate expectations, from the seen sets:
   `SecClient`, the hash re-check command, neutral cause heading, the stale PRODUCT.md line in Phase 6).
 - Phase 1 done: tag `eval5-freeze` pushed, `freeze.json` written, suite green; status In progress.
 - Phase 2 done: `cases_eval5.json` (38 cases), `selection.json`, `controls.json`.
+- Phase 4: `--batch-usd` raised from 3 to 8 (the agent's worst-case check refused 3); the $5 hand cap unchanged.
+- Phases 3 to 5.2 done; work stopped by the user after scoring (no spot-check, no cause scoring, no Phase 6). Status stays In progress; the PR stays a draft.

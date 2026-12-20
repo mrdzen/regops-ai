@@ -1,0 +1,1121 @@
+{
+ "report": {
+  "case_id": "E88",
+  "run_mode": "live",
+  "seeded": false,
+  "started": "2026-12-20T13:34:17+00:00",
+  "as_of": "2026-06-30",
+  "as_of_convention": "sec_filing_date_inclusive",
+  "status": "confirmed_correction",
+  "comparison_id": "E88:0001641172-25-009968->0001641172-25-009968",
+  "confirming_evidence_ids": [
+   "ev-2279d9f1f1",
+   "ev-d2e3f39d3b",
+   "ev-9b3a6dcbf4",
+   "ev-8e41625fed"
+  ],
+  "comparison_notes": [],
+  "limitations": []
+ },
+ "comparisons": [
+  {
+   "comparison_id": "E88:0001641172-25-009968->0001641172-25-009968",
+   "case_id": "E88",
+   "status": "candidate_discrepancy",
+   "reason": "values differ for comparable context; cause not yet confirmed",
+   "original": {
+    "cik": "0001589150",
+    "entity": "REGEN BIOPHARMA, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-809255",
+    "raw_value": "-809255",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_previously_reported",
+    "source": {
+     "accession": "0001641172-25-009968",
+     "form": "10-K",
+     "filed": "2025-05-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact001613[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+     "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "revised": {
+    "cik": "0001589150",
+    "entity": "REGEN BIOPHARMA, INC.",
+    "concept": "us-gaap:NetIncomeLoss",
+    "period": {
+     "kind": "duration",
+     "start": "2023-10-01",
+     "end": "2024-09-30"
+    },
+    "unit": "USD",
+    "scope": "consolidated",
+    "dimensions": {},
+    "accounting_basis": "US-GAAP",
+    "value": "-668255",
+    "raw_value": "-668255",
+    "scale": 0,
+    "decimals": 0,
+    "role": "as_reported",
+    "source": {
+     "accession": "0001641172-25-009968",
+     "form": "10-K",
+     "filed": "2025-05-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+     "locator": "xbrl:form10-k_htm.xml#Fact000325",
+     "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+     "method": "filing_xbrl"
+    },
+    "quality_flags": []
+   },
+   "delta": "141000",
+   "independent_sources": false,
+   "pair_label": "correction_table_only",
+   "notes": [],
+   "correction_source": "0001641172-25-009968"
+  }
+ ],
+ "facts": [
+  {
+   "cik": "0001589150",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-867252",
+   "raw_value": "-867252",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-24-048090",
+    "form": "8-K",
+    "filed": "2024-11-29",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001589150.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-24-048090:None",
+    "sha256": "73ea291653e437c83d3777ddae3845f3013b77d11f31388ee238687c7368efd3",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-009968",
+    "form": "10-K",
+    "filed": "2025-05-13",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001589150.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001641172-25-009968:None",
+    "sha256": "73ea291653e437c83d3777ddae3845f3013b77d11f31388ee238687c7368efd3",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": null,
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": null,
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": null,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001589150.json",
+    "locator": "companyfacts:us-gaap:NetIncomeLoss:USD:0001493152-25-029526:None",
+    "sha256": "73ea291653e437c83d3777ddae3845f3013b77d11f31388ee238687c7368efd3",
+    "method": "companyfacts"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-009968",
+    "form": "10-K",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000325",
+    "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001641172-25-009968",
+    "form": "10-K",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000585",
+    "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-809255",
+   "raw_value": "-809255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001641172-25-009968",
+    "form": "10-K",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001613[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "198995",
+   "raw_value": "198995",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001641172-25-009968",
+    "form": "10-K",
+    "filed": "2025-05-13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001614[srt:RestatementAxis=srt:RestatementAdjustmentMember]",
+    "sha256": "cced65ea37e19fc68d2cd56d8b3a8faf2c98654bc4bcb2ca0117b615ec0e9c64",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000300",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "us-gaap:SeriesAPreferredStockMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000420",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "RGBP:SeriesAAPreferredStockMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000421",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "RGBP:PreferredStockSeriesNCMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000422",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:CommonStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000423",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementClassOfStockAxis": "RGBP:SeriesMPreferredStockMember",
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:PreferredStockMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000424",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AdditionalPaidInCapitalMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000425",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:AccumulatedOtherComprehensiveIncomeMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "0",
+   "raw_value": "0",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000426",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": null,
+   "dimensions": {
+    "us-gaap:StatementEquityComponentsAxis": "us-gaap:RetainedEarningsMember"
+   },
+   "accounting_basis": "US-GAAP",
+   "value": "-668255",
+   "raw_value": "-668255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact000427",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "-809255",
+   "raw_value": "-809255",
+   "scale": 0,
+   "decimals": 0,
+   "role": "as_previously_reported",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001608[srt:RestatementAxis=srt:ScenarioPreviouslyReportedMember]",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  },
+  {
+   "cik": "0001589150",
+   "entity": "REGEN BIOPHARMA, INC.",
+   "concept": "us-gaap:NetIncomeLoss",
+   "period": {
+    "kind": "duration",
+    "start": "2023-10-01",
+    "end": "2024-09-30"
+   },
+   "unit": "USD",
+   "scope": "consolidated",
+   "dimensions": {},
+   "accounting_basis": "US-GAAP",
+   "value": "198995",
+   "raw_value": "198995",
+   "scale": 0,
+   "decimals": 0,
+   "role": "adjustment",
+   "source": {
+    "accession": "0001493152-25-029526",
+    "form": "10-K",
+    "filed": "2025-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k_htm.xml",
+    "locator": "xbrl:form10-k_htm.xml#Fact001609[srt:RestatementAxis=srt:RevisionOfPriorPeriodReclassificationAdjustmentMember]",
+    "sha256": "488afaa45f40f521834866ca059c16949cb7aac36bc892acdd91955c2ec7bad3",
+    "method": "filing_xbrl"
+   },
+   "quality_flags": []
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-e5ad7a7aec",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 247",
+   "locator": "form10-k.htm#block=247;char=97115",
+   "text": "Years Ended September 30 | 2024 2023 | (As Restated) | Net revenue: | Revenues 126,560 126,560 | Revenues, Related Party 110,000 110,000 | Net revenue 236,560 236,560 | Operating expenses: | Research and Development 153,685 212,297 | General and Administrative 58,920 44,975 | Consulting and Professional Fees 363,961 606,237 | Rent 77,215 60,000 | Total operating expenses 653,781 923,509 | Loss from operations ( 417,221 ( 686,950 | Other income (expense): | Interest Expense ( 72,445 ( 58,584 | Interest Expense attributable to Amortization of Discount ( 28,998 ( 864 | Derivative Income (Expense) ( 4,091 2,151,755 | Financing Fees ( 145,500 ( 250,000 | Gain (Loss) on Extinguishment Convertible Debt - 1,150 | Total other income (expense), net ( 251,034 1,843,456 | Net loss before income taxes ( 668,255 1,156,507 | Income tax provision - - | Net loss ( 668,255 1,156,507 | Net income (loss) attributable to common shareholders ( 668,255 1,023,508 | Per common share basic and diluted: | Net loss per common share attributable to Regen Biopharma shareholders, basic and diluted ( 0.16 0.29 | Number of weighted average shares - basic and diluted 4,110,265 3,536,963",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-2279d9f1f1",
+   "accession": "0001641172-25-009967",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009967/form8-k.htm",
+   "filed": "2025-05-13",
+   "section": "8-K table block 14",
+   "locator": "form8-k.htm#block=14;char=2274",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | REVENUES | Revenues 126,560 - 126,560 | Revenues, Related Party 110,000 - 110,000 | TOTAL REVENUES 236,560 - 236,560 | COST AND EXPENSES | Research and Development 153,685 - 153,685 | General and Administrative 58,920 - 58,920 | Consulting and Professional Fees 364,927 (966 363,961 | Rent 77,215 - 77,215 | Total Costs and Expenses 654,747 (966 653,781 | OPERATING INCOME (LOSS) (418,187 966 (417,221 | OTHER INCOME & (EXPENSES) | Interest Expense (72,445 - (72,445 | Interest Expense attributable to Amortization of Discount 28,998 (57,996 (28,998 | Unrealized Gain ( Loss) on sale of Investment Securities (204,847 204,847 - | Derivative Income (Expense) 2,726 (6,817 (4,091 | Financing Fees (145,500 - (145,500 | Gain (Loss) on Extinguishment Convertible Debt - - - | Adjustment 57,996 | TOTAL OTHER INCOME (EXPENSE) (391,068 198,030 (251,034 | NET INCOME (LOSS) (809,255 198,995 (668,255",
+   "sha256": "c5a5e5bb721e697df2e8249d75f110fb9edaf81945d54f0d4f4a29cf9bc0b511"
+  },
+  {
+   "evidence_id": "ev-d2e3f39d3b",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 401",
+   "locator": "form10-k.htm#block=401;char=143408",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | REVENUES | Revenues 126,560 - 126,560 | Revenues, Related Party 110,000 - 110,000 | TOTAL REVENUES 236,560 - 236,560 | COST AND EXPENSES | Research and Development 153,685 - 153,685 | General and Administrative 58,920 - 58,920 | Consulting and Professional Fees 364,927 ( 966 363,961 | Rent 77,215 - 77,215 | Total Costs and Expenses 654,747 ( 966 653,781 | OPERATING INCOME (LOSS) ( 418,187 966 ( 417,221 | OTHER INCOME & (EXPENSES) | Interest Expense ( 72,445 - ( 72,445 | Interest Expense attributable to Amortization of Discount 28,998 ( 57,996 ( 28,998 | Unrealized Gain ( Loss) on sale of Investment Securities ( 204,847 204,847 - | Derivative Income (Expense) 2,726 ( 6,817 ( 4,091 | Financing Fees ( 145,500 - ( 145,500 | Gain (Loss) on Extinguishment Convertible Debt - - - | Adjustment 57,996 | TOTAL OTHER INCOME (EXPENSE) ( 391,068 198,030 ( 251,034 | NET INCOME (LOSS) ( 809,255 198,995 ( 668,255",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-3ef0e933d4",
+   "accession": "0001493152-25-029526",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k.htm",
+   "filed": "2025-12-30",
+   "section": "10-K table block 316",
+   "locator": "form10-k.htm#block=316;char=140747",
+   "text": "Originally Presented As of September 30, 2024 Adjustments Restated As of September 30, 2024 | REVENUES | Revenues 126,560 - 126,560 | Revenues, Related Party 110,000 - 110,000 | TOTAL REVENUES 236,560 - 236,560 | COST AND EXPENSES | Research and Development 153,685 - 153,685 | General and Administrative 58,920 - 58,920 | Consulting and Professional Fees 364,927 ( 966 363,961 | Rent 77,215 - 77,215 | Total Costs and Expenses 654,747 ( 966 653,781 | OPERATING INCOME (LOSS) ( 418,187 966 ( 417,221 | OTHER INCOME & (EXPENSES) | Interest Expense ( 72,445 - ( 72,445 | Interest Expense attributable to Amortization of Discount 28,998 ( 57,996 ( 28,998 | Unrealized Gain (Loss) on sale of Investment Securities ( 204,847 204,847 - | Derivative Income (Expense) 2,726 ( 6,817 ( 4,091 | Financing Fees ( 145,500 - ( 145,500 | Gain (Loss) on Extinguishment Convertible Debt - - - | Adjustment 57,996 | TOTAL OTHER INCOME (EXPENSE) ( 391,068 198,030 ( 251,034 | NET INCOME (LOSS) ( 809,255 198,995 ( 668,255",
+   "sha256": "0fa4eef31f7eb9dac3faf12d4fd5d3d2194497ab1a2377482c4b05f14c536dc8"
+  },
+  {
+   "evidence_id": "ev-4d2432c0d1",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 257",
+   "locator": "form10-k.htm#block=257;char=97640",
+   "text": "Series A Preferred Series AA Preferred Series NC Preferred Common Series M Preferred Additional Paid-in Accumulated Other Comprehensive Accumulated | Shares Amount Shares Amount Shares Amount Shares Amount Shares Amount Capital Income Deficit Total | Balance September 30, 2022 293,053 28 34 - 7 - 3,354,886 336 29,338 3 12,868,944 - ( 20,905,370 ( 8,036,059 | Preferred Shares Issued for Nonemployee Services 6,667 1 - - - - - - - - 299,999 - 300,000 | Preferred Shares Issued for Debt 70,114 7 - - - - - - - - 761,493 - 761,500 | Preferred Shares Issued for Interest 35,012 4 - - - - - - - - 380,258 - 380,262 | Common Shares Issued For Interest - - - - - - 11,279 1 - - 25,368 - 25,369 | Preferred Shares Issued for Nonemployee Services 1,112 - - - - - - - - - 48,372 - 48,372 | March 6,2023 reverse stock split 3,593 - - - - - 15,201 2 - - ( 2 - - | Preferred Shares issued for accrued salaries - - - - 15,000 2 - - - - 10,048 - 10,050 | Common shares issued for financing expenses - - - - - - 125,000 13 - - 249,987 - 250,000 | Net Income ( Loss) for the year - - - - - - - - - - - - 1,156,507 1,156,507 | Balance September 30, 2023 409,551 40 34 - 15,007 2 3,506,366 352 29,338 3 14,644,467 ( 19,748,863 ( 5,103,999 | Common Shares issued for Cash - - - - - - 1,001,954 100 - - 563,622 - 563,722 | Common Shares issued for Financing Expenses - - - - - - 500,000 50 - - 145,450 - 145,500 | Common Shares issued for services - - - - - - 249,915 25 - - 37,438 - 37,463 | Preferred Shares Issued fo",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-c19dc11a24",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 262",
+   "locator": "form10-k.htm#block=262;char=97966",
+   "text": "Years Ended September 30, | 2024 2023 | (As Restated) | CASH FLOWS FROM OPERATING ACTIVITIES | Net Income (loss) ( 668,255 1,156,507 | Adjustments to reconcile net loss to net cash used in operating activities: | Common Stock issued for Expenses 145,500 250,000 | Preferred Stock issued as compensation 13,048 348,372 | Common Stock issued for Compensation 37,463 - | Interest expense attributable to amortization of Discount ( 28,998 864 | Derivative Expense 4,090 ( 2,151,755 | (Gain) Loss on forgiveness of Debt - ( 1,150 | Changes in operating assets and liabilities: | Accounts Payable ( 7 876 | Accounts Receivable ( 94,874 254,272 | Accrued Expenses 19,946 58,583 | Prepaid Expenses ( 37,762 20,947 | Unearned Income ( 141,687 ( 111,433 | Net Cash Provided by (Used in) Operating Activities ( 751,536 ( 173,917 | CASH FLOWS FROM FINANCING ACTIVITIES | Repayments on convertible notes payable ( 10,000 - | Borrowings from notes payable 77,493 243,750 | Proceeds from issuances of common stock 563,722 - | Net Cash Provided by (Used in) Financing Activities 631,215 243,750 | Net Increase (Decrease) in Cash ( 120,321 69,833 | Cash at Beginning of Period 121,037 51,204 | Cash at End of Period 716 121,037 | Supplemental Disclosure of Noncash investing and financing activities: | Preferred Shares issued for Debt - 761,500 | Common shares Issued for Interest - 25,369 | Preferred Shares issued for Interest - 380,262 | Preferred Shares Distributed as dividend - -",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-648cc58f1e",
+   "accession": "0001493152-25-029526",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000149315225029526/form10-k.htm",
+   "filed": "2025-12-30",
+   "section": "10-K table block 189",
+   "locator": "form10-k.htm#block=189;char=99702",
+   "text": "Year Ended September 30 Year Ended September 30 | 2025 2024 | CASH FLOWS FROM OPERATING ACTIVITIES: | Net Income (loss) ( 1,274,502 ( 668,255 | Adjustments to reconcile net loss to net cash used in operating activities: | Changes in derivative liability 675,528 4,090 | Increase (Decrease) in Interest expense attributable to amortization of Discount 52,148 ( 28,998 | Preferred Stock issued for Compensation 13,048 | Common Stock issued for Compensation 37,463 | Common Stock issued for Expenses 128,100 145,500 | (Increase) Decrease in Accounts Receivable ( 110,000 ( 94,874 | (Increase) Decrease in Prepaid Expenses 47,562 ( 37,762 | Increase (Decrease) in Accounts Payable 821 ( 7 | Increase (Decrease) in Accrued Expenses 173,312 19,946 | Increase (Decrease) in Penalties 50,000 0 | Increase (Decrease) in Unearned Income ( 126,560 ( 141,687 | Net Cash Provided by (Used in) Operating Activities ( 383,591 ( 751,536 | CASH FLOWS FROM FINANCING ACTIVITIES: | Increase (Decrease) in Convertible Notes Payable 194,599 ( 10,000 | Increase (Decrease) in Notes Payable 77,493 | Increase (Decrease) Other Liabilities 50,000 | Common stock issued for cash 58,200 563,722 | Borrowings from notes payable to related parties 149,631 | Net Cash Provided by (Used in) Financing Activities 452,430 631,215 | Net Increase (Decrease) in Cash 68,839 ( 120,321 | Cash at Beginning of Period 716 121,037 | Cash at End of Period 69,555 716 | Supplemental Disclosure of noncash investing and financing activities: | ",
+   "sha256": "0fa4eef31f7eb9dac3faf12d4fd5d3d2194497ab1a2377482c4b05f14c536dc8"
+  },
+  {
+   "evidence_id": "ev-9b3a6dcbf4",
+   "accession": "0001641172-25-009967",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009967/form8-k.htm",
+   "filed": "2025-05-13",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1286",
+   "text": "ITEM 4.02 Non-Reliance on Previously Issued Financial Statements. On May 13, 2025 the Board of Directors of Regen Biopharma, Inc. (the \u201cCompany\u201d) concluded that the previously issued unaudited Balance Sheet, Statement of Operations, Statement of Shareholders Equity ( Deficit) and Statement of Cash Flow for the year ended September 30, 2024 filed with the Company\u2019s Form 8-k dated November 20, 2024 should not be relied upon. The Company determined that the following revisions are required The value given to 249,915 common shares issued as nonemployee compensation has been adjusted to $0.1499 per share The market price utilized in calculating Derivative Liability as of September 30, 2024 has been corrected to $0.1027 per share. $204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+   "sha256": "c5a5e5bb721e697df2e8249d75f110fb9edaf81945d54f0d4f4a29cf9bc0b511"
+  },
+  {
+   "evidence_id": "ev-a61651d10d",
+   "accession": "0001641172-25-009967",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009967/form8-k.htm",
+   "filed": "2025-05-13",
+   "section": "8-K table block 11",
+   "locator": "form8-k.htm#block=11;char=2191",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | ASSETS | Current Assets | Cash 716 - 716 | Accounts Receivable, Related Party 94,873 - 94,873 | Prepaid Assets 64,289 (16,527 47,762 | Total Current Assets 159,878 (16,527 143,351 | Other Assets | Investment Securities, Related Party 17,733 - 17,733 | Total Other Assets 17,733 - 17,733 | TOTAL ASSETS 177,611 (16,527 161,084 | LIABILITIES AND STOCKHOLDERS\u2019 EQUITY | Current Liabilities: | Accounts payable 29,669 - 29,669 | Accrued Expenses 1,664,827 - 1,664,827 | Notes Payable 293,819 - 293,819 | Unearned Income 1,465,171 - 1,465,171 | Unearned Income ( Related Party) - - - | Derivative Liability 1,397,274 6,816 1,404,090 | Convertible Notes Payable Less unamortized discount 499,880 - 499,880 | Convertible Notes Payable, Related Parties Less unamortized discount - - - | Other Current Liabilities 21,000 - 21,000 | Total Current Liabilities 5,371,640 6,816 5,378,456 | Long Term Liabilities: | Notes Payable - - - | Total Long Term Liabilities - - - | TOTAL LIABILITIES 5,371,640 6,816 5,378,456 | STOCKHOLDERS\u2019 EQUITY (DEFICIT) | Common Stock ($.0001 par value) 500,000,000 shares authorized; 5,800,000,000 authorized and 3,354,866 issued and outstanding as of September 30,2022 and 3,506,366 shares issued and outstanding as of September 30, 2023. 527 - 527 | Preferred Stock, 0.0001 par value, 800,000,000 authorized as of September 30,2022 and September 30, 2023 respectively - - - | Series A",
+   "sha256": "c5a5e5bb721e697df2e8249d75f110fb9edaf81945d54f0d4f4a29cf9bc0b511"
+  },
+  {
+   "evidence_id": "ev-56ef593d4a",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 242",
+   "locator": "form10-k.htm#block=242;char=96789",
+   "text": "As of September 30, | 2024 2023 | (As Restated) | ASSETS: | Current Assets | Cash 716 121,037 | Accounts receivable, related party 94,873 - | Prepaid expenses 47,762 10,000 | Total Current Assets 143,351 131,037 | Other Assets | Investment securities, related party 17,733 222,580 | Total Other Assets 17,733 222,580 | TOTAL ASSETS 161,084 353,617 | LIABILITIES AND STOCKHOLDERS\u2019 EQUITY | Current Liabilities: | Accounts payable 29,668 29,673 | Accrued expenses 1,664,827 1,644,882 | Notes payable 293,819 95,710 | Unearned income 1,465,171 1,591,731 | Unearned income - related party - 15,126 | Derivative liability 1,404,090 1,400,000 | Convertible notes payable, net of unamortized debt discount 499,880 499,880 | Convertible notes payable, related parties, net of unamortized debt discount - 10,000 | Other current liabilities 21,000 21,000 | Total Current Liabilities 5,378,455 5,308,002 | Long Term Liabilities: | Notes Payable - 149,614 | Total Long Term Liabilities - 149,614 | TOTAL LIABILITIES 5,378,455 5,457,616 | STOCKHOLDERS\u2019 EQUITY (DEFICIT) | Common Stock ($ .0001 par value) 5,800,000,000 authorized and 5,258,235 and 3,506,366 shares issued and outstanding, respectively 527 352 | Preferred Stock, 0.0001 par value, 800,000,000 authorized and no shares issued and outstanding - - | Series A Preferred; 739,000,000 authorized and 10,123,771 and 409,551 shares issued and outstanding, resepctively 1,011 40 | Series AA Preferred; $ 0.0001 par value 600,000 authorized and 34 shares is",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-8e41625fed",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K text block 393",
+   "locator": "form10-k.htm#block=393;char=142522",
+   "text": "RESTATEMENT OF PREVIOUSLY ISSUED FINANCIAL STATEMENTS Subsequent to the original issuance of Regen\u2019s annual unaudited financial statements for the year ended September 30, 2024 the Company determined that the following revisions are required The value given to 249,915 common shares issued as nonemployee compensation has been adjusted to $ 0.1499 per share The market price utilized in calculating Derivative Liability as of September 30, 2024 has been corrected to $ 0.1027 per share. $ 204,847 in Unrealized Losses on Investment Securities has been reclassified as Other Comprehensive Income",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  },
+  {
+   "evidence_id": "ev-7ef79ef55d",
+   "accession": "0001641172-25-009968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1589150/000164117225009968/form10-k.htm",
+   "filed": "2025-05-13",
+   "section": "10-K table block 397",
+   "locator": "form10-k.htm#block=397;char=143308",
+   "text": "Originally Presented Restated | As of September 30, 2024 Adjustments As of September 30, 2024 | ASSETS | Current Assets | Cash 716 - 716 | Accounts Receivable, Related Party 94,873 - 94,873 | Prepaid Assets 64,289 ( 16,527 47,762 | Total Current Assets 159,878 ( 16,527 143,351 | Other Assets | Investment Securities, Related Party 17,733 - 17,733 | Total Other Assets 17,733 - 17,733 | TOTAL ASSETS 177,611 ( 16,527 161,084 | LIABILITIES AND STOCKHOLDERS\u2019 EQUITY | Current Liabilities: | Accounts payable 29,669 - 29,669 | Accrued Expenses 1,664,827 - 1,664,827 | Notes Payable 293,819 - 293,819 | Unearned Income 1,465,171 - 1,465,171 | Unearned Income ( Related Party) - - - | Derivative Liability 1,397,274 6,816 1,404,090 | Convertible Notes Payable Less unamortized discount 499,880 - 499,880 | Convertible Notes Payable, Related Parties Less unamortized discount - - - | Other Current Liabilities 21,000 - 21,000 | Total Current Liabilities 5,371,640 6,816 5,378,456 | Long Term Liabilities: | Notes Payable - - - | Total Long Term Liabilities - - - | TOTAL LIABILITIES 5,371,640 6,816 5,378,456 | STOCKHOLDERS\u2019 EQUITY (DEFICIT) | Common Stock ($ .0001 par value) 500,000,000 shares authorized; 5,800,000,000 authorized and 3,354,866 issued and outstanding as of September 30,2022 and 3,506,366 shares issued and outstanding as of September 30, 2023. 527 - 527 | Preferred Stock, 0.0001 par value, 800,000,000 authorized as of September 30,2022 and September 30, 2023 respectively - - - | Seri",
+   "sha256": "1023fafbba19eec0e06eb3650da2346f1e558be338a271bf7dcac77017178c72"
+  }
+ ],
+ "trace": {
+  "extraction": {
+   "concept_candidates": [
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:ProfitLoss"
+   ],
+   "methods": {
+    "companyfacts": 3,
+    "filing_xbrl": 15
+   },
+   "discovery": [
+    {
+     "period": {
+      "kind": "duration",
+      "start": "2023-10-01",
+      "end": "2024-09-30"
+     },
+     "selected": [
+      "0001641172-25-009968 10-K 2025-05-13",
+      "0001493152-25-029526 10-K 2025-12-30"
+     ],
+     "excluded_count": 66,
+     "excluded_sample": [
+      [
+       "0001493152-26-038576",
+       "10-Q",
+       "2026-08-17",
+       "filed after as_of"
+      ]
+     ]
+    }
+   ]
+  },
+  "retrieval": {
+   "candidate_docs": [
+    [
+     "0001641172-25-009968",
+     "10-K",
+     "2025-05-13",
+     "source of compared fact"
+    ],
+    [
+     "0001641172-25-009967",
+     "8-K",
+     "2025-05-13",
+     "8-K Item 4.02"
+    ],
+    [
+     "0001493152-25-029526",
+     "10-K",
+     "2025-12-30",
+     "source of compared fact"
+    ]
+   ],
+   "excluded_docs": [],
+   "scored": [
+    {
+     "evidence_id": "ev-e5ad7a7aec",
+     "score": 25,
+     "accession": "0001641172-25-009968",
+     "block": 247,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-2279d9f1f1",
+     "score": 19,
+     "accession": "0001641172-25-009967",
+     "block": 14,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-d2e3f39d3b",
+     "score": 19,
+     "accession": "0001641172-25-009968",
+     "block": 401,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-3ef0e933d4",
+     "score": 19,
+     "accession": "0001493152-25-029526",
+     "block": 316,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-4d2432c0d1",
+     "score": 13,
+     "accession": "0001641172-25-009968",
+     "block": 257,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-c19dc11a24",
+     "score": 12,
+     "accession": "0001641172-25-009968",
+     "block": 262,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-648cc58f1e",
+     "score": 9,
+     "accession": "0001493152-25-029526",
+     "block": 189,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-9b3a6dcbf4",
+     "score": 8,
+     "accession": "0001641172-25-009967",
+     "block": 8,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-a61651d10d",
+     "score": 7,
+     "accession": "0001641172-25-009967",
+     "block": 11,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-56ef593d4a",
+     "score": 7,
+     "accession": "0001641172-25-009968",
+     "block": 242,
+     "kind": "table"
+    },
+    {
+     "evidence_id": "ev-8e41625fed",
+     "score": 7,
+     "accession": "0001641172-25-009968",
+     "block": 393,
+     "kind": "text"
+    },
+    {
+     "evidence_id": "ev-7ef79ef55d",
+     "score": 7,
+     "accession": "0001641172-25-009968",
+     "block": 397,
+     "kind": "table"
+    }
+   ]
+  }
+ },
+ "sec_budget": {
+  "per_case": {
+   "C01": 7,
+   "C02": 7,
+   "C03": 7,
+   "C04": 12,
+   "C05": 7,
+   "C06": 7,
+   "C07": 11,
+   "C08": 7,
+   "C09": 7,
+   "C10": 7,
+   "C11": 7,
+   "C12": 7,
+   "C13": 7,
+   "C14": 7,
+   "C15": 5,
+   "C16": 5,
+   "C17": 5,
+   "C18": 5,
+   "C19": 5,
+   "C20": 5,
+   "C21": 5,
+   "E01": 12,
+   "E02": 23,
+   "E03": 21,
+   "E04": 22,
+   "E05": 19,
+   "E06": 19,
+   "E07": 9,
+   "E08": 9,
+   "E09": 22,
+   "E10": 18,
+   "E11": 16,
+   "E12": 11,
+   "E13": 18,
+   "E14": 21,
+   "E15": 23,
+   "E16": 26,
+   "E17": 10,
+   "E18": 10,
+   "E19": 11,
+   "E20": 17,
+   "E21": 16,
+   "E22": 14,
+   "E23": 16,
+   "E24": 18,
+   "E25": 19,
+   "E26": 18,
+   "E27": 13,
+   "E28": 4,
+   "E29": 4,
+   "E30": 10,
+   "E31": 17,
+   "E32": 16,
+   "E33": 18,
+   "E34": 11,
+   "E35": 18,
+   "E36": 18,
+   "E37": 9,
+   "E38": 8,
+   "E39": 7,
+   "E40": 18,
+   "E41": 24,
+   "E42": 4,
+   "E43": 22,
+   "E44": 10,
+   "E45": 11,
+   "E46": 11,
+   "E47": 18,
+   "E48": 10,
+   "E49": 15,
+   "E50": 20,
+   "E51": 17,
+   "E52": 7,
+   "E53": 17,
+   "E54": 5,
+   "E55": 14,
+   "E56": 15,
+   "E57": 9,
+   "E58": 16,
+   "E59": 5,
+   "E60": 10,
+   "E61": 19,
+   "E62": 14,
+   "E63": 16,
+   "E64": 12,
+   "E65": 17,
+   "E66": 9,
+   "E67": 18,
+   "E68": 17,
+   "E69": 15,
+   "E70": 5,
+   "E71": 7,
+   "E72": 15,
+   "E73": 11,
+   "E74": 7,
+   "E75": 7,
+   "E76": 13,
+   "E77": 16,
+   "E78": 14,
+   "E79": 9,
+   "E80": 16,
+   "E81": 9,
+   "E82": 13,
+   "E83": 15,
+   "E84": 15,
+   "E85": 13,
+   "E86": 11,
+   "E87": 14,
+   "EVAL": 8,
+   "EVAL2_CTRL": 6,
+   "EVAL2_SEL": 42,
+   "EVAL3_CTRL": 7,
+   "EVAL3_SEL": 48,
+   "EVAL4_CTRL": 15,
+   "EVAL4_SEL": 22,
+   "EVAL4_SEL2": 30,
+   "EVAL5_CTRL": 12,
+   "EVALCTL": 7,
+   "GOLD_C04": 1,
+   "GOLD_C14": 3,
+   "GOLD_C15": 2,
+   "GOLD_C16": 2,
+   "GOLD_C17": 2,
+   "GOLD_C18": 2,
+   "GOLD_C19": 2,
+   "GOLD_C20": 2,
+   "GOLD_C21": 2,
+   "GOLD_C22": 2,
+   "GOLD_C23": 2,
+   "GOLD_C24": 2,
+   "GOLD_C25": 5,
+   "GOLD_C26": 2,
+   "GOLD_C27": 2,
+   "GOLD_C28": 4,
+   "GOLD_C29": 2,
+   "GOLD_E10": 1,
+   "GOLD_E100": 3,
+   "GOLD_E101": 2,
+   "GOLD_E102": 4,
+   "GOLD_E103": 5,
+   "GOLD_E104": 3,
+   "GOLD_E105": 3,
+   "GOLD_E106": 2,
+   "GOLD_E107": 4,
+   "GOLD_E108": 2,
+   "GOLD_E109": 2,
+   "GOLD_E12": 2,
+   "GOLD_E15": 1,
+   "GOLD_E24": 1,
+   "GOLD_E25": 1,
+   "GOLD_E28": 2,
+   "GOLD_E37": 8,
+   "GOLD_E41": 1,
+   "GOLD_E50": 3,
+   "GOLD_E51": 4,
+   "GOLD_E52": 3,
+   "GOLD_E53": 4,
+   "GOLD_E54": 2,
+   "GOLD_E55": 3,
+   "GOLD_E56": 3,
+   "GOLD_E57": 3,
+   "GOLD_E58": 3,
+   "GOLD_E59": 3,
+   "GOLD_E60": 3,
+   "GOLD_E61": 5,
+   "GOLD_E62": 2,
+   "GOLD_E63": 3,
+   "GOLD_E64": 5,
+   "GOLD_E65": 4,
+   "GOLD_E66": 3,
+   "GOLD_E67": 3,
+   "GOLD_E68": 3,
+   "GOLD_E69": 4,
+   "GOLD_E70": 2,
+   "GOLD_E71": 4,
+   "GOLD_E72": 3,
+   "GOLD_E73": 3,
+   "GOLD_E74": 3,
+   "GOLD_E75": 6,
+   "GOLD_E76": 3,
+   "GOLD_E77": 4,
+   "GOLD_E78": 3,
+   "GOLD_E79": 3,
+   "GOLD_E80": 3,
+   "GOLD_E81": 3,
+   "GOLD_E82": 3,
+   "GOLD_E83": 3,
+   "GOLD_E84": 3,
+   "GOLD_E85": 2,
+   "GOLD_E86": 2,
+   "GOLD_E87": 6,
+   "GOLD_E88": 5,
+   "GOLD_E89": 2,
+   "GOLD_E90": 3,
+   "GOLD_E91": 2,
+   "GOLD_E92": 3,
+   "GOLD_E93": 3,
+   "GOLD_E94": 3,
+   "GOLD_E95": 4,
+   "GOLD_E96": 2,
+   "GOLD_E97": 3,
+   "GOLD_E98": 2,
+   "GOLD_E99": 3,
+   "GOLD_EVAL5_SEL": 60,
+   "GOLD_T": 1,
+   "N01": 18,
+   "P01": 19,
+   "P02": 11,
+   "P03": 47,
+   "E88": 5
+  },
+  "total": 1962
+ },
+ "sec_requests_this_run": {
+  "network": 5,
+  "cache_hit": 4
+ }
+}

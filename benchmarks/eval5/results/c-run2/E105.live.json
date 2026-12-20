@@ -1,0 +1,331 @@
+{
+ "case_id": "E105",
+ "run_id": "E105-96962e12c3f6",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E105:0001493152-24-046803->0001493152-25-024957",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "-622544",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-24-046803",
+   "form": "10-Q",
+   "filed": "2024-11-19"
+  },
+  "revised": {
+   "value": "-622544",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001493152-25-024957",
+   "form": "10-Q",
+   "filed": "2025-11-25"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001493152-25-009233, 2025-03-05); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found a restatement notice for the prior-period financials, but not a passage that specifically discloses a correction to the 2024 nine-month net income (loss) line itself beyond the general restatement language.\n\nRegistered evidence:\n- 0001493152-25-009233, Item 4.02 notice: says the company will",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 filing states that the nine-month 2024 net loss was $622,544 in the comparable period, matching the comparison context.",
+    "evidence_ids": [
+     "ev-1d766f3e62",
+     "ev-fe85253040"
+    ],
+    "quote": "Net loss ( 649,775 ( 271,333 ( 1,712,193 ( 622,544 | Net loss per common share: basic and diluted",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2025 filing separately describes the 2024 nine-month net loss as part of a direct year-over-year comparison in the narrative disclosure.",
+    "evidence_ids": [
+     "ev-fe85253040"
+    ],
+    "quote": "We recorded a net loss of approximately $1,712,193 for the nine months ended September 30, 2025, as compared with a net loss of approximately $622,544 for the nine months ended September 30, 2024",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company previously announced it would amend and restate the original September 30, 2024 quarterly report.",
+    "evidence_ids": [
+     "ev-be103b817d",
+     "ev-665d5afe2b"
+    ],
+    "quote": "The Company as soon as practicable will correct the errors by filing an amendment to the Original Form 10-Q and restating its financial statements for the three and nine months ended September 30, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The 2024 amended filing explains the restatement was to reflect valuation of intellectual property rights and other intangible assets contributed in the reverse merger.",
+    "evidence_ids": [
+     "ev-94267e76fa"
+    ],
+    "quote": "The Company is restating our September 30, 2024 Financial Statements to reflect the value of certain Intellectual Property Rights, and other intangible assets contributed by Trustfeed Corp. in the reverse merger with Polomar Specialty Pharmacy (the \u201cAccounting Acquirer\u201d).",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A statement in the 2025 filing specifically explaining why the comparable 2024 net loss line is unchanged in the comparison context."
+  ],
+  "model_limitations": [
+   "The evidence supports the reported comparable-period amount and the existence of a prior restatement, but it does not disclose a cause for any correction to the net income (loss) line itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-be103b817d",
+   "accession": "0001493152-25-009233",
+   "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315225009233/form8-k.htm",
+   "filed": "2025-03-05",
+   "section": "8-K text block 11",
+   "locator": "form8-k.htm#block=11;char=3400",
+   "text": "The Company as soon as practicable will correct the errors by filing an amendment to the Original Form 10-Q and restating its financial statements for the three and nine months ended September 30, 2024. The Company and its management have discussed with its independent registered public accounting firm, GreenGrowth CPA LLP (\u201cGreenGrowth\u201d), the matters disclosed in this filing and has provided GreenGrowth with a copy of the disclosure in this Item 4.02. Forward-Looking Statements This Current Report on Form 8-K contains forward-looking statements. These forward-looking statements include, but are not limited to statements regarding the Company\u2019s plans to amend and restate the Company\u2019s financial statements for the three and nine months ended September 30, 2024.",
+   "sha256": "dc3b99e9ec8b625eb9c2e4e625aa759f9d786d495fa13f073b29addbbf76b41d"
+  },
+  {
+   "evidence_id": "ev-94267e76fa",
+   "accession": "0001493152-25-009575",
+   "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315225009575/form10-qa.htm",
+   "filed": "2025-03-07",
+   "section": "10-Q/A text block 42",
+   "locator": "form10-qa.htm#block=42;char=6085",
+   "text": "POLOMAR HEALTH SERVICES, INC. NOTES TO UNAUDITED FINANCIAL STATEMENTS SEPTEMBER 30, 2024 NOTE 1 \u2013 NATURE AND DESCRIPTION OF BUSINESS Restatement of September 30, 2024 Unaudited Financial Statements The Company is restating our September 30, 2024 Financial Statements to reflect the value of certain Intellectual Property Rights, and other intangible assets contributed by Trustfeed Corp. in the reverse merger with Polomar Specialty Pharmacy (the \u201cAccounting Acquirer\u201d). The adjustments to Intellectual property and Other intangible assets resulted in a reduction of Additional paid-in capital.",
+   "sha256": "d3250ca0d11070f49c543956b984acb78bfebccb7dbbc05d49bb56dc27bb5958"
+  },
+  {
+   "evidence_id": "ev-665d5afe2b",
+   "accession": "0001493152-25-009233",
+   "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315225009233/form8-k.htm",
+   "filed": "2025-03-05",
+   "section": "8-K text block 8",
+   "locator": "form8-k.htm#block=8;char=1306",
+   "text": "Item 4.02. Non-Reliance on Previously Issued Financial Statements or a Related Audit Report. In connection with the filing of the Quarterly Report on Form 10-Q for the fiscal period ended September 30, 2024 (the \u201cOriginal Form 10-Q\u201d) of Polomar Health Services, Inc. (the \u201cCompany\u201d), the Company received a Securities and Exchange Commission (\u201cSEC\u201d) comment letter issued in the ordinary course of the SEC\u2019s review of the Company\u2019s periodic filings (the \u201cComment Letter\u201d).",
+   "sha256": "dc3b99e9ec8b625eb9c2e4e625aa759f9d786d495fa13f073b29addbbf76b41d"
+  },
+  {
+   "evidence_id": "ev-fe85253040",
+   "accession": "0001493152-25-024957",
+   "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315225024957/form10-q.htm",
+   "filed": "2025-11-25",
+   "section": "10-Q text block 180",
+   "locator": "form10-q.htm#block=180;char=83995",
+   "text": "Net Loss We recorded a net loss of approximately $1,712,193 for the nine months ended September 30, 2025, as compared with a net loss of approximately $622,544 for the nine months ended September 30, 2024, as a result of the expenses incurred and insufficient revenues generated during the period, as described further above. Liquidity and Capital Resources To date, we have not generated material revenues from operations. We have incurred losses since inception and negative cash flows from operating activities for all periods presented. As of September 30, 2025, we had total current assets of $197,664 and total current liabilities of $1,503,130. We had working capital of ($1,305,466) as of September 30, 2025, as compared with ($797,658) as of September 30, 2024.",
+   "sha256": "604ca3833b50174c53f5068947c228328558b9b5cf1003dc7c6ec8ecd95af2d2"
+  },
+  {
+   "evidence_id": "ev-1d766f3e62",
+   "accession": "0001493152-25-024957",
+   "url": "https://www.sec.gov/Archives/edgar/data/1265521/000149315225024957/form10-q.htm",
+   "filed": "2025-11-25",
+   "section": "10-Q table block 25",
+   "locator": "form10-q.htm#block=25;char=3208",
+   "text": "For the three months ended For the nine months ended | September 30, 2025 September 30, 2024 September 30, 2025 September 30, 2024 | Revenue 6,163 9,849 16,174 37,954 | Cost of Goods Sold 1,840 985 4,838 16,121 | Gross Profit 4,323 8,864 11,336 21,833 | Operating expenses | General and administrative 619,032 256,349 1,588,725 582,119 | Sales and marketing 14,099 11,688 30,161 50,098 | Total operating expenses 633,131 268,037 1,618,886 632,217 | Loss from operations ( 628,808 ( 259,173 ( 1,607,550 ( 610,384 | Other expense | Interest expense ( 20,967 ( 12,160 ( 104,643 ( 12,160 | Total other income (expense) ( 20,967 ( 12,160 ( 104,643 ( 12,160 | Net loss ( 649,775 ( 271,333 ( 1,712,193 ( 622,544 | Net loss per common share: basic and diluted ( 0.02 ( 0.01 ( 0.06 ( 0.02 | Basic weighted average common shares outstanding 28,008,183 27,655,560 27,779,164 27,655,560",
+   "sha256": "604ca3833b50174c53f5068947c228328558b9b5cf1003dc7c6ec8ecd95af2d2"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 0,
+  "input_tokens": 39343,
+  "output_tokens": 1273,
+  "cost_usd": "0.03523575",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-fe85253040",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-1d766f3e62",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-009233",
+     "document": "form8-k.htm",
+     "terms": [
+      "September 30, 2024",
+      "net income (loss)",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-009233",
+     "document": "form8-k.htm",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "financial statements"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-024957",
+     "document": "form10-q.htm",
+     "terms": [
+      "September 30, 2024",
+      "net income (loss)",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-024957",
+     "document": "form10-q.htm",
+     "terms": [
+      "September 30, 2024",
+      "restatement",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-024957",
+     "document": "form10-q.htm",
+     "terms": [
+      "restated",
+      "September 30, 2024",
+      "Statements of Operations"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-024957",
+     "document": "form10-q.htm",
+     "terms": [
+      "Correction",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-024957",
+     "document": "form10-q.htm",
+     "terms": [
+      "as previously reported",
+      "as restated",
+      "September 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001493152-25-009233",
+     "document": "form8-k.htm",
+     "terms": [
+      "restated financial statements",
+      "September 30, 2024",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001493152-25-009233",
+       "document": "form8-k.htm",
+       "block": 11
+      },
+      {
+       "accession": "0001493152-25-009233",
+       "document": "form8-k.htm",
+       "block": 10
+      },
+      {
+       "accession": "0001493152-25-024957",
+       "document": "form10-q.htm",
+       "block": 180
+      },
+      {
+       "accession": "0001493152-25-024957",
+       "document": "form10-q.htm",
+       "block": 25
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.135,
+ "resumed": false
+}

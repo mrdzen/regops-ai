@@ -1,0 +1,238 @@
+{
+ "case_id": "E82",
+ "run_id": "E82-7d67679b9965",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E82:0001823239-24-000118->0001823239-25-000034",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "-118701000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001823239-24-000118",
+   "form": "10-Q",
+   "filed": "2024-11-12"
+  },
+  "revised": {
+   "value": "-118941000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001823239-25-000034",
+   "form": "10-K",
+   "filed": "2025-03-18"
+  },
+  "delta": "-240000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-89b49e9651",
+  "ev-0638e8f5cc"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Found the explanation in the 2024 10-K restatement note: the company says it identified a revenue-recognition error for a single shipment and \u201cother immaterial adjustments,\u201d and the restated nine-month 2024 table shows the net loss attributable to Maravai LifeSciences Holdings, Inc. changing by $240",
+ "cause": {
+  "label": "quoted",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The 2025 10-K states that the nine months ended September 30, 2024 net loss was restated to reflect adjustments, including immaterial corrections, in the impacted periods.",
+    "evidence_ids": [
+     "ev-db6ea80ca7",
+     "ev-0638e8f5cc"
+    ],
+    "quote": "As part of the restatement, the Company also recorded other immaterial adjustments to correct the misstatements for the impacted periods.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated nine-month 2024 net loss attributable to Maravai LifeSciences Holdings, Inc. is shown as (118,941) in the 2025 10-K table.",
+    "evidence_ids": [
+     "ev-0638e8f5cc"
+    ],
+    "quote": "Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 118,701 ) ( 240 ) ( 118,941 )",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing passage explaining the specific cause of the net income (loss) difference for the comparable nine-month 2024 context, beyond the generic restatement language."
+  ],
+  "model_limitations": [
+   "The evidence supports that the amount was restated, but it does not disclose the exact cause of the net income (loss) change for this line item."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-89b49e9651",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 770",
+   "locator": "mrvi-20241231.htm#block=770;char=505075",
+   "text": "Three Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 65,200 3,825 69,025 | Operating expenses: | Cost of revenue 36,826 ( 35 ) 36,791 | Selling, general and administrative 39,087 \u2014 39,087 | Research and development 4,344 360 4,704 | Change in estimated fair value of contingent consideration ( 178 ) \u2014 ( 178 ) | Goodwill impairment 154,239 \u2014 154,239 | Restructuring ( 4 ) \u2014 ( 4 ) | Total operating expenses 234,314 325 234,639 | Loss from operations ( 169,114 ) 3,500 ( 165,614 ) | Other income (expense): | Interest expense ( 13,634 ) \u2014 ( 13,634 ) | Interest income 7,071 \u2014 7,071 | Change in payable to related parties pursuant to the Tax Receivable Agreement ( 39 ) \u2014 ( 39 ) | Other expense 72 \u2014 72 | Loss before income taxes ( 175,644 ) 3,500 ( 172,144 ) | Income tax benefit 311 \u2014 311 | Net loss ( 175,955 ) 3,500 ( 172,455 ) | Net loss attributable to non-controlling interests ( 76,917 ) 1,536 ( 75,381 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 99,038 ) 1,964 ( 97,074 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.70 ) 0.02 ( 0.68 ) | Weighted average number of Class A common shares outstanding, basic and diluted 141,555 \u2014 141,555",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-0638e8f5cc",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K table block 772",
+   "locator": "mrvi-20241231.htm#block=772;char=505109",
+   "text": "Nine Months Ended September 30, 2024 (Unaudited) | As Reported Adjustments As Restated | Revenue 202,779 ( 152 ) 202,627 | Operating expenses: | Cost of revenue 113,432 276 113,708 | Selling, general and administrative 120,528 \u2014 120,528 | Research and development 14,660 \u2014 14,660 | Change in estimated fair value of contingent consideration ( 1,373 ) \u2014 ( 1,373 ) | Goodwill impairment 154,239 \u2014 154,239 | Restructuring ( 1,220 ) \u2014 ( 1,220 ) | Total operating expenses 400,266 276 400,542 | Loss from operations ( 197,487 ) ( 428 ) ( 197,915 ) | Other income (expense): | Interest expense ( 36,437 ) \u2014 ( 36,437 ) | Interest income 21,367 \u2014 21,367 | Change in payable to related parties pursuant to the Tax Receivable Agreement ( 39 ) \u2014 ( 39 ) | Other expense ( 2,384 ) \u2014 ( 2,384 ) | Loss before income taxes ( 214,980 ) ( 428 ) ( 215,408 ) | Income tax benefit ( 1,853 ) \u2014 ( 1,853 ) | Net loss ( 213,127 ) ( 428 ) ( 213,555 ) | Net loss attributable to non-controlling interests ( 94,426 ) ( 188 ) ( 94,614 ) | Net loss attributable to Maravai LifeSciences Holdings, Inc. ( 118,701 ) ( 240 ) ( 118,941 ) | Net loss per Class A common share attributable to Maravai LifeSciences Holdings, Inc., basic and diluted ( 0.87 ) \u2014 ( 0.87 ) | Weighted average number of Class A common shares outstanding, basic and diluted 136,595 \u2014 136,595",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  },
+  {
+   "evidence_id": "ev-db6ea80ca7",
+   "accession": "0001823239-25-000034",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823239/000182323925000034/mrvi-20241231.htm",
+   "filed": "2025-03-18",
+   "section": "10-K text block 758",
+   "locator": "mrvi-20241231.htm#block=758;char=502746",
+   "text": "Quarterly Financial Information (Unaudited) The Company identified an error during the year-end financial close process with respect to revenue recognition associated with a single shipment that resulted in approximately $ 3.9 million in revenue being recorded in the final week of the second quarter of 2024 upon shipment when it should have been recorded in the first week of the third quarter of 2024 upon receipt by the customer. As a result, the Company has restated the interim financial statements for the second and third quarters of 2024 associated with the abovementioned shipment. Relevant restated financial information is included in this Annual Report on Form 10-K in the tables that follow. As part of the restatement, the Company also recorded other immaterial adjustments to correct the misstatements for the impacted periods.",
+   "sha256": "e217a7246967a10da7da4e31ec6475a7611a0dfa112a3b1ef24c5472fea244b4"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 7,
+  "sec_requests": 0,
+  "input_tokens": 37577,
+  "output_tokens": 768,
+  "cost_usd": "0.03163875",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "net income loss",
+      "restated",
+      "adjustment"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "net loss",
+      "restatement",
+      "quarterly financial information"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "9 months ended september 30 2024",
+      "net income loss"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "net income loss attributable",
+      "nine months ended september 30 2024",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "change in estimated fair value",
+      "nine months ended september 30 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001823239-25-000034",
+     "terms": [
+      "as reported adjustments as restated",
+      "net loss"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001823239-25-000034",
+       "document": "mrvi-20241231.htm",
+       "block": 758
+      },
+      {
+       "accession": "0001823239-25-000034",
+       "document": "mrvi-20241231.htm",
+       "block": 772
+      },
+      {
+       "accession": "0001823239-25-000034",
+       "document": "mrvi-20241231.htm",
+       "block": 770
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 8.95,
+ "resumed": false
+}

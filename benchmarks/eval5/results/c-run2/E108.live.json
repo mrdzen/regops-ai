@@ -1,0 +1,324 @@
+{
+ "case_id": "E108",
+ "run_id": "E108-fe026a76a9c0",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E108:0001423869-25-000031->0001423869-26-000018",
+ "comparison": {
+  "status": "no_correction_found",
+  "reason": "values identical for comparable context",
+  "original": {
+   "value": "7735000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001423869-25-000031",
+   "form": "10-Q",
+   "filed": "2025-06-09"
+  },
+  "revised": {
+   "value": "7735000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001423869-26-000018",
+   "form": "10-Q",
+   "filed": "2026-05-07"
+  },
+  "delta": "0",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "an Item 4.02 non-reliance notice was filed after the period end (0001423869-25-000036, 2025-07-24); unchanged values do not show that no correction applies"
+ ],
+ "stop_reason": "model_stopped",
+ "stop_detail": "I found no passage in the two allowed filings that discloses a correction to net income (loss) for the March 31, 2025 period.\n\nThe July 24, 2025 8-K says the restatement does **not** affect net income or net income available to shareholders, and the 2026 10-Q only presents the prior-period 2025 figu",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "",
+  "claims": [
+   {
+    "statement": "The March 31, 2025 interim financial statements were later restated because management concluded they should no longer be relied upon due to an identified error.",
+    "evidence_ids": [
+     "ev-55b7706ef1",
+     "ev-aae20fb09c"
+    ],
+    "quote": null,
+    "rejected_quote": "Subsequent to the Original Filing, the management of the Company, after discussions with and among the Audit Committee of the Board of Directors and the Company\u2019s independent registered public accounting firm, Crowe LLP, concluded that the Company\u2019s unaudited consolidated financial statements included in the Original Filing should no longer be relied upon because of an error identified in such financial statements.",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The disclosed restatement background says the correction was intended to fix the recognition of the fair value of a preferred stock purchase option.",
+    "evidence_ids": [
+     "ev-aae20fb09c",
+     "ev-55b7706ef1"
+    ],
+    "quote": "Restatement Background The purpose of this Amendment and the Restatement is to correct the recognition of the fair value of a preferred stock purchase option.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company stated that the changes from the restatement did not affect net income or net income available to shareholders in the affected interim financial statements.",
+    "evidence_ids": [
+     "ev-49b0093be1"
+    ],
+    "quote": "There was no effect on net interest income, net interest margin, net income available to shareholders, basic or diluted earnings per share, net income, or the efficiency ratio included in the Affected Financial Statements.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "No evidence shows a change to net income for the comparable March 31, 2025 period; the cited filing says the restatement did not affect net income.",
+   "No evidence explains any change for the March 31, 2026 comparison period beyond the reported figures."
+  ],
+  "model_limitations": [
+   "The provided evidence supports a restatement context, but it does not disclose a cause for any change in net income because the company says net income was unaffected.",
+   "The comparison status indicates identical values for the comparable context, so no correction to the line item is evidenced here."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-49b0093be1",
+   "accession": "0001423869-25-000036",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000036/pcb-20250722.htm",
+   "filed": "2025-07-24",
+   "section": "8-K text block 18",
+   "locator": "pcb-20250722.htm#block=18;char=3461",
+   "text": "The Company has further evaluated the fair value of the purchase option under ASC 820, Fair Value Measurement, and concluded that the fair value is immaterial. As a result, the Company expects to restate the Affected Interim Financial Statements to reflect a decrease of $35,778,000 in total assets and total shareholders\u2019 equity at March 31, 2025 compared to that reported in the Affected Form 10-Q. The Company also plans to amend the Affected Form 10-Q to reflect the restated Affected Interim Financial Statements and related adjustments. The changes referenced do not affect the Consolidated Statements of Income originally reported in the Affected Form 10-Q. There was no effect on net interest income, net interest margin, net income available to shareholders, basic or diluted earnings per share, net income, or the efficiency ratio included in the Affected Financial Statements.",
+   "sha256": "097b6402de8b303db725ef7c20beed6594e4c8b748520fb464deddc42725ef3f"
+  },
+  {
+   "evidence_id": "ev-aae20fb09c",
+   "accession": "0001423869-25-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000038/pcb-20250331.htm",
+   "filed": "2025-07-24",
+   "section": "10-Q/A text block 8",
+   "locator": "pcb-20250331.htm#block=8;char=2669",
+   "text": "Securities and Exchange Commission (\u201cSEC\u201d) on June 9, 2025 to reflect the restatement of the Company\u2019s Consolidated Financial Statements as of and for the quarter ended March 31, 2025 contained in the Original Filing (the \u201cRestatement\u201d). Subsequent to the Original Filing, the management of the Company, after discussions with and among the Audit Committee of the Board of Directors and the Company\u2019s independent registered public accounting firm, Crowe LLP, concluded that the Company\u2019s unaudited consolidated financial statements included in the Original Filing should no longer be relied upon because of an error identified in such financial statements. Restatement Background The purpose of this Amendment and the Restatement is to correct the recognition of the fair value of a preferred stock purchase option.",
+   "sha256": "debb2f89d1837111377a263fbc7f16fc3992a4e23c6456257b3e7fe7a5beac53"
+  },
+  {
+   "evidence_id": "ev-55b7706ef1",
+   "accession": "0001423869-25-000036",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386925000036/pcb-20250722.htm",
+   "filed": "2025-07-24",
+   "section": "8-K text block 16",
+   "locator": "pcb-20250722.htm#block=16;char=1730",
+   "text": "Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review On July 22, 2025, the management of PCB Bancorp (the \u201cCompany\u201d), after discussions with and among the Audit Committee of the Board of Directors and the Company\u2019s independent registered public accounting firm, Crowe LLP, concluded that the Company\u2019s unaudited consolidated financial statements as of and for the interim period ended March 31, 2025 (the \u201cAffected Interim Financial Statements\u201d) should no longer be relied upon because of an error identified in such financial statements, as described below. The error relates to the Company\u2019s accounting for the fair value of a preferred stock purchase option. On January 16, 2025, the Company entered into an Emergency Capital Investment Program Securities Purchase Option Agreement with the U.S.",
+   "sha256": "097b6402de8b303db725ef7c20beed6594e4c8b748520fb464deddc42725ef3f"
+  },
+  {
+   "evidence_id": "ev-a78e442b89",
+   "accession": "0001423869-26-000018",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386926000018/pcb-20260331.htm",
+   "filed": "2026-05-07",
+   "section": "10-Q text block 160",
+   "locator": "pcb-20260331.htm#block=160;char=61114",
+   "text": "43 Executive Summary Q1 2026 Financial Highlights \u2022 Net income available for common shareholders was $10.6 million for the three months ended March 31, 2026, an increase of $2.9 million, or 37.3%, from $7.7 million for the three months ended March 31, 2025; \u25aa Recorded a provision for credit losses of $467 thousand for the three months ended March 31, 2026 compared with $1.6 million for the three months ended March 31, 2025; \u25aa ACL on loans to loans held-for-investment ratio was 1.18% at March 31, 2026 compared with 1.18% at December 31, 2025; \u2022 Net interest income was $26.8 million for the three months ended March 31, 2026 compared with $24.3 million for the three months ended March 31, 2025. Net interest margin was 3.36% for the three months ended March 31, 2026 compared with 3.28% for the three months ended March 31, 2025;",
+   "sha256": "f1c7465282966ad9da75e7b0cb7acfc2db54f2ba72db1c5ae9c365e3cbd1feae"
+  },
+  {
+   "evidence_id": "ev-b711e0acf6",
+   "accession": "0001423869-26-000018",
+   "url": "https://www.sec.gov/Archives/edgar/data/1423869/000142386926000018/pcb-20260331.htm",
+   "filed": "2026-05-07",
+   "section": "10-Q table block 128",
+   "locator": "pcb-20260331.htm#block=128;char=45041",
+   "text": "Three Months Ended March 31, | ($ in thousands, except per share) 2026 2025 | Basic earnings per share: | Net income available to common shareholders 10,567 7,695 | Less: income allocated to unvested restricted stock ( 64 ) ( 61 ) | Net income allocated to common stock 10,503 7,634 | Weighted-average total common shares outstanding 14,227,997 14,386,422 | Less: weighted-average unvested restricted stock ( 85,905 ) ( 114,155 ) | Weighted-average common shares outstanding, basic 14,142,092 14,272,267 | Basic earnings per share 0.74 0.53 | Diluted earnings per share: | Net income allocated to common stock 10,503 7,634 | Weighted-average common shares outstanding, basic 14,142,092 14,272,267 | Diluted effect of stock options 96,134 131,502 | Weighted-average common shares outstanding, diluted 14,238,226 14,403,769 | Diluted earnings per share 0.74 0.53",
+   "sha256": "f1c7465282966ad9da75e7b0cb7acfc2db54f2ba72db1c5ae9c365e3cbd1feae"
+  }
+ ],
+ "agent": {
+  "cycles": 4,
+  "tool_calls": 9,
+  "sec_requests": 0,
+  "input_tokens": 38564,
+  "output_tokens": 1071,
+  "cost_usd": "0.03374250",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-55b7706ef1",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-a78e442b89",
+    "cycle": 3,
+    "tool": "get_evidence"
+   },
+   {
+    "evidence_id": "ev-b711e0acf6",
+    "cycle": 3,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "March 31, 2025",
+      "Item 4.02",
+      "non-reliance"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "terms": [
+      "March 31, 2025",
+      "restated",
+      "net income available"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "10-Q/A",
+      "restated",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "net income available",
+      "March 31, 2025",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-25-000036",
+     "terms": [
+      "statement of income",
+      "restated",
+      "March 31, 2025"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001423869-26-000018",
+     "terms": [
+      "restated",
+      "March 31, 2025",
+      "10-Q/A"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001423869-25-000036",
+       "document": "pcb-20250722.htm",
+       "block": 16
+      },
+      {
+       "accession": "0001423869-25-000036",
+       "document": "pcb-20250722.htm",
+       "block": 18
+      },
+      {
+       "accession": "0001423869-26-000018",
+       "document": "pcb-20260331.htm",
+       "block": 160
+      },
+      {
+       "accession": "0001423869-26-000018",
+       "document": "pcb-20260331.htm",
+       "block": 128
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.432,
+ "resumed": false
+}

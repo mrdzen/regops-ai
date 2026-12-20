@@ -1,0 +1,159 @@
+{
+ "case_id": "E87",
+ "run_id": "E87-f38c407b8fd1",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "baseline refused",
+ "goal": "confirm_and_explain",
+ "baseline_status": "insufficient_evidence",
+ "status": "insufficient_evidence",
+ "status_changed_by": null,
+ "comparison_id": "E87:single-version",
+ "comparison": {
+  "status": "insufficient_evidence",
+  "reason": "only one filing version of the fact is visible as of the cutoff",
+  "original": {
+   "value": "-22869000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001104659-25-111378",
+   "form": "10-Q",
+   "filed": "2025-11-13"
+  },
+  "revised": null,
+  "delta": null,
+  "pair_label": "n/a"
+ },
+ "confirming_evidence_ids": [],
+ "limitations": [
+  "a single visible filing version cannot establish that no correction occurred; searched scope: periodic filings and post-period Item 4.02 8-Ks filed <= as_of"
+ ],
+ "stop_reason": "no_progress",
+ "stop_detail": "2 cycles without a new evidence id",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": null,
+  "claims": [
+   {
+    "statement": "The visible evidence does not disclose a cause for a correction to net income (loss) for the 2024 nine-month period, so no causal explanation can be supported from the record provided.",
+    "evidence_ids": [
+     "ev-4e4295500a"
+    ],
+    "quote": null,
+    "rejected_quote": "Nine Months Ended September 30, | 2025 2024 | \u200b \u200b \u200b | Cash flows from operating activities | Net loss for the period ( 34,395 ) \u200b ( 22,869 )",
+    "support": "cited_unverified",
+    "quote_check": "not_found"
+   },
+   {
+    "statement": "The later filing shows a different accounting issue involving revenue and a material weakness, but it does not tie that issue to the net income (loss) line for the 2024 nine-month period.",
+    "evidence_ids": [
+     "ev-58346e8e5d",
+     "ev-0888572ecc"
+    ],
+    "quote": "This correction reduced revenue previously presented under IFRS Accounting Standards in the first quarter, and in the year-to-date figures in the second and third quarters of 2024.",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A filing that explicitly restates or explains the net income (loss) line for the 2024 nine-month period.",
+   "A disclosure linking the identified revenue correction or other adjustments to the net income (loss) amount for the same period."
+  ],
+  "model_limitations": [
+   "Only one filing version of the 2024 nine-month net income (loss) line is visible in the provided evidence.",
+   "The available evidence supports a revenue correction, not an explicit net income (loss) correction."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-4e4295500a",
+   "accession": "0001104659-25-111378",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000110465925111378/prof-20250930x10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q table block 23",
+   "locator": "prof-20250930x10q.htm#block=23;char=3836",
+   "text": "\u200b \u200b \u200b \u200b \u200b | \u200b \u200b Nine Months Ended September 30, | \u200b 2025 2024 | \u200b \u200b \u200b | Cash flows from operating activities | Net loss for the period ( 34,395 ) \u200b ( 22,869 ) | Adjustments to reconcile net loss to net cash provided by operating activities: \u200b \u200b \u200b | Depreciation of property and equipment (note 5) 311 \u200b 547 | Amortization of intangible assets (note 6) 140 \u200b 151 | Non-cash lease expense adjustment ( 28 ) \u200b ( 34 ) | Share-based compensation (note 10) 4,109 \u200b 2,139 | Interest and accretion expense 58 \u200b 467 | Change in amortized cost of trade and other receivables \u2014 \u200b ( 238 ) | Changes in operating assets and liabilities: \u200b \u200b \u200b | Trade and other receivables (note 3) ( 908 ) \u200b 781 | Inventory (note 4) ( 2,593 ) \u200b 176 | Prepaid expenses and deposits 1,158 \u200b 1,056 | Accounts payable, accrued expenses and other liabilities (note 7) 338 \u200b 169 | Deferred revenue 101 \u200b 67 | Income taxes payable 58 \u200b 14 | Deferred tax liabilities 10 \u200b \u2014 | Net cash used in operating activities ( 31,641 ) \u200b ( 17,574 ) | \u200b \u200b \u200b \u200b \u200b | Cash flows from financing activities \u200b \u200b \u200b | Repayments of long-term debt (note 8) \u200b ( 290 ) \u200b ( 1,819 ) | Issuance of commons shares (note 10) \u200b \u2014 \u200b 22,938 | Payments of financing costs (note 10) \u200b \u2014 \u200b ( 1,859 ) | Proceeds from the exercise of stock options (note 10) \u2014 1 | Net cash provided by (used in) financing activities \u200b ( 290 ) \u200b 19,261 | \u200b \u200b \u200b \u200b \u200b | Net increase (decrease) in cash \u200b ( 31,931 ) \u200b 1,687 | Effect of exchange rate changes on cash \u200b 1,845 \u200b ( 777 ) | Cash, begi",
+   "sha256": "ea50f40381c71b82d76b3fd277c11e94d2ae0d4f6a15c3b59f8600c9dbea7b2b"
+  },
+  {
+   "evidence_id": "ev-58346e8e5d",
+   "accession": "0001171843-25-001319",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000117184325001319/f8k_030725.htm",
+   "filed": "2025-03-07",
+   "section": "8-K text block 12",
+   "locator": "f8k_030725.htm#block=12;char=5261",
+   "text": "Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review. In connection with the preparation of the Company\u2019s first annual financial statements under U.S. GAAP to be included in its Annual Report on Form 10-K for the year ended December 31, 2024, the Company identified an error which overstated revenue by $472,000 in the first quarter of 2024. This correction reduced revenue previously presented under IFRS Accounting Standards in the first quarter, and in the year-to-date figures in the second and third quarters of 2024.",
+   "sha256": "3dcf5622a67135d57d87401be6c3f12ca0a45fad5da04f94c496198dc7bfd242"
+  },
+  {
+   "evidence_id": "ev-0888572ecc",
+   "accession": "0001104659-25-111378",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628808/000110465925111378/prof-20250930x10q.htm",
+   "filed": "2025-11-13",
+   "section": "10-Q text block 157",
+   "locator": "prof-20250930x10q.htm#block=157;char=52648",
+   "text": "This material weakness resulted in audit adjustments to revenue, trade and other receivables and prepaid expenses, deposits and other assets, which were recorded prior to the issuance of the consolidated financial statements as of and for the year ended December 31, 2024. Management considered these adjustments to constitute a material weakness that required remediation. During the three months ended September 30, 2025, we continued to take steps to implement our remediation plan with respect to the material weakness identified in our internal control over financial reporting.",
+   "sha256": "ea50f40381c71b82d76b3fd277c11e94d2ae0d4f6a15c3b59f8600c9dbea7b2b"
+  }
+ ],
+ "agent": {
+  "cycles": 2,
+  "tool_calls": 2,
+  "sec_requests": 1,
+  "input_tokens": 12549,
+  "output_tokens": 456,
+  "cost_usd": "0.01146375",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001171843-25-001319",
+     "document": "f8k_030725.htm",
+     "terms": [
+      "net income (loss)",
+      "September 30, 2024",
+      "restated"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001171843-25-001319",
+       "document": "f8k_030725.htm",
+       "block": 13
+      },
+      {
+       "accession": "0001171843-25-001319",
+       "document": "f8k_030725.htm",
+       "block": 14
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 6.583,
+ "resumed": false
+}

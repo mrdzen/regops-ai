@@ -1,0 +1,301 @@
+{
+ "case_id": "E86",
+ "run_id": "E86-698fb922d658",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E86:0001213900-25-013688->0001213900-25-024267",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "25108933",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-013688",
+   "form": "10-Q",
+   "filed": "2025-02-14"
+  },
+  "revised": {
+   "value": "22808933",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0001213900-25-024267",
+   "form": "10-Q/A",
+   "filed": "2025-03-17"
+  },
+  "delta": "-2300000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-e33dd4506a",
+  "ev-36d58cefb3",
+  "ev-1c51367d5e",
+  "ev-cc3e005228",
+  "ev-506a3f7b9a",
+  "ev-562a70f532",
+  "ev-723e6192bc",
+  "ev-fffe31d294",
+  "ev-f3a15afd88",
+  "ev-8d5bd84aa4"
+ ],
+ "limitations": [],
+ "stop_reason": "model_stopped",
+ "stop_detail": "Registered evidence explains the change: the 10-Q/A says transaction costs related to the Business Combination were understated by $2.3 million because previously settled fees owed to a former financial advisor were omitted, and the restatement reduced six-month net income (loss) for Dec. 31, 2024 f",
+ "cause": {
+  "label": "quoted",
+  "summary": "The restatement was caused by an accounting error in business combination transaction costs: the filing says the transaction cost was understated by $2,300,000 because previously settled fees owed to a former financial advisor were omitted.",
+  "claims": [
+   {
+    "statement": "The amended filing states that management found an accounting error in which business combination transaction costs were understated by $2,300,000 for the three and six months ended December 31, 2024.",
+    "evidence_ids": [
+     "ev-eb20db3dc3"
+    ],
+    "quote": "management noted an accounting error where the transaction cost incurred in connection with the Business Combination was understated by $ 2,300,000 for the three and six months ended December 31, 2024.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The filing explains the understatement came from omitted previously settled fees owed to a former financial advisor that became due at closing.",
+    "evidence_ids": [
+     "ev-eb20db3dc3"
+    ],
+    "quote": "The understated cost relates to the omission of previously settled fees owed to a former financial advisor that became due upon closing of the transaction.",
+    "support": "quoted"
+   },
+   {
+    "statement": "The restated statements show net income (loss) for the six months ended December 31, 2024 as revised in the amended filing.",
+    "evidence_ids": [
+     "ev-cc3e005228",
+     "ev-506a3f7b9a"
+    ],
+    "quote": "Net income (loss) 25,108,933 ( 2,300,000 22,808,933",
+    "support": "quoted"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [],
+  "model_limitations": [],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-e33dd4506a",
+   "accession": "0001213900-25-024204",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024204/ea0234063-8k_damon.htm",
+   "filed": "2025-03-14",
+   "section": "8-K table block 17",
+   "locator": "ea0234063-8k_damon.htm#block=17;char=3495",
+   "text": "Three months ended December 31, 2024 | Condensed consolidated statements of operations and comprehensive income (loss) As previously reported Adjustments As restated | Transaction costs 2,368,895 2,300,000 4,668,895 | Operating expenses 5,477,187 2,300,000 7,777,187 | Income (loss) before taxes 32,521,103 (2,300,000 30,221,103 | Net income (loss) 32,521,108 (2,300,000 30,221,108 | Comprehensive income (loss) 32,522,167 (2,300,000 30,222,167",
+   "sha256": "84e8adbe9bbda1466d74a18210f7d6bcef423f8b37e2bf51f62af2c10f7b4f07"
+  },
+  {
+   "evidence_id": "ev-36d58cefb3",
+   "accession": "0001213900-25-024204",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024204/ea0234063-8k_damon.htm",
+   "filed": "2025-03-14",
+   "section": "8-K table block 19",
+   "locator": "ea0234063-8k_damon.htm#block=19;char=3769",
+   "text": "Six months ended December 31, 2024 | Condensed consolidated statements of operations and comprehensive income (loss) As previously reported Adjustments As restated | Transaction costs 3,117,436 2,300,000 5,417,436 | Operating expenses 7,377,128 2,300,000 9,677,128 | Income (loss) before taxes 25,108,928 (2,300,000 22,808,928 | Net income (loss) 25,108,933 (2,300,000 22,808,933 | Comprehensive income (loss) 25,109,992 (2,300,000 22,809,992",
+   "sha256": "84e8adbe9bbda1466d74a18210f7d6bcef423f8b37e2bf51f62af2c10f7b4f07"
+  },
+  {
+   "evidence_id": "ev-1c51367d5e",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 87",
+   "locator": "ea0233927-10qa1_damon.htm#block=87;char=37842",
+   "text": "Three months ended December 31, 2024 | Condensed consolidated statements of operations and comprehensive income (loss) As previously reported Adjustments As restated | Transaction costs 2,368,895 2,300,000 4,668,895 | Operating expenses 5,477,187 2,300,000 7,777,187 | Income (loss) before taxes 32,521,103 ( 2,300,000 30,221,103 | Net income (loss) 32,521,108 ( 2,300,000 30,221,108 | Comprehensive income (loss) 32,522,167 ( 2,300,000 30,222,167",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-cc3e005228",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 89",
+   "locator": "ea0233927-10qa1_damon.htm#block=89;char=38129",
+   "text": "Six months ended December 31, 2024 | Condensed consolidated statements of operations and comprehensive income (loss) As previously reported Adjustments As restated | Transaction costs 3,117,436 2,300,000 5,417,436 | Operating expenses 7,377,128 2,300,000 9,677,128 | Income (loss) before taxes 25,108,928 ( 2,300,000 22,808,928 | Net income (loss) 25,108,933 ( 2,300,000 22,808,933 | Comprehensive income (loss) 25,109,992 ( 2,300,000 22,809,992",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-506a3f7b9a",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 235",
+   "locator": "ea0233927-10qa1_damon.htm#block=235;char=95776",
+   "text": "Three Months Ended Six Months Ended | December 31, 2024 (restated) December 31, 2023 December 31, 2024 (restated) December 31, 2023 | Revenue 49,523 - 49,523 - | Cost of revenue 21,332 - 21,332 - | Gross profit 28,191 - 28,191 - | Operating expenses: | Research and development, net 997,333 17,344 1,054,554 1,954,571 | General and administrative 2,182,333 1,814,139 2,972,360 3,364,652 | Sales and marketing 178,379 196,660 352,545 572,972 | Transaction costs 4,668,895 - 5,417,436 - | Depreciation 47,564 74,714 114,812 154,852 | Foreign currency transaction loss/(gain) (297,317 120,216 (234,579 (39,240 | Total operating expenses 7,777,187 2,223,073 9,677,128 6,007,807 | Operating loss (7,748,996 (2,223,073 (9,648,937 (6,007,807 | Other non-operating income / (loss) 37,970,099 (4,907,787 32,457,865 (6,500,244 | Current income tax recovery 5 - 5 - | Net income (loss) 30,221,108 (7,130,860 22,808,933 (12,508,051",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-562a70f532",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 47",
+   "locator": "ea0233927-10qa1_damon.htm#block=47;char=14026",
+   "text": "Common shares 1 Preferred shares 1 Additional paid in capital Accumulated other comprehensive income Accumulated Deficit Stockholders\u2019 deficit | As of June 30, 2024 2,594,850 1,938,751 3,528,408 71,590,087 16,629,612 - ( 140,607,594 ( 50,449,144 | Conversion of Simple Agreements for Future Equity (SAFEs) at maturity 302,550 3,200,000 - - - - - 3,200,000 | Stock-based compensation - - - - 16,295 - - 16,295 | Common share purchase warrants issued in connection with convertible promissory notes - - - - 287,387 - - 287,387 | Net loss - - - - - - ( 7,412,175 ( 7,412,175 | As of September 30, 2024 2,897,400 5,138,751 3,528,408 71,590,087 16,933,294 - ( 148,019,769 ( 54,357,637 | Common share purchase warrants issued in connection with convertible promissory notes - - - - 587,740 - - 587,740 | Conversion of preferred shares 9,760,738 71,590,087 ( 3,528,408 ( 71,590,087 - - - - | Issuance of common shares, net of issuance costs 769,527 761,206 - - - - - 761,206 | Conversion of convertible notes 3,473,256 8,370,546 - - - - - 8,370,546 | Issuance of shares for Business Combination 4,615,384 11,123,075 - - - - - 11,123,075 | Stock-based compensation - - - - 18,601 - - 18,601 | Net income - - - - - - 30,221,108 30,221,108 | Foreign currency translation - - - - - 1,059 - 1,059 | As of December 31, 2024 (Restated) 21,516,305 96,983,665 - - 17,539,635 1,059 ( 117,798,661 ( 3,274,302 | As of June 30, 2023 2,490,606 1,285,788 3,528,408 71,590,087 9,294,030 - ( 106,639,346 ( 24,469,441 | Issua",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-723e6192bc",
+   "accession": "0001213900-25-024204",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024204/ea0234063-8k_damon.htm",
+   "filed": "2025-03-14",
+   "section": "8-K table block 21",
+   "locator": "ea0234063-8k_damon.htm#block=21;char=4040",
+   "text": "Six months ended December 31, 2024 | Condensed consolidated statements of cash flows As previously reported Adjustments As restated | Operating activities | Net income (loss) 25,108,933 (2,300,000 22,808,933 | Non-cash transaction cost 1,347,526 2,300,000 3,647,526 | Cash used in operating activities (6,636,484 - (6,636,484",
+   "sha256": "84e8adbe9bbda1466d74a18210f7d6bcef423f8b37e2bf51f62af2c10f7b4f07"
+  },
+  {
+   "evidence_id": "ev-fffe31d294",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 91",
+   "locator": "ea0233927-10qa1_damon.htm#block=91;char=38408",
+   "text": "Six months ended December 31, 2024 | Condensed consolidated statements of cash flows As previously reported Adjustments As restated | Operating activities | Net income (loss) 25,108,933 ( 2,300,000 22,808,933 | Non-cash transaction cost 1,347,526 2,300,000 3,647,526 | Cash used in operating activities ( 6,636,484 - ( 6,636,484",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-f3a15afd88",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 12",
+   "locator": "ea0233927-10qa1_damon.htm#block=12;char=5316",
+   "text": "Page No. | Special Note Regarding Forward-Looking Statements and Other Information Contained in this Report ii | PART I - FINANCIAL INFORMATION F-1 | Item 1. Financial Statements F-1 | Condensed Consolidated Balance Sheets as of December 31, 2024 (Restated) and June 30, 2024 F-2 | Condensed Consolidated Statements of Operations and Comprehensive Income (Loss) for the three and six months ended December 31, 2024 and 2023 (Restated) F-3 | Condensed Consolidated Statements of Changes in Stockholders\u2019 Deficit for the three and six months ended December 31, 2024 and 2023 (Restated) F-4 | Condensed Consolidated Statements of Cash Flows for the six months ended December 31, 2024 and 2023 (Restated) F-5 | Notes to Unaudited Condensed Consolidated Financial Statements F-7 | Item 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations 1 | Item 3. Quantitative and Qualitative Disclosures About Market Risk 10 | Item 4. Controls and Procedures 10 | PART II - OTHER INFORMATION 11 | Item 1. Legal Proceedings 11 | Item 1A. Risk Factors 11 | Item 2. Unregistered Sales of Equity Securities and Use of Proceeds 14 | Item 3. Defaults Upon Senior Securities 15 | Item 4. Mine Safety Disclosures 15 | Item 5. Other Information 15 | Item 6. Exhibits 18 | Signatures 19",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-8d5bd84aa4",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A table block 50",
+   "locator": "ea0233927-10qa1_damon.htm#block=50;char=14212",
+   "text": "Six months ended December 31, 2024 (Restated) Six months ended December 31, 2023 | Operating activities | Net income (loss): 22,808,933 ( 12,508,051 | Adjustment to reconcile net loss to net cash used in operating activities: | Depreciation 114,812 154,852 | Stock-based compensation 34,896 358,059 | Non-cash interest 1,700,531 312,193 | Non-cash transaction cost 3,647,526 - | Changes in fair value of financial liabilities ( 34,333,573 4,739,085 | Foreign exchange gain ( 18,221 ( 48,875 | Changes in operating assets and liabilities: | Other current assets and premises lease deposits ( 136,895 56,074 | Receivables ( 35,950 - | Accounts payable and accrued liabilities ( 360,102 ( 1,956,539 | Deferred revenue 4,406 - | Operating lease ( 32,704 26,538 | Customer deposits ( 30,143 12,024 | Cash used in operating activities ( 6,636,484 ( 8,854,640 | Investing activities | Net cash acquired from business combination 77,270 - | Cash provided by investing activities 77,270 - | Financing activities | Payments on finance leases ( 3,476 ( 6,180 | Proceeds from senior secured promissory notes 596,000 - | Proceeds from promissory notes 929,299 - | Repayment of SR&ED loan ( 727,014 ( 916,539 | Proceeds from pre-paid purchase, net 2,000,000 - | Proceeds from convertible notes 1,105,000 9,575,000 | Proceeds from long-term debt 3,150,000 - | Repayment of long-term debt ( 86,957 - | Proceeds from exercise of stock options - 53,861 | Cash provided by financing activities 6,962,852 8,706,142 | Net",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  },
+  {
+   "evidence_id": "ev-eb20db3dc3",
+   "accession": "0001213900-25-024267",
+   "url": "https://www.sec.gov/Archives/edgar/data/2000640/000121390025024267/ea0233927-10qa1_damon.htm",
+   "filed": "2025-03-17",
+   "section": "10-Q/A text block 85",
+   "locator": "ea0233927-10qa1_damon.htm#block=85;char=37008",
+   "text": "Restatement of previously issued unaudited condensed financial statements Subsequent to the initial issuance of the Company\u2019s three and six months ended December 31, 2024 financial statements on February 14, 2025, included in the Company\u2019s Quarterly Report on Form 10-Q, management noted an accounting error where the transaction cost incurred in connection with the Business Combination was understated by $ 2,300,000 for the three and six months ended December 31, 2024. The understated cost relates to the omission of previously settled fees owed to a former financial advisor that became due upon closing of the transaction. Management concluded that the previously issued unaudited condensed financial statements for the three and six months ended December 31, 2024 should be restated to correct the following error:",
+   "sha256": "455e9288917f0fc3fab5e24b3ef7074585267dca2f7f0bd4470852eba6971398"
+  }
+ ],
+ "agent": {
+  "cycles": 3,
+  "tool_calls": 4,
+  "sec_requests": 0,
+  "input_tokens": 23946,
+  "output_tokens": 737,
+  "cost_usd": "0.02127600",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [
+   {
+    "evidence_id": "ev-eb20db3dc3",
+    "cycle": 2,
+    "tool": "get_evidence"
+   }
+  ],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-024267",
+     "document": "ea0233927-10qa1_damon.htm",
+     "terms": [
+      "net income (loss)",
+      "restated",
+      "adjustments"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-024267",
+     "document": "ea0233927-10qa1_damon.htm",
+     "terms": [
+      "correction",
+      "error",
+      "transaction costs"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0001213900-25-024267",
+     "document": "ea0233927-10qa1_damon.htm",
+     "terms": [
+      "six months ended december 31, 2024",
+      "net income (loss)"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "get_evidence",
+    "args": {
+     "blocks": [
+      {
+       "accession": "0001213900-25-024267",
+       "document": "ea0233927-10qa1_damon.htm",
+       "block": 85
+      },
+      {
+       "accession": "0001213900-25-024267",
+       "document": "ea0233927-10qa1_damon.htm",
+       "block": 87
+      },
+      {
+       "accession": "0001213900-25-024267",
+       "document": "ea0233927-10qa1_damon.htm",
+       "block": 89
+      },
+      {
+       "accession": "0001213900-25-024267",
+       "document": "ea0233927-10qa1_damon.htm",
+       "block": 91
+      }
+     ]
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 7.866,
+ "resumed": false
+}

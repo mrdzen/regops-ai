@@ -1,0 +1,325 @@
+{
+ "case_id": "E96",
+ "run_id": "E96-433ed9cda28c",
+ "run_mode": "live",
+ "as_of": "2026-06-30",
+ "as_of_convention": "sec_filing_date_inclusive",
+ "strategy": "adaptive_agent",
+ "routing": "adaptive_agent",
+ "routing_reason": "find the cause",
+ "goal": "explain_only",
+ "baseline_status": "confirmed_correction",
+ "status": "confirmed_correction",
+ "status_changed_by": null,
+ "comparison_id": "E96:0002001184-24-000035->0002001184-25-000070",
+ "comparison": {
+  "status": "candidate_discrepancy",
+  "reason": "values differ for comparable context; cause not yet confirmed",
+  "original": {
+   "value": "38228000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0002001184-24-000035",
+   "form": "10-Q",
+   "filed": "2024-08-12"
+  },
+  "revised": {
+   "value": "2939000",
+   "concept": "us-gaap:NetIncomeLoss",
+   "accession": "0002001184-25-000070",
+   "form": "10-Q",
+   "filed": "2025-11-19"
+  },
+  "delta": "-35289000",
+  "pair_label": "independent"
+ },
+ "confirming_evidence_ids": [
+  "ev-69f5e5185c",
+  "ev-85eba5d7a6",
+  "ev-1571ba8255"
+ ],
+ "limitations": [],
+ "stop_reason": "budget_exhausted",
+ "stop_detail": "max_tokens 60000",
+ "cause": {
+  "label": "cited_unverified",
+  "summary": "The filing indicates the change comes from a restatement, but it does not isolate a specific cause for the net income line itself beyond the underlying restatement adjustments.",
+  "claims": [
+   {
+    "statement": "The 2025 filing presents the June 30, 2024 six-month net income figure as restated in a comparative income statement.",
+    "evidence_ids": [
+     "ev-85eba5d7a6"
+    ],
+    "quote": "Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939",
+    "support": "quoted"
+   },
+   {
+    "statement": "The company says the comparative June 30, 2024 financial statements were included as part of a restatement.",
+    "evidence_ids": [
+     "ev-1571ba8255"
+    ],
+    "quote": null,
+    "rejected_quote": "The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarter ended June 30, 2024",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   },
+   {
+    "statement": "The 2025 filing states that a correction was made as part of the restatement, but it does not specify the net income line\u2019s standalone cause in the excerpted text.",
+    "evidence_ids": [
+     "ev-34b90b7879"
+    ],
+    "quote": null,
+    "rejected_quote": "The Company corrected this classification as part of the restatement. The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported",
+    "support": "cited_unverified",
+    "quote_check": "too_long"
+   }
+  ],
+  "removed_claims": [],
+  "missing_evidence": [
+   "A disclosure tying the net income change specifically to the underlying classification issue(s) rather than the general restatement context.",
+   "A footnote or narrative explaining why the June 30, 2024 net income line was revised."
+  ],
+  "model_limitations": [
+   "The provided evidence supports that the figures are restated, but not a specific causal explanation for the net income difference itself."
+  ],
+  "note": null
+ },
+ "evidence": [
+  {
+   "evidence_id": "ev-69f5e5185c",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 45",
+   "locator": "pacs-20250630.htm#block=45;char=15432",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Three Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 981,398 ( 46,141 ) MPB 935,257 | Additional funding \u2014 \u2014 \u2014 | Other revenues 448 \u2014 448 | Total Revenue 981,846 ( 46,141 ) 935,705 | Operating Expenses | Cost of services 762,147 \u2014 762,147 | Rent - cost of services 65,833 ( 1,024 ) LEA 64,809 | General and administrative expense 144,380 ( 7,706 ) MPB 136,674 | Depreciation and amortization 8,776 478 LEA 9,254 | Total Operating Expenses 981,136 ( 8,252 ) 972,884 | Operating Income (Loss) 710 ( 37,889 ) ( 37,179 ) | Other (Expense) Income | Interest expense ( 9,187 ) ( 728 ) LEA ( 9,915 ) | Gain on lease termination \u2014 \u2014 \u2014 | Other expense, net ( 3,905 ) \u2014 ( 3,905 ) | Total Other Expense, net ( 13,092 ) ( 728 ) ( 13,820 ) | (Loss) income before provision for income taxes ( 12,382 ) ( 38,617 ) ( 50,999 ) | Benefit (provision) for income taxes 1,474 17,649 19,123 | Net (Loss) Income ( 10,908 ) ( 20,968 ) ( 31,876 ) | Less: | Net income attributable to noncontrolling interest 2 \u2014 2 | Net (loss) income attributable to PACS Group, Inc. ( 10,910 ) ( 20,968 ) ( 31,878 ) | Net (loss) income per share attributable to PACS Group, Inc. | Basic ( 0.07 ) ( 0.14 ) ( 0.21 ) | Dil",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-85eba5d7a6",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q table block 47",
+   "locator": "pacs-20250630.htm#block=47;char=15624",
+   "text": "PACS GROUP, INC. AND SUBSIDIARIES | RESTATED UNAUDITED CONDENSED COMBINED/CONSOLIDATED STATEMENTS OF (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME | (dollars in thousands, except for share and per share values) | Six Months Ended June 30, 2024 | As Previously Reported Restatement Adjustments Category Reference As Restated | Revenue | Patient and resident service revenue 1,915,696 ( 61,026 ) MPB 1,854,670 | Additional funding \u2014 \u2014 \u2014 | Other revenues 871 \u2014 871 | Total Revenue 1,916,567 ( 61,026 ) 1,855,541 | Operating Expenses | Cost of services 1,498,139 \u2014 1,498,139 | Rent - cost of services 129,794 ( 1,472 ) LEA 128,322 | General and administrative expense 191,286 ( 7,706 ) MPB 183,580 | Depreciation and amortization 16,678 692 LEA 17,370 | Total Operating Expenses 1,835,897 ( 8,486 ) 1,827,411 | Operating Income (Loss) 80,670 ( 52,540 ) 28,130 | Other (Expense) Income | Interest expense ( 24,578 ) ( 1,433 ) LEA ( 26,011 ) | Gain on lease termination 8,046 \u2014 8,046 | Other expense, net ( 3,465 ) \u2014 ( 3,465 ) | Total Other Expense, net ( 19,997 ) ( 1,433 ) ( 21,430 ) | (Loss) income before provision for income taxes 60,673 ( 53,973 ) 6,700 | Benefit (provision) for income taxes ( 22,441 ) 18,684 ( 3,757 ) | Net (Loss) Income 38,232 ( 35,289 ) 2,943 | Less: | Net income attributable to noncontrolling interest 4 \u2014 4 | Net (loss) income attributable to PACS Group, Inc. 38,228 ( 35,289 ) 2,939 | Net (loss) income per share attributable to PACS Group, Inc. | Basic 0.27 ( 0.25 ) 0.02 |",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  },
+  {
+   "evidence_id": "ev-34b90b7879",
+   "accession": "0002001184-25-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000068/pacs-20241231.htm",
+   "filed": "2025-11-19",
+   "section": "10-K text block 810",
+   "locator": "pacs-20241231.htm#block=810;char=570028",
+   "text": "The Company corrected this classification as part of the restatement. The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarters ended March 31, 2024 and June 30, 2024 and the unaudited statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as adjusted for the quarter and year to date periods ended March 31, 2024 and June 30, 2024. Restatement adjustments are reflected as follows:",
+   "sha256": "88d7d4ee1d86136370f97e4465f59ac2df09fd3ed76e47469f982e256ce7de71"
+  },
+  {
+   "evidence_id": "ev-1571ba8255",
+   "accession": "0002001184-25-000070",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001184/000200118425000070/pacs-20250630.htm",
+   "filed": "2025-11-19",
+   "section": "10-Q text block 41",
+   "locator": "pacs-20250630.htm#block=41;char=13949",
+   "text": "The following tables present the unaudited condensed combined/consolidated balance sheets, statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as previously reported, the restatement adjustments and the unaudited condensed combined/consolidated balance sheets for the quarter ended June 30, 2024 and the unaudited statements of income (loss) and comprehensive income (loss), statements of stockholders\u2019 equity, and statements of cash flows as adjusted for the quarter and year to date periods ended June 30, 2024. 7 Table of Contents PACS GROUP, INC. AND SUBSIDIARIES NOTES TO UNAUDITED CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (dollars in thousands, except for share and per share values) Restatement adjustments are reflected as follows:",
+   "sha256": "77844155be3c2c595b8eef3b70e6bffdf28f2af7669c0ae6696361669e8e524f"
+  }
+ ],
+ "agent": {
+  "cycles": 5,
+  "tool_calls": 11,
+  "sec_requests": 1,
+  "input_tokens": 56797,
+  "output_tokens": 1136,
+  "cost_usd": "0.04770975",
+  "prices_known": true,
+  "model_calls_made": true,
+  "findings": [],
+  "tool_log": [
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-06-30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-24-000035",
+     "document": "pacs-20240630.htm",
+     "terms": [
+      "net income loss",
+      "restated",
+      "2024-06-30"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 1,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "previously reported",
+      "restatement",
+      "net income"
+     ],
+     "top_k": 5
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "restated",
+      "net income",
+      "June 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "correction",
+      "net income",
+      "June 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 2,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "prior periods",
+      "net income",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "restatement",
+      "June 30, 2024",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "misclassification",
+      "net income",
+      "restated"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 3,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "prior period",
+      "restated statements",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 4,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "restatement of previously issued",
+      "health care reimbursement",
+      "net income"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   },
+   {
+    "cycle": 5,
+    "tool": "search_filing_sections",
+    "args": {
+     "accession": "0002001184-25-000067",
+     "document": "pacs-20240930.htm",
+     "terms": [
+      "restated financial statements",
+      "misstatement",
+      "June 30, 2024"
+     ],
+     "top_k": 8
+    },
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "versions": {
+  "graph": "spec-003-v1",
+  "prompt": "agent-v4",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_label": "live"
+ },
+ "duration_s": 11.708,
+ "resumed": false
+}
