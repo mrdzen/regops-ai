@@ -12,7 +12,7 @@ This document defines the product and the MVP commitments. Implementation specs 
 
 ### 0.1. Sources and change rules
 
-- The original v1.0 specification; SPIKE-001; `spikes/001-sec-edgar/FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `benchmarks/eval2/score.json`, `benchmarks/eval3/score.json`, `benchmarks/eval3/run_live.log` from the spike snapshot.
+- The original v1.0 specification; SPIKE-001; `docs/spikes/SPIKE-001-FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `benchmarks/eval2/score.json`, `benchmarks/eval3/score.json`, `benchmarks/eval3/run_live.log` from the spike snapshot.
 - Do not retroactively change historical results, frozen code or the golden dataset. Record errors in reports as a separate erratum; keep the original report.
 - On a conflict between requirements, an ADR and an implementation spec, stop the affected work and request a decision from the product owner. New ADRs may not silently expand scope.
 - Implementation continues in the same repository. Specify the path to the preserved spike snapshot during the reorganization; the file names above refer to the original archive, not to the target structure that has already been created.
@@ -302,7 +302,7 @@ regops-ai/
   .ai/specs/implemented/
   .ai/specs/implementation/
   docs/adr/
-  spikes/001-sec-edgar/   # spike findings; frozen code lives in Git tag spike-001-final
+  docs/spikes/            # spike findings; frozen spike code lives in Git tag spike-001-final
   backend/               # reusable production modules and tests
   frontend/
   datasets/              # corpus manifests; golden answers isolated from runtime

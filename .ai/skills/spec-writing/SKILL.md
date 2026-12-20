@@ -10,7 +10,7 @@ Design the change on paper first. The spec is what `pre-implement-spec` audits a
 ## Workflow
 
 1. **Load context.** Read `AGENTS.md` (Task Router rows that match), `.ai/specs/AGENTS.md`, `.ai/specs/PRODUCT.md`, `.ai/lessons.md`,
-   `spikes/001-sec-edgar/FINDINGS.md` → "Status: CLOSED", and the source files the change touches. For an MVP item, also read the eval
+   `docs/spikes/SPIKE-001-FINDINGS.md` → "Status: CLOSED", and the source files the change touches. For an MVP item, also read the eval
    findings for the E-numbers it cites (`benchmarks/eval2/EVAL2_FINDINGS.md`, `benchmarks/eval3/EVAL3_FINDINGS.md`).
 2. **Look before you ask.** Search the repo for anything the code or past findings answer; record it under Decisions
    with its source (e.g. "tolerance comes from `decimals` — `compare_facts.py`"). Ask only what the repo cannot answer:

@@ -4,7 +4,7 @@ How to set up, run and check RegOps AI on a developer machine. The product overv
 rules in `AGENTS.md`, the production setup in `docs/DEPLOYMENT.md`. Paths are relative to the repository root.
 
 The repository started as SPIKE-001 (`.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md`; results and the
-decision in `spikes/001-sec-edgar/FINDINGS.md`); the pipeline commands below come from it.
+decision in `docs/spikes/SPIKE-001-FINDINGS.md`); the pipeline commands below come from it.
 
 ## Setup
 

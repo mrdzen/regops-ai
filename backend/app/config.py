@@ -1,7 +1,7 @@
 """Application-wide locations and settings (SPEC-005).
 
 - `ROOT` is the repository root, where the data folders stay (`benchmarks/` with the dev cases and every eval
-  set, `datasets/`, `fixtures/`, `spikes/`) while the code lives in `backend/app/`. This is the only module that computes it;
+  set, `datasets/`, `fixtures/`) while the code lives in `backend/app/`. This is the only module that computes it;
   `REGOPS_ROOT` overrides it (for an installed copy whose source path is not in the repository).
 - `Settings` is every environment variable the code reads, in one typed class. Values come from the process
   environment first, then from `ROOT/.env` (as `load_dotenv` without override did); an empty value counts as unset.
