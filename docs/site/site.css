@@ -189,3 +189,7 @@ h1.wide { max-width: 22ch; }
 .steps > li > div { max-width: 72ch; font-size: 16px; }
 .steps b { font-weight: 600; }
 .strip svg { min-width: 760px; }
+
+/* links to the source code on GitHub */
+a.src { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
+a.src:hover { text-decoration: underline solid currentColor; }

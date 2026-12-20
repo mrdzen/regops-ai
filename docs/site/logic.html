@@ -19,7 +19,7 @@
 </nav>
 
 <div class="hero">
-  <p class="kicker">Handbook · page 2 of 3 · backend/app/pipeline/</p>
+  <p class="kicker">Handbook · page 2 of 3 · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app/pipeline">backend/app/pipeline/</a></p>
   <h1 class="wide">Two versions, one <span class="c">rule</span></h1>
   <p class="lede">The pipeline finds two filed versions of the same value, checks that they describe the same thing, subtracts them exactly and then looks for the company's own words about a correction. Every step is code. No model is called anywhere on this page.</p>
 
@@ -48,23 +48,23 @@
   <div class="nodes">
     <article class="node" id="e1">
       <header><span class="num">E1</span><h3>fetch</h3><span class="chip">code</span></header>
-      <p>Downloads the company's filing list, Company Facts and the documents of selected filings. All SEC traffic goes through one class, <code>SecClient</code>: it sets the User-Agent, keeps the rate at 2 requests per second, retries on <code>Retry-After</code>, enforces a budget of 60 requests per case and 200 in total, and caches every response by sha256. In offline mode it reads only the cache.</p>
-      <dl><dt>Code</dt><dd>sec_client.py, fetch_filings.py</dd></dl>
+      <p>Downloads the company's filing list, Company Facts and the documents of selected filings. All SEC traffic goes through one class, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a>: it sets the User-Agent, keeps the rate at 2 requests per second, retries on <code>Retry-After</code>, enforces a budget of 60 requests per case and 200 in total, and caches every response by sha256. In offline mode it reads only the cache.</p>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py">sec_client.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py">fetch_filings.py</a></dd></dl>
     </article>
     <article class="node" id="e2">
       <header><span class="num">E2</span><h3>extract</h3><span class="chip">code</span></header>
       <p>Picks the filings that can contain the period: periodic reports with XBRL, filed on or before <code>as_of</code>, with a report date from the period end up to about 15 months later; at most eight. A full-year period reads only 10-K and 10-K/A. It then reads each filing's XBRL and labels every fact with a role: as reported, as previously reported or adjustment. Company Facts is read as a cross-check only.</p>
-      <dl><dt>Code</dt><dd>extract_facts.py, xbrl_edgartools.py, html_tables.py</dd></dl>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py">extract_facts.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py">xbrl_edgartools.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py">html_tables.py</a></dd></dl>
     </article>
     <article class="node" id="e3">
       <header><span class="num">E3</span><h3>compare</h3><span class="chip">code</span></header>
       <p>Chooses a pair of versions and checks that they are comparable (the checklist below). If they are, it computes <code>revised − original</code> in exact decimals. A zero or rounding-only difference gives <code>no_correction_found</code>; any other difference gives <code>candidate_discrepancy</code>. This stage is pure: no network, no files, no model.</p>
-      <dl><dt>Code</dt><dd>compare_facts.py</dd></dl>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py">compare_facts.py</a></dd></dl>
     </article>
     <article class="node" id="e4">
       <header><span class="num">E4</span><h3>evidence</h3><span class="chip">code</span></header>
       <p>Reads at most eight documents filed between the period end and <code>as_of</code>: Item 4.02 8-Ks and the main documents of the filings that supplied the compared facts. Each document is split into blocks (a table is one block). Blocks are scored by correction vocabulary and the words of the asked line; the top twelve become evidence, each with a stable id. A document filed after <code>as_of</code> raises an error before it is fetched.</p>
-      <dl><dt>Code</dt><dd>retrieve_evidence.py</dd></dl>
+      <dl><dt>Code</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py">retrieve_evidence.py</a></dd></dl>
     </article>
   </div>
 </section>
@@ -75,12 +75,13 @@
     <p>If a later filing tags a value as previously reported, the pair starts there: the revised value is that filing's own figure for the line, and the original is searched in earlier filings. When an earlier filing holds the same previously reported value, the pair is labelled <code>independent</code>: two filings agree on what the old number was. When none is found, the pair comes from the correction table alone and is labelled <code>correction_table_only</code>.</p>
     <p>If no filing tags a previously reported value, the earliest and the latest as-reported facts with the same concept and dimensions are compared.</p>
     <p>A number is never accepted from a single source. It needs a correction table whose arithmetic adds up (previous + adjustment = restated) or a later filing.</p>
+    <p>Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>select_pairs</code></a>.</p>
   </div>
 </section>
 
 <section>
   <h2>The comparability checklist</h2>
-  <p class="sub">Both facts must match on every line before a difference is computed. Any doubt gives <code>not_comparable</code> with the reason.</p>
+  <p class="sub">Both facts must match on every line before a difference is computed. Any doubt gives <code>not_comparable</code> with the reason. Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare</code></a>.</p>
   <div class="tablebox">
   <table>
     <thead><tr><th>Check</th><th>Rule</th></tr></thead>
@@ -104,7 +105,7 @@
 
 <section id="decide">
   <h2>The decision, rule by rule</h2>
-  <p class="sub">The function <code>investigate.decide</code> applies these rules in order. The first one that matches gives the status.</p>
+  <p class="sub">The function <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a> applies these rules in order. The first one that matches gives the status.</p>
   <ol class="steps">
     <li><div><b>The company behind the CIK changed after the period.</b> This rule applies when the pair comes from two filings. An Item 5.06 8-K or the end of a SPAC-like former name, dated after the period end and by <code>as_of</code>, means the two filings may describe different entities. Result: <span class="st">not_comparable</span></div></li>
     <li><div><b>A compared filing shows a possible XBRL tagging error.</b> The value may not be the asked line. Result: <span class="st">insufficient_evidence</span></div></li>
@@ -117,7 +118,7 @@
 
 <section>
   <h2>What counts as confirmation</h2>
-  <p class="sub">A passage can confirm only if it comes from the revising filing, the filing of the correction table or a post-period Item 4.02 8-K, filed on or before <code>as_of</code>. It must name the period end date. Then one of two rules must hold.</p>
+  <p class="sub">A passage can confirm only if it comes from the revising filing, the filing of the correction table or a post-period Item 4.02 8-K, filed on or before <code>as_of</code>. It must name the period end date. Then one of two rules must hold. Code: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>confirming_evidence</code></a> and <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>value_confirms</code></a>.</p>
   <div class="split">
     <div class="pane">
       <h3>The word rule</h3>
@@ -137,14 +138,14 @@
 <section>
   <h2>Known limits</h2>
   <ul class="rules">
-    <li><b>A short list of lines</b>The asked line maps to a hand-checked list of XBRL concepts. Only net income (loss) is verified; the other entries are kept for the early cases.</li>
+    <li><b>A short list of lines</b>The asked line maps to a hand-checked list of XBRL concepts (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>CONCEPT_CANDIDATES</code></a>). Only net income (loss) is verified; the other entries are kept for the early cases.</li>
     <li><b>Predecessor companies</b>A SPAC merger or a rename under one CIK can make a predecessor's filing look like the new company's. The guard catches an Item 5.06 8-K and SPAC-like former names; a predecessor with neither signal goes undetected.</li>
     <li><b>Safe misses are accepted</b>When the rules cannot confirm a real correction, the answer is <code>insufficient_evidence</code>. The design prefers this to a wrong number.</li>
   </ul>
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Next: <a href="agent-graph.html">Agent graph</a>. Source: <code>backend/app/pipeline/investigate.py</code>, <code>compare_facts.py</code>, <code>extract_facts.py</code>, <code>retrieve_evidence.py</code>, <code>sec_client.py</code>.
+  Next: <a href="agent-graph.html">Agent graph</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>backend/app/pipeline/investigate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>sec_client.py</code></a>. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_compare.py"><code>test_compare.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>.
 </footer>
 </div>
 </body>

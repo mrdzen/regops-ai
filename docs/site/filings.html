@@ -32,7 +32,7 @@
     <tbody>
       <tr><td>CIK</td><td>The SEC's permanent number of a filer.</td><td>Identifies the company in a case. One CIK can outlive a merger or a rename, so the reporting entity's name is checked too.</td></tr>
       <tr><td>Accession number</td><td>The unique id of one filing, for example <code>0000320193-24-000123</code>.</td><td>Names the source of every fact and every evidence passage.</td></tr>
-      <tr><td>Form</td><td>The type of the filing: 10-K, 10-Q, 8-K and others.</td><td>Decides whether the filing can supply facts, evidence or neither.</td></tr>
+      <tr><td>Form</td><td>The type of the filing: 10-K, 10-Q, 8-K and others.</td><td>Decides whether the filing can supply facts, evidence or neither (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>discover_filings</code></a>).</td></tr>
       <tr><td>Filing date</td><td>The day the SEC received the filing.</td><td>The only date compared with <code>as_of</code>. A filing is visible when its filing date is on or before <code>as_of</code>.</td></tr>
       <tr><td>Report date</td><td>The end of the period the filing reports on.</td><td>Selects the filings that can contain the asked period.</td></tr>
     </tbody>
@@ -50,7 +50,7 @@
       <tr><td><code>10-K</code></td><td>The annual report with audited financial statements for the fiscal year, plus comparatives for earlier years.</td><td>A source of facts. For a full-year period only 10-K and 10-K/A are read.</td></tr>
       <tr><td><code>10-Q</code></td><td>The quarterly report with unaudited statements. A company files three per fiscal year; the fourth quarter is covered by the 10-K.</td><td>A source of facts for quarterly periods and balance-sheet dates.</td></tr>
       <tr><td><code>10-K/A</code>, <code>10-Q/A</code></td><td>An amendment that replaces or completes an earlier 10-K or 10-Q. After a material error the company refiles the corrected statements this way.</td><td>A source of facts. An amended filing for the asked period, filed after a non-reliance notice, can show that the value stayed unchanged.</td></tr>
-      <tr><td><code>8-K</code></td><td>A current report about a specific event. Each event type has an item number.</td><td>Only two items are read: 4.02 and 5.06 (below). Other 8-Ks are ignored.</td></tr>
+      <tr><td><code>8-K</code></td><td>A current report about a specific event. Each event type has an item number.</td><td>Only two items are read: 4.02 and 5.06 (below). Other 8-Ks are ignored. Item 4.02 is detected by <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>is_item_402</code></a>.</td></tr>
       <tr><td><code>10-KT</code>, <code>10-QT</code></td><td>Transition reports, filed when a company changes its fiscal year end.</td><td>Not a source of facts. Their amended forms count as amended periodic reports in the non-reliance rule.</td></tr>
     </tbody>
   </table>
@@ -111,8 +111,8 @@
   <div class="prose">
     <h3>Two places to read facts from</h3>
     <p><b>Company Facts</b> is an SEC endpoint with every historical version of a concept for a company. It is quick but drops dimensions and contexts, so RegOps uses it only as a cross-check; such a fact can never be compared on its own.</p>
-    <p><b>Filing-level XBRL</b> is the tagged data of one filing, with full contexts. This is the source of the facts that are compared. RegOps reads it with the EdgarTools library and builds each value from its string form, as an exact decimal.</p>
-    <p>Some filings show a correction table only in HTML, with no restatement tagging. A narrow fallback reads such tables and the matching statement row.</p>
+    <p><b>Filing-level XBRL</b> is the tagged data of one filing, with full contexts. This is the source of the facts that are compared. RegOps reads it with the EdgarTools library (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py"><code>xbrl_edgartools.py</code></a>) and builds each value from its string form, as an exact decimal.</p>
+    <p>Some filings show a correction table only in HTML, with no restatement tagging. A narrow fallback (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py"><code>html_tables.py</code></a>) reads such tables and the matching statement row.</p>
   </div>
 </section>
 
@@ -124,7 +124,7 @@
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Next: <a href="logic.html">Pipeline logic</a>. Source: <code>backend/app/pipeline/extract_facts.py</code>, <code>fetch_filings.py</code>, <code>models.py</code>, <code>docs/adr/ADR-001-SEC-DATA-LAYER.md</code>, <code>docs/adr/ADR-003-EDGARTOOLS-ONLY.md</code>.
+  Next: <a href="logic.html">Pipeline logic</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>backend/app/pipeline/extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py"><code>fetch_filings.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>models.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md"><code>docs/adr/ADR-001-SEC-DATA-LAYER.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-003-EDGARTOOLS-ONLY.md"><code>docs/adr/ADR-003-EDGARTOOLS-ONLY.md</code></a>.
 </footer>
 </div>
 </body>

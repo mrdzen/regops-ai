@@ -75,15 +75,15 @@
 <section>
   <h2>Rules that hold on every page</h2>
   <ul class="rules">
-    <li><b>Money is exact</b>Values, deltas and tolerances are <code>Decimal</code>, never floating point.</li>
+    <li><b>Money is exact</b>Values, deltas and tolerances are <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/models.py"><code>Decimal</code></a>, never floating point.</li>
     <li><b>No data from the future</b>A filing is visible only when its filing date is on or before <code>as_of</code>.</li>
     <li><b>One source is not enough</b>A number is accepted only with a correction table whose arithmetic adds up, or with a later filing.</li>
-    <li><b>The decision is deterministic</b>The status comes from code. A model may choose what to read and explain the cause, and nothing else.</li>
+    <li><b>The decision is deterministic</b>The status comes from code (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a>). A model may choose what to read and explain the cause, and nothing else.</li>
   </ul>
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Source: the repository's <code>AGENTS.md</code> and <code>backend/app/</code>. Demo: <a href="https://regops.mrdzen.com">regops.mrdzen.com</a>. Update these pages when the rules they describe change.
+  Source: the repository's <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/AGENTS.md"><code>AGENTS.md</code></a> and <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app"><code>backend/app/</code></a>. Demo: <a href="https://regops.mrdzen.com">regops.mrdzen.com</a>. Update these pages when the rules they describe change.
 </footer>
 </div>
 </body>
