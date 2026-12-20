@@ -263,7 +263,7 @@ score = sum(len(p.findall(text)) for p in pats)</code></pre></div>
     <div class="pane">
       <h3 class="tag-m">Weaker</h3>
       <ul>
-        <li><b>No semantic match.</b> <code>restatement</code> does not find <code>restated</code>; "error" does not find "misstatement". Regex stems and the model's own terms cover part of it.</li>
+        <li><b>No semantic match in the agent's search.</b> The baseline uses regex stems (<code>restat*</code>, <code>misstat*</code>, <code>error</code>), so it is not affected. The agent's <code>search_filing_sections</code> counts literal substrings: <code>restatement</code> does not find <code>restated</code>. The model covers part of this by choosing its terms, often copying the company's own wording from the excerpts already in its context. No eval miss has been traced to this yet.</li>
         <li><b>Plain scoring.</b> Raw match counts, no BM25: common words weigh as much as rare ones, and long blocks have an edge.</li>
         <li><b>Coverage.</b> The baseline reads only the primary document of at most eight filings. Exhibits are reached only by the agent, and only if it asks for them.</li>
       </ul>
