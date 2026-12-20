@@ -87,7 +87,7 @@
     <tbody>
       <tr><td><code>insufficient_evidence</code></td><td><code>confirm_and_explain</code></td><td>The agent looks for a confirming passage. After every cycle <code>verify</code> calls <code>decide</code> again, and the status can become <code>confirmed_correction</code>.</td></tr>
       <tr><td><code>confirmed_correction</code></td><td><code>explain_only</code></td><td>The status is locked. The agent looks only for passages that give the cause of the correction; <code>decide</code> is not called again.</td></tr>
-      <tr><td>any other, for example <code>no_correction_found</code> or <code>not_comparable</code></td><td><code>none</code></td><td>New passages cannot change the status, so the graph goes straight to <code>final_gate</code>. No model call at all. The <code>force_agent</code> flag sends these cases to the agent too, with the goal <code>explain_only</code>.</td></tr>
+      <tr><td>any other, for example <code>no_correction_found</code> or <code>not_comparable</code></td><td><code>none</code></td><td>New passages cannot change the status, so the graph goes straight to <code>final_gate</code> and the model is not called. The <code>force_agent</code> flag sends these cases to the agent too, with the goal <code>explain_only</code>.</td></tr>
     </tbody>
   </table>
   </div>
