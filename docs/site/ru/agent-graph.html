@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Граф агента RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/agent-graph.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/agent-graph.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/agent-graph.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/agent-graph.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./">Справочник RegOps</a>
+  <a class="item" href="filings.html">Документы SEC</a>
+  <a class="item" href="logic.html">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html" aria-current="page">Граф агента</a>
+  <a class="item" href="search.html">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../agent-graph.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/agent-graph.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="agent-graph.html" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Справочник · страница 3 из 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">backend/app/agent/graph.py</a> · стратегия C · LangGraph</p>
+  <h1><span class="m">Модель</span> выбирает, что читать. Статус определяет <span class="c">код</span>.</h1>
+  <p class="lede">Агент отвечает на один вопрос: исправила ли компания показатель за период? Он запускает тот же детерминированный пайплайн, что и стратегия A, и подключает модель только там, где пайплайну не хватило доказательств или нужно объяснить причину. Модель ищет фрагменты в документах SEC. Доступа к числам и к статусу у неё нет.</p>
+  <ul class="facts">
+    <li><b>8</b>узлов в графе</li>
+    <li><b>2</b>узла вызывают модель</li>
+    <li><b>5</b>инструментов только для чтения</li>
+    <li><b>6</b>причин остановки</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <div class="switch" role="group" aria-label="Маршрут по статусу baseline">
+        <span>Статус baseline:</span>
+        <button type="button" data-route="all" aria-pressed="true">весь граф</button>
+        <button type="button" data-route="confirm" aria-pressed="false">insufficient_evidence</button>
+        <button type="button" data-route="explain" aria-pressed="false">confirmed_correction</button>
+        <button type="button" data-route="det" aria-pressed="false">любой другой</button>
+      </div>
+      <div class="legend"><span><i class="lc"></i>код</span><span><i class="lm"></i>вызов модели</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1140 372" role="img" aria-label="Граф агента: baseline, route, затем цикл plan, act, verify, после него report, final_gate и persist. От route обходной путь ведёт прямо к final_gate без вызова модели.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+
+        <g class="e" data-e="start"><circle cx="20" cy="136" r="6" fill="currentColor"/><line x1="26" y1="136" x2="49" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="b-r"><line x1="170" y1="136" x2="209" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="r-p"><line x1="330" y1="136" x2="419" y2="136" marker-end="url(#arr)"/><text x="374" y="127" text-anchor="middle">к агенту</text></g>
+        <g class="e" data-e="p-a"><line x1="540" y1="136" x2="629" y2="136" marker-end="url(#arr)"/><text x="584" y="127" text-anchor="middle">tool_calls</text></g>
+        <g class="e" data-e="a-v"><line x1="750" y1="136" x2="799" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e loop" data-e="loop"><path d="M860,110 V52 H480 V109" marker-end="url(#arr)"/><text x="670" y="43" text-anchor="middle">нет stop_reason: следующий цикл</text></g>
+        <g class="e" data-e="p-rep"><path d="M480,162 V276 H629" marker-end="url(#arr)"/><text x="490" y="226">stop_reason</text></g>
+        <g class="e" data-e="v-rep"><path d="M845,162 V206 H690 V249" marker-end="url(#arr)"/><text x="767" y="198" text-anchor="middle">stop_reason</text></g>
+        <g class="e" data-e="rep-g"><line x1="750" y1="276" x2="799" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="bypass"><path d="M270,162 V340 H860 V303" marker-end="url(#arr)"/><text x="565" y="358" text-anchor="middle">детерминированный путь: модель не вызывается</text></g>
+        <g class="e" data-e="g-per"><line x1="920" y1="276" x2="969" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="end"><line x1="1090" y1="276" x2="1110" y2="276" marker-end="url(#arr)"/><circle cx="1122" cy="276" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="1122" cy="276" r="5" fill="currentColor"/></g>
+
+        <a href="#n-baseline" data-n="baseline"><g class="n"><rect x="50" y="110" width="120" height="52" rx="5"/><text class="nm" x="110" y="133" text-anchor="middle">baseline</text><text class="sb" x="110" y="150" text-anchor="middle">пайплайн A</text></g></a>
+        <a href="#n-route" data-n="route"><g class="n"><rect x="210" y="110" width="120" height="52" rx="5"/><text class="nm" x="270" y="133" text-anchor="middle">route</text><text class="sb" x="270" y="150" text-anchor="middle">выбор по статусу</text></g></a>
+        <a href="#n-plan" data-n="plan"><g class="n model"><rect x="420" y="110" width="120" height="52" rx="5"/><text class="nm" x="480" y="133" text-anchor="middle">plan</text><text class="sb" x="480" y="150" text-anchor="middle">модель выбирает</text></g></a>
+        <a href="#n-act" data-n="act"><g class="n"><rect x="630" y="110" width="120" height="52" rx="5"/><text class="nm" x="690" y="133" text-anchor="middle">act</text><text class="sb" x="690" y="150" text-anchor="middle">инструменты</text></g></a>
+        <a href="#n-verify" data-n="verify"><g class="n"><rect x="800" y="110" width="120" height="52" rx="5"/><text class="nm" x="860" y="133" text-anchor="middle">verify</text><text class="sb" x="860" y="150" text-anchor="middle">снова decide()</text></g></a>
+        <a href="#n-report" data-n="report"><g class="n model"><rect x="630" y="250" width="120" height="52" rx="5"/><text class="nm" x="690" y="273" text-anchor="middle">report</text><text class="sb" x="690" y="290" text-anchor="middle">модель объясняет</text></g></a>
+        <a href="#n-final_gate" data-n="final_gate"><g class="n"><rect x="800" y="250" width="120" height="52" rx="5"/><text class="nm" x="860" y="273" text-anchor="middle">final_gate</text><text class="sb" x="860" y="290" text-anchor="middle">проверка ссылок</text></g></a>
+        <a href="#n-persist" data-n="persist"><g class="n"><rect x="970" y="250" width="120" height="52" rx="5"/><text class="nm" x="1030" y="273" text-anchor="middle">persist</text><text class="sb" x="1030" y="290" text-anchor="middle">отчёт на диск</text></g></a>
+      </svg>
+      </div>
+      <figcaption id="cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Три маршрута из одного узла</h2>
+  <p class="sub">Узел <code>route</code> смотрит только на статус baseline и решает, нужна ли модель и с какой целью.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Статус baseline</th><th>Цель</th><th>Что происходит</th></tr></thead>
+    <tbody>
+      <tr><td><code>insufficient_evidence</code></td><td><code>confirm_and_explain</code></td><td>Агент ищет подтверждающий фрагмент. После каждого цикла <code>verify</code> снова вызывает <code>decide</code>, и статус может стать <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>confirmed_correction</code></td><td><code>explain_only</code></td><td>Статус зафиксирован. Агент ищет только фрагменты, в которых названа причина исправления; <code>decide</code> повторно не вызывается.</td></tr>
+      <tr><td>любой другой, например <code>no_correction_found</code> или <code>not_comparable</code></td><td><code>none</code></td><td>Новые фрагменты не могут изменить статус, поэтому граф идёт прямо к <code>final_gate</code> и модель не вызывается. Флаг <code>force_agent</code> отправляет к агенту и эти кейсы, с целью <code>explain_only</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Восемь узлов по порядку</h2>
+  <p class="sub">Каждый узел получает состояние и возвращает словарь изменений. LangGraph сохраняет состояние в PostgreSQL после каждого узла.</p>
+  <div class="nodes">
+
+    <article class="node" id="n-baseline">
+      <header><span class="num">1</span><h3>baseline</h3><span class="chip">код</span></header>
+      <p>Запускает <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.baseline</code></a>, ту же функцию, что и стратегия A: загрузить документы, извлечь факты, сравнить их, собрать первые доказательства и выбрать статус. Он также обнуляет счётчики бюджета и создаёт пустые списки, которыми пользуется цикл.</p>
+      <dl><dt>Пишет</dt><dd>facts, filings, comparison, baseline_evidence, baseline_status, status, counters</dd><dt>Далее</dt><dd>route</dd></dl>
+    </article>
+
+    <article class="node" id="n-route">
+      <header><span class="num">2</span><h3>route</h3><span class="chip">код</span></header>
+      <p>Выбирает маршрут по статусу baseline (таблица выше). На детерминированном пути сразу ставит причину остановки <code>deterministic_path</code>.</p>
+      <dl><dt>Пишет</dt><dd>routing, goal, routing_reason</dd><dt>Далее</dt><dd>plan или final_gate</dd></dl>
+    </article>
+
+    <article class="node model" id="n-plan">
+      <header><span class="num">3</span><h3>plan</h3><span class="chip">модель</span></header>
+      <p>Единственный узел, в котором модель выбирает действия. В первом цикле она получает системный промпт и контекст: кейс, сравнение, видимые документы, найденные к этому моменту доказательства и бюджет. В следующих циклах она видит весь диалог с результатами инструментов. Лимиты проверяются перед вызовом. Ответ без вызовов инструментов останавливает цикл с причиной <code>model_stopped</code>.</p>
+      <dl><dt>Пишет</dt><dd>messages, counters, иногда stop_reason</dd><dt>Далее</dt><dd>act или report</dd></dl>
+    </article>
+
+    <article class="node" id="n-act">
+      <header><span class="num">4</span><h3>act</h3><span class="chip">код</span></header>
+      <p>Выполняет запрошенные вызовы через <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.call_tool</code></a>. Аргументы проверяются по схеме, и доступны только документы в границах кейса. Блоки, зарегистрированные через <code>get_evidence</code>, попадают в реестр доказательств. Узел считает, сколько новых id доказательств появилось за цикл. Если лимит вызовов инструментов заканчивается посреди пакета, оставшиеся вызовы получают ошибку <code>budget_exhausted</code>.</p>
+      <dl><dt>Пишет</dt><dd>messages, agent_evidence, findings, tool_log, seen_ids, cycle_new_ids, counters</dd><dt>Далее</dt><dd>verify</dd></dl>
+    </article>
+
+    <article class="node" id="n-verify">
+      <header><span class="num">5</span><h3>verify</h3><span class="chip">код</span></header>
+      <p>При цели <code>confirm_and_explain</code> он снова вызывает неизменённую функцию <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a> на доказательствах baseline вместе с доказательствами агента. Результатом может быть только прежний статус или <code>confirmed_correction</code>; всё остальное считается ошибкой в коде и завершает запуск сбоем. Если статус изменился, цикл заканчивается с причиной <code>evidence_sufficient</code>. Два цикла подряд без нового id доказательства дают <code>no_progress</code>.</p>
+      <dl><dt>Пишет</dt><dd>status, limitations, confirming_evidence_ids, status_changed_by, empty_cycles</dd><dt>Далее</dt><dd>plan или report</dd></dl>
+    </article>
+
+    <article class="node model" id="n-report">
+      <header><span class="num">6</span><h3>report</h3><span class="chip">модель</span></header>
+      <p>Второй и последний вызов модели. Модель получает итоговое сравнение и тексты доказательств и должна вызвать функцию <code>submit_report</code>. Её аргументы проверяются по схеме <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>ReportDraft</code></a>: краткая причина, до шести утверждений с id доказательств и дословной цитатой и то, чего не хватило. В схеме нет полей ни для статуса, ни для чисел. Если бюджет не позволяет сделать вызов или ответ не проходит схему, в черновик попадает пометка, и отчёт пишется без объяснения.</p>
+      <dl><dt>Пишет</dt><dd>draft, counters</dd><dt>Далее</dt><dd>final_gate</dd></dl>
+    </article>
+
+    <article class="node" id="n-final_gate">
+      <header><span class="num">7</span><h3>final_gate</h3><span class="chip">код</span></header>
+      <p>Проверяет каждое утверждение модели. Утверждение сохраняется, только если все его id есть в реестре доказательств, а блоки поданы не позже <code>as_of</code>. Затем код ищет цитату в тексте процитированного фрагмента: если она найдена, ставится метка <code>quoted</code>, если нет — <code>cited_unverified</code>. На детерминированном пути черновика нет, и причина получает метку <code>unknown</code>.</p>
+      <dl><dt>Пишет</dt><dd>cause (label, summary, claims, removed_claims)</dd><dt>Далее</dt><dd>persist</dd></dl>
+    </article>
+
+    <article class="node" id="n-persist">
+      <header><span class="num">8</span><h3>persist</h3><span class="chip">код</span></header>
+      <p>Собирает итоговый отчёт: статус, сравнение, доказательства, причина, счётчики, журнал инструментов, версии графа и промптов, длительность. Он записывает отчёт в JSON-файл в <code>out_dir</code> и сохраняет его в состоянии, поэтому повторный запуск завершённого запуска возвращает сохранённый отчёт.</p>
+      <dl><dt>Пишет</dt><dd>report</dd><dt>Далее</dt><dd>END</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Как заканчивается цикл</h2>
+  <p class="sub">Цикл <code>plan → act → verify</code> продолжается, пока в состоянии нет <code>stop_reason</code>. Причин шесть, и в отчёте всегда видно, какая из них сработала.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>stop_reason</th><th>Кто ставит</th><th>Условие</th></tr></thead>
+    <tbody>
+      <tr><td><code>evidence_sufficient</code></td><td>verify</td><td><code>decide</code> перевела статус в <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>model_stopped</code></td><td>plan</td><td>Модель ответила текстом и не запросила ни одного инструмента.</td></tr>
+      <tr><td><code>no_progress</code></td><td>verify</td><td>Два цикла подряд не дали ни одного нового id доказательства.</td></tr>
+      <tr><td><code>budget_exhausted</code></td><td>plan, act</td><td>Следующий вызов не укладывается в лимит по циклам, вызовам инструментов, токенам или стоимости.</td></tr>
+      <tr><td><code>timeout</code></td><td>plan, act</td><td>Время запуска истекло. Время отсчитывается от старта, поэтому запуск, возобновлённый после долгого перерыва, останавливается на первой же проверке.</td></tr>
+      <tr><td><code>deterministic_path</code></td><td>route</td><td>Агент не понадобился.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Бюджет одного запуска</h2>
+  <p class="sub">Лимиты проверяются перед каждым вызовом модели и каждым вызовом инструмента. Для проверки вызов модели оценивается по худшему случаю: расчётный вход плюс предел на выход. После вызова списывается фактический расход. Значения по умолчанию из <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.Limits</code></a>:</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Лимит</th><th class="num">По умолчанию</th><th>Что считает</th></tr></thead>
+    <tbody>
+      <tr><td><code>max_cycles</code></td><td class="num">6</td><td>Вызовы модели в узле <code>plan</code>.</td></tr>
+      <tr><td><code>max_tool_calls</code></td><td class="num">20</td><td>Вызовы инструментов за весь запуск.</td></tr>
+      <tr><td><code>max_tokens</code></td><td class="num">60 000</td><td>Входные и выходные токены вместе.</td></tr>
+      <tr><td><code>max_output_tokens</code></td><td class="num">1500</td><td>Предел на ответ одного вызова модели.</td></tr>
+      <tr><td><code>max_seconds</code></td><td class="num">120</td><td>Время с начала запуска.</td></tr>
+      <tr><td><code>max_cost_usd</code></td><td class="num">0.20</td><td>Стоимость вызовов модели, вычисленная в <code>Decimal</code>.</td></tr>
+      <tr><td><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>AGENT_SEC_REQUEST_LIMIT</code></a></td><td class="num">15</td><td>Сетевые запросы к SEC сверх baseline. Чтение из кеша бесплатно.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Чего модель делать не может</h2>
+  <p class="sub">Эти ограничения следуют из структуры графа и из проверок в коде. Промпт их только повторяет.</p>
+  <ul class="rules">
+    <li><b>Изменить статус</b>Статус записывает только <code>decide</code>. Доказательства агента могут сдвинуть его в одну сторону: из <code>insufficient_evidence</code> в <code>confirmed_correction</code>. Любой другой переход <code>verify</code> считает ошибкой в коде.</li>
+    <li><b>Изменить число</b>Факты и сравнение приходят из baseline. Инструменты <code>get_financial_facts</code> и <code>compare_facts</code> только показывают их, а значения передаются строками.</li>
+    <li><b>Сослаться на доказательство, которого нет</b><code>final_gate</code> удаляет утверждение с id, которого нет в реестре, и записывает причину в <code>removed_claims</code>.</li>
+    <li><b>Выдать пересказ за цитату</b>Код ищет цитату длиной от 20 до 300 символов в тексте фрагмента как подстроку. Метка <code>quoted</code> означает, что эти слова есть в источнике. Она не обещает, что они подтверждают утверждение.</li>
+    <li><b>Заглянуть в будущее или в другую компанию</b>Инструменты видят только документы того же CIK, поданные между концом периода и <code>as_of</code>. Аргумента с URL у них нет.</li>
+    <li><b>Выйти в сеть в обход SecClient</b>Каждый запрос идёт через <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a> с его ограничением частоты, бюджетами и кешем. Инструменты только читают.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Инструменты узла plan</h2>
+  <p class="sub">Модель называет инструмент и его аргументы; узел <code>act</code> их выполняет. Ожидаемые ошибки возвращаются модели как данные, а сбой транспорта завершает запуск сбоем. Код: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>; описания, которые видит модель, лежат в <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>. Как устроены поиск и регистрация доказательств в сравнении с классическим RAG-пайплайном: <a href="search.html">Поиск и доказательства</a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Инструмент</th><th>Что делает</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_filings</code></td><td>Перечисляет видимые документы компании, с фильтрами по форме и датам.</td></tr>
+      <tr><td><code>get_financial_facts</code></td><td>Показывает факты, извлечённые пайплайном, при необходимости по одному документу.</td></tr>
+      <tr><td><code>compare_facts</code></td><td>Сравнивает два извлечённых факта по тому же детерминированному правилу. Только для информации: на решение не влияет.</td></tr>
+      <tr><td><code>search_filing_sections</code></td><td>Поиск по ключевым словам в одном файле документа. Возвращает номера блоков, оценки и короткие выдержки.</td></tr>
+      <tr><td><code>get_evidence</code></td><td>Регистрирует до четырёх блоков как доказательства и возвращает их полный текст. Только эти блоки учитываются в решении и могут цитироваться.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>State, Runtime и возобновление</h2>
+  <p class="sub">Данные и зависимости разделены, чтобы запуск можно было продолжить в другом процессе.</p>
+  <div class="split">
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py">InvestigationState</a></h3>
+      <p>Только данные: кейс, факты, сравнение, доказательства, диалог с моделью, счётчики, статус, черновик и отчёт. Сохраняется в чекпойнт после каждого узла.</p>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">Runtime</a></h3>
+      <p>Всё остальное: клиент SEC, модель, часы, лимиты, цены и папка для отчётов. Создаётся заново в каждом процессе и никогда не попадает в чекпойнт. Узлы получают его через замыкание в <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>build_graph(rt)</code></a>.</p>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py">run_agent(case, rt, run_id=…)</a></h3>
+      <p>Компилирует граф с чекпойнтером; <code>run_id</code> служит идентификатором потока (thread id).</p>
+      <ul>
+        <li>Чекпойнта нет: запуск начинается с начала.</li>
+        <li>Незавершённый запуск: он продолжается с последнего завершённого узла, а вызовы модели не повторяются.</li>
+        <li>Завершённый запуск: возвращается сохранённый отчёт, и ничего не выполняется.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py">on_step</a></h3>
+      <p>Колбэк после каждого узла. Воркер API с его помощью записывает события запуска, которые браузер получает по SSE. Если колбэк возвращает <code>False</code>, запуск останавливается между узлами, а завершённые шаги остаются в чекпойнте.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Далее: <a href="search.html">Поиск и доказательства</a>. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>backend/app/agent/graph.py</code></a> (граф собирается в <code>build_graph</code>), <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/state.py"><code>state.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/events.py"><code>events.py</code></a>. Тесты: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Версия графа: <code>spec-003-v1</code>. Обновляйте эту страницу, когда меняется граф.
+</footer>
+</div>
+
+<script>
+(function () {
+  var agent = { e: ['start','b-r','r-p','p-a','a-v','loop','p-rep','v-rep','rep-g','g-per','end'],
+                n: ['baseline','route','plan','act','verify','report','final_gate','persist'] };
+  var routes = {
+    all: { e: null, n: null,
+      cap: '<b>Весь граф.</b> Слева направо: baseline вычисляет детерминированный ответ, route решает, нужен ли агент. Цикл plan → act → verify повторяется до причины остановки, затем идут report, final_gate и persist. Выберите узел, чтобы перейти к его описанию.' },
+    confirm: { e: agent.e, n: agent.n,
+      cap: '<b>insufficient_evidence → confirm_and_explain.</b> Пайплайн нашёл расхождение, но не нашёл подтверждения. Агент ищет фрагмент об исправлении, и после каждого цикла verify снова вызывает decide. Статус может стать confirmed_correction.' },
+    explain: { e: agent.e, n: agent.n,
+      cap: '<b>confirmed_correction → explain_only.</b> Путь по графу тот же, но статус уже зафиксирован: verify не вызывает decide и только следит за прогрессом. Агент ищет причину исправления.' },
+    det: { e: ['start','b-r','bypass','g-per','end'], n: ['baseline','route','final_gate','persist'],
+      cap: '<b>Любой другой статус → детерминированный путь.</b> Например, no_correction_found и not_comparable. Новые фрагменты не могут изменить такой статус, поэтому plan, act, verify и report пропускаются. Модель не вызывается, а причина в отчёте получает метку unknown.' }
+  };
+  var cap = document.getElementById('cap');
+  var buttons = document.querySelectorAll('.switch button');
+  function show(key) {
+    var r = routes[key];
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.e && r.e.indexOf(el.getAttribute('data-e')) < 0);
+    });
+    document.querySelectorAll('[data-n]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.n && r.n.indexOf(el.getAttribute('data-n')) < 0);
+    });
+    cap.innerHTML = r.cap;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route') === key)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-route')); }); });
+  show('all');
+})();
+</script>
+</body>
+</html>

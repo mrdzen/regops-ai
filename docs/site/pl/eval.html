@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ewaluacja · Podręcznik RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/eval.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/eval.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/eval.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/eval.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Podręcznik">
+  <a class="brand" href="./">Podręcznik RegOps</a>
+  <a class="item" href="filings.html">Dokumenty SEC</a>
+  <a class="item" href="logic.html">Logika potoku</a>
+  <a class="item" href="agent-graph.html">Graf agenta</a>
+  <a class="item" href="search.html">Wyszukiwanie i dowody</a>
+  <a class="item" href="prompts.html">Prompty modelu</a>
+  <a class="item" href="eval.html" aria-current="page">Ewaluacja</a>
+  <span class="lang" role="group" aria-label="Język">
+    <a href="../eval.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="eval.html" hreflang="pl" lang="pl" aria-current="true" title="Polski">PL</a>
+    <a href="../ru/eval.html" hreflang="ru" lang="ru" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Podręcznik · strona 6 z 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>evaluate.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks">benchmarks/</a></p>
+  <h1 class="wide">Zamroź kod. <span class="c">Punktuj</span> go raz.</h1>
+  <p class="lede">Wynik dokładności można cytować tylko wtedy, gdy kodu nie dało się dopasować do przypadków. Dlatego kod jest zamrażany, zanim zostaną wybrane przypadki, oczekiwane odpowiedzi piszą anotatorzy, którzy nigdy nie widzą systemu, system działa tak, że nikt nie czyta jego wyników, a zbiór jest punktowany raz. Potem zbiór jest zbiorem widzianym i służy już tylko do kontroli regresji.</p>
+  <ul class="facts">
+    <li><b>38</b>niewidzianych przypadków w eval4</li>
+    <li><b>0</b>błędnych odpowiedzi w 8 przebiegach</li>
+    <li><b>24</b>pliki z haszem w zamrożeniu</li>
+    <li><b>1</b>moduł czyta odpowiedzi wzorcowe</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="sub" style="margin:0">Kliknij pole, aby przejść do jego kroku.</span>
+      <div class="legend"><span><i class="lc"></i>kod i stałe reguły</span><span><i class="lm"></i>agenci modelowi</span></div>
+    </div>
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 1170 92" role="img" aria-label="Protokół: zamrożenie kodu, wybór przypadków według reguły, napisanie odpowiedzi wzorcowych na ślepo, przebieg systemu na ślepo, punktacja, a potem wyrywkowa kontrola przez człowieka.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/><line x1="960" y1="46" x2="1009" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#freeze"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">1 zamrożenie</text><text class="sb" x="85" y="60" text-anchor="middle">tag + sha256</text></g></a>
+        <a href="#select"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">2 wybór</text><text class="sb" x="285" y="60" text-anchor="middle">wg reguły, z ziarnem</text></g></a>
+        <a href="#golden"><g class="n model"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">3 wzorzec</text><text class="sb" x="485" y="60" text-anchor="middle">anotatorzy na ślepo</text></g></a>
+        <a href="#run"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">4 przebieg</text><text class="sb" x="685" y="60" text-anchor="middle">wyniki nieczytane</text></g></a>
+        <a href="#score"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">5 punktacja</text><text class="sb" x="885" y="60" text-anchor="middle">evaluate --score</text></g></a>
+        <a href="#spot"><g class="n"><rect x="1010" y="20" width="150" height="52" rx="5"/><text class="nm" x="1085" y="43" text-anchor="middle">6 kontrola</text><text class="sb" x="1085" y="60" text-anchor="middle">człowiek, dokumenty</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>Kolejność ma znaczenie:</b> kod jest zamrażany, zanim znany jest jakikolwiek przypadek, a lista przypadków jest zamrażana przed jakimkolwiek przebiegiem systemu. Nic, czego dowiadujemy się w późniejszym kroku, nie może trafić do wcześniejszego.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Co znaczy „zamrożony”</h2>
+  <div class="prose">
+    <p>W tym projekcie zamrożone są dwie rzeczy.</p>
+    <p><b>Warstwa danych jest zamrożona jako baseline A.</b> Deterministyczny potok (<a href="logic.html">fetch, extract, compare, evidence, decide</a>) przestał się rozrastać po spike'u. Zmienia się tylko przez specyfikację z zapisaną prognozą, a każdy stan zmierzony przez ewaluację ma tag git: <code>baseline-a-v1</code> do <code>baseline-a-v1.3</code>. Agent działa nad nim i nie może zmienić liczby ani statusu.</p>
+    <p><b>Testowany kod jest zamrażany na każdą ewaluację.</b> Zanim zostaną wybrane przypadki, commit dostaje tag (<code>eval4-freeze</code>), a zbiór plik <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json"><code>freeze.json</code></a>: sha256 każdego pliku Pythona aplikacji i pliku blokady zależności oraz wszystko inne, co może zmienić odpowiedź.</p>
+  </div>
+  <div class="snippet"><button class="copy" type="button">Kopiuj</button><pre><code>{
+ "frozen_at": "2026-12-10T21:31:42",
+ "commit": "d304b82774830a024814a2b02bc1e152345948d2",
+ "tag": "eval4-freeze",
+ "agent": {
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prompt_version": "agent-v4",
+  "graph_version": "spec-003-v1",
+  "limits": {"max_cycles": 6, "max_tool_calls": 20, "max_tokens": 60000, "max_seconds": 120.0,
+             "max_cost_usd": "0.20", "max_output_tokens": 1500}
+ },
+ "sec": {"total_budget": 3000, "per_case_budget": 60, "requests_per_second": 2},
+ "files": {
+  "src/compare_facts.py": "514c028696a4f37e1e22eb841a0948159aa7f0cc50bbf0be79d122c6b1217699",
+  "src/investigate.py": "f032988d13e87f13a63c7c6c70755d2f1ac97699f1504fdcc6bf8d4b166d9965",
+  "uv.lock": "deeee973cfb45a1ee768e644c68d516ccd40ad13c3b31a4618e6c6bd07470a19"
+ }
+}</code></pre></div>
+  <p class="sub" style="margin-top:10px">Fragment pliku <code>freeze.json</code> z eval4; pełny plik wymienia 24 pliki. Podaje ówczesne ścieżki: <code>src/</code> to teraz <code>backend/app/pipeline/</code> i <code>backend/app/agent/</code>.</p>
+  <ul class="rules">
+    <li><b>Hasze są sprawdzane ponownie przed każdym przebiegiem</b>Niezgodność unieważnia przebieg. W eval4 sprawdzono je przed strategią A i ponownie przed pierwszym przebiegiem agenta.</li>
+    <li><b>Żadnych poprawek między zamrożeniem a punktacją</b>Nawet przy oczywistym błędzie. Usterka znaleziona po drodze jest zapisywana we wnioskach (findings) i naprawiana po zamknięciu ewaluacji.</li>
+    <li><b>Model jest przypięty datą</b>Zamrożenie zapisuje datowany identyfikator modelu, wersje promptu i grafu oraz każdy limit budżetu agenta.</li>
+    <li><b>Lista przypadków też jest zamrożona</b>Jest commitowana przed pierwszym przebiegiem systemu. Potem żaden przypadek nie jest usuwany ani wybierany ponownie.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Protokół krok po kroku</h2>
+  <p class="sub">Kroki skilla <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>fresh-eval</code></a> wraz z tym, co eval4 zrobił w każdym z nich. Dziennik tego przebiegu to <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>EVAL4_FINDINGS.md</code></a>.</p>
+  <div class="nodes stages">
+    <article class="node" id="freeze">
+      <header><span class="num">1</span><h3>zamrożenie</h3><span class="chip">tag + hasze</span></header>
+      <p>Otaguj commit i zapisz <code>freeze.json</code>, jak wyżej. Specyfikacja ewaluacji powstaje przed tym krokiem i ustala polecenia, budżety, kryterium sukcesu i przewidywane wyniki, więc rezultatu nie da się potem zinterpretować inaczej.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/freeze.json">freeze.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md">SPEC-004-EVALUATION.md</a></dd></dl>
+    </article>
+    <article class="node" id="select">
+      <header><span class="num">2</span><h3>wybór</h3><span class="chip">stała reguła</span></header>
+      <p>Przypadki są wybierane według reguły, a nie ręcznie. <b>Przypadki pozytywne</b> pochodzą z puli 135 zawiadomień Item 4.02 (formularzy 8-K, które uznają wcześniejsze sprawozdania za niewiarygodne), znalezionych jednym zapisanym zapytaniem pełnotekstowym EDGAR i przetasowanych z zapisanym ziarnem. Każda ewaluacja bierze kolejne pozycje w tej kolejności i pomija tylko spółki użyte już we wcześniejszym zbiorze; każde pominięcie jest odnotowywane. Okres to najpóźniejszy z wymienionych w zawiadomieniu.</p>
+      <p><b>Przypadki kontrolne</b> to spółki wylosowane przez tasowanie z ziarnem listy spółek SEC, u których nie oczekuje się żadnej korekty. Ich identyfikatory przypadków zaczynają się od <code>C</code>, a pozytywnych od <code>E</code>. Eval4 wziął 30 przypadków pozytywnych i 8 kontrolnych.</p>
+      <p>Plik przypadków zawiera wyłącznie publiczne dane wejściowe: spółkę, pozycję sprawozdania, okres i <code>as_of</code>. Test kończy się niepowodzeniem, jeśli plik zawiera pole z odpowiedzią albo spółkę, której użył już inny zbiór.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval1/candidate_pool.json">candidate_pool.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/selection.json">selection.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/controls.json">controls.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/cases_eval4.json">cases_eval4.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_harness.py">test_harness.py</a></dd></dl>
+    </article>
+    <article class="node model" id="golden">
+      <header><span class="num">3</span><h3>odpowiedzi wzorcowe na ślepo</h3><span class="chip">agenci-anotatorzy</span></header>
+      <p>Trzech agentów-anotatorów pracuje równolegle, każdy z tym samym pisemnym briefem i tylko ze swoją częścią przypadków. Dla każdego przypadku ustalają oczekiwany status, wartość pierwotną i skorygowaną wraz z ich dokumentami, różnicę (delta), a przy korekcie także przyczynę ujawnioną przez spółkę, z dosłownym cytatem.</p>
+      <p>SEC czytają wyłącznie przez narzędzie do dokumentów działające tylko do odczytu, które wymusza <code>as_of</code>. Brief zabrania im otwierania kodu systemu, jego wyników, wcześniejszych zbiorów ewaluacyjnych, plików innych anotatorów i cache. Mają czytać sprawozdania i noty w postaci czytelnej dla człowieka, a nie tagi XBRL, żeby ich odpowiedź nie dzieliła z systemem jego głównego źródła błędów.</p>
+      <p>W eval4 ten krok odbył się przed jakimkolwiek przebiegiem systemu, więc nie istniały żadne wyniki systemu, które mogłyby wyciec. Wzorcowe potwierdzenie musi zawierać deltę; w przeciwnym razie program punktujący odrzuca zbiór.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/GOLDEN_BRIEF.md">GOLDEN_BRIEF.md</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/tools/doc_tool.py">doc_tool.py</a></dd></dl>
+    </article>
+    <article class="node" id="run">
+      <header><span class="num">4</span><h3>przebieg systemu na ślepo</h3><span class="chip">zamrożone polecenia</span></header>
+      <p>Każda strategia jest uruchamiana poleceniem ustalonym w specyfikacji, do własnego folderu wyników. Dopóki punktacja nie zostanie zapisana, czyta się tylko kody wyjścia i liczby plików, w tym liczbę plików błędów. Nie otwiera się żadnego pliku wyników ani żadnego logu.</p>
+      <p>Przypadek, który kończy się błędem technicznym, jest uruchamiany ponownie jeden raz tym samym poleceniem, nadal na ślepo. To, co zostaje, dostaje wynik <code>error</code>.</p>
+      <p>Eval4 miał osiem przebiegów: strategię A (sam potok), A na poprzednim tagu oraz po trzy przebiegi B (agent ograniczony do jednego cyklu badawczego) i C (pełny agent). Powtarzanie przebiegów agenta mierzy, jak bardzo zmieniają się odpowiedzi modelu.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/results">results/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/logs">logs/</a></dd></dl>
+    </article>
+    <article class="node" id="score">
+      <header><span class="num">5</span><h3>punktacja</h3><span class="chip">kod</span></header>
+      <p>Jedno polecenie punktuje wszystkie przebiegi: <code>uv run regops evaluate --score benchmarks/eval4</code>. To jedyny kod w repozytorium, który czyta odpowiedzi wzorcowe. Zapisuje po jednym pliku punktacji na przebieg, podsumowanie i <code>RESULTS.md</code>, który jest generowany i nigdy nie jest edytowany ręcznie.</p>
+      <p>Odmawia punktacji, gdy liczby się nie zgadzają: liczba przypadków w pliku wzorcowym, liczba przypadków punktowanych i suma czterech wyników muszą być równe.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py">evaluate.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/benchmarks/eval4/score">score/</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/summary.json">summary.json</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md">RESULTS.md</a></dd></dl>
+    </article>
+    <article class="node" id="spot">
+      <header><span class="num">6</span><h3>wyrywkowa kontrola przez człowieka</h3><span class="chip">właściciel produktu</span></header>
+      <p>Odpowiedzi wzorcowe pochodzą od agentów modelowych, więc człowiek sprawdza te najbardziej ryzykowne w dokumentach: każdy wynik <code>wrong</code>, każde potwierdzenie dotyczące dawnego SPAC-a lub spółki po zmianie nazwy, każdą odpowiedź wzorcową, którą anotator oznaczył pewnością niższą niż wysoka, oraz przypadek, na którym opiera się kryterium sukcesu.</p>
+      <p>W eval4 każda sprawdzona odpowiedź wzorcowa się obroniła, więc punktacja się nie zmieniła. Trzy przypadki pozostały niesprawdzone, bo system bezpiecznie odmówił w nich odpowiedzi i odpowiedź wzorcowa nie mogła zmienić punktacji; wnioski to odnotowują.</p>
+      <dl><dt>Pliki</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md">EVAL4_FINDINGS.md</a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Kto co może czytać</h2>
+  <p class="sub">Rozdzielenie, które chroni przed przeciekiem odpowiedzi do systemu i wyników systemu do odpowiedzi.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Czytelnik</th><th>Może czytać</th><th>Nie może czytać</th></tr></thead>
+    <tbody>
+      <tr><td>Potok i agent</td><td>Plik przypadków (publiczne dane wejściowe) i dokumenty SEC złożone nie później niż <code>as_of</code></td><td>Żadnego pliku wzorcowego</td></tr>
+      <tr><td>Anotator</td><td>Własne przypadki, urywek zawiadomienia, który wybrał dany przypadek, dokumenty SEC przez narzędzie do dokumentów</td><td>Kodu aplikacji, wyników systemu, logów, punktacji, wcześniejszych zbiorów ewaluacyjnych, plików innych anotatorów, cache SEC</td></tr>
+      <tr><td>Program punktujący (<code>evaluate.py</code>)</td><td>Odpowiedzi wzorcowe i pliki wyników</td><td>Nigdy nie uruchamia systemu</td></tr>
+      <tr><td>Osoba prowadząca ewaluację</td><td>Kody wyjścia i liczby plików, dopóki punktacja nie zostanie zapisana</td><td>Plików wyników i logów przebiegów przed punktacją</td></tr>
+      <tr><td>Obrazy produkcyjne</td><td>Aplikację, katalog demo i podsumowanie punktacji eval4 pokazywane w demo</td><td>Odpowiedzi wzorcowe, wyniki ewaluacji dla poszczególnych przypadków i cache SEC nigdy nie trafiają do obrazu; kontekst budowania to lista dozwolonych plików (allowlist), a test dymny sprawdza obraz</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Jak punktowany jest jeden przypadek</h2>
+  <p class="sub">Każdy przypadek dostaje dokładnie jeden z czterech wyników. Kod: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>case_outcome</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Wynik</th><th>Kiedy</th></tr></thead>
+    <tbody>
+      <tr><td><span class="st">correct</span></td><td>Status jest równy statusowi wzorcowemu. Dla <code>confirmed_correction</code> musi się też zgadzać delta: dokładnie albo z dokładnością do $1 przy udokumentowanej różnicy zaokrągleń. Oba warianty są liczone osobno.</td></tr>
+      <tr><td><span class="st">safe_miss</span></td><td>Wzorzec zawiera odpowiedź, a system się wstrzymał: <code>insufficient_evidence</code>, <code>not_comparable</code> albo <code>candidate_discrepancy</code>.</td></tr>
+      <tr><td><span class="st">wrong</span></td><td>System udzielił stanowczej odpowiedzi, która nie jest wzorcowa: fałszywe potwierdzenie, potwierdzenie z inną deltą albo fałszywe <code>no_correction_found</code>.</td></tr>
+      <tr><td><span class="st">error</span></td><td>Brak pliku wyniku, plik błędu albo status <code>error</code>. Błąd techniczny, liczony osobno, nigdy jako bezpieczne pominięcie.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="snippet" style="margin-top:14px"><button class="copy" type="button">Kopiuj</button><pre><code>ANSWERS = frozenset({"confirmed_correction", "no_correction_found"})  # committed answers: a mismatch is wrong
+DELTA_TOLERANCE = Decimal(1)  # documented rounding differences only (eval3 E43)
+
+def case_outcome(g, v):
+    expected = _status(g["expected"])
+    if v is None or v["status"] == "error":
+        return "error", None
+    system = _status(v["status"])
+    if system == expected:
+        if system != "confirmed_correction":
+            return "correct", None
+        if v.get("delta") is None:
+            return "wrong", None
+        diff = abs(Decimal(v["delta"]) - Decimal(g["delta"]))
+        if diff == 0:
+            return "correct", "exact"
+        return ("correct", "within_tolerance") if diff &lt;= DELTA_TOLERANCE else ("wrong", None)
+    return ("wrong", None) if system in ANSWERS else ("safe_miss", None)</code></pre></div>
+  <div class="prose" style="margin-top:14px">
+    <p>Ta asymetria to reguła produktu: niepewność jest poprawną odpowiedzią, błędna liczba nie. Bezpieczne pominięcie kosztuje pokrycie. Błędna odpowiedź kosztuje zaufanie, dlatego główny wynik każdej ewaluacji najpierw podaje liczbę błędnych odpowiedzi.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Co podsumowanie sprawdza poza samą liczbą</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Kontrola</th><th>Reguła</th><th>Eval4</th></tr></thead>
+    <tbody>
+      <tr><td>Względem baseline</td><td>Dla każdego przebiegu: przypadki zyskane, przypadki utracone i nowe błędne odpowiedzi w porównaniu ze strategią A.</td><td>C zyskało E65; nic nie utracono, żadnej nowej błędnej odpowiedzi</td></tr>
+      <tr><td>Rozrzut</td><td>Przypadki, których status lub potwierdzona delta różnią się między powtórzonymi przebiegami jednej strategii.</td><td>Brak, dla B i dla C</td></tr>
+      <tr><td>Kryterium hipotezy</td><td>Ustalone w specyfikacji przed przebiegiem. <b>Obalona</b>: agent daje błędną odpowiedź, której baseline nie daje, w dowolnym przebiegu. <b>Potwierdzona</b>: przebieg 1 daje poprawne potwierdzenie, którego baseline nie daje, powtórzone poprawnie w co najmniej dwóch przebiegach. W pozostałych przypadkach <b>niewykazana</b>.</td><td>Potwierdzona, na jednym przypadku</td></tr>
+      <tr><td>Próg zatrzymania z <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/docs/adr/ADR-001-SEC-DATA-LAYER.md">ADR-001</a></td><td>Osiągany przy dowolnym fałszywym potwierdzeniu baseline albo gdy <code>insufficient_evidence</code> występuje w ponad 40% przypadków.</td><td>Nieosiągnięty: 15 z 38, o jeden przypadek poniżej limitu</td></tr>
+      <tr><td>Prognozy</td><td>Specyfikacja podaje oczekiwany zakres każdej miary przed przebiegiem; wnioski porównują je z rzeczywistymi wartościami.</td><td>A wypadło poniżej przewidywanego zakresu (20, przewidywano od 24 do 30)</td></tr>
+      <tr><td>Twierdzenia o przyczynie</td><td>Zachowane twierdzenia agenta o przyczynie są punktowane ręcznie względem przyczyny wzorcowej i cytowanych fragmentów.</td><td>W około 4.5% twierdzeń z cytatem cytat nie potwierdzał twierdzenia</td></tr>
+      <tr><td>Koszt i czas odpowiedzi</td><td>Wydatki na model, tokeny, wywołania narzędzi, zapytania do SEC i czas rzeczywisty na przebieg.</td><td>C: $0.027 na przypadek skierowany do agenta, mediana 7.0 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Niewidziany raz, widziany na zawsze</h2>
+  <p class="sub">Zbiór jest niewidziany tylko przy pierwszym przebiegu na zamrożonym kodzie. Poprawki, które po nim następują, są projektowane na podstawie jego niepowodzeń, więc ponowny przebieg daje kontrolę regresji, nigdy wynik dokładności. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Zbiór</th><th class="num">Przypadki</th><th>Protokół</th><th>Wynik jako zbiór niewidziany</th></tr></thead>
+    <tbody>
+      <tr><td><code>dev</code></td><td class="num">7</td><td>Ręcznie dobrane przypadki deweloperskie</td><td>Nigdy niewidziany: potok został na nich zbudowany</td></tr>
+      <tr><td><code>eval1</code></td><td class="num">12</td><td>Pula z ziarnem i przypadki kontrolne; wzorzec przygotowany przez autora</td><td>8 poprawnych, <span class="tag-m">2 błędne</span></td></tr>
+      <tr><td><code>eval2</code></td><td class="num">25</td><td>Zamrożony kod, wzorzec od anotatorów pracujących na ślepo</td><td>13 poprawnych, <span class="tag-m">1 błędna</span></td></tr>
+      <tr><td><code>eval3</code></td><td class="num">25</td><td>Jak eval2, plus zabezpieczenie dotyczące udziałów niekontrolujących</td><td>18 poprawnych, <span class="tag-c">0 błędnych</span></td></tr>
+      <tr><td><code>eval4</code></td><td class="num">38</td><td>Strategie A, B i C; po trzy przebiegi B i C</td><td>A 20 poprawnych, C 21 poprawnych, <span class="tag-c">0 błędnych</span> w każdym przebiegu</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Każdy zbiór używał spółek, których nie użył żaden wcześniejszy zbiór, więc poprawki zrobionej dla jednej spółki nie da się zaliczyć drugi raz. Wynikają z tego następujące reguły:</p>
+  </div>
+  <ul class="rules">
+    <li><b>Stare zbiory to kontrole regresji</b>Wynik na zbiorze widzianym cytuje się jako „po poprawkach, widziany”, nigdy jako dokładność.</li>
+    <li><b>Żadnego strojenia na widzianych przypadkach</b>Potoku nie zmienia się, „żeby zobaczyć, jak ruszy się punktacja”. Zmiana reguły wymaga specyfikacji, która wymienia dawne przypadki, które zmiana ma odwrócić, i te, które nie mogą się zmienić.</li>
+    <li><b>Odtwarzanie offline pilnuje przeszłości</b>Widziane przypadki są odtwarzane z zapisanych w cache odpowiedzi SEC przy zablokowanej sieci, a testy porównują wynik z zapisanym. Wymagają lokalnego cache i bez niego są pomijane, więc CI ich nie obejmuje.</li>
+    <li><b>Nowa liczba wymaga nowego zbioru</b>Dokładność na zbiorze niewidzianym pochodzi tylko ze świeżej ewaluacji z nowymi spółkami na nowo zamrożonym kodzie.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Wynik eval4</h2>
+  <p class="sub">38 niewidzianych przypadków: 30 z zawiadomieniem Item 4.02 i 8 kontrolnych. Wzorzec: 19 korekt, 18 bez korekty, 1 z niewystarczającymi dowodami. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/RESULTS.md"><code>RESULTS.md</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Strategia</th><th class="num">Poprawne</th><th class="num">Znalezione korekty</th><th class="num">Bezpieczne pominięcie</th><th class="num">Błędne</th><th class="num">Błąd</th></tr></thead>
+    <tbody>
+      <tr><td>A: sam potok</td><td class="num">20 z 38</td><td class="num">12 z 19, wszystkie dokładne</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>B: agent, jeden cykl (3 przebiegi)</td><td class="num">20 z 38</td><td class="num">12 z 19</td><td class="num">18</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>C: pełny agent (3 przebiegi)</td><td class="num">21 z 38</td><td class="num">13 z 19</td><td class="num">17</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p>Każda odpowiedź, której system stanowczo udzielił, była poprawna. W niemal połowie przypadków system odmówił odpowiedzi, a wnioski dzielą 18 odmów strategii A według przyczyny: 7, w których zawiadomienie Item 4.02 zablokowało „brak korekty”, 4, w których żaden fragment nie spełnił ścisłej reguły potwierdzenia, 3 z powodu zaokrągleń lub nieznanego zakresu, 3 z jedną widoczną wersją i 1 zatrzymany przez zabezpieczenie przed zmianą nazwy.</p>
+    <p>Agent dodał jedno poprawne potwierdzenie (E65) we wszystkich trzech przebiegach i żadnej błędnej odpowiedzi. Jeden przypadek na 38 pokazuje, że agent może dodać odpowiedź, nie dodając ryzyka. Nie mierzy, jak często.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Znane ograniczenia tej liczby</h2>
+  <ul class="rules">
+    <li><b>Opisuje jeden zamrożony commit</b>Eval4 zmierzył tag <code>eval4-freeze</code>. Reguły decyzji zmieniły się po nim (nagłówek „as initially”, wyjątek dla skorygowanych dokumentów w regule Item 4.02). Zmiany te sprawdzono tylko na zbiorach widzianych i nie są częścią liczby z eval4.</li>
+    <li><b>Próba jest mała i wąska</b>38 przypadków, jedna pozycja (zysk netto) i przypadki pozytywne wzięte z zawiadomień Item 4.02 ze stycznia–września 2025 r. Nie formułuje się żadnego wniosku statystycznego.</li>
+    <li><b>Odpowiedzi wzorcowe pochodzą od agentów modelowych</b>Człowiek sprawdza te ryzykowne, nie wszystkie. Odpowiedź wzorcowa, której nikt nie sprawdził, może być błędna.</li>
+    <li><b>Sprawdzanie haszy to procedura</b>Zamrożenie weryfikuje osoba prowadząca ewaluację przed każdym przebiegiem, tak jak wymaga protokół. Żaden test tego nie wymusza.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Wstecz: <a href="prompts.html">Prompty modelu</a>. Źródło: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/skills/fresh-eval/SKILL.md"><code>.ai/skills/fresh-eval/SKILL.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/evaluate.py"><code>backend/app/pipeline/evaluate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/README.md"><code>benchmarks/README.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/benchmarks/eval4/EVAL4_FINDINGS.md"><code>benchmarks/eval4/EVAL4_FINDINGS.md</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/.ai/specs/implemented/SPEC-004-EVALUATION.md"><code>SPEC-004-EVALUATION.md</code></a>.
+</footer>
+</div>
+<script>
+{
+  for (const b of document.querySelectorAll('.snippet .copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Skopiowano'; }
+      catch (e) { b.textContent = 'Nie udało się skopiować'; }
+      setTimeout(() => { b.textContent = 'Kopiuj'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>

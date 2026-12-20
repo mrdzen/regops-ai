@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск и доказательства · Справочник RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/search.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/search.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/search.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/search.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./">Справочник RegOps</a>
+  <a class="item" href="filings.html">Документы SEC</a>
+  <a class="item" href="logic.html">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html">Граф агента</a>
+  <a class="item" href="search.html" aria-current="page">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../search.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/search.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="search.html" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Справочник · страница 4 из 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a></p>
+  <h1 class="wide"><span class="m">Слова</span> находят фрагмент. <span class="c">Код</span> решает, что он доказывает.</h1>
+  <p class="lede">В RegOps нет векторной базы данных, но все этапы пайплайна генерации с дополнением поиском (retrieval-augmented generation, RAG) здесь есть. Документы отбираются по метаданным (компания, даты, <code>as_of</code>), а поиск в них идёт по ключевым словам. Модель только выбирает, что читать, и объясняет причину; число, статус и проверка цитаты — это код.</p>
+  <ul class="facts">
+    <li><b>8</b>документов максимум</li>
+    <li><b>12</b>блоков доказательств в baseline</li>
+    <li><b>0</b>эмбеддингов</li>
+    <li><b>2</b>места, где действует модель</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="sub" style="margin:0">Нажмите на прямоугольник, чтобы перейти к его этапу.</span>
+      <div class="legend"><span><i class="lc"></i>код</span><span><i class="lm"></i>вызов модели</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 440" role="img" aria-label="Документы из SEC EDGAR проходят фильтр по метаданным, режутся на блоки, и в них идёт поиск по ключевым словам; лучшие блоки образуют реестр доказательств, который читает decide. Цикл агента добавляет блоки в реестр. Отчёт модели проходит проверку цитат в коде.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e">
+          <text x="10" y="22">документы и поиск</text>
+          <text x="160" y="150">факты</text>
+          <text x="300" y="262">цикл агента</text>
+          <text x="300" y="376">объяснение</text>
+        </g>
+        <g class="e">
+          <line x1="130" y1="62" x2="157" y2="62" marker-end="url(#arr)"/>
+          <line x1="306" y1="62" x2="333" y2="62" marker-end="url(#arr)"/>
+          <line x1="466" y1="62" x2="493" y2="62" marker-end="url(#arr)"/>
+          <line x1="646" y1="62" x2="673" y2="62" marker-end="url(#arr)"/>
+          <line x1="836" y1="62" x2="863" y2="62" marker-end="url(#arr)"/>
+          <path d="M70,90 V190 H157" marker-end="url(#arr)"/>
+          <line x1="306" y1="190" x2="333" y2="190" marker-end="url(#arr)"/>
+          <path d="M466,190 H925 V99" marker-end="url(#arr)"/>
+          <path d="M965,96 V379" marker-end="url(#arr)"/>
+          <line x1="450" y1="300" x2="477" y2="300" marker-end="url(#arr)"/>
+          <line x1="630" y1="300" x2="657" y2="300" marker-end="url(#arr)"/>
+          <path d="M750,272 V93" marker-end="url(#arr)"/>
+          <text x="758" y="150">регистрирует</text>
+          <path d="M720,90 V240 H645 V365 H600 V379" marker-end="url(#arr)"/>
+          <text x="652" y="236">док-ва</text>
+          <line x1="450" y1="410" x2="477" y2="410" marker-end="url(#arr)"/>
+          <line x1="630" y1="410" x2="657" y2="410" marker-end="url(#arr)"/>
+          <line x1="810" y1="410" x2="837" y2="410" marker-end="url(#arr)"/>
+        </g>
+        <g class="e loop"><path d="M555,328 C555,352 375,352 375,331" marker-end="url(#arr)"/><text x="455" y="358">2 цикла без новых id: стоп</text></g>
+
+        <a href="#s-corpus"><g class="n"><rect x="10" y="34" width="120" height="56" rx="5"/><text class="nm" x="70" y="58" text-anchor="middle">SEC EDGAR</text><text class="sb" x="70" y="76" text-anchor="middle">через SecClient</text></g></a>
+        <a href="#s-filter"><g class="n"><rect x="160" y="34" width="146" height="56" rx="5"/><text class="nm" x="233" y="58" text-anchor="middle">фильтр</text><text class="sb" x="233" y="76" text-anchor="middle">CIK · filed ≤ as_of · ≤ 8</text></g></a>
+        <a href="#s-chunk"><g class="n"><rect x="336" y="34" width="130" height="56" rx="5"/><text class="nm" x="401" y="58" text-anchor="middle">блоки</text><text class="sb" x="401" y="76" text-anchor="middle">таблица · ~900 симв.</text></g></a>
+        <a href="#s-search"><g class="n"><rect x="496" y="34" width="150" height="56" rx="5"/><text class="nm" x="571" y="58" text-anchor="middle">поиск по словам</text><text class="sb" x="571" y="76" text-anchor="middle">слова исправлений · топ-12</text></g></a>
+        <a href="#s-index"><g class="n"><rect x="676" y="34" width="160" height="56" rx="5"/><text class="nm" x="756" y="58" text-anchor="middle">доказательства</text><text class="sb" x="756" y="76" text-anchor="middle">реестр · ev-… · sha256</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="866" y="34" width="124" height="62" rx="5"/><text class="nm" x="928" y="58" text-anchor="middle">decide</text><text class="sb" x="928" y="76" text-anchor="middle">статус + число</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="160" y="162" width="146" height="56" rx="5"/><text class="nm" x="233" y="186" text-anchor="middle">факты XBRL</text><text class="sb" x="233" y="204" text-anchor="middle">EdgarTools</text></g></a>
+        <a href="#s-answer"><g class="n"><rect x="336" y="162" width="130" height="56" rx="5"/><text class="nm" x="401" y="186" text-anchor="middle">compare</text><text class="sb" x="401" y="204" text-anchor="middle">Decimal · без I/O</text></g></a>
+        <a href="#s-query"><g class="n model"><rect x="300" y="272" width="150" height="56" rx="5"/><text class="nm" x="375" y="296" text-anchor="middle">plan</text><text class="sb" x="375" y="314" text-anchor="middle">термины от модели</text></g></a>
+        <a href="#s-search"><g class="n"><rect x="480" y="272" width="150" height="56" rx="5"/><text class="nm" x="555" y="296" text-anchor="middle">поиск</text><text class="sb" x="555" y="314" text-anchor="middle">5 выдержек</text></g></a>
+        <a href="#s-rerank"><g class="n"><rect x="660" y="272" width="150" height="56" rx="5"/><text class="nm" x="735" y="296" text-anchor="middle">get_evidence</text><text class="sb" x="735" y="314" text-anchor="middle">≤ 4 блоков</text></g></a>
+        <a href="#s-generate"><g class="n model"><rect x="300" y="382" width="150" height="56" rx="5"/><text class="nm" x="375" y="406" text-anchor="middle">report</text><text class="sb" x="375" y="424" text-anchor="middle">модель пишет причину</text></g></a>
+        <a href="#s-ground"><g class="n"><rect x="480" y="382" width="150" height="56" rx="5"/><text class="nm" x="555" y="406" text-anchor="middle">final_gate</text><text class="sb" x="555" y="424" text-anchor="middle">цитата дословна?</text></g></a>
+        <a href="#s-ground"><g class="n"><rect x="660" y="382" width="150" height="56" rx="5"/><text class="nm" x="735" y="406" text-anchor="middle">причина</text><text class="sb" x="735" y="424" text-anchor="middle">quoted / unverified</text></g></a>
+        <g class="n"><rect x="840" y="382" width="150" height="56" rx="5"/><text class="nm" x="915" y="406" text-anchor="middle">отчёт</text><text class="sb" x="915" y="424" text-anchor="middle">статус · число · причина</text></g>
+      </svg>
+      </div>
+      <figcaption><b>Модель действует только в двух местах:</b> <code>plan</code> выбирает, что искать и какие блоки регистрировать, <code>report</code> пишет объяснение. Код проверяет и то и другое: каждый аргумент инструмента — по видимым документам, каждую цитату — по процитированному фрагменту.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Одиннадцать этапов RAG и где находится каждый из них</h2>
+  <p class="sub">Каждая карточка сравнивает обычный подход RAG с этой системой и показывает короткий отрывок кода. Отрывки сокращены (<code>...</code> отмечает пропущенные строки); файл по ссылке — актуальная версия.</p>
+  <div class="nodes stages">
+    <article class="node stage" id="s-corpus">
+      <header><span class="num">1</span><h3>корпус</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Все документы загружаются и индексируются заранее.</p><p><b>Здесь.</b> Хранилища нет. Для каждого вопроса пайплайн скачивает из SEC EDGAR список документов компании и нужные документы — через один клиент, который отвечает за ограничение частоты запросов, бюджеты запросов, кеш по sha256 и офлайн-режим.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>class SecClient:
+    ...
+    def get(self, url: str) -&gt; FetchResult:
+        # cache by sha256 in fixtures/raw/, 2 requests per second, Retry-After,
+        # budgets: 60 per case and SEC_TOTAL_BUDGET in total; OfflineMiss when offline</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py"><code>fetch_doc</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-filter">
+      <header><span class="num">2</span><h3>фильтр по метаданным</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Часто необязателен: условие «where company = X» поверх векторного поиска.</p><p><b>Здесь.</b> Главный этап. Остаются только документы этого CIK, поданные между концом периода и as_of, а из них — только источники сравниваемых фактов и 8-K с Item 4.02, не больше восьми. Фильтр обеспечивает релевантность и отсекает будущие документы ещё до того, как что-либо прочитано.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def candidate_documents(filings, fact_accessions, period_end, as_of):
+    for f in filings:
+        if f[&quot;filed&quot;] &lt; period_end:
+            continue
+        is402 = is_item_402(f)
+        if not (is402 or f[&quot;accession&quot;] in fact_accessions):
+            continue
+        if f[&quot;filed&quot;] &gt; as_of:
+            exc.append({**f, &quot;excluded_reason&quot;: &quot;filed after as_of&quot;})
+            continue
+        sel.append({**f, &quot;why&quot;: &quot;8-K Item 4.02&quot; if is402 else &quot;source of compared fact&quot;})
+    ...
+    sel = sel[-MAX_DOCS:]  # MAX_DOCS = 8</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>candidate_documents</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-chunk">
+      <header><span class="num">3</span><h3>разбиение на чанки</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Чанки по N токенов с перекрытием, нарезанные один раз при загрузке.</p><p><b>Здесь.</b> Таблица становится одним блоком, её строки соединены через «|». Текст режется на блоки примерно по 900 символов по концам предложений. Блоки нарезаются на лету, а baseline и агент используют одну и ту же функцию, поэтому блок 814 везде означает один и тот же фрагмент.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def _blocks(html: bytes) -&gt; list[tuple[str, str, int]]:
+    &quot;&quot;&quot;-&gt; [(kind, text, char_offset)]&quot;&quot;&quot;
+    soup = BeautifulSoup(html, &quot;lxml&quot;)
+    ...                                   # drop scripts, styles and the hidden XBRL header
+    for t in soup.find_all(&quot;table&quot;):      # one table -&gt; one line &quot;row | row | row&quot;
+        ...
+    for sent in re.split(r&quot;(?&lt;=[.;:])\s+&quot;, part):
+        if len(buf) + len(sent) &gt; 900 and buf:
+            out.append((&quot;text&quot;, buf.strip(), start))</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>_blocks</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-index">
+      <header><span class="num">4</span><h3>индекс</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Эмбеддинги в векторной базе данных (pgvector, FAISS и подобные).</p><p><b>Здесь.</b> Индекса нет. Просмотр всех блоков восьми документов занимает доли секунды. Каждый блок получает стабильный id из номера accession и номера блока, поэтому baseline и агент называют фрагмент одинаково.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def evidence_id(accession: str, document: str, primary_doc: str, block: int) -&gt; str:
+    key = f&quot;{accession}:{block}&quot; if document == primary_doc else f&quot;{accession}:{document}:{block}&quot;
+    return &quot;ev-&quot; + hashlib.sha1(key.encode()).hexdigest()[:10]</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>evidence_id</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-query">
+      <header><span class="num">5</span><h3>запрос</h3><span class="chip">модель + код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Вопрос пользователя превращается в эмбеддинг; иногда модель сначала его переписывает.</p><p><b>Здесь.</b> Baseline использует фиксированный список слов об исправлениях плюс слова запрошенной строки отчётности. Модель агента сама пишет короткие термины по кейсу, сравнению и уже найденным фрагментам: это и есть переписывание запроса.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>CORRECTION_TERMS = [
+    r&quot;restat\w*&quot;, r&quot;correct(ion|ed|ing)?&quot;, r&quot;\berrors?\b&quot;, r&quot;previously reported&quot;,
+    r&quot;non-reliance&quot;, r&quot;should no longer be relied&quot;, r&quot;item 4\.02&quot;, r&quot;immaterial&quot;,
+    r&quot;misstat\w*&quot;, r&quot;as corrected&quot;, r&quot;revision&quot;, r&quot;adjustments? to&quot;,
+]
+
+# PLAN_SYSTEM, the instruction the model gets:
+# - Search with short, specific terms (for example &quot;previously reported&quot;, &quot;restated&quot;,
+#   the line name, the period end date): 1 to 8 terms ... Phrases, not sentences.</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>CORRECTION_TERMS</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>PLAN_SYSTEM</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>plan_context</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-search">
+      <header><span class="num">6</span><h3>поиск и подсчёт баллов</h3><span class="chip">модель + код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Косинусная близость векторов, top k.</p><p><b>Здесь.</b> Подсчёт совпадений слов. Baseline их взвешивает: слово запрошенной строки считается дважды, таблица с «previously reported» получает ещё 3, и 12 лучших блоков становятся доказательствами. Инструмент агента ищет в одном документе и возвращает 5 лучших выдержек по 300 символов.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code># baseline (retrieve):
+corr = sum(len(re.findall(t, low)) for t in CORRECTION_TERMS)
+if corr == 0:
+    continue
+conc = sum(low.count(t) for t in concept_terms)
+score = corr + 2 * conc + (3 if kind == &quot;table&quot; and &quot;previously reported&quot; in low else 0)
+
+# agent (score_blocks):
+pats = [re.compile(re.escape(t.strip()), re.IGNORECASE) for t in terms if t.strip()]
+score = sum(len(p.findall(text)) for p in pats)</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>score_blocks</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>search_filing_sections</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-rerank">
+      <header><span class="num">7</span><h3>переранжирование</h3><span class="chip">модель + код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Кросс-энкодер или модель переупорядочивает найденное.</p><p><b>Здесь.</b> Роль реранкера играет модель: она читает выдержки и выбирает до четырёх блоков для get_evidence. Код проверяет каждую ссылку (видимый документ, документ из его индекса, существующий номер блока), прежде чем блок попадёт в реестр доказательств.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def get_evidence(ctx, a: GetEvidenceArgs):          # 1 to 4 blocks
+    for ref in a.blocks:
+        filing = _filing(ctx, ref.accession)         # visible filings only, else unknown_accession
+        doc = _resolve_document(ctx, filing, ref.document)
+        res, blocks = _doc_blocks(ctx, filing, doc)  # the same _blocks, through SecClient
+        if ref.block &gt;= len(blocks):
+            raise ToolError(&quot;unknown_block&quot;, ...)
+        kind, text, off = blocks[ref.block]
+        evidence.append(block_evidence(..., res.sha256))  # id, url, locator, text[:1500], sha256</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>get_evidence</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>block_evidence</code></a></dd></dl>
+    </article>
+    <article class="node stage both" id="s-loop">
+      <header><span class="num">8</span><h3>итеративный поиск</h3><span class="chip">модель + код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> В простом RAG отсутствует; агентный RAG ищет несколько раз.</p><p><b>Здесь.</b> Цикл plan → act → verify. Бюджеты проверяются перед каждым вызовом. Два цикла без нового id доказательства останавливают цикл с no_progress. При цели confirm_and_explain узел verify снова запускает decide на выросшем реестре.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def n_verify(state):
+    empty = 0 if state[&quot;cycle_new_ids&quot;] else state[&quot;empty_cycles&quot;] + 1
+    if state[&quot;goal&quot;] == &quot;confirm_and_explain&quot;:
+        st, lim, conf = decide(state[&quot;comparison&quot;], _registry(state), ...)
+        if st not in (base, &quot;confirmed_correction&quot;):
+            raise AssertionError(&quot;the agent may only add evidence&quot;)
+        ...
+    if not stopped and empty &gt;= NO_PROGRESS_CYCLES:  # 2
+        upd.update(stop(&quot;no_progress&quot;, ...))</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>build_graph</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-answer">
+      <header><span class="num">9</span><h3>число и статус</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Модель пишет ответ и берёт числа из найденного текста.</p><p><b>Здесь.</b> Модель не пишет ни того, ни другого. Чистая функция compare вычитает в Decimal, и только когда оба факта совпадают по компании, концепту, периоду, единице измерения и измерениям (dimensions). Детерминированная decide ставит статус; для подтверждения нужны формулировки об исправлении или строка таблицы «до / корректировка / после», в которой арифметика сходится.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def decide(cmp, evidence, filings, case, former_names=()):
+    &quot;&quot;&quot;-&gt; (status, limitations, confirming evidence ids). Deterministic; no LLM.&quot;&quot;&quot;
+    ...
+    if cmp.status == &quot;candidate_discrepancy&quot;:
+        conf = confirming_evidence(cmp, evidence, filings, case)
+        if conf:
+            return &quot;confirmed_correction&quot;, lim, [e.evidence_id for e in conf]
+        return &quot;insufficient_evidence&quot;, lim, []</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>decide</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>confirming_evidence</code></a></dd></dl>
+    </article>
+    <article class="node stage model" id="s-generate">
+      <header><span class="num">10</span><h3>генерация</h3><span class="chip">модель</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Главная работа модели: она пишет весь ответ.</p><p><b>Здесь.</b> Модель пишет только утверждения о причине, каждое с id доказательств и дословной цитатой. В схеме ответа нет поля для статуса или числа.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>class ReportDraft(BaseModel):
+    &quot;&quot;&quot;What the report call may return: claims and gaps. No status, no numbers fields.&quot;&quot;&quot;
+    model_config = ConfigDict(extra=&quot;forbid&quot;)
+    cause_summary: str | None = Field(default=None, max_length=600)
+    claims: list[ReportClaim] = Field(default_factory=list, max_length=6)  # statement, evidence_ids, quote
+    missing_evidence: list[str] = ...
+    limitations: list[str] = ...</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>ReportDraft</code></a></dd></dl>
+    </article>
+    <article class="node stage" id="s-ground">
+      <header><span class="num">11</span><h3>привязка к источнику</h3><span class="chip">код</span></header>
+      <div class="vs"><p><b>Классический RAG.</b> Часто отсутствует, либо судьёй выступает модель.</p><p><b>Здесь.</b> Детерминированная. Каждый процитированный id должен быть в реестре и относиться к документу, поданному не позже as_of; цитата должна быть подстрокой процитированного фрагмента (метка quoted, иначе cited_unverified). Утверждение без ссылки на источник или с чужой ссылкой удаляется. Метки supported нет: следует ли утверждение из цитаты, судить человеку.</p></div>
+      <div class="snippet"><button class="copy" type="button">Копировать</button><pre><code>def gate_claims(claims, registry, as_of):
+    for c in claims:
+        ids = c.get(&quot;evidence_ids&quot;) or []
+        bad = invalid_citations(ids, reg, as_of)  # not registered / filed &gt; as_of / not a block
+        if not ids:
+            removed.append({**c, &quot;removed_because&quot;: &quot;no citation&quot;})
+        elif bad:
+            removed.append({**c, &quot;removed_because&quot;: f&quot;invalid citations {bad}&quot;})
+        else:
+            check = quote_check(c.get(&quot;quote&quot;), [reg[i] for i in ids])  # verbatim substring
+            kept.append({**c, &quot;support&quot;: &quot;quoted&quot;} if check == &quot;quoted&quot;
+                        else {**c, &quot;quote&quot;: None, &quot;support&quot;: &quot;cited_unverified&quot;})</code></pre></div>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>gate_claims</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>quote_check</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>invalid_citations</code></a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Сильнее и слабее типичного RAG</h2>
+  <div class="split">
+    <div class="pane">
+      <h3 class="tag-c">Сильнее</h3>
+      <ul>
+        <li><b>Никаких выдуманных чисел.</b> Значения берутся из фактов XBRL и таблиц; у модели нет поля, куда можно записать число.</li>
+        <li><b>Никаких данных из будущего.</b> Фильтр <code>as_of</code> срабатывает до поиска и ещё раз при проверке ссылки на источник (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>invalid_citations</code></a>).</li>
+        <li><b>Каждое утверждение прослеживается.</b> Фрагмент несёт свой id, локатор <code>doc#block=N;char=M</code> и sha256 файла.</li>
+        <li><b>Неопределённость — это ответ.</b> Когда доказательств слишком мало, статус — <code>insufficient_evidence</code>, а не догадка.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3 class="tag-m">Слабее</h3>
+      <ul>
+        <li><b>В поиске агента нет семантического сопоставления.</b> Baseline использует regex-основы (<code>restat*</code>, <code>misstat*</code>, <code>error</code>), поэтому его это не касается. Инструмент агента <code>search_filing_sections</code> считает буквальные подстроки: <code>restatement</code> не находит <code>restated</code>. Модель частично закрывает это выбором терминов, часто копируя формулировки самой компании из выдержек, которые уже есть в её контексте. Пока ни один промах в eval не удалось связать с этим.</li>
+        <li><b>Простой подсчёт баллов.</b> Сырые числа совпадений, без BM25: частые слова весят столько же, сколько редкие, а у длинных блоков преимущество.</li>
+        <li><b>Охват.</b> Baseline читает только основной документ не более чем восьми отчётов. До приложений (exhibits) добирается только агент, и только если сам их запросит.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Когда поиск по ключевым словам будет заменён</h2>
+  <p class="sub">SPEC-003 задал правило (PRODUCT.md §4): векторный поиск проектируется, только если свежий eval покажет фрагмент в видимом документе, до которого поиск по ключевым словам не смог добраться. Такой промах пока не зафиксирован; промахи в eval4 и eval5 вызваны отсутствием второй версии значения или правилами <code>decide</code>. Сигнатура <code>search_filing_sections</code> остаётся неизменной, поэтому движок можно сменить, не трогая агента.</p>
+  <ol class="steps">
+    <li><div><b>Сейчас: число совпадений.</b> <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>score_blocks</code></a> считает буквальные вхождения терминов без учёта регистра.</div></li>
+    <li><div><b>Дешёвый следующий шаг: BM25.</b> Один модуль, без нового сервиса: редкие слова весят больше, а длина блока нормализуется.</div></li>
+    <li><div><b>После доказанного промаха: гибридный поиск.</b> BM25 плюс эмбеддинги для синонимов. Нужны модель эмбеддингов, хранилище и новый свежий eval.</div></li>
+  </ol>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Далее: <a href="prompts.html">Промпты модели</a>. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>backend/app/pipeline/retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/search.py"><code>agent/search.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>. Тесты: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Обновляйте эту страницу при изменении поиска, инструментов или проверки цитат.
+</footer>
+</div>
+<script>
+{
+  for (const b of document.querySelectorAll('.snippet .copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Скопировано'; }
+      catch (e) { b.textContent = 'Не удалось скопировать'; }
+      setTimeout(() => { b.textContent = 'Копировать'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>

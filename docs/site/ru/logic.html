@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Логика пайплайна · Справочник RegOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://mrdzen.github.io/regops-ai/logic.html">
+<link rel="alternate" hreflang="pl" href="https://mrdzen.github.io/regops-ai/pl/logic.html">
+<link rel="alternate" hreflang="ru" href="https://mrdzen.github.io/regops-ai/ru/logic.html">
+<link rel="alternate" hreflang="x-default" href="https://mrdzen.github.io/regops-ai/logic.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Справочник">
+  <a class="brand" href="./">Справочник RegOps</a>
+  <a class="item" href="filings.html">Документы SEC</a>
+  <a class="item" href="logic.html" aria-current="page">Логика пайплайна</a>
+  <a class="item" href="agent-graph.html">Граф агента</a>
+  <a class="item" href="search.html">Поиск и доказательства</a>
+  <a class="item" href="prompts.html">Промпты модели</a>
+  <a class="item" href="eval.html">Оценка</a>
+  <span class="lang" role="group" aria-label="Язык">
+    <a href="../logic.html" hreflang="en" lang="en" title="English">EN</a>
+    <a href="../pl/logic.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    <a href="logic.html" hreflang="ru" lang="ru" aria-current="true" title="Русский">RU</a>
+  </span>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Справочник · страница 2 из 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/tree/main/backend/app/pipeline">backend/app/pipeline/</a></p>
+  <h1 class="wide">Две версии, одно <span class="c">правило</span></h1>
+  <p class="lede">Пайплайн находит две поданные версии одного и того же значения, проверяет, что они описывают одно и то же, точно вычитает одну из другой, а затем ищет слова самой компании об исправлении. Каждый шаг — это код. Нигде на этой странице модель не вызывается.</p>
+
+  <div class="board">
+    <figure>
+      <div class="scroll strip">
+      <svg viewBox="0 0 970 92" role="img" aria-label="Пайплайн: кейс проходит через E1 fetch, E2 extract, E3 compare, E4 evidence и решение, которое даёт статус.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g class="e"><line x1="160" y1="46" x2="209" y2="46" marker-end="url(#arr)"/><line x1="360" y1="46" x2="409" y2="46" marker-end="url(#arr)"/><line x1="560" y1="46" x2="609" y2="46" marker-end="url(#arr)"/><line x1="760" y1="46" x2="809" y2="46" marker-end="url(#arr)"/></g>
+        <a href="#e1"><g class="n"><rect x="10" y="20" width="150" height="52" rx="5"/><text class="nm" x="85" y="43" text-anchor="middle">E1 fetch</text><text class="sb" x="85" y="60" text-anchor="middle">документы из SEC</text></g></a>
+        <a href="#e2"><g class="n"><rect x="210" y="20" width="150" height="52" rx="5"/><text class="nm" x="285" y="43" text-anchor="middle">E2 extract</text><text class="sb" x="285" y="60" text-anchor="middle">версии фактов</text></g></a>
+        <a href="#e3"><g class="n"><rect x="410" y="20" width="150" height="52" rx="5"/><text class="nm" x="485" y="43" text-anchor="middle">E3 compare</text><text class="sb" x="485" y="60" text-anchor="middle">то же самое? разница</text></g></a>
+        <a href="#e4"><g class="n"><rect x="610" y="20" width="150" height="52" rx="5"/><text class="nm" x="685" y="43" text-anchor="middle">E4 evidence</text><text class="sb" x="685" y="60" text-anchor="middle">фрагменты с id</text></g></a>
+        <a href="#decide"><g class="n"><rect x="810" y="20" width="150" height="52" rx="5"/><text class="nm" x="885" y="43" text-anchor="middle">decide</text><text class="sb" x="885" y="60" text-anchor="middle">один статус</text></g></a>
+      </svg>
+      </div>
+      <figcaption><b>На входе — кейс:</b> компания (CIK), строка (<code>concept_hint</code>, например чистая прибыль), период, единица измерения и дата <code>as_of</code>. На выходе — один статус, два значения с источниками, доказательства и список ограничений.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Этапы</h2>
+  <div class="nodes">
+    <article class="node" id="e1">
+      <header><span class="num">E1</span><h3>fetch</h3><span class="chip">код</span></header>
+      <p>Загружает список документов компании, Company Facts и файлы отобранных документов. Весь обмен с SEC идёт через один класс, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>SecClient</code></a>: он задаёт User-Agent, держит частоту на уровне 2 запросов в секунду, повторяет запрос по <code>Retry-After</code>, следит за бюджетом в 60 запросов на кейс и 200 всего и кеширует каждый ответ по sha256. В офлайн-режиме он читает только кеш.</p>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py">sec_client.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/fetch_filings.py">fetch_filings.py</a></dd></dl>
+    </article>
+    <article class="node" id="e2">
+      <header><span class="num">E2</span><h3>extract</h3><span class="chip">код</span></header>
+      <p>Отбирает документы, которые могут содержать период: периодические отчёты с XBRL, поданные не позже <code>as_of</code>, с отчётной датой от конца периода до примерно 15 месяцев после него; не больше восьми. Для периода в полный год читаются только 10-K и 10-K/A. Затем этап читает XBRL каждого документа и присваивает каждому факту роль: как отражено в отчёте, ранее отражено или корректировка. Company Facts читается только для перекрёстной проверки.</p>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py">extract_facts.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/xbrl_edgartools.py">xbrl_edgartools.py</a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/html_tables.py">html_tables.py</a></dd></dl>
+    </article>
+    <article class="node" id="e3">
+      <header><span class="num">E3</span><h3>compare</h3><span class="chip">код</span></header>
+      <p>Выбирает пару версий и проверяет, что они сопоставимы (чек-лист ниже). Если да, вычисляет <code>revised − original</code> в точных десятичных числах. Нулевая разница или разница только из-за округления даёт <code>no_correction_found</code>; любая другая разница даёт <code>candidate_discrepancy</code>. Этот этап чистый: ни сети, ни файлов, ни модели.</p>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py">compare_facts.py</a></dd></dl>
+    </article>
+    <article class="node" id="e4">
+      <header><span class="num">E4</span><h3>evidence</h3><span class="chip">код</span></header>
+      <p>Читает не больше восьми документов, поданных между концом периода и <code>as_of</code>: 8-K с Item 4.02 и основные файлы тех документов, из которых взяты сравниваемые факты. Каждый документ разбивается на блоки (таблица — один блок). Блоки оцениваются по лексике исправлений и по словам запрошенной строки; двенадцать лучших становятся доказательствами, каждое со стабильным id. Документ, поданный после <code>as_of</code>, вызывает ошибку ещё до загрузки. Подробности: <a href="search.html#s-search">Поиск и доказательства</a>.</p>
+      <dl><dt>Код</dt><dd><a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py">retrieve_evidence.py</a></dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Какие две версии сравниваются</h2>
+  <div class="prose">
+    <p>Если более поздний документ помечает значение как ранее отражённое, пара строится от него: пересмотренное значение — это собственный показатель этого документа по строке, а исходное ищется в более ранних документах. Если в более раннем документе есть то же ранее отражённое значение, пара получает метку <code>independent</code>: два документа сходятся в том, каким было старое число. Если такого документа нет, пара берётся только из таблицы исправлений и получает метку <code>correction_table_only</code>.</p>
+    <p>Если ни один документ не помечает значение как ранее отражённое, сравниваются самый ранний и самый поздний факты «как отражено в отчёте» с одинаковыми концептом и измерениями.</p>
+    <p>Число никогда не принимается из одного источника. Нужна таблица исправлений, в которой сходится арифметика (ранее отражено + корректировка = после пересчёта), или более поздний документ.</p>
+    <p>Код: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>select_pairs</code></a>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Чек-лист сопоставимости</h2>
+  <p class="sub">Оба факта должны совпасть по каждой строке, прежде чем вычисляется разница. Любое сомнение даёт <code>not_comparable</code> с указанием причины. Код: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare</code></a>.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Проверка</th><th>Правило</th></tr></thead>
+    <tbody>
+      <tr><td>Организация</td><td>Один и тот же CIK и одно и то же название отчитывающейся организации. Неизвестное название не проходит проверку.</td></tr>
+      <tr><td>Концепт</td><td>Один и тот же концепт XBRL, если только соответствие между двумя концептами не подтверждено совпадением значений.</td></tr>
+      <tr><td>Период</td><td>Один и тот же вид (момент или интервал) и одни и те же даты начала и конца.</td></tr>
+      <tr><td>Единица измерения</td><td>Одна и та же единица.</td></tr>
+      <tr><td>Измерения (dimensions)</td><td>Известны для обоих фактов и идентичны. Неизвестные измерения — не то же самое, что отсутствие измерений.</td></tr>
+      <tr><td>Охват</td><td>Известен для обоих и идентичен, например консолидированный.</td></tr>
+      <tr><td>Основа учёта</td><td>Одна и та же основа.</td></tr>
+      <tr><td>Порядок</td><td>Исходная версия подана не позже пересмотренной.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Округление</h3>
+    <p>В документах числа округляют до тысяч или миллионов, поэтому две версии одного значения могут отличаться на шаг округления. Допуск равен половине единицы более грубой точности из двух фактов и берётся из их <code>decimals</code>: если значения округлены до тысяч, разница до 500 считается округлением. Других допусков нет.</p>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>Решение, правило за правилом</h2>
+  <p class="sub">Функция <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>investigate.decide</code></a> применяет эти правила по порядку. Статус даёт первое подошедшее.</p>
+  <ol class="steps">
+    <li><div><b>Компания за этим CIK сменилась после периода.</b> Правило применяется, когда пара взята из двух документов. 8-K с Item 5.06 или окончание действия прежнего названия, похожего на SPAC, с датой после конца периода и не позже <code>as_of</code> означает, что два документа могут описывать разные организации. Результат: <span class="st">not_comparable</span></div></li>
+    <li><div><b>В сравниваемом документе видна возможная ошибка разметки XBRL.</b> Значение может относиться не к запрошенной строке. Результат: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Значения различаются.</b> Если найденный фрагмент подтверждает исправление этой строки за этот период (следующий раздел), результат — <span class="st">confirmed_correction</span>. Без такого фрагмента: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Значения равны, но после периода подано уведомление по Item 4.02.</b> Неизменившиеся значения не доказывают, что исправления нет. Результат: <span class="st">insufficient_evidence</span>. Одно исключение: неизменившееся значение взято из исправленного документа за запрошенный период, поданного не раньше последнего уведомления, и сравнивается с другим, более ранним документом. Тогда остаётся <span class="st">no_correction_found</span>, а уведомление указывается в ограничениях.</div></li>
+    <li><div><b>Видна только одна версия значения.</b> По одному документу нельзя установить, что исправления не было. Результат: <span class="st">insufficient_evidence</span></div></li>
+    <li><div><b>Ничего из перечисленного не подошло.</b> Остаётся статус сравнения: <span class="st">no_correction_found</span> или <span class="st">not_comparable</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Что считается подтверждением</h2>
+  <p class="sub">Фрагмент может служить подтверждением, только если он взят из пересматривающего документа, из документа с таблицей исправлений или из 8-K с Item 4.02, поданного после периода, и подан не позже <code>as_of</code>. В нём должна быть названа дата конца периода. Кроме того, должно выполняться одно из двух правил. Код: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>confirming_evidence</code></a> и <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>value_confirms</code></a>.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>Правило слов</h3>
+      <p>Фрагмент содержит язык исправлений: restated, previously reported, non-reliance, correction of an error, immaterial error и подобные выражения.</p>
+      <p>Кроме того, в нём названа запрошенная строка либо это строка таблицы исправлений со словами «previously reported».</p>
+      <p>Выражения из корпоративного права вроде «amended and restated bylaws» и шаблонные формулировки о возврате вознаграждения (clawback) заранее отфильтровываются.</p>
+    </div>
+    <div class="pane">
+      <h3>Правило значений</h3>
+      <p>Фрагмент — это таблица с заголовком «до и после» (например, «as previously reported» и «as restated»), и это не таблица с показателями non-GAAP.</p>
+      <p>В одной строке стоят три числа подряд, которые с учётом указанного в таблице масштаба равны исходному значению, разнице и пересмотренному значению, именно в этом порядке.</p>
+      <p>Арифметика точная, без допуска, и в обоих напечатанных значениях должно быть не меньше четырёх значащих цифр.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Известные ограничения</h2>
+  <ul class="rules">
+    <li><b>Короткий список строк</b>Запрошенной строке соответствует проверенный вручную список концептов XBRL (<a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>CONCEPT_CANDIDATES</code></a>). Проверена только чистая прибыль (убыток); остальные записи оставлены для ранних кейсов.</li>
+    <li><b>Компании-предшественники</b>Из-за слияния со SPAC или переименования под одним CIK документ предшественника может выглядеть как документ новой компании. Защита ловит 8-K с Item 5.06 и прежние названия, похожие на SPAC; предшественник без обоих сигналов остаётся незамеченным.</li>
+    <li><b>Безопасные пропуски допустимы</b>Когда правила не могут подтвердить реальное исправление, ответ — <code>insufficient_evidence</code>. Система так задумана: это лучше, чем неверное число.</li>
+  </ul>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Далее: <a href="agent-graph.html">Граф агента</a>. Источник: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/investigate.py"><code>backend/app/pipeline/investigate.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/compare_facts.py"><code>compare_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/extract_facts.py"><code>extract_facts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/retrieve_evidence.py"><code>retrieve_evidence.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/sec_client.py"><code>sec_client.py</code></a>. Тесты: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_compare.py"><code>test_compare.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_decide_retrieval.py"><code>test_decide_retrieval.py</code></a>.
+</footer>
+</div>
+</body>
+</html>
