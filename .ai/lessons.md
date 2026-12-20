@@ -62,3 +62,12 @@ so a replacement PR (#14) had to be opened.
 start, not `docs/`. If a rename is still needed, expect the open PR to close: open a replacement PR with the same
 body and link the two.
 **Applies to**: `implement-spec`, `check-and-commit`, branch naming for every SPEC-NNN.
+
+## Run the suite in a clean checkout after moving or deleting tests
+
+**Context**: SPEC-012 phase 5 moved the `SecClient` manifest tests out of `test_fetch_plumbing.py`. They had created
+`fixtures/raw/` in the repository as a side effect, before `test_layout.py` checked that `fixtures` exists. After the
+move CI failed, since a clean checkout has no `fixtures/`; locally the test passed because `fixtures/raw/` is present.
+**Rule**: After moving, renaming or deleting tests, run `pytest` in a clean `git worktree` without `fixtures/raw/`
+(as CI does). Tests must not write into the repository: pass `raw_dir` and `results_dir` under `tmp_path`.
+**Applies to**: `backend/tests/`, `check-and-commit`, `review-gate`.

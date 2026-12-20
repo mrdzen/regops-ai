@@ -42,11 +42,13 @@ def test_atomic_write_keeps_the_old_file_when_the_write_fails(tmp_path, monkeypa
 
 
 def test_manifest_case_id_is_the_run_case(tmp_path):
-    client = SecClient(offline=True, case_id="P01", run_case="P01_FILED", results_dir=tmp_path)
+    client = SecClient(
+        offline=True, case_id="P01", run_case="P01_FILED", raw_dir=tmp_path / "raw", results_dir=tmp_path
+    )
     assert _rc(client, "P01") == "P01_FILED"
 
 
 def test_manifest_case_id_falls_back_to_case_id(tmp_path):
-    client = SecClient(offline=True, case_id="P01", results_dir=tmp_path)
+    client = SecClient(offline=True, case_id="P01", raw_dir=tmp_path / "raw", results_dir=tmp_path)
     assert client.run_case is None
     assert _rc(client, "P01") == "P01"
