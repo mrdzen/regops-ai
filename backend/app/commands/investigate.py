@@ -16,10 +16,10 @@ from .cases import AllCases, Cases, CasesFile, Mode, ModeOption, ResultsDir, at_
 def investigate(
     case: Cases = None,
     all_cases: AllCases = False,
-    cases_file: CasesFile = "cases.json",
+    cases_file: CasesFile = "benchmarks/dev/cases.json",
     mode: ModeOption = Mode.offline,
     results_dir: ResultsDir = "var/fetch",
-    out: Annotated[str, typer.Option("--out", help="Per-case output folder.")] = "results/cases",
+    out: Annotated[str, typer.Option("--out", help="Per-case output folder.")] = "benchmarks/dev/results/cases",
 ) -> None:
     """Strategy A: the deterministic pipeline (offline replay or live SEC)."""
     ids = case_ids(case, all_cases, cases_file)

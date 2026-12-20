@@ -1,12 +1,12 @@
-"""Evaluation (the ONLY module that reads golden/expected.json).
+"""Evaluation (the ONLY module that reads benchmarks/dev/golden/expected.json).
 
 How it works:
-- Reads results/cases/*.json produced by regops investigate (it never runs the investigation itself).
-- Writes the aggregate artifacts required by the spike: results/facts.jsonl, comparisons.json,
+- Reads benchmarks/dev/results/cases/*.json produced by regops investigate (it never runs the investigation itself).
+- Writes the aggregate artifacts required by the spike: benchmarks/dev/results/facts.jsonl, comparisons.json,
   evidence.jsonl, reports.jsonl, extraction_matrix.json, acquisition.json and evaluation.json.
 - Scores each case: status, original/revised/delta (exact Decimal equality), forbidden future accessions
   for cutoff controls, and, for the trap, that the alternative-period comparison is rejected.
-Usage: uv run regops evaluate --results results/
+Usage: uv run regops evaluate --results benchmarks/dev/results/
 
 Eval-set scoring (SPEC-004, `--score <eval dir>`): reads `<dir>/golden.json` and every run directory under
 `<dir>/results/` (baseline per-case outputs or agent reports), writes `<dir>/score/<label>.json` per run (eval3 shape),
@@ -555,9 +555,9 @@ def score_eval_dir(eval_dir: Path, *, baseline: str, pre_rule: str, candidate: s
 
 
 def evaluate_results(res: Path) -> None:
-    """Aggregate and score the per-case outputs under `res/cases/` against `golden/expected.json` (`regops evaluate
+    """Aggregate and score the per-case outputs under `res/cases/` against `benchmarks/dev/golden/expected.json` (`regops evaluate
     --results`; the command is `app/commands/evaluate.py`)."""
-    golden = _load(ROOT / "golden" / "expected.json")
+    golden = _load(ROOT / "benchmarks" / "dev" / "golden" / "expected.json")
     case_files = sorted((res / "cases").glob("*.json"))
     facts, comps, evid, reps, matrix = [], [], [], [], {}
     evaluation = {}

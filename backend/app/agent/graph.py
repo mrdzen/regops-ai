@@ -81,7 +81,7 @@ class Runtime:
     client: SecClient
     model: BaseChatModel
     mode: str = "offline"
-    out_dir: Path = Path("results/agent")
+    out_dir: Path = Path("benchmarks/dev/results/agent")
     limits: Limits = field(default_factory=Limits)
     prices: Prices = field(default_factory=Prices.from_env)
     clock: Callable[[], float] = time.time

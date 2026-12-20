@@ -148,8 +148,13 @@ def _keys(obj: object) -> set[str]:
 
 
 GOLDEN_KEYS = {"expected", "golden", "status", "delta", "original_value", "revised_value"}
-SPIKE_CASE_FILES = [ROOT / "cases.json", *sorted((ROOT / "spikes" / "001-sec-edgar").glob("eval*/cases_eval*.json"))]
-BENCHMARK_CASE_FILES = sorted((ROOT / "benchmarks").glob("*/cases_*.json"))
+# The dev cases and the three spike evals (eval1-eval3) came before the unseen-company rule of SPEC-004; every later
+# eval set must use companies none of the others used.
+SPIKE_CASE_FILES = [
+    ROOT / "benchmarks" / "dev" / "cases.json",
+    *(ROOT / "benchmarks" / f"eval{n}" / f"cases_eval{'' if n == 1 else n}.json" for n in (1, 2, 3)),
+]
+BENCHMARK_CASE_FILES = sorted(set((ROOT / "benchmarks").glob("*/cases_*.json")) - set(SPIKE_CASE_FILES))
 
 
 def _cases(path: Path) -> list[dict]:

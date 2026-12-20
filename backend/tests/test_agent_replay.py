@@ -16,7 +16,7 @@ from app.pipeline.investigate import baseline, load_case
 from app.pipeline.sec_client import SecClient
 from tests.test_offline_replay import needs_fixtures
 
-CASES = [c["case_id"] for c in json.loads((ROOT / "cases.json").read_text())["cases"]]
+CASES = [c["case_id"] for c in json.loads((ROOT / "benchmarks" / "dev" / "cases.json").read_text())["cases"]]
 
 
 @needs_fixtures

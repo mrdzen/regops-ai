@@ -17,7 +17,7 @@ Catch problems in the spec while they are cheap. Do not write code here.
 3. **Invariant audit.** For each phase, walk the review checklist sections 1–6 and note any step that could break one:
    float arithmetic, HTTP outside `SecClient`, I/O in `compare_facts.py`, `None` vs `{}` confusion, single-source
    numbers, LLM influence on status, as-of off-by-one.
-4. **Leakage audit.** Confirm the plan never reads `golden/` or eval `golden*.json` outside `backend/app/pipeline/evaluate.py`, never
+4. **Leakage audit.** Confirm the plan never reads `benchmarks/dev/golden/` or eval `golden*.json` outside `backend/app/pipeline/evaluate.py`, never
    tunes on a pending eval's outputs, and never uses filings after `as_of`.
 5. **Prediction audit.** Every behaviour change has Eval Predictions with at least one "must not move" case. A
    relaxation without a negative test is a High finding.

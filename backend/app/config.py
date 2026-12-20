@@ -1,7 +1,7 @@
 """Application-wide locations and settings (SPEC-005).
 
-- `ROOT` is the repository root, where the data folders stay (`cases.json`, `fixtures/`, `golden/`, `results/`,
-  `benchmarks/`, `spikes/`) while the code lives in `backend/app/`. This is the only module that computes it;
+- `ROOT` is the repository root, where the data folders stay (`benchmarks/` with the dev cases and every eval
+  set, `datasets/`, `fixtures/`, `spikes/`) while the code lives in `backend/app/`. This is the only module that computes it;
   `REGOPS_ROOT` overrides it (for an installed copy whose source path is not in the repository).
 - `Settings` is every environment variable the code reads, in one typed class. Values come from the process
   environment first, then from `ROOT/.env` (as `load_dotenv` without override did); an empty value counts as unset.
@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     sse_max_duration_s: float = 600.0
 
     # The worker (SPEC-005). Its SEC fetch logs and report files go under `worker_data_dir` (gitignored), never
-    # under the tracked `results/`. A run is delivered at most `worker_max_attempts` times; Redis redelivers an
+    # under the tracked `benchmarks/dev/results/`. A run is delivered at most `worker_max_attempts` times; Redis redelivers an
     # unacknowledged run after `worker_visibility_timeout_s`, which must exceed a run's wall-clock budget.
     worker_data_dir: Path = ROOT / "var"
     worker_max_attempts: int = 3

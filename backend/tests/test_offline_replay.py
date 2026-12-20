@@ -11,7 +11,7 @@ from app.config import ROOT
 
 PIPELINE = ROOT / "backend" / "app" / "pipeline"  # the modules that must never read golden files
 RAW = ROOT / "fixtures" / "raw"
-CASES = [c["case_id"] for c in json.loads((ROOT / "cases.json").read_text())["cases"]]
+CASES = [c["case_id"] for c in json.loads((ROOT / "benchmarks" / "dev" / "cases.json").read_text())["cases"]]
 
 needs_fixtures = pytest.mark.skipif(
     not (RAW / "index.json").exists(), reason="no cached fixtures; run a live pass first"
@@ -35,7 +35,7 @@ def test_offline_replay_matches_live(case_id, no_network, tmp_path):
     out = investigate.run(case_id, "offline", out=tmp_path / "cases", results_dir=tmp_path / "results")
     assert out["report"]["run_mode"] == "offline"
     assert out["report"]["as_of_convention"] == investigate.AS_OF_CONVENTION == "sec_filing_date_inclusive"
-    live = ROOT / "results" / "cases" / f"{case_id}.live.json"
+    live = ROOT / "benchmarks" / "dev" / "results" / "cases" / f"{case_id}.live.json"
     if not live.exists():
         pytest.skip("no live result to compare")
     lv = json.loads(live.read_text())
@@ -101,7 +101,7 @@ def test_investigation_never_reads_golden():
 
 
 def test_cases_json_has_no_answers():
-    txt = (ROOT / "cases.json").read_text()
+    txt = (ROOT / "benchmarks" / "dev" / "cases.json").read_text()
     for forbidden in (
         "1666000",
         "2025000",

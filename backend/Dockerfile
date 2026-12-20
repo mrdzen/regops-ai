@@ -18,7 +18,7 @@ WORKDIR /srv/regops/backend
 COPY --from=build /srv/regops/backend ./
 COPY datasets/demo /srv/regops/datasets/demo
 COPY benchmarks/eval4/summary.json /srv/regops/benchmarks/eval4/summary.json
-COPY cases.json /srv/regops/cases.json
+COPY benchmarks/dev/cases.json /srv/regops/benchmarks/dev/cases.json
 # Named volumes take their owner from these folders the first time they are mounted.
 RUN mkdir -p /srv/regops/fixtures/raw /srv/regops/var && chown regops:regops /srv/regops/fixtures/raw /srv/regops/var
 USER regops

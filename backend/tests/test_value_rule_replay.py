@@ -8,8 +8,8 @@ import pytest
 
 from tests.test_offline_replay import ROOT, needs_fixtures
 
-EVAL2 = ROOT / "spikes" / "001-sec-edgar" / "eval2" / "cases_eval2.json"
-EVAL3 = ROOT / "spikes" / "001-sec-edgar" / "eval3" / "cases_eval3.json"
+EVAL2 = ROOT / "benchmarks" / "eval2" / "cases_eval2.json"
+EVAL3 = ROOT / "benchmarks" / "eval3" / "cases_eval3.json"
 
 
 def _run(case_id, cases_file, tmp_path):

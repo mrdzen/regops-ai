@@ -12,7 +12,7 @@ This document defines the product and the MVP commitments. Implementation specs 
 
 ### 0.1. Sources and change rules
 
-- The original v1.0 specification; SPIKE-001; `spikes/001-sec-edgar/FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `spikes/001-sec-edgar/eval2/score.json`, `spikes/001-sec-edgar/eval3/score.json`, `spikes/001-sec-edgar/eval3/run_live.log` from the spike snapshot.
+- The original v1.0 specification; SPIKE-001; `spikes/001-sec-edgar/FINDINGS.md`; the accepted `docs/adr/ADR-001-SEC-DATA-LAYER.md`; `benchmarks/eval2/score.json`, `benchmarks/eval3/score.json`, `benchmarks/eval3/run_live.log` from the spike snapshot.
 - Do not retroactively change historical results, frozen code or the golden dataset. Record errors in reports as a separate erratum; keep the original report.
 - On a conflict between requirements, an ADR and an implementation spec, stop the affected work and request a decision from the product owner. New ADRs may not silently expand scope.
 - Implementation continues in the same repository. Specify the path to the preserved spike snapshot during the reorganization; the file names above refer to the original archive, not to the target structure that has already been created.
@@ -30,7 +30,7 @@ This document defines the product and the MVP commitments. Implementation specs 
 | LLM | A small separate experiment; all 25 eval3 records have `llm=None`; not an assessment of the agent or of root-cause accuracy |
 | Tests | 115 passing per FINDINGS; offline replay depends on the presence of fixtures, a clean clone may skip tests |
 
-**Erratum to the eval3 statistics:** the FINDINGS and ADR aggregates state 12/15 exact corrections, but `spikes/001-sec-edgar/eval3/score.json` contains 14 cases with expected `confirmed_correction`, 11 of them correct, including E43 with a $1 deviation (75,858 vs 75,857). Therefore, based on score.json: 11/14 (78.6%) confirmations under the current methodology, 10/14 exact matches; 18/25 correct overall. Until the scoring pipeline is reconciled, do not publish 12/15 exact. Do not treat 0 wrong in this sample as a guarantee that there are no errors. Eval2 and eval3 are different code versions and different samples; do not combine them into a metric for a single version.
+**Erratum to the eval3 statistics:** the FINDINGS and ADR aggregates state 12/15 exact corrections, but `benchmarks/eval3/score.json` contains 14 cases with expected `confirmed_correction`, 11 of them correct, including E43 with a $1 deviation (75,858 vs 75,857). Therefore, based on score.json: 11/14 (78.6%) confirmations under the current methodology, 10/14 exact matches; 18/25 correct overall. Until the scoring pipeline is reconciled, do not publish 12/15 exact. Do not treat 0 wrong in this sample as a guarantee that there are no errors. Eval2 and eval3 are different code versions and different samples; do not combine them into a metric for a single version.
 
 **Restrictions:** a narrow concept allowlist, XBRL tagging errors, incomplete coverage of historical submissions, a correction-table fallback with limited verification, ambiguous reporting entities/SPACs, no full agentic evaluation. The public UI, LangGraph, vector RAG and deployment are still to be implemented.
 
@@ -67,7 +67,7 @@ Demo outcomes: a confirmed correction; an ordinary non-comparable difference; no
 
 ### 3.1. Transition from the spike to the production data layer
 
-The spike is frozen as the Git tag `spike-001-final` (plus the hashes in `spikes/001-sec-edgar/eval*/freeze.json`); no physical copy of the spike code is kept. The deterministic pipeline is kept in place in `src/`, without rewriting it from scratch. Restructuring the code into the target layout (`backend/`) is deferred to SPEC-005, when the API introduces a second runtime component; it is a pure move, accepted only if the offline replay of every frozen case set gives identical statuses, deltas and sources. The data layer is frozen as strategy A after SPEC-001's minimal safety fixes (silent wrong-line NCI paths, a business-combination guard against SPAC predecessors, the as-of record, the eval3 erratum). Coverage items from the FINDINGS package (previously-reported rounding, 8-K exhibits, rename recognition, attributable-line selection, a softer confirmation rule) are deferred and return only when the agent's needs or the A/B/C results show they matter; designs are recorded in SPEC-001. Where there is no reliable solution, keep the safe refusal and restrict the catalog. Do not block the MVP on a universal taxonomy mapper. The goal is not 100% deterministic coverage: the remaining safe misses are where the agent's value is tested.
+The spike is frozen as the Git tag `spike-001-final` (plus the hashes in `benchmarks/eval*/freeze.json`); no physical copy of the spike code is kept. The deterministic pipeline is kept in place in `src/`, without rewriting it from scratch. Restructuring the code into the target layout (`backend/`) is deferred to SPEC-005, when the API introduces a second runtime component; it is a pure move, accepted only if the offline replay of every frozen case set gives identical statuses, deltas and sources. The data layer is frozen as strategy A after SPEC-001's minimal safety fixes (silent wrong-line NCI paths, a business-combination guard against SPAC predecessors, the as-of record, the eval3 erratum). Coverage items from the FINDINGS package (previously-reported rounding, 8-K exhibits, rename recognition, attributable-line selection, a softer confirmation rule) are deferred and return only when the agent's needs or the A/B/C results show they matter; designs are recorded in SPEC-001. Where there is no reliable solution, keep the safe refusal and restrict the catalog. Do not block the MVP on a universal taxonomy mapper. The goal is not 100% deterministic coverage: the remaining safe misses are where the agent's value is tested.
 
 Production hardening before public Live Mode (SPEC-005, not SPEC-001; it does not change answers): a shared cross-process SEC rate limiter, atomic storage of the raw cache and manifest, a refresh policy for mutable submissions/Company Facts, immutable versions of raw filings, concurrent-safe budgets, reproducible fixtures with checksums. A network/parsing error is a technical status, not a negative financial finding. Ensure the original fixtures can be restored from the manifest; mandatory regression tests must not be silently skipped in release CI.
 
@@ -289,6 +289,7 @@ README: demo URL, screenshots/video, quick start, architecture, example report, 
 | `.ai/specs/implemented/SPEC-006-UI.md` | English-language clickable UI, report, replay and benchmarks |
 | `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md` | Public hosting, CI/CD, secrets, operational checks |
 | `.ai/specs/implemented/SPEC-012-DEMO-CLEANUP.md` | Removal of spike paths the demo does not run (E5 step, own XBRL backend, committed fetch logs) |
+| `.ai/specs/implementation/SPEC-013-BENCHMARKS-LAYOUT.md` | Every eval set (dev cases, eval1–eval4) and the golden drafting tool under `benchmarks/` |
 | `docs/adr/ADR-001-SEC-DATA-LAYER.md` | Architectural decision already accepted |
 | `AGENTS.md` | Rules for Freehand/coding agents, the order for reading specifications, checks and approval of changes |
 
@@ -301,11 +302,11 @@ regops-ai/
   .ai/specs/implemented/
   .ai/specs/implementation/
   docs/adr/
-  spikes/001-sec-edgar/   # findings, manifests and evaluation artifacts; frozen code lives in Git tag spike-001-final
+  spikes/001-sec-edgar/   # spike findings; frozen code lives in Git tag spike-001-final
   backend/               # reusable production modules and tests
   frontend/
   datasets/              # corpus manifests; golden answers isolated from runtime
-  benchmarks/
+  benchmarks/            # every eval set: dev cases, eval1-eval4, golden answers, scores (SPEC-013)
   AGENTS.md
   README.md
   docker-compose.yml

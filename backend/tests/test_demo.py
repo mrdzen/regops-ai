@@ -93,13 +93,16 @@ def test_a_seeded_replay_reads_through_the_same_routes(
 
 
 def test_the_catalog_holds_public_case_inputs_verbatim() -> None:
-    """Every catalog case is the same public input as in its cases file (`cases.json` or an eval cases file), so the
+    """Every catalog case is the same public input as in its cases file (`benchmarks/dev/cases.json` or an eval cases file), so the
     catalog adds no key and no value of its own to what the pipeline sees."""
     from app.config import ROOT, get_settings
     from app.services.catalog import load_catalog
 
     public: dict[str, dict[str, object]] = {}
-    for path in [ROOT / "cases.json", *sorted((ROOT / "benchmarks").glob("eval*/cases_eval*.json"))]:
+    for path in [
+        ROOT / "benchmarks" / "dev" / "cases.json",
+        *sorted((ROOT / "benchmarks").glob("eval*/cases_eval*.json")),
+    ]:
         raw = json.loads(path.read_text())
         for c in raw if isinstance(raw, list) else raw["cases"]:
             public.setdefault(c["case_id"], c)

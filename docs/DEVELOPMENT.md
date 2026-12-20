@@ -29,7 +29,7 @@ uv run regops investigate --case P01_FILED --mode live                    # live
 uv run regops investigate --all --mode live
 uv run regops investigate --all --mode offline                            # replay from fixtures; network never used
 uv run regops agent --case P02 --mode offline --model fake                # the agent, scripted model, free
-uv run regops evaluate --results results/                                 # only module that reads golden/
+uv run regops evaluate --results benchmarks/dev/results/                 # only module that reads golden answers
 uv run regops evaluate --score benchmarks/eval4                           # score every eval4 run: score/, summary.json, RESULTS.md
 uv run pytest -q
 ```
@@ -56,9 +56,9 @@ its sha256.
 
 ## Cases
 
-`cases.json` holds public inputs only. `P01_FILED` is an added, documented variant of P01: it uses the SEC filing date of
+`benchmarks/dev/cases.json` holds public inputs only. `P01_FILED` is an added, documented variant of P01: it uses the SEC filing date of
 the correction, 2025-04-07, because the spec's `as_of` of 2025-04-04 falls before it. `N01_TRAP` compares FY2024 with
-FY2025 on purpose. `golden/expected.json` is read only by `backend/app/pipeline/evaluate.py`.
+FY2025 on purpose. `benchmarks/dev/golden/expected.json` is read only by `backend/app/pipeline/evaluate.py`.
 
 ## Results
 

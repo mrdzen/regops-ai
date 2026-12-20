@@ -27,7 +27,7 @@ Format (English; keep each entry short, technical, about the repo or the workflo
 because the fixes were designed from those very failures.
 **Rule**: Old eval sets are regression checks only; quote them as "post-fix, seen", never as unseen accuracy. Unseen
 accuracy comes only from a fresh eval run with `fresh-eval`.
-**Applies to**: `spikes/001-sec-edgar/eval*/`, `spikes/001-sec-edgar/FINDINGS.md`, any accuracy claim.
+**Applies to**: `benchmarks/eval*/`, `spikes/001-sec-edgar/FINDINGS.md`, any accuracy claim.
 
 ## Keep run logs out of tracked folders
 
