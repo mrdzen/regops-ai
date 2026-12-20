@@ -160,7 +160,7 @@ runs it in the job `images`.
 | API response models, `frontend/openapi.json` | `backend/app/api/schemas.py`, `backend/app/api/openapi.py`, `backend/tests/test_api_contract.py` |
 | Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
-| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
+| Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py`, `docs/site/index.html` (explainer page, published by `.github/workflows/pages.yml`; update it when the graph changes) |
 | Why a past case failed (E-numbers), spike scope | `docs/spikes/SPIKE-001-FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
