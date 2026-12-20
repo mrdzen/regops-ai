@@ -37,3 +37,27 @@ protocol of `.ai/skills/fresh-eval/SKILL.md`. Each step below is recorded when i
 - **SEC requests for selection:** 72 uncached (`GOLD_EVAL5_SEL` 60 — `doc_tool.py` prefixes its case ids with
   `GOLD_` — and `EVAL5_CTRL` 12); the cumulative counter is 1,740. No 403 or 429 responses.
 - `cases_eval5.json`, `selection.json` and `controls.json` are fixed from here, before golden answers and any run.
+
+### 2026-12-20: blind golden (Phase 3)
+- `GOLDEN_BRIEF.md`: the eval4 brief with eval5 paths, the doc_tool command from the repository root, a neutral
+  "Cause" heading, and a forbidden list covering every other `benchmarks/` folder, `fixtures/`, `var/`, `datasets/`,
+  the application code and the specs.
+- Three annotator agents in parallel, each with the brief and only its case list: G1 E80–E92, G2 E93–E105, G3
+  E106–E109 and C22–C29. Each reported reading only the brief, its own entries of `cases_eval5.json` and
+  `selection.json`, and SEC through `doc_tool.py --case`.
+- `golden.json` merged from `golden_parts/` (38 cases, every `confirmed_correction` with a delta) and loaded by the
+  scorer's own loader. Classes: 17 `confirmed_correction`, 19 `no_correction_found`, 1 `insufficient_evidence`, 1
+  `not_comparable`.
+- SEC requests for the golden answers: 111 uncached; the cumulative counter is 1,851.
+- Judgement calls the annotators flagged, for the human spot-check: E87 (IFRS original against a later US GAAP
+  figure; `insufficient_evidence`, medium), E88 (original taken from unaudited figures in an Item 2.02 8-K; low),
+  E104 (thousands against a later full-dollar figure, see below), E107 (reverse merger; `not_comparable`, medium),
+  C25 (a control with a disclosed revision of FY2024), E96, E98, E103 (attributable-to-parent line and a restatement
+  table whose parts do not foot).
+- **Rules fixed before any system run** — user (2026-12-20); `golden.json` itself is not edited:
+  - **E104:** a delta of either 2,314,000 (both values as reported in thousands) or 2,313,497 (the restated value as
+    later reported in full dollars) is correct; the difference is rounding to thousands only. If the scorer marks
+    the case `wrong` for the other delta, the case is re-marked `correct` by hand in the findings and the headline.
+  - **E88:** the user checks it by hand in the spot-check. If the user agrees that the original value comes from the
+    first 10-K for the period, as the brief says (both 10-Ks show −668,255), the expected status is
+    `no_correction_found` and the case is re-marked by hand; otherwise the annotator's answer stands.
