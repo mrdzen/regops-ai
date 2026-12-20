@@ -10,7 +10,7 @@ APP = ROOT / "backend" / "app"
 
 
 def test_repo_root_holds_the_data_folders():
-    for name in ("AGENTS.md", "benchmarks/dev/cases.json", "benchmarks/dev/golden", "benchmarks/eval1", "spikes"):
+    for name in ("AGENTS.md", "benchmarks/dev/cases.json", "benchmarks/dev/golden", "benchmarks/eval1", "docs/spikes"):
         assert (ROOT / name).exists(), name
 
 

@@ -6,7 +6,7 @@ valid answer, a wrong number is not.
 
 - Product specification (master): `.ai/specs/PRODUCT.md`. Every implementation spec MUST conform to it.
 - Closed spike: `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` (`Status: Done`; historical statement of the experiment; read only for history) and its results and
-  GO WITH RESTRICTIONS decision, `spikes/001-sec-edgar/FINDINGS.md`. Do not edit either.
+  GO WITH RESTRICTIONS decision, `docs/spikes/SPIKE-001-FINDINGS.md`. Do not edit either.
 - Accepted data-layer decision: `docs/adr/ADR-001-SEC-DATA-LAYER.md`; its fallback-parser clause is superseded by
   `docs/adr/ADR-003-EDGARTOOLS-ONLY.md` (EdgarTools is the only fact source).
 - **The research is CLOSED (2026-12-09).** The data layer is frozen as baseline A after the minimal safety fixes in
@@ -69,7 +69,7 @@ valid answer, a wrong number is not.
 - Ask before any live SEC run beyond a single case, and before raising `SEC_TOTAL_BUDGET`.
 - Ask before any agent run with `--model live` (each costs money and sends data to OpenAI); name the
   cases and the `--batch-usd` ceiling.
-- Ask before editing anything under `spikes/001-sec-edgar/` (the frozen spike record `FINDINGS.md`), the frozen eval
+- Ask before editing the frozen spike record `docs/spikes/SPIKE-001-FINDINGS.md`, the frozen eval
   records `benchmarks/eval1/` to `benchmarks/eval4/`, or `benchmarks/dev/golden/`.
 - Ask before changing anything on the production server or in the domain's Cloudflare settings, and before a
   deploy by hand. A merge to `main` deploys by itself, so say so when asking to merge.
@@ -159,7 +159,7 @@ runs it in the job `images`.
 | Production images, the Compose stack, nginx, the deploy job, the server | `docs/DEPLOYMENT.md`, `.ai/specs/implementation/SPEC-007-DEPLOYMENT.md`, `docs/adr/ADR-002-DEPLOYMENT.md` |
 | HTTP API, worker, events, demo catalog and replays | `.ai/specs/implemented/SPEC-005-API.md`, `backend/app/api/`, `backend/app/services/`, `backend/app/worker/`, `backend/tests/test_api.py`, `backend/tests/test_worker.py` |
 | Agent (strategy C): graph, tools, budgets, checkpoints, CLI | `.ai/specs/implemented/SPEC-002-AGENTIC-INVESTIGATION.md`, `backend/app/agent/graph.py`, `backend/app/agent/tools.py`, `backend/tests/test_agent_graph.py` |
-| Why a past case failed (E-numbers), spike scope | `spikes/001-sec-edgar/FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
+| Why a past case failed (E-numbers), spike scope | `docs/spikes/SPIKE-001-FINDINGS.md`, `benchmarks/eval*/EVAL*_FINDINGS.md`, `.ai/specs/implemented/SPIKE-001-SEC-EDGAR-FEASIBILITY.md` |
 | Add or change a skill | `.ai/skills/skill-creator/SKILL.md`, `.ai/skills/README.md` |
 | Write or change an AGENTS.md | `.ai/skills/create-agents-md/SKILL.md` |
 
@@ -202,14 +202,14 @@ Environment (`.env`, copied from `.env.example`):
 Code lives in `backend/app/` (SPEC-005): `pipeline/` is the deterministic pipeline, `agent/` the agent, `commands/` the
 `regops` command (Typer, one module per command, SPEC-011), `logs.py` the logging configuration of the API and the
 worker, `config.py` the one place that computes the repository root; tests are in `backend/tests/`. Frozen
-records (`spikes/`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
+records (`docs/spikes/SPIKE-001-FINDINGS.md`, ADR-001, Done specs, `benchmarks/eval4/freeze.json`) quote the earlier paths `src/<module>.py` and
 `src/agent/`, now `backend/app/pipeline/<module>.py` and `backend/app/agent/`. The golden drafting tool
 `benchmarks/tools/doc_tool.py` imports `app.pipeline` and runs from the root with
 `uv run --project backend python benchmarks/tools/doc_tool.py ...` (the eval2–eval4 briefs quote the older
 `uv run python spikes/001-sec-edgar/eval2/doc_tool.py ...` form).
 
-Every eval set lives under `benchmarks/` (SPEC-013, map in `benchmarks/README.md`). Frozen records still quote the
-paths from before the move:
+Every eval set lives under `benchmarks/` (SPEC-013, map in `benchmarks/README.md`), and the spike findings live in
+`docs/spikes/`. Frozen records still quote the paths from before the move:
 
 | Quoted in frozen records | Now |
 |---|---|
@@ -217,6 +217,7 @@ paths from before the move:
 | `spikes/001-sec-edgar/eval/` (or `eval/` inside the spike records) | `benchmarks/eval1/` |
 | `spikes/001-sec-edgar/eval2/`, `eval3/` | `benchmarks/eval2/`, `benchmarks/eval3/` |
 | `spikes/001-sec-edgar/eval2/doc_tool.py` | `benchmarks/tools/doc_tool.py` |
+| `spikes/001-sec-edgar/FINDINGS.md` | `docs/spikes/SPIKE-001-FINDINGS.md` |
 
 The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and the decision mirror the spec.
 
@@ -269,7 +270,7 @@ The pipeline lives in `backend/app/pipeline/investigate.py`; stages E1–E4 and 
   or `logs/` is opened. The pool indexes it lists as the reserve in `selection.json` stay unused for the next fresh
   eval.
 - `benchmarks/eval1/`, `eval2/`, `eval3/` are frozen records of past unseen evals, moved out of the spike by SPEC-013.
-  Paths quoted inside `spikes/001-sec-edgar/FINDINGS.md`, the eval folders and ADR-001 are relative to
+  Paths quoted inside `docs/spikes/SPIKE-001-FINDINGS.md`, the eval folders and ADR-001 are relative to
   `spikes/001-sec-edgar/` as it was before the move (see the map under Architecture). The previous headline is eval3: 25 unseen cases,
   0 wrong answers, 18 of 25 correct (see `docs/errata/ERRATUM-001-EVAL3-COUNTS.md`).
 - The honest headline is eval4 (SPEC-004, `benchmarks/eval4/RESULTS.md`): 38 unseen cases, 0 wrong answers in every

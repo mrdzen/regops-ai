@@ -25,6 +25,8 @@ file content of a frozen record changes. No decision rule, status or number chan
 - Frozen records (`spikes/001-sec-edgar/FINDINGS.md`, every file in `benchmarks/eval1`–`eval4`, Done specs, accepted
   ADRs, `docs/errata/`) keep quoting the old paths. A path map in `AGENTS.md` and `benchmarks/README.md` resolves them,
   as the existing `src/` → `backend/app/` note does.
+- The spike's `FINDINGS.md` moves to `docs/spikes/SPIKE-001-FINDINGS.md` (phase 2), so no `spikes/` folder is left
+  in the root — user (2026-12-20).
 - `fixtures/raw/` is a sha256 cache keyed by URL, not by case file location: unchanged.
 
 ## Approach
@@ -60,7 +62,13 @@ unchanged.
 
 1. Spec, moves, code defaults, tests, docs, README (one phase; a pure move). Done when the Validation Commands pass,
    offline replay leaves no diff, the eval4 rescore leaves no diff and `deploy/smoke.sh` passes.
+2. Move the last file of the spike, `spikes/001-sec-edgar/FINDINGS.md`, to `docs/spikes/SPIKE-001-FINDINGS.md` with
+   `git mv`, contents unchanged; `spikes/` goes away. Live docs, skills, `PRODUCT.md` and the tests take the new
+   path; the path maps in `AGENTS.md` and `benchmarks/README.md` gain a row for frozen records. Done when the
+   Validation Commands pass and `git grep spikes/001-sec-edgar/FINDINGS` hits only frozen records and the path maps.
 
 ## Changelog
 
 - 2026-12-20: Ready (decisions from chat with the user).
+- 2026-12-20: phase 1 merged (PR #28).
+- 2026-12-20: phase 2 added and implemented: spike findings moved to `docs/spikes/` (user).

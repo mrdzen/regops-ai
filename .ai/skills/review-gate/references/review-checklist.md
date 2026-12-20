@@ -64,4 +64,4 @@ Apply every section that matches a changed hunk. Each line is a yes/no check.
 - [ ] New or changed specs, comments, docstrings, commit messages and docs are in English.
 - [ ] Active spec updated (progress, changelog) if one covers the change.
 - [ ] `AGENTS.md` updated if a new rule or module was introduced.
-- [ ] `spikes/001-sec-edgar/FINDINGS.md` and eval findings stay unchanged unless the user asked.
+- [ ] `docs/spikes/SPIKE-001-FINDINGS.md` and eval findings stay unchanged unless the user asked.
