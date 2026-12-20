@@ -18,10 +18,11 @@
   <a class="item" href="agent-graph.html">Agent graph</a>
   <a class="item" href="search.html">Search and evidence</a>
   <a class="item" href="prompts.html" aria-current="page">Model prompts</a>
+  <a class="item" href="eval.html">Evaluation</a>
 </nav>
 
 <div class="hero">
-  <p class="kicker">Handbook · page 5 of 5 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a> · prompt agent-v4</p>
+  <p class="kicker">Handbook · page 5 of 6 · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a> · <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a> · prompt agent-v4</p>
   <h1 class="wide">What the agent tells the <span class="m">model</span>, and what <span class="c">code</span> keeps for itself</h1>
   <p class="lede">The model is called only in the agent (strategy C), and only in two places. <b>plan</b> chooses which tools to call and repeats each cycle; <b>report</b> explains the cause once. This page shows every piece of text the model receives, rule by rule, with real messages from case E65.</p>
   <ul class="facts">
@@ -632,7 +633,7 @@ Rules:</pre><div class="note"><b>Role</b><p>The second model call, made once per
 </section>
 
 <footer class="wrap" style="padding-left:0;padding-right:0">
-  Previous: <a href="search.html">Search and evidence</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>agent/budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/chat_model.py"><code>pipeline/chat_model.py</code></a>. Example run: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/datasets/demo/runs/E65.json"><code>datasets/demo/runs/E65.json</code></a> (E65, a seen eval4 case); contexts and tool results rebuilt offline from the SEC cache. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Update this page when a prompt, a context builder, a tool schema or the report gate changes.
+  Next: <a href="eval.html">Evaluation</a>. Previous: <a href="search.html">Search and evidence</a>. Source: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/prompts.py"><code>agent/prompts.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/graph.py"><code>agent/graph.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/tools.py"><code>agent/tools.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/agent/budget.py"><code>agent/budget.py</code></a>, <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/app/pipeline/chat_model.py"><code>pipeline/chat_model.py</code></a>. Example run: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/datasets/demo/runs/E65.json"><code>datasets/demo/runs/E65.json</code></a> (E65, a seen eval4 case); contexts and tool results rebuilt offline from the SEC cache. Tests: <a class="src" href="https://github.com/mrdzen/regops-ai/blob/main/backend/tests/test_agent_graph.py"><code>test_agent_graph.py</code></a>. Update this page when a prompt, a context builder, a tool schema or the report gate changes.
 </footer>
 </div>
 <script>
