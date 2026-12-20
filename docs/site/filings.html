@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC filings · RegOps handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Handbook">
+  <a class="brand" href="./">RegOps handbook</a>
+  <a class="item" href="filings.html" aria-current="page">SEC filings</a>
+  <a class="item" href="logic.html">Pipeline logic</a>
+  <a class="item" href="agent-graph.html">Agent graph</a>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Handbook · page 1 of 3</p>
+  <h1 class="wide">A number can be filed more than once</h1>
+  <p class="lede">A US public company reports its financials to the SEC through EDGAR, the SEC's public filing system. The same figure, for example net income for 2023, appears in the report for that year and again as a comparative in later reports. When the later figure differs from the earlier one, the company may have corrected it. This page explains the documents where that happens.</p>
+</div>
+
+<section style="padding-top:20px">
+  <h2>How a filing is identified</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Term</th><th>What it is</th><th>How RegOps uses it</th></tr></thead>
+    <tbody>
+      <tr><td>CIK</td><td>The SEC's permanent number of a filer.</td><td>Identifies the company in a case. One CIK can outlive a merger or a rename, so the reporting entity's name is checked too.</td></tr>
+      <tr><td>Accession number</td><td>The unique id of one filing, for example <code>0000320193-24-000123</code>.</td><td>Names the source of every fact and every evidence passage.</td></tr>
+      <tr><td>Form</td><td>The type of the filing: 10-K, 10-Q, 8-K and others.</td><td>Decides whether the filing can supply facts, evidence or neither.</td></tr>
+      <tr><td>Filing date</td><td>The day the SEC received the filing.</td><td>The only date compared with <code>as_of</code>. A filing is visible when its filing date is on or before <code>as_of</code>.</td></tr>
+      <tr><td>Report date</td><td>The end of the period the filing reports on.</td><td>Selects the filings that can contain the asked period.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The forms</h2>
+  <p class="sub">Periodic reports carry the financial statements. Current reports announce events between them.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Form</th><th>What it is</th><th>How RegOps uses it</th></tr></thead>
+    <tbody>
+      <tr><td><code>10-K</code></td><td>The annual report with audited financial statements for the fiscal year, plus comparatives for earlier years.</td><td>A source of facts. For a full-year period only 10-K and 10-K/A are read.</td></tr>
+      <tr><td><code>10-Q</code></td><td>The quarterly report with unaudited statements. A company files three per fiscal year; the fourth quarter is covered by the 10-K.</td><td>A source of facts for quarterly periods and balance-sheet dates.</td></tr>
+      <tr><td><code>10-K/A</code>, <code>10-Q/A</code></td><td>An amendment that replaces or completes an earlier 10-K or 10-Q. After a material error the company refiles the corrected statements this way.</td><td>A source of facts. An amended filing for the asked period, filed after a non-reliance notice, can show that the value stayed unchanged.</td></tr>
+      <tr><td><code>8-K</code></td><td>A current report about a specific event. Each event type has an item number.</td><td>Only two items are read: 4.02 and 5.06 (below). Other 8-Ks are ignored.</td></tr>
+      <tr><td><code>10-KT</code>, <code>10-QT</code></td><td>Transition reports, filed when a company changes its fiscal year end.</td><td>Not a source of facts. Their amended forms count as amended periodic reports in the non-reliance rule.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="prose">
+    <h3>The two 8-K items that matter</h3>
+    <p><b>Item 4.02, non-reliance on previously issued financial statements.</b> The company states that earlier statements should no longer be relied on, because they contain a material error. It is the strongest public signal that a correction is coming. RegOps reads these notices as evidence, and a notice filed after the period blocks the answer <code>no_correction_found</code> (details on the <a href="logic.html">logic page</a>).</p>
+    <p><b>Item 5.06, change in shell company status.</b> A shell company, typically a SPAC, completed a merger with an operating business. After that, the filings under the same CIK may describe a different company, so facts from before and after are not compared.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How a correction shows up</h2>
+  <p class="sub">Accounting rules give a company two ways to correct an error in statements it already issued. The way it chooses determines which documents exist.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>Restatement</h3>
+      <p>The error is material to the earlier statements.</p>
+      <ul>
+        <li>An 8-K with Item 4.02 announces non-reliance.</li>
+        <li>The company refiles the affected reports as 10-K/A or 10-Q/A, or restates the figures in its next report.</li>
+        <li>The notes show a table: as previously reported, adjustment, as restated.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3>Revision</h3>
+      <p>The error is not material to the earlier statements.</p>
+      <ul>
+        <li>No Item 4.02 notice and no amended filing.</li>
+        <li>The comparative figures in the next 10-K or 10-Q are corrected.</li>
+        <li>A note describes the correction, often as an "immaterial error", usually with the same kind of table.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>A changed number is not always a correction</h3>
+    <p>Comparative figures also change for reasons that are not errors: a new accounting standard applied retrospectively, a reclassification between lines, a business moved to discontinued operations. That is why a difference between two filings is only a candidate. RegOps reports a correction only when the company's own text or correction table says so.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Facts inside a filing: XBRL</h2>
+  <p class="sub">Companies tag the numbers in their reports in XBRL, a machine-readable format. Each tagged number is a fact with a context.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Part of a fact</th><th>Example</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Concept</td><td><code>us-gaap:NetIncomeLoss</code></td><td>Names the line. Companies choose their own tags, so the asked line maps to a short hand-checked list of concepts.</td></tr>
+      <tr><td>Period</td><td>a duration (2023-01-01 to 2023-12-31) or an instant (2023-12-31)</td><td>Income statement lines cover a duration; balance sheet lines hold at an instant. The boundaries must match exactly.</td></tr>
+      <tr><td>Unit</td><td><code>USD</code></td><td>Facts in different units are never compared.</td></tr>
+      <tr><td>Decimals</td><td><code>-3</code> means rounded to thousands</td><td>The only source of rounding tolerance when two versions are compared.</td></tr>
+      <tr><td>Dimensions</td><td>a segment, a legal entity, an equity component</td><td>A fact with a dimension describes a part of the company. Only facts with the same dimensions are compared, and "unknown" never equals "none".</td></tr>
+      <tr><td>Restatement axis</td><td><code>srt:RestatementAxis</code></td><td>A special dimension that marks a value as previously reported or as an adjustment. It turns a correction table into tagged data.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <h3>Two places to read facts from</h3>
+    <p><b>Company Facts</b> is an SEC endpoint with every historical version of a concept for a company. It is quick but drops dimensions and contexts, so RegOps uses it only as a cross-check; such a fact can never be compared on its own.</p>
+    <p><b>Filing-level XBRL</b> is the tagged data of one filing, with full contexts. This is the source of the facts that are compared. RegOps reads it with the EdgarTools library and builds each value from its string form, as an exact decimal.</p>
+    <p>Some filings show a correction table only in HTML, with no restatement tagging. A narrow fallback reads such tables and the matching statement row.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What "as of" means</h2>
+  <div class="prose">
+    <p>Every question has a date, <code>as_of</code>. The system answers with what was public on that date: a filing counts when its filing date is on or before <code>as_of</code>. A correction filed one day later does not exist yet. The same question can therefore have different right answers on different dates, and both are correct.</p>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Next: <a href="logic.html">Pipeline logic</a>. Source: <code>backend/app/pipeline/extract_facts.py</code>, <code>fetch_filings.py</code>, <code>models.py</code>, <code>docs/adr/ADR-001-SEC-DATA-LAYER.md</code>, <code>docs/adr/ADR-003-EDGARTOOLS-ONLY.md</code>.
+</footer>
+</div>
+</body>
+</html>

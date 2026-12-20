@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegOps agent graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Handbook">
+  <a class="brand" href="./">RegOps handbook</a>
+  <a class="item" href="filings.html">SEC filings</a>
+  <a class="item" href="logic.html">Pipeline logic</a>
+  <a class="item" href="agent-graph.html" aria-current="page">Agent graph</a>
+</nav>
+
+<div class="hero">
+  <p class="kicker">backend/app/agent/graph.py · strategy C · LangGraph</p>
+  <h1>The <span class="m">model</span> chooses what to read. <span class="c">Code</span> decides the status.</h1>
+  <p class="lede">The agent answers one question: did a company correct a metric for a period? It runs the same deterministic pipeline as strategy A and brings in a model only where the pipeline lacked evidence or the cause needs explaining. The model searches SEC filings for passages. It has no access to the numbers or the status.</p>
+  <ul class="facts">
+    <li><b>8</b>nodes in the graph</li>
+    <li><b>2</b>nodes call the model</li>
+    <li><b>5</b>read-only tools</li>
+    <li><b>6</b>stop reasons</li>
+  </ul>
+
+  <div class="board">
+    <div class="board-head">
+      <div class="switch" role="group" aria-label="Route by baseline status">
+        <span>Baseline status:</span>
+        <button type="button" data-route="all" aria-pressed="true">whole graph</button>
+        <button type="button" data-route="confirm" aria-pressed="false">insufficient_evidence</button>
+        <button type="button" data-route="explain" aria-pressed="false">confirmed_correction</button>
+        <button type="button" data-route="det" aria-pressed="false">any other</button>
+      </div>
+      <div class="legend"><span><i class="lc"></i>code</span><span><i class="lm"></i>model call</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1140 372" role="img" aria-label="The agent graph: baseline, route, then the loop plan, act, verify, followed by report, final_gate and persist. From route a bypass leads straight to final_gate with no model call.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+
+        <g class="e" data-e="start"><circle cx="20" cy="136" r="6" fill="currentColor"/><line x1="26" y1="136" x2="49" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="b-r"><line x1="170" y1="136" x2="209" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="r-p"><line x1="330" y1="136" x2="419" y2="136" marker-end="url(#arr)"/><text x="374" y="127" text-anchor="middle">to the agent</text></g>
+        <g class="e" data-e="p-a"><line x1="540" y1="136" x2="629" y2="136" marker-end="url(#arr)"/><text x="584" y="127" text-anchor="middle">tool_calls</text></g>
+        <g class="e" data-e="a-v"><line x1="750" y1="136" x2="799" y2="136" marker-end="url(#arr)"/></g>
+        <g class="e loop" data-e="loop"><path d="M860,110 V52 H480 V109" marker-end="url(#arr)"/><text x="670" y="43" text-anchor="middle">no stop_reason: next cycle</text></g>
+        <g class="e" data-e="p-rep"><path d="M480,162 V276 H629" marker-end="url(#arr)"/><text x="490" y="226">stop_reason</text></g>
+        <g class="e" data-e="v-rep"><path d="M845,162 V206 H690 V249" marker-end="url(#arr)"/><text x="767" y="198" text-anchor="middle">stop_reason</text></g>
+        <g class="e" data-e="rep-g"><line x1="750" y1="276" x2="799" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="bypass"><path d="M270,162 V340 H860 V303" marker-end="url(#arr)"/><text x="565" y="358" text-anchor="middle">deterministic path: the model is not called</text></g>
+        <g class="e" data-e="g-per"><line x1="920" y1="276" x2="969" y2="276" marker-end="url(#arr)"/></g>
+        <g class="e" data-e="end"><line x1="1090" y1="276" x2="1110" y2="276" marker-end="url(#arr)"/><circle cx="1122" cy="276" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="1122" cy="276" r="5" fill="currentColor"/></g>
+
+        <a href="#n-baseline" data-n="baseline"><g class="n"><rect x="50" y="110" width="120" height="52" rx="5"/><text class="nm" x="110" y="133" text-anchor="middle">baseline</text><text class="sb" x="110" y="150" text-anchor="middle">pipeline A</text></g></a>
+        <a href="#n-route" data-n="route"><g class="n"><rect x="210" y="110" width="120" height="52" rx="5"/><text class="nm" x="270" y="133" text-anchor="middle">route</text><text class="sb" x="270" y="150" text-anchor="middle">pick by status</text></g></a>
+        <a href="#n-plan" data-n="plan"><g class="n model"><rect x="420" y="110" width="120" height="52" rx="5"/><text class="nm" x="480" y="133" text-anchor="middle">plan</text><text class="sb" x="480" y="150" text-anchor="middle">model chooses</text></g></a>
+        <a href="#n-act" data-n="act"><g class="n"><rect x="630" y="110" width="120" height="52" rx="5"/><text class="nm" x="690" y="133" text-anchor="middle">act</text><text class="sb" x="690" y="150" text-anchor="middle">tools</text></g></a>
+        <a href="#n-verify" data-n="verify"><g class="n"><rect x="800" y="110" width="120" height="52" rx="5"/><text class="nm" x="860" y="133" text-anchor="middle">verify</text><text class="sb" x="860" y="150" text-anchor="middle">decide() again</text></g></a>
+        <a href="#n-report" data-n="report"><g class="n model"><rect x="630" y="250" width="120" height="52" rx="5"/><text class="nm" x="690" y="273" text-anchor="middle">report</text><text class="sb" x="690" y="290" text-anchor="middle">model explains</text></g></a>
+        <a href="#n-final_gate" data-n="final_gate"><g class="n"><rect x="800" y="250" width="120" height="52" rx="5"/><text class="nm" x="860" y="273" text-anchor="middle">final_gate</text><text class="sb" x="860" y="290" text-anchor="middle">citation check</text></g></a>
+        <a href="#n-persist" data-n="persist"><g class="n"><rect x="970" y="250" width="120" height="52" rx="5"/><text class="nm" x="1030" y="273" text-anchor="middle">persist</text><text class="sb" x="1030" y="290" text-anchor="middle">report to disk</text></g></a>
+      </svg>
+      </div>
+      <figcaption id="cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <h2>Three routes from one node</h2>
+  <p class="sub">The <code>route</code> node looks only at the baseline status and decides whether a model is needed and for what goal.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Baseline status</th><th>Goal</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td><code>insufficient_evidence</code></td><td><code>confirm_and_explain</code></td><td>The agent looks for a confirming passage. After every cycle <code>verify</code> calls <code>decide</code> again, and the status can become <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>confirmed_correction</code></td><td><code>explain_only</code></td><td>The status is locked. The agent looks only for passages that give the cause of the correction; <code>decide</code> is not called again.</td></tr>
+      <tr><td>any other, for example <code>no_correction_found</code> or <code>not_comparable</code></td><td><code>none</code></td><td>New passages cannot change the status, so the graph goes straight to <code>final_gate</code>. No model call at all. The <code>force_agent</code> flag sends these cases to the agent too, with the goal <code>explain_only</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Eight nodes in order</h2>
+  <p class="sub">Each node receives the state and returns a dictionary of changes. LangGraph saves the state to PostgreSQL after every node.</p>
+  <div class="nodes">
+
+    <article class="node" id="n-baseline">
+      <header><span class="num">1</span><h3>baseline</h3><span class="chip">code</span></header>
+      <p>Runs <code>investigate.baseline</code>, the same function strategy A runs: fetch the filings, extract the facts, compare them, collect the first evidence and decide a status. It also resets the budget counters and creates the empty lists the loop uses.</p>
+      <dl><dt>Writes</dt><dd>facts, filings, comparison, baseline_evidence, baseline_status, status, counters</dd><dt>Next</dt><dd>route</dd></dl>
+    </article>
+
+    <article class="node" id="n-route">
+      <header><span class="num">2</span><h3>route</h3><span class="chip">code</span></header>
+      <p>Picks the route by the baseline status (table above). On the deterministic path it sets the stop reason <code>deterministic_path</code> right away.</p>
+      <dl><dt>Writes</dt><dd>routing, goal, routing_reason</dd><dt>Next</dt><dd>plan or final_gate</dd></dl>
+    </article>
+
+    <article class="node model" id="n-plan">
+      <header><span class="num">3</span><h3>plan</h3><span class="chip">model</span></header>
+      <p>The only node where the model chooses actions. In the first cycle it gets the system prompt and the context: the case, the comparison, the visible filings, the evidence found so far and the budget. In later cycles it sees the whole conversation with the tool results. The limits are checked before the call. A reply with no tool calls stops the loop with <code>model_stopped</code>.</p>
+      <dl><dt>Writes</dt><dd>messages, counters, sometimes stop_reason</dd><dt>Next</dt><dd>act or report</dd></dl>
+    </article>
+
+    <article class="node" id="n-act">
+      <header><span class="num">4</span><h3>act</h3><span class="chip">code</span></header>
+      <p>Runs the requested calls through <code>tools.call_tool</code>. Arguments are validated against a schema, and only filings inside the case's bounds can be reached. Blocks registered with <code>get_evidence</code> join the evidence registry. The node counts how many new evidence ids the cycle surfaced. If the tool-call limit runs out in the middle of a batch, the remaining calls get the error <code>budget_exhausted</code>.</p>
+      <dl><dt>Writes</dt><dd>messages, agent_evidence, findings, tool_log, seen_ids, cycle_new_ids, counters</dd><dt>Next</dt><dd>verify</dd></dl>
+    </article>
+
+    <article class="node" id="n-verify">
+      <header><span class="num">5</span><h3>verify</h3><span class="chip">code</span></header>
+      <p>With the goal <code>confirm_and_explain</code> it calls the unchanged <code>investigate.decide</code> again on the baseline evidence plus the agent's evidence. The result may only be the previous status or <code>confirmed_correction</code>; anything else is treated as a bug in the code and fails the run. If the status changed, the loop ends with <code>evidence_sufficient</code>. Two cycles in a row with no new evidence id give <code>no_progress</code>.</p>
+      <dl><dt>Writes</dt><dd>status, limitations, confirming_evidence_ids, status_changed_by, empty_cycles</dd><dt>Next</dt><dd>plan or report</dd></dl>
+    </article>
+
+    <article class="node model" id="n-report">
+      <header><span class="num">6</span><h3>report</h3><span class="chip">model</span></header>
+      <p>The second and last model call. The model gets the final comparison and the evidence texts and must call the function <code>submit_report</code>. Its arguments are validated against the <code>ReportDraft</code> schema: a short cause, up to six claims with evidence ids and a verbatim quote, and what was missing. The schema has no fields for a status or for numbers. If the budget does not allow the call or the reply fails the schema, a note goes into the draft and the report is written without an explanation.</p>
+      <dl><dt>Writes</dt><dd>draft, counters</dd><dt>Next</dt><dd>final_gate</dd></dl>
+    </article>
+
+    <article class="node" id="n-final_gate">
+      <header><span class="num">7</span><h3>final_gate</h3><span class="chip">code</span></header>
+      <p>Checks every claim the model made. A claim is kept only if all its ids are in the evidence registry and the blocks were filed no later than <code>as_of</code>. Code then looks for the quote in the text of a cited passage: found gives the label <code>quoted</code>, not found gives <code>cited_unverified</code>. On the deterministic path there is no draft, and the cause gets the label <code>unknown</code>.</p>
+      <dl><dt>Writes</dt><dd>cause (label, summary, claims, removed_claims)</dd><dt>Next</dt><dd>persist</dd></dl>
+    </article>
+
+    <article class="node" id="n-persist">
+      <header><span class="num">8</span><h3>persist</h3><span class="chip">code</span></header>
+      <p>Builds the final report: status, comparison, evidence, cause, counters, tool log, graph and prompt versions, duration. It writes the report as a JSON file to <code>out_dir</code> and stores it in the state, so running a finished run again returns the stored report.</p>
+      <dl><dt>Writes</dt><dd>report</dd><dt>Next</dt><dd>END</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>How the loop ends</h2>
+  <p class="sub">The loop <code>plan → act → verify</code> continues while the state holds no <code>stop_reason</code>. There are six reasons, and the report always shows which one applied.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>stop_reason</th><th>Set by</th><th>Condition</th></tr></thead>
+    <tbody>
+      <tr><td><code>evidence_sufficient</code></td><td>verify</td><td><code>decide</code> moved the status to <code>confirmed_correction</code>.</td></tr>
+      <tr><td><code>model_stopped</code></td><td>plan</td><td>The model replied with text and requested no tool.</td></tr>
+      <tr><td><code>no_progress</code></td><td>verify</td><td>Two cycles in a row surfaced no new evidence id.</td></tr>
+      <tr><td><code>budget_exhausted</code></td><td>plan, act</td><td>The next call does not fit the limit on cycles, tool calls, tokens or cost.</td></tr>
+      <tr><td><code>timeout</code></td><td>plan, act</td><td>The run's time is up. Time counts from the start, so a run resumed after a long gap stops at its first check.</td></tr>
+      <tr><td><code>deterministic_path</code></td><td>route</td><td>The agent was not needed.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>The budget of one run</h2>
+  <p class="sub">The limits are checked before every model call and every tool call. For the check, a model call is priced at its worst case: the estimated input plus the output cap. After the call the actual usage is charged. The defaults from <code>budget.Limits</code>:</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Limit</th><th class="num">Default</th><th>What it counts</th></tr></thead>
+    <tbody>
+      <tr><td><code>max_cycles</code></td><td class="num">6</td><td>Model calls in the <code>plan</code> node.</td></tr>
+      <tr><td><code>max_tool_calls</code></td><td class="num">20</td><td>Tool calls in the whole run.</td></tr>
+      <tr><td><code>max_tokens</code></td><td class="num">60,000</td><td>Input and output tokens together.</td></tr>
+      <tr><td><code>max_output_tokens</code></td><td class="num">1,500</td><td>The cap on the reply of one model call.</td></tr>
+      <tr><td><code>max_seconds</code></td><td class="num">120</td><td>Time since the run started.</td></tr>
+      <tr><td><code>max_cost_usd</code></td><td class="num">0.20</td><td>The cost of the model calls, computed in <code>Decimal</code>.</td></tr>
+      <tr><td><code>AGENT_SEC_REQUEST_LIMIT</code></td><td class="num">15</td><td>Network requests to the SEC on top of the baseline. Reading from the cache is free.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>What the model cannot do</h2>
+  <p class="sub">These limits come from the structure of the graph and from checks in code. The prompt only repeats them.</p>
+  <ul class="rules">
+    <li><b>Change the status</b>Only <code>decide</code> writes the status. The agent's evidence can move it one way: from <code>insufficient_evidence</code> to <code>confirmed_correction</code>. <code>verify</code> treats any other move as a bug.</li>
+    <li><b>Change a number</b>The facts and the comparison come from the baseline. The tools <code>get_financial_facts</code> and <code>compare_facts</code> only show them, and values travel as strings.</li>
+    <li><b>Cite evidence that does not exist</b><code>final_gate</code> removes a claim with an id that is not in the registry and records the reason in <code>removed_claims</code>.</li>
+    <li><b>Pass a paraphrase off as a quote</b>Code searches the passage text for the quote, 20 to 300 characters long, as a substring. The label <code>quoted</code> means the words are in the source. It does not promise that they support the claim.</li>
+    <li><b>Look into the future or at another company</b>The tools see only filings of the same CIK filed between the period end and <code>as_of</code>. They take no URL argument.</li>
+    <li><b>Reach the network around SecClient</b>Every request goes through <code>SecClient</code> with its rate cap, budgets and cache. The tools only read.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The tools of the plan node</h2>
+  <p class="sub">The model names a tool and its arguments; the <code>act</code> node runs them. Expected errors come back to the model as data, and a transport failure fails the run.</p>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_filings</code></td><td>Lists the company's visible filings, with filters by form and dates.</td></tr>
+      <tr><td><code>get_financial_facts</code></td><td>Shows the facts the pipeline extracted, optionally for one filing.</td></tr>
+      <tr><td><code>compare_facts</code></td><td>Compares two extracted facts with the same deterministic rule. For information only: it does not affect the decision.</td></tr>
+      <tr><td><code>search_filing_sections</code></td><td>Keyword search in one document of a filing. Returns block numbers, scores and short excerpts.</td></tr>
+      <tr><td><code>get_evidence</code></td><td>Registers up to four blocks as evidence and returns their full text. Only these blocks count for the decision and may be cited.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>State, Runtime and resuming</h2>
+  <p class="sub">Data and dependencies are kept apart so that a run can continue in another process.</p>
+  <div class="split">
+    <div class="pane">
+      <h3>InvestigationState</h3>
+      <p>Data only: the case, facts, comparison, evidence, the conversation with the model, counters, status, draft and report. It is saved to a checkpoint after every node.</p>
+    </div>
+    <div class="pane">
+      <h3>Runtime</h3>
+      <p>Everything else: the SEC client, the model, the clock, limits, prices and the report folder. It is rebuilt in every process and never checkpointed. The nodes get it through a closure in <code>build_graph(rt)</code>.</p>
+    </div>
+    <div class="pane">
+      <h3>run_agent(case, rt, run_id=…)</h3>
+      <p>Compiles the graph with a checkpointer; <code>run_id</code> is the thread id.</p>
+      <ul>
+        <li>No checkpoint: the run starts from the beginning.</li>
+        <li>An unfinished run: it continues from the last completed node, and model calls are not repeated.</li>
+        <li>A finished run: the stored report is returned and nothing runs.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3>on_step</h3>
+      <p>A callback after every node. The API worker uses it to write run events, which the browser receives over SSE. If the callback returns <code>False</code>, the run stops between nodes and the completed steps stay in the checkpoint.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  Source: <code>backend/app/agent/graph.py</code> (the graph is assembled in <code>build_graph</code>), <code>budget.py</code>, <code>state.py</code>, <code>tools.py</code>, <code>prompts.py</code>. Graph version <code>spec-003-v1</code>. Update this page when the graph changes.
+</footer>
+</div>
+
+<script>
+(function () {
+  var agent = { e: ['start','b-r','r-p','p-a','a-v','loop','p-rep','v-rep','rep-g','g-per','end'],
+                n: ['baseline','route','plan','act','verify','report','final_gate','persist'] };
+  var routes = {
+    all: { e: null, n: null,
+      cap: '<b>The whole graph.</b> Left to right: baseline computes the deterministic answer, route decides whether the agent is needed. The loop plan → act → verify repeats until a stop reason, then report, final_gate and persist. Select a node to jump to its description.' },
+    confirm: { e: agent.e, n: agent.n,
+      cap: '<b>insufficient_evidence → confirm_and_explain.</b> The pipeline found a discrepancy but no confirmation. The agent looks for a passage about the correction, and after every cycle verify calls decide again. The status can become confirmed_correction.' },
+    explain: { e: agent.e, n: agent.n,
+      cap: '<b>confirmed_correction → explain_only.</b> The path through the graph is the same, but the status is already locked: verify does not call decide and only tracks progress. The agent looks for the cause of the correction.' },
+    det: { e: ['start','b-r','bypass','g-per','end'], n: ['baseline','route','final_gate','persist'],
+      cap: '<b>Any other status → the deterministic path.</b> For example no_correction_found and not_comparable. New passages cannot change such a status, so plan, act, verify and report are skipped. The model is not called, and the cause in the report gets the label unknown.' }
+  };
+  var cap = document.getElementById('cap');
+  var buttons = document.querySelectorAll('.switch button');
+  function show(key) {
+    var r = routes[key];
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.e && r.e.indexOf(el.getAttribute('data-e')) < 0);
+    });
+    document.querySelectorAll('[data-n]').forEach(function (el) {
+      el.classList.toggle('dim', !!r.n && r.n.indexOf(el.getAttribute('data-n')) < 0);
+    });
+    cap.innerHTML = r.cap;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route') === key)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-route')); }); });
+  show('all');
+})();
+</script>
+</body>
+</html>
