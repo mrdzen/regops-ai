@@ -16,8 +16,8 @@ Format (English; keep each entry short, technical, about the repo or the workflo
 
 ## Report skipped fixture-backed tests as skipped, not as passing
 
-**Context**: Without `fixtures/raw/`, `test_offline_replay.py` and `test_edgartools_backend.py` skip instead of failing,
-so `pytest -q` can look green while the replay path was never exercised.
+**Context**: Without `fixtures/raw/`, the replay tests (`test_offline_replay.py` and the tests that import its
+`needs_fixtures`) skip instead of failing, so `pytest -q` can look green while the replay path was never exercised.
 **Rule**: When reporting test results, state the skip count and whether `fixtures/raw/` was present.
 **Applies to**: every Validation Commands run, `review-gate`, `check-and-commit`.
 

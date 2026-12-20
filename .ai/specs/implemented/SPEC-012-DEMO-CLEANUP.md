@@ -37,6 +37,14 @@ and the committed SEC fetch logs that grow on every run. No decision rule, statu
 4. **Docs.** `AGENTS.md`, `docs/DEVELOPMENT.md`, `.env.example`, the two skill files that name `--llm`, and the
    lesson about replay noise in `results/`.
 
+5. **Test audit.** Three tests that repeat others are removed: `test_the_report_model_accepts_real_agent_reports`
+   (covered by the six scenarios of `test_api_contract.py`), `test_as_of_convention_matches_filter` (covered by
+   `test_compare.py::test_as_of_inclusive`) and `test_total_budget_is_read_when_the_client_is_built` (covered by
+   `test_settings.py`). `test_audit_fixes.py` and `test_fetch_plumbing.py` are split by topic into
+   `test_sec_client.py`, `test_cli_batch.py`, `test_eval_score.py`, `test_decide_retrieval.py` and
+   `test_parsers_cutoff.py`, bodies unchanged. pytest ignores BeautifulSoup's `XMLParsedAsHTMLWarning`. Known gap,
+   left as is: the network path of `SecClient` (budgets, `Retry-After` retries, cache hash check) has no test.
+
 ## Eval Predictions
 
 No behaviour change for any case: no E-number may move. Offline replay of `cases.json` gives the same statuses as
@@ -56,7 +64,9 @@ unchanged.
 | 2 | EdgarTools only, ADR-003 | Done | 2026-12-20 |
 | 3 | Fetch logs out of `results/` | Done | 2026-12-20 |
 | 4 | Docs in sync | Done | 2026-12-20 |
+| 5 | Test audit | Done | 2026-12-20 |
 
 ## Changelog
 
 - 2026-12-20: spec written and implemented.
+- 2026-12-20: phase 5, test audit.

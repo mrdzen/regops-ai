@@ -17,7 +17,6 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.api.deps import VISITOR_COOKIE
 from app.api.main import create_app
-from app.api.schemas import Report
 from app.config import ROOT, Settings
 from app.db.models import Investigation, RunEvent
 from tests.conftest import redis_url
@@ -359,25 +358,6 @@ def test_the_api_package_never_imports_the_pipeline() -> None:
                 assert "pipeline" not in name and "agent" not in name, (p.name, name)
             if isinstance(node, ast.Import):
                 assert not any("pipeline" in a.name or "agent" in a.name for a in node.names), p.name
-
-
-def test_the_report_model_accepts_real_agent_reports(tmp_path: Path) -> None:
-    """Reports from the agent graph (scripted model, synthetic SEC data), stored as JSON like the worker stores them,
-    validate against `Report`: deterministic path, and a run the agent flipped to confirmed."""
-    from app.agent.fake import stop_immediately
-    from app.agent.graph import run_agent
-    from tests.test_agent_graph import CASE, discrepancy, fake_baseline, runtime, unchanged
-    from tests.test_agent_graph import test_a_confirming_block_beyond_the_baseline_flips_to_confirmed as flip
-
-    det = run_agent(
-        CASE, runtime(tmp_path / "a", stop_immediately(), fake_baseline("no_correction_found", unchanged()))
-    )
-    agent = run_agent(
-        CASE, runtime(tmp_path / "b", stop_immediately(), fake_baseline("insufficient_evidence", discrepancy()))
-    )
-    for rep in (det, agent):
-        Report.model_validate(json.loads(json.dumps(rep, default=str)))
-    flip(tmp_path / "c")  # the confirming scenario itself still holds
 
 
 COUNTERS = {"cycles": 0, "tool_calls": 0, "sec_requests": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": "0"}

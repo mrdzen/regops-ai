@@ -428,3 +428,20 @@ def test_value_rule_refuses_values_out_of_before_adjustment_after_order():
 )
 def test_value_rule_refuses_non_gaap_and_legal_restatement_headers(header):
     assert _status(_e45(), tev(header + ROW))[0] == "insufficient_evidence"
+
+
+def test_retrieve_refuses_a_document_filed_after_as_of(monkeypatch):
+    from app.pipeline import retrieve_evidence as re_
+
+    case = {
+        "case_id": "T1",
+        "cik": "1",
+        "concept_hint": "net loss",
+        "period": {"kind": "duration", "start": "2024-01-01", "end": "2024-12-31"},
+        "unit": "USD",
+        "as_of": "2025-04-30",
+    }
+    future = {"accession": "F", "form": "10-K", "filed": "2025-05-01", "why": "x", "primary_doc": "f.htm"}
+    monkeypatch.setattr(re_, "candidate_documents", lambda *a, **k: ([future], []))
+    with pytest.raises(re_.LeakageError, match="2025-05-01"):
+        re_.retrieve(None, "1", case, [], set())  # raises before any fetch: no client needed

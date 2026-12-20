@@ -120,8 +120,8 @@ runs it in the job `images`.
   queue and rate-limit tests need `REDIS_URL`, with the Docker services above. Without them they **fail**, locally and
   in CI; they never skip. The API-table tests create and drop their own scratch database on that server.
 
-- Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_edgartools_backend.py`) need
-  `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
+- Offline replay and the fixture-backed tests (`test_offline_replay.py`, `test_agent_replay.py`,
+  `test_value_rule_replay.py`) need `fixtures/raw/` (~1.3 GB, gitignored). Without it they **skip** rather than fail; report skips, do not count them as
   passes. A live pass rebuilds the fixtures.
 - CI (`.github/workflows/ci.yml`) runs `uv lock --check`, `uv sync --frozen`, `ruff check .`, `ruff format --check .`,
   `mypy` and `pytest -q -rs` on every push to `main` and every PR, with no SEC or OpenAI credentials and a PostgreSQL
